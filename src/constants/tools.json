@@ -3060,6 +3060,24 @@
           "popular": true,
           "seoDescription": "Draft a starter Terms and Conditions template around your site name and contact email, covering acceptance, licensing, disclaimers and liability.",
           "seoTitle": "Terms & Conditions Generator — Custom Policy"
+        },
+        {
+          "id": "time-zone-converter",
+          "name": "Time Zone Converter",
+          "description": "Convert a date and time between IANA time zones with correct daylight saving handling, and line up working hours across cities to find a meeting slot.",
+          "route": "/time-zone-converter",
+          "popular": false,
+          "seoDescription": "Convert a date and time between any time zones with correct daylight saving handling, see UTC offsets, and find shared working hours for a meeting.",
+          "seoTitle": "Time Zone Converter — DST-Aware Meeting Planner"
+        },
+        {
+          "id": "pomodoro-timer",
+          "name": "Pomodoro Timer",
+          "description": "A focus timer with 25/5/15-minute focus and break phases, a long break every four sessions, tab-title countdown, optional beep and desktop notifications.",
+          "route": "/pomodoro-timer",
+          "popular": false,
+          "seoDescription": "Free Pomodoro timer: 25-minute focus sessions with short and long breaks, editable lengths, tab-title countdown, beep and desktop notifications.",
+          "seoTitle": "Pomodoro Timer — Focus & Break Timer Online"
         }
       ]
     },
@@ -3805,6 +3823,42 @@
           "popular": true,
           "seoTitle": "Freelance Rate Calculator — Hourly & Retainer",
           "seoDescription": "Free Freelance Hourly Rate Calculator. Estimate your optimal hourly rate, day rate, and retainers based on expenses, taxes, and billable hours."
+        },
+        {
+          "id": "hra-exemption-calculator",
+          "name": "HRA Exemption Calculator",
+          "description": "Work out how much of your house rent allowance is tax-exempt under the old regime, using the least-of-three rule and the FY 2026-27 city list.",
+          "route": "/hra-exemption-calculator",
+          "popular": false,
+          "seoDescription": "Find your tax-exempt HRA under the old regime with the least-of-three rule, the FY 2026-27 eight-city 50% list, and worked examples from real salaries.",
+          "seoTitle": "HRA Exemption Calculator — Old Regime, FY 2026-27"
+        },
+        {
+          "id": "ppf-calculator",
+          "name": "PPF Calculator",
+          "description": "Project your Public Provident Fund maturity value from a yearly deposit and the current rate, with 5-year extensions and a year-by-year table.",
+          "route": "/ppf-calculator",
+          "popular": false,
+          "seoDescription": "Estimate PPF maturity from a yearly deposit at the 7.1% rate, with 5-year extensions, a year-by-year table and the deposit-by-5-April rule explained.",
+          "seoTitle": "PPF Calculator — Maturity Value at 7.1%"
+        },
+        {
+          "id": "step-up-sip-calculator",
+          "name": "Step-Up SIP Calculator",
+          "description": "Project a SIP whose monthly amount rises every year by a fixed percentage, and compare it with a flat SIP of the same starting amount.",
+          "route": "/step-up-sip-calculator",
+          "popular": false,
+          "seoDescription": "Project a SIP that rises every year by a set percentage, see invested amount, gains and final value, and compare it with a flat SIP of the same start.",
+          "seoTitle": "Step-Up SIP Calculator — Yearly Top-Up"
+        },
+        {
+          "id": "cagr-calculator",
+          "name": "CAGR Calculator",
+          "description": "Find the compound annual growth rate between two values over any number of years or between two dates, or project a value at a given CAGR.",
+          "route": "/cagr-calculator",
+          "popular": false,
+          "seoDescription": "Calculate CAGR from start and end values over years or between two dates, or project a future value at a given CAGR, with worked examples and limits.",
+          "seoTitle": "CAGR Calculator — Annual Growth Rate"
         }
       ]
     },
