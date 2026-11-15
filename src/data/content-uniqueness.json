@@ -1,5 +1,5 @@
 {
-	"generated": "2026-11-15T08:21:17.082Z",
+	"generated": "2026-11-15T16:32:51.694Z",
 	"threshold": 0.4,
 	"minWords": 120,
 	"curated": [
@@ -31,6 +31,7 @@
 		"blog",
 		"bmi-calculator",
 		"business-name-generator",
+		"cagr-calculator",
 		"case-converter",
 		"cgpa-to-percentage-calculator",
 		"color-palette-generator",
@@ -62,6 +63,7 @@
 		"hex-to-rgb-converter",
 		"hex-to-text-converter",
 		"how-to-format-json-properly",
+		"hra-exemption-calculator",
 		"html-image-extractor",
 		"html-link-extractor",
 		"html-meta-extractor",
@@ -107,6 +109,8 @@
 		"percentage-calculator",
 		"phone-number-extractor",
 		"pixel-art-maker",
+		"pomodoro-timer",
+		"ppf-calculator",
 		"privacy",
 		"qr-code-for-upi-payment",
 		"qr-code-for-wifi",
@@ -120,6 +124,7 @@
 		"sip-calculator",
 		"sql-formatter",
 		"ssc-signature-resizer",
+		"step-up-sip-calculator",
 		"story-idea-generator",
 		"terabox-downloader",
 		"terms",
@@ -130,6 +135,7 @@
 		"text-to-hashtags-converter",
 		"text-to-hex-converter",
 		"text-to-octal-converter",
+		"time-zone-converter",
 		"tools-for-developers",
 		"top-10-json-tools-online",
 		"upsc-signature-resizer",
@@ -344,7 +350,7 @@
 		},
 		"compound-interest-calculator": {
 			"words": 707,
-			"shared": 0.003
+			"shared": 0.004
 		},
 		"compress-image-to-100kb": {
 			"words": 603,
@@ -472,7 +478,7 @@
 		},
 		"date-difference-calculator": {
 			"words": 727,
-			"shared": 0
+			"shared": 0.001
 		},
 		"decimal-to-binary-converter": {
 			"words": 437,
@@ -648,7 +654,7 @@
 		},
 		"gpa-to-4-scale-converter": {
 			"words": 610,
-			"shared": 0.596
+			"shared": 0.598
 		},
 		"gratuity-calculator": {
 			"words": 574,
@@ -1392,7 +1398,7 @@
 		},
 		"sip-calculator": {
 			"words": 755,
-			"shared": 0.003
+			"shared": 0.016
 		},
 		"slogan-generator": {
 			"words": 571,
@@ -1957,6 +1963,30 @@
 		"csv-column-extractor": {
 			"words": 486,
 			"shared": 0.006
+		},
+		"hra-exemption-calculator": {
+			"words": 907,
+			"shared": 0.001
+		},
+		"ppf-calculator": {
+			"words": 825,
+			"shared": 0
+		},
+		"step-up-sip-calculator": {
+			"words": 764,
+			"shared": 0.014
+		},
+		"cagr-calculator": {
+			"words": 783,
+			"shared": 0.001
+		},
+		"time-zone-converter": {
+			"words": 1016,
+			"shared": 0.002
+		},
+		"pomodoro-timer": {
+			"words": 959,
+			"shared": 0.001
 		},
 		"compress-image-to-50kb": {
 			"words": 362,
