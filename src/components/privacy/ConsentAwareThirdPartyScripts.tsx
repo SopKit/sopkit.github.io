@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { ADSENSE_CLIENT_ID, CLARITY_PROJECT_ID } from "@/constants/config";
 
 export default function ConsentAwareThirdPartyScripts({ enableAds = false }: { enableAds?: boolean }) {
   useEffect(() => {
@@ -19,12 +20,12 @@ export default function ConsentAwareThirdPartyScripts({ enableAds = false }: { e
       const ads = localStorage.getItem("sopkit_consent_ads") === "granted";
 
       if (analytics) {
-        loadScript("sopkit-clarity", "https://www.clarity.ms/tag/uh6y61lx9p?ref=bwt");
+        loadScript("sopkit-clarity", `https://www.clarity.ms/tag/${CLARITY_PROJECT_ID}?ref=bwt`);
         loadScript("sopkit-onedollarstats", "https://assets.onedollarstats.com/stonks.js");
       }
 
       if (enableAds && ads) {
-        loadScript("sopkit-adsense", "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1828915420581549", {
+        loadScript("sopkit-adsense", `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`, {
           crossorigin: "anonymous",
         });
       }

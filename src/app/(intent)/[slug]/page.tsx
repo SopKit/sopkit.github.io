@@ -14,6 +14,7 @@ import {
     seoOpportunities,
     type SeoOpportunity,
 } from "@/data/seo-opportunities";
+import { SITE_URL } from "@/constants/config";
 
 // This route serves exactly two kinds of page:
 //   1. Standalone SEO opportunity pages from src/data/seo-opportunities.ts
@@ -64,7 +65,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const opportunity = getSeoOpportunityBySlug(slug);
 
     if (opportunity?.standalone) {
-        const canonicalUrl = `https://sopkit.space${opportunity.route}`;
+        const canonicalUrl = `${SITE_URL}${opportunity.route}`;
 
         return {
             title: opportunity.title,
@@ -96,7 +97,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const parentTool = getToolById(intent.parentToolId);
     if (!parentTool) return {};
 
-    const canonicalUrl = `https://sopkit.space/${slug}`;
+    const canonicalUrl = `${SITE_URL}/${slug}`;
     const brandedTitle = `${intent.title} | SopKit`;
 
     return {

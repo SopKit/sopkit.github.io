@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const BASE_DIR = path.join(__dirname, "..");
+const SITE_URL = require("../src/constants/site.json").siteUrl;
 const REDIRECTS_DIR = path.join(BASE_DIR, "src", "seo", "redirects");
 const publicRedirectsPath = path.join(BASE_DIR, "public", "_redirects");
 const outDir = path.join(BASE_DIR, "out");
@@ -86,7 +87,7 @@ function generateRedirects() {
 		let htmlCount = 0;
 		for (const [from, to] of map) {
 			const targetPath = to === "/" ? "/" : `${to}/`;
-			const targetUrl = `https://sopkit.space${targetPath}`;
+			const targetUrl = `${SITE_URL}${targetPath}`;
 			const folderPath = path.join(outDir, from);
 			fs.mkdirSync(folderPath, { recursive: true });
 			fs.writeFileSync(path.join(folderPath, "index.html"), buildRedirectHtml(targetUrl));

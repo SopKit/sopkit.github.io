@@ -7,6 +7,7 @@ import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+import { SITE_URL } from "@/constants/config";
 
 // Slim registry handed over by the server page (src/app/embed-tool/page.tsx)
 // so this client module never imports tools.json.
@@ -63,7 +64,7 @@ function EmbedToolContent({ tools }: { tools: EmbedToolRecord[] }) {
 		);
 	}
 
-	const toolUrl = `https://sopkit.space${tool.route.startsWith("/") ? tool.route : "/" + tool.route}`;
+	const toolUrl = `${SITE_URL}${tool.route.startsWith("/") ? tool.route : "/" + tool.route}`;
 
 	return (
 		<div className="min-h-screen bg-background text-foreground flex flex-col justify-between p-4 sm:p-6 select-none font-sans">

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/shared/theme-provider";
-import { SITE_URL, TOOL_COUNT_STRING, GITHUB_REPO_URL } from "@/constants/config";
+import { SITE_URL, TOOL_COUNT_STRING, GITHUB_REPO_URL, ADSENSE_CLIENT_ID } from "@/constants/config";
 import "./globals.css";
 import { Figtree } from "next/font/google";
 import Script from "next/script";
@@ -190,7 +190,7 @@ export default function RootLayout({
 				{/* Robots handled by Next.js metadata API */}
 				<meta
 					name="google-adsense-account"
-					content="ca-pub-1828915420581549"
+					content={ADSENSE_CLIENT_ID}
 				/>
 				<Script id="google-consent-default" strategy="beforeInteractive">
 					{`

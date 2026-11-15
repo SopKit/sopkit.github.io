@@ -7,10 +7,10 @@
  * Strictly zero PII: no file names, text content, or personal identifiers are recorded.
  */
 
-import { SITE_URL } from "@/constants/config";
+import { SITE_URL, SITE_DOMAIN, GA_MEASUREMENT_ID_DEFAULT } from "@/constants/config";
 
 export const GA_MEASUREMENT_ID =
-	process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-HKX99R92SE";
+	process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || GA_MEASUREMENT_ID_DEFAULT;
 
 declare global {
 	interface Window {
@@ -446,7 +446,7 @@ export function trackDownload(
 		file_extension: cleanExt || "unknown",
 		file_name: safeName,
 		size_bracket: sizeBytes !== undefined ? getFileSizeBracket(sizeBytes) : "unknown",
-		link_domain: typeof window !== "undefined" ? window.location.hostname : "sopkit.space",
+		link_domain: typeof window !== "undefined" ? window.location.hostname : SITE_DOMAIN,
 	});
 }
 

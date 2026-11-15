@@ -11,7 +11,7 @@ const toolsJsonPath = path.join(rootDir, 'src', 'constants', 'tools.json');
 const publicDir = path.join(rootDir, 'public');
 
 
-const BASE_URL = 'https://sopkit.space';
+const BASE_URL: string = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'constants', 'site.json'), 'utf8')).siteUrl;
 
 // lastmod must be the last known content change, not the build date:
 // stamping every build's date on unchanged URLs misleads crawlers.

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Package, Terminal, ArrowRight, ExternalLink, Code2, BookOpen, ChevronRight, Cpu } from "lucide-react";
 import BreadcrumbsEnhanced from "@/components/seo/BreadcrumbsEnhanced";
 import { Suspense } from "react";
-import { GITHUB_REPO_URL } from "@/constants/config";
+import { GITHUB_REPO_URL, SITE_URL } from "@/constants/config";
 
 // Package definition database
 const PACKAGES_MAP: Record<string, any> = {
@@ -393,12 +393,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 		title: `${pkg.name} — Premium Developer Package`,
 		description: pkg.description,
 		alternates: {
-			canonical: `https://sopkit.space/packages/${slug}`,
+			canonical: `${SITE_URL}/packages/${slug}`,
 		},
 		openGraph: {
 			title: `${pkg.name} — Reusable TypeScript Utility`,
 			description: pkg.description,
-			url: `https://sopkit.space/packages/${slug}`,
+			url: `${SITE_URL}/packages/${slug}`,
 			images: [{ url: "/og-images/packages.png" }],
 		},
 	};

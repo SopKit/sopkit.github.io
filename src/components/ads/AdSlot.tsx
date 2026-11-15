@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ADSENSE_CLIENT_ID } from "@/constants/config";
 
 interface AdSlotProps {
   slot: string;
@@ -11,8 +12,8 @@ interface AdSlotProps {
   label?: boolean;
 }
 
-// Publisher account (ca-pub-1828915420581549). Hardcoded by request — no env vars.
-const ADSENSE_CLIENT = "ca-pub-1828915420581549";
+// Publisher account from src/constants/site.json.
+const ADSENSE_CLIENT = ADSENSE_CLIENT_ID;
 
 export default function AdSlot({
   slot,

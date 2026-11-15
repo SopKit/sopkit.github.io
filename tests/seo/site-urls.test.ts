@@ -27,9 +27,9 @@ function readSource(relative: string): string {
 describe("Hardcoded site URLs resolve and carry the trailing slash", () => {
 	it("the validator finds no violations, over a non-trivial set", () => {
 		const result = findSiteUrlIssues(rootDir);
-		// Guards against a vacuous pass: the tree carries literal site
-		// URLs, a 16-entry JSON-LD hub map, and 20 registry categories.
-		expect(result.checked).toBeGreaterThanOrEqual(10);
+		// Guards against a vacuous pass. Most site URLs now come from
+		// SITE_URL (src/constants/site.json), so only a few literals remain.
+		expect(result.checked).toBeGreaterThanOrEqual(3);
 		expect(result.hubRoutes).toBeGreaterThanOrEqual(10);
 		expect(result.categories).toBeGreaterThanOrEqual(10);
 		expect(result.violations).toEqual([]);

@@ -1,0 +1,20 @@
+{
+  "$comment": "Single source of truth for site identity and third-party IDs. Imported by src/constants/config.ts and read directly by scripts/*.mjs. Change a value here and every page, script and generated file follows.",
+  "siteName": "SopKit",
+  "siteUrl": "https://sopkit.space",
+  "domain": "sopkit.space",
+  "tagline": "Free browser-based tools for PDFs, images, text and code",
+  "contactEmail": "shaswatraj3@gmail.com",
+  "ownerName": "SopKit",
+  "githubOrgUrl": "https://github.com/SopKit",
+  "githubRepoUrl": "https://github.com/SopKit/sopkit.github.io",
+  "social": {
+    "x": "https://x.com/sopkit"
+  },
+  "themeColor": "#2563eb",
+  "adsenseClientId": "ca-pub-1828915420581549",
+  "gaMeasurementId": "G-HKX99R92SE",
+  "clarityProjectId": "uh6y61lx9p",
+  "indexNowKey": "ddc248a1620c45638eca52bca376f0cd",
+  "backendUrl": "https://sopkit-backend.shraj.workers.dev"
+}
