@@ -15,7 +15,12 @@ import { neutralTheme } from "@astryxdesign/theme-neutral/built";
  */
 function AstryxTheme({ children }: { children: React.ReactNode }) {
 	const { resolvedTheme } = useTheme();
-	const mode = resolvedTheme === "dark" ? "dark" : resolvedTheme === "light" ? "light" : "system";
+	// next-themes knows the stored theme on the client's first render but not
+	// on the server; render "system" until mounted so hydration matches. The
+	// pre-hydration script has already set data-theme on <html>, so no flash.
+	const [mounted, setMounted] = React.useState(false);
+	React.useEffect(() => setMounted(true), []);
+	const mode = !mounted ? "system" : resolvedTheme === "dark" ? "dark" : resolvedTheme === "light" ? "light" : "system";
 	return (
 		<Theme theme={neutralTheme} mode={mode}>
 			<LinkProvider component={Link}>{children}</LinkProvider>

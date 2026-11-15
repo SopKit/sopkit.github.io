@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { SITE_URL } from "@/constants/config";
 
 interface VisitorBadgeProps {
   /** Path to track (e.g. "/love-calculator" or full URL). If omitted or "global", tracks root domain. */
@@ -30,13 +31,13 @@ export function VisitorBadge({
   const [hasError, setHasError] = React.useState(false);
 
   // Normalize target URL with trailing slash
-  let targetUrl = "https://sopkit.space/";
+  let targetUrl = `${SITE_URL}/`;
   if (path && path !== "/" && path !== "global") {
     if (path.startsWith("http://") || path.startsWith("https://")) {
       targetUrl = path.endsWith("/") ? path : `${path}/`;
     } else {
       const cleanPath = path.replace(/^\/+/, "").replace(/\/+$/, "");
-      targetUrl = `https://sopkit.space/${cleanPath}/`;
+      targetUrl = `${SITE_URL}/${cleanPath}/`;
     }
   }
 
