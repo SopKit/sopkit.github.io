@@ -32,6 +32,9 @@ export const monetizationRules = {
 		"encryption",
 	],
 	noAdsOnRiskyPages: true,
+	// Exact slugs that match a risky pattern but generate output locally from
+	// crypto.getRandomValues without taking a secret as input.
+	indexableAdFreeSlugs: ["password-generator"] as string[],
 };
 
 export type MonetizationDecision = {
@@ -71,7 +74,10 @@ export function getMonetizationDecision({
 		return {
 			safety,
 			adsAllowed: false,
-			indexable: false,
+			// A credential-adjacent tool that only generates values locally
+			// (no key, token or password is typed in or sent anywhere) stays
+			// ad-free but may be indexed; see SEO-UNSPAM-DECISIONS.md, phase 3.
+			indexable: !overrideSafety && monetizationRules.indexableAdFreeSlugs.includes(normalizedSlug),
 			affiliateAllowed: false,
 			serviceCTA: false,
 			reason: "Ads and indexing disabled on downloader, copyright-sensitive, deceptive, or account-risk pages.",

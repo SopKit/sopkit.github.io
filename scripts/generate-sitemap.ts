@@ -108,6 +108,7 @@ const staticPages = [
   { path: '/tool-guides', priority: '0.70', changefreq: 'weekly' },
   { path: '/about', priority: '0.70', changefreq: 'monthly' },
   { path: '/editorial-policy', priority: '0.65', changefreq: 'monthly' },
+  { path: '/how-we-test-tools', priority: '0.65', changefreq: 'monthly' },
   { path: '/contact', priority: '0.70', changefreq: 'monthly' },
   { path: '/privacy', priority: '0.70', changefreq: 'monthly' },
   { path: '/terms', priority: '0.70', changefreq: 'monthly' },
@@ -206,7 +207,7 @@ for (let page = 2; page <= blogArchivePages; page++) {
   registerUrl(`/blog/page/${page}`, '0.75', 'daily');
 }
 for (const article of blogs) {
-  registerUrl(`/blog/${article.slug}`, '0.70', 'monthly', article.date);
+  registerUrl(`/blog/${article.slug}`, '0.70', 'monthly', article.dateModified ?? article.date);
 }
 
 // 4. Add SEO opportunity pages

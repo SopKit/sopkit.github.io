@@ -2,7 +2,10 @@ export interface BlogArticle {
 	slug: string;
 	title: string;
 	description: string;
+	// First publication date, taken from the commit that added the post.
 	date: string;
+	// Last substantive edit, taken from git history; defaults to `date`.
+	dateModified?: string;
 	featuredToolRoutes?: string[];
 	readTimeMinutes?: number;
 	intro?: string;
@@ -22,7 +25,8 @@ export const blogs: BlogArticle[] = [
 		slug: "how-to-master-ai-image-generation-2026-guide",
 		title: "How to Master AI Image Generation: A Guide for Creators",
 		description: "Master the art of AI image generation with this guide. Learn prompt engineering, style mixing, and how to use free online generators without signup.",
-		date: "2026-05-09",
+		date: "2026-06-04",
+		dateModified: "2026-11-12",
 		readTimeMinutes: 12,
 		featuredToolRoutes: ["/ai-image-generator"],
 		intro: "AI image generation has evolved from a novelty to a critical tool for digital creators. In 2026, the barrier to entry has vanished, allowing anyone to generate studio-quality visuals using just text prompts. This guide explores the modern workflows that professional designers and hobbyists use to create stunning art without complex software.",
@@ -58,7 +62,8 @@ export const blogs: BlogArticle[] = [
 		slug: "2026-seo-audit-checklist-dominate-search",
 		title: "SEO Audit Checklist: How to Dominate Search Results",
 		description: "A comprehensive SEO audit checklist. Learn how to find and fix technical issues, optimize content, and outrank your competitors for free.",
-		date: "2026-05-09",
+		date: "2026-06-04",
+		dateModified: "2026-11-12",
 		readTimeMinutes: 18,
 		featuredToolRoutes: ["/seotoolkit"],
 		intro: "SEO in 2026 is no longer about keyword stuffing; it's about technical precision and user intent. Search engines now prioritize page speed, mobile experience, and content depth over simple backlinks. This checklist provides a step-by-step roadmap to auditing your site and identifying growth opportunities.",
@@ -94,7 +99,8 @@ export const blogs: BlogArticle[] = [
 		slug: "maximizing-pdf-productivity-top-workflows-2026",
 		title: "Maximizing PDF Productivity: Top Workflows for Professionals",
 		description: "Unlock the full potential of your PDF documents with these professional workflows. Learn how to merge, split, and convert PDFs without expensive software.",
-		date: "2026-05-09",
+		date: "2026-06-04",
+		dateModified: "2026-07-03",
 		readTimeMinutes: 11,
 		featuredToolRoutes: ["/pdf-editor"],
 		intro: "PDFs are the universal language of business, yet most people struggle to edit or manage them without expensive subscriptions. In 2026, browser-based utilities have made high-level PDF manipulation accessible to everyone. This guide shares the productivity hacks that professionals use to stay organized and efficient.",
@@ -130,7 +136,8 @@ export const blogs: BlogArticle[] = [
 		slug: "how-to-use-ai-voice-generators-professional-voiceovers",
 		title: "How to Use AI Voice Generators for Professional Voiceovers",
 		description: "Create studio-quality voiceovers with AI voice generators. Learn tips for natural-sounding speech, accent selection, and creative applications.",
-		date: "2026-05-09",
+		date: "2026-06-04",
+		dateModified: "2026-11-12",
 		readTimeMinutes: 9,
 		featuredToolRoutes: ["/ai-voice-generator"],
 		intro: "Hiring professional voice talent used to be a major expense for small creators. Today, AI voice synthesis has reached a point where it can handle complex scripts with natural intonation and emotion. This guide shows you how to leverage these tools for your videos, ads, and presentations.",
@@ -166,7 +173,8 @@ export const blogs: BlogArticle[] = [
 		slug: "standardizing-engineering-workflows-precision-unit-converters",
 		title: "Engineering Unit Converters Guide",
 		description: "Ensure accuracy in your engineering and scientific projects with precision unit conversion. A guide on standardizing units across global teams in 2026.",
-		date: "2026-05-09",
+		date: "2026-06-04",
+		dateModified: "2026-10-26",
 		readTimeMinutes: 16,
 		featuredToolRoutes: ["/length-converter"],
 		intro: "In engineering, a small conversion error can lead to catastrophic failures. As teams become more global, the need for standardized, precise unit conversion tools has never been greater. This guide explores the workflows that professional engineers use to maintain accuracy across different measurement systems.",
@@ -202,7 +210,8 @@ export const blogs: BlogArticle[] = [
 		slug: "youtube-channel-growth-tag-title-generators-rank-1",
 		title: "YouTube SEO: Tags & Title Generators",
 		description: "Boost YouTube views and rankings with better metadata. Learn how titles and tags work together so the algorithm shows your video to the right people.",
-		date: "2026-05-09",
+		date: "2026-06-04",
+		dateModified: "2026-11-12",
 		readTimeMinutes: 13,
 		featuredToolRoutes: ["/youtube-title-generator"],
 		intro: "YouTube is the world's second-largest search engine, and its algorithm thrives on metadata. While great content is king, your titles and tags are the 'map' that tells the algorithm who should see your video. This guide shares the secret sauce of YouTube SEO used by the top 1% of creators.",
@@ -239,9 +248,10 @@ export const blogs: BlogArticle[] = [
   "title": "SSC MTS Photo & Signature Size Requirements",
   "description": "Official guide to SSC MTS online form photo size, signature dimensions, file size in KB, and how to resize them.",
   "date": "2026-07-12",
+  "dateModified": "2026-11-12",
   "readTimeMinutes": 5,
   "featuredToolRoutes": [
-    "/ssc-mts-photo-resizer"
+    "/ssc-photo-resizer"
   ],
   "intro": "Submitting the correct photo and signature size is critical for your SSC MTS 2026 online application. This guide outlines the exact measurements, file sizes in KB, and formatting rules to prevent form rejection.",
   "sections": [
@@ -254,7 +264,7 @@ export const blogs: BlogArticle[] = [
         "Avoid Rejections: Wear no caps, spectacles, or goggles. Both ears must be clearly visible."
       ],
       "toolRoutes": [
-        "/ssc-mts-photo-resizer"
+        "/ssc-photo-resizer"
       ]
     },
     {
@@ -288,6 +298,7 @@ export const blogs: BlogArticle[] = [
   "title": "RRB Group D Photo & Signature Guide",
   "description": "Learn the official RRB Group D Railway Recruitment application form photo size, signature KB specifications, and how to format them.",
   "date": "2026-07-12",
+  "dateModified": "2026-11-12",
   "readTimeMinutes": 4,
   "featuredToolRoutes": [
     "/rrb-group-d-photo-resizer"
@@ -324,9 +335,10 @@ export const blogs: BlogArticle[] = [
   slug: "how-to-resize-photo-for-ssc-exam",
   title: "How to Resize Photo for SSC Exam Form",
   description: "SSC form photo rejected? Here are the sizes SSC usually asks for, why uploads fail, and how to resize your photo and signature to fit in minutes.",
-  date: "2026-08-26",
+  date: "2026-09-09",
+  dateModified: "2026-09-18",
   readTimeMinutes: 7,
-  featuredToolRoutes: ["/ssc-photo-resizer", "/ssc-photo-signature-resizer", "/image-compressor"],
+  featuredToolRoutes: ["/ssc-photo-resizer", "/image-compressor"],
   intro: "Every year, thousands of SSC applications bounce back at the last minute because of one small file: the photograph. Either it weighs too many kilobytes, it is in the wrong format, or the scan is too blurry to pass verification. This guide walks through what SSC forms typically ask for, why uploads get rejected, and how to fix your photo and signature in a few minutes without installing anything.",
   sections: [
     {
@@ -360,7 +372,7 @@ export const blogs: BlogArticle[] = [
         "Signatures trip up even more applicants than photos, mostly because the limit is much tighter — recent SSC cycles have commonly asked for a signature file between 10 and 20 KB. Write your signature in black ink on plain white paper, photograph or scan it, then trim the empty margins around it before uploading.",
         "The SSC Photo & Signature Resizer handles both files in one place, and if you are fighting a strict 10 KB cap, the Signature Resizer Under 20KB brings ink-on-white scans down without turning them illegible."
       ],
-      toolRoutes: ["/ssc-photo-signature-resizer", "/signature-resizer-under-20kb"]
+      toolRoutes: ["/ssc-photo-resizer", "/signature-resizer-under-20kb"]
     }
   ],
   faqs: [
@@ -386,7 +398,8 @@ export const blogs: BlogArticle[] = [
   slug: "upsc-photo-signature-size-guide",
   title: "UPSC Photo & Signature Resize Guide",
   description: "UPSC photo and signature size explained: the KB limits commonly seen in notifications, scan tips that avoid blur, and a fast way to resize both files.",
-  date: "2026-08-26",
+  date: "2026-09-09",
+  dateModified: "2026-11-12",
   readTimeMinutes: 8,
   featuredToolRoutes: ["/upsc-photo-resizer", "/upsc-photo-resizer-350x350"],
   intro: "The UPSC application form is unforgiving by design — and the photo and signature upload stage is where otherwise careful candidates lose hours. Between pixel dimensions, kilobyte windows and the white-paper rule for signatures, there is a lot to get right in one sitting. Here is what UPSC applications typically expect, plus the quickest way to prepare both files correctly.",
@@ -446,7 +459,8 @@ export const blogs: BlogArticle[] = [
   slug: "passport-photo-size-guide-countries",
   title: "Passport Photo Size Guide by Country",
   description: "Passport photo sizes for India, the US, and the UK side by side — millimetres, pixel counts, digital upload limits, and how to get it right at home.",
-  date: "2026-08-26",
+  date: "2026-09-09",
+  dateModified: "2026-11-11",
   readTimeMinutes: 8,
   featuredToolRoutes: ["/passport-photo-maker", "/image-resizer", "/image-compressor"],
   intro: "Passport photo rules look similar everywhere until you actually apply — then the millimetres stop matching. India wants 35 x 45 mm, the United States insists on 2 x 2 inches, the UK runs everything through a digital checker, and online visa portals add file-size caps on top of it all. This guide lines the main standards up side by side and shows how to produce a compliant photo at home with just a phone.",
@@ -524,6 +538,7 @@ export const blogs: BlogArticle[] = [
   "title": "How to Compress a PDF Below 1MB Without Losing Readability",
   "description": "Learn how to compress a PDF under 1MB for email, forms, portals, and uploads while keeping text and important images readable.",
   "date": "2026-09-20",
+  "dateModified": "2026-09-20",
   "readTimeMinutes": 7,
   "featuredToolRoutes": ["/pdf-compressor"],
   "intro": "Large PDF files are common when an application form, email attachment, learning portal, or document system sets a strict upload limit. A PDF compressor can reduce file size quickly, but the document still needs to be readable.",
@@ -563,6 +578,7 @@ export const blogs: BlogArticle[] = [
   "title": "How to Format and Clean JSON Online: A Developer Guide",
   "description": "Fix unreadable JSON, find structural errors, and format API responses for debugging, documentation, and development workflows.",
   "date": "2026-09-20",
+  "dateModified": "2026-09-20",
   "readTimeMinutes": 8,
   "featuredToolRoutes": ["/json-formatter"],
   "intro": "JSON is easy to exchange between applications and surprisingly hard to read when it arrives as one long line. A JSON formatter turns compact API responses and configuration files into structured, readable data.",
@@ -601,6 +617,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How to Compress a PDF Under 100KB for Online Forms",
 	  "description": "A practical guide to reducing a PDF below 100KB for application portals without destroying small text, signatures, or scanned details.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 9,
 	  "featuredToolRoutes": [
 	    "/pdf-compressor",
@@ -670,6 +687,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How to Merge Scanned Documents Into One PDF",
 	  "description": "Turn separate scanned pages and attachments into one organized PDF with the correct order, orientation, and file size.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 8,
 	  "featuredToolRoutes": [
 	    "/pdf-merger",
@@ -741,6 +759,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How to Convert Images to PDF for Forms and Submissions",
 	  "description": "Convert JPG, PNG, and WebP images into a clean PDF for applications, assignments, receipts, portfolios, and document uploads.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 8,
 	  "featuredToolRoutes": [
 	    "/image-to-pdf",
@@ -810,6 +829,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How to Convert PDF Pages to JPG or PNG Images",
 	  "description": "Learn when to convert PDF pages into JPG or PNG files, how resolution affects readability, and how to prepare pages for web or social sharing.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-11-12",
 	  "readTimeMinutes": 8,
 	  "featuredToolRoutes": [
 	    "/pdf-to-jpg-converter",
@@ -879,6 +899,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How to Split a PDF by Pages and Page Ranges",
 	  "description": "Learn how to extract selected pages, separate chapters, and create smaller PDF files from a larger document.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 8,
 	  "featuredToolRoutes": [
 	    "/pdf-splitter",
@@ -949,6 +970,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How to Compress an Image to 50KB or 100KB",
 	  "description": "A step-by-step workflow for getting JPG, PNG, or WebP images into tight 50KB and 100KB file-size limits for online forms.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-11-12",
 	  "readTimeMinutes": 9,
 	  "featuredToolRoutes": [
 	    "/compress-image-to-100kb",
@@ -1018,6 +1040,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How to Resize an Image in CM, MM, and Inches",
 	  "description": "Understand pixels, DPI, centimetres, millimetres, and inches when resizing images for printing, forms, and document applications.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-11-11",
 	  "readTimeMinutes": 9,
 	  "featuredToolRoutes": [
 	    "/resize-image-in-cm"
@@ -1083,6 +1106,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "WEBP to JPG: When and Why Should You Convert?",
 	  "description": "Learn when converting WebP images to JPG makes sense, what changes during conversion, and how to avoid unnecessary quality loss.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 8,
 	  "featuredToolRoutes": [
 	    "/webp-to-jpg",
@@ -1152,6 +1176,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "JPG to PNG: When You Need Transparent or Lossless Graphics",
 	  "description": "Understand when converting JPG to PNG helps, what transparency actually requires, and why conversion cannot recover lost image detail.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 8,
 	  "featuredToolRoutes": [
 	    "/jpg-to-png"
@@ -1214,6 +1239,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How to Create Favicon Files for a Modern Website",
 	  "description": "A practical favicon guide covering source artwork, common sizes, browser tabs, manifests, and how to prepare a complete icon set.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 9,
 	  "featuredToolRoutes": [
 	    "/favicon-generator-pro"
@@ -1279,6 +1305,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "EXIF Metadata Explained: What Photos Can Reveal",
 	  "description": "Understand photo EXIF data, location metadata, camera information, and practical steps for cleaning images before public sharing.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 9,
 	  "featuredToolRoutes": [
 	    "/remove-image-metadata"
@@ -1341,6 +1368,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "JSON Formatter vs JSON Minifier: What Is the Difference?",
 	  "description": "Learn when to pretty-print JSON for debugging and when to minify it for compact storage or network transfer.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 8,
 	  "featuredToolRoutes": [
 	    "/json-formatter"
@@ -1406,6 +1434,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How to Debug an Invalid JSON API Response",
 	  "description": "A practical debugging workflow for missing commas, broken brackets, invalid strings, unexpected HTML, and malformed API payloads.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 10,
 	  "featuredToolRoutes": [
 	    "/json-formatter"
@@ -1471,6 +1500,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "XML Formatter and Beautifier: A Developer Workflow",
 	  "description": "Learn how to format, inspect, and troubleshoot XML documents, feeds, configurations, and API payloads.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 9,
 	  "featuredToolRoutes": [
 	    "/xml-formatter"
@@ -1536,6 +1566,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "URL Encoding and Decoding Explained With Real Examples",
 	  "description": "Understand percent-encoding, query strings, spaces, reserved characters, and when developers should encode URL parameters.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 9,
 	  "featuredToolRoutes": [
 	    "/url-encoder-decoder"
@@ -1604,6 +1635,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "Base64 Encoding and Decoding: A Developer Guide",
 	  "description": "Learn what Base64 is, where it is useful, why it increases data size, and how to handle text and binary data safely.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-10-25",
 	  "readTimeMinutes": 9,
 	  "featuredToolRoutes": [
 	    "/base64-tool"
@@ -1669,6 +1701,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "SHA-256 Hashes Explained: File Integrity and Checksums",
 	  "description": "Understand SHA-256 hashes, checksums, integrity verification, and how developers compare files without storing the original data.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 9,
 	  "featuredToolRoutes": [
 	    "/sha256-hash-generator"
@@ -1734,6 +1767,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "SEO Titles and Meta Descriptions That Match Intent",
 	  "description": "A practical guide to clearer page titles, useful meta descriptions, keyword intent, and consistent snippets for websites and landing pages.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-11-12",
 	  "readTimeMinutes": 10,
 	  "featuredToolRoutes": [
 	    "/seo-title-meta-description-generator"
@@ -1799,6 +1833,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "Open Graph Images: How Social Link Previews Work",
 	  "description": "Learn how Open Graph metadata controls social previews, why image dimensions matter, and how to create clearer shared links.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 9,
 	  "featuredToolRoutes": [
 	    "/open-graph-generator"
@@ -1864,6 +1899,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "Robots.txt and XML Sitemaps: A Practical SEO Guide",
 	  "description": "Understand how robots.txt and XML sitemaps differ, what each file is for, and how to avoid common crawling mistakes.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-11-12",
 	  "readTimeMinutes": 10,
 	  "featuredToolRoutes": [
 	    "/meta-tag-generator"
@@ -1926,6 +1962,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How to Optimize Images for Website Speed",
 	  "description": "A practical image-performance workflow covering dimensions, compression, formats, responsive images, and sensible delivery choices.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 10,
 	  "featuredToolRoutes": [
 	    "/image-compressor",
@@ -1995,6 +2032,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How to Convert Markdown to PDF for Notes and Documentation",
 	  "description": "Create clean PDFs from Markdown for technical notes, project documentation, study guides, and printable reference sheets.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 9,
 	  "featuredToolRoutes": [
 	    "/markdown-to-pdf",
@@ -2065,6 +2103,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How to Remove Duplicate Lines From Text and Data",
 	  "description": "Clean lists, exports, tags, email addresses, and copied datasets by removing duplicate lines while preserving useful ordering.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 8,
 	  "featuredToolRoutes": [
 	    "/remove-duplicate-lines"
@@ -2130,6 +2169,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How ATS Resume Scoring and Keyword Matching Works",
 	  "description": "Understand ATS parsing, keywords, headings, formatting, and practical resume checks before submitting an application.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 10,
 	  "featuredToolRoutes": [
 	    "/resume-ats-score-checker"
@@ -2198,6 +2238,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "A Better PDF Workflow for Student Assignments and Projects",
 	  "description": "Turn notes, screenshots, scans, and project files into organized PDFs without losing readability or missing required pages.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 10,
 	  "featuredToolRoutes": [
 	    "/image-to-pdf",
@@ -2268,6 +2309,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How to Prepare Documents for Online Applications",
 	  "description": "A practical checklist for photos, signatures, PDFs, filenames, file sizes, and final verification before submitting digital forms.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-11-12",
 	  "readTimeMinutes": 10,
 	  "featuredToolRoutes": [
 	    "/image-compressor",
@@ -2336,6 +2378,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "Privacy-First Online File Workflows: What to Check",
 	  "description": "Learn how to evaluate browser tools for sensitive files, what local processing means, and which privacy questions to ask before uploading data.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 10,
 	  "featuredToolRoutes": [
 	    "/remove-image-metadata",
@@ -2401,140 +2444,221 @@ export const blogs: BlogArticle[] = [
 	},
 	{
 	  "slug": "reduce-pdf-file-size-for-email",
-	  "title": "How to Reduce PDF File Size for Email Attachments",
-	  "description": "Learn how to make large PDFs small enough for email attachments without making text, scans, or signatures unreadable.",
+	  "title": "How to Compress a PDF for Email Without Losing Quality",
+	  "description": "Why PDFs grow too big for email, how attachment limits really work, and how to shrink scans and image-heavy files while keeping every page readable.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-11-15",
 	  "readTimeMinutes": 8,
 	  "featuredToolRoutes": [
 	    "/pdf-compressor",
-	    "/pdf-splitter"
+	    "/pdf-splitter",
+	    "/remove-pages-from-pdf"
 	  ],
-	  "intro": "Email is one of the simplest reasons to compress a PDF. A report that is perfectly reasonable on your computer can exceed an attachment limit after a few scanned pages and photographs are added. The goal is to reduce the file enough for reliable delivery while keeping the information the recipient actually needs.",
+	  "intro": "A PDF that opens instantly on your laptop can still bounce back from an email server. The fix is rarely 'compress everything as hard as possible'. It is working out why the file is heavy, choosing the right reduction for that cause, and checking the result before you press send. This guide walks through that process with real numbers, and is candid about what browser-based compression can and cannot do.",
 	  "sections": [
 	    {
-	      "heading": "Find Out What Makes the PDF Large",
+	      "heading": "Know the limit you are aiming for",
 	      "paragraphs": [
-	        "If the document is mostly typed text, the large size may come from embedded images, scans, or design exports. If the document is primarily scanned pages, the image resolution is usually the first thing to investigate.",
-	        "Do not assume that deleting a few pages is the only answer. A single photograph can contain more data than many text-heavy pages combined."
+	        "Gmail and Yahoo Mail accept up to 25 MB of attachments per message, and Outlook.com allows 20 MB. Gmail offers to turn anything larger into a Google Drive link instead of attaching it. Company mail servers set their own caps, and some are well below those consumer figures, so if you are writing to a business, a university or a government office, assume a smaller limit unless you know otherwise.",
+	        "There is also a hidden overhead. Email carries attachments as base64 text, which makes them roughly a third larger in transit than they are on disk. A 19 MB PDF can therefore arrive as a message of about 25 MB. In practice, aim for a file comfortably under the stated limit: 15 MB for a 20 to 25 MB cap, and under 7 MB if you suspect a 10 MB corporate limit.",
+	        "If the recipient will open the file on a phone over mobile data, smaller is kinder even when the limit allows more. A 2 MB report downloads in seconds; a 20 MB one may not finish on a weak connection."
+	      ]
+	    },
+	    {
+	      "heading": "Find out what is making the file large",
+	      "paragraphs": [
+	        "Text is cheap inside a PDF. Letters are stored as references to an embedded font, so a 40-page report typed in a word processor is often only a few hundred kilobytes. Pictures are expensive. A full A4 page scanned in colour at 300 DPI is 2480 x 3508 pixels, almost 8.7 million pixels per page, and even after JPEG compression a page like that can weigh a megabyte or more.",
+	        "So before compressing, open the PDF and look. If most pages are scans or photographs, image data is the problem and re-encoding those images will help a lot. If the pages are typed text with a few small logos, the file is probably not large because of its pages at all; it may contain embedded attachments, many fonts, or one enormous image on a cover page.",
+	        "A quick test is to check the file size per page. Divide the total size by the page count. Anything above about 300 KB per page usually means images are doing the damage."
+	      ]
+	    },
+	    {
+	      "heading": "How the SopKit PDF Compressor shrinks a file",
+	      "paragraphs": [
+	        "The compressor works by redrawing each page. PDF.js renders the page onto a canvas, the canvas is saved as a JPEG at the quality you choose, and pdf-lib assembles those JPEGs into a new PDF. Everything happens in your browser tab; the document is not uploaded. The PDF.js library itself is downloaded from a public CDN the first time you run it.",
+	        "Low (High Quality): JPEG quality 85% with the page rendered at 100% of its size in points, which for an A4 page means an image 595 x 842 pixels, about 72 pixels per inch.",
+	        "Recommended: JPEG quality 70% at 75% scale, so an A4 page becomes an image of roughly 446 x 631 pixels.",
+	        "Extreme (Lower Quality): JPEG quality 40% at 50% scale, about 298 x 421 pixels for an A4 page.",
+	        "Custom Settings: two sliders, one for JPEG quality from 10% to 100% and one for resolution from 20% to 100%.",
+	        "Those pixel figures explain both the strength and the limit of this method. A scanned page that was 2480 pixels wide becomes 595 pixels wide or less, which removes most of its weight. But 72 pixels per inch is screen resolution, not print resolution. The output is designed to be read on a screen, and very small print such as footnotes or the fine text on a stamp can soften, especially at 75% and 50% scale."
 	      ],
 	      "toolRoutes": [
 	        "/pdf-compressor"
 	      ]
 	    },
 	    {
-	      "heading": "Compress the Final Document, Not Random Drafts",
+	      "heading": "A step-by-step workflow that protects quality",
 	      "paragraphs": [
-	        "Finish the PDF structure first. Merge the required pages, remove unnecessary attachments, and make the document final before compression. That gives you one known file to optimize.",
-	        "Open the compressed copy after export and check the pages that contain the smallest text or most detailed graphics. If those pages remain useful, the quality setting is probably appropriate for email sharing."
+	        "Step 1: finish the document first. Merge the pages you need, put them in order and delete blank or duplicate scans. Compressing a draft and then editing it again wastes effort and can recompress already-compressed images.",
+	        "Step 2: remove what the recipient does not need. Cutting a 30-page bundle down to the 8 pages that were requested is the only reduction that loses nothing. The Remove Pages tool or the PDF Splitter does this without re-encoding the remaining pages.",
+	        "Step 3: run the compressor with Low (High Quality) first. For a pile of phone-camera scans this alone often brings the file well under an email limit, while keeping the most detail.",
+	        "Step 4: only if the result is still too large, try Recommended, and then Extreme. Read the New Size figure each time; the tool shows the percentage saved, or 'Already Optimized' if the new file is not smaller.",
+	        "Step 5: open the compressed copy and zoom to 200% on the hardest page: the one with the smallest text, a signature, a table of figures or a photo ID. If you can read it comfortably, so can the recipient."
 	      ],
 	      "toolRoutes": [
+	        "/remove-pages-from-pdf",
+	        "/pdf-splitter",
 	        "/pdf-compressor"
 	      ]
 	    },
 	    {
-	      "heading": "Split When the Recipient Does Not Need Everything",
+	      "heading": "What you give up when pages become images",
 	      "paragraphs": [
-	        "Sometimes compression is not the right answer because the recipient only needs one section. Splitting a large report into smaller documents can make delivery clearer and reduce unnecessary data transfer.",
-	        "Use descriptive filenames such as report-main.pdf and report-appendix.pdf so the recipient can understand the attachment contents before opening them."
+	        "Because every page is replaced by a picture of itself, the compressed file loses its text layer. You cannot select, search or copy the words, and screen readers cannot read them. Clickable links, bookmarks, fillable form fields and comments are also dropped.",
+	        "That trade-off is fine for a scanned marksheet, a signed form or a set of receipts, which were images to begin with. It is a poor fit for a contract the recipient needs to search, a form they must fill in, or an accessible document. For those, keep the original and reduce size by removing pages or splitting the file instead.",
+	        "Text-heavy PDFs can even grow when rasterised, because a page of font instructions is smaller than a picture of the same page. If the compressor reports 'Already Optimized', believe it and send the original."
+	      ]
+	    },
+	    {
+	      "heading": "When to split or link instead of compressing",
+	      "paragraphs": [
+	        "If the document is long and every page matters, splitting it into two or three attachments sent in separate emails keeps full quality. Give the parts clear names such as application-part1-of-2.pdf so the recipient knows nothing is missing.",
+	        "For very large files, such as a portfolio of high-resolution artwork or an architectural drawing set, email is the wrong channel. Upload the original to a cloud drive you control, share a view-only link, and use email for the message. The recipient gets full print quality and you avoid both limits and repeated compression."
 	      ],
 	      "toolRoutes": [
 	        "/pdf-splitter"
 	      ]
 	    },
 	    {
-	      "heading": "Keep the Original for Future Work",
+	      "heading": "A worked example",
 	      "paragraphs": [
-	        "Email copies are delivery derivatives. Keep your original high-quality document separately so you can print it, update it, or create a different version later.",
-	        "If the recipient needs an archival-quality copy instead of an email-friendly copy, send a link to the original file through an appropriate document-sharing system rather than aggressively compressing the only source."
+	        "Suppose you need to email a 14-page scanned application bundle, 31 MB in total, to an office whose limit you do not know. That is over 2 MB per page, which points straight at scan resolution.",
+	        "First remove the two blank backs of single-sided pages, leaving 12 pages. Then run the compressor at Low (High Quality). Each page is now a JPEG roughly 595 pixels wide instead of a 2480-pixel scan, so the size falls dramatically; the exact figure depends on how much detail and colour the scans contain. If the result is under about 7 MB, stop there, check the signature page at 200% zoom and send it. If it is still too large, repeat with Recommended.",
+	        "Keep the 31 MB original. If the office later asks for a print-quality copy, you can send it through a shared link without having lost anything."
 	      ]
 	    }
 	  ],
 	  "faqs": [
 	    {
-	      "question": "What is the best way to make a PDF smaller for email?",
-	      "answer": "Finish the document, remove pages the recipient does not need, and compress the final PDF with a balanced setting. Inspect the output before sending."
+	      "question": "What size should a PDF be for email?",
+	      "answer": "Stay comfortably below the provider's attachment limit because encoding adds about a third in transit. For Gmail's 25 MB or Outlook.com's 20 MB, aim for 15 MB or less; for unknown business servers, under 7 MB is safer."
 	    },
 	    {
-	      "question": "Should I split a PDF instead of compressing it?",
-	      "answer": "If the recipient only needs certain sections, splitting can be clearer and more efficient than compressing a large document they do not need."
+	      "question": "Will compressing a PDF make the text blurry?",
+	      "answer": "With this compressor each page becomes a JPEG image, so very small text can soften at lower settings. Start with Low (High Quality), and zoom to 200% on the page with the smallest print before sending."
 	    },
 	    {
-	      "question": "Why does a scan make my PDF huge?",
-	      "answer": "Scanned pages are images, and high-resolution images contain much more data than ordinary text. Several scans can quickly increase the file size."
+	      "question": "Can I still search the PDF after compression?",
+	      "answer": "No. The text layer, links and form fields are not kept because every page is redrawn as an image. Keep the original if the recipient needs searchable or fillable pages."
 	    },
 	    {
-	      "question": "Will PDF compression remove selectable text?",
-	      "answer": "A good compression workflow should not necessarily remove text structure, but the exact behaviour depends on how the source PDF was created and which transformations are applied."
+	      "question": "Why did my PDF not get smaller?",
+	      "answer": "Typed documents store text very efficiently, and a picture of a page can be larger than the page itself. If the tool reports Already Optimized, the file is not image-heavy; remove pages or split it instead."
+	    },
+	    {
+	      "question": "Is my document uploaded when I compress it?",
+	      "answer": "No. The PDF is opened and rebuilt inside your browser. Only the PDF.js rendering library is downloaded from a CDN, and none of your document is sent with that request."
 	    }
 	  ]
 	},
 	{
 	  "slug": "image-file-formats-explained-for-beginners",
-	  "title": "JPG, PNG, WEBP and More: Image Formats Explained",
-	  "description": "Understand the practical differences between common image formats and how to choose the right one for web, design, forms, and archives.",
+	  "title": "JPG vs PNG vs WebP: Which Image Format to Use",
+	  "description": "What JPG, PNG and WebP each do well, how transparency and compression differ, which format to pick for websites, forms and print, and how to convert safely.",
 	  "date": "2026-09-20",
-	  "readTimeMinutes": 10,
+	  "dateModified": "2026-11-15",
+	  "readTimeMinutes": 6,
 	  "featuredToolRoutes": [
-	    "/webp-to-jpg",
+	    "/image-converter",
+	    "/image-compressor",
 	    "/jpg-to-png",
-	    "/image-compressor"
+	    "/webp-to-jpg"
 	  ],
-	  "intro": "Image formats are often treated as interchangeable file extensions, but they encode and store images in different ways. Choosing the right format can reduce file size, preserve transparency, or maintain sharp text and graphics. The best format depends on what the image contains and how the file will be used.",
+	  "intro": "JPG, PNG and WebP are not interchangeable file extensions. Each stores pictures in a different way, and choosing the wrong one can make a file five times larger than it needs to be, ruin a transparent logo, or get an upload rejected. This guide explains the practical differences, gives a quick rule for each common job, and shows how to convert between formats without losing more quality than necessary.",
 	  "sections": [
 	    {
-	      "heading": "JPG for Photos",
+	      "heading": "The short answer",
 	      "paragraphs": [
-	        "JPG is widely used for photographs because it can produce relatively compact files. Its lossy compression is often acceptable for natural scenes where small changes in pixel data are not obvious at normal viewing sizes.",
-	        "The downside appears when you repeatedly edit and resave the same JPG or use it for very sharp graphics. Compression artifacts can become more visible around text and high-contrast edges."
-	      ],
-	      "toolRoutes": [
-	        "/image-compressor"
+	        "Photos for forms and email: JPG, because every portal and device accepts it.",
+	        "Photos and graphics for a website: WebP, because it is usually smaller than JPG or PNG at the same visual quality and every current major browser displays it.",
+	        "Logos, icons, screenshots and anything that needs a transparent background or perfectly sharp text: PNG, or lossless WebP if the destination supports it.",
+	        "Master copies you will edit again: keep the original camera file or a PNG, and create JPG or WebP copies from it as needed."
 	      ]
 	    },
 	    {
-	      "heading": "PNG for Transparency and Sharp Graphics",
+	      "heading": "How JPG works, and where it fails",
 	      "paragraphs": [
-	        "PNG uses lossless compression and can store transparency, making it useful for logos, interface elements, screenshots, and illustrations where exact edges matter.",
-	        "The trade-off is size. Large photographic PNGs can be much heavier than their JPG or WebP equivalents, so use PNG when its technical properties actually solve a problem."
+	        "JPG, also written JPEG, uses lossy compression. It divides the image into small blocks and throws away fine detail the eye is unlikely to notice in natural scenes. The quality setting controls how much is discarded: at 90% most photos look unchanged, while at 40% you start seeing blocky patches in skies and smudged edges.",
+	        "That approach suits photographs and suits them well. It fails on sharp, flat graphics. Text, line art and screenshots develop a halo of speckles around every edge because those hard transitions are exactly the detail JPG discards.",
+	        "JPG also has no transparency. When a transparent image is saved as JPG, the transparent areas have to be filled with a colour. The SopKit Image Converter fills them with white so you do not get black boxes behind logos.",
+	        "Every time a JPG is edited and saved again, it is compressed again and loses a little more. Edit from the original, not from a JPG that has already been saved several times."
+	      ]
+	    },
+	    {
+	      "heading": "How PNG works, and why it can be huge",
+	      "paragraphs": [
+	        "PNG is lossless. Every pixel comes back exactly as it was saved, and it supports a full alpha channel, so edges of a logo can fade smoothly into any background. That makes it the right choice for interface graphics, diagrams, screenshots and images you will keep editing.",
+	        "The cost is size on photographs. A photo has millions of slightly different pixel values, which lossless compression cannot shorten much. A phone photo saved as PNG can easily be several times the size of the same photo as a good-quality JPG.",
+	        "Converting a JPG to PNG does not restore anything the JPG already discarded. It only stops further loss, usually while making the file bigger. Do it when you need transparency or a lossless working copy, not to improve quality."
 	      ],
 	      "toolRoutes": [
 	        "/jpg-to-png"
 	      ]
 	    },
 	    {
-	      "heading": "WEBP for Many Modern Web Workflows",
+	      "heading": "Where WebP fits",
 	      "paragraphs": [
-	        "WebP was designed for efficient web delivery and supports both lossy and lossless workflows, plus transparency. It can be a practical format for images that remain inside a modern website stack.",
-	        "You may still need JPG output when another tool or platform expects a traditional JPEG file. That is a compatibility decision, not a statement that one format is universally better."
+	        "WebP, developed by Google, can work in either a lossy or a lossless mode, and supports transparency in both. Google's own published comparisons report lossy WebP files about 25 to 34 percent smaller than JPG at equivalent quality, and lossless WebP about 26 percent smaller than PNG. Real savings vary with the picture, but WebP is rarely larger.",
+	        "Every current version of Chrome, Edge, Firefox and Safari displays WebP, so for a website it is a sensible default. The catch is everywhere else. Many government and job portals, older photo editors and some print services still accept only JPG or PNG. If you receive a WebP image and need to upload it to one of those, convert it to JPG first."
 	      ],
 	      "toolRoutes": [
 	        "/webp-to-jpg"
 	      ]
 	    },
 	    {
-	      "heading": "Choose the Format From the Use Case",
+	      "heading": "How to convert between formats",
 	      "paragraphs": [
-	        "Ask what the file needs to support: photography, transparency, sharp text, tiny web previews, printing, or compatibility with a specific application. Then select the format that best fits those constraints.",
-	        "Keep the original source asset when practical. It is easier to create several derivatives from one high-quality master than to reconstruct a good source from a heavily compressed copy."
+	        "The SopKit Image Converter reads any image your browser can open, draws it onto a canvas and saves it in the format you choose: PNG, JPG or WebP. You can add several files at once and convert them in a batch, and the files are processed on your device rather than uploaded.",
+	        "For JPG and WebP output a quality slider sets the compression, and it starts at 90%. For PNG the slider is disabled, because PNG is lossless and has no quality setting.",
+	        "The converter also lists BMP. Browsers are only required to encode PNG from a canvas, and most can also produce JPG and WebP, but few can write BMP, so a BMP request may come back as a PNG. If you truly need BMP, check the downloaded file's type.",
+	        "Format conversion also removes camera metadata such as GPS location and the camera model, because the new file is rebuilt from pixels. That is usually welcome before sharing a photo publicly."
+	      ],
+	      "toolRoutes": [
+	        "/image-converter"
+	      ]
+	    },
+	    {
+	      "heading": "Converting and compressing to a size limit",
+	      "paragraphs": [
+	        "Choosing the format is often step one of two. If a form says 'JPG under 200 KB', convert to JPG first if needed, then compress. The Image Compressor offers a Target KB Size mode that searches for the highest quality that still fits the limit, and it reports clearly when a target cannot be reached without reducing the image's dimensions.",
+	        "A practical order for website images is: resize to the largest size the page actually displays, convert to WebP, then compress with the quality slider around 75 to 85 percent while watching the preview. Resizing first matters most; a 4000-pixel photo shown in an 800-pixel column wastes far more bytes than any format choice."
+	      ],
+	      "toolRoutes": [
+	        "/image-compressor",
+	        "/image-resizer"
+	      ]
+	    },
+	    {
+	      "heading": "A few common situations",
+	      "paragraphs": [
+	        "A product photo for an online shop listing: WebP if the platform accepts it, otherwise JPG at about 85 percent.",
+	        "A company logo for slides and documents: PNG with a transparent background, kept at a generous size so it stays sharp when scaled.",
+	        "A screenshot for a bug report: PNG, so the text stays crisp.",
+	        "A WhatsApp-forwarded WebP sticker or image that a form will not accept: convert to JPG with the converter.",
+	        "A scanned document page: JPG for email, or combine pages into a PDF for formal submission."
 	      ]
 	    }
 	  ],
 	  "faqs": [
 	    {
-	      "question": "Which image format is best for photos?",
-	      "answer": "JPG is still a practical choice for many photographs, although modern formats such as WebP can also be very efficient. The best choice depends on the target workflow and compatibility needs."
+	      "question": "Is PNG better quality than JPG?",
+	      "answer": "PNG is lossless, so it never adds compression artefacts. For photos, a high-quality JPG usually looks the same at a fraction of the size. For text, logos and screenshots, PNG is clearly better."
 	    },
 	    {
-	      "question": "Which format supports transparency?",
-	      "answer": "PNG and WebP can support transparency. JPG does not support an alpha channel in the same way."
+	      "question": "Should I convert all my website images to WebP?",
+	      "answer": "For images served on a modern website, usually yes, because WebP is typically smaller at the same quality and all current major browsers support it. Keep JPG or PNG copies for places that do not accept WebP."
 	    },
 	    {
-	      "question": "Why is my PNG so large?",
-	      "answer": "PNG is lossless and can be inefficient for detailed photographs. Try a format designed for photographic compression when transparency or lossless pixels are not required."
+	      "question": "Why is my image black behind the logo after converting to JPG?",
+	      "answer": "JPG cannot store transparency, so transparent areas must be filled. The SopKit converter fills them with white. If you need the transparency, save as PNG or WebP instead."
 	    },
 	    {
-	      "question": "Should I convert everything to WebP?",
-	      "answer": "Not automatically. Evaluate compatibility, image content, and your delivery stack. A modern web format is useful when it fits the complete workflow."
+	      "question": "Does converting JPG to PNG improve quality?",
+	      "answer": "No. It preserves the image as it is now, including any JPG artefacts, and usually makes the file larger. Convert only when you need transparency or a lossless working copy."
+	    },
+	    {
+	      "question": "Are my images uploaded when I convert them?",
+	      "answer": "No. Conversion happens on a canvas in your browser and the new files are downloaded directly to your device."
 	    }
 	  ]
 	},
@@ -2543,6 +2667,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "PDF Compression: How to Balance Quality and File Size",
 	  "description": "Learn the trade-offs between PDF quality, scan resolution, image data, readability, and upload limits.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 10,
 	  "featuredToolRoutes": [
 	    "/pdf-compressor"
@@ -2605,6 +2730,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "Secure Document Sharing: A Practical File Checklist",
 	  "description": "A non-technical checklist for preparing PDFs and images before sending sensitive documents online: metadata, size, and page checks.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-11-12",
 	  "readTimeMinutes": 9,
 	  "featuredToolRoutes": [
 	    "/remove-image-metadata",
@@ -2676,6 +2802,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "Online Image Compression for SEO and Web Performance",
 	  "description": "A practical guide to compressing website images while preserving clarity for search, accessibility, and user experience.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-11-12",
 	  "readTimeMinutes": 9,
 	  "featuredToolRoutes": [
 	    "/image-compressor",
@@ -2745,6 +2872,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How to Resize and Compress Images for Email",
 	  "description": "Prepare photos and graphics for email by choosing sensible dimensions, formats, and file sizes without making them blurry.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 8,
 	  "featuredToolRoutes": [
 	    "/image-compressor",
@@ -2814,6 +2942,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "A Practical Developer Workflow for JSON, URLs, and Base64",
 	  "description": "Three common data transformations developers use when debugging APIs, query strings, and text-encoded payloads.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-10-25",
 	  "readTimeMinutes": 10,
 	  "featuredToolRoutes": [
 	    "/json-formatter",
@@ -2884,6 +3013,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "PDF Page Order and Quality Checklist Before Uploading",
 	  "description": "A final PDF review checklist for page order, orientation, readability, filenames, and file size before a deadline.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 8,
 	  "featuredToolRoutes": [
 	    "/pdf-merger",
@@ -2954,6 +3084,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "Best Browser Utilities for Developers' Daily Tasks",
 	  "description": "A practical developer toolbox covering JSON, URLs, Base64, XML, hashes, and common data transformations in the browser.",
 	  "date": "2026-09-20",
+	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 11,
 	  "featuredToolRoutes": [
 	    "/json-formatter",
@@ -3018,6 +3149,555 @@ export const blogs: BlogArticle[] = [
 	    {
 	      "question": "Should I replace scripts with online tools?",
 	      "answer": "No. Use a browser utility for quick manual work and keep repeatable or automated transformations in code or scripts where reproducibility matters."
+	    }
+	  ]
+	},
+	{
+	  "slug": "gst-calculation-explained-with-examples",
+	  "title": "GST Calculation Explained With Examples",
+	  "description": "Add GST to a price, remove it from an inclusive total, split it into CGST, SGST or IGST, and avoid the common invoice mistakes, with worked examples.",
+	  "date": "2026-11-15",
+	  "dateModified": "2026-11-15",
+	  "readTimeMinutes": 7,
+	  "featuredToolRoutes": [
+	    "/gst-calculator",
+	    "/profit-margin-calculator"
+	  ],
+	  "intro": "GST arithmetic is simple once you know which number you are starting from. Most confusion comes from mixing up a price before tax with a price that already includes tax, or from not knowing whether a sale should show CGST and SGST or IGST. This guide works through each case with real figures you can check on a calculator. It explains the arithmetic only; the rate for a specific product or service is set by the official GST notifications for its HSN or SAC code.",
+	  "sections": [
+	    {
+	      "heading": "Adding GST to a price before tax",
+	      "paragraphs": [
+	        "When you know the taxable value, the price before GST, the calculation has two steps. GST amount = taxable value x rate / 100. Invoice total = taxable value + GST amount.",
+	        "Example 1: a service billed at Rs 2,500 at 18% GST. The tax is 2,500 x 18 / 100 = Rs 450, so the total is Rs 2,950.",
+	        "Example 2: goods worth Rs 12,000 taxed at 5%. The tax is Rs 600, and the total is Rs 12,600.",
+	        "This is exactly what the SopKit GST calculator does. Type the exclusive base amount and the rate, and it shows the base, the tax and the total to two decimal places. It opens with Rs 100 at 18%, which reads Base 100.00, Tax 18.00, Total 118.00."
+	      ],
+	      "toolRoutes": [
+	        "/gst-calculator"
+	      ]
+	    },
+	    {
+	      "heading": "Removing GST from an inclusive price",
+	      "paragraphs": [
+	        "Shop receipts and quoted prices often include GST already. To find the taxable value, divide the inclusive price by 1 plus the rate written as a decimal.",
+	        "Formula: taxable value = inclusive price / (1 + rate / 100), and GST = inclusive price - taxable value.",
+	        "Example 3: a receipt for Rs 1,180 at 18%. The taxable value is 1,180 / 1.18 = Rs 1,000, and the GST inside it is Rs 180.",
+	        "Example 4: a Rs 5,900 laptop bag at 18% has a taxable value of Rs 5,000 and GST of Rs 900. A Rs 1,050 item at 5% has a taxable value of Rs 1,000 and GST of Rs 50.",
+	        "The calculator works forward only, so for inclusive prices do the division first and then type the taxable value in to confirm the split."
+	      ]
+	    },
+	    {
+	      "heading": "The most common mistake",
+	      "paragraphs": [
+	        "The error that appears most often is taking 18% of an inclusive price. On a Rs 1,180 receipt, 1,180 x 0.18 = Rs 212.40, which overstates the tax by Rs 32.40. The correct GST is Rs 180, because the 18% applies to the Rs 1,000 base, not to the total that already contains the tax.",
+	        "A useful shortcut for the tax portion of an inclusive price is inclusive price x rate / (100 + rate). For 18% that is 1,180 x 18 / 118 = Rs 180. For 5% it is the inclusive price x 5 / 105."
+	      ]
+	    },
+	    {
+	      "heading": "CGST, SGST, UTGST and IGST",
+	      "paragraphs": [
+	        "The rate tells you how much tax is due. The place of supply decides how that tax is labelled on the invoice.",
+	        "Within one state: the tax is split equally between Central GST and State GST. An 18% supply shows CGST at 9% and SGST at 9%. On the Rs 2,500 service from Example 1, that is Rs 225 CGST plus Rs 225 SGST.",
+	        "Union territories: in a union territory without its own legislature, UTGST replaces SGST, with the same half-and-half split.",
+	        "Between two states: the whole tax is charged as Integrated GST. The same Rs 2,500 service sold to a client in another state carries Rs 450 IGST at 18%.",
+	        "The total tax is the same in every case. Only the split, and which government receives it, changes. Getting the label wrong does not change what the buyer pays, but it does create filing problems, so check where the supply is made before preparing the invoice."
+	      ]
+	    },
+	    {
+	      "heading": "Which rates apply now",
+	      "paragraphs": [
+	        "The GST Council's rate rationalisation took effect on 22 September 2025. Most goods and services now fall in one of two main bands, 5% and 18%, with a 40% rate for a short list of luxury and sin goods. Some items are exempt or zero-rated, and special low rates continue for a few categories, such as 3% for gold and 0.25% for rough precious stones.",
+	        "Invoices dated before that change will still show the older 12% and 28% slabs, so you may meet those figures when checking past bills. The SopKit calculator accepts any rate you type, including decimals, so it works for old and new invoices alike. It does not look up a rate for you; confirm the current rate for your HSN or SAC code from the CBIC rate notifications or your tax adviser."
+	      ]
+	    },
+	    {
+	      "heading": "A multi-line invoice, worked through",
+	      "paragraphs": [
+	        "Real invoices often mix rates. Suppose a business in Pune sells two items to a customer in Pune: a product priced at Rs 2,400 taxed at 18%, and a product priced at Rs 1,250 taxed at 5%.",
+	        "Line 1: Rs 2,400 x 18% = Rs 432 GST.",
+	        "Line 2: Rs 1,250 x 5% = Rs 62.50 GST.",
+	        "The taxable value is Rs 3,650, the total GST is Rs 494.50 and the invoice total is Rs 4,144.50. Because this is an intra-state sale, the GST is shown as CGST Rs 247.25 and SGST Rs 247.25 (Rs 216 + Rs 31.25 on each side).",
+	        "Calculate each line at its own rate. Applying one blended rate to the whole invoice gives the wrong answer whenever the lines carry different rates."
+	      ],
+	      "toolRoutes": [
+	        "/gst-calculator"
+	      ]
+	    },
+	    {
+	      "heading": "Discounts and input tax credit",
+	      "paragraphs": [
+	        "A discount shown on the invoice at the time of sale reduces the taxable value before GST is worked out. A Rs 10,000 item with a 10% discount on the invoice has a taxable value of Rs 9,000, GST of Rs 1,620 at 18%, and a total of Rs 10,620.",
+	        "Registered businesses usually pay GST only on the value they add, because tax paid on purchases can be claimed as input tax credit. A trader who buys stock for Rs 1,000 plus Rs 180 GST and sells it for Rs 1,500 plus Rs 270 GST collects Rs 270 from the customer, claims the Rs 180 already paid, and remits Rs 90 to the government. Eligibility for credit has its own conditions, so treat this as an illustration rather than a filing rule.",
+	        "If you are pricing your own products, decide the margin on the pre-tax price first, then add GST on top. The profit margin calculator works on the base amount, before tax."
+	      ],
+	      "toolRoutes": [
+	        "/profit-margin-calculator"
+	      ]
+	    },
+	    {
+	      "heading": "Rounding",
+	      "paragraphs": [
+	        "GST amounts are worked out to the paisa and invoices commonly round the final total to the nearest rupee. The SopKit calculator rounds each figure to two decimals once. Accounting software that rounds tax line by line can differ from a single calculation by a few paise on a long invoice; neither is wrong, but be consistent within one invoice."
+	      ]
+	    }
+	  ],
+	  "faqs": [
+	    {
+	      "question": "How do I calculate 18% GST on Rs 10,000?",
+	      "answer": "Multiply 10,000 by 18 and divide by 100 to get Rs 1,800 of GST. The invoice total is Rs 11,800. Within one state this appears as Rs 900 CGST plus Rs 900 SGST."
+	    },
+	    {
+	      "question": "How do I find the original price from a GST-inclusive amount?",
+	      "answer": "Divide the inclusive amount by 1 plus the rate as a decimal. For 18%, divide by 1.18: Rs 1,180 becomes a taxable value of Rs 1,000 and GST of Rs 180."
+	    },
+	    {
+	      "question": "When is IGST charged instead of CGST and SGST?",
+	      "answer": "IGST applies when the supplier and the place of supply are in different states, and to imports. Supplies within a single state are split equally into CGST and SGST."
+	    },
+	    {
+	      "question": "Are the 12% and 28% GST slabs still used?",
+	      "answer": "Most items moved to 5% or 18% when the rationalised rates took effect on 22 September 2025, with 40% for selected luxury and sin goods. Older invoices still show 12% and 28%."
+	    },
+	    {
+	      "question": "Does the SopKit GST calculator store my figures?",
+	      "answer": "No. The calculation runs in your browser as you type, and nothing is saved or sent to a server."
+	    }
+	  ]
+	},
+	{
+	  "slug": "how-emi-is-calculated-and-prepayment",
+	  "title": "How EMI Is Calculated and What Prepayment Saves",
+	  "description": "The reducing-balance EMI formula worked through on a Rs 30 lakh home loan, with the real effect of a part-prepayment, a shorter tenure and a rate change.",
+	  "date": "2026-11-15",
+	  "dateModified": "2026-11-15",
+	  "readTimeMinutes": 7,
+	  "featuredToolRoutes": [
+	    "/emi-calculator",
+	    "/compound-interest-calculator"
+	  ],
+	  "intro": "An EMI looks like a single fixed number, but inside it the split between interest and principal changes every month. Understanding that split is what makes the difference between a loan that costs you a little more than you borrowed and one that costs you double. This guide works through one realistic home loan from first payment to prepayment, using figures you can reproduce in the SopKit EMI calculator.",
+	  "sections": [
+	    {
+	      "heading": "The formula behind every EMI",
+	      "paragraphs": [
+	        "Banks in India and most lenders elsewhere use the reducing-balance method. Interest is charged each month only on the principal still outstanding, and the EMI is set so that the loan reaches zero exactly at the end of the tenure.",
+	        "EMI = P x r x (1 + r)^n / ((1 + r)^n - 1)",
+	        "P is the amount borrowed. r is the monthly interest rate, which is the annual rate divided by 12 and then by 100. n is the number of monthly payments, so a 20-year loan has n = 240.",
+	        "The SopKit EMI calculator applies exactly this formula. You enter the principal, the annual rate in percent and the tenure in years, and it returns the monthly payment to two decimals. If the rate is zero it simply divides the principal by the number of months."
+	      ],
+	      "toolRoutes": [
+	        "/emi-calculator"
+	      ]
+	    },
+	    {
+	      "heading": "One loan, worked through",
+	      "paragraphs": [
+	        "Take a home loan of Rs 30,00,000 at 8.5% a year for 20 years. The monthly rate is 8.5 / 12 / 100 = 0.0070833, and n = 240. Putting those into the formula gives an EMI of about Rs 26,035.",
+	        "Over 240 payments you pay about Rs 62.48 lakh in total. Subtract the Rs 30 lakh borrowed and the interest cost is about Rs 32.48 lakh, slightly more than the loan itself.",
+	        "Now look at the very first EMI. Interest for the month is 30,00,000 x 0.0070833 = Rs 21,250. Only the remaining Rs 4,785 reduces the principal. That is why the balance falls so slowly in the early years: after 36 payments you have paid about Rs 7.42 lakh in interest and still owe about Rs 28.05 lakh.",
+	        "As the balance shrinks, each month's interest shrinks with it and more of the same EMI goes to principal. By the last few years almost the whole EMI is repaying the loan."
+	      ]
+	    },
+	    {
+	      "heading": "What a part-prepayment really saves",
+	      "paragraphs": [
+	        "Prepayments are most powerful early, when the balance and the interest on it are highest. Continue the example: after three years, with about Rs 28.05 lakh outstanding and 204 payments left, you prepay Rs 2,00,000 from a bonus. Most lenders then offer two choices.",
+	        "Option A (shorter tenure): you keep paying about Rs 26,035 a month, and the loan finishes 29 months early, after 175 more payments instead of 204. Interest over the rest of the loan falls from about Rs 25.06 lakh to about Rs 19.44 lakh, a saving of roughly Rs 5.62 lakh.",
+	        "Option B (lower EMI): the loan still runs the original 204 months, but the EMI drops to about Rs 24,178. Remaining interest falls to about Rs 23.28 lakh, a saving of roughly Rs 1.79 lakh.",
+	        "The same Rs 2 lakh saves more than three times as much interest when you keep the EMI and cut the tenure. Option B is still useful if your monthly budget is tight, because it frees about Rs 1,857 a month, but if you can afford the existing EMI, Option A is the better deal."
+	      ]
+	    },
+	    {
+	      "heading": "Tenure: the lever that matters most",
+	      "paragraphs": [
+	        "Stretching a loan makes the EMI comfortable and the total cost much higher. On the same Rs 30 lakh at 8.5%:",
+	        "15 years: EMI about Rs 29,542, total interest about Rs 23.18 lakh.",
+	        "20 years: EMI about Rs 26,035, total interest about Rs 32.48 lakh.",
+	        "25 years: EMI about Rs 24,157, total interest about Rs 42.47 lakh.",
+	        "Going from 20 to 25 years lowers the EMI by under Rs 1,900 a month but adds about Rs 10 lakh of interest. Going from 20 to 15 years costs about Rs 3,500 more a month and saves more than Rs 9 lakh. Try your own figures in the calculator by changing only the Years field."
+	      ],
+	      "toolRoutes": [
+	        "/emi-calculator"
+	      ]
+	    },
+	    {
+	      "heading": "How much a rate difference is worth",
+	      "paragraphs": [
+	        "Small rate differences add up over long tenures. Keeping Rs 30 lakh and 20 years fixed, an 8% rate gives an EMI of about Rs 25,093 and total interest of about Rs 30.22 lakh. At 9% the EMI is about Rs 26,992 and interest about Rs 34.78 lakh.",
+	        "That one percentage point is worth roughly Rs 4.5 lakh over the life of the loan. It is worth comparing offers carefully, and if you have a floating-rate loan, checking periodically whether your lender's rate has kept pace with new borrowers' rates."
+	      ]
+	    },
+	    {
+	      "heading": "What the EMI figure leaves out",
+	      "paragraphs": [
+	        "The calculator gives the pure loan instalment. A real loan can also carry processing fees, GST on those fees, insurance premiums bundled into the loan amount, and prepayment or foreclosure charges where they are allowed. RBI rules do not allow lenders to charge foreclosure or prepayment penalties on floating-rate loans taken by individuals for non-business purposes, but fixed-rate loans can carry such charges, so read the sanction letter.",
+	        "Floating rates also change during the loan. When the rate rises, lenders usually extend the tenure rather than raise the EMI, which quietly increases the total interest. The figure from any calculator assumes one rate for the whole term.",
+	        "Finally, the formula needs a reducing-balance rate. Some personal and vehicle loans are quoted at a flat rate, where interest is charged on the original principal for the whole term. A flat rate looks lower than the equivalent reducing rate, so ask the lender for the reducing-balance rate before you compare offers."
+	      ]
+	    },
+	    {
+	      "heading": "A quick check before you sign",
+	      "paragraphs": [
+	        "Many lenders look for total EMIs of no more than about 40 to 50 percent of net monthly income. Compare the EMI with your take-home pay, not your gross salary, and leave room for other obligations.",
+	        "Work out the total interest yourself: EMI x number of months - principal. On a Rs 5 lakh personal loan at 11% for 5 years, the EMI is about Rs 10,871 and the interest about Rs 1.52 lakh. Seeing that number before signing is often more persuasive than the EMI alone.",
+	        "If you are weighing prepayment against investing the same money, compare the loan rate with the after-tax return you realistically expect; the compound interest calculator shows how a lump sum would grow over the same period."
+	      ],
+	      "toolRoutes": [
+	        "/compound-interest-calculator"
+	      ]
+	    }
+	  ],
+	  "faqs": [
+	    {
+	      "question": "What is the formula for EMI?",
+	      "answer": "EMI = P x r x (1 + r)^n / ((1 + r)^n - 1), where P is the principal, r is the annual rate divided by 1,200, and n is the number of monthly payments."
+	    },
+	    {
+	      "question": "Is it better to reduce EMI or tenure after a prepayment?",
+	      "answer": "Reducing tenure saves far more interest. In the Rs 30 lakh example, a Rs 2 lakh prepayment saved about Rs 5.62 lakh by shortening the tenure but about Rs 1.79 lakh by lowering the EMI."
+	    },
+	    {
+	      "question": "Why does so little of my early EMI reduce the principal?",
+	      "answer": "Interest is charged on the outstanding balance, which is highest at the start. On Rs 30 lakh at 8.5%, the first month's interest is Rs 21,250 of a Rs 26,035 EMI."
+	    },
+	    {
+	      "question": "Can a bank charge a penalty for prepaying a home loan?",
+	      "answer": "RBI rules bar prepayment and foreclosure penalties on floating-rate loans taken by individuals for non-business purposes. Fixed-rate loans may carry charges, so check your loan agreement."
+	    },
+	    {
+	      "question": "Does the SopKit EMI calculator include fees or insurance?",
+	      "answer": "No. It calculates the instalment from principal, rate and tenure only. Add processing fees, insurance and any prepayment charges separately."
+	    }
+	  ]
+	},
+	{
+	  "slug": "resize-photo-and-signature-for-exam-forms",
+	  "title": "Resize Photo and Signature for Exam Forms",
+	  "description": "Why exam portals reject photos and signatures, how pixel size, KB limits and centimetres relate, and how to prepare files that pass SSC, NEET and UPSC checks.",
+	  "date": "2026-11-15",
+	  "dateModified": "2026-11-15",
+	  "readTimeMinutes": 7,
+	  "featuredToolRoutes": [
+	    "/ssc-photo-resizer",
+	    "/neet-photo-resizer",
+	    "/upsc-photo-resizer",
+	    "/signature-resizer-under-20kb"
+	  ],
+	  "intro": "Online application forms for recruitment and entrance exams check two things about every image you upload: its dimensions and its file size. A good photo that misses either check is rejected, often with an unhelpful error. This guide explains what those checks measure, how the SopKit exam resizers meet them, and how to prepare a photo and signature so the first upload succeeds. Specifications change between notifications, so always compare with the current official bulletin before submitting.",
+	  "sections": [
+	    {
+	      "heading": "Pixels, kilobytes and centimetres are three different things",
+	      "paragraphs": [
+	        "Dimensions are measured in pixels, such as 350 x 450. File size is measured in kilobytes, such as 20 to 50 KB. A notification may also give a print size in centimetres, such as 3.5 x 4.5 cm. They are linked but not interchangeable.",
+	        "Centimetres only become pixels once you choose a resolution. A width of 3.5 cm is 1.378 inches, so at 254 pixels per inch it is 350 pixels. That is why 350 x 450 pixels and 3.5 x 4.5 cm describe the same photo for most portals.",
+	        "File size depends on the pixels and on how hard the JPEG is compressed. The same 350 x 450 photo can be 15 KB or 80 KB depending on the JPEG quality and how much fine detail the picture contains. That is why resizing alone does not guarantee a file inside the KB window; the compression has to be tuned as well."
+	      ]
+	    },
+	    {
+	      "heading": "Presets built into the SopKit exam resizers",
+	      "paragraphs": [
+	        "Each exam page loads a preset for the photo and for the signature. You can edit any value before processing if your notification says something different.",
+	        "SSC: photo 350 x 450 pixels between 20 and 50 KB; signature 350 x 200 pixels between 10 and 20 KB.",
+	        "NEET: photo 480 x 640 pixels between 10 and 200 KB; signature 350 x 150 pixels between 4 and 30 KB.",
+	        "UPSC: photo and signature 350 x 350 pixels, each between 20 and 300 KB.",
+	        "JEE and CUET: photo 350 x 450 pixels between 10 and 200 KB; signature 350 x 150 pixels between 4 and 30 KB.",
+	        "Railway (RRB): photo 350 x 450 pixels between 20 and 50 KB; signature 350 x 150 pixels between 10 and 20 KB.",
+	        "The KB windows follow the ranges these exams have published in recent cycles. The pixel sizes are sensible defaults inside each exam's accepted range; where a notification allows a range of dimensions, as UPSC does, any size within it is valid."
+	      ],
+	      "toolRoutes": [
+	        "/ssc-photo-resizer",
+	        "/neet-photo-resizer",
+	        "/upsc-photo-resizer",
+	        "/jee-photo-resizer"
+	      ]
+	    },
+	    {
+	      "heading": "How the resizer meets both checks",
+	      "paragraphs": [
+	        "When you upload a JPG or PNG, the tool crops the picture to the target shape and scales it to the exact pixel size. The crop is centred, so a photo that is wider than the target loses equal amounts from the left and right, and a taller one loses equal amounts from the top and bottom. If your face is not in the middle of the original, crop it roughly first so the centre crop does not cut off your chin or hair.",
+	        "Next it compresses the result as a JPEG. It starts at quality 0.9 and runs up to twelve rounds of a binary search: if the file is above the maximum KB it lowers the quality, and if it is below the minimum it raises it, stopping as soon as the size lands inside the window.",
+	        "The output panel shows the final dimensions and file size and marks the result either Compliant with target rules or Size mismatch. Download JPEG saves the file, and the whole process runs in your browser without uploading the image."
+	      ]
+	    },
+	    {
+	      "heading": "Signatures need a different treatment",
+	      "paragraphs": [
+	        "A signature is dark ink on paper, and phone photos of paper usually come out grey, shadowed or slightly blue. That background wastes kilobytes and can make a portal's preview look smudged.",
+	        "The Signature Resizer cleans the scan before compressing it. It paints a pure white background, raises contrast to 1.4x and brightness to 1.1x by default to push grey paper towards white, and offers an optional black-and-white mode with an adjustable ink threshold (128 by default). It then resizes to 350 x 150 pixels and searches for the highest JPEG quality that stays under the KB limit, 20 KB unless you change it. If the result is far below the limit it tries a higher quality, so the strokes stay as clean as the cap allows.",
+	        "For a tidy signature, sign in black or dark blue ink on plain white paper, leave space around it, and photograph it in daylight without your phone's shadow falling across the page."
+	      ],
+	      "toolRoutes": [
+	        "/signature-resizer-under-20kb"
+	      ]
+	    },
+	    {
+	      "heading": "Taking a photo that will be accepted",
+	      "paragraphs": [
+	        "Most rejections that are not about size are about content. Use a recent photo against a plain light background, facing the camera, with the face filling most of the frame and both ears visible where the notice asks for it. Avoid caps, dark glasses and heavy shadows.",
+	        "Natural window light from the front gives even skin tones without harsh shadows. Hold the phone at eye level, at arm's length or a little further, and take several shots so you can choose the sharpest.",
+	        "If you need a passport-style portrait on a white or blue background, the Passport Photo Maker can frame and straighten it before you run it through the exam resizer."
+	      ],
+	      "toolRoutes": [
+	        "/passport-photo-maker"
+	      ]
+	    },
+	    {
+	      "heading": "Step by step",
+	      "paragraphs": [
+	        "Step 1: open the page for your exam and read the preset values against your current notification. Edit width, height, minimum and maximum KB if anything differs.",
+	        "Step 2: choose Passport Photo mode and upload the photo. The tool processes it automatically.",
+	        "Step 3: check the preview. Make sure the crop has not cut off part of the head, and that the status reads Compliant with target rules.",
+	        "Step 4: download the JPEG and give it a clear name, such as photo-ssc.jpg.",
+	        "Step 5: switch to Signature mode on the same page, or use the dedicated Signature Resizer for a scanned signature that needs cleaning, and repeat.",
+	        "Step 6: upload both files to the portal and check its preview before final submission."
+	      ]
+	    },
+	    {
+	      "heading": "Fixing the usual errors",
+	      "paragraphs": [
+	        "File too large: lower the maximum KB slightly below the limit, for example 48 instead of 50, and reprocess. Portals sometimes count a kilobyte as 1,000 bytes rather than 1,024, so a file shown as 49.5 KB on your device can be slightly over a 50 KB limit on theirs.",
+	        "File too small: very plain pictures, like a signature on bright white paper, can stay below the minimum even at high quality. Reprocess with a higher-detail scan, or for signatures switch off the black-and-white mode, which produces very small files.",
+	        "Wrong dimensions: some portals check the exact pixel size. Confirm the numbers in the settings panel before processing, and do not edit the downloaded file in another app, which can change it.",
+	        "Blurry result: start from a sharper original. Compression cannot add detail that the original photo does not have.",
+	        "Only a fixed cap such as 20 KB: the Compress Image to 20KB page uses the same engine with a 350 x 350 frame and a 5 to 20 KB window for forms that state only a maximum size."
+	      ],
+	      "toolRoutes": [
+	        "/compress-image-to-20kb"
+	      ]
+	    }
+	  ],
+	  "faqs": [
+	    {
+	      "question": "What is the photo size for SSC exams?",
+	      "answer": "The SopKit SSC preset produces a 350 x 450 pixel JPEG between 20 and 50 KB, and a 350 x 200 pixel signature between 10 and 20 KB. Check the current SSC notice for any change before uploading."
+	    },
+	    {
+	      "question": "What photo and signature sizes does NEET accept?",
+	      "answer": "Recent NTA bulletins have asked for a photo of 10 to 200 KB and a signature of 4 to 30 KB. The NEET preset produces a 480 x 640 photo and a 350 x 150 signature within those ranges."
+	    },
+	    {
+	      "question": "How do I convert 3.5 x 4.5 cm to pixels?",
+	      "answer": "Pixels depend on resolution. At 254 pixels per inch, 3.5 x 4.5 cm is 350 x 450 pixels, which is the size most Indian exam portals expect."
+	    },
+	    {
+	      "question": "Why does the portal say my photo is too large when it shows 49 KB on my phone?",
+	      "answer": "Some portals count 1 KB as 1,000 bytes. Set the maximum a few KB below the limit, such as 47 or 48 KB, and reprocess."
+	    },
+	    {
+	      "question": "Are my photo and signature uploaded to SopKit?",
+	      "answer": "No. Cropping, resizing and compression all run in your browser, and the result is saved straight to your device."
+	    }
+	  ]
+	},
+	{
+	  "slug": "cgpa-to-percentage-conversion-guide",
+	  "title": "CGPA to Percentage: CBSE 9.5 Rule and Other Formulas",
+	  "description": "Where the CBSE 9.5 multiplier comes from, how university formulas differ, worked conversions, and how to state the right percentage on job and admission forms.",
+	  "date": "2026-11-15",
+	  "dateModified": "2026-11-15",
+	  "readTimeMinutes": 6,
+	  "featuredToolRoutes": [
+	    "/cgpa-to-percentage-calculator",
+	    "/cgpa-calculator",
+	    "/gpa-to-4-scale-converter"
+	  ],
+	  "intro": "Application forms for jobs, scholarships and postgraduate courses often ask for a percentage even when your marksheet shows only a CGPA. There is no single national formula for turning one into the other. The well-known 9.5 multiplier came from CBSE, many universities publish their own rule, and the rule your institution certifies is the one that counts. This guide explains the common formulas with worked numbers and shows how to choose and quote the right one.",
+	  "sections": [
+	    {
+	      "heading": "SGPA and CGPA in one paragraph",
+	      "paragraphs": [
+	        "Under a 10-point grading system each course result is turned into grade points, for example 10 for O or A+, 9 for A and so on down the scale your university uses. The SGPA for a semester is the credit-weighted average of those points: multiply each course's grade points by its credits, add them up and divide by the total credits. The CGPA is the cumulative figure over all semesters so far, normally weighted by credits as well. When every semester carries the same credits, it equals the simple average of the SGPAs.",
+	        "If you have semester SGPAs but no cumulative figure yet, the CGPA calculator averages them for you. Check whether your university weights by credits, since semesters with different credit loads change the answer."
+	      ],
+	      "toolRoutes": [
+	        "/cgpa-calculator"
+	      ]
+	    },
+	    {
+	      "heading": "Where the 9.5 multiplier comes from",
+	      "paragraphs": [
+	        "CBSE used a 10-point CGPA in Class 10 during its Continuous and Comprehensive Evaluation years, before returning to marks from 2018. It told students that an indicative percentage could be found by multiplying the grade point by 9.5. The factor came from results data: CBSE observed that students in the top grade band scored an average of about 95 marks, and 95 divided by the top grade point of 10 gives 9.5.",
+	        "So the rule is percentage = CGPA x 9.5. A CGPA of 7.2 becomes 68.4 percent, 8.4 becomes 79.8 percent and 8.6 becomes 81.7 percent.",
+	        "Many colleges that later adopted a 10-point system repeated the same rule, which is why 9.5 appears so often. But it was CBSE's conversion for its own exam. It is not binding on universities, and many have defined something different."
+	      ]
+	    },
+	    {
+	      "heading": "How university formulas differ",
+	      "paragraphs": [
+	        "Universities generally use one of three shapes of rule.",
+	        "Straight multiplication: percentage = CGPA x a factor. The factor may be 9.5, 10 or another number set by the university.",
+	        "Offset formulas: a constant is subtracted or added. VTU, for example, publishes percentage = (CGPA - 0.75) x 10, so a CGPA of 8.4 becomes 76.5 percent rather than the 79.8 percent the CBSE rule would give.",
+	        "Equivalence tables: some universities print a table of CGPA bands and equivalent percentages, or a class or division for each band, on the transcript or in the ordinance.",
+	        "The same CGPA can therefore produce noticeably different percentages. A 7.2 is 68.4 percent at 9.5x, 72.0 percent at 10x and 64.5 percent under the VTU formula. If a job requires 65 percent, the formula decides whether you qualify."
+	      ]
+	    },
+	    {
+	      "heading": "Your university's formula governs",
+	      "paragraphs": [
+	        "When a form asks for a percentage, use the conversion your own university specifies, not the one that produces the biggest number. Recruiters and admissions offices increasingly ask for the formula used, and some ask for a conversion certificate.",
+	        "Look in three places: the back of your grade card or consolidated marksheet, the academic regulations or ordinance on the university website, and the examination section, which can usually issue a certificate stating the official percentage. If the university states that no conversion exists, say so on the form and give the CGPA with the scale, for example 8.1 on a 10-point scale."
+	      ]
+	    },
+	    {
+	      "heading": "Using the SopKit calculator",
+	      "paragraphs": [
+	        "The CGPA to Percentage calculator multiplies your CGPA by the factor you pick and shows the result to one decimal place, with the formula printed underneath so you can quote it. It offers three factors: CBSE / Standard (9.5x), Direct Ratio (10.0x) and Custom University (9.0x).",
+	        "If your university uses one of those multipliers, the calculator gives the answer directly. If it uses an offset formula such as VTU's, or a table, do the calculation by hand from the published rule; the multiplier options will not match it.",
+	        "The page also has SGPA, CGPA and Required Marks tabs, so you can compute a semester figure, the cumulative CGPA and the convert step in one place. Nothing you type is stored."
+	      ],
+	      "toolRoutes": [
+	        "/cgpa-to-percentage-calculator"
+	      ]
+	    },
+	    {
+	      "heading": "Working backwards from a cut-off",
+	      "paragraphs": [
+	        "Eligibility rules are often written as a minimum percentage. To find the CGPA you need, reverse the formula.",
+	        "With the 9.5 rule: CGPA needed = percentage / 9.5. A 60 percent cut-off needs a CGPA of about 6.32, and 75 percent needs about 7.89.",
+	        "With the 10x rule: divide by 10. 60 percent needs 6.0.",
+	        "With the VTU formula: CGPA needed = percentage / 10 + 0.75. 60 percent needs 6.75.",
+	        "When a requirement says '60 percent or equivalent CGPA', the equivalent is defined by your university's conversion, so use that rather than guessing."
+	      ]
+	    },
+	    {
+	      "heading": "Applying abroad",
+	      "paragraphs": [
+	        "Universities and employers outside India often ask for a GPA on a 4.0 scale instead of a percentage. That is a separate conversion, and many institutions do it themselves or through credential evaluation services such as WES, which use the transcript rather than any formula you supply. The GPA to 4.0 scale converter gives an estimate for planning, but report the figure the receiving institution or evaluator asks for."
+	      ],
+	      "toolRoutes": [
+	        "/gpa-to-4-scale-converter"
+	      ]
+	    }
+	  ],
+	  "faqs": [
+	    {
+	      "question": "How do I convert CGPA to percentage?",
+	      "answer": "Use the formula your university publishes. Where it follows the CBSE rule, multiply the CGPA by 9.5, so 8.0 becomes 76 percent. Some universities use a 10x ratio or an offset formula instead."
+	    },
+	    {
+	      "question": "Why is CGPA multiplied by 9.5?",
+	      "answer": "CBSE found that students in its top grade band averaged about 95 marks, and divided 95 by the top grade point of 10. The 9.5 factor is CBSE's convention, not a universal rule."
+	    },
+	    {
+	      "question": "Is 8 CGPA equal to 80 percent?",
+	      "answer": "Only under a direct 10x ratio. With the 9.5 rule it is 76 percent, and under VTU's (CGPA - 0.75) x 10 formula it is 72.5 percent."
+	    },
+	    {
+	      "question": "What CGPA do I need for 60 percent?",
+	      "answer": "About 6.32 under the 9.5 rule, 6.0 under a 10x ratio and 6.75 under the VTU formula. Your university's rule decides which applies."
+	    },
+	    {
+	      "question": "Which formula should I write on a job application?",
+	      "answer": "The one your university officially uses, stated alongside the result, for example 79.8 percent (CGPA 8.4 x 9.5). If in doubt, ask the examination section for a conversion certificate."
+	    }
+	  ]
+	},
+	{
+	  "slug": "how-to-create-a-strong-password-you-can-remember",
+	  "title": "How to Create a Strong Password You Can Remember",
+	  "description": "What actually makes a password strong, entropy worked out in bits, why random passphrases beat clever substitutions, and a simple setup you can remember.",
+	  "date": "2026-11-15",
+	  "dateModified": "2026-11-15",
+	  "readTimeMinutes": 7,
+	  "featuredToolRoutes": [
+	    "/password-generator",
+	    "/password-strength-checker"
+	  ],
+	  "intro": "Most advice about passwords focuses on rules: add a capital letter, add a symbol, change it every 90 days. Those rules produce passwords that are hard for people to remember and still easy for computers to guess. Strength comes from unpredictability, which can be measured, and from not reusing passwords. This guide explains the measurement in plain numbers and gives a setup that is both strong and memorable.",
+	  "sections": [
+	    {
+	      "heading": "Strength is about how many guesses it takes",
+	      "paragraphs": [
+	        "An attacker who has a leaked database of password hashes does not type guesses into a login page. They run software that tries guesses offline as fast as their hardware allows. Against fast, poorly chosen hash functions, well-equipped attackers can test billions of guesses per second. A password is strong if the number of guesses needed is so large that the job never finishes.",
+	        "For a password chosen at random, that number is easy to calculate. If each character is picked at random from a set of N symbols and the password has L characters, there are N to the power L possibilities. Security people express this in bits of entropy: bits = L x log2(N). Each extra bit doubles the work."
+	      ]
+	    },
+	    {
+	      "heading": "The numbers, worked out",
+	      "paragraphs": [
+	        "8 random lowercase letters: 26 symbols, 8 x 4.7 = about 37.6 bits.",
+	        "8 random characters from letters and digits: 62 symbols, about 47.6 bits.",
+	        "12 random characters from the SopKit generator's full set: 88 symbols, about 77.5 bits.",
+	        "16 random characters from the same set: about 103 bits.",
+	        "To make those bits concrete, assume an attacker testing ten billion guesses per second, a deliberately pessimistic figure for fast hashes. On average they find the answer after searching half the possibilities. The 37.6-bit password falls in about ten seconds. The 47.6-bit one lasts about three hours. The 77.5-bit one would take on the order of 340,000 years, and the 103-bit one far longer than the age of the universe.",
+	        "These figures only hold for passwords that are truly random. A human-chosen password of the same length has far less entropy, because people pick from a much smaller set of likely patterns."
+	      ]
+	    },
+	    {
+	      "heading": "Why clever substitutions do not help",
+	      "paragraphs": [
+	        "Password cracking tools start with dictionaries of real leaked passwords and common words, and then apply rules: capitalise the first letter, add a year or an exclamation mark at the end, swap a for @ and o for 0. A password such as P@ssw0rd2026! follows every composition rule and is still among the first guesses tried.",
+	        "The same applies to names, birthdays, phone numbers, keyboard walks such as qwerty or 1qaz2wsx, and song lyrics. If the password came from your head, assume an attacker's rule set can generate it. Randomness has to come from something outside your head: a generator, or dice."
+	      ]
+	    },
+	    {
+	      "heading": "Passphrases: strong and memorable",
+	      "paragraphs": [
+	        "A passphrase is several words picked at random from a long list. The Electronic Frontier Foundation publishes a list of 7,776 words designed for this, matched to five rolls of an ordinary die. Each randomly chosen word adds log2(7,776), about 12.9 bits.",
+	        "Four words: about 51.7 bits. Five words: about 64.6 bits. Six words: about 77.5 bits, the same as a 12-character random password from an 88-symbol set.",
+	        "A six-word phrase such as 'clinic gravel sputter nimbly overlap husband' (an illustration, not one to use) is much easier to remember and type than 12 random symbols, yet just as hard to guess. The words must be chosen by dice or a random generator, not by you; a sentence you composed yourself is far more predictable.",
+	        "The SopKit Password Generator produces random characters rather than words, so for a passphrase use dice and the EFF list. Use the generator for the passwords you will store in a password manager and never type by hand."
+	      ]
+	    },
+	    {
+	      "heading": "What the SopKit generator does",
+	      "paragraphs": [
+	        "The Password Generator builds passwords from up to four character sets: uppercase letters, lowercase letters, digits and 26 symbols, 88 characters in all when every box is ticked. Length can be set anywhere from 4 to 128 characters, and the default is 16.",
+	        "Each character is picked using the browser's crypto.getRandomValues, the cryptographically secure random source built into every modern browser, rather than the predictable Math.random. The password is generated on your device and is never sent anywhere.",
+	        "The strength bar under the password is a quick guide based on length and character variety. It cannot know whether you are about to reuse the password elsewhere, which matters more than any score."
+	      ],
+	      "toolRoutes": [
+	        "/password-generator"
+	      ]
+	    },
+	    {
+	      "heading": "A setup you can actually remember",
+	      "paragraphs": [
+	        "Nobody can memorise a strong, unique password for every account, and nobody needs to. The workable setup is to remember only two or three secrets and let software remember the rest.",
+	        "Secret 1: a six-word random passphrase for your password manager.",
+	        "Secret 2: a different strong passphrase for your main email account, because email is how every other account is reset.",
+	        "Secret 3: your device unlock PIN or passphrase.",
+	        "Then generate a random 16 to 20 character password for every other account and store it in the password manager. Turn on two-factor authentication for email, banking and the password manager itself, preferably with an authenticator app or a security key rather than SMS where the service allows it."
+	      ]
+	    },
+	    {
+	      "heading": "Reuse is the bigger risk",
+	      "paragraphs": [
+	        "When one website is breached, attackers try the leaked email and password combinations on other sites automatically. This credential stuffing works because so many people reuse passwords. A 103-bit password used on ten sites is only as safe as the weakest of those ten sites' security.",
+	        "Current guidance from NIST's digital identity guidelines reflects this. It asks services to allow long passwords, to check new passwords against lists of known breached ones, and to stop forcing arbitrary composition rules and scheduled password changes. Change a password when there is a reason, such as a breach notice, not on a calendar."
+	      ]
+	    },
+	    {
+	      "heading": "Checking a password you already have",
+	      "paragraphs": [
+	        "If you want to see how an existing password measures up, the Password Strength Checker analyses it in your browser. Treat a weak result as a reason to replace it with a generated password, and treat any password you have used on more than one site as needing replacement regardless of its score."
+	      ],
+	      "toolRoutes": [
+	        "/password-strength-checker"
+	      ]
+	    }
+	  ],
+	  "faqs": [
+	    {
+	      "question": "How long should a password be?",
+	      "answer": "For a randomly generated password stored in a password manager, 16 characters from mixed letters, digits and symbols gives about 103 bits of entropy, which is far beyond practical guessing. For passphrases you memorise, use at least five or six random words."
+	    },
+	    {
+	      "question": "Is a passphrase stronger than a random password?",
+	      "answer": "It depends on the numbers. Six random words from the 7,776-word EFF list give about 77.5 bits, the same as 12 random characters from an 88-symbol set, and are much easier to remember."
+	    },
+	    {
+	      "question": "Are symbols and capital letters required for a strong password?",
+	      "answer": "They help only when characters are chosen at random. Length and randomness matter more than composition rules, and predictable substitutions such as @ for a add very little."
+	    },
+	    {
+	      "question": "Is the SopKit password generator safe to use?",
+	      "answer": "Passwords are created in your browser with crypto.getRandomValues and are not sent to any server. Store them in a password manager rather than in a note or screenshot."
+	    },
+	    {
+	      "question": "How often should I change my passwords?",
+	      "answer": "Change a password when there is a reason, such as a breach or suspected compromise. Regular forced changes tend to produce weaker, patterned passwords."
 	    }
 	  ]
 	}

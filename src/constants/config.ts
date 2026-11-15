@@ -13,7 +13,7 @@ export const ADSENSE_CLIENT_ID = site.adsenseClientId;
 export const GA_MEASUREMENT_ID_DEFAULT = site.gaMeasurementId;
 export const CLARITY_PROJECT_ID = site.clarityProjectId;
 export const INDEXNOW_KEY = site.indexNowKey;
-export const LAST_UPDATED = "2026-09-21";
+export const LAST_UPDATED = "2026-11-15";
 
 // Counts are generated at build time by scripts/generate-tool-stats.mjs so
 // this module (imported by many client components) never pulls tools.json.

@@ -180,3 +180,77 @@ blog 62 to 49 posts, sitemap 569 to 494 URLs, redirect rules 208 to 364.
 - `/terabox-downloader` keeps its URL although it is a player; its copy says so.
 - The `*-api-key-tester` tools post the key to the vendor from the browser; their
   "client-side" wording is literally true and was left.
+
+---
+
+# Phase 3 (2026-11-15): thin-content triage, curated tool notes, trust pages
+
+Trigger: AdSense review rejected the site for "low-value content" (needs substantial
+unique value, ongoing curation and structural maintenance). Totals after phase 3:
+registry 464 to 454 tools (+ new tools listed in docs/GROWTH.md), curated tool pages
+108 to 132+, redirect rules +10.
+
+## Findings (measured)
+
+| # | Signal | Evidence |
+|---|--------|----------|
+| 18 | 308 of 397 ToolLayout tool pages carry only 7 to 33 words of their own text (the registry description); only 89 render curated prose. The highest-demand pages were among the thin ones: /pdf-compressor 12 words, /image-compressor, /pdf-merger, /gst-calculator, /emi-calculator all uncurated because their generated articles shared 56 to 63% of their 6-word shingles with other pages | `docs/thin-content-triage-2026-11-15.tsv` (own words = registry description + curated article words when curated) |
+| 19 | 11 groups of tool routes rendered the identical component with identical props under different URLs | component/props signature comparison of every `page.tsx` and `IntentToolDispatcher` entry |
+| 20 | Registry descriptions promised features the code does not have: word counter (reading time, sentences, paragraphs), PDF to JPG ("download pages individually"), Word to PDF ("page by page"), PDF to Word ("headings and lists"), background remover ("AI", "solid backdrops"), image converter (BMP/GIF/SVG output), GST (12%/28% slabs as current), percentage calculator ("increase, decrease"), compound interest ("growth chart"), CGPA ("VTU, Mumbai Univ"), QR ("contact cards") | reading each component while writing curated notes |
+| 21 | /password-generator was noindex because the credential regex matches "password", although it only generates values locally with `crypto.getRandomValues` and takes no secret as input | `src/data/monetization.ts` |
+| 22 | Privacy policy said GA4 "loads only after consent"; in fact gtag.js loads on every page with Consent Mode v2 defaults denied and SopKit sends no events until consent. Privacy page did not name ad cookies, opt-out links or Google's partner-sites disclosure | `src/app/layout.tsx`, `ConsentAwareThirdPartyScripts.tsx` |
+
+## Decisions
+
+17. **Merge duplicate component routes** (finding 19), 301 via `src/seo/redirects/tools.json`:
+    /loan-calculator to /emi-calculator, /resume-keyword-matcher to /resume-ats-score-checker,
+    /url-opener to /url-parser (the "bulk opener" was a parser), /sgpa-to-cgpa-calculator to
+    /cgpa-calculator, /md5-generator to /sha256-hash-generator (same hash tool showing MD5),
+    /neet-photo-signature-resizer to /neet-photo-resizer, /ssc-photo-signature-resizer and
+    /ssc-mts-photo-resizer to /ssc-photo-resizer, /railway-exam-photo-resizer to
+    /rrb-group-d-photo-resizer, /svg-to-jpg to /svg-to-png. Kept deliberately although they
+    share `ImageConverterTool`: the per-format converter pages (jpg-to-png, png-to-jpg,
+    webp-to-png, webp-to-jpg, jpg/png-to-webp, ico-to-png), because each sets a different
+    default output and matches a distinct high-volume query; they are the first candidates
+    for curated notes or a merge if Search Console shows them cannibalising each other.
+18. **Hand-written notes for the 24 highest-demand tools** (finding 18). Written from each
+    component's code into `src/data/curated/*.ts` (merged over the generated text in
+    `generated-manual-content.ts`), each with method, real limits, worked examples that were
+    recalculated, privacy truth and 4 to 6 FAQs. All pass the uniqueness audit (shared ratio
+    0 to 0.021) and now render with FAQPage markup: pdf-compressor, pdf-merger, pdf-splitter,
+    pdf-to-jpg-converter, image-to-pdf, pdf-to-word, word-to-pdf, image-compressor,
+    image-resizer, image-converter, background-remover, signature-resizer-under-20kb,
+    gst-calculator, emi-calculator, percentage-calculator, sip-calculator,
+    income-tax-calculator, compound-interest-calculator, cgpa-to-percentage-calculator,
+    bmi-calculator, date-difference-calculator, qr-code-generator, word-counter,
+    password-generator. Notes describe the tool as it is, including weaknesses (the PDF
+    compressor rasterises pages; the background remover is a brightness filter, not AI).
+    /passport-photo-maker was deliberately not curated: its zoom is not applied to the
+    export and its print sheets are not passport size, so it needs a fix first.
+19. **Correct registry text** (finding 20) so titles and descriptions only claim what the
+    code does.
+20. **Index /password-generator, keep it ad-free** (finding 21) through an exact-slug
+    `indexableAdFreeSlugs` exception; every other credential-pattern page stays noindex.
+21. **Trust pages** (finding 22): privacy policy rewritten for the real GA4/Clarity/AdSense
+    behaviour, cookie names, opt-out links, regional consent, rights, children and change
+    log; terms gain a not-professional-advice and form-spec section; About names the
+    maintainer (from the git history and the existing GitHub link) and explains curation;
+    Contact lists what to send where and states there is no postal address; Editorial
+    policy discloses AI-assisted drafting and the review rule; new /how-we-test-tools page.
+
+## Not changed (deliberately)
+
+- The remaining ~300 tool pages without curated notes stay tool-first (H1, one sentence,
+  the tool). Padding them would recreate the scaled-content problem. Next candidates are
+  listed in the triage TSV by popularity.
+- Known tool bugs found while writing (income-tax new-regime slabs are FY 2024-25, date
+  difference can show negative days, image compressor names ORIGINAL-format PNGs `.jpg`,
+  pdf-to-jpg DPI labels, passport photo zoom) are reported to the tool-fix work stream;
+  the curated notes state the current behaviour honestly until they are fixed.
+
+## Falsifiability (phase 3)
+
+- If decision 18 works, the 24 curated pages gain impressions per page relative to
+  uncurated pages of similar demand within 8 weeks; if not, the gate is not the problem.
+- If decision 17 was wrong, the retired URLs lose clicks that do not reappear on their
+  targets within 6 weeks.

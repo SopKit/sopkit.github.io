@@ -9,7 +9,7 @@ import BreadcrumbsEnhanced from "@/components/seo/BreadcrumbsEnhanced";
 import { Suspense } from "react";
 import { Calendar, Clock, ArrowLeft, ArrowRight, LayoutGrid } from "lucide-react";
 import { formatSeoTitle, formatSeoDescription } from "@/seo/metadata";
-import { buildCanonicalUrl } from "@/seo/canonical";
+import { buildCanonicalUrl, pageHref } from "@/seo/canonical";
 
 interface BlogArticlePageProps {
 	params: Promise<{ slug: string }>;
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: BlogArticlePageProps) {
 			url: canonical,
 			type: "article",
 			publishedTime: article.date,
-			modifiedTime: article.date,
+			modifiedTime: article.dateModified ?? article.date,
 			images: [{ url: "/og-image.jpg" }],
 		},
 		twitter: {
@@ -80,7 +80,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 		headline: article.title,
 		description: article.description,
 		datePublished: article.date,
-		dateModified: article.date,
+		dateModified: article.dateModified ?? article.date,
 		author: {
 			"@type": "Organization",
 			name: "SopKit",
@@ -175,8 +175,14 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 						<div className="flex items-center gap-4 text-xs font-semibold text-muted-foreground/80 pt-2">
 							<span className="flex items-center gap-1">
 								<Calendar className="h-3.5 w-3.5" />
-								{article.date}
+								<time dateTime={article.date}>Published {article.date}</time>
 							</span>
+							{article.dateModified && article.dateModified !== article.date && (
+								<>
+									<span>&bull;</span>
+									<time dateTime={article.dateModified}>Updated {article.dateModified}</time>
+								</>
+							)}
 							<span>&bull;</span>
 							<span className="flex items-center gap-1">
 								<Clock className="h-3.5 w-3.5" />
@@ -249,7 +255,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 											{sectionTools.map((tool) => (
 												<Link
 													key={tool!.route}
-													href={tool!.route}
+													href={pageHref(tool!.route)}
 													className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-1.5 text-xs font-bold text-muted-foreground hover:text-primary hover:border-primary/30 transition-all duration-200"
 												>
 													<LayoutGrid className="h-3.5 w-3.5" />
@@ -291,7 +297,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 								{relatedArticles.map((related) => (
 									<Link
 										key={related.slug}
-										href={`/blog/${related.slug}`}
+										href={pageHref(`/blog/${related.slug}`)}
 										className="group p-5 rounded-2xl border border-border/40 hover:border-primary/30 bg-card/20 hover:bg-card/60 transition-all duration-200"
 									>
 										<p className="font-bold text-foreground group-hover:text-primary transition-colors">{related.title}</p>
@@ -314,7 +320,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 								{featuredTools.map((tool) => (
 									<Link
 										key={tool!.route}
-										href={tool!.route}
+										href={pageHref(tool!.route)}
 										className="group p-5 rounded-2xl border border-border/40 hover:border-primary/30 bg-card/20 hover:bg-card/60 transition-all duration-200 flex flex-col justify-between"
 									>
 										<div>
@@ -333,13 +339,13 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 					{(previous || next) && (
 						<nav className="mt-16 border-t border-border/20 pt-8 grid grid-cols-1 sm:grid-cols-2 gap-4" aria-label="Article navigation">
 							{previous ? (
-								<Link href={`/blog/${previous.slug}`} className="group rounded-2xl border border-border/40 p-5 hover:border-primary/30 transition-colors">
+								<Link href={pageHref(`/blog/${previous.slug}`)} className="group rounded-2xl border border-border/40 p-5 hover:border-primary/30 transition-colors">
 									<span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Older article</span>
 									<p className="mt-2 font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2">{previous.title}</p>
 								</Link>
 							) : <div />}
 							{next && (
-								<Link href={`/blog/${next.slug}`} className="group rounded-2xl border border-border/40 p-5 hover:border-primary/30 transition-colors sm:text-right">
+								<Link href={pageHref(`/blog/${next.slug}`)} className="group rounded-2xl border border-border/40 p-5 hover:border-primary/30 transition-colors sm:text-right">
 									<span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Newer article</span>
 									<p className="mt-2 font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2">{next.title}</p>
 								</Link>

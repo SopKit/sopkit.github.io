@@ -371,15 +371,6 @@
           "seoTitle": "PNG to JPG Converter — Smaller Files, High Quality"
         },
         {
-          "id": "svg-to-jpg-converter",
-          "name": "SVG to JPG Converter",
-          "description": "Convert SVG vector files into standard JPG images with custom background colors.",
-          "route": "/svg-to-jpg",
-          "popular": false,
-          "seoDescription": "Rasterize SVG artwork into a JPG at the pixel size you need, on a background color you choose, since JPEG files cannot store transparency at all.",
-          "seoTitle": "SVG to JPG Converter — Custom Backgrounds"
-        },
-        {
           "id": "webp-to-jpg-converter",
           "name": "WEBP to JPG Converter",
           "description": "Convert WebP images to JPG format for maximum compatibility across all devices and platforms. Our free online converter is fast, secure, and preserves image detail.",
@@ -419,11 +410,11 @@
         {
           "id": "background-remover",
           "name": "Background Remover",
-          "description": "Cuts a subject away from a plain or solid backdrop and returns a transparent PNG cutout for listings, slide decks or headshots.",
+          "description": "Removes near-white or near-black plain backdrops from product shots and scans and returns a transparent PNG, processed in your browser.",
           "route": "/background-remover",
           "popular": true,
-          "seoDescription": "Clear solid or plain backdrops from product photos and portraits, leaving a transparent PNG cutout that suits listings, slide decks and headshots.",
-          "seoTitle": "Free Background Remover — No Upload"
+          "seoDescription": "Clear a plain white or black backdrop from product photos, logos and scans in your browser and download a transparent PNG. Best on studio-style shots.",
+          "seoTitle": "White Background Remover — Transparent PNG"
         },
         {
           "id": "base64-to-image-converter",
@@ -465,11 +456,11 @@
         {
           "id": "image-converter",
           "name": "Image Converter",
-          "description": "Convert images between any format (PNG, JPG, WEBP, BMP, GIF, SVG) online for free. Fast, high-quality conversion with batch support and 100% privacy.",
+          "description": "Convert images to PNG, JPG or WebP in your browser, with quality control, optional resizing and batch download as a ZIP.",
           "route": "/image-converter",
           "popular": true,
-          "seoDescription": "Move images between PNG, JPG, WebP and BMP in one workspace, with quality control, custom output dimensions and batch handling for day-to-day jobs.",
-          "seoTitle": "Image Converter — PNG, JPG, WebP, SVG & More"
+          "seoDescription": "Convert images to PNG, JPG or WebP in your browser with a quality slider, optional output size and batch conversion, then save them one by one or as ZIP.",
+          "seoTitle": "Image Converter — PNG, JPG & WebP"
         },
         {
           "id": "circular-image-crop",
@@ -863,15 +854,6 @@
           "seoTitle": "ATS Resume Checker — Score & Keyword Match"
         },
         {
-          "id": "resume-keyword-matcher",
-          "name": "Resume Keyword Matcher",
-          "description": "Match your resume with a job description and find missing skills, keywords, tools, and role-specific terms to beat the ATS.",
-          "route": "/resume-keyword-matcher",
-          "popular": false,
-          "seoDescription": "Line a resume up beside a job posting and see which of the advert's significant terms never made it in, so an application can be tailored before sending.",
-          "seoTitle": "Resume Keyword Matcher — Beat the ATS"
-        },
-        {
           "id": "cover-letter-generator",
           "name": "Cover Letter Generator",
           "description": "Generate a personalized cover letter for internships, fresher jobs, remote jobs, and startup roles in seconds. Professional and ready to edit.",
@@ -975,11 +957,11 @@
         {
           "id": "word-counter",
           "name": "Word Counter",
-          "description": "Count words, characters, sentences, and paragraphs in your text instantly. Our free online Word Counter also provides estimated reading time and text analysis. Fast and private.",
+          "description": "Count words, characters and lines in any text as you type, directly in your browser.",
           "route": "/word-counter",
           "popular": false,
           "title": "Word Counter - Free Online Tool",
-          "seoDescription": "Essays, tweets and grant text measured at once: word, character, sentence and paragraph totals, average word length, reading and speaking time estimates.",
+          "seoDescription": "Paste or type text to count words, characters including spaces, and lines as you type. Runs in your browser and nothing you paste is saved or sent.",
           "seoTitle": "Word Counter — Words & Reading Time"
         },
         {
@@ -1076,10 +1058,10 @@
         {
           "id": "pdf-to-jpg-converter",
           "name": "PDF to JPG Converter",
-          "description": "Convert PDF pages to high-quality JPG images online. Download each page as an image or ZIP file.",
+          "description": "Render each page of a PDF as a PNG, JPG or WebP image in your browser and download the full set as one ZIP archive.",
           "route": "/pdf-to-jpg-converter",
           "popular": true,
-          "seoDescription": "Save each page of a PDF as a crisp JPG image. Preview the file, then download every page individually or grab the complete set in one ZIP archive.",
+          "seoDescription": "Render every page of a PDF as a PNG, JPG or WebP image in your browser at three resolution levels, then download all pages together in one ZIP file.",
           "seoTitle": "PDF to JPG — Convert Pages to Images"
         },
         {
@@ -1097,7 +1079,7 @@
           "description": "Compress PDF documents to reduce file size while maintaining original print quality.",
           "route": "/pdf-compressor",
           "popular": true,
-          "seoDescription": "Trim bloated PDFs with adjustable quality and resolution presets that make files meaningfully smaller while keeping text and images presentable for sharing.",
+          "seoDescription": "Shrink scanned and image-heavy PDFs in your browser by re-rendering pages as JPEG at Low, Recommended, Extreme or custom quality and resolution.",
           "seoTitle": "Compress PDF — Reduce Size, Keep Quality"
         },
         {
@@ -1184,10 +1166,10 @@
         {
           "id": "pdf-to-word",
           "name": "PDF to Word",
-          "description": "Pull the text layer from a PDF into an editable DOCX built page by page, so wording can be revised instead of retyped.",
+          "description": "Extract the text layer of a PDF into an editable Word DOCX file, one paragraph per line of text, without uploading the file.",
           "route": "/pdf-to-word",
           "popular": true,
-          "seoDescription": "Lift the text layer out of a PDF and reassemble it as an editable Word DOCX, so paragraphs, lists and headings can be revised instead of retyped.",
+          "seoDescription": "Pull the text layer out of a PDF into an editable DOCX file in your browser. Text comes across line by line; layout, tables and images are not kept.",
           "seoTitle": "Free PDF to Word Converter — No Upload"
         },
         {
@@ -1202,10 +1184,10 @@
         {
           "id": "word-to-pdf",
           "name": "Word to PDF",
-          "description": "Parses a DOCX file page by page and renders it as a PDF, keeping headings and emphasis recognisable for printing or submission.",
+          "description": "Convert a DOCX file to a read-only PDF in your browser. The document is rendered as an image on one long page.",
           "route": "/word-to-pdf",
           "popular": true,
-          "seoDescription": "Turn a DOCX file into a shareable PDF: it is parsed and rendered page by page, keeping headings and emphasis recognizable for printing or submission.",
+          "seoDescription": "Turn a DOCX file into a PDF in your browser. The document is rendered as an image on a single long page, good for sharing a read-only copy quickly.",
           "seoTitle": "Free Word to PDF Converter — No Upload"
         },
         {
@@ -2680,7 +2662,7 @@
           "route": "/gst-calculator",
           "popular": true,
           "title": "GST Calculator - Free Online Tool",
-          "seoDescription": "Add GST to an invoice amount and split it into base, tax and total at any rate, covering the Indian slabs of 5, 12, 18 and 28 percent in one pass.",
+          "seoDescription": "Add GST to a pre-tax price at any rate, including the 5%, 18% and 40% slabs, and see base, tax and total with notes on CGST, SGST and IGST splits.",
           "seoTitle": "GST Calculator India — All Slabs, Free"
         },
         {
@@ -2738,16 +2720,6 @@
           "seoTitle": "Length Converter — Metric & Imperial"
         },
         {
-          "id": "loan-calculator",
-          "name": "Loan Calculator",
-          "description": "Plan loans with EMI, total interest and amortization schedules. Borrow smarter — free.",
-          "route": "/loan-calculator",
-          "popular": false,
-          "title": "Loan Calculator - Free Online Tool",
-          "seoDescription": "Estimate the monthly payment on a mortgage or personal loan from principal, annual rate and term, then tweak the rate or term to retest the figure.",
-          "seoTitle": "Loan EMI Calculator — Interest & Schedule"
-        },
-        {
           "id": "margin-calculator",
           "name": "Margin Calculator",
           "description": "Feed in cost and sell price to see the gross margin percentage, useful when quoting, listing or repricing a product or service.",
@@ -2756,15 +2728,6 @@
           "title": "Margin Calculator - Free Online Tool",
           "seoDescription": "Turn a unit cost and selling price into a gross margin percentage, a quick sanity check on pricing before a product or service goes live for sale.",
           "seoTitle": "Profit Margin Calculator — Markup & Breakeven"
-        },
-        {
-          "id": "md5-generator",
-          "name": "MD5 Generator",
-          "description": "Hash pasted text or a text file with MD5 and see the matching SHA-1, SHA-256, SHA-512 and SHA-3 digests side by side on one screen.",
-          "route": "/md5-generator",
-          "popular": false,
-          "seoDescription": "Hash text or a file with MD5 for checksums and legacy systems, and see the matching SHA-1, SHA-256, SHA-512 and SHA-3 digests for the exact same input.",
-          "seoTitle": "MD5 Hash Generator — Instant Digests"
         },
         {
           "id": "sha256-hash-generator",
@@ -2827,7 +2790,7 @@
           "route": "/percentage-calculator",
           "popular": false,
           "seoDescription": "See what fraction one number is of another: type the part and the whole to get the percentage to four decimal places, ideal for quick homework checks.",
-          "seoTitle": "Percentage Calculator — Increase, Decrease & Of"
+          "seoTitle": "Percentage Calculator — What % Is X of Y"
         },
         {
           "id": "power-converter",
@@ -2871,7 +2834,7 @@
           "description": "Encode a link or text message as a QR code, adjust its size, quiet-zone margin and two colours, then export a PNG or SVG file for print.",
           "route": "/qr-code-generator",
           "popular": false,
-          "seoDescription": "Make coloured QR codes for links, text or contact cards, preview each one live, and download the finished code as a PNG or SVG file for print or web use.",
+          "seoDescription": "Make a static QR code for a link or a line of text, set its size, margin and colours, preview it live, and download it as a PNG or SVG file.",
           "seoTitle": "QR Code Generator — Custom & Free"
         },
         {
@@ -2954,15 +2917,6 @@
           "popular": false,
           "seoDescription": "Escape spaces, accents, ampersands and other symbols into percent-encoded form for links shared in emails, code, query strings and analytics tags.",
           "seoTitle": "URL Encoder — Encode Links Instantly"
-        },
-        {
-          "id": "url-opener",
-          "name": "URL Opener",
-          "description": "Paste a link, review the parsed host, path and query, then launch it in a new tab from the same panel once you know exactly where it goes.",
-          "route": "/url-opener",
-          "popular": false,
-          "seoDescription": "Paste a URL, check how it parses out, and open it in a new tab from a small inspector that shows the destination before your browser actually launches it.",
-          "seoTitle": "Bulk URL Opener — Open Multiple Links"
         },
         {
           "id": "url-parser",
@@ -3106,6 +3060,24 @@
           "popular": true,
           "seoDescription": "Draft a starter Terms and Conditions template around your site name and contact email, covering acceptance, licensing, disclaimers and liability.",
           "seoTitle": "Terms & Conditions Generator — Custom Policy"
+        },
+        {
+          "id": "time-zone-converter",
+          "name": "Time Zone Converter",
+          "description": "Convert a date and time between IANA time zones with correct daylight saving handling, and line up working hours across cities to find a meeting slot.",
+          "route": "/time-zone-converter",
+          "popular": false,
+          "seoDescription": "Convert a date and time between any time zones with correct daylight saving handling, see UTC offsets, and find shared working hours for a meeting.",
+          "seoTitle": "Time Zone Converter — DST-Aware Meeting Planner"
+        },
+        {
+          "id": "pomodoro-timer",
+          "name": "Pomodoro Timer",
+          "description": "A focus timer with 25/5/15-minute focus and break phases, a long break every four sessions, tab-title countdown, optional beep and desktop notifications.",
+          "route": "/pomodoro-timer",
+          "popular": false,
+          "seoDescription": "Free Pomodoro timer: 25-minute focus sessions with short and long breaks, editable lengths, tab-title countdown, beep and desktop notifications.",
+          "seoTitle": "Pomodoro Timer — Focus & Break Timer Online"
         }
       ]
     },
@@ -3593,15 +3565,6 @@
           "seoTitle": "Free Salary Calculator India — No Signup"
         },
         {
-          "id": "sgpa-to-cgpa-calculator",
-          "name": "SGPA to CGPA Calculator",
-          "description": "Calculate your cumulative GPA (CGPA) from semester-wise SGPA values. Supports credit-weighted and simple average methods.",
-          "route": "/sgpa-to-cgpa-calculator",
-          "popular": false,
-          "seoDescription": "Merge semester SGPAs into one cumulative CGPA for the degree, using a simple average of every term you enter, and extend it as fresh results land.",
-          "seoTitle": "SGPA to CGPA Calculator — Weighted & Simple"
-        },
-        {
           "id": "75-attendance-calculator",
           "name": "75% Attendance Calculator",
           "description": "Calculate how many classes you need to attend or can safely skip to maintain a minimum 75% attendance rate.",
@@ -3639,7 +3602,7 @@
           "popular": true,
           "title": "CGPA to Percentage Calculator - Free Online Tool",
           "seoDescription": "Indian placement and admission forms ask for percentage, not CGPA: pick the 9.5 multiplier, a 10x ratio or a custom factor to convert your score.",
-          "seoTitle": "CGPA to Percentage — CBSE, VTU, Mumbai Univ"
+          "seoTitle": "CGPA to Percentage Calculator — 9.5, 10x or 9x"
         },
         {
           "id": "required-marks-calculator",
@@ -3688,7 +3651,7 @@
           "route": "/compound-interest-calculator",
           "popular": false,
           "seoDescription": "Watch a lump sum and regular top-ups compound at the frequency you choose, with total contributed, interest earned and future value all broken out.",
-          "seoTitle": "Compound Interest Calculator — Growth Chart"
+          "seoTitle": "Compound Interest Calculator — With Top-Ups"
         },
         {
           "id": "mortgage-calculator",
@@ -3849,7 +3812,7 @@
           "description": "Calculate and compare your income tax under the Old vs New Tax Regimes for FY 2026-27 (AY 2027-28). Compare deductions, rebates, and slabs to find the optimal regime.",
           "route": "/income-tax-calculator",
           "popular": true,
-          "seoDescription": "Compare old versus new regime liability for FY 2026-27, weighing 80C, 80D and HRA deductions against the latest slabs, rebate and cess to see which wins.",
+          "seoDescription": "Estimate income tax under India's old and new regimes from salary, 80C, 80D and HRA inputs. Check the slab notes on the page before relying on the figure.",
           "seoTitle": "Free Income Tax Calculator India — No Signup"
         },
         {
@@ -3860,6 +3823,42 @@
           "popular": true,
           "seoTitle": "Freelance Rate Calculator — Hourly & Retainer",
           "seoDescription": "Free Freelance Hourly Rate Calculator. Estimate your optimal hourly rate, day rate, and retainers based on expenses, taxes, and billable hours."
+        },
+        {
+          "id": "hra-exemption-calculator",
+          "name": "HRA Exemption Calculator",
+          "description": "Work out how much of your house rent allowance is tax-exempt under the old regime, using the least-of-three rule and the FY 2026-27 city list.",
+          "route": "/hra-exemption-calculator",
+          "popular": false,
+          "seoDescription": "Find your tax-exempt HRA under the old regime with the least-of-three rule, the FY 2026-27 eight-city 50% list, and worked examples from real salaries.",
+          "seoTitle": "HRA Exemption Calculator — Old Regime, FY 2026-27"
+        },
+        {
+          "id": "ppf-calculator",
+          "name": "PPF Calculator",
+          "description": "Project your Public Provident Fund maturity value from a yearly deposit and the current rate, with 5-year extensions and a year-by-year table.",
+          "route": "/ppf-calculator",
+          "popular": false,
+          "seoDescription": "Estimate PPF maturity from a yearly deposit at the 7.1% rate, with 5-year extensions, a year-by-year table and the deposit-by-5-April rule explained.",
+          "seoTitle": "PPF Calculator — Maturity Value at 7.1%"
+        },
+        {
+          "id": "step-up-sip-calculator",
+          "name": "Step-Up SIP Calculator",
+          "description": "Project a SIP whose monthly amount rises every year by a fixed percentage, and compare it with a flat SIP of the same starting amount.",
+          "route": "/step-up-sip-calculator",
+          "popular": false,
+          "seoDescription": "Project a SIP that rises every year by a set percentage, see invested amount, gains and final value, and compare it with a flat SIP of the same start.",
+          "seoTitle": "Step-Up SIP Calculator — Yearly Top-Up"
+        },
+        {
+          "id": "cagr-calculator",
+          "name": "CAGR Calculator",
+          "description": "Find the compound annual growth rate between two values over any number of years or between two dates, or project a value at a given CAGR.",
+          "route": "/cagr-calculator",
+          "popular": false,
+          "seoDescription": "Calculate CAGR from start and end values over years or between two dates, or project a future value at a given CAGR, with worked examples and limits.",
+          "seoTitle": "CAGR Calculator — Annual Growth Rate"
         }
       ]
     },
@@ -3870,15 +3869,6 @@
       "description": "Resize and compress photos, signatures, and PDFs to fit exact official requirements for UPSC, SSC, NEET, JEE, and other major exams.",
       "tools": [
         {
-          "id": "ssc-photo-signature-resizer",
-          "name": "SSC Photo and Signature Resizer",
-          "description": "Resize and compress SSC photo (20-50KB) and signature (10-20KB) online for government exam forms. 100% compliant with SSC requirements.",
-          "route": "/ssc-photo-signature-resizer",
-          "popular": true,
-          "seoDescription": "Fit both SSC images inside spec: a 350x450 photo at 20-50KB and a 350x200 signature at 10-20KB, cropped and compressed for CGL, CHSL or GD notices.",
-          "seoTitle": "SSC Photo & Signature Resizer — CGL/GD Sizes"
-        },
-        {
           "id": "upsc-photo-resizer-350x350",
           "name": "UPSC Photo Resizer 350x350",
           "description": "Resize UPSC photo to 350x350 pixels and compress it for IAS, IFS, and other UPSC application forms.",
@@ -3886,15 +3876,6 @@
           "popular": true,
           "seoDescription": "Lock a portrait to the 350x350 square UPSC asks for, trimming and compressing until the file lands inside the 20-300KB window for CSE or IFS registration.",
           "seoTitle": "UPSC Photo Resizer 350x350 — Exact Pixels"
-        },
-        {
-          "id": "neet-photo-signature-resizer",
-          "name": "NEET Photo & Signature Resizer",
-          "description": "Resize and compress NEET photo and signature for application forms. Adjust size, dimensions, format, and file limit online.",
-          "route": "/neet-photo-signature-resizer",
-          "popular": true,
-          "seoDescription": "Prepare NEET paperwork: a photo sized to 480x640 pixels between 10-200KB and a signature at 350x150 within 4-30KB, so NTA's boxes accept both first time.",
-          "seoTitle": "NEET Photo & Signature Resizer — NTA Specs"
         },
         {
           "id": "upsc-photo-resizer",
@@ -3954,16 +3935,6 @@
           "popular": false,
           "seoDescription": "CUET forms expect a 350x450 photograph between 10-200KB plus a lean 350x150 signature inside 4-30KB; this handles both crops and the compression arithmetic.",
           "seoTitle": "CUET Photo Resizer — UG/PG Form Sizes"
-        },
-        {
-          "id": "railway-exam-photo-resizer",
-          "name": "Railway Exam Photo Resizer",
-          "description": "Resize photos and signatures for railway exam forms, including RRB and recruitment portal uploads.",
-          "route": "/railway-exam-photo-resizer",
-          "popular": false,
-          "title": "Railway Exam Photo Resizer - Free Online Tool",
-          "seoDescription": "Railway portals are strict about weight: photographs emerge at 350x450 inside 20-50KB and signatures at 350x150 inside 10-20KB, set for NTPC, Group D or ALP.",
-          "seoTitle": "Railway Photo Resizer — RRB NTPC/Group D"
         },
         {
           "id": "ibps-photo-resizer",
@@ -4041,15 +4012,6 @@
           "popular": false,
           "seoDescription": "Portals that cap PDFs near 200KB get a leaner document: the page structure is rebuilt and streams packed, with the finished weight checked before download.",
           "seoTitle": "Compress PDF Under 200KB — Forms Ready"
-        },
-        {
-          "id": "ssc-mts-photo-resizer",
-          "name": "SSC MTS Photo Resizer",
-          "description": "Resize and compress your passport photo and signature to meet the official SSC MTS online application requirements. Convert photos to 3.5 x 4.5 cm (20KB-50KB) and signatures to 10-20KB.",
-          "route": "/ssc-mts-photo-resizer",
-          "popular": true,
-          "seoDescription": "Tuned to the MTS notice: a photograph at 350x450 pixels inside 20-50KB and a signature at 350x200 inside 10-20KB, shown in preview before the form upload.",
-          "seoTitle": "SSC MTS Photo Resizer — Exact Specs"
         },
         {
           "id": "rrb-group-d-photo-resizer",

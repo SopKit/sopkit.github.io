@@ -44,6 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 		{ url: `${SITE_URL}/`, lastModified: siteUpdated, changeFrequency: "daily", priority: 1.0 },
 		{ url: `${SITE_URL}/about`, lastModified: siteUpdated, changeFrequency: "monthly", priority: 0.7 },
 		{ url: `${SITE_URL}/editorial-policy`, lastModified: siteUpdated, changeFrequency: "monthly", priority: 0.65 },
+		{ url: `${SITE_URL}/how-we-test-tools`, lastModified: siteUpdated, changeFrequency: "monthly", priority: 0.65 },
 		{ url: `${SITE_URL}/contact`, lastModified: siteUpdated, changeFrequency: "monthly", priority: 0.7 },
 		{ url: `${SITE_URL}/privacy`, lastModified: siteUpdated, changeFrequency: "monthly", priority: 0.7 },
 		{ url: `${SITE_URL}/terms`, lastModified: siteUpdated, changeFrequency: "monthly", priority: 0.7 },
@@ -137,7 +138,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 		...blogArchivePages,
 		...blogs.map((article) => ({
 			url: `${SITE_URL}/blog/${article.slug}`,
-			lastModified: new Date(article.date),
+			lastModified: new Date(article.dateModified ?? article.date),
 			changeFrequency: "monthly" as const,
 			priority: 0.7,
 		})),
