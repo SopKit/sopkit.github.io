@@ -71,3 +71,20 @@ export const RESOURCE_LINKS: readonly NavLink[] = [
 	{ label: "Embed a tool", href: STATIC_ROUTES.TOOL_ID },
 	{ label: "NPM packages", href: STATIC_ROUTES.PACKAGES },
 ];
+
+// Hand-picked everyday tools. Resolved against the registry at build time, so
+// a retired id simply drops out instead of rendering a dead link.
+export const POPULAR_TOOL_IDS = [
+	"pdf-merger",
+	"image-compressor",
+	"pdf-compressor",
+	"image-resizer",
+	"json-formatter",
+	"image-to-pdf",
+	"word-counter",
+	"qr-code-generator",
+	"password-generator",
+	"emi-calculator",
+	"cgpa-calculator",
+	"case-converter",
+];

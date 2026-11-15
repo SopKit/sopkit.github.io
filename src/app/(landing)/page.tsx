@@ -17,7 +17,7 @@ import { generateMetadata as baseGenerateMetadata } from "@/lib/seo";
 import { pageHref } from "@/seo/canonical";
 import StructuredData from "@/components/shared/StructuredData";
 import AdPlacement from "@/components/ads/AdPlacement";
-import { HUB_CATEGORIES } from "@/components/layout/site-nav";
+import { HUB_CATEGORIES, POPULAR_TOOL_IDS } from "@/components/layout/site-nav";
 import { SearchButton } from "@/components/layout/SiteActions";
 import {
 	FaqList,
@@ -35,23 +35,6 @@ export async function generateMetadata(): Promise<Metadata> {
 		path: "/",
 	});
 }
-
-// Hand-picked everyday tools. Resolved against the registry at build time, so
-// a retired id simply drops out instead of rendering a dead link.
-const POPULAR_TOOL_IDS = [
-	"pdf-merger",
-	"image-compressor",
-	"pdf-compressor",
-	"image-resizer",
-	"json-formatter",
-	"image-to-pdf",
-	"word-counter",
-	"qr-code-generator",
-	"password-generator",
-	"emi-calculator",
-	"cgpa-calculator",
-	"case-converter",
-];
 
 const FAQ_ITEMS: { question: string; answer: string }[] = [
 	{
