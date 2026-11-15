@@ -5,7 +5,7 @@ export const SITE_URL = "https://sopkit.space";
 export const SITE_DOMAIN = "sopkit.space";
 export const CONTACT_EMAIL = "shaswatraj3@gmail.com";
 export const COMPANY_OR_OWNER_NAME = "SopKit";
-export const LAST_UPDATED = "2026-09-21";
+export const LAST_UPDATED = "2026-11-15";
 
 // Counts are generated at build time by scripts/generate-tool-stats.mjs so
 // this module (imported by many client components) never pulls tools.json.

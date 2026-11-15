@@ -101,7 +101,7 @@ export default async function TermsPage() {
 							<section className="space-y-3">
 								<h2 className="text-lg font-semibold">5. Intellectual Property</h2>
 								<p className="text-sm leading-relaxed">
-									The Service, including its design, code, and content, is owned by SopKit and protected by applicable intellectual property laws. Our source code is available under the license specified in our <a href="https://github.com/SH20RAJ/SopKit" target="_blank" rel="noreferrer" className="text-primary underline">GitHub repository</a>.
+									The Service, including its design, code, and content, is owned by SopKit and protected by applicable intellectual property laws. Our source code is available under the license specified in our <a href={SITE_CONFIG.githubRepoUrl} target="_blank" rel="noopener noreferrer" className="text-primary underline">GitHub repository</a>.
 								</p>
 								<p className="text-sm leading-relaxed">
 									You retain all rights to files and content you process using our tools. We do not claim any ownership over your data.
@@ -116,21 +116,37 @@ export default async function TermsPage() {
 							</section>
 
 							<section className="space-y-3">
-								<h2 className="text-lg font-semibold">7. Limitation of Liability</h2>
+								<h2 className="text-lg font-semibold">7. Calculators, Generated Documents and Form Specifications</h2>
+								<ul className="list-disc list-inside text-sm space-y-1 ml-4">
+									<li><strong>Not professional advice:</strong> Tax, GST, loan, investment, salary and health calculators show the result of the formula described on each page. They are estimates for planning and learning, not financial, tax, legal or medical advice. Check binding figures with your lender, a tax professional, the official notification or a doctor.</li>
+									<li><strong>Templates:</strong> Generated letters, invoices, receipts and policies are starting drafts. You are responsible for reviewing them and for any use you make of them. Do not use any tool to create documents that misrepresent who you are or what happened.</li>
+									<li><strong>Upload specifications:</strong> Exam and government-portal presets reflect the published specifications we found when the preset was written. Notices change; always confirm against the current official notification before submitting.</li>
+								</ul>
+							</section>
+
+							<section className="space-y-3">
+								<h2 className="text-lg font-semibold">8. Third-Party Services and Advertising</h2>
+								<p className="text-sm leading-relaxed">
+									Some tools call third-party services, and the site may show ads served by Google AdSense. Those services have their own terms and privacy policies, described in our <a href="/privacy/" className="text-primary underline">Privacy Policy</a>. Links to other websites are provided for convenience; we do not control their content.
+								</p>
+							</section>
+
+							<section className="space-y-3">
+								<h2 className="text-lg font-semibold">9. Limitation of Liability</h2>
 								<p className="text-sm leading-relaxed">
 									In no event shall SopKit be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of the Service. For browser-based tools we have no access to your files and cannot be responsible for data loss, corruption, or the consequences of how you use the output.
 								</p>
 							</section>
 
 							<section className="space-y-3">
-								<h2 className="text-lg font-semibold">8. Modifications to Terms</h2>
+								<h2 className="text-lg font-semibold">10. Modifications to Terms</h2>
 								<p className="text-sm leading-relaxed">
 									We reserve the right to modify these Terms of Use at any time. Changes will be effective immediately upon posting on this page. Your continued use of the Service after modifications constitutes acceptance of the updated terms.
 								</p>
 							</section>
 
 							<section className="space-y-3">
-								<h2 className="text-lg font-semibold">9. Contact</h2>
+								<h2 className="text-lg font-semibold">11. Contact</h2>
 								<p className="text-sm leading-relaxed">
 									For questions about these Terms of Use, contact us at: <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="text-primary underline">{SITE_CONFIG.contactEmail}</a>
 								</p>

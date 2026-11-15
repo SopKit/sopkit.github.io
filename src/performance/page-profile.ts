@@ -10,7 +10,7 @@ import { MOBILE_CATEGORY_BUDGETS, DESKTOP_CATEGORY_BUDGETS } from "./budget";
  * Determines the category of a given route path
  */
 const MARKETING_ROUTES = new Set(["/", "", "/about", "/contact", "/pro"]);
-const LEGAL_CONTENT_ROUTES = new Set(["/privacy", "/terms", "/dmca", "/editorial-policy"]);
+const LEGAL_CONTENT_ROUTES = new Set(["/privacy", "/terms", "/dmca", "/editorial-policy", "/how-we-test-tools"]);
 const DIRECTORY_ROUTES = new Set(["/tools", "/archive", "/new-tools", "/tool-guides", "/packages", "/search"]);
 
 export function resolveRouteCategory(pathname: string): RouteCategory {
