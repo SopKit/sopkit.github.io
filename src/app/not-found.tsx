@@ -16,10 +16,10 @@ export const metadata: Metadata = {
 };
 
 export default function NotFoundPage() {
-	// Resolved on the server so the client view ships no registry JSON.
+	// Resolved on the server and passed as slim props; the view never imports the registry.
 	const suggestedTools: NotFoundSuggestedTool[] = getSearchToolRecords()
 		.filter((tool) => tool.popular)
-		.slice(0, 4)
+		.slice(0, 6)
 		.map(({ id, name, route, description }) => ({ id, name, route, description }));
 
 	return <NotFoundView suggestedTools={suggestedTools} />;
