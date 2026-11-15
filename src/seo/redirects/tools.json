@@ -893,5 +893,55 @@
     "from": "/top-10-free-online-tools-for-seo",
     "to": "/seo-tools",
     "reason": "guide page described retired SEO checker tools; merged into the SEO hub"
+  },
+  {
+    "from": "/loan-calculator",
+    "to": "/emi-calculator",
+    "reason": "duplicate of /emi-calculator (same BuiltInCalculators kind=loan-calculator) (2026-11-15 thin-content triage)"
+  },
+  {
+    "from": "/resume-keyword-matcher",
+    "to": "/resume-ats-score-checker",
+    "reason": "duplicate of /resume-ats-score-checker (same ResumeATSChecker component, no props) (2026-11-15 thin-content triage)"
+  },
+  {
+    "from": "/url-opener",
+    "to": "/url-parser",
+    "reason": "duplicate of /url-parser (same UrlParserTool; the page did not open URLs in bulk as its title said) (2026-11-15 thin-content triage)"
+  },
+  {
+    "from": "/sgpa-to-cgpa-calculator",
+    "to": "/cgpa-calculator",
+    "reason": "duplicate of /cgpa-calculator (same AcademicGradesCalculator defaultTab=cgpa) (2026-11-15 thin-content triage)"
+  },
+  {
+    "from": "/md5-generator",
+    "to": "/sha256-hash-generator",
+    "reason": "duplicate of /sha256-hash-generator (same HashGeneratorTool, which shows MD5 alongside SHA digests) (2026-11-15 thin-content triage)"
+  },
+  {
+    "from": "/neet-photo-signature-resizer",
+    "to": "/neet-photo-resizer",
+    "reason": "duplicate of /neet-photo-resizer (same ExamPhotoResizer examName=NEET, photo and signature modes) (2026-11-15 thin-content triage)"
+  },
+  {
+    "from": "/ssc-photo-signature-resizer",
+    "to": "/ssc-photo-resizer",
+    "reason": "duplicate of /ssc-photo-resizer (same ExamPhotoResizer examName=SSC) (2026-11-15 thin-content triage)"
+  },
+  {
+    "from": "/ssc-mts-photo-resizer",
+    "to": "/ssc-photo-resizer",
+    "reason": "duplicate of /ssc-photo-resizer (same ExamPhotoResizer examName=SSC; MTS uses the SSC spec) (2026-11-15 thin-content triage)"
+  },
+  {
+    "from": "/railway-exam-photo-resizer",
+    "to": "/rrb-group-d-photo-resizer",
+    "reason": "duplicate of /rrb-group-d-photo-resizer (same ExamPhotoResizer examName=Railway) (2026-11-15 thin-content triage)"
+  },
+  {
+    "from": "/svg-to-jpg",
+    "to": "/svg-to-png",
+    "reason": "near-duplicate of /svg-to-png (same ImageConverterTool; JPEG output drops SVG transparency, PNG is the right default) (2026-11-15 thin-content triage)"
   }
 ]

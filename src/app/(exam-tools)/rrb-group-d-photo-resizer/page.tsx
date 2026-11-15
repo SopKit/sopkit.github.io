@@ -7,7 +7,7 @@ import { generateToolMetadata } from "@/lib/seo";
 const relatedToolIds = [
 	"ssc-photo-resizer",
 	"signature-resizer-under-20kb",
-	"railway-exam-photo-resizer",
+	"neet-photo-resizer",
 	"pan-card-photo-resizer",
 	"photo-compressor-under-50kb",
 	"compress-image-to-20kb",
