@@ -1,23 +1,16 @@
 import type { Metadata } from "next";
+import { constructPageMetadata } from "@/seo/metadata";
 import ArchitectureCanvas from "@/components/features/ArchitectureCanvas";
 import { Container } from "@/components/layout/Container";
 import Link from "next/link";
 import { ChevronRight, Layers, Cpu, Share2, Workflow } from "lucide-react";
 import { SITE_URL } from "@/constants/config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = constructPageMetadata({
   title: "Free Architecture Canvas — System Design Visualizer",
   description: "Design, simulate, and export modern cloud architectures and microservices. Drag-and-drop nodes, estimate end-to-end latency, and export to Mermaid diagrams.",
-  alternates: {
-    canonical: `${SITE_URL}/architecture-canvas/`,
-  },
-  openGraph: {
-    title: "Architecture Canvas — Interactive System Design Tool",
-    description: "Visual cloud system design visualizer with real-time latency simulation and Mermaid.js export. Design and simulate modern cloud architectures in your browser.",
-    url: `${SITE_URL}/architecture-canvas/`,
-    type: "website",
-  },
-};
+  pathname: "/architecture-canvas",
+});
 
 export default function ArchitectureCanvasPage() {
   const jsonLd = {

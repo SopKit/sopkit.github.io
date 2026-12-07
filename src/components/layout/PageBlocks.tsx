@@ -29,26 +29,23 @@ import type { ToolCardItem } from "@/components/layout/tool-card-items";
 export type { ToolCardItem };
 
 /**
- * Page frame: the single <main> landmark (skip-link target) and width.
- * Pages inside a route-group layout that already renders <main> pass
- * `landmark={false}` so the landmark is never nested.
+ * Page content container: width and vertical spacing inside the root layout's
+ * main landmark.
  */
 export function PageMain({
 	children,
 	size = "xl",
-	landmark = true,
 }: {
 	children: React.ReactNode;
 	size?: ContainerSize;
 	landmark?: boolean;
 }) {
-	const Root = landmark ? "main" : "div";
 	return (
-		<Root id="main-content">
+		<div>
 			<Container size={size} className="py-8 sm:py-12">
 				<VStack gap={10}>{children}</VStack>
 			</Container>
-		</Root>
+		</div>
 	);
 }
 

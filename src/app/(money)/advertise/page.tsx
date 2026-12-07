@@ -1,13 +1,13 @@
-import { SITE_URL } from "@/constants/config";
+import { constructPageMetadata } from "@/seo/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = constructPageMetadata({
 	title: "Advertise on SopKit - Sponsor Tools and Categories",
 	description: "Sponsor a SopKit category, tool page, newsletter placement, or contextual sponsored slot for software, education, design, and developer audiences.",
-	alternates: { canonical: `${SITE_URL}/advertise` },
-};
+	pathname: "/advertise",
+});
 
 const placements = [
 	["Small Placement", "Rs 999/month", "Contextual placement on a safe utility page."],
@@ -17,7 +17,7 @@ const placements = [
 
 export default function AdvertisePage() {
 	return (
-		<main className="container mx-auto max-w-5xl px-4 py-16 space-y-12">
+		<div className="container mx-auto max-w-5xl px-4 py-16 space-y-12">
 			<section className="max-w-3xl space-y-5">
 				<h1 className="text-4xl font-extrabold tracking-tight md:text-6xl">Advertise on SopKit</h1>
 				<p className="text-lg leading-relaxed text-muted-foreground">
@@ -35,6 +35,6 @@ export default function AdvertisePage() {
 					</div>
 				))}
 			</section>
-		</main>
+		</div>
 	);
 }

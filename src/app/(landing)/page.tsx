@@ -169,7 +169,7 @@ export default function LandingPage() {
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema()).replace(/</g, "\\u003c") }}
 			/>
 
-			<PageMain>
+			<PageMain landmark={false}>
 				<PageIntro
 					eyebrow="Free browser tools"
 					title="Everyday file, text and data tools that run in your browser"

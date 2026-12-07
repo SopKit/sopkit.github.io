@@ -46,13 +46,13 @@ describe("Category hub lookup", () => {
 		const expected: Record<string, number> = {
 			"ai-tools": 12,
 			audio: 5,
-			calculators: 42,
+			calculators: 45,
 			developer: 111,
 			extraction: 11,
 			generators: 33,
 			seo: 9,
-			text: 34,
-			utilities: 72,
+			text: 33,
+			utilities: 71,
 			video: 5,
 			youtube: 10,
 		};

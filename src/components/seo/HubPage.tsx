@@ -49,7 +49,7 @@ export type HubPageProps = {
 	includeItemList?: boolean;
 	/** Number of tools to list in the flat grid (all by default). */
 	limit?: number;
-	/** The route-group layout already renders <main>; do not nest another. */
+	/** Kept for compatibility; root layout owns the main landmark. */
 	inLayoutMain?: boolean;
 };
 

@@ -2,13 +2,13 @@ import Link from "next/link";
 import { SITE_CONFIG, SITE_URL } from "@/constants/config";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { pageHref } from "@/seo/canonical";
+import { constructPageMetadata } from "@/seo/metadata";
 
-export const metadata = {
+export const metadata = constructPageMetadata({
   title: "Editorial Policy — How SopKit Creates and Maintains Content",
-  description: "How SopKit writes tool notes and guides from the tool's own code, checks facts, uses AI assistance, dates updates and corrects mistakes when readers report them.",
-  alternates: { canonical: `${SITE_URL}/editorial-policy` },
-  robots: { index: true, follow: true },
-};
+  description: "How SopKit writes tool notes and guides from code, checks facts, uses AI assistance, dates updates, and corrects reader-reported mistakes.",
+  pathname: "/editorial-policy",
+});
 
 export default function EditorialPolicyPage() {
   const tool = {
