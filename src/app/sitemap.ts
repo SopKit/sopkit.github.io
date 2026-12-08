@@ -5,6 +5,7 @@ import { SITE_CONFIG, SITE_URL } from "@/constants/config";
 import { seoOpportunities } from "@/data/seo-opportunities";
 import { intentData } from "@/lib/intent-data";
 import { getMonetizationDecision } from "@/data/monetization";
+import { isCuratedContent } from "@/data/content-curation";
 import toolLastmodData from "@/data/tool-lastmod.json";
 import { buildCanonicalUrl } from "@/seo/canonical";
 
@@ -121,7 +122,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			lastModified: toolLastmod[tool.route] ? new Date(toolLastmod[tool.route]) : siteUpdated,
 			changeFrequency: "weekly" as const,
 			priority: tool.popular ? 0.9 : 0.75,
-			_indexable: getMonetizationDecision({ slug: tool.id, category: tool.category }).indexable,
+			_indexable:
+				getMonetizationDecision({ slug: tool.id, category: tool.category }).indexable &&
+				isCuratedContent(tool.id),
 		}))
 		.filter((tool) => tool._indexable)
 		.map(({ _indexable, ...tool }) => tool);

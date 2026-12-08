@@ -24,6 +24,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [QR Code Reader](https://sopkit.space/qr-code-reader/)
 - **Description**: Scan and decode QR codes from images or using your camera online for free. Secure, browser-based QR reader with instant results and no data storage.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/qr-code-reader.md
 
 #### [Bio Generator](https://sopkit.space/bio-generator/)
 - **Description**: Create compelling, aesthetic social media bios and profile elevator pitches tailored for Instagram, Twitter/X, TikTok, and LinkedIn.
@@ -61,6 +62,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Resignation Letter Generator](https://sopkit.space/resignation-letter-generator/)
 - **Description**: Generate professional resignation letters in seconds. Choose between formal, polite, or short-notice templates and print or download instantly.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/resignation-letter-generator.md
 
 #### [Bio Data Maker](https://sopkit.space/bio-data-maker/)
 - **Description**: Create beautiful marriage biodata sheets or professional resumes. Upload photos, input family or job details, and print a custom layout.
@@ -75,9 +77,11 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Hashtag Generator](https://sopkit.space/hashtag-generator/)
 - **Description**: Generate reach-boosting hashtags for Instagram Reels, TikTok, YouTube and X. Mix niche and trending tags, copy the full set in one click — free.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/hashtag-generator.md
 
 #### [Slogan Generator](https://sopkit.space/slogan-generator/)
 - **Description**: Matches your brand name against eight familiar slogan patterns to produce taglines like Simply the Best or Built for Success.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/slogan-generator.md
 
 #### [Logo Idea Generator](https://sopkit.space/logo-idea-generator/)
 - **Description**: Brainstorm logo concepts with style directions, icon ideas, color moods and font pairings for your brand. Free creative brief in one click.
@@ -85,24 +89,31 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [GBP Description Generator](https://sopkit.space/google-business-profile-description-generator/)
 - **Description**: Wraps a business name and service keywords into a single plain paragraph covering experience, reliability and a call to get in touch.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/google-business-profile-description-generator.md
 
 #### [Review Reply Generator](https://sopkit.space/review-reply-generator/)
 - **Description**: Reply to Google, Yelp and Trustpilot reviews like a pro — polite thanks for praise, calm recovery for complaints. Copy-ready drafts, free.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/review-reply-generator.md
 
 #### [Menu Description Generator](https://sopkit.space/restaurant-menu-description-generator/)
 - **Description**: Write mouth-watering menu descriptions for dishes, cafes and restaurants. Sensory words that sell specials, combos and chef signatures — free.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/restaurant-menu-description-generator.md
 
 #### [Client Proposal Generator](https://sopkit.space/client-proposal-generator/)
 - **Description**: Builds a short markdown proposal with scope, deliverables, pricing and next steps already filled in around your project name.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/client-proposal-generator.md
 
 #### [Payment Reminder Generator](https://sopkit.space/payment-reminder-generator/)
 - **Description**: Write firm-but-polite payment reminders and overdue invoice emails. Escalating tones from nudge to final notice — copy and send free.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/payment-reminder-generator.md
 
 #### [Product Description Generator](https://sopkit.space/product-description-generator/)
 - **Description**: Write benefit-driven product descriptions for Shopify, Amazon and Etsy with features, specs and SEO keywords. Copy-ready listings, free.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/product-description-generator.md
 
 #### [Refund Policy Generator](https://sopkit.space/refund-policy-generator/)
 - **Description**: Generate a clear refund and returns policy for your store — windows, conditions, exclusions and process steps. Store-ready text, free.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/refund-policy-generator.md
 
 #### [Love Calculator](https://sopkit.space/love-calculator/)
 - **Description**: Calculate relationship compatibility based on name numerology and astronomical alignment. Discover your love score instantly with our free interactive compatibility calculator.
@@ -136,6 +147,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Gemini Watermark Remover](https://sopkit.space/gemini-watermark-remover/)
 - **Description**: Remove the Google Gemini AI logo and watermarks from your images online. Process 100% client-side inside your browser for complete privacy.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/gemini-watermark-remover.md
 
 #### [SVG to PNG Converter](https://sopkit.space/svg-to-png/)
 - **Description**: Convert scalable vector graphics (SVG) into high-quality PNG images with transparent backgrounds.
@@ -145,6 +157,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [ICO to PNG Converter](https://sopkit.space/ico-to-png/)
 - **Description**: Unpacks an ICO favicon or app icon into its individual sizes and saves the frame you choose as a PNG with transparency preserved.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/ico-to-png-converter.md
 
 #### [JPG to PNG Converter](https://sopkit.space/jpg-to-png/)
 - **Description**: Re-saves a JPEG as a lossless PNG so further edits, layers and re-exports stop stacking fresh compression artifacts on every save.
@@ -163,6 +176,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Pro Image Color Picker](https://sopkit.space/image-color-picker/)
 - **Description**: Click any pixel for HEX, RGB, HSL and CMYK values, zoom in for precision and stack a swatch history while assembling a palette.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-color-picker-pro.md
 
 #### [Background Remover](https://sopkit.space/background-remover/)
 - **Description**: Removes near-white or near-black plain backdrops from product shots and scans and returns a transparent PNG, processed in your browser.
@@ -173,6 +187,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [EXIF Reader](https://sopkit.space/exif-reader/)
 - **Description**: Extract metadata and EXIF data from images including camera settings and GPS location.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/exif-reader.md
 
 #### [Favicon Generator](https://sopkit.space/favicon-generator/)
 - **Description**: Generate favicons from text, images, or emojis for websites.
@@ -187,6 +202,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Circular Image Crop](https://sopkit.space/circular-image-crop/)
 - **Description**: Crop images into perfect circular shapes online. Ideal for profile pictures and social media avatars.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/circular-image-crop.md
 
 #### [Image Watermark Adder](https://sopkit.space/image-watermark/)
 - **Description**: Add text or image logo watermarks to your pictures. Customize opacity, size, positioning, and rotation to protect your images online.
@@ -221,6 +237,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Compress Image to 20KB](https://sopkit.space/compress-image-to-20kb/)
 - **Description**: Compress any image file (JPG, PNG, WebP) to fit strictly under 20KB while maintaining the best possible visual clarity.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/compress-image-to-20kb.md
 
 #### [Resize Image in CM](https://sopkit.space/resize-image-in-cm/)
 - **Description**: Resize your images by specifying width and height in centimeters (cm), millimeters (mm), or inches for printing and forms.
@@ -245,6 +262,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Image DPI Converter](https://sopkit.space/image-dpi-converter/)
 - **Description**: Change or convert your image's DPI (Dots Per Inch) to 300, 600, or custom values for official applications and printing.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-dpi-converter.md
 
 #### [Photo Editor](https://sopkit.space/photo-editor/)
 - **Description**: Crop, adjust, filter, annotate and layer photos
@@ -281,6 +299,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Contact Sheet](https://sopkit.space/contact-sheet/)
 - **Description**: Lay out many images in a captioned grid
+- **Markdown Representation**: https://sopkit.space/tool-markdown/contact-sheet.md
 
 #### [Image Dimensions](https://sopkit.space/image-dimensions/)
 - **Description**: Width, height, aspect ratio and megapixels
@@ -317,6 +336,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Edge Detection](https://sopkit.space/edge-detection/)
 - **Description**: Sobel edges: outlines of an image
+- **Markdown Representation**: https://sopkit.space/tool-markdown/edge-detection.md
 
 #### [Photo to Pencil Sketch](https://sopkit.space/photo-to-sketch/)
 - **Description**: Turn a photo into a pencil drawing
@@ -332,6 +352,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Film Grain](https://sopkit.space/film-grain/)
 - **Description**: Add analog grain and noise
+- **Markdown Representation**: https://sopkit.space/tool-markdown/film-grain.md
 
 #### [Blur Image](https://sopkit.space/blur-image/)
 - **Description**: Blur a whole image (for backgrounds)
@@ -341,15 +362,18 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Gamma Correction](https://sopkit.space/gamma-correction/)
 - **Description**: Brighten or darken midtones
+- **Markdown Representation**: https://sopkit.space/tool-markdown/gamma-correction.md
 
 #### [Hue Shift](https://sopkit.space/hue-shift/)
 - **Description**: Rotate every color around the color wheel
+- **Markdown Representation**: https://sopkit.space/tool-markdown/hue-shift.md
 
 #### [Solarize](https://sopkit.space/solarize-image/)
 - **Description**: Partially inverted, surreal tones
 
 #### [Color Blindness Check (Image)](https://sopkit.space/image-color-blindness/)
 - **Description**: Preview a screenshot or chart under four types of color blindness
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-color-blindness.md
 
 #### [Image Viewer](https://sopkit.space/image-viewer/)
 - **Description**: Zoom, pan and flip through images with the keyboard
@@ -365,9 +389,11 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Batch Crop to Ratio](https://sopkit.space/batch-crop/)
 - **Description**: Crop many images to 1:1, 4:5, 16:9 and more
+- **Markdown Representation**: https://sopkit.space/tool-markdown/batch-crop.md
 
 #### [Add Border & Frame](https://sopkit.space/image-border/)
 - **Description**: Borders, padding, shadows and a background around photos
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-border.md
 
 #### [Rounded Corners](https://sopkit.space/rounded-corners/)
 - **Description**: Round the corners of any image (transparent PNG)
@@ -380,6 +406,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Browser Mockup](https://sopkit.space/browser-mockup/)
 - **Description**: Put a screenshot in a browser window
+- **Markdown Representation**: https://sopkit.space/tool-markdown/browser-mockup.md
 
 #### [macOS Window Frame](https://sopkit.space/macos-window-frame/)
 - **Description**: Screenshot in a macOS window with traffic lights
@@ -416,6 +443,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Green Screen Remover](https://sopkit.space/green-screen-remover/)
 - **Description**: Chroma-key green or blue backgrounds with spill suppression
+- **Markdown Representation**: https://sopkit.space/tool-markdown/green-screen-remover.md
 
 #### [Add Caption to Image](https://sopkit.space/add-caption/)
 - **Description**: A clean caption bar above or below an image
@@ -437,6 +465,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Trim Transparent Image Edges](https://sopkit.space/image-auto-trim/)
 - **Description**: Crop transparent padding using an alpha threshold
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-auto-trim.md
 
 #### [PNG Chunk Inspector](https://sopkit.space/png-chunk-inspector/)
 - **Description**: Inspect PNG chunks, offsets and CRC checksums
@@ -455,9 +484,11 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [HEIC Converter](https://sopkit.space/heic-converter/)
 - **Description**: Convert HEIC or HEIF images to JPEG, PNG or WebP
+- **Markdown Representation**: https://sopkit.space/tool-markdown/heic-converter.md
 
 #### [Image OCR to Text](https://sopkit.space/image-ocr/)
 - **Description**: Extract printed English text from images locally inside your browser using Tesseract WASM.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-ocr.md
 
 #### [TIFF Converter](https://sopkit.space/tiff-converter/)
 - **Description**: Convert a selected TIFF page to PNG, JPEG or WebP
@@ -488,12 +519,15 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Document Scanner](https://sopkit.space/document-scanner/)
 - **Description**: Detect visible page edges in photos and export straightened PNG pages or one PDF
+- **Markdown Representation**: https://sopkit.space/tool-markdown/document-scanner.md
 
 #### [Remove Solid Image Background](https://sopkit.space/image-color-background-remover/)
 - **Description**: Remove connected background color starting at the edges
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-color-background-remover.md
 
 #### [Image Layer Editor](https://sopkit.space/image-layer-editor/)
 - **Description**: Stack images or open a raster PSD, edit layers and masks, then export PNG or PSD
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-layer-editor.md
 
 
 ### Text Tools Tools
@@ -503,6 +537,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Remove Duplicate Lines](https://sopkit.space/remove-duplicate-lines/)
 - **Description**: Clean up your lists and data by automatically removing identical lines of text. Fast and private.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/remove-duplicate-lines.md
 
 #### [Markdown to HTML Converter](https://sopkit.space/markdown-to-html/)
 - **Description**: Convert Markdown text into clean HTML code for your website, blog, or email newsletters.
@@ -524,6 +559,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Slug to Text Converter](https://sopkit.space/slug-to-text-converter/)
 - **Description**: Convert URL slugs with hyphens or underscores back into clean, readable text strings.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/slug-to-text-converter.md
 
 #### [Word Frequency Counter](https://sopkit.space/word-frequency-counter/)
 - **Description**: Ranks every term in a document by occurrences and shows each one's share of the total, exposing overworked words and keyword balance.
@@ -538,30 +574,39 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Random Word Generator](https://sopkit.space/random-word-generator/)
 - **Description**: Generate random words instantly for creative writing, brainstorming, or vocabulary practice. Our free online tool offers customizable options for word type and quantity. Fun and fast.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/random-word-generator.md
 
 #### [Resume ATS Score Checker](https://sopkit.space/resume-ats-score-checker/)
 - **Description**: Check your resume ATS score, keyword match, formatting issues, missing skills, and job-fit suggestions instantly. Free resume checker for students and professionals.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/resume-ats-score-checker.md
 
 #### [Cover Letter Generator](https://sopkit.space/cover-letter-generator/)
 - **Description**: Generate a personalized cover letter for internships, fresher jobs, remote jobs, and startup roles in seconds. Professional and ready to edit.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/cover-letter-generator.md
 
 #### [LinkedIn Headline Generator](https://sopkit.space/linkedin-headline-generator/)
 - **Description**: Create professional LinkedIn headlines that stand out. Generate multiple variations for developers, students, freelancers, and marketers.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/linkedin-headline-generator.md
 
 #### [Internship Application Message Generator](https://sopkit.space/internship-message-generator/)
 - **Description**: Generate short, human internship messages for LinkedIn, email, and founder outreach. Perfect for students and freshers.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/internship-message-generator.md
 
 #### [Comma Separator](https://sopkit.space/comma-separator/)
 - **Description**: Convert lists, columns, or text into comma-separated values (CSV) instantly. Our free online Comma Separator is perfect for data cleaning and formatting tasks. Privacy-focused browser tool.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/comma-separator.md
 
 #### [Line Sorter](https://sopkit.space/line-sorter/)
 - **Description**: Sort lists, names, or lines alphabetically or by length instantly. Our free online Line Sorter helps you organize data for cleaner documentation and code. Privacy-friendly and fast.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/line-sorter.md
 
 #### [Lorem Ipsum Generator](https://sopkit.space/lorem-ipsum/)
 - **Description**: Generate custom Lorem Ipsum text for your designs.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/lorem-ipsum-generator.md
 
 #### [Remove Line Breaks](https://sopkit.space/remove-line-breaks/)
 - **Description**: Remove line breaks, carriage returns, and extra whitespace from your text instantly. Perfect for cleaning up copied content for clean formatting. Free and privacy-focused online tool.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/remove-line-breaks.md
 
 #### [Text Compare](https://sopkit.space/text-compare/)
 - **Description**: Compare two text snippets side-by-side to find differences instantly. Our free online Text Compare tool highlights additions, deletions, and changes with high precision. Secure and browser-based.
@@ -588,15 +633,18 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Kruti Dev to Unicode Converter](https://sopkit.space/kruti-dev-to-unicode/)
 - **Description**: Convert legacy Kruti Dev 010 font layout text to standard Unicode Devanagari Hindi text dynamically.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/kruti-dev-to-unicode.md
 
 #### [Unicode to Kruti Dev Converter](https://sopkit.space/unicode-to-kruti-dev/)
 - **Description**: Convert standard Unicode Devanagari Hindi text to legacy Kruti Dev 010 font layout text dynamically.
 
 #### [Hinglish to Hindi Converter](https://sopkit.space/hinglish-to-hindi/)
 - **Description**: Convert phonetic Hinglish (Roman English) text into standard Unicode Hindi (Devanagari) dynamically.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/hinglish-to-hindi.md
 
 #### [Hindi Typing Tool](https://sopkit.space/hindi-typing-tool/)
 - **Description**: Type in English and get it transliterated to Hindi in real-time. Free online Devanagari phonetic Hindi typing utility.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/hindi-typing-tool.md
 
 #### [Fancy Text Generator](https://sopkit.space/fancy-text-generator/)
 - **Description**: Generate stylish text, cursive fonts, gothic letters, bubble symbols, and gaming nicknames instantly. Copy and paste stylish names for Instagram, Twitter, and FreeFire.
@@ -606,33 +654,40 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [camelCase](https://sopkit.space/camel-case/)
 - **Description**: Convert text to camelCase
+- **Markdown Representation**: https://sopkit.space/tool-markdown/camel-case.md
 
 #### [PascalCase](https://sopkit.space/pascal-case/)
 - **Description**: Convert text to PascalCase
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pascal-case.md
 
 #### [snake_case](https://sopkit.space/snake-case/)
 - **Description**: Convert text to snake_case
 
 #### [kebab-case](https://sopkit.space/kebab-case/)
 - **Description**: Convert text to kebab-case
+- **Markdown Representation**: https://sopkit.space/tool-markdown/kebab-case.md
 
 #### [Whitespace Visualizer](https://sopkit.space/whitespace-visualizer/)
 - **Description**: Reveal tabs, NBSPs and invisible characters
 
 #### [CONSTANT_CASE](https://sopkit.space/constant-case/)
 - **Description**: Convert text to CONSTANT_CASE
+- **Markdown Representation**: https://sopkit.space/tool-markdown/constant-case.md
 
 #### [dot.case](https://sopkit.space/dot-case/)
 - **Description**: Convert text to dot.case
+- **Markdown Representation**: https://sopkit.space/tool-markdown/dot-case.md
 
 #### [path/case](https://sopkit.space/path-case/)
 - **Description**: Convert text to path/case
+- **Markdown Representation**: https://sopkit.space/tool-markdown/path-case.md
 
 #### [Title Case](https://sopkit.space/title-case/)
 - **Description**: Convert text to Title Case
 
 #### [Sentence case](https://sopkit.space/sentence-case/)
 - **Description**: Convert text to Sentence case
+- **Markdown Representation**: https://sopkit.space/tool-markdown/sentence-case.md
 
 #### [Markdown Editor](https://sopkit.space/markdown-editor/)
 - **Description**: Write Markdown with a live, sanitized preview
@@ -645,24 +700,30 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Character Counter](https://sopkit.space/character-counter/)
 - **Description**: Characters with and without spaces, bytes
+- **Markdown Representation**: https://sopkit.space/tool-markdown/character-counter.md
 
 #### [Reading Time](https://sopkit.space/reading-time/)
 - **Description**: Estimate reading and speaking time
+- **Markdown Representation**: https://sopkit.space/tool-markdown/reading-time.md
 
 #### [Reverse Lines](https://sopkit.space/reverse-lines/)
 - **Description**: Flip the order of lines
 
 #### [Remove Empty Lines](https://sopkit.space/remove-empty-lines/)
 - **Description**: Delete blank lines
+- **Markdown Representation**: https://sopkit.space/tool-markdown/remove-empty-lines.md
 
 #### [Extract Hashtags](https://sopkit.space/extract-hashtags/)
 - **Description**: Collect #hashtags from posts
+- **Markdown Representation**: https://sopkit.space/tool-markdown/extract-hashtags.md
 
 #### [Extract Mentions](https://sopkit.space/extract-mentions/)
 - **Description**: Collect @mentions from posts
+- **Markdown Representation**: https://sopkit.space/tool-markdown/extract-mentions.md
 
 #### [Find & Replace](https://sopkit.space/find-replace/)
 - **Description**: Replace text with plain or regex search
+- **Markdown Representation**: https://sopkit.space/tool-markdown/find-replace.md
 
 #### [Line Numbers](https://sopkit.space/line-numbers/)
 - **Description**: Add or remove line numbers
@@ -672,27 +733,33 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Markdown TOC Generator](https://sopkit.space/markdown-toc/)
 - **Description**: Table of contents with GitHub-style anchors
+- **Markdown Representation**: https://sopkit.space/tool-markdown/markdown-toc.md
 
 #### [Markdown Link Extractor](https://sopkit.space/markdown-link-extractor/)
 - **Description**: Every link, image and reference in a Markdown file
+- **Markdown Representation**: https://sopkit.space/tool-markdown/markdown-link-extractor.md
 
 #### [Markdown Formatter](https://sopkit.space/markdown-formatter/)
 - **Description**: Consistent headings, bullets and spacing
 
 #### [Duplicate Word Finder](https://sopkit.space/duplicate-word-finder/)
 - **Description**: Overused words and accidental doubles like “the the”
+- **Markdown Representation**: https://sopkit.space/tool-markdown/duplicate-word-finder.md
 
 #### [Repeated Phrase Finder](https://sopkit.space/repeated-phrase-finder/)
 - **Description**: Phrases you used more than once
+- **Markdown Representation**: https://sopkit.space/tool-markdown/repeated-phrase-finder.md
 
 #### [Shuffle Lines](https://sopkit.space/shuffle-lines/)
 - **Description**: Randomize the order of lines
+- **Markdown Representation**: https://sopkit.space/tool-markdown/shuffle-lines.md
 
 #### [Trim Whitespace](https://sopkit.space/trim-whitespace/)
 - **Description**: Remove spaces at the start and end of every line
 
 #### [Remove Extra Spaces](https://sopkit.space/remove-extra-spaces/)
 - **Description**: Collapse runs of spaces into one
+- **Markdown Representation**: https://sopkit.space/tool-markdown/remove-extra-spaces.md
 
 #### [Strip HTML Tags](https://sopkit.space/strip-html-tags/)
 - **Description**: Plain text from HTML markup
@@ -708,6 +775,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Paragraph Counter](https://sopkit.space/paragraph-counter/)
 - **Description**: How many paragraphs, words per paragraph
+- **Markdown Representation**: https://sopkit.space/tool-markdown/paragraph-counter.md
 
 #### [Line Counter](https://sopkit.space/line-counter/)
 - **Description**: Lines, blank lines and the longest line
@@ -717,12 +785,15 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Bold Text Generator](https://sopkit.space/bold-text-generator/)
 - **Description**: 𝐁𝐨𝐥𝐝 Unicode text for posts and bios
+- **Markdown Representation**: https://sopkit.space/tool-markdown/bold-text-generator.md
 
 #### [Italic Text Generator](https://sopkit.space/italic-text-generator/)
 - **Description**: 𝘐𝘵𝘢𝘭𝘪𝘤 Unicode text that pastes anywhere
+- **Markdown Representation**: https://sopkit.space/tool-markdown/italic-text-generator.md
 
 #### [Cursive Text Generator](https://sopkit.space/cursive-text-generator/)
 - **Description**: 𝒮𝒸𝓇𝒾𝓅𝓉 and cursive Unicode letters
+- **Markdown Representation**: https://sopkit.space/tool-markdown/cursive-text-generator.md
 
 #### [Strikethrough Text](https://sopkit.space/strikethrough-text/)
 - **Description**: S̶t̶r̶i̶k̶e̶ through text with combining marks
@@ -732,12 +803,15 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Small Caps Text](https://sopkit.space/small-caps-text/)
 - **Description**: sᴍᴀʟʟ ᴄᴀᴘs Unicode text
+- **Markdown Representation**: https://sopkit.space/tool-markdown/small-caps-text.md
 
 #### [Bubble Text](https://sopkit.space/bubble-text/)
 - **Description**: Ⓒⓘⓡⓒⓛⓔⓓ and squared letters
+- **Markdown Representation**: https://sopkit.space/tool-markdown/bubble-text.md
 
 #### [Fancy Text to Plain Text](https://sopkit.space/fancy-to-plain-text/)
 - **Description**: Turn Unicode-styled text back into normal letters
+- **Markdown Representation**: https://sopkit.space/tool-markdown/fancy-to-plain-text.md
 
 #### [Subtitle Time Shifter](https://sopkit.space/subtitle-time-shifter/)
 - **Description**: Shift SRT or WebVTT subtitle cues forward or backward
@@ -750,6 +824,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Readability Score](https://sopkit.space/readability-score/)
 - **Description**: Estimate four standard readability scores for English prose
+- **Markdown Representation**: https://sopkit.space/tool-markdown/readability-score.md
 
 
 ### PDF Tools Tools
@@ -770,6 +845,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [PDF Page Numbers Adder](https://sopkit.space/pdf-page-numbers/)
 - **Description**: Add page numbers to your PDF documents easily. Customize positioning, font size, and start index.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-page-numbers.md
 
 #### [PDF Watermark Creator](https://sopkit.space/pdf-watermark/)
 - **Description**: Stamp diagonal text or a PNG or JPG logo across every page of a PDF, tuning opacity, angle, colour and size until the mark sits right.
@@ -797,6 +873,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [PDF Password Protect](https://sopkit.space/pdf-protect/)
 - **Description**: Secure your PDF files with strong password encryption online for free. Privacy-first local processing ensures your sensitive documents never leave your browser.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-protect.md
 
 #### [PDF to Word](https://sopkit.space/pdf-to-word/)
 - **Description**: Extract the text layer of a PDF into an editable Word DOCX file, one paragraph per line of text, without uploading the file.
@@ -804,6 +881,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [PDF Unlocker](https://sopkit.space/pdf-unlocker/)
 - **Description**: Enter the password you already know for a PDF and save an unprotected copy that can print, copy and edit freely again.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-unlocker.md
 
 #### [Word to PDF](https://sopkit.space/word-to-pdf/)
 - **Description**: Convert a DOCX file to a read-only PDF in your browser. The document is rendered as an image on one long page.
@@ -811,6 +889,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [PDF Grayscale](https://sopkit.space/pdf-grayscale/)
 - **Description**: Strips colour from a PDF's pages, swapping it for grayscale tones to cut printing ink use and shrink image-heavy files.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-grayscale.md
 
 #### [PDF Repair](https://sopkit.space/pdf-repair/)
 - **Description**: Fix corrupted or broken PDF files online for free. Our secure repair tool rebuilds document headers and cross-reference tables to restore access to your PDF documents instantly.
@@ -820,12 +899,14 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Extract PDF Images](https://sopkit.space/pdf-images/)
 - **Description**: Save the images embedded inside a PDF
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-images.md
 
 #### [PDF Studio](https://sopkit.space/pdf-studio/)
 - **Description**: Organize, annotate, sign and watermark, all in one workspace
 
 #### [Redact PDF (secure)](https://sopkit.space/pdf-redact/)
 - **Description**: Black out text so it’s truly removed, search or draw, then flatten
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-redact.md
 
 #### [PDF Viewer](https://sopkit.space/pdf-viewer/)
 - **Description**: Fast, private PDF reading with zoom and search
@@ -841,6 +922,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Page Organizer](https://sopkit.space/pdf-organizer/)
 - **Description**: Visual page grid for any document
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-organizer.md
 
 #### [PDF Annotator](https://sopkit.space/pdf-annotate/)
 - **Description**: Highlight, underline, draw and comment
@@ -859,18 +941,22 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Compare PDFs](https://sopkit.space/pdf-compare/)
 - **Description**: Side-by-side, overlay, blink and difference views with per-page change scores
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-compare.md
 
 #### [PDF Header & Footer](https://sopkit.space/pdf-header-footer/)
 - **Description**: Add file name, dates and page numbers to the top and bottom
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-header-footer.md
 
 #### [Add Date to PDF](https://sopkit.space/pdf-add-date/)
 - **Description**: Stamp today’s (or any) date on every page
 
 #### [Bates Numbering](https://sopkit.space/pdf-bates/)
 - **Description**: Sequential legal numbering like ACME-000001
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-bates.md
 
 #### [Flatten PDF Form](https://sopkit.space/pdf-flatten/)
 - **Description**: Turn filled-in form fields into fixed page content
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-flatten.md
 
 #### [PDF Structure Inspector](https://sopkit.space/pdf-structure/)
 - **Description**: Version, pages, fonts, attachments, color spaces and annotations
@@ -880,6 +966,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [PDF Page Size & Orientation](https://sopkit.space/pdf-page-dimensions/)
 - **Description**: Exact size, paper name, rotation and boxes for every page
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-page-dimensions.md
 
 #### [PDF Version Checker](https://sopkit.space/pdf-version/)
 - **Description**: PDF version, encryption, tagging and fast web view
@@ -907,6 +994,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [PDF Presentation Mode](https://sopkit.space/pdf-presentation/)
 - **Description**: Full-screen slides with keyboard navigation
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-presentation.md
 
 #### [PDF to WebP](https://sopkit.space/pdf-to-webp/)
 - **Description**: Render pages as WebP images (where the browser supports it)
@@ -916,18 +1004,23 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Extract Odd or Even Pages](https://sopkit.space/pdf-extract-odd-even/)
 - **Description**: Split out odd or even pages (e.g. for duplex scans)
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-extract-odd-even.md
 
 #### [Change PDF Password](https://sopkit.space/pdf-change-password/)
 - **Description**: Replace the password or permissions of a protected PDF
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-change-password.md
 
 #### [Restrict PDF Permissions](https://sopkit.space/pdf-restrict/)
 - **Description**: Block copying, editing or printing without an open password
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-restrict.md
 
 #### [N-up PDF (Pages per Sheet)](https://sopkit.space/pdf-n-up/)
 - **Description**: Put 2, 4, 6, 9 or 16 pages on each sheet to save paper
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-n-up.md
 
 #### [PDF Booklet Maker](https://sopkit.space/pdf-booklet/)
 - **Description**: Impose pages for printing and folding into a booklet
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-booklet.md
 
 #### [Crop PDF](https://sopkit.space/pdf-crop/)
 - **Description**: Trim page margins, with automatic white-space detection
@@ -940,18 +1033,21 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Merge Front & Back Scans](https://sopkit.space/pdf-interleave/)
 - **Description**: Interleave two PDFs: front 1, back 1, front 2…
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-interleave.md
 
 #### [Base64 to PDF](https://sopkit.space/base64-to-pdf/)
 - **Description**: Decode Base64 text or a PDF data URL into a downloadable PDF
 
 #### [Verify PDF Digital Signatures](https://sopkit.space/pdf-verify-signatures/)
 - **Description**: Inspect embedded PDF PKCS#7 signatures, ByteRange byte integrity, and revision coverage locally.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-verify-signatures.md
 
 #### [PDF Layers](https://sopkit.space/pdf-layers/)
 - **Description**: Inspect optional-content groups and save new default layer visibility
 
 #### [PDF Fast Web View](https://sopkit.space/pdf-linearize/)
 - **Description**: Linearize a PDF for progressive loading on the web
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-linearize.md
 
 #### [Add Blank PDF Pages](https://sopkit.space/pdf-add-blank-page/)
 - **Description**: Insert or append blank pages in a PDF
@@ -973,12 +1069,14 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Make PDF Searchable with OCR](https://sopkit.space/pdf-ocr-searchable/)
 - **Description**: Add a searchable English OCR text layer to scanned PDFs locally in your browser.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-ocr-searchable.md
 
 #### [PDF to PowerPoint](https://sopkit.space/pdf-to-pptx/)
 - **Description**: Export PDF pages as images in a PowerPoint presentation
 
 #### [Collate Duplex PDF Scans](https://sopkit.space/pdf-duplex-collate/)
 - **Description**: Interleave a PDF containing front scans followed by back scans
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-duplex-collate.md
 
 #### [PDF Form Filler](https://sopkit.space/pdf-form-filler/)
 - **Description**: Inspect, fill or flatten AcroForm fields in a PDF
@@ -1018,6 +1116,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Adjust PDF Page Colors](https://sopkit.space/pdf-color-adjust/)
 - **Description**: Render PDF pages in grayscale, inverted color, or adjusted brightness and contrast
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-color-adjust.md
 
 #### [PDF Text Tables to Excel](https://sopkit.space/pdf-to-xlsx/)
 - **Description**: Extract aligned selectable PDF text to separate workbook sheets
@@ -1131,12 +1230,14 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Text to Speech](https://sopkit.space/text-to-speech/)
 - **Description**: Choose a voice, set the speed and pitch sliders, then hear the passage read back with play, pause and resume controls.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/text-to-speech.md
 
 #### [Audio Tools](https://sopkit.space/audio-tools/)
 - **Description**: Compress and convert audio files between formats.
 
 #### [Guitar Tuner](https://sopkit.space/guitar-tuner/)
 - **Description**: Free online guitar tuner. Uses your microphone to tune your guitar accurately.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/guitar-tuner.md
 
 #### [Audio Equalizer](https://sopkit.space/audio-equalizer/)
 - **Description**: Adjust audio frequencies with a 10-band graphic equalizer. Choose from presets like Rock, Pop, Jazz, and Vocal Boost, or customize your own profile. Free and private browser-based processing.
@@ -1151,9 +1252,11 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [White / Pink / Brown Noise](https://sopkit.space/noise-generator/)
 - **Description**: Noise for focus, sleep or acoustic testing
+- **Markdown Representation**: https://sopkit.space/tool-markdown/noise-generator.md
 
 #### [Metronome](https://sopkit.space/metronome/)
 - **Description**: Accurate clicks with accents, 30–260 BPM
+- **Markdown Representation**: https://sopkit.space/tool-markdown/metronome.md
 
 #### [Audio Inspector](https://sopkit.space/audio-inspector/)
 - **Description**: Format, duration, sample rate, tags and waveform
@@ -1163,30 +1266,36 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Waveform Viewer](https://sopkit.space/audio-waveform/)
 - **Description**: Render a waveform image for any audio file
+- **Markdown Representation**: https://sopkit.space/tool-markdown/audio-waveform.md
 
 #### [Audio Spectrogram](https://sopkit.space/audio-spectrogram/)
 - **Description**: See frequencies over time; find the dominant pitch
 
 #### [Extract Audio from Video](https://sopkit.space/extract-audio/)
 - **Description**: Save a video’s soundtrack as WAV (trim and fade optional)
+- **Markdown Representation**: https://sopkit.space/tool-markdown/extract-audio.md
 
 #### [Change Audio Volume](https://sopkit.space/audio-volume/)
 - **Description**: Make audio louder or quieter, with fades
 
 #### [Audio Fade In / Out](https://sopkit.space/audio-fade/)
 - **Description**: Add smooth fades to a clip
+- **Markdown Representation**: https://sopkit.space/tool-markdown/audio-fade.md
 
 #### [Voice Recorder](https://sopkit.space/voice-recorder/)
 - **Description**: Record audio from your microphone, save as WebM/M4A or WAV
+- **Markdown Representation**: https://sopkit.space/tool-markdown/voice-recorder.md
 
 #### [Change Audio Speed](https://sopkit.space/audio-speed/)
 - **Description**: Speed up or slow down audio (pitch follows, like a tape)
 
 #### [Change Tempo (Keep Pitch)](https://sopkit.space/audio-tempo/)
 - **Description**: Faster or slower audio without the chipmunk effect
+- **Markdown Representation**: https://sopkit.space/tool-markdown/audio-tempo.md
 
 #### [Pitch Shifter](https://sopkit.space/audio-pitch/)
 - **Description**: Shift pitch up or down in semitones, keeping the length
+- **Markdown Representation**: https://sopkit.space/tool-markdown/audio-pitch.md
 
 #### [Reverse Audio](https://sopkit.space/reverse-audio/)
 - **Description**: Play a recording backwards
@@ -1196,30 +1305,37 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Remove Silence](https://sopkit.space/remove-silence/)
 - **Description**: Cut long pauses and trim silent starts and ends
+- **Markdown Representation**: https://sopkit.space/tool-markdown/remove-silence.md
 
 #### [Stereo ↔ Mono](https://sopkit.space/stereo-to-mono/)
 - **Description**: Mix to mono, duplicate to stereo, swap or extract channels
+- **Markdown Representation**: https://sopkit.space/tool-markdown/stereo-to-mono.md
 
 #### [Audio to WAV Converter](https://sopkit.space/audio-converter/)
 - **Description**: Convert MP3, M4A, Ogg, FLAC or video audio to WAV (16/24/32-bit, any sample rate)
+- **Markdown Representation**: https://sopkit.space/tool-markdown/audio-converter.md
 
 #### [Frequency Sweep](https://sopkit.space/frequency-sweep/)
 - **Description**: A tone gliding from low to high, test speakers and hearing
+- **Markdown Representation**: https://sopkit.space/tool-markdown/frequency-sweep.md
 
 #### [Binaural Beats](https://sopkit.space/binaural-beats/)
 - **Description**: Slightly different tones in each ear (headphones)
+- **Markdown Representation**: https://sopkit.space/tool-markdown/binaural-beats.md
 
 #### [DTMF Tone Generator](https://sopkit.space/dtmf-generator/)
 - **Description**: Telephone keypad tones for any number
 
 #### [Audio and Video to MP3](https://sopkit.space/audio-to-mp3/)
 - **Description**: Encode audio or a supported video soundtrack as MP3
+- **Markdown Representation**: https://sopkit.space/tool-markdown/audio-to-mp3.md
 
 #### [Audio BPM Detector](https://sopkit.space/audio-bpm-detector/)
 - **Description**: Estimate tempo and the first beat from an audio recording
 
 #### [Audio Noise Gate](https://sopkit.space/audio-noise-gate/)
 - **Description**: Reduce audio below a threshold while preserving its length
+- **Markdown Representation**: https://sopkit.space/tool-markdown/audio-noise-gate.md
 
 
 ### Developer Tools Tools
@@ -1268,9 +1384,11 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [CSS Border Radius Generator](https://sopkit.space/css-border-radius-generator/)
 - **Description**: Generate CSS border-radius rules interactively with live shape previews and webkit/moz prefixes.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/css-border-radius-generator.md
 
 #### [Crontab Expression Generator](https://sopkit.space/crontab-generator/)
 - **Description**: Easily create and validate cron job expressions with our interactive visual generator.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/crontab-generator.md
 
 #### [XML Formatter & Beautifier](https://sopkit.space/xml-formatter/)
 - **Description**: Clean and format messy XML data into a readable hierarchical structure.
@@ -1291,6 +1409,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [API Key Tester Suite](https://sopkit.space/api-key-tester/)
 - **Description**: Secure, client-side, browser-based API credentials validators for developers. Verify your OpenAI, Gemini, DeepSeek, Stripe, and other API keys instantly.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/api-key-tester.md
 
 #### [Amazon SES API Key Tester](https://sopkit.space/api-key-tester/amazon-ses/)
 - **Description**: Safely validate your Amazon SES API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
@@ -1416,9 +1535,11 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [HTML Decoder](https://sopkit.space/html-decoder/)
 - **Description**: Decode HTML entities back to their original characters instantly. Our free online tool converts &amp; and similar entities into readable text for easy debugging and content cleaning.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/html-decoder.md
 
 #### [HTML Encoder](https://sopkit.space/html-encoder/)
 - **Description**: Encode text into HTML entities instantly for secure web display. Our free online tool protects your markup by converting special characters into safe HTML-encoded strings.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/html-encoder.md
 
 #### [HubSpot API Key Tester](https://sopkit.space/api-key-tester/hubspot/)
 - **Description**: Safely validate your HubSpot API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
@@ -1570,6 +1691,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Base64 Tool](https://sopkit.space/base64-tool/)
 - **Description**: Encode and decode Base64 strings instantly with our free online tool. Perfect for web development, data transmission, and working with binary data in text format.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/base64-tool.md
 
 #### [CSS Gradient Generator](https://sopkit.space/css-gradient-generator/)
 - **Description**: Design smooth linear, radial, and conic CSS gradients with live visual preview, color stop controls, and ready-to-copy code snippets.
@@ -1672,9 +1794,11 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Text ⇄ Unicode Code Points](https://sopkit.space/code-point-converter/)
 - **Description**: U+0041 notation for every character
+- **Markdown Representation**: https://sopkit.space/tool-markdown/code-point-converter.md
 
 #### [Base32 Encode / Decode](https://sopkit.space/base32-encoder/)
 - **Description**: RFC 4648 Base32 (used by TOTP secrets)
+- **Markdown Representation**: https://sopkit.space/tool-markdown/base32-encoder.md
 
 #### [ROT13](https://sopkit.space/rot13/)
 - **Description**: The classic letter-rotation cipher
@@ -1702,9 +1826,11 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [fetch() Code Generator](https://sopkit.space/fetch-generator/)
 - **Description**: JavaScript fetch code for any request
+- **Markdown Representation**: https://sopkit.space/tool-markdown/fetch-generator.md
 
 #### [Axios Code Generator](https://sopkit.space/axios-generator/)
 - **Description**: Axios request code for any request
+- **Markdown Representation**: https://sopkit.space/tool-markdown/axios-generator.md
 
 #### [HTTPie Command Generator](https://sopkit.space/httpie-generator/)
 - **Description**: HTTPie commands for any request
@@ -1714,15 +1840,19 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Git Command Reference](https://sopkit.space/git-commands/)
 - **Description**: Everyday git commands, with undo recipes
+- **Markdown Representation**: https://sopkit.space/tool-markdown/git-commands.md
 
 #### [ASCII Table](https://sopkit.space/ascii-table/)
 - **Description**: All 128 ASCII characters with decimal, hex, octal and binary
+- **Markdown Representation**: https://sopkit.space/tool-markdown/ascii-table.md
 
 #### [Gitignore Generator](https://sopkit.space/gitignore-generator/)
 - **Description**: Combine templates for Node, Python, Go, Rust, Next.js, IDEs and OSes
+- **Markdown Representation**: https://sopkit.space/tool-markdown/gitignore-generator.md
 
 #### [Conventional Commit Builder](https://sopkit.space/conventional-commit/)
 - **Description**: Well-formed commit messages with type, scope and breaking changes
+- **Markdown Representation**: https://sopkit.space/tool-markdown/conventional-commit.md
 
 #### [Git Branch Name Generator](https://sopkit.space/git-branch-name/)
 - **Description**: Clean branch names from a ticket and description
@@ -1735,6 +1865,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [GitHub URL Parser](https://sopkit.space/github-url-parser/)
 - **Description**: Owner, repo, branch and path, plus raw, clone and ZIP links
+- **Markdown Representation**: https://sopkit.space/tool-markdown/github-url-parser.md
 
 #### [SQL IN Clause Generator](https://sopkit.space/sql-in-clause/)
 - **Description**: Turn a list of values into IN (…)
@@ -1762,6 +1893,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Subnet Splitter](https://sopkit.space/cidr-splitter/)
 - **Description**: Divide a network into equal smaller subnets
+- **Markdown Representation**: https://sopkit.space/tool-markdown/cidr-splitter.md
 
 #### [IP Range to CIDR](https://sopkit.space/ip-range-to-cidr/)
 - **Description**: The smallest set of CIDR blocks covering a range
@@ -1774,12 +1906,14 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [chmod Calculator](https://sopkit.space/chmod-calculator/)
 - **Description**: Unix permissions: checkboxes, octal, symbolic and umask
+- **Markdown Representation**: https://sopkit.space/tool-markdown/chmod-calculator.md
 
 #### [Code to Image](https://sopkit.space/code-to-image/)
 - **Description**: Beautiful highlighted code screenshots for slides and posts
 
 #### [Cron Next Run Calculator](https://sopkit.space/cron-next-run-calculator/)
 - **Description**: Calculate upcoming cron runs in a chosen time zone
+- **Markdown Representation**: https://sopkit.space/tool-markdown/cron-next-run-calculator.md
 
 #### [TOML Validator](https://sopkit.space/toml-validator/)
 - **Description**: Check TOML syntax and see parser diagnostics
@@ -1827,9 +1961,11 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Angle Converter](https://sopkit.space/angle-converter/)
 - **Description**: Convert between degrees, radians, gradians, and more instantly. Our free online Angle Converter is perfect for students, engineers, and mathematicians. Fast and accurate.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/angle-converter.md
 
 #### [Apparent Power Converter](https://sopkit.space/apparent-power-converter/)
 - **Description**: Convert between volt-amperes (VA), millivolt-amperes, and more instantly. Our free online tool is perfect for electrical engineers and technicians.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/apparent-power-converter.md
 
 #### [Area Converter](https://sopkit.space/area-converter/)
 - **Description**: Convert between square meters, square feet, acres, and more instantly. Our free online Area Converter is perfect for real estate, construction, and design projects.
@@ -1837,24 +1973,31 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Average Calculator](https://sopkit.space/average-calculator/)
 - **Description**: Calculate the mean, median, mode, and range of any dataset instantly. Our free online Average Calculator helps you analyze statistics and numeric data in seconds.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/average-calculator.md
 
 #### [Base64 Decode](https://sopkit.space/base64-decode/)
 - **Description**: Paste a Base64 string and watch it turn back into readable text as you type, including accented and non-Latin characters, then copy or save the result.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/base64-decode.md
 
 #### [Charge Converter](https://sopkit.space/charge-converter/)
 - **Description**: Convert between coulombs, millicoulombs, and other electrical charge units instantly. Our free online tool provides quick and accurate physics base transformations.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/charge-converter.md
 
 #### [Confidence Interval Calculator](https://sopkit.space/confidence-interval-calculator/)
 - **Description**: Calculate the confidence interval for your statistical data instantly. Our free online tool helps you understand data precision and margin of error in your research.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/confidence-interval-calculator.md
 
 #### [Convert SRT to VTT](https://sopkit.space/convert-srt-to-vtt/)
 - **Description**: Convert subtitle files from SRT to VTT format instantly. Our free online tool ensures compatibility with web-based video players and modern streaming platforms.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/convert-srt-to-vtt.md
 
 #### [Convert VTT to SRT](https://sopkit.space/convert-vtt-to-srt/)
 - **Description**: Convert subtitle files from VTT to SRT format instantly. Our free online tool makes it easy to use web captions with traditional desktop video players.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/convert-vtt-to-srt.md
 
 #### [CPM Calculator](https://sopkit.space/cpm-calculator/)
 - **Description**: Calculate Cost Per Mille (CPM) for your advertising campaigns instantly. Our free online tool helps marketers and creators understand their ad spend and reach efficiency.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/cpm-calculator.md
 
 #### [Credit Card Generator](https://sopkit.space/credit-card-generator/)
 - **Description**: Generate valid dummy credit card numbers for software testing and data validation. Our free online tool provides numbers that pass Luhn algorithm checks without being real cards.
@@ -1864,33 +2007,43 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Currency Converter](https://sopkit.space/currency-converter/)
 - **Description**: Convert currencies with real-time exchange rates instantly. Our free online tool supports all major global currencies for travel, business, and financial planning.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/currency-converter.md
 
 #### [Current Converter](https://sopkit.space/current-converter/)
 - **Description**: Convert between amperes, milliamperes, and other electrical current units instantly. Our free online tool is perfect for electronics and electrical engineering tasks.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/current-converter.md
 
 #### [Digital Converter](https://sopkit.space/digital-converter/)
 - **Description**: Convert between bytes, kilobytes, megabytes, and gigabytes instantly. Our free online tool helps you understand data storage and file sizes in seconds.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/digital-converter.md
 
 #### [Disclaimer Generator](https://sopkit.space/disclaimer-generator/)
 - **Description**: Create professional disclaimers for your website or app instantly. Our free online generator helps you protect your business and comply with legal requirements.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/disclaimer-generator.md
 
 #### [Discount Calculator](https://sopkit.space/discount-calculator/)
 - **Description**: Calculate the final price after discounts and taxes instantly. Our free online tool helps you find the best deals and savings while shopping.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/discount-calculator.md
 
 #### [DNS Records Checker](https://sopkit.space/dns-records-checker/)
 - **Description**: Retrieve all DNS records (A, MX, TXT, CNAME) for any domain instantly. Our free online tool helps you troubleshoot website hosting and email configuration issues.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/dns-records-checker.md
 
 #### [Domain to IP Converter](https://sopkit.space/domain-to-ip-converter/)
 - **Description**: Find the IP address of any website instantly. Our free online tool helps you identify server locations and troubleshoot network connectivity issues.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/domain-to-ip-converter.md
 
 #### [Energy Converter](https://sopkit.space/energy-converter/)
 - **Description**: Enter an energy value in joules, kilojoules, calories, kilocalories, kWh or BTU and read all of the other units side by side in one view.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/energy-converter.md
 
 #### [FAQ Schema Generator](https://sopkit.space/faq-schema-generator/)
 - **Description**: Generate valid FAQPage JSON-LD schema for rich Google results. Paste Q&As, copy code — free.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/faq-schema-generator.md
 
 #### [Frequency Converter](https://sopkit.space/frequency-converter/)
 - **Description**: Convert a frequency between Hz, kHz, MHz and RPM as you type, covering audio gear, radio bands and motor nameplate figures.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/frequency-converter.md
 
 #### [GST Calculator](https://sopkit.space/gst-calculator/)
 - **Description**: Add or remove 5%, 12%, 18% and 28% GST for Indian billing. Inclusive-exclusive math — free.
@@ -1902,18 +2055,23 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Htaccess Redirect Generator](https://sopkit.space/htaccess-redirect-generator/)
 - **Description**: Generate Apache .htaccess 301 redirect rules without regex pain. HTTP to HTTPS too — free.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/htaccess-redirect-generator.md
 
 #### [Illuminance Converter](https://sopkit.space/illuminance-converter/)
 - **Description**: Convert illuminance between lux, foot-candles and lumens. Lighting design math — free.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/illuminance-converter.md
 
 #### [Internet Speed Test](https://sopkit.space/internet-speed-test/)
 - **Description**: Check your internet connection speed online free. Measure your download speed, upload speed, and ping instantly.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/internet-speed-test.md
 
 #### [IP Address Lookup](https://sopkit.space/ip-address-lookup/)
 - **Description**: Look up your public IP through an external geolocation service: city, region, ISP, ASN, timezone and map coordinates, with a button to open Maps.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/ip-address-lookup.md
 
 #### [Length Converter](https://sopkit.space/length-converter/)
 - **Description**: Convert length between mm, cm, inches, feet, meters and miles. Everyday math — free.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/length-converter.md
 
 #### [Margin Calculator](https://sopkit.space/margin-calculator/)
 - **Description**: Feed in cost and sell price to see the gross margin percentage, useful when quoting, listing or repricing a product or service.
@@ -1924,12 +2082,15 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Number to Roman Numerals](https://sopkit.space/number-to-roman-numerals/)
 - **Description**: Enter a whole number and get the equivalent in Roman numerals, with a copy button for homework answers, inscriptions or chapter headings.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/number-to-roman-numerals.md
 
 #### [Pace Converter](https://sopkit.space/pace-converter/)
 - **Description**: Translate a running pace such as 5:30 per kilometre into minutes per mile or seconds per metre, handy when a training plan uses different units.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pace-converter.md
 
 #### [Parts Per Converter](https://sopkit.space/parts-per-converter/)
 - **Description**: Express a concentration as a ratio, percent, ppm or ppb and see the other three forms update together, for dilution and water testing.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/parts-per-converter.md
 
 #### [Password Generator](https://sopkit.space/password-generator/)
 - **Description**: Generate cryptographically secure, random passwords with custom lengths, symbols, numbers, and uppercase characters locally on your device.
@@ -1937,6 +2098,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Paypal Fee Calculator](https://sopkit.space/paypal-fee-calculator/)
 - **Description**: See exactly what PayPal takes from every sale, domestic and international. Price with fees in mind — free.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/paypal-fee-calculator.md
 
 #### [Percentage Calculator](https://sopkit.space/percentage-calculator/)
 - **Description**: Type a part and a whole to see what share the first is of the second, returned as a percentage to four decimal places for quick checks.
@@ -1947,12 +2109,15 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Pressure Converter](https://sopkit.space/pressure-converter/)
 - **Description**: Convert pressure between PSI, bar, kPa, atm and mmHg. Tire and lab math — free.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pressure-converter.md
 
 #### [Privacy Policy Generator](https://sopkit.space/privacy-policy-generator/)
 - **Description**: Generate a GDPR-friendly privacy policy for your site or app in minutes. Copy-ready — free.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/privacy-policy-generator.md
 
 #### [Probability Calculator](https://sopkit.space/probability-calculator/)
 - **Description**: Plug in a success chance, a number of trials and a target count to read the binomial chance of hitting that count exactly, in scientific notation.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/probability-calculator.md
 
 #### [QR Code Generator](https://sopkit.space/qr-code-generator/)
 - **Description**: Encode a link or text message as a QR code, adjust its size, quiet-zone margin and two colours, then export a PNG or SVG file for print.
@@ -1960,6 +2125,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Reactive Power Converter](https://sopkit.space/reactive-power-converter/)
 - **Description**: Convert reactive power between kVAr, MVAr and VAr. Electrical grids simplified — free.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/reactive-power-converter.md
 
 #### [RGB to HEX Converter](https://sopkit.space/rgb-to-hex-converter/)
 - **Description**: Convert RGB values to HEX codes with live color preview. One-click CSS copy — free.
@@ -2021,6 +2187,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Other Tools](https://sopkit.space/other-tools/)
 - **Description**: Free Other Tools online tool. Fast and secure.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/other-tools.md
 
 #### [Text Tools](https://sopkit.space/text-tools/)
 - **Description**: Format, convert, and manipulate text content.
@@ -2030,6 +2197,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [QR Code Generator for Business](https://sopkit.space/qr-code-generator-business/)
 - **Description**: Generate optimized qr code generator for business details. Instantly copy or share customized outputs.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/qr-code-generator-business.md
 
 #### [Terms and Conditions Generator](https://sopkit.space/terms-and-conditions-generator/)
 - **Description**: Generate a custom Terms and Conditions page for your website, app, blog, or store. Protect your intellectual property and limit liability.
@@ -2044,18 +2212,22 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Number Base Converter](https://sopkit.space/number-base-converter/)
 - **Description**: Binary, octal, decimal, hex and any base 2–36, any size
+- **Markdown Representation**: https://sopkit.space/tool-markdown/number-base-converter.md
 
 #### [Aspect Ratio Calculator](https://sopkit.space/aspect-ratio/)
 - **Description**: Calculate and scale dimensions by ratio
+- **Markdown Representation**: https://sopkit.space/tool-markdown/aspect-ratio.md
 
 #### [DPI & Print Size](https://sopkit.space/dpi-calculator/)
 - **Description**: Pixels, inches and DPI for printing
+- **Markdown Representation**: https://sopkit.space/tool-markdown/dpi-calculator.md
 
 #### [Unit Converter](https://sopkit.space/unit-converter/)
 - **Description**: Length, mass, temperature, data, speed and more
 
 #### [Resolution Calculator](https://sopkit.space/resolution-calculator/)
 - **Description**: Megapixels, aspect ratio and pixel density
+- **Markdown Representation**: https://sopkit.space/tool-markdown/resolution-calculator.md
 
 #### [World Clock](https://sopkit.space/world-clock/)
 - **Description**: Current time across cities and time zones
@@ -2068,36 +2240,45 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Barcode Generator](https://sopkit.space/barcode-generator/)
 - **Description**: Generate Code 128, EAN-13, UPC-A, EAN-8, and Code 39 barcodes as downloadable SVG or PNG.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/barcode-generator.md
 
 #### [EAN-13 Barcode](https://sopkit.space/ean-barcode/)
 - **Description**: Create EAN-13 and EAN-8 retail barcodes with automatic check digit as SVG or PNG.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/ean-barcode.md
 
 #### [UPC-A Barcode](https://sopkit.space/upc-barcode/)
 - **Description**: Create UPC-A US/Canada retail barcodes locally as crisp SVG or PNG files.
 
 #### [ISO 8601 Formatter](https://sopkit.space/iso-8601-formatter/)
 - **Description**: A date in ISO 8601, RFC 2822, Unix and more
+- **Markdown Representation**: https://sopkit.space/tool-markdown/iso-8601-formatter.md
 
 #### [Relative Time](https://sopkit.space/relative-time/)
 - **Description**: “3 days ago” or “in 2 hours” for any date
+- **Markdown Representation**: https://sopkit.space/tool-markdown/relative-time.md
 
 #### [Countdown](https://sopkit.space/countdown-timer/)
 - **Description**: Live countdown to (or time since) any date
+- **Markdown Representation**: https://sopkit.space/tool-markdown/countdown-timer.md
 
 #### [Random Number Generator](https://sopkit.space/random-number/)
 - **Description**: Secure random numbers in any range, unique or sorted
+- **Markdown Representation**: https://sopkit.space/tool-markdown/random-number.md
 
 #### [Random Color Generator](https://sopkit.space/random-color/)
 - **Description**: Random colors with HEX, RGB and HSL
+- **Markdown Representation**: https://sopkit.space/tool-markdown/random-color.md
 
 #### [Random Picker](https://sopkit.space/random-picker/)
 - **Description**: Pick winners or shuffle a list fairly
 
 #### [Dice Roller & Coin Flip](https://sopkit.space/dice-roller/)
 - **Description**: Roll any dice (d4–d100) or flip a coin
+- **Markdown Representation**: https://sopkit.space/tool-markdown/dice-roller.md
 
 #### [Amount in Words (Cheque Writer)](https://sopkit.space/amount-in-words/)
 - **Description**: Money amounts written out for cheques and invoices
+- **Markdown Representation**: https://sopkit.space/tool-markdown/amount-in-words.md
 
 #### [Stopwatch](https://sopkit.space/stopwatch/)
 - **Description**: Precise stopwatch with lap times
@@ -2110,9 +2291,11 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Fuel Economy Converter](https://sopkit.space/fuel-economy-converter/)
 - **Description**: Convert US MPG, imperial MPG, liters per 100 km and other fuel economy units
+- **Markdown Representation**: https://sopkit.space/tool-markdown/fuel-economy-converter.md
 
 #### [Random Team Maker](https://sopkit.space/random-team-maker/)
 - **Description**: Shuffle participants into teams with balanced sizes
+- **Markdown Representation**: https://sopkit.space/tool-markdown/random-team-maker.md
 
 
 ### SEO Tools Tools
@@ -2125,24 +2308,31 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [SEO Title & Meta Description Generator](https://sopkit.space/seo-title-meta-description-generator/)
 - **Description**: Generate SEO-friendly page titles and meta descriptions for blogs, tools, and landing pages.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/seo-title-meta-description-generator.md
 
 #### [Keyword Density Checker](https://sopkit.space/keyword-density-checker/)
 - **Description**: Enter a base keyword to see a sample table of related search terms, each row showing an illustrative search volume, CPC figure and difficulty label.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/keyword-density-checker.md
 
 #### [Meta Tag Generator](https://sopkit.space/meta-tag-generator/)
 - **Description**: Generate complete meta tag sets: title, description, OG, Twitter and robots. Copy all — free.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/meta-tag-generator.md
 
 #### [Open Graph Generator](https://sopkit.space/open-graph-generator/)
 - **Description**: Build OG title, description and image tags for perfect social shares. Copy code — free.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/open-graph-generator.md
 
 #### [SEO Toolkit](https://sopkit.space/seotoolkit/)
 - **Description**: Comprehensive all-in-one technical SEO audit and website analysis tool covering meta tags, performance headers, mobile viewports, and links.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/seotoolkit.md
 
 #### [Twitter Card Generator](https://sopkit.space/twitter-card-generator/)
 - **Description**: Generate the twitter:card meta block for a page: choose summary or summary_large_image, add title, description, image URL and a site handle.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/twitter-card-generator.md
 
 #### [Website Ranking Checker](https://sopkit.space/website-ranking-checker/)
 - **Description**: Run a domain and the panel explains why live Google positions require SERP data feeds, then points to free routes for checking your own rankings.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/website-ranking-checker.md
 
 #### [XML Sitemap Generator](https://sopkit.space/sitemap-generator/)
 - **Description**: Create a sitemap from page URLs and optional metadata
@@ -2152,18 +2342,23 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Heading Hierarchy Checker](https://sopkit.space/heading-hierarchy/)
 - **Description**: Inspect heading levels and skipped levels in pasted HTML
+- **Markdown Representation**: https://sopkit.space/tool-markdown/heading-hierarchy.md
 
 #### [Social Metadata Validator](https://sopkit.space/social-meta-validator/)
 - **Description**: Check Open Graph and Twitter metadata in pasted HTML
+- **Markdown Representation**: https://sopkit.space/tool-markdown/social-meta-validator.md
 
 #### [Breadcrumb Schema Auditor](https://sopkit.space/breadcrumb-schema-auditor/)
 - **Description**: Check BreadcrumbList positions, names and URLs
+- **Markdown Representation**: https://sopkit.space/tool-markdown/breadcrumb-schema-auditor.md
 
 #### [Resource Hints Generator](https://sopkit.space/resource-hints-generator/)
 - **Description**: Generate preconnect, preload, prefetch and DNS-prefetch HTML tags
+- **Markdown Representation**: https://sopkit.space/tool-markdown/resource-hints-generator.md
 
 #### [llms.txt Generator](https://sopkit.space/llms-txt-generator/)
 - **Description**: Build an llms.txt file with a site summary and page links
+- **Markdown Representation**: https://sopkit.space/tool-markdown/llms-txt-generator.md
 
 #### [robots.txt Generator](https://sopkit.space/robots-txt-generator/)
 - **Description**: Build a robots.txt file with crawler rules and sitemap URLs
@@ -2179,6 +2374,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Search Snippet Preview](https://sopkit.space/serp-snippet-preview/)
 - **Description**: Preview a title, URL and description with approximate truncation
+- **Markdown Representation**: https://sopkit.space/tool-markdown/serp-snippet-preview.md
 
 
 ### AI Prompt Tools Tools
@@ -2300,9 +2496,11 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Roman Numerals Converter](https://sopkit.space/roman-numerals-converter/)
 - **Description**: Convert numbers to Roman numerals and vice versa instantly. Supports large numbers and historical formats.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/roman-numerals-converter.md
 
 #### [Number to Words Converter](https://sopkit.space/number-to-words-converter/)
 - **Description**: Convert any number into words (English, Indian numbering system) for cheques, invoices, and documents.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/number-to-words-converter.md
 
 #### [Date Difference Calculator](https://sopkit.space/date-difference-calculator/)
 - **Description**: Calculate the exact duration between two dates in years, months, weeks, days, hours, and minutes.
@@ -2313,18 +2511,23 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [GPA to 4.0 Scale Converter](https://sopkit.space/gpa-to-4-scale-converter/)
 - **Description**: Convert your Indian percentage or 10-point CGPA into the standard US 4.0 GPA scale for study abroad.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/gpa-to-4-scale-converter.md
 
 #### [Recurring Deposit (RD) Calculator](https://sopkit.space/rd-calculator/)
 - **Description**: Calculate the maturity amount and interest earned on your monthly Recurring Deposit (RD) investments.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/rd-calculator.md
 
 #### [Gratuity Calculator (India)](https://sopkit.space/gratuity-calculator/)
 - **Description**: Estimate your gratuity amount based on your last drawn salary and years of service in India.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/gratuity-calculator.md
 
 #### [EPF Calculator (Employee Provident Fund)](https://sopkit.space/epf-calculator/)
 - **Description**: Calculate your EPF maturity amount based on your basic salary, monthly contribution, and current interest rate.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/epf-calculator.md
 
 #### [Invoice Generator India with GST](https://sopkit.space/invoice-generator-india/)
 - **Description**: Create professional invoices for Indian freelancers and businesses with GST, discounts, and PDF download for free.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/invoice-generator-india.md
 
 #### [EMI Calculator for Loans](https://sopkit.space/emi-calculator/)
 - **Description**: Calculate monthly EMI, total interest, and repayment amount for home loans, car loans, and personal loans.
@@ -2336,9 +2539,11 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [FD Calculator India](https://sopkit.space/fd-calculator-india/)
 - **Description**: Calculate fixed deposit maturity amount and interest with quarterly compounding for Indian banks.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/fd-calculator-india.md
 
 #### [Salary Calculator India (CTC to In-Hand)](https://sopkit.space/salary-calculator-india/)
 - **Description**: Calculate your monthly in-hand salary from annual CTC with PF, professional tax, and income tax deductions.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/salary-calculator-india.md
 
 #### [75% Attendance Calculator](https://sopkit.space/75-attendance-calculator/)
 - **Description**: Calculate how many classes you need to attend or can safely skip to maintain a minimum 75% attendance rate.
@@ -2346,9 +2551,11 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [SGPA Calculator](https://sopkit.space/sgpa-calculator/)
 - **Description**: Compute your Semester Grade Point Average (SGPA) based on course credits and grade points earned.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/sgpa-calculator.md
 
 #### [CGPA Calculator](https://sopkit.space/cgpa-calculator/)
 - **Description**: Calculate your Cumulative Grade Point Average (CGPA) from semester-wise SGPA or grade points.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/cgpa-calculator.md
 
 #### [CGPA to Percentage Calculator](https://sopkit.space/cgpa-to-percentage-calculator/)
 - **Description**: Convert your CGPA to equivalent percentage marks using standard university formulas (like CBSE 9.5x).
@@ -2356,15 +2563,19 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Required Marks Calculator](https://sopkit.space/required-marks-calculator/)
 - **Description**: Find out exactly how many marks you need to score in your final exam to achieve your target grade or pass.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/required-marks-calculator.md
 
 #### [Brick Calculator](https://sopkit.space/brick-calculator/)
 - **Description**: Calculate the total number of bricks, cement bags, and sand volume required for building a wall.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/brick-calculator.md
 
 #### [Paint Calculator](https://sopkit.space/paint-calculator/)
 - **Description**: Estimate the amount of paint in liters and estimated cost needed to cover walls, rooms, or ceilings.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/paint-calculator.md
 
 #### [Tile Calculator](https://sopkit.space/tile-calculator/)
 - **Description**: Calculate the total number of floor or wall tiles needed for a room, including waste margins and cost estimates.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/tile-calculator.md
 
 #### [Compound Interest Calculator](https://sopkit.space/compound-interest-calculator/)
 - **Description**: Calculate compound interest and future value with regular contributions. See how your savings or investments grow over time, free and instant.
@@ -2372,18 +2583,22 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Mortgage Calculator](https://sopkit.space/mortgage-calculator/)
 - **Description**: Estimate the monthly principal-and-interest payment for a home loan, then see the amount borrowed, total interest and total paid over the term.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/mortgage-calculator.md
 
 #### [Car Loan Calculator](https://sopkit.space/car-loan-calculator/)
 - **Description**: Work out your monthly car payment and total interest from vehicle price, down payment, trade-in, APR, and term. Free auto loan calculator.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/car-loan-calculator.md
 
 #### [ROI Calculator](https://sopkit.space/roi-calculator/)
 - **Description**: Calculate return on investment, net gain, and annualized ROI from your initial and final values. Free investment return calculator.
 
 #### [Savings Goal Calculator](https://sopkit.space/savings-goal-calculator/)
 - **Description**: Find the monthly deposit needed to reach a savings goal by a target date, including interest. Free savings planning calculator.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/savings-goal-calculator.md
 
 #### [Tip Calculator](https://sopkit.space/tip-calculator/)
 - **Description**: Split a bill honestly: enter the amount, tip percentage and number of people to get the tip, grand total and each diner's share in one pass.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/tip-calculator.md
 
 #### [BMI Calculator](https://sopkit.space/bmi-calculator/)
 - **Description**: Turn weight in kilograms and height in centimetres into a BMI number and its weight category, with a reminder that the figure ignores body composition.
@@ -2394,33 +2609,42 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Inflation Calculator](https://sopkit.space/inflation-calculator/)
 - **Description**: See how inflation changes the value of money over time, including future buying power and the nominal amount needed to keep pace. Free tool.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/inflation-calculator.md
 
 #### [Break-Even Calculator](https://sopkit.space/break-even-calculator/)
 - **Description**: Calculate the break-even point in units and revenue from fixed costs, variable cost per unit, and selling price. Free business calculator.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/break-even-calculator.md
 
 #### [Food Cost Calculator](https://sopkit.space/food-cost-calculator/)
 - **Description**: Price menu items right with ingredient costs, margins and plate percentages. Restaurant math — free.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/food-cost-calculator.md
 
 #### [Rent Affordability Calculator](https://sopkit.space/rent-affordability-calculator/)
 - **Description**: Share monthly income and existing debts to see conservative, moderate and stretched rent budgets based on the 25, 30 and 40 percent of income rules.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/rent-affordability-calculator.md
 
 #### [Home Loan Eligibility Calculator](https://sopkit.space/home-loan-eligibility-calculator/)
 - **Description**: Find the home loan amount a bank might sanction from monthly salary, existing EMIs, tenure and rate, starting from its affordable monthly EMI cap.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/home-loan-eligibility-calculator.md
 
 #### [Property ROI Calculator](https://sopkit.space/property-roi-calculator/)
 - **Description**: Weigh a rental property's numbers: gross yield from annual rent against the purchase price, plus net annual return once running costs are paid off.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/property-roi-calculator.md
 
 #### [Calorie Deficit Calculator](https://sopkit.space/calorie-deficit-calculator/)
 - **Description**: Gauge your BMR and daily energy expenditure, then a sensible calorie target roughly 500 calories below maintenance for steady, sustainable weight loss.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/calorie-deficit-calculator.md
 
 #### [Protein Intake Calculator](https://sopkit.space/protein-intake-calculator/)
 - **Description**: Work out daily protein targets from your body weight: a lower gram range for an active lifestyle, a higher range for muscle building and recovery.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/protein-intake-calculator.md
 
 #### [Daily Water Intake Calculator](https://sopkit.space/water-intake-calculator/)
 - **Description**: Plan daily hydration around your body weight, adding extra millilitres and fluid ounces for every half hour of exercise you record during the day.
 
 #### [Profit Margin Calculator](https://sopkit.space/profit-margin-calculator/)
 - **Description**: Pair cost price with selling price to get gross profit per unit, the margin percentage taken from revenue and the markup applied on top of cost price.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/profit-margin-calculator.md
 
 #### [Income Tax Calculator FY 2026-27](https://sopkit.space/income-tax-calculator/)
 - **Description**: Calculate and compare your income tax under the Old vs New Tax Regimes for FY 2026-27 (AY 2027-28). Compare deductions, rebates, and slabs to find the optimal regime.
@@ -2448,87 +2672,111 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Percentage Change](https://sopkit.space/percentage-change/)
 - **Description**: Increase or decrease between two values
+- **Markdown Representation**: https://sopkit.space/tool-markdown/percentage-change.md
 
 #### [Ratio Calculator](https://sopkit.space/ratio-calculator/)
 - **Description**: Simplify ratios and solve a : b = c : x
 
 #### [Time Calculator](https://sopkit.space/time-calculator/)
 - **Description**: Add and subtract hours, minutes and seconds
+- **Markdown Representation**: https://sopkit.space/tool-markdown/time-calculator.md
 
 #### [Scientific Calculator](https://sopkit.space/scientific-calculator/)
 - **Description**: Trigonometry, logs, powers, factorials and history
+- **Markdown Representation**: https://sopkit.space/tool-markdown/scientific-calculator.md
 
 #### [Simple Interest](https://sopkit.space/simple-interest/)
 - **Description**: Interest on a principal without compounding
+- **Markdown Representation**: https://sopkit.space/tool-markdown/simple-interest.md
 
 #### [Rule of 72](https://sopkit.space/rule-of-72/)
 - **Description**: Years for an investment to double
+- **Markdown Representation**: https://sopkit.space/tool-markdown/rule-of-72.md
 
 #### [Unit Price Comparison](https://sopkit.space/unit-price/)
 - **Description**: Which pack is better value per gram, ml or piece
+- **Markdown Representation**: https://sopkit.space/tool-markdown/unit-price.md
 
 #### [VAT / GST / Sales Tax](https://sopkit.space/vat-calculator/)
 - **Description**: Add or remove tax from a price
+- **Markdown Representation**: https://sopkit.space/tool-markdown/vat-calculator.md
 
 #### [Weighted Average](https://sopkit.space/weighted-average/)
 - **Description**: Average where each value has a weight
 
 #### [Prime Number Checker](https://sopkit.space/prime-checker/)
 - **Description**: Is it prime? Prime factorization and the next prime
+- **Markdown Representation**: https://sopkit.space/tool-markdown/prime-checker.md
 
 #### [GCD & LCM Calculator](https://sopkit.space/gcd-lcm/)
 - **Description**: Greatest common divisor and least common multiple
+- **Markdown Representation**: https://sopkit.space/tool-markdown/gcd-lcm.md
 
 #### [Factorial Calculator](https://sopkit.space/factorial-calculator/)
 - **Description**: Exact n! for large numbers
+- **Markdown Representation**: https://sopkit.space/tool-markdown/factorial-calculator.md
 
 #### [Exponent & Root Calculator](https://sopkit.space/exponent-calculator/)
 - **Description**: Powers and nth roots
+- **Markdown Representation**: https://sopkit.space/tool-markdown/exponent-calculator.md
 
 #### [Logarithm Calculator](https://sopkit.space/logarithm-calculator/)
 - **Description**: log in any base, ln and log₂
+- **Markdown Representation**: https://sopkit.space/tool-markdown/logarithm-calculator.md
 
 #### [Modulo Calculator](https://sopkit.space/modulo-calculator/)
 - **Description**: Modulo vs. remainder, and the integer quotient
+- **Markdown Representation**: https://sopkit.space/tool-markdown/modulo-calculator.md
 
 #### [Quadratic Equation Solver](https://sopkit.space/quadratic-solver/)
 - **Description**: Real and complex roots of ax² + bx + c
+- **Markdown Representation**: https://sopkit.space/tool-markdown/quadratic-solver.md
 
 #### [Fraction Calculator](https://sopkit.space/fraction-calculator/)
 - **Description**: Add, subtract, multiply and divide fractions
+- **Markdown Representation**: https://sopkit.space/tool-markdown/fraction-calculator.md
 
 #### [Split Bill Calculator](https://sopkit.space/split-bill/)
 - **Description**: Split a bill and tip between people
+- **Markdown Representation**: https://sopkit.space/tool-markdown/split-bill.md
 
 #### [Week Number](https://sopkit.space/week-number/)
 - **Description**: ISO week number, day of year and week date ranges
 
 #### [Duration Calculator](https://sopkit.space/duration-calculator/)
 - **Description**: Add durations like 1h 30m + 2:20:00, convert to ISO 8601
+- **Markdown Representation**: https://sopkit.space/tool-markdown/duration-calculator.md
 
 #### [Add / Subtract Days](https://sopkit.space/add-days/)
 - **Description**: The date N days before or after another
+- **Markdown Representation**: https://sopkit.space/tool-markdown/add-days.md
 
 #### [Electricity Cost Calculator](https://sopkit.space/electricity-cost-calculator/)
 - **Description**: Running cost of a device per day, month and year
+- **Markdown Representation**: https://sopkit.space/tool-markdown/electricity-cost-calculator.md
 
 #### [Running Pace Calculator](https://sopkit.space/pace-calculator/)
 - **Description**: Pace, speed and race-time predictions
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pace-calculator.md
 
 #### [Weighted Grade Calculator](https://sopkit.space/grade-calculator/)
 - **Description**: Calculate a grade from assignment scores and relative weights
+- **Markdown Representation**: https://sopkit.space/tool-markdown/grade-calculator.md
 
 
 ### Exam Image & Form Tools Tools
 
 #### [UPSC Photo Resizer 350x350](https://sopkit.space/upsc-photo-resizer-350x350/)
 - **Description**: Resize UPSC photo to 350x350 pixels and compress it for IAS, IFS, and other UPSC application forms.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/upsc-photo-resizer-350x350.md
 
 #### [UPSC Photo Resizer](https://sopkit.space/upsc-photo-resizer/)
 - **Description**: Resize your photo and signature to meet the exact dimensions (350x350 pixels) and file size (20KB - 300KB) specified for UPSC IAS/IFS application forms.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/upsc-photo-resizer.md
 
 #### [SSC Photo Resizer](https://sopkit.space/ssc-photo-resizer/)
 - **Description**: Resize an SSC photo to 350x450 pixels inside the 20-50KB band, or switch to signature mode for 350x200 pixels at 10-20KB, then save the JPEG.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/ssc-photo-resizer.md
 
 #### [Signature Resizer Under 20KB](https://sopkit.space/signature-resizer-under-20kb/)
 - **Description**: Resize and compress signatures under 20KB for exam forms, job applications, and government portals. Free browser-based signature compressor.
@@ -2536,57 +2784,74 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [NEET Photo Resizer](https://sopkit.space/neet-photo-resizer/)
 - **Description**: Fit a NEET photo to 480x640 pixels between 10KB and 200KB, or resize a signature to 350x150 pixels at 4-30KB, with a compliance check.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/neet-photo-resizer.md
 
 #### [JEE Photo Resizer](https://sopkit.space/jee-photo-resizer/)
 - **Description**: Prepare JEE Main photo and signature images for online application forms with browser-based resize and compression.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/jee-photo-resizer.md
 
 #### [CUET Photo Resizer](https://sopkit.space/cuet-photo-resizer/)
 - **Description**: Resize CUET photos and signatures for application forms using a free browser-based image resizer and compressor.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/cuet-photo-resizer.md
 
 #### [Bank Exam Photo Resizer](https://sopkit.space/ibps-photo-resizer/)
 - **Description**: Tune width, height and the KB window for a bank-exam photo or signature, starting from 350x350 pixels and 20-300KB, then export the JPEG.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/ibps-photo-resizer.md
 
 #### [PAN Card Photo Resizer](https://sopkit.space/pan-card-photo-resizer/)
 - **Description**: Resize PAN card photos and signatures for online application forms with safe browser processing.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pan-card-photo-resizer.md
 
 #### [Passport Photo Maker India](https://sopkit.space/passport-photo-maker/)
 - **Description**: Create passport-style photos for Indian forms and documents with crop, resize, and compression controls.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/passport-photo-maker.md
 
 #### [Photo Compressor Under 50KB](https://sopkit.space/photo-compressor-under-50kb/)
 - **Description**: Compress application photos under 50KB for online exam portals, job applications, and official government registration forms.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/photo-compressor-under-50kb.md
 
 #### [Form Image Size Checker](https://sopkit.space/form-image-size-checker/)
 - **Description**: Check image dimensions, file size, format, and DPI before uploading photos or signatures to online forms.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/form-image-size-checker.md
 
 #### [Photo Name Date Editor](https://sopkit.space/photo-name-date-editor/)
 - **Description**: Add custom applicant name and date of photograph stamps onto exam application photos according to official recruitment standards.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/photo-name-date-editor.md
 
 #### [JPG to PDF for Exam Forms](https://sopkit.space/jpg-to-pdf-exam-forms/)
 - **Description**: Convert scanned JPG photos, signatures, and certificates into a single, compact PDF document optimized for online exam submissions.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/jpg-to-pdf-exam-forms.md
 
 #### [PDF Compressor Under 200KB](https://sopkit.space/pdf-compressor-under-200kb/)
 - **Description**: Compress PDF documents under 200KB for government job portals, university admissions, and exam application uploads without losing text clarity.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-compressor-under-200kb.md
 
 #### [RRB Group D Photo Resizer](https://sopkit.space/rrb-group-d-photo-resizer/)
 - **Description**: Resize and compress your passport photo and signature for RRB Group D / Railway recruitment online applications. Pre-configured to official size and KB boundaries.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/rrb-group-d-photo-resizer.md
 
 
 ### Health & Fitness Tools
 
 #### [BMR Calculator (Basal Metabolic Rate)](https://sopkit.space/bmr-calculator/)
 - **Description**: Compare two equations for basal metabolic rate: Mifflin-St Jeor and revised Harris-Benedict, each returning kcal/day from weight, height, age and sex.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/bmr-calculator.md
 
 #### [TDEE Calculator](https://sopkit.space/tdee-calculator/)
 - **Description**: Calculate your Total Daily Energy Expenditure (TDEE) based on your activity level and fitness goals.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/tdee-calculator.md
 
 #### [Macro Calculator](https://sopkit.space/macro-calculator/)
 - **Description**: Calculate your ideal macronutrient ratio (protein, carbs, fats) for weight loss, gain, or maintenance.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/macro-calculator.md
 
 #### [Ideal Body Weight Calculator](https://sopkit.space/ideal-body-weight-calculator/)
 - **Description**: Determine your healthy weight range based on your height, age, and gender using standard formulas.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/ideal-body-weight-calculator.md
 
 #### [Body Fat Percentage Calculator](https://sopkit.space/body-fat-calculator/)
 - **Description**: Estimate your body fat percentage using US Navy or BMI methods for a clearer picture of your fitness.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/body-fat-calculator.md
 
 
 ### Privacy & Security Tools Tools
@@ -2712,6 +2977,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [CSV Studio](https://sopkit.space/csv-studio/)
 - **Description**: Explore, profile, clean, chart and export tabular data
+- **Markdown Representation**: https://sopkit.space/tool-markdown/csv-studio.md
 
 #### [CSV Analyzer](https://sopkit.space/csv-analyzer/)
 - **Description**: Column types, statistics, distributions and outliers
@@ -2727,6 +2993,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Missing Value Analyzer](https://sopkit.space/csv-missing/)
 - **Description**: Find empty cells per column at a glance
+- **Markdown Representation**: https://sopkit.space/tool-markdown/csv-missing.md
 
 #### [Column Splitter](https://sopkit.space/csv-split-column/)
 - **Description**: Split one column into several by a delimiter
@@ -2736,12 +3003,15 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Sort & Filter Data](https://sopkit.space/csv-sort-filter/)
 - **Description**: Sort by any column and filter rows instantly
+- **Markdown Representation**: https://sopkit.space/tool-markdown/csv-sort-filter.md
 
 #### [JSON Validator](https://sopkit.space/json-validator/)
 - **Description**: Find syntax errors with exact line and column
+- **Markdown Representation**: https://sopkit.space/tool-markdown/json-validator.md
 
 #### [JSON Viewer](https://sopkit.space/json-viewer/)
 - **Description**: Collapsible tree view for large documents
+- **Markdown Representation**: https://sopkit.space/tool-markdown/json-viewer.md
 
 #### [TSV to CSV](https://sopkit.space/tsv-to-csv/)
 - **Description**: Tab-separated to comma-separated, with correct quoting
@@ -2835,6 +3105,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [JSON Path List](https://sopkit.space/json-paths-list/)
 - **Description**: List JSON Pointers and value types in a JSON document
+- **Markdown Representation**: https://sopkit.space/tool-markdown/json-paths-list.md
 
 #### [JSON Redactor](https://sopkit.space/json-redactor/)
 - **Description**: Replace values by JSON Pointer or exact property name without changing other values
@@ -2868,21 +3139,26 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [SQLite Playground](https://sopkit.space/sqlite-playground/)
 - **Description**: Query or edit a local SQLite database and import CSV data
+- **Markdown Representation**: https://sopkit.space/tool-markdown/sqlite-playground.md
 
 #### [SQLite Database Viewer](https://sopkit.space/sqlite-viewer/)
 - **Description**: Inspect the tables, indexes and schema of a local SQLite database
 
 #### [Compare CSV by Key](https://sopkit.space/csv-compare-by-key/)
 - **Description**: Find added, removed and changed records by a shared key
+- **Markdown Representation**: https://sopkit.space/tool-markdown/csv-compare-by-key.md
 
 #### [Append CSV by Header](https://sopkit.space/csv-append-by-header/)
 - **Description**: Append two tables with columns aligned by their header names
+- **Markdown Representation**: https://sopkit.space/tool-markdown/csv-append-by-header.md
 
 #### [Split CSV by Column Value](https://sopkit.space/csv-split-by-value/)
 - **Description**: Export a ZIP with one CSV for each distinct column value
+- **Markdown Representation**: https://sopkit.space/tool-markdown/csv-split-by-value.md
 
 #### [Deduplicate CSV by Columns](https://sopkit.space/csv-dedupe-by-column/)
 - **Description**: Keep the first or last row for each group of matching column values
+- **Markdown Representation**: https://sopkit.space/tool-markdown/csv-dedupe-by-column.md
 
 #### [CSV to vCard](https://sopkit.space/csv-to-vcard/)
 - **Description**: Build a VCF contact file from named CSV fields
@@ -2910,18 +3186,21 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [GPX to GeoJSON](https://sopkit.space/gpx-to-geojson/)
 - **Description**: Convert GPS tracks, routes and waypoints from GPX to GeoJSON
+- **Markdown Representation**: https://sopkit.space/tool-markdown/gpx-to-geojson.md
 
 #### [KML to GeoJSON](https://sopkit.space/kml-to-geojson/)
 - **Description**: Convert supported KML placemarks and tracks to GeoJSON
 
 #### [GeoJSON to WKT](https://sopkit.space/geojson-to-wkt/)
 - **Description**: Convert WGS84 GeoJSON geometry to well-known text or CSV
+- **Markdown Representation**: https://sopkit.space/tool-markdown/geojson-to-wkt.md
 
 #### [WKT to GeoJSON](https://sopkit.space/wkt-to-geojson/)
 - **Description**: Convert well-known text in WGS84 longitude and latitude to GeoJSON
 
 #### [Benchmark Comparison](https://sopkit.space/benchmark-comparison/)
 - **Description**: Compare medians, means and percentile timings from two sets of runs
+- **Markdown Representation**: https://sopkit.space/tool-markdown/benchmark-comparison.md
 
 
 ### Design & Diagrams Tools
@@ -2940,6 +3219,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Noise Texture Generator](https://sopkit.space/noise-texture-generator/)
 - **Description**: Grainy textures as PNG
+- **Markdown Representation**: https://sopkit.space/tool-markdown/noise-texture-generator.md
 
 #### [CSS Pattern Generator](https://sopkit.space/css-pattern-generator/)
 - **Description**: Patterns you can copy as pure CSS backgrounds
@@ -2955,12 +3235,15 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [px ⇄ rem / em Converter](https://sopkit.space/px-to-rem/)
 - **Description**: Pixels to rem and em (and back) for any root size
+- **Markdown Representation**: https://sopkit.space/tool-markdown/px-to-rem.md
 
 #### [Viewport Unit Calculator](https://sopkit.space/viewport-calculator/)
 - **Description**: vw, vh, vmin and vmax to pixels
+- **Markdown Representation**: https://sopkit.space/tool-markdown/viewport-calculator.md
 
 #### [8px Grid Calculator](https://sopkit.space/grid-calculator/)
 - **Description**: Snap sizes to an 8-point (or any) grid
+- **Markdown Representation**: https://sopkit.space/tool-markdown/grid-calculator.md
 
 #### [Golden Ratio Calculator](https://sopkit.space/golden-ratio/)
 - **Description**: Split a size by φ and build a golden type scale
@@ -2970,6 +3253,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Type Scale](https://sopkit.space/type-scale/)
 - **Description**: Modular typographic scale as CSS
+- **Markdown Representation**: https://sopkit.space/tool-markdown/type-scale.md
 
 #### [Font Pairing](https://sopkit.space/font-pairing/)
 - **Description**: Try heading and body font combinations
@@ -2979,6 +3263,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [SVG Optimizer](https://sopkit.space/svg-optimizer/)
 - **Description**: Minify SVG and strip editor metadata
+- **Markdown Representation**: https://sopkit.space/tool-markdown/svg-optimizer.md
 
 #### [SVG Inspector](https://sopkit.space/svg-inspector/)
 - **Description**: viewBox, dimensions, elements and safety report
@@ -3006,6 +3291,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Responsive Font Calculator](https://sopkit.space/responsive-font-calculator/)
 - **Description**: Font size that scales with the viewport, as clamp()
+- **Markdown Representation**: https://sopkit.space/tool-markdown/responsive-font-calculator.md
 
 #### [CSS Filter Generator](https://sopkit.space/css-filter-generator/)
 - **Description**: Preview CSS color and blur filters and download the generated stylesheet
@@ -3015,12 +3301,15 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [3D Model Viewer](https://sopkit.space/3d-model-viewer/)
 - **Description**: Preview GLB, OBJ, or STL models and inspect their geometry in your browser
+- **Markdown Representation**: https://sopkit.space/tool-markdown/3d-model-viewer.md
 
 #### [Mermaid Diagram Editor](https://sopkit.space/mermaid-diagram-editor/)
 - **Description**: Render Mermaid flowcharts and other supported diagrams and export SVG or PNG
+- **Markdown Representation**: https://sopkit.space/tool-markdown/mermaid-diagram-editor.md
 
 #### [Sequence Diagram Generator](https://sopkit.space/sequence-diagram-generator/)
 - **Description**: Render Mermaid sequence interactions and export SVG or PNG
+- **Markdown Representation**: https://sopkit.space/tool-markdown/sequence-diagram-generator.md
 
 #### [CSS Flexbox Generator](https://sopkit.space/flexbox-generator/)
 - **Description**: Preview and generate CSS for a flex layout
@@ -3030,6 +3319,7 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [CSS Clip Path Generator](https://sopkit.space/css-clip-path-generator/)
 - **Description**: Generate polygon, circle, ellipse or inset clip paths
+- **Markdown Representation**: https://sopkit.space/tool-markdown/css-clip-path-generator.md
 
 
 ### Security & Crypto Tools
@@ -3042,12 +3332,15 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [File Hash / Checksum](https://sopkit.space/file-hash/)
 - **Description**: SHA-256, SHA-384, SHA-512 and SHA-1 of any file, verify downloads
+- **Markdown Representation**: https://sopkit.space/tool-markdown/file-hash.md
 
 #### [2FA Code Generator (TOTP)](https://sopkit.space/totp-generator/)
 - **Description**: Live authenticator codes from a secret or otpauth:// link, plus setup QR codes
+- **Markdown Representation**: https://sopkit.space/tool-markdown/totp-generator.md
 
 #### [Key Pair Generator](https://sopkit.space/key-pair-generator/)
 - **Description**: Ed25519, RSA and ECDSA keys as OpenSSH, PEM and JWK
+- **Markdown Representation**: https://sopkit.space/tool-markdown/key-pair-generator.md
 
 #### [SSH Key Generator](https://sopkit.space/ssh-key-generator/)
 - **Description**: id_ed25519 / id_rsa key pairs ready for ~/.ssh and GitHub
@@ -3081,24 +3374,30 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [AES-256-GCM Text Encryption](https://sopkit.space/aes-encrypt/)
 - **Description**: Encrypt and decrypt sensitive text locally with AES-256-GCM and PBKDF2 key derivation.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/aes-encrypt.md
 
 
 ### Files & Archives Tools
 
 #### [Batch Image Processor](https://sopkit.space/batch-images/)
 - **Description**: Resize, convert and compress many images to a ZIP
+- **Markdown Representation**: https://sopkit.space/tool-markdown/batch-images.md
 
 #### [Hex Viewer](https://sopkit.space/hex-viewer/)
 - **Description**: Raw bytes of any file in hex and ASCII, with search and an inspector
+- **Markdown Representation**: https://sopkit.space/tool-markdown/hex-viewer.md
 
 #### [File Inspector](https://sopkit.space/file-inspector/)
 - **Description**: Type, signature, metadata and hex for any file
+- **Markdown Representation**: https://sopkit.space/tool-markdown/file-inspector.md
 
 #### [ZIP Extractor](https://sopkit.space/zip-studio/)
 - **Description**: Browse a ZIP and extract selected files
+- **Markdown Representation**: https://sopkit.space/tool-markdown/zip-studio.md
 
 #### [ZIP Creator](https://sopkit.space/zip-create/)
 - **Description**: Bundle files and folders into a ZIP
+- **Markdown Representation**: https://sopkit.space/tool-markdown/zip-create.md
 
 #### [File Type Detector](https://sopkit.space/file-type-detector/)
 - **Description**: Identify a file by its contents, not its name
@@ -3117,60 +3416,78 @@ Agent Policy: https://sopkit.space/ai.txt
 
 #### [Folder Overview](https://sopkit.space/folder-inspector/)
 - **Description**: Count files by type across a dropped folder
+- **Markdown Representation**: https://sopkit.space/tool-markdown/folder-inspector.md
 
 
 ### Business & Docs Tools
 
 #### [Receipt Generator](https://sopkit.space/receipt-generator/)
 - **Description**: Payment receipts as printable PDFs
+- **Markdown Representation**: https://sopkit.space/tool-markdown/receipt-generator.md
 
 #### [Quote / Estimate Generator](https://sopkit.space/quote-generator/)
 - **Description**: Price quotes with validity dates
+- **Markdown Representation**: https://sopkit.space/tool-markdown/quote-generator.md
 
 #### [Simple Bill Generator](https://sopkit.space/bill-generator/)
 - **Description**: A quick bill for a customer
+- **Markdown Representation**: https://sopkit.space/tool-markdown/bill-generator.md
 
 #### [Expense Report](https://sopkit.space/expense-report/)
 - **Description**: Itemized expenses for reimbursement
+- **Markdown Representation**: https://sopkit.space/tool-markdown/expense-report.md
 
 #### [Packing Slip](https://sopkit.space/packing-slip/)
 - **Description**: Shipment contents without prices
+- **Markdown Representation**: https://sopkit.space/tool-markdown/packing-slip.md
 
 #### [Markup Calculator](https://sopkit.space/markup-calculator/)
 - **Description**: Selling price from cost and markup
+- **Markdown Representation**: https://sopkit.space/tool-markdown/markup-calculator.md
 
 #### [Revenue Calculator](https://sopkit.space/revenue-calculator/)
 - **Description**: Revenue now and projected with monthly growth
+- **Markdown Representation**: https://sopkit.space/tool-markdown/revenue-calculator.md
 
 #### [Commission Calculator](https://sopkit.space/commission-calculator/)
 - **Description**: Sales commission and total earnings
+- **Markdown Representation**: https://sopkit.space/tool-markdown/commission-calculator.md
 
 #### [ROAS Calculator](https://sopkit.space/roas-calculator/)
 - **Description**: Return on ad spend
+- **Markdown Representation**: https://sopkit.space/tool-markdown/roas-calculator.md
 
 #### [Conversion Rate Calculator](https://sopkit.space/conversion-rate/)
 - **Description**: Conversions as a share of visitors
+- **Markdown Representation**: https://sopkit.space/tool-markdown/conversion-rate.md
 
 #### [CTR Calculator](https://sopkit.space/ctr-calculator/)
 - **Description**: Click-through rate from impressions and clicks
+- **Markdown Representation**: https://sopkit.space/tool-markdown/ctr-calculator.md
 
 #### [CPC Calculator](https://sopkit.space/cpc-calculator/)
 - **Description**: Cost per click
+- **Markdown Representation**: https://sopkit.space/tool-markdown/cpc-calculator.md
 
 #### [Timesheet to Invoice](https://sopkit.space/invoice-hours/)
 - **Description**: Turn hours × rate into an invoice
+- **Markdown Representation**: https://sopkit.space/tool-markdown/invoice-hours.md
 
 #### [Purchase Order Generator](https://sopkit.space/purchase-order/)
 - **Description**: Purchase orders to send to suppliers
+- **Markdown Representation**: https://sopkit.space/tool-markdown/purchase-order.md
 
 #### [Proforma Invoice](https://sopkit.space/proforma-invoice/)
 - **Description**: A preliminary invoice for quotes and customs
+- **Markdown Representation**: https://sopkit.space/tool-markdown/proforma-invoice.md
 
 #### [Credit Note](https://sopkit.space/credit-note/)
 - **Description**: Credit notes for refunds and invoice corrections
+- **Markdown Representation**: https://sopkit.space/tool-markdown/credit-note.md
 
 #### [Meeting Cost Calculator](https://sopkit.space/meeting-cost-calculator/)
 - **Description**: Estimate meeting cost from duration, rate and number of participants
+- **Markdown Representation**: https://sopkit.space/tool-markdown/meeting-cost-calculator.md
 
 
 ### Social & Creator Tools

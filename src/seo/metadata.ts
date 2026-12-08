@@ -223,10 +223,18 @@ export function constructToolMetadata(props: ToolMetadataInput): Metadata {
   // 5. Resolve OpenGraph Image
   const ogImageUrl = resolveOgImage(category, props.ogImage);
 
+  const resolvedId = toolFromRegistry?.id || toolId;
   const monetization = getMonetizationDecision({
-    slug: toolFromRegistry?.id || toolId,
+    slug: resolvedId,
     category,
   });
+  const isCategoryHubRoute =
+    cleanRoute === "/tools" ||
+    cleanRoute.endsWith("-tools") ||
+    cleanRoute === "/calculators" ||
+    cleanRoute === "/generators" ||
+    cleanRoute === "/converters";
+  const isCuratedTool = isCategoryHubRoute || isCuratedContent(resolvedId);
 
   // 6. Assemble complete Next.js Metadata
   return {
@@ -236,10 +244,10 @@ export function constructToolMetadata(props: ToolMetadataInput): Metadata {
       canonical,
       // The markdown mirror is noindexed and only carries prose for curated
       // tools, so only those pages advertise it as an alternate representation.
-      ...(isCuratedContent(toolFromRegistry?.id || toolId)
+      ...(isCuratedTool
         ? {
             types: {
-              "text/markdown": `${SEO_CONFIG.siteUrl}/tool-markdown/${toolFromRegistry?.id || toolId}.md`,
+              "text/markdown": `${SEO_CONFIG.siteUrl}/tool-markdown/${resolvedId}.md`,
             },
           }
         : {}),
@@ -269,7 +277,7 @@ export function constructToolMetadata(props: ToolMetadataInput): Metadata {
       creator: SEO_CONFIG.twitterHandle,
       site: SEO_CONFIG.twitterHandle,
     },
-    robots: (props.noindex || props.noIndex || !monetization.indexable)
+    robots: (props.noindex || props.noIndex || !monetization.indexable || !isCuratedTool)
       ? { index: false, follow: true }
       : {
           index: true,

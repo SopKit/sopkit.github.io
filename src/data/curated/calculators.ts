@@ -248,11 +248,13 @@ The Fixed Deposit tab compounds a lump sum quarterly, the convention most Indian
 	"income-tax-calculator": {
 		whatItIs: `This calculator compares the tax on a salary under India's old and new regimes side by side and names the cheaper one. You enter Gross Annual Salary plus four old-regime deductions: Section 80C (capped at ₹1,50,000), Section 80D (capped at ₹25,000), HRA Exemption and Other Deductions. The page then shows taxable income and total tax plus 4% cess for each regime, the recommended regime and the difference between them.
 
-## Important: the new-regime slabs on this page are out of date
+## How the new regime is computed (FY 2025-26 & FY 2026-27)
 
-The new regime in this version of the calculator applies a ₹75,000 standard deduction and these slabs: nil up to ₹3 lakh, 5% from ₹3 to ₹7 lakh, 10% from ₹7 to ₹10 lakh, 15% from ₹10 to ₹12 lakh, 20% from ₹12 to ₹15 lakh and 30% above ₹15 lakh, with the Section 87A rebate wiping out tax only when taxable income is at or below ₹7 lakh. Those were the FY 2024-25 rules, even though the result card is labelled FY 26-27.
+- Standard deduction for salaried income: ₹75,000.
+- Slabs on taxable income: nil up to ₹4 lakh, 5% (₹4–8 lakh), 10% (₹8–12 lakh), 15% (₹12–16 lakh), 20% (₹16–20 lakh), 25% (₹20–24 lakh), and 30% above ₹24 lakh.
+- Section 87A rebate reduces tax to nil when taxable income is ₹12,00,000 or less (meaning salaried gross income up to ₹12,75,000 pays zero income tax), with marginal relief just above ₹12 lakh taxable income before 4% health and education cess is added.
 
-Since FY 2025-26 the new regime uses nil up to ₹4 lakh, then 5% (₹4–8 lakh), 10% (₹8–12 lakh), 15% (₹12–16 lakh), 20% (₹16–20 lakh), 25% (₹20–24 lakh) and 30% above ₹24 lakh, with a rebate of up to ₹60,000 that makes tax nil for taxable income up to ₹12 lakh. As a result, this page overstates new-regime tax for most salaries above ₹7.75 lakh gross. On the default ₹12,00,000 salary it shows ₹71,500, while the current rules give nil, because taxable income is ₹11,25,000. At ₹20,00,000 gross it shows ₹2,78,200 against about ₹1,92,400 under the current slabs. Use the old-regime column as a reasonable estimate and verify the new-regime figure on the Income Tax Department's own calculator until this one is updated.
+Worked examples: at the default ₹12,00,000 salary, new-regime taxable income is ₹11,25,000, so Section 87A rebate sets new-regime tax to ₹0. At ₹20,00,000 gross (₹19,25,000 taxable), slab tax is ₹20,000 + ₹40,000 + ₹60,000 + ₹65,000 = ₹1,85,000, plus 4% cess (₹7,400), for a total of ₹1,92,400.
 
 ## How the old regime is computed
 
@@ -260,22 +262,22 @@ Since FY 2025-26 the new regime uses nil up to ₹4 lakh, then 5% (₹4–8 lakh
 - Slabs: nil to ₹2.5 lakh, 5% to ₹5 lakh, 20% to ₹10 lakh, 30% above.
 - Tax is set to nil when taxable income is ₹5 lakh or less (the 87A rebate), and 4% health and education cess is added.
 
-Worked example with the defaults: ₹12,00,000 gross with ₹1.5 lakh 80C, ₹25,000 80D and ₹50,000 HRA leaves ₹9,25,000 taxable. Tax is ₹12,500 + ₹85,000 = ₹97,500, plus ₹3,900 cess, so ₹1,01,400.
+Worked example with the defaults: ₹12,00,000 gross with ₹1.5 lakh 80C, ₹25,000 80D and ₹50,000 HRA leaves ₹9,25,000 taxable. Old-regime tax is ₹12,500 + ₹85,000 = ₹97,500, plus ₹3,900 cess, so ₹1,01,400 (₹1,01,400 more than the ₹0 new regime).
 
 ## What it leaves out
 
-- Surcharge on incomes above ₹50 lakh and marginal relief just above the rebate limit.
+- Surcharge on high incomes above ₹50 lakh.
 - The 80D cap for senior-citizen parents (₹50,000) — the field stops at ₹25,000.
 - Employer NPS under 80CCD(2), which is allowed in both regimes; type it in Other Deductions only for the old-regime side.
 - Capital gains, business income and special-rate income.
 
 The HRA field expects the exempt amount you have already worked out, not your full house rent allowance. This is an estimate for planning, not tax advice. For monthly take-home after PF and professional tax, try the salary calculator.`,
 		features: [
-			"Old and new regime results side by side with a recommended regime",
+			"Old and FY 2026-27 new regime results side by side with a recommended regime",
+			"New regime models ₹75,000 standard deduction, ₹4–24L slabs, and ₹12L Section 87A rebate with marginal relief",
 			"Old regime applies ₹50,000 standard deduction, 80C, 80D, HRA and other deductions",
 			"80C input capped at ₹1,50,000 and 80D at ₹25,000 automatically",
 			"Adds 4% health and education cess to both regimes",
-			"Shows the rupee difference between the two regimes",
 			"Runs in the browser; salary figures are never uploaded",
 		],
 		howToUse: {
@@ -285,17 +287,17 @@ The HRA field expects the exempt amount you have already worked out, not your fu
 				{ name: "Add 80C and 80D", text: "Enter PF, ELSS, PPF and similar investments under 80C and health insurance premiums under 80D." },
 				{ name: "Enter the HRA exemption", text: "Type the exempt portion of your HRA, which is the lowest of actual HRA, rent minus 10% of basic, and 50% or 40% of basic." },
 				{ name: "Add other deductions", text: "Include items such as home-loan interest or 80CCD(1B) NPS that apply in the old regime." },
-				{ name: "Check the new-regime figure", text: "Compare both columns, and verify the new-regime tax against the current FY 2026-27 slabs as explained above." },
+				{ name: "Compare both regimes", text: "Review taxable income, Section 87A rebate eligibility, and total tax plus 4% cess side by side." },
 			],
 		},
 		faqs: [
-			{ question: "Is income up to ₹12 lakh tax-free in the new regime?", answer: "Under the rules in force since FY 2025-26, taxable income up to ₹12 lakh gets a rebate that makes tax nil, so salaried people with up to ₹12.75 lakh gross pay none. This page still applies the older ₹7 lakh limit." },
-			{ question: "Which regime is better for me?", answer: "The old regime tends to win only when you claim large deductions such as full 80C, HRA and home-loan interest. Enter your real figures in the old-regime fields and compare with the current new-regime slabs." },
-			{ question: "Does the calculator include surcharge?", answer: "No. Surcharge applies to income above ₹50 lakh and is not modelled, so high-income results are understated." },
+			{ question: "Is income up to ₹12 lakh tax-free in the new regime?", answer: "Yes. Taxable income up to ₹12,00,000 qualifies for full Section 87A rebate under the FY 2025-26 and FY 2026-27 new regime, so salaried taxpayers up to ₹12,75,000 gross (after ₹75,000 standard deduction) pay zero income tax." },
+			{ question: "Which regime is better for me?", answer: "With the ₹12 lakh rebate and wider 5%–25% slabs, the new regime wins for most salaried taxpayers unless you claim large old-regime deductions across full 80C, HRA, and home-loan interest." },
+			{ question: "Does the calculator include surcharge?", answer: "No. Surcharge applies to taxable income above ₹50 lakh and is not modelled." },
 			{ question: "What should I enter in HRA exemption?", answer: "Only the exempt part of HRA: the lowest of the HRA received, rent paid minus 10% of basic salary, and 50% of basic in metro cities or 40% elsewhere." },
 			{ question: "Is this result final for filing my return?", answer: "No. It is a planning estimate. Your Form 16 and the Income Tax Department's e-filing calculator are the figures to rely on." },
 		],
-		seoDescription: "Compare old and new regime income tax on a salary with 80C, 80D and HRA deductions and 4% cess. Read the note on which slabs this version applies.",
+		seoDescription: "Compare old and FY 2026-27 new regime Indian income tax side by side with 80C, 80D, HRA deductions, Section 87A ₹12L rebate and 4% cess.",
 	},
 
 	"compound-interest-calculator": {

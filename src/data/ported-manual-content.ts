@@ -1,6 +1,10 @@
 import type { ManualToolContent } from "@/data/tool-manual-content";
+import portedExtraJson from "@/data/ported-manual-content-extra.json";
+
+const PORTED_EXTRA_CONTENT = portedExtraJson as Record<string, ManualToolContent>;
 
 export const PORTED_TOOL_CONTENT: Record<string, ManualToolContent> = {
+	...PORTED_EXTRA_CONTENT,
 	"sqlite-playground": {
 		seoDescription: "Run SQL queries on local .sqlite, .db, and CSV datasets inside a sandboxed WebAssembly SQLite engine right in your browser.",
 		whatItIs:

@@ -18,6 +18,16 @@ export const monetizationRules = {
 		"rsa-key-generator",
 		"secret-key-generator",
 		"credit-card-validator",
+		"credit-card-generator",
+		"excuse-generator",
+		"love-calculator",
+		"poetry-generator",
+		"story-idea-generator",
+		"ai-image-generator",
+		"ai-voice-generator",
+		"ai-music-generator",
+		"ai-poem-generator",
+		"terabox-downloader",
 	],
 	riskyCategories: [
 		"downloaders",
@@ -59,7 +69,7 @@ export function getMonetizationDecision({
 	const normalizedCategory = category.toLowerCase();
 	const isDownloaderLike = /downloader|media-saver|clip-saver|thumbnail-downloader|story-downloader|reel-downloader/i.test(normalizedSlug);
 	const isCredentialSensitive = /api-key-tester|password|credential|token|secret-key|private-key|jwt/i.test(normalizedSlug);
-	const isDeceptiveGenerator = /fake-chat-generator/i.test(normalizedSlug);
+	const isDeceptiveGenerator = /fake-chat-generator|credit-card-generator|excuse-generator|love-calculator/i.test(normalizedSlug);
 	const isRiskySlug =
 		monetizationRules.riskySlugs.some((item) => normalizedSlug.includes(item)) ||
 		isDownloaderLike ||

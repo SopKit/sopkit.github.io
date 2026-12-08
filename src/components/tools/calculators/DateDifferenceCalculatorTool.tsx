@@ -31,30 +31,38 @@ export default function DateDifferenceCalculatorTool() {
 	const [result, setResult] = useState<DateDifferenceResult | null>(null);
 	const [copied, setCopied] = useState(false);
 
+	const parseUtcDate = (iso: string): Date | null => {
+		const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+		if (!m) return null;
+		const dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+		return Number.isNaN(dt.getTime()) ? null : dt;
+	};
+
 	const calculateDifference = () => {
-		if (!startDate || !endDate) return;
+		const start = parseUtcDate(startDate);
+		const end = parseUtcDate(endDate);
+		if (!start || !end) return;
 
-		const start = new Date(startDate);
-		const end = new Date(endDate);
-
-		// If start is after end, swap them or show negative, swapping makes it user friendly
-		const isSwapped = start > end;
+		// Normalize order so duration breakdown is always non-negative
+		const isSwapped = start.getTime() > end.getTime();
 		const date1 = isSwapped ? end : start;
 		const date2 = isSwapped ? start : end;
 
-		const diffTime = Math.abs(date2.getTime() - date1.getTime());
-		const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+		const diffTime = date2.getTime() - date1.getTime();
+		const diffDays = Math.round(diffTime / 86_400_000);
 
-		// Calculate years, months, days
-		let years = date2.getFullYear() - date1.getFullYear();
-		let months = date2.getMonth() - date1.getMonth();
-		let days = date2.getDate() - date1.getDate();
+		// Calculate calendar years, months, days in UTC
+		let years = date2.getUTCFullYear() - date1.getUTCFullYear();
+		let months = date2.getUTCMonth() - date1.getUTCMonth();
+		let days = date2.getUTCDate() - date1.getUTCDate();
 
 		if (days < 0) {
 			months -= 1;
-			// Get days in the previous month of date2
-			const prevMonth = new Date(date2.getFullYear(), date2.getMonth(), 0);
-			days += prevMonth.getDate();
+			const daysInPrevMonth = new Date(
+				Date.UTC(date2.getUTCFullYear(), date2.getUTCMonth(), 0),
+			).getUTCDate();
+			const clampedStartDay = Math.min(date1.getUTCDate(), daysInPrevMonth);
+			days = date2.getUTCDate() + (daysInPrevMonth - clampedStartDay);
 		}
 
 		if (months < 0) {
