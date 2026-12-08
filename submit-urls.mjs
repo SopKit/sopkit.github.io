@@ -23,8 +23,9 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const SITE_URL = process.env.SITE_URL || "https://sopkit.space";
-const INDEXNOW_KEY = process.env.INDEXNOW_KEY || "ddc248a1620c45638eca52bca376f0cd";
+const SITE = JSON.parse(readFileSync(new URL("./src/constants/site.json", import.meta.url), "utf8"));
+const SITE_URL = process.env.SITE_URL || SITE.siteUrl;
+const INDEXNOW_KEY = process.env.INDEXNOW_KEY || SITE.indexNowKey;
 const BING_API_KEY = process.env.BING_API_KEY || "";
 
 // Limits: IndexNow max is 10,000 URLs; Bing Webmaster SubmitUrlbatch max is 500 URLs

@@ -1,11 +1,19 @@
 import { TOOL_COUNT, CATEGORY_COUNT, POPULAR_TOOL_COUNT } from "./tool-stats";
+import site from "./site.json";
 
-export const SITE_NAME = "SopKit";
-export const SITE_URL = "https://sopkit.space";
-export const SITE_DOMAIN = "sopkit.space";
-export const CONTACT_EMAIL = "shaswatraj3@gmail.com";
-export const COMPANY_OR_OWNER_NAME = "SopKit";
-export const LAST_UPDATED = "2026-09-21";
+// Identity and third-party IDs live in ./site.json (also read by scripts).
+export const SITE_NAME = site.siteName;
+export const SITE_URL = site.siteUrl;
+export const SITE_DOMAIN = site.domain;
+export const SITE_TAGLINE = site.tagline;
+export const CONTACT_EMAIL = site.contactEmail;
+export const COMPANY_OR_OWNER_NAME = site.ownerName;
+export const SOCIAL_LINKS = site.social;
+export const ADSENSE_CLIENT_ID = site.adsenseClientId;
+export const GA_MEASUREMENT_ID_DEFAULT = site.gaMeasurementId;
+export const CLARITY_PROJECT_ID = site.clarityProjectId;
+export const INDEXNOW_KEY = site.indexNowKey;
+export const LAST_UPDATED = "2026-11-15";
 
 // Counts are generated at build time by scripts/generate-tool-stats.mjs so
 // this module (imported by many client components) never pulls tools.json.
@@ -13,9 +21,10 @@ export { TOOL_COUNT, CATEGORY_COUNT, POPULAR_TOOL_COUNT };
 export const TOOL_COUNT_STRING = `${Math.floor(TOOL_COUNT / 5) * 5}+`;
 
 export const SHOW_SCRIPTLY_ADS = false;
-export const GITHUB_REPO_URL = "https://github.com/SopKit/sopkit.github.io";
-export const GITHUB_ORG_URL = "https://github.com/SopKit";
-export const SOPKIT_BACKEND_URL = process.env.NEXT_PUBLIC_SOPKIT_BACKEND_URL || "https://sopkit-backend.shraj.workers.dev";
+export const GITHUB_REPO_URL = site.githubRepoUrl;
+export const GITHUB_ORG_URL = site.githubOrgUrl;
+export const SUPPORT_LINKS = site.supportLinks;
+export const SOPKIT_BACKEND_URL = process.env.NEXT_PUBLIC_SOPKIT_BACKEND_URL || site.backendUrl;
 
 // NOTE: The sequential slot IDs 9876543210-9876543215 are unverified mock placeholders.
 // They are disabled by default until verified against owner AdSense account to avoid CLS and invalid requests.
@@ -37,7 +46,7 @@ export function isValidAdSenseSlotId(slotId?: string): boolean {
 
 export const DEFAULT_META_TITLE = "SopKit - Free Online Toolkit (Browser-Based & Private)";
 export const DEFAULT_META_DESC = "SopKit is a free, privacy-focused online utility suite. Compress images, merge PDFs, format developer files, and run calculations locally in your browser sandbox.";
-export const THEME_COLOR = "#2563eb";
+export const THEME_COLOR = site.themeColor;
 export const FEED_URL = `${SITE_URL}/feed.xml`;
 export const SITEMAP_URL = `${SITE_URL}/sitemap.xml`;
 
@@ -59,6 +68,7 @@ export const SITE_CONFIG = {
 	showScriptlyAds: SHOW_SCRIPTLY_ADS,
 	githubRepoUrl: GITHUB_REPO_URL,
 	githubOrgUrl: GITHUB_ORG_URL,
+	supportLinks: SUPPORT_LINKS,
 	defaultMetaTitle: DEFAULT_META_TITLE,
 	defaultMetaDesc: DEFAULT_META_DESC,
 	themeColor: THEME_COLOR,

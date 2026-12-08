@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
-import PDFProtect from "@/components/tools/pdf/PDFProtect";
+import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
 import { getToolByRoute } from "@/lib/tools";
 import { generateToolMetadata } from "@/lib/seo";
 
@@ -20,7 +20,7 @@ export default async function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<PDFProtect />
+			<IntentToolDispatcher toolId="pdf-protect" />
 		</ToolLayout>
 	);
 }

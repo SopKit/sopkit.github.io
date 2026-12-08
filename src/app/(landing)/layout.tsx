@@ -1,14 +1,11 @@
 // Landing page uses generateMetadata() in page.tsx for dynamic metadata.
 // No static metadata here to avoid conflicts with the page-level metadata export.
+// Root layout owns the single main landmark, so this group layout adds none.
 
 export default function LandingGroupLayout({
 	children,
 }: {
 	children: React.ReactNode;
 }) {
-	return (
-		<div className="min-h-screen flex flex-col bg-background selection:bg-primary/10">
-			<div className="flex-1">{children}</div>
-		</div>
-	);
+	return <>{children}</>;
 }

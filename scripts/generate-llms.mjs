@@ -8,7 +8,7 @@
 
 import { readFileSync, writeFileSync } from "fs";
 
-const BASE = "https://sopkit.space";
+const BASE = JSON.parse(readFileSync("src/constants/site.json", "utf8")).siteUrl;
 const json = JSON.parse(readFileSync("src/constants/tools.json", "utf8"));
 const categories = json.categories || {};
 const cats = Object.values(categories);
@@ -49,6 +49,12 @@ const HUB_MAP = {
 	"exam-tools": "/exam-tools",
 	"extraction-tools": "/extraction-tools",
 	"privacy-tools": "/privacy-tools",
+	"security-tools": "/security-tools",
+	"data-tools": "/data-tools",
+	"design-tools": "/design-tools",
+	"file-tools": "/file-tools",
+	"business-tools": "/business-tools",
+	"social-media-tools": "/social-media-tools",
 	health: "/health",
 	guides: "/tool-guides",
 };

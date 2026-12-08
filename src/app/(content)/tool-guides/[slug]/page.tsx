@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getAllCategories, getCategoryBySlug } from "@/lib/tools";
 import ToolCategoryGuidePage from "@/components/content/ToolCategoryGuidePage";
+import { SITE_URL } from "@/constants/config";
 
 interface ToolCategoryPageProps {
 	params: Promise<{ slug: string }>;
@@ -26,12 +27,12 @@ export async function generateMetadata({ params }: ToolCategoryPageProps): Promi
 		description: category.description,
 		keywords: [`${category.name} tools`, "free online tools", "SopKit"].join(", "),
 		alternates: {
-			canonical: `https://sopkit.space/tool-guides/${category.slug}`,
+			canonical: `${SITE_URL}/tool-guides/${category.slug}`,
 		},
 		openGraph: {
 			title: `Best Free ${category.name} Tools Online | SopKit`,
 			description: category.description,
-			url: `https://sopkit.space/tool-guides/${category.slug}`,
+			url: `${SITE_URL}/tool-guides/${category.slug}`,
 			type: "website",
 			images: [{ url: "/og-image.jpg" }],
 		},

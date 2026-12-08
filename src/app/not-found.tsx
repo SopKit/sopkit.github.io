@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import NotFoundView, { type NotFoundSuggestedTool } from "@/components/shared/NotFoundView";
-import { getSearchToolRecords } from "@/lib/tools";
+import { getToolById, type Tool } from "@/lib/tools";
+import { POPULAR_TOOL_IDS } from "@/components/layout/site-nav";
 
 // Next.js renders its own `<meta name="robots" content="noindex">` on the
 // /404 route (NonIndex in app-render). The root layout also declares
@@ -16,10 +17,10 @@ export const metadata: Metadata = {
 };
 
 export default function NotFoundPage() {
-	// Resolved on the server so the client view ships no registry JSON.
-	const suggestedTools: NotFoundSuggestedTool[] = getSearchToolRecords()
-		.filter((tool) => tool.popular)
-		.slice(0, 4)
+	// Resolved on the server and passed as slim props; the view never imports the registry.
+	const suggestedTools: NotFoundSuggestedTool[] = POPULAR_TOOL_IDS.map((id) => getToolById(id))
+		.filter((tool): tool is Tool => Boolean(tool))
+		.slice(0, 8)
 		.map(({ id, name, route, description }) => ({ id, name, route, description }));
 
 	return <NotFoundView suggestedTools={suggestedTools} />;

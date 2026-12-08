@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Play, RotateCcw, Volume2, VolumeX, Trophy, Sparkles, Zap, Code2, CheckCircle2, AlertCircle } from "lucide-react";
 import { PillButton } from "@/components/ui/pill-button";
+import { SITE_URL } from "@/constants/config";
 
 interface Snippet {
   lang: string;
@@ -365,7 +366,7 @@ export default function DevSpeedChallenge() {
             <div className="flex items-center gap-3">
               <PillButton
                 onClick={() => {
-                  const shareText = `🚀 I clocked ${netWPM} WPM with ${accuracy}% accuracy on SopKit DevSpeed typing benchmark! Can you beat my score? https://sopkit.space/dev-speed/`;
+                  const shareText = `🚀 I clocked ${netWPM} WPM with ${accuracy}% accuracy on SopKit DevSpeed typing benchmark! Can you beat my score? ${SITE_URL}/dev-speed/`;
                   if (navigator.clipboard) {
                     navigator.clipboard.writeText(shareText);
                     alert("Score summary copied to clipboard! Share it with your developer friends.");

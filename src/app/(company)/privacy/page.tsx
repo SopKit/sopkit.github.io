@@ -6,14 +6,14 @@ import { SITE_CONFIG } from "@/constants/config";
 
 export const metadata = {
 	title: "Privacy Policy — Transparent Data Practices | SopKit",
-	description: "Learn how SopKit handles data: local browser sandbox execution for file utilities, external API disclosures for generative tools, and analytics.",
+	description: "How SopKit handles data: local browser processing, the few tools that call outside services, GA4, Clarity, AdSense cookies and your consent choices.",
 	keywords: "privacy policy, SopKit privacy, data protection, browser tools privacy, local processing, client-side tools",
 	alternates: {
 		canonical: `${SITE_CONFIG.siteUrl}/privacy`,
 	},
 	openGraph: {
 		title: "Privacy Policy — Transparent Data Practices | SopKit",
-		description: "Learn how SopKit handles data: local browser sandbox execution for file utilities, external API disclosures for generative tools, and analytics.",
+		description: "How SopKit handles data: local browser processing, the few tools that call outside services, GA4, Clarity, AdSense cookies and your consent choices.",
 		url: `${SITE_CONFIG.siteUrl}/privacy`,
 		siteName: "SopKit",
 		images: [{ url: "/og-image.jpg" }],
@@ -22,7 +22,7 @@ export const metadata = {
 	twitter: {
 		card: "summary_large_image",
 		title: "Privacy Policy — Transparent Data Practices | SopKit",
-		description: "Learn how SopKit handles data: local browser sandbox execution for file utilities, external API disclosures for generative tools, and analytics.",
+		description: "How SopKit handles data: local browser processing, the few tools that call outside services, GA4, Clarity, AdSense cookies and your consent choices.",
 		images: ["/og-image.jpg"],
 	},
 	robots: { index: true, follow: true },
@@ -130,27 +130,31 @@ export default async function PrivacyPage() {
 							<section className="space-y-3">
 								<h2 className="text-lg font-semibold">3. Analytics & Telemetry</h2>
 								<p className="text-sm leading-relaxed">
-									To maintain performance, identify broken tools, and understand which utilities are most useful, we utilize privacy-conscious telemetry:
+									To find broken tools, measure page speed and learn which utilities people actually use, SopKit uses the services below. None of them receives the contents of files you open in a local tool.
 								</p>
 								<ul className="list-disc list-inside text-sm space-y-1.5 ml-4">
-									<li><strong>Google Analytics 4 (GA4):</strong> Loads only after you grant analytics consent. We record aggregate page views, performance metrics, and tool lifecycle events while stripping query parameters and sensitive values from URLs.</li>
-									<li><strong>Microsoft Clarity:</strong> Loads only after analytics consent and is used for usability diagnostics such as heatmaps and session replay.</li>
-									<li><strong>OneDollarStats:</strong> Loads only after analytics consent for lightweight visitor measurement.</li>
+									<li><strong>Google Analytics 4 (GA4):</strong> The Google tag library is downloaded on every page with Google Consent Mode v2 set to &quot;denied&quot; for analytics and advertising storage. SopKit sends page-view and tool events (for example &quot;tool used&quot;, without your input) only after you grant analytics consent; at that point Google may set the <code>_ga</code> and <code>_ga_*</code> cookies. URLs are reported without query strings.</li>
+									<li><strong>Microsoft Clarity:</strong> Loaded only after analytics consent. Clarity records anonymised interaction data (clicks, scrolling, session replays with text inputs masked by default) for usability diagnostics and may set the <code>_clck</code> and <code>_clsk</code> cookies. See Microsoft&apos;s privacy statement for how Clarity data is processed.</li>
+									<li><strong>OneDollarStats:</strong> Loaded only after analytics consent, for aggregate visitor counts.</li>
 									<li><strong>Stack Auth SDK:</strong> The optional sign-in feature loads the Stack Auth client library in your browser after the page renders. It may contact Stack Auth servers to check for an existing session. No account is required to use the tools.</li>
+									<li><strong>Hosting logs:</strong> The site is served as static files. The hosting and CDN providers in front of it (GitHub Pages and, for some routes, Cloudflare) process standard request data such as IP address, user agent and requested URL to deliver and secure the site, under their own privacy policies. SopKit does not run an application server that stores these logs.</li>
 								</ul>
 								<p className="text-sm leading-relaxed">
-									<strong>How consent works:</strong> Analytics and advertising scripts stay unloaded until you accept them in the consent banner or the Privacy choices control in the footer. Your choice is stored in your browser and can be changed or withdrawn at any time; withdrawing consent stops those scripts from loading on your next page view.
+									<strong>How consent works:</strong> The consent banner, and the Privacy choices control in the footer, store your decision in your browser&apos;s localStorage (<code>sopkit_consent</code>, <code>sopkit_consent_analytics</code>, <code>sopkit_consent_ads</code>, <code>sopkit_consent_version</code>). Analytics and advertising scripts listed here stay unloaded until you accept the matching category. You can change or withdraw consent at any time; scripts stop loading from your next page view, and you can delete cookies already set through your browser settings.
 								</p>
 							</section>
 
 							<section className="space-y-3">
-								<h2 className="text-lg font-semibold">4. Advertising & Monetization Disclosures</h2>
+								<h2 className="text-lg font-semibold">4. Advertising (Google AdSense) & Cookies</h2>
 								<p className="text-sm leading-relaxed">
-									SopKit may display clearly labeled advertisements to support maintenance and infrastructure costs. Advertising remains disabled until you choose to allow it in the site's privacy controls.
+									SopKit may show advertisements served by Google AdSense to pay for hosting and maintenance. Ads are labelled, are never placed inside a tool&apos;s working area, and the AdSense script is only requested after you allow advertising in the consent controls.
 								</p>
 								<ul className="list-disc list-inside text-sm space-y-1.5 ml-4">
-									<li><strong>Google AdSense:</strong> When enabled and consented, Google and third-party vendors may use cookies or device identifiers for advertising. Available controls and regional requirements may vary by visitor location and the publisher's AdSense privacy settings.</li>
-									<li><strong>Ad Exclusions:</strong> Advertising scripts are strictly disabled on credential tools, password generators, and sensitive developer utilities.</li>
+									<li><strong>Third-party cookies:</strong> Google, as a third-party vendor, uses cookies (for example <code>__gads</code>, <code>__gpi</code> and the DoubleClick <code>IDE</code> cookie) or similar identifiers to serve ads based on your prior visits to this and other websites, to limit how often you see an ad, and to measure ad performance.</li>
+									<li><strong>Personalised ads:</strong> Google&apos;s use of advertising cookies enables it and its partners to serve ads to you based on your visits to SopKit and/or other sites on the Internet. You can opt out of personalised advertising in <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer" className="text-primary underline">Google&apos;s My Ad Center</a>, and opt out of some third-party vendors&apos; use of cookies at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-primary underline">aboutads.info</a>.</li>
+									<li><strong>How Google uses data:</strong> See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-primary underline">How Google uses information from sites or apps that use its services</a>.</li>
+									<li><strong>Regional consent:</strong> Visitors in the European Economic Area, the United Kingdom and Switzerland are asked for consent before advertising cookies are used, and non-personalised ads may be served if consent is refused.</li>
+									<li><strong>Ad exclusions:</strong> Ads are switched off, and the page is kept out of search indexes, on credential-handling tools such as API key testers and token decoders.</li>
 								</ul>
 							</section>
 
@@ -166,16 +170,32 @@ export default async function PrivacyPage() {
 							<section className="space-y-3">
 								<h2 className="text-lg font-semibold">6. User Choices & Data Rights</h2>
 								<p className="text-sm leading-relaxed">
-									You have complete control over your browser data:
+									You can control what is stored and processed:
 								</p>
 								<ul className="list-disc list-inside text-sm space-y-1 ml-4">
-									<li><strong>Local Storage:</strong> Recent generation history and favorites are stored solely in your browser&apos;s localStorage and can be deleted at any time through tool settings or browser history clearing.</li>
+									<li><strong>Local Storage:</strong> Recent generation history, favourites and some tool settings are stored only in your browser&apos;s localStorage and can be deleted through tool settings or by clearing site data.</li>
 									<li><strong>Consent controls:</strong> Use the Privacy choices control in the footer to enable, disable, or customize optional analytics and advertising.</li>
+									<li><strong>Your rights:</strong> Depending on where you live (for example under the GDPR, UK GDPR, India&apos;s Digital Personal Data Protection Act 2023 or US state privacy laws) you may have the right to access, correct or delete personal data and to object to processing. Because SopKit does not keep accounts or server-side profiles for anonymous visitors, most such data sits with the analytics and advertising providers named above; email us and we will help with any request we can act on, and point you to the provider for the rest.</li>
+									<li><strong>Retention:</strong> Emails you send us are kept only as long as needed to answer them. Analytics data is retained according to the provider&apos;s settings (GA4 is configured for its standard event-data retention period).</li>
 								</ul>
 							</section>
 
 							<section className="space-y-3">
-								<h2 className="text-lg font-semibold">7. Contact & Inquiries</h2>
+								<h2 className="text-lg font-semibold">7. Children</h2>
+								<p className="text-sm leading-relaxed">
+									SopKit is a general-audience utility site and is not directed at children under 13. We do not knowingly collect personal information from children.
+								</p>
+							</section>
+
+							<section className="space-y-3">
+								<h2 className="text-lg font-semibold">8. Changes to This Policy</h2>
+								<p className="text-sm leading-relaxed">
+									When a tool, analytics service or ad provider changes, this page is updated and the &quot;Last updated&quot; date above changes with it. The full history of this page is public in the project&apos;s GitHub repository.
+								</p>
+							</section>
+
+							<section className="space-y-3">
+								<h2 className="text-lg font-semibold">9. Contact & Inquiries</h2>
 								<p className="text-sm leading-relaxed">
 									If you have any questions or feedback regarding our privacy practices, please contact us at:
 								</p>

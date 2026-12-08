@@ -111,6 +111,53 @@
 html[data-astryx-theme] {
 	--font-family-body: var(--font-figtree), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 	--font-family-heading: var(--font-figtree), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	--font-family-code: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+	/* JellyKit warm ivory paper (light) & soft charcoal (dark) mapped cleanly onto Astryx tokens */
+	--color-background-body: light-dark(#f7f5f0, #161513);
+	--color-background-surface: light-dark(#f4f0e8, #1c1b18);
+	--color-background-card: light-dark(#fdfcf9, #1e1d1b);
+	--color-background-popover: light-dark(#fffefb, #161513);
+	--color-background-muted: light-dark(#ece6da, #262421);
+	--color-text-primary: light-dark(#2a2723, #e6e2da);
+	--color-text-secondary: light-dark(#5f5a50, #b3ada0);
+	--color-border: light-dark(rgba(42, 39, 35, 0.14), rgba(255, 255, 255, 0.11));
+	--color-border-emphasized: light-dark(rgba(42, 39, 35, 0.28), rgba(255, 255, 255, 0.22));
+	--color-accent: light-dark(#2e4be8, #8ea2ff);
+	--color-on-accent: light-dark(#ffffff, #141311);
+	--color-text-accent: light-dark(#253fcb, #9eb0ff);
+	--color-tint-hover: light-dark(rgba(42, 39, 35, 0.05), rgba(255, 255, 255, 0.06));
+	--color-shadow: light-dark(rgba(42, 39, 35, 0.16), rgba(0, 0, 0, 0.45));
+
+	/* Restrained pastel category accents */
+	--cat-blue: light-dark(#a9b5ef, #7f8fd0);
+	--cat-coral: light-dark(#f3b1a8, #d08f86);
+	--cat-acid: light-dark(#d6ecaa, #a9c27f);
+	--cat-yellow: light-dark(#f6dc84, #d9c06a);
+	--cat-lavender: light-dark(#d2c9f0, #a99fcb);
+	--cat-pink: light-dark(#f2c0d6, #c99ab0);
+	--cat-mint: light-dark(#aee3c6, #86bfa1);
+	--cat-orange: light-dark(#f4c79a, #cfa074);
+	--cat-cyan: light-dark(#a8dde3, #83b9bf);
+}
+
+.sopkit-checker {
+	background-color: var(--color-background-popover);
+	background-image:
+		linear-gradient(45deg, var(--color-background-muted) 25%, transparent 25%),
+		linear-gradient(-45deg, var(--color-background-muted) 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, var(--color-background-muted) 75%),
+		linear-gradient(-45deg, transparent 75%, var(--color-background-muted) 75%);
+	background-size: 16px 16px;
+	background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
 }
 
 @layer base {

@@ -4,6 +4,7 @@ import ArchitectureCanvas from "@/components/features/ArchitectureCanvas";
 import { Container } from "@/components/layout/Container";
 import Link from "next/link";
 import { ChevronRight, Layers, Cpu, Share2, Workflow } from "lucide-react";
+import { SITE_URL } from "@/constants/config";
 
 export const metadata: Metadata = constructPageMetadata({
   title: "Free Architecture Canvas — System Design Visualizer",
@@ -24,7 +25,7 @@ export default function ArchitectureCanvasPage() {
       priceCurrency: "USD",
     },
     description: "Interactive browser-based system architecture diagrammer and flow simulator for engineering teams and architects.",
-    url: "https://sopkit.space/architecture-canvas/",
+    url: `${SITE_URL}/architecture-canvas/`,
   };
 
   return (

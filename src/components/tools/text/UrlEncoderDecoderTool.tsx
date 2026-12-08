@@ -11,9 +11,10 @@ import {
 import { Button } from "@/components/ui/button";
 import { GlassCard } from "../shared/WorkspaceComponents";
 import { toast } from "sonner";
+import { SITE_URL } from "@/constants/config";
 
 export default function UrlEncoderDecoderTool() {
-	const [input, setInput] = useState("https://sopkit.space/search/?q=hello world & query=true");
+	const [input, setInput] = useState(`${SITE_URL}/search/?q=hello world & query=true`);
 	const [output, setOutput] = useState("");
 	const [copied, setCopied] = useState(false);
 

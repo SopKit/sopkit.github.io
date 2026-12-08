@@ -1,5 +1,6 @@
 import ImageConverterTool from "@/components/tools/image/ImageConverterTool";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
+import { SITE_URL } from "@/constants/config";
 
 export async function generateMetadata({ params }) {
 	const { slug } = await params;
@@ -18,12 +19,12 @@ export async function generateMetadata({ params }) {
 		description,
 		keywords: `private, client-side, no upload, no AI training, browser sandbox, secure, ${slug}, image, SopKit`,
 		alternates: {
-			canonical: `https://sopkit.space/image-converter/${slug}`,
+			canonical: `${SITE_URL}/image-converter/${slug}`,
 		},
 		openGraph: {
 			title,
 			description,
-			url: `https://sopkit.space/image-converter/${slug}`,
+			url: `${SITE_URL}/image-converter/${slug}`,
 			siteName: "SopKit",
 			images: [{ url: "/og-image.jpg" }],
 			type: "website",

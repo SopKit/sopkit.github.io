@@ -4,6 +4,7 @@ import DevSpeedChallenge from "@/components/features/DevSpeedChallenge";
 import { Container } from "@/components/layout/Container";
 import Link from "next/link";
 import { ChevronRight, Zap, Trophy, Target, ShieldCheck } from "lucide-react";
+import { SITE_URL } from "@/constants/config";
 
 export const metadata: Metadata = constructPageMetadata({
   title: "Free DevSpeed Online — Developer Code Typing Speed Benchmark",
@@ -24,7 +25,7 @@ export default function DevSpeedPage() {
       priceCurrency: "USD",
     },
     description: "Interactive typing speed test and symbol benchmark designed specifically for programmers across modern software engineering languages.",
-    url: "https://sopkit.space/dev-speed/",
+    url: `${SITE_URL}/dev-speed/`,
   };
 
   return (

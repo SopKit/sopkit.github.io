@@ -1,8 +1,14 @@
 import { SITE_URL } from "@/constants/config";
-import Link from "next/link";
-import { ArrowRight, Code2 } from "lucide-react";
-import { GridPattern } from "@/components/shared/GridPattern";
-import CopySnippet from "./CopySnippet";
+import { Card } from "@astryxdesign/core/Card";
+import { CodeBlock } from "@astryxdesign/core/CodeBlock";
+import { Collapsible } from "@astryxdesign/core/Collapsible";
+import { Grid } from "@astryxdesign/core/Grid";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
+import { VStack } from "@astryxdesign/core/Stack";
+import { pageHref } from "@/seo/canonical";
+import { PageIntro, PageMain, PageSection } from "@/components/layout/PageBlocks";
 
 export const metadata = {
 	title: "Embed Free Tools on Your Website — Iframe Widgets | SopKit",
@@ -68,25 +74,16 @@ const PARAM_DOCS = [
 function EmbedCard({ tool }: { tool: EmbeddableTool }) {
 	const snippet = buildSnippet(tool.id);
 	return (
-		<article className="rounded-2xl border border-border/60 bg-card/50 p-6 space-y-4">
-			<div>
-				<h3 className="text-lg font-bold tracking-tight flex items-center gap-2">
-					<Code2 className="h-4 w-4 text-primary shrink-0" />
-					{tool.name}
-				</h3>
-				<p className="mt-1 text-sm text-muted-foreground leading-relaxed">{tool.description}</p>
-			</div>
-			<div className="relative">
-				<pre className="overflow-x-auto rounded-xl border border-border/60 bg-background/80 p-4 pr-16 text-xs leading-relaxed">
-					<code>{snippet}</code>
-				</pre>
-				<CopySnippet snippet={snippet} />
-			</div>
-			<details className="group rounded-xl border border-border/60 bg-background/60">
-				<summary className="cursor-pointer select-none px-4 py-2.5 text-sm font-semibold text-primary hover:text-primary/80 transition-colors">
-					Live preview
-				</summary>
-				<div className="px-4 pb-4">
+		<Card padding={5} height="100%">
+			<VStack gap={3}>
+				<VStack gap={1}>
+					<Heading level={3}>{tool.name}</Heading>
+					<Text as="p" type="supporting" color="secondary">
+						{tool.description}
+					</Text>
+				</VStack>
+				<CodeBlock code={snippet} language="html" hasCopyButton isWrapped size="sm" />
+				<Collapsible trigger={<Text weight="semibold">Live preview</Text>}>
 					<iframe
 						src={`${EMBED_BASE}?id=${tool.id}&theme=light`}
 						width="100%"
@@ -94,17 +91,23 @@ function EmbedCard({ tool }: { tool: EmbeddableTool }) {
 						frameBorder={0}
 						title={`${tool.name} embedded preview`}
 						loading="lazy"
-						className="rounded-lg border border-border/40 bg-background w-full"
 					/>
-				</div>
-			</details>
-		</article>
+				</Collapsible>
+			</VStack>
+		</Card>
 	);
 }
 
+const BENEFITS = [
+	["Free to use", "No usage caps, no watermark, no attribution required."],
+	["No backend needed", "One static snippet works on WordPress, Ghost, Hugo or plain HTML."],
+	["Sandboxed iframe", "The widget is isolated from your page's scripts and styles."],
+	["Theme and accent options", "Match light or dark mode and pick from four accent colors."],
+];
+
 export default function EmbedToolsPage() {
 	return (
-		<div className="min-h-screen bg-background selection:bg-primary/10">
+		<>
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{
@@ -119,88 +122,69 @@ export default function EmbedToolsPage() {
 					}),
 				}}
 			/>
-			<div>
-				<header className="relative border-b border-border/40 overflow-hidden">
-					<GridPattern className="opacity-10" />
-					<div className="container mx-auto px-4 py-16 md:py-20 max-w-7xl relative z-10">
-						<h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">Embed Free Tools on Your Website</h1>
-						<p className="mt-4 max-w-3xl text-base md:text-lg text-muted-foreground leading-relaxed">
-							Add a working calculator, converter, or generator to any page with a single iframe snippet.
-							Every widget is completely free, needs no backend on your side, and runs inside a sandboxed
-							iframe so it can never break your layout.
-						</p>
-						<ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-4xl">
-							{[
-								["100% free", "No usage caps, no watermark, no attribution required."],
-								["No backend needed", "One static snippet works on WordPress, Ghost, Hugo, or plain HTML."],
-								["Sandboxed iframe", "The widget is isolated from your page's scripts and styles."],
-								["Theme & accent options", "Match light/dark mode and pick from four accent colors."],
-							].map(([title, body]) => (
-								<li key={title} className="rounded-xl border border-border/60 bg-card/50 p-4">
-									<p className="text-sm font-bold">{title}</p>
-									<p className="mt-1 text-xs text-muted-foreground leading-relaxed">{body}</p>
-								</li>
-							))}
-						</ul>
-					</div>
-				</header>
+			<PageMain landmark={false}>
+				<PageIntro
+					breadcrumbs={[{ name: "Embed tools" }]}
+					eyebrow="Embeds"
+					title="Embed Free Tools on Your Website"
+					description="Add a working calculator, converter or generator to any page with a single iframe snippet. Widgets are free, need no backend on your side, and run inside a sandboxed iframe."
+				/>
 
-				<div className="container mx-auto px-4 py-14 max-w-7xl space-y-14">
-					<section className="space-y-6">
-						<h2 className="text-2xl font-bold tracking-tight">Ready-made embed snippets</h2>
-						<p className="text-sm text-muted-foreground max-w-3xl">
-							Copy the snippet, paste it into your page's HTML, and the tool just works. Open{" "}
-							<span className="font-semibold text-foreground">Live preview</span> to try each widget before embedding.
-						</p>
-						<div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-							{EMBEDDABLE_TOOLS.map((tool) => (
-								<EmbedCard key={tool.id} tool={tool} />
-							))}
-						</div>
-					</section>
+				<Grid columns={{ minWidth: 220, repeat: "fill" }} gap={3}>
+					{BENEFITS.map(([title, body]) => (
+						<Card key={title} padding={4} height="100%">
+							<VStack gap={1}>
+								<Text weight="semibold">{title}</Text>
+								<Text type="supporting" color="secondary">
+									{body}
+								</Text>
+							</VStack>
+						</Card>
+					))}
+				</Grid>
 
-					<section className="space-y-4">
-						<h2 className="text-2xl font-bold tracking-tight">URL parameters</h2>
-						<div className="overflow-x-auto rounded-2xl border border-border/60">
-							<table className="w-full text-sm">
-								<thead>
-									<tr className="border-b border-border/60 bg-card/60 text-left">
-										<th className="px-4 py-3 font-semibold">Parameter</th>
-										<th className="px-4 py-3 font-semibold">Values</th>
-										<th className="px-4 py-3 font-semibold">Description</th>
-									</tr>
-								</thead>
-								<tbody>
-									{PARAM_DOCS.map((row) => (
-										<tr key={row.param} className="border-b border-border/30 last:border-0">
-											<td className="px-4 py-3 font-mono text-xs font-bold text-primary">{row.param}</td>
-											<td className="px-4 py-3 font-mono text-xs text-muted-foreground">{row.values}</td>
-											<td className="px-4 py-3 text-muted-foreground">{row.description}</td>
-										</tr>
-									))}
-								</tbody>
-							</table>
-						</div>
-						<p className="text-sm text-muted-foreground leading-relaxed max-w-3xl">
-							<strong className="text-foreground">Framing policy:</strong> all <code className="font-mono text-xs">/embed-tool/*</code>{" "}
-							routes send <code className="font-mono text-xs">X-Frame-Options: ALLOWALL</code>, so browsers will never block these
-							widgets when embedded on your domain. Regular SopKit pages stay protected against clickjacking.
-						</p>
-					</section>
+				<PageSection
+					title="Ready-made embed snippets"
+					description="Copy the snippet, paste it into your page's HTML, and the tool works. Open the live preview to try each widget before embedding it."
+				>
+					<Grid columns={{ minWidth: 320, repeat: "fill" }} gap={4}>
+						{EMBEDDABLE_TOOLS.map((tool) => (
+							<EmbedCard key={tool.id} tool={tool} />
+						))}
+					</Grid>
+				</PageSection>
 
-					<section className="rounded-2xl border border-border/60 bg-card/40 p-8 md:p-10">
-						<h2 className="text-2xl font-bold tracking-tight">Need a different tool?</h2>
-						<p className="mt-3 max-w-3xl text-sm md:text-base text-muted-foreground leading-relaxed">
-							Any tool ID from our library works with the same URL pattern. Browse everything on the{" "}
-							<Link href="/online-tools/" className="font-semibold text-primary hover:text-primary/80 inline-flex items-center gap-1 transition-colors">
-								online tools hub
-								<ArrowRight className="h-3.5 w-3.5" />
-							</Link>{" "}
-							and swap the <code className="font-mono text-xs">id</code> parameter.
-						</p>
-					</section>
-				</div>
-			</div>
-		</div>
+				<PageSection title="URL parameters">
+					<Grid columns={{ minWidth: 260, repeat: "fill" }} gap={3}>
+						{PARAM_DOCS.map((row) => (
+							<Card key={row.param} padding={4} height="100%">
+								<VStack gap={1}>
+									<Heading level={3}>{row.param}</Heading>
+									<Text type="code" color="secondary">
+										{row.values}
+									</Text>
+									<Text as="p" type="supporting" color="secondary">
+										{row.description}
+									</Text>
+								</VStack>
+							</Card>
+						))}
+					</Grid>
+					<Text as="p" color="secondary">
+						Framing policy: the /embed-tool/ routes allow framing on other domains, so browsers do not block these widgets. Regular site pages stay protected against clickjacking.
+					</Text>
+				</PageSection>
+
+				<PageSection title="Need a different tool?">
+					<Text as="p" color="secondary">
+						Any tool ID from the library works with the same URL pattern. Browse everything on the{" "}
+						<Link href={pageHref("/online-tools")} type="inherit">
+							online tools hub
+						</Link>{" "}
+						and change the id parameter.
+					</Text>
+				</PageSection>
+			</PageMain>
+		</>
 	);
 }

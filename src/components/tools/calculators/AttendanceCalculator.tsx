@@ -31,6 +31,7 @@ import {
 	ToolModeTabs,
 	ToolPrivacyNote,
 } from "@/components/tools/shared/design-system";
+import { SITE_URL } from "@/constants/config";
 
 interface SubjectItem {
 	id: string;
@@ -189,7 +190,7 @@ export default function AttendanceCalculator() {
 • Target Threshold: ${targetPct}%
 • Status: ${analysis.status === "safe" ? `Compliant — Can safely miss ${analysis.safeBunks} class(es)` : `Shortage — Need to attend ${analysis.classesNeeded} consecutive class(es)`}
 • Classes Missed So Far: ${analysis.missed}
-Calculated privately with SopKit (https://sopkit.space/75-attendance-calculator/)`;
+Calculated privately with SopKit (${SITE_URL}/75-attendance-calculator/)`;
 
 		navigator.clipboard.writeText(text);
 		setCopied(true);

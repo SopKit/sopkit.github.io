@@ -1,0 +1,23 @@
+import { notFound } from "next/navigation";
+import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import ToolLayout from "@/components/tools/shared/ToolLayout";
+import { generateToolMetadata } from "@/lib/seo";
+import { getToolByRoute } from "@/lib/tools";
+
+export const metadata = generateToolMetadata({
+	name: "Sentence case",
+	description: "Convert text to Sentence case. Free Sentence case on SopKit — Runs locally in your browser with no file uploads.",
+	route: "/sentence-case",
+	category: "text",
+});
+
+export default function ToolPage() {
+	const tool = getToolByRoute("/sentence-case");
+	if (!tool) return notFound();
+
+	return (
+		<ToolLayout breadcrumbs={[]} tool={tool}>
+			<IntentToolDispatcher toolId="sentence-case" />
+		</ToolLayout>
+	);
+}

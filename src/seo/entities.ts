@@ -3,7 +3,7 @@
  * @description Internal entity relationships and Knowledge Graph modeling for SopKit (AEO/GEO).
  */
 
-import { SITE_URL, GITHUB_REPO_URL, TOOL_COUNT_STRING } from "@/constants/config";
+import { SITE_URL, GITHUB_REPO_URL, TOOL_COUNT_STRING, SOCIAL_LINKS } from "@/constants/config";
 
 export interface SopKitEntity {
   id: string;
@@ -24,7 +24,7 @@ export const PLATFORM_ENTITY: SopKitEntity = {
   description: `Privacy-first web utility platform providing ${TOOL_COUNT_STRING} browser-based tools.`,
   sameAs: [
     GITHUB_REPO_URL,
-    "https://x.com/sopkit",
+    SOCIAL_LINKS.x,
   ],
 };
 

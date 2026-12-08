@@ -4,7 +4,7 @@
  */
 
 import { SeoConfig } from "./types";
-import { SITE_URL, SITE_NAME, GITHUB_REPO_URL, TOOL_COUNT_STRING } from "@/constants/config";
+import { SITE_URL, SITE_NAME, GITHUB_REPO_URL, TOOL_COUNT_STRING, SOCIAL_LINKS } from "@/constants/config";
 
 export const SEO_CONFIG: SeoConfig = {
   siteUrl: SITE_URL,
@@ -21,7 +21,7 @@ export const SEO_CONFIG: SeoConfig = {
     logo: `${SITE_URL}/logo.png`,
     sameAs: [
       GITHUB_REPO_URL,
-      "https://x.com/sopkit",
+      SOCIAL_LINKS.x,
     ],
   },
 };

@@ -1,13 +1,8 @@
-import { getAllToolsByCategory, Tool, getSearchToolRecords } from "@/lib/tools";
+import { getAllToolsByCategory, type Tool } from "@/lib/tools";
+import HubPage, { HubParagraph, HubProse } from "@/components/seo/HubPage";
 import { YOUTUBE_HUB_GROUPS } from "@/data/youtube-hub-groups";
-import { PremiumHero } from "@/components/marketing/PremiumHero";
-import { GridPattern } from "@/components/shared/GridPattern";
-import Link from "next/link";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Youtube, ArrowRight } from "lucide-react";
 import { SITE_URL } from "@/constants/config";
 import CollectionPageJsonLd from "@/components/seo/CollectionPageJsonLd";
-import { pageHref } from "@/seo/canonical";
 
 // Literal metadata (online-tools precedent), not the shared tool-metadata
 // generator: the generated fallback title for a non-registry route
@@ -57,74 +52,35 @@ export const metadata = {
 export default function YouTubeHub() {
 	const tools = getAllToolsByCategory("youtube");
 	const byId = new Map(tools.map((tool) => [tool.id, tool]));
+	const groups = YOUTUBE_HUB_GROUPS.map((group) => ({
+		heading: group.heading,
+		blurb: group.blurb,
+		tools: group.toolIds.map((id) => byId.get(id)).filter((tool): tool is Tool => Boolean(tool)),
+	}));
 
 	return (
-		<div className="min-h-screen bg-background">
+		<>
 			<CollectionPageJsonLd groupKey="youtube" name="YouTube Creator Tools" description="Suite of free tools for YouTube content creation and downloading." />
-			<PremiumHero
-				tools={getSearchToolRecords()}
+			<HubPage
 				title="YouTube Tools — Free Creator Utilities"
-				subtitle="Browse 31 free YouTube helpers for downloads, channel research, titles, tags and links. Each tool page explains its own processing model."
-			/>
-
-			<div className="container mx-auto px-4 py-16 max-w-7xl relative">
-				<GridPattern className="opacity-10" />
-
-				{YOUTUBE_HUB_GROUPS.map((group) => {
-					const groupTools = group.toolIds
-						.map((id) => byId.get(id))
-						.filter((tool): tool is Tool => Boolean(tool));
-					if (groupTools.length === 0) return null;
-					return (
-						<section key={group.heading} className="mb-16 relative z-10">
-							<h2 className="text-2xl font-bold tracking-tight mb-2">
-								{group.heading}
-							</h2>
-							<p className="text-sm text-muted-foreground leading-relaxed mb-6">
-								{group.blurb}
-							</p>
-							<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
-								{groupTools.map((tool: Tool) => (
-									<Link key={tool.id} href={pageHref(tool.route)}>
-										<Card className="h-full border border-border/80 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-sm transition-all duration-200 group overflow-hidden bg-card/60 backdrop-blur-sm">
-											<CardHeader className="pb-2">
-												<CardTitle className="flex items-center justify-between">
-													<span className="text-xl font-bold tracking-tight flex items-center gap-2">
-														<Youtube className="w-5 h-5 text-primary" />
-														{tool.name}
-													</span>
-													<ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
-												</CardTitle>
-											</CardHeader>
-											<CardContent>
-												<p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
-													{tool.description}
-												</p>
-											</CardContent>
-										</Card>
-									</Link>
-								))}
-							</div>
-						</section>
-					);
-				})}
-
-				{/* Rich SEO Content */}
-				<section className="mt-20 max-w-4xl mx-auto space-y-8">
-					<div className="p-8 rounded-2xl border border-border/40 bg-card/30 backdrop-blur-sm">
-						<h2 className="text-2xl font-bold tracking-tight mb-4">Free Online YouTube Tools — Downloads, Channel Research & Creator Writing</h2>
-						<p className="text-sm text-muted-foreground leading-relaxed mb-4">
-							SopKit&apos;s YouTube shelf gathers 31 free helpers in one place: downloads, channel research, title and tag writing, and link building. Start from the group you need and open the tool — each tool page carries its own description, steps and limits.
-						</p>
-						<p className="text-sm text-muted-foreground leading-relaxed mb-4">
-							Downloads and channel lookups work with public YouTube links and channel identifiers; title, tag and description tools work from text you paste in. Because these tools touch an outside platform, each tool page states its own processing model — read it before pasting a link, and never paste credentials or private URLs.
-						</p>
-						<p className="text-sm text-muted-foreground leading-relaxed">
-							The hub itself lists tools only; it does not download, convert or store anything. It is free to browse with no account needed.
-						</p>
-					</div>
-				</section>
-			</div>
-		</div>
+				description="Free YouTube helpers for titles, tags, descriptions, links and channel research. Each tool page explains its own processing model."
+				route="/youtube-tools"
+				tools={tools}
+				groups={groups}
+				badge="YouTube tools"
+				includeSiteSchema={false}
+				includeItemList={false}
+				inLayoutMain
+			>
+				<HubProse title="About the YouTube tools">
+					<HubParagraph>
+						Title, tag and description tools work from text you paste in. Link and embed builders create URLs from a video ID you provide.
+					</HubParagraph>
+					<HubParagraph>
+						Tools that read public YouTube data have to contact an outside service. Each tool page states its own processing model — read it before pasting a link, and never paste credentials or private URLs. Only download content you own or have permission to use.
+					</HubParagraph>
+				</HubProse>
+			</HubPage>
+		</>
 	);
 }

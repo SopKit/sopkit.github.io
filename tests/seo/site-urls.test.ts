@@ -27,9 +27,9 @@ function readSource(relative: string): string {
 describe("Hardcoded site URLs resolve and carry the trailing slash", () => {
 	it("the validator finds no violations, over a non-trivial set", () => {
 		const result = findSiteUrlIssues(rootDir);
-		// Guards against a vacuous pass: the tree carries literal site
-		// URLs, a 16-entry JSON-LD hub map, and 20 registry categories.
-		expect(result.checked).toBeGreaterThanOrEqual(10);
+		// Guards against a vacuous pass. Nearly all site URLs now come from
+		// SITE_URL (src/constants/site.json).
+		expect(result.checked).toBeGreaterThanOrEqual(1);
 		expect(result.hubRoutes).toBeGreaterThanOrEqual(10);
 		expect(result.categories).toBeGreaterThanOrEqual(10);
 		expect(result.violations).toEqual([]);
@@ -39,7 +39,7 @@ describe("Hardcoded site URLs resolve and carry the trailing slash", () => {
 		const source = readSource(
 			"src/components/features/DevSpeedChallenge.tsx",
 		);
-		expect(source).toContain("https://sopkit.space/dev-speed/");
+		expect(source).toContain("${SITE_URL}/dev-speed/");
 	});
 
 	it("the roast copy text claims no dead route", () => {

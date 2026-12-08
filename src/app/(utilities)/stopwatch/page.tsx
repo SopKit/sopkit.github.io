@@ -1,0 +1,23 @@
+import { notFound } from "next/navigation";
+import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import ToolLayout from "@/components/tools/shared/ToolLayout";
+import { generateToolMetadata } from "@/lib/seo";
+import { getToolByRoute } from "@/lib/tools";
+
+export const metadata = generateToolMetadata({
+	name: "Stopwatch",
+	description: "Precise stopwatch with lap times. Free Stopwatch on SopKit — Runs locally in your browser with no file uploads.",
+	route: "/stopwatch",
+	category: "utilities",
+});
+
+export default function ToolPage() {
+	const tool = getToolByRoute("/stopwatch");
+	if (!tool) return notFound();
+
+	return (
+		<ToolLayout breadcrumbs={[]} tool={tool}>
+			<IntentToolDispatcher toolId="stopwatch" />
+		</ToolLayout>
+	);
+}

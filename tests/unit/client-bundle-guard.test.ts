@@ -81,8 +81,9 @@ describe("client bundle guard", () => {
 		expect(violations).toEqual([]);
 	});
 
-	it("src/constants/config.ts imports no JSON", () => {
+	it("src/constants/config.ts imports no JSON except the tiny site.json", () => {
 		const source = readFileSync(path.join(SRC_DIR, "constants", "config.ts"), "utf8");
-		expect(/\.json["']/.test(source)).toBe(false);
+		const jsonImports = source.match(/["'][^"']+\.json["']/g) ?? [];
+		expect(jsonImports.filter((spec) => !/["']\.\/site\.json["']/.test(spec))).toEqual([]);
 	});
 });

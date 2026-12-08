@@ -27,7 +27,7 @@ const examTools = [
             { name: "NEET Photo Resizer", icon: FileImage, href: "/neet-photo-resizer", desc: "NTA NEET passport and 4x6 postcard resizer" },
             { name: "JEE Photo Resizer", icon: FileImage, href: "/jee-photo-resizer", desc: "JEE Main/Advanced photo & signature resizer" },
             { name: "CUET Photo Resizer", icon: FileImage, href: "/cuet-photo-resizer", desc: "NTA CUET application photo and signature dimensions" },
-            { name: "Railway Exam Resizer", icon: User, href: "/railway-exam-photo-resizer", desc: "RRB/RRC photo and signature dimension resizer" },
+            { name: "Railway Exam Resizer", icon: User, href: "/rrb-group-d-photo-resizer", desc: "RRB/RRC photo and signature dimension resizer" },
         ]
     },
     {

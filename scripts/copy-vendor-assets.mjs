@@ -1,37 +1,84 @@
 #!/usr/bin/env node
 /**
- * Copies browser assets that must be served from our own origin into
- * `public/vendor/` (git-ignored). Runs before `next dev` and `next build`
- * via the `predev` and `prebuild` scripts, so the copies always match the
- * installed package versions.
+ * Copies browser-runtime workers, WASM binaries, and offline ML/OCR assets
+ * from node_modules & src/assets into public/vendor/ (gitignored) so zero
+ * tools ever need to fetch engines from third-party CDNs.
  *
- * Currently: the pdf.js worker. See src/lib/pdfjs.ts for why.
+ * Wired into `predev` and `prebuild` in package.json.
  */
-import { copyFileSync, existsSync, mkdirSync, statSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const outDir = path.join(root, "public", "vendor");
+const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+function copyAsset(srcRel, destRel, { optional = false } = {}) {
+	const src = path.join(rootDir, srcRel);
+	const dest = path.join(rootDir, destRel);
+	if (!existsSync(src)) {
+		if (optional) return false;
+		throw new Error(`copy-vendor-assets: missing source asset ${srcRel}`);
+	}
+	mkdirSync(path.dirname(dest), { recursive: true });
+	const srcBuf = readFileSync(src);
+	let same = false;
+	if (existsSync(dest)) {
+		try {
+			same = statSync(dest).size === srcBuf.length && Buffer.compare(readFileSync(dest), srcBuf) === 0;
+		} catch {
+			same = false;
+		}
+	}
+	if (!same) {
+		copyFileSync(src, dest);
+	}
+	return true;
+}
 
 const ASSETS = [
-	{
-		from: path.join(root, "node_modules", "pdfjs-dist", "build", "pdf.worker.min.mjs"),
-		// Served as a classic ".js" path: pdf.js creates a module worker from it
-		// regardless of extension, and ".js" has an unambiguous MIME type on
-		// every static host.
-		to: path.join(outDir, "pdf.worker.min.js"),
-	},
+	// pdfjs-dist worker (exact path pinned by tests/unit/pdfjs-loader.test.ts)
+	["node_modules/pdfjs-dist/build/pdf.worker.min.mjs", "public/vendor/pdf.worker.min.js", false],
+	["node_modules/pdfjs-dist/build/pdf.worker.min.mjs", "public/vendor/pdf.worker.min.mjs", false],
+	["node_modules/pdfjs-dist/wasm/jbig2.wasm", "public/vendor/pdfjs/jbig2.wasm", true],
+	["node_modules/pdfjs-dist/wasm/openjpeg.wasm", "public/vendor/pdfjs/openjpeg.wasm", true],
+
+	// qpdf-wasm (PDF repair, encrypt, decrypt, restrict, linearize)
+	["node_modules/@jspawn/qpdf-wasm/qpdf.js", "public/vendor/qpdf/qpdf.js", true],
+	["node_modules/@jspawn/qpdf-wasm/qpdf.wasm", "public/vendor/qpdf/qpdf.wasm", true],
+
+	// sql.js (SQLite WASM playground & inspector)
+	["node_modules/sql.js/dist/sql-wasm-browser.wasm", "public/vendor/sql/sql-wasm-browser.wasm", true],
+	["node_modules/sql.js/dist/sql-wasm-browser.js", "public/vendor/sql/sql-wasm-browser.js", true],
+
+	// tesseract.js + English traineddata (local OCR)
+	["node_modules/tesseract.js/dist/worker.min.js", "public/vendor/tesseract/worker.min.js", true],
+	["node_modules/tesseract.js-core/tesseract-core-lstm.wasm.js", "public/vendor/tesseract/tesseract-core-lstm.wasm.js", true],
+	["node_modules/tesseract.js-core/tesseract-core-lstm.wasm", "public/vendor/tesseract/tesseract-core-lstm.wasm", true],
+	["node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm.js", "public/vendor/tesseract/tesseract-core-simd-lstm.wasm.js", true],
+	["node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm", "public/vendor/tesseract/tesseract-core-simd-lstm.wasm", true],
+	["node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz", "public/vendor/tesseract/eng.traineddata.gz", true],
+
+	// MediaPipe Tasks Vision + Selfie Segmenter model
+	["node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.js", "public/vendor/mediapipe/vision_wasm_internal.js", true],
+	["node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.wasm", "public/vendor/mediapipe/vision_wasm_internal.wasm", true],
+	["node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_nosimd_internal.js", "public/vendor/mediapipe/vision_wasm_nosimd_internal.js", true],
+	["node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_nosimd_internal.wasm", "public/vendor/mediapipe/vision_wasm_nosimd_internal.wasm", true],
+	["src/assets/person-segmentation/selfie_segmenter.tflite", "public/vendor/mediapipe/selfie_segmenter.tflite", true],
+
+	// @jsquash WASM image codecs
+	["node_modules/@jsquash/avif/codec/dec/avif_dec.wasm", "public/vendor/jsquash/avif_dec.wasm", true],
+	["node_modules/@jsquash/avif/codec/enc/avif_enc.wasm", "public/vendor/jsquash/avif_enc.wasm", true],
+	["node_modules/@jsquash/jpeg/codec/dec/mozjpeg_dec.wasm", "public/vendor/jsquash/mozjpeg_dec.wasm", true],
+	["node_modules/@jsquash/jpeg/codec/enc/mozjpeg_enc.wasm", "public/vendor/jsquash/mozjpeg_enc.wasm", true],
+	["node_modules/@jsquash/jxl/codec/dec/jxl_dec.wasm", "public/vendor/jsquash/jxl_dec.wasm", true],
+	["node_modules/@jsquash/jxl/codec/enc/jxl_enc.wasm", "public/vendor/jsquash/jxl_enc.wasm", true],
+	["node_modules/@jsquash/oxipng/codec/pkg/squoosh_oxipng_bg.wasm", "public/vendor/jsquash/squoosh_oxipng_bg.wasm", true],
+	["node_modules/@jsquash/qoi/codec/dec/qoi_dec.wasm", "public/vendor/jsquash/qoi_dec.wasm", true],
+	["node_modules/@jsquash/qoi/codec/enc/qoi_enc.wasm", "public/vendor/jsquash/qoi_enc.wasm", true],
 ];
 
-mkdirSync(outDir, { recursive: true });
-
-for (const asset of ASSETS) {
-	if (!existsSync(asset.from)) {
-		console.error(`copy-vendor-assets: missing ${path.relative(root, asset.from)}. Run the package install first.`);
-		process.exit(1);
-	}
-	copyFileSync(asset.from, asset.to);
-	const kb = Math.round(statSync(asset.to).size / 1024);
-	console.log(`copy-vendor-assets: ${path.relative(root, asset.to)} (${kb} KB)`);
+let copied = 0;
+for (const [src, dest, optional] of ASSETS) {
+	if (copyAsset(src, dest, { optional })) copied++;
 }
+console.log(`copy-vendor-assets: verified/copied ${copied} browser runtime asset(s) into public/vendor/`);

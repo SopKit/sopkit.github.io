@@ -9,13 +9,14 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import QRCodeGeneratorTool from "@/components/tools/utilities/QRCodeGeneratorTool";
+import { SITE_URL } from "@/constants/config";
 
 export function SeoNetworkPolicyTools({ toolId }: { toolId: string }) {
 	const [url, setUrl] = useState("https://example.com");
 	const [text, setText] = useState("");
 	const [title, setTitle] = useState("My page");
 	const [desc, setDesc] = useState("Description");
-	const [img, setImg] = useState("https://sopkit.space/og-image.jpg");
+	const [img, setImg] = useState(`${SITE_URL}/og-image.jpg`);
 	const [kw, setKw] = useState("seo");
 	const [hex, setHex] = useState("#3b82f6");
 	const [r, setR] = useState("59");

@@ -8,8 +8,10 @@
 // 2026-10-16: appended the 11 extraction-suite entries to reach full 640-tool coverage.
 
 import type { ManualToolContent } from "@/data/tool-manual-content";
+import { CURATED_TOOL_CONTENT } from "@/data/curated-tool-content";
+import { PORTED_TOOL_CONTENT } from "@/data/ported-manual-content";
 
-export const MANUAL_TOOL_CONTENT: Record<string, ManualToolContent> = {
+const GENERATED_TOOL_CONTENT: Record<string, ManualToolContent> = {
   "75-attendance-calculator": {
     "whatItIs": "75% Attendance Calculator is a practical browser utility built for college and university students managing strict attendance thresholds (such as 75% or 80% criteria common in engineering, medical, and degree courses). By entering your total conducted lectures and attended sessions, the calculator computes your exact attendance percentage and determines how many upcoming classes you can safely skip or how many mandatory lectures you must attend to satisfy requirement benchmarks.\n\n## Save Your Semester from Attendance Shortage\n\nMany educational boards (such as Anna University, VTU, JNTU, Mumbai University, and Delhi University) enforce strict 75% attendance rules to qualify for end-semester examinations. Falling below the threshold can lead to condonation fines, debarment, or repeating coursework. This calculator takes the guesswork out of planning your timetable, allowing you to calculate the exact number of safe bunking days or recovery classes needed before examination eligibility checks.\n\n## Key Scenarios and Use Cases\n\n- **Calculating Safe Bunks**: If your current percentage is above 75%, see the maximum consecutive lectures you can miss while staying above 75%.\n- **Attendance Recovery Plan**: If your percentage has dipped below the target, determine the minimum consecutive classes you must attend to regain compliance.\n- **Adjusting for Medical Leave**: Account for institutional medical allowances (often 5% to 10%) by setting a custom target rate like 65% or 70%.",
     "features": [
@@ -33856,4 +33858,12 @@ Parsing happens locally, and the tool expects a standard first-row header — th
     ],
     seoDescription: `Extract selected columns from CSV data in your browser. Choose fields, deduplicate rows, sort records and export a clean CSV without uploading your spreadsheet.`,
   },
+};
+
+// Hand-written entries (src/data/curated/*.ts) replace the generated text for
+// the same id. They are written from the tool component code, not a template.
+export const MANUAL_TOOL_CONTENT: Record<string, ManualToolContent> = {
+  ...GENERATED_TOOL_CONTENT,
+  ...PORTED_TOOL_CONTENT,
+  ...CURATED_TOOL_CONTENT,
 };

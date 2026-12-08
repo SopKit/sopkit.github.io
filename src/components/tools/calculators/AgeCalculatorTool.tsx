@@ -28,6 +28,7 @@ import {
 	ToolField,
 	ToolPrivacyNote,
 } from "@/components/tools/shared/design-system";
+import { SITE_URL } from "@/constants/config";
 
 // Zodiac helper
 function getWesternZodiac(month: number, day: number): { sign: string; symbol: string; element: string } {
@@ -171,7 +172,7 @@ export default function AgeCalculatorTool() {
 • Day of Birth: ${ageStats.dayBorn}
 • Zodiac: ${ageStats.western.sign} ${ageStats.western.symbol} (${ageStats.western.element})
 • Next Birthday: In ${ageStats.daysToNextBday} days (${ageStats.nextBdayDayOfWeek})
-Calculated privately with SopKit (https://sopkit.space/age-calculator/)`;
+Calculated privately with SopKit (${SITE_URL}/age-calculator/)`;
 
 		navigator.clipboard.writeText(text);
 		setCopied(true);

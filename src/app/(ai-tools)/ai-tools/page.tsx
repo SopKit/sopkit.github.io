@@ -1,11 +1,6 @@
 import { SITE_URL } from "@/constants/config";
-import { getAllToolsByCategory, getAllCategories, Tool, getSearchToolRecords } from "@/lib/tools";
-import { PremiumHero } from "@/components/marketing/PremiumHero";
-import { GridPattern } from "@/components/shared/GridPattern";
-import Link from "next/link";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Sparkles, ArrowRight } from "lucide-react";
-import { pageHref } from "@/seo/canonical";
+import { getAllToolsByCategory } from "@/lib/tools";
+import HubPage, { HubParagraph, HubProse } from "@/components/seo/HubPage";
 
 export const metadata = {
 	title: "Free AI Prompt Tools & Persona Generators - SopKit",
@@ -33,47 +28,27 @@ export const metadata = {
 
 export default function AiToolsHub() {
 	const tools = getAllToolsByCategory("ai-tools");
-	const categories = getAllCategories().map(cat => ({ 
-		label: cat.name, 
-		href: cat.slug.startsWith("/") ? cat.slug : `/${cat.slug}` 
-	}));
 
 	return (
-		<div className="min-h-screen bg-background">
-			<div>
-				<PremiumHero
-					tools={getSearchToolRecords()}
-					title="AI Prompt Engineering Suite — Free Builders"
-					subtitle="Interactive prompt builders and system instructions generators. Elevate your creative output on Midjourney, ChatGPT, Claude, and Gemini with optimized structures."
-				/>
-				
-				<div className="container mx-auto px-4 py-16 max-w-7xl relative">
-					<GridPattern className="opacity-10" />
-					
-					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
-						{tools.map((tool: Tool) => (
-							<Link key={tool.id} href={pageHref(tool.route)}>
-								<Card className="h-full border border-border/80 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-sm transition-all duration-200 group overflow-hidden bg-card/60 backdrop-blur-sm">
-									<CardHeader className="pb-2">
-										<CardTitle className="flex items-center justify-between">
-											<span className="text-xl font-bold tracking-tight">{tool.name}</span>
-											<Sparkles className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-all" />
-										</CardTitle>
-									</CardHeader>
-									<CardContent>
-										<p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
-											{tool.description}
-										</p>
-										<div className="mt-4 flex items-center text-[10px] font-bold text-primary opacity-0 group-hover:opacity-100 transition-opacity uppercase tracking-widest gap-1">
-											Open Tool <ArrowRight className="w-3 h-3" />
-										</div>
-									</CardContent>
-								</Card>
-							</Link>
-						))}
-					</div>
-				</div>
-			</div>
-		</div>
+		<>
+			<HubPage
+				title="AI Prompt Tools — Builders, Formatters and Counters"
+				description="Free helpers for writing, structuring and checking prompts for ChatGPT, Claude, Gemini and image models such as Midjourney."
+				route="/ai-tools"
+				tools={tools}
+				badge="AI prompt tools"
+				includeSiteSchema={false}
+				includeItemList={false}
+			>
+				<HubProse title="What these prompt tools do">
+					<HubParagraph>
+						These tools work on the text you type or paste: they build prompt templates, add structure such as XML tags or few-shot examples, split long documents into chunks, count tokens and clean up model output.
+					</HubParagraph>
+					<HubParagraph>
+						They do not call an AI model for you. Paste the result into the chat or image tool you already use. Token counts and cost estimates are approximations, so check your provider&apos;s pricing page before budgeting.
+					</HubParagraph>
+				</HubProse>
+			</HubPage>
+		</>
 	);
 }

@@ -1,0 +1,23 @@
+import { notFound } from "next/navigation";
+import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import ToolLayout from "@/components/tools/shared/ToolLayout";
+import { generateToolMetadata } from "@/lib/seo";
+import { getToolByRoute } from "@/lib/tools";
+
+export const metadata = generateToolMetadata({
+	name: "SQL Minifier",
+	description: "Collapse SQL onto a single line. Free SQL Minifier on SopKit — Runs locally in your browser with no file uploads.",
+	route: "/sql-minifier",
+	category: "developer",
+});
+
+export default function ToolPage() {
+	const tool = getToolByRoute("/sql-minifier");
+	if (!tool) return notFound();
+
+	return (
+		<ToolLayout breadcrumbs={[]} tool={tool}>
+			<IntentToolDispatcher toolId="sql-minifier" />
+		</ToolLayout>
+	);
+}
