@@ -61,7 +61,7 @@ const CATEGORY_LINKS: NavLink[] = HUB_CATEGORIES.slice(0, 8).map((c) => ({ label
 export function Footer() {
 	const pathname = usePathname();
 	const analyticsConsent = useAnalyticsConsent();
-	if (pathname?.startsWith("/embed")) {
+	if (pathname?.startsWith("/embed") || pathname?.startsWith("/renderers")) {
 		return null;
 	}
 
@@ -85,6 +85,17 @@ export function Footer() {
 								<Link href={SITE_CONFIG.githubRepoUrl} type="supporting" color="secondary" isStandalone isExternalLink>
 									Source code on GitHub
 								</Link>
+								<HStack gap={3} wrap="wrap" vAlign="center">
+									<Text type="supporting" color="secondary">
+										Support:
+									</Text>
+									<Link href={SITE_CONFIG.supportLinks.razorpay} type="supporting" color="secondary" isStandalone isExternalLink>
+										Razorpay
+									</Link>
+									<Link href={SITE_CONFIG.supportLinks.paypal} type="supporting" color="secondary" isStandalone isExternalLink>
+										PayPal
+									</Link>
+								</HStack>
 							</VStack>
 							<LinkColumn title="Categories" links={CATEGORY_LINKS} />
 							<LinkColumn title="Resources" links={RESOURCE_LINKS} />

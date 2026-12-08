@@ -43,6 +43,12 @@ const CATEGORY_HUB_ROUTES: Record<string, string> = {
 	// The privacy-tools registry key and slug are both "privacy-tools",
 	// and its listing page is /privacy-tools.
 	"privacy-tools": "/privacy-tools",
+	"security-tools": "/security-tools",
+	"data-tools": "/data-tools",
+	"design-tools": "/design-tools",
+	"file-tools": "/file-tools",
+	"business-tools": "/business-tools",
+	"social-media-tools": "/social-media-tools",
 	// The health registry key and slug are both "health", and its
 	// listing page is /health.
 	"health": "/health",

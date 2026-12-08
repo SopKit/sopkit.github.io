@@ -1,32 +1,19 @@
 import React from "react";
-import { Metadata } from "next";
-import { Button } from "@astryxdesign/core/Button";
-import { Card } from "@astryxdesign/core/Card";
-import { Grid } from "@astryxdesign/core/Grid";
-import { Heading } from "@astryxdesign/core/Heading";
-import { Link } from "@astryxdesign/core/Link";
-import { Text } from "@astryxdesign/core/Text";
-import { HStack, VStack } from "@astryxdesign/core/Stack";
-import { getAllToolsByCategory, getToolById, getToolByRoute, type Tool } from "@/lib/tools";
-import { blogs } from "@/constants/blog-data";
-import toolLastmodData from "@/data/tool-lastmod.json";
-import { getMonetizationDecision } from "@/data/monetization";
-import { SITE_CONFIG } from "@/constants/config";
-import { STATIC_ROUTES } from "@/constants/routes";
-import { generateMetadata as baseGenerateMetadata } from "@/lib/seo";
-import { pageHref } from "@/seo/canonical";
-import StructuredData from "@/components/shared/StructuredData";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Sparkles } from "lucide-react";
+import {
+	HomePersonalToolboxClient,
+	HomeSearchableDirectoryClient,
+	HomeToolkitSearchHero,
+} from "@/components/home/HomeToolkitClient";
 import AdPlacement from "@/components/ads/AdPlacement";
 import { HUB_CATEGORIES, POPULAR_TOOL_IDS } from "@/components/layout/site-nav";
-import { SearchButton } from "@/components/layout/SiteActions";
-import {
-	FaqList,
-	PageIntro,
-	PageMain,
-	PageSection,
-	ToolCardGrid,
-	type ToolCardItem,
-} from "@/components/layout/PageBlocks";
+import StructuredData from "@/components/shared/StructuredData";
+import { SITE_CONFIG } from "@/constants/config";
+import { generateMetadata as baseGenerateMetadata } from "@/lib/seo";
+import { getAllToolsByCategory, getToolById, type Tool } from "@/lib/tools";
+import { pageHref } from "@/seo/canonical";
 
 export async function generateMetadata(): Promise<Metadata> {
 	return baseGenerateMetadata({
@@ -39,25 +26,26 @@ export async function generateMetadata(): Promise<Metadata> {
 const FAQ_ITEMS: { question: string; answer: string }[] = [
 	{
 		question: `Is ${SITE_CONFIG.siteName} free to use?`,
-		answer: `Yes. Every tool is free and works without an account or subscription. The site is supported by advertising. Some tools have practical limits set by your browser or device, such as very large files.`,
+		answer:
+			"Yes. Every tool is free and works without an account or subscription. Practical browser limits depend only on your device memory and browser capabilities.",
 	},
 	{
 		question: "Are my files uploaded?",
 		answer:
-			"Most tools process files inside your browser, so the file never leaves your device. A few tools need an outside service (for example AI generation or DNS lookups); those pages say so before you start.",
+			"Most tools process files locally inside your browser using Canvas, WebAssembly, and standard Web APIs. Tools that make network requests (such as DNS/HTTP checks) state this explicitly on the page.",
 	},
 	{
 		question: "Who maintains these tools?",
-		answer: `${SITE_CONFIG.siteName} is an independent, open-source project. Tool pages are written and reviewed under our editorial policy, and broken tools are fixed or retired. You can report a problem through the contact page or on GitHub.`,
+		answer: `${SITE_CONFIG.siteName} is an independent, open-source project maintained with public source code on GitHub.`,
 	},
 	{
 		question: "Can I use the tools on my phone?",
 		answer:
-			"Yes. Pages work on phones, tablets and desktops. Heavy jobs such as long videos or large PDFs run faster on a desktop browser because the work happens on your device.",
+			"Yes. Workspaces adapt across mobile, tablet, and desktop screens, with all core tools accessible via instant search.",
 	},
 	{
 		question: "Can I embed a tool on my own site?",
-		answer: `Yes. Supported tools have an embed URL of the form ${SITE_CONFIG.siteUrl}/embed-tool/?id=<tool-id>. The embed page lists the available tool IDs.`,
+		answer: `Yes. Supported tools offer embeddable iframe URLs at ${SITE_CONFIG.siteUrl}/embed-tool/?id=<tool-id>.`,
 	},
 ];
 
@@ -73,204 +61,178 @@ function faqSchema() {
 	};
 }
 
-// Registry groups that hold site pages (company, guides, blog, and "others":
-// about, contact, search, new-tools and hub links) rather than tools.
-const NON_TOOL_CATEGORY_KEYS = new Set(["company", "content", "blog", "others"]);
+const CATEGORY_ACCENT_BY_KEY: Record<string, string> = {
+	pdf: "var(--cat-coral)",
+	image: "var(--cat-blue)",
+	data: "var(--cat-acid)",
+	developer: "var(--cat-lavender)",
+	text: "var(--cat-yellow)",
+	design: "var(--cat-pink)",
+	files: "var(--cat-mint)",
+	security: "var(--cat-cyan)",
+	"privacy-tools": "var(--cat-cyan)",
+	utilities: "var(--cat-orange)",
+	calculators: "var(--cat-orange)",
+	business: "var(--cat-orange)",
+	social: "var(--cat-pink)",
+	seo: "var(--cat-lavender)",
+	audio: "var(--cat-blue)",
+	generators: "var(--cat-yellow)",
+	"ai-tools": "var(--cat-lavender)",
+	extraction: "var(--cat-acid)",
+	"exam-tools": "var(--cat-orange)",
+	health: "var(--cat-mint)",
+};
 
-/** A real, indexable tool page: not a hub, guide or company page. */
-function isListableTool(tool: Tool): boolean {
-	if (NON_TOOL_CATEGORY_KEYS.has(tool.categoryKey ?? "")) return false;
-	if (/^\/[a-z-]+-tools$/.test(tool.route) || HUB_CATEGORIES.some((c) => c.href === tool.route)) return false;
-	return isIndexable(tool);
-}
-
-function isIndexable(tool: Tool): boolean {
-	return getMonetizationDecision({ slug: tool.id, category: tool.category }).indexable;
-}
-
-function formatDate(iso: string): string {
-	// Fixed locale and UTC so the static HTML never depends on the build host.
-	return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
-		day: "numeric",
-		month: "short",
-		year: "numeric",
-		timeZone: "UTC",
-	});
-}
-
-function getHomeData() {
-	const categories = HUB_CATEGORIES.map((category) => ({
-		...category,
-		count: getAllToolsByCategory(category.key).length,
-	})).filter((category) => category.count > 0);
-
-	const popular: ToolCardItem[] = POPULAR_TOOL_IDS.map((id) => getToolById(id))
-		.filter((tool): tool is Tool => Boolean(tool))
-		.map(({ id, name, route, description }) => ({ id, name, route, description }));
-
-	const lastmod = (toolLastmodData as { lastmod: Record<string, string> }).lastmod;
-	const datedTools = Object.entries(lastmod)
-		.map(([route, date]) => ({ tool: getToolByRoute(route), date }))
-		.filter((entry): entry is { tool: Tool; date: string } => Boolean(entry.tool) && isListableTool(entry.tool!))
-		.sort((a, b) => b.date.localeCompare(a.date) || a.tool.name.localeCompare(b.tool.name));
-	const recent: ToolCardItem[] = datedTools.slice(0, 8).map(({ tool, date }) => ({
-		id: tool.id,
-		name: tool.name,
-		route: tool.route,
-		description: tool.description,
-		meta: `Updated ${formatDate(date)}`,
-	}));
-	const latestUpdate = datedTools[0]?.date;
-
-	const guides = [...blogs]
-		.sort((a, b) => b.date.localeCompare(a.date))
-		.slice(0, 3)
-		.map(({ slug, title, description, date, readTimeMinutes }) => ({
-			slug,
-			title,
-			description,
-			meta: `${formatDate(date)}${readTimeMinutes ? ` · ${readTimeMinutes} min read` : ""}`,
-		}));
-
-	return { categories, popular, recent, latestUpdate, guides };
-}
-
-const PRINCIPLES = [
-	{
-		title: "Processed on your device",
-		body: "Most tools run in your browser with standard web APIs, so files are not uploaded. Pages that use an outside service label it before you start.",
-	},
-	{
-		title: "No account, no paywall",
-		body: "Open a tool and use it. There is no sign-up, no email gate and no premium tier hiding the download button.",
-	},
-	{
-		title: "Reviewed and maintained",
-		body: "Tool pages explain inputs, limits and steps, follow our editorial policy, and are retired when they stop working well.",
-	},
-];
+const HUB_ROUTE_RE = /^\/[a-z-]+-tools$/;
 
 export default function LandingPage() {
-	const { categories, popular, recent, latestUpdate, guides } = getHomeData();
+	const popularTools: Tool[] = POPULAR_TOOL_IDS.map((id) => getToolById(id)).filter(
+		(tool): tool is Tool => Boolean(tool),
+	);
 
-	const facts = [
-		`${SITE_CONFIG.toolCount} tools`,
-		`${categories.length} categories`,
-		"No sign-up",
-		...(latestUpdate ? [`Last updated ${formatDate(latestUpdate)}`] : []),
-	];
+	const categoryCards = HUB_CATEGORIES.map((hub) => {
+		const count = getAllToolsByCategory(hub.key).filter((t) => !HUB_ROUTE_RE.test(t.route)).length;
+		return {
+			key: hub.key,
+			name: hub.name,
+			href: hub.href,
+			blurb: hub.blurb,
+			count,
+			accent: CATEGORY_ACCENT_BY_KEY[hub.key] || "var(--cat-yellow)",
+		};
+	}).filter((c) => c.count > 0);
 
 	return (
 		<>
-			{/* WebSite/Organization JSON-LD; the FAQ schema is emitted below. */}
-			<StructuredData isHome={true} includeFAQ={false} />
+			<StructuredData isHome />
 			<script
 				type="application/ld+json"
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema()).replace(/</g, "\\u003c") }}
+				dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema()) }}
 			/>
 
-			<PageMain landmark={false}>
-				<PageIntro
-					eyebrow="Free browser tools"
-					title="Everyday file, text and data tools that run in your browser"
-					description={`${SITE_CONFIG.siteName} is a maintained collection of ${SITE_CONFIG.toolCount} free tools for PDFs, images, text, code and calculations. Most of them work on your device without uploading anything, and every tool page explains what it does and where processing happens.`}
-					facts={facts}
-					actions={
-						<>
-							<SearchButton variant="primary" label="Search tools" />
-							<Button label="Browse all tools" variant="secondary" href={pageHref(STATIC_ROUTES.TOOLS)} />
-						</>
-					}
-				/>
+			<div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+				{/* Compact Utility Hero */}
+				<section className="rounded-2xl border border-border bg-card p-5 sm:p-8 space-y-6">
+					<div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+						<div className="space-y-2 max-w-2xl">
+							<h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground leading-tight">
+								One toolkit. Everything you need.
+							</h1>
+							<p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+								Fast, practical browser tools for files, images, PDFs, data, code and everyday tasks.
+							</p>
+						</div>
 
-				<AdPlacement placement="after-hero" pageType="home" />
+						<div className="flex flex-wrap items-center gap-2 shrink-0">
+							<span className="inline-flex items-center rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-foreground">
+								{SITE_CONFIG.toolCount} tools
+							</span>
+							<span className="inline-flex items-center rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-foreground">
+								Local-first processing
+							</span>
+						</div>
+					</div>
 
-				<PageSection
-					id="categories"
-					title="Browse by category"
-					description="Each category page lists every tool in it, with a short guide to choosing the right one."
-					action={{ label: "See all tools", href: STATIC_ROUTES.TOOLS }}
-				>
-					<ToolCardGrid
-						tools={categories.map((category) => ({
-							id: category.key,
-							name: category.name,
-							route: category.href,
-							description: category.blurb,
-							badge: `${category.count} tools`,
+					{/* Prominent Global Search & Drop-Any-File */}
+					<HomeToolkitSearchHero
+						popularSeeds={popularTools.map((t) => ({
+							id: t.id,
+							name: t.name,
+							route: t.route,
+							category: t.category,
+							description: t.description,
 						}))}
 					/>
-				</PageSection>
 
-				<PageSection
-					id="popular"
-					title="Popular tools"
-					description="The tools people open most often for everyday paperwork, images and quick calculations."
-				>
-					<ToolCardGrid tools={popular} />
-				</PageSection>
+					{/* Popular Shortcuts */}
+					{popularTools.length > 0 && (
+						<div className="space-y-2">
+							<div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+								Popular Shortcuts
+							</div>
+							<div className="flex flex-wrap gap-2">
+								{popularTools.slice(0, 10).map((tool) => (
+									<Link
+										key={tool.id}
+										href={pageHref(tool.route)}
+										className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-3 py-1.5 text-sm font-medium text-foreground hover:border-foreground/40 transition-colors"
+									>
+										<span>{tool.name}</span>
+										<ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
+									</Link>
+								))}
+							</div>
+						</div>
+					)}
+				</section>
 
-				<PageSection
-					id="recently-updated"
-					title="Recently updated"
-					description="Tool pages changed most recently, dated from the last change to each page."
-					action={{ label: "New tools", href: STATIC_ROUTES.NEW_TOOLS }}
-				>
-					<ToolCardGrid tools={recent} />
-				</PageSection>
+				{/* Favorites & Recently Used (rendered when local history exists) */}
+				<HomePersonalToolboxClient />
 
-				<AdPlacement placement="in-content" pageType="home" />
+				{/* Category Discovery */}
+				<section aria-labelledby="categories-heading" className="space-y-4">
+					<div className="flex items-center justify-between">
+						<h2 id="categories-heading" className="text-xl font-bold text-foreground inline-flex items-center gap-2">
+							<Sparkles className="h-5 w-5 text-primary" />
+							Browse by Category
+						</h2>
+						<Link
+							href={pageHref("/tools")}
+							className="text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1"
+						>
+							All A–Z <ArrowRight className="h-3.5 w-3.5" />
+						</Link>
+					</div>
 
-				<PageSection id="how-it-works" title={`How ${SITE_CONFIG.siteName} works`}>
-					<Grid columns={{ minWidth: 260, repeat: "fill" }} gap={3}>
-						{PRINCIPLES.map((item) => (
-							<Card key={item.title} padding={5} height="100%">
-								<VStack gap={2}>
-									<Heading level={3}>{item.title}</Heading>
-									<Text as="p" color="secondary">
-										{item.body}
-									</Text>
-								</VStack>
-							</Card>
-						))}
-					</Grid>
-					<Text as="p" color="secondary">
-						Read the <Link href={pageHref(STATIC_ROUTES.EDITORIAL_POLICY)} type="inherit">editorial policy</Link>,
-						the <Link href={pageHref(STATIC_ROUTES.PRIVACY)} type="inherit">privacy policy</Link> or{" "}
-						<Link href={pageHref(STATIC_ROUTES.ABOUT)} type="inherit">who runs {SITE_CONFIG.siteName}</Link>.
-					</Text>
-				</PageSection>
-
-				{guides.length > 0 ? (
-					<PageSection
-						id="guides"
-						title="Guides and articles"
-						description="Step-by-step walkthroughs for common jobs, written alongside the tools."
-						action={{ label: "All guides", href: STATIC_ROUTES.TOOL_GUIDES }}
-					>
-						<ToolCardGrid
-							tools={guides.map((guide) => ({
-								id: guide.slug,
-								name: guide.title,
-								route: `${STATIC_ROUTES.BLOG}/${guide.slug}`,
-								description: guide.description,
-								meta: guide.meta,
-							}))}
-						/>
-						<HStack>
-							<Link href={pageHref(STATIC_ROUTES.BLOG)} weight="semibold" isStandalone>
-								Read the blog
+					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+						{categoryCards.map((cat) => (
+							<Link
+								key={cat.key}
+								href={pageHref(cat.href)}
+								className="group flex items-start gap-3 rounded-2xl border border-border bg-card p-4 hover:border-foreground/30 transition-all"
+							>
+								<span
+									aria-hidden="true"
+									className="mt-1 h-4 w-4 shrink-0 rounded-full border border-foreground/20"
+									style={{ backgroundColor: cat.accent }}
+								/>
+								<div className="min-w-0 flex-1 space-y-1">
+									<div className="flex items-center justify-between gap-2">
+										<span className="text-base font-bold text-foreground group-hover:underline truncate">
+											{cat.name}
+										</span>
+										<span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+											{cat.count}
+										</span>
+									</div>
+									<p className="text-sm text-muted-foreground line-clamp-2">{cat.blurb}</p>
+								</div>
 							</Link>
-						</HStack>
-					</PageSection>
-				) : null}
+						))}
+					</div>
+				</section>
 
-				<PageSection id="faq" title="Frequently asked questions">
-					<FaqList items={FAQ_ITEMS} />
-				</PageSection>
+				<AdPlacement placement="after-tool" category="home" slug="home" />
 
-				<AdPlacement placement="footer" pageType="home" />
-			</PageMain>
+				{/* Searchable Complete Directory Preview */}
+				<HomeSearchableDirectoryClient />
+
+				{/* Compact FAQ */}
+				<section aria-labelledby="home-faq-heading" className="rounded-2xl border border-border bg-card p-5 sm:p-6 space-y-4">
+					<h2 id="home-faq-heading" className="text-lg font-bold text-foreground">
+						Frequently Asked Questions
+					</h2>
+					<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+						{FAQ_ITEMS.map((item) => (
+							<div key={item.question} className="space-y-1">
+								<h3 className="text-sm font-semibold text-foreground">{item.question}</h3>
+								<p className="text-sm text-muted-foreground leading-relaxed">{item.answer}</p>
+							</div>
+						))}
+					</div>
+				</section>
+			</div>
 		</>
 	);
 }

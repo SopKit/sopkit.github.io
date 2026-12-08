@@ -1,11 +1,13 @@
 {
-	"generated": "2026-11-15T16:32:51.694Z",
+	"generated": "2026-12-07T16:43:19.212Z",
 	"threshold": 0.4,
 	"minWords": 120,
 	"curated": [
+		"3d-model-viewer",
 		"75-attendance-calculator",
 		"about",
 		"adsense-calculator",
+		"aes-encrypt",
 		"age-calculator",
 		"ai-tools-alternatives-free",
 		"ai-video-summarizer",
@@ -40,6 +42,7 @@
 		"contact",
 		"css-glassmorphism-generator",
 		"csv-column-extractor",
+		"csv-studio",
 		"date-difference-calculator",
 		"decimal-to-binary-converter",
 		"decimal-to-hex-converter",
@@ -53,10 +56,12 @@
 		"emoji-text-generator",
 		"fake-chat-generator",
 		"ffmpeg-command-generator",
+		"file-inspector",
 		"font-generator",
 		"freelance-hourly-rate-calculator",
 		"generators",
 		"gst-calculator",
+		"heic-converter",
 		"hex-to-binary-converter",
 		"hex-to-decimal-converter",
 		"hex-to-octal-converter",
@@ -70,6 +75,8 @@
 		"html-minifier",
 		"image-compressor",
 		"image-converter",
+		"image-layer-editor",
+		"image-ocr",
 		"image-resizer",
 		"image-to-pdf",
 		"income-tax-calculator",
@@ -88,12 +95,15 @@
 		"json-to-typescript",
 		"json-to-xml-converter",
 		"json-to-yaml-converter",
+		"json-validator",
+		"json-viewer",
 		"jwt-decoder",
 		"leave-application-generator",
 		"logo-idea-generator",
 		"markdown-table-generator",
 		"markdown-to-html",
 		"meme-generator",
+		"mermaid-diagram-editor",
 		"new-tools",
 		"number-generator",
 		"octal-to-binary-converter",
@@ -103,9 +113,11 @@
 		"password-generator",
 		"pdf-compressor",
 		"pdf-merger",
+		"pdf-redact",
 		"pdf-splitter",
 		"pdf-to-jpg-converter",
 		"pdf-to-word",
+		"pdf-verify-signatures",
 		"percentage-calculator",
 		"phone-number-extractor",
 		"pixel-art-maker",
@@ -123,6 +135,7 @@
 		"signature-resizer-under-20kb",
 		"sip-calculator",
 		"sql-formatter",
+		"sqlite-playground",
 		"ssc-signature-resizer",
 		"step-up-sip-calculator",
 		"story-idea-generator",
@@ -145,7 +158,8 @@
 		"uuid-generator",
 		"word-counter",
 		"word-to-pdf",
-		"yaml-to-json-converter"
+		"yaml-to-json-converter",
+		"zip-studio"
 	],
 	"stats": {
 		"75-attendance-calculator": {
@@ -344,6 +358,10 @@
 			"words": 613,
 			"shared": 0.61
 		},
+		"color-converter": {
+			"words": 610,
+			"shared": 0.615
+		},
 		"comma-separator": {
 			"words": 616,
 			"shared": 0.593
@@ -514,7 +532,7 @@
 		},
 		"discount-calculator": {
 			"words": 603,
-			"shared": 0.59
+			"shared": 0.594
 		},
 		"dns-records-checker": {
 			"words": 577,
@@ -598,7 +616,7 @@
 		},
 		"favicon-generator-pro": {
 			"words": 558,
-			"shared": 0.611
+			"shared": 0.615
 		},
 		"fd-calculator-india": {
 			"words": 543,
@@ -690,7 +708,7 @@
 		},
 		"hex-to-rgb-converter": {
 			"words": 477,
-			"shared": 0.015
+			"shared": 0.026
 		},
 		"hex-to-text-converter": {
 			"words": 454,
@@ -770,7 +788,7 @@
 		},
 		"image-compressor": {
 			"words": 983,
-			"shared": 0.001
+			"shared": 0.002
 		},
 		"image-converter": {
 			"words": 884,
@@ -898,7 +916,7 @@
 		},
 		"json-to-text-converter": {
 			"words": 293,
-			"shared": 0.003
+			"shared": 0.01
 		},
 		"json-to-tsv-converter": {
 			"words": 393,
@@ -915,6 +933,14 @@
 		"json-to-yaml-converter": {
 			"words": 303,
 			"shared": 0.02
+		},
+		"json-validator": {
+			"words": 347,
+			"shared": 0.003
+		},
+		"json-viewer": {
+			"words": 307,
+			"shared": 0.01
 		},
 		"jwt-decoder": {
 			"words": 383,
@@ -1346,7 +1372,7 @@
 		},
 		"rgb-to-hex-converter": {
 			"words": 507,
-			"shared": 0.016
+			"shared": 0.018
 		},
 		"roi-calculator": {
 			"words": 568,
@@ -1400,6 +1426,10 @@
 			"words": 755,
 			"shared": 0.016
 		},
+		"sitemap-generator": {
+			"words": 584,
+			"shared": 0.595
+		},
 		"slogan-generator": {
 			"words": 571,
 			"shared": 0.639
@@ -1434,7 +1464,7 @@
 		},
 		"sql-formatter": {
 			"words": 528,
-			"shared": 0.015
+			"shared": 0.017
 		},
 		"ssc-photo-resizer": {
 			"words": 889,
@@ -1510,7 +1540,7 @@
 		},
 		"text-to-octal-converter": {
 			"words": 487,
-			"shared": 0.081
+			"shared": 0.083
 		},
 		"text-to-speech": {
 			"words": 625,
@@ -1746,7 +1776,7 @@
 		},
 		"color-palette-generator": {
 			"words": 435,
-			"shared": 0.044
+			"shared": 0.047
 		},
 		"meme-generator": {
 			"words": 370,
@@ -1963,6 +1993,54 @@
 		"csv-column-extractor": {
 			"words": 486,
 			"shared": 0.006
+		},
+		"sqlite-playground": {
+			"words": 227,
+			"shared": 0
+		},
+		"3d-model-viewer": {
+			"words": 209,
+			"shared": 0
+		},
+		"mermaid-diagram-editor": {
+			"words": 208,
+			"shared": 0
+		},
+		"aes-encrypt": {
+			"words": 214,
+			"shared": 0
+		},
+		"zip-studio": {
+			"words": 204,
+			"shared": 0
+		},
+		"file-inspector": {
+			"words": 189,
+			"shared": 0
+		},
+		"heic-converter": {
+			"words": 194,
+			"shared": 0.005
+		},
+		"image-ocr": {
+			"words": 195,
+			"shared": 0
+		},
+		"pdf-verify-signatures": {
+			"words": 190,
+			"shared": 0
+		},
+		"pdf-redact": {
+			"words": 168,
+			"shared": 0
+		},
+		"image-layer-editor": {
+			"words": 168,
+			"shared": 0
+		},
+		"csv-studio": {
+			"words": 170,
+			"shared": 0
 		},
 		"hra-exemption-calculator": {
 			"words": 907,

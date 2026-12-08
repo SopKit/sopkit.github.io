@@ -23,6 +23,7 @@ export const TOOL_COUNT_STRING = `${Math.floor(TOOL_COUNT / 5) * 5}+`;
 export const SHOW_SCRIPTLY_ADS = false;
 export const GITHUB_REPO_URL = site.githubRepoUrl;
 export const GITHUB_ORG_URL = site.githubOrgUrl;
+export const SUPPORT_LINKS = site.supportLinks;
 export const SOPKIT_BACKEND_URL = process.env.NEXT_PUBLIC_SOPKIT_BACKEND_URL || site.backendUrl;
 
 // NOTE: The sequential slot IDs 9876543210-9876543215 are unverified mock placeholders.
@@ -67,6 +68,7 @@ export const SITE_CONFIG = {
 	showScriptlyAds: SHOW_SCRIPTLY_ADS,
 	githubRepoUrl: GITHUB_REPO_URL,
 	githubOrgUrl: GITHUB_ORG_URL,
+	supportLinks: SUPPORT_LINKS,
 	defaultMetaTitle: DEFAULT_META_TITLE,
 	defaultMetaDesc: DEFAULT_META_DESC,
 	themeColor: THEME_COLOR,

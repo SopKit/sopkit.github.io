@@ -1,0 +1,23 @@
+import { notFound } from "next/navigation";
+import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import ToolLayout from "@/components/tools/shared/ToolLayout";
+import { generateToolMetadata } from "@/lib/seo";
+import { getToolByRoute } from "@/lib/tools";
+
+export const metadata = generateToolMetadata({
+	name: "Duplicate Row Finder",
+	description: "Count and remove exact duplicate rows. Free Duplicate Row Finder on SopKit — Runs locally in your browser with no file uploads.",
+	route: "/csv-duplicates",
+	category: "data",
+});
+
+export default function ToolPage() {
+	const tool = getToolByRoute("/csv-duplicates");
+	if (!tool) return notFound();
+
+	return (
+		<ToolLayout breadcrumbs={[]} tool={tool}>
+			<IntentToolDispatcher toolId="csv-duplicates" />
+		</ToolLayout>
+	);
+}

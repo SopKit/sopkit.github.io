@@ -20,7 +20,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId={tool.id} />
+			<IntentToolDispatcher toolId="html-minifier" />
 		</ToolLayout>
 	);
 }

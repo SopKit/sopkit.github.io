@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { getToolByRoute } from "@/lib/tools";
-import BuiltInMarkup from "@/components/tools/built-ins/BuiltInMarkup";
+import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
@@ -20,7 +20,7 @@ export default async function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<BuiltInMarkup toolId="css-beautifier" />
+			<IntentToolDispatcher toolId="css-beautifier" />
 		</ToolLayout>
 	);
 }

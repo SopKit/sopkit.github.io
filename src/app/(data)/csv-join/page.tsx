@@ -1,0 +1,23 @@
+import { notFound } from "next/navigation";
+import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import ToolLayout from "@/components/tools/shared/ToolLayout";
+import { generateToolMetadata } from "@/lib/seo";
+import { getToolByRoute } from "@/lib/tools";
+
+export const metadata = generateToolMetadata({
+	name: "CSV Join",
+	description: "Join two CSV tables by matching key columns. Free CSV Join on SopKit — Runs locally in your browser with no file uploads.",
+	route: "/csv-join",
+	category: "data",
+});
+
+export default function ToolPage() {
+	const tool = getToolByRoute("/csv-join");
+	if (!tool) return notFound();
+
+	return (
+		<ToolLayout breadcrumbs={[]} tool={tool}>
+			<IntentToolDispatcher toolId="csv-join" />
+		</ToolLayout>
+	);
+}

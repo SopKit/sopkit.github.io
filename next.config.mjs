@@ -69,8 +69,18 @@ const nextConfig = {
 	// SEO and crawling optimizations
 	trailingSlash: true,
 
-	// Turbopack configuration (empty to silence Next.js 16 warning)
-	turbopack: {},
+	// Turbopack configuration (browser fallbacks for universal deps like quicktype-core/sql.js)
+	turbopack: {
+		resolveAlias: {
+			fs: { browser: "./src/lib/shims/empty-node.ts" },
+			"node:fs": { browser: "./src/lib/shims/empty-node.ts" },
+			path: { browser: "./src/lib/shims/empty-node.ts" },
+			"node:path": { browser: "./src/lib/shims/empty-node.ts" },
+			module: { browser: "./src/lib/shims/empty-node.ts" },
+			child_process: { browser: "./src/lib/shims/empty-node.ts" },
+			os: { browser: "./src/lib/shims/empty-node.ts" },
+		},
+	},
 
 	// Webpack optimizations
 	webpack: (config, { dev, isServer }) => {
@@ -97,6 +107,11 @@ const nextConfig = {
 				crypto: false,
 				stream: false,
 				util: false,
+				fs: false,
+				path: false,
+				module: false,
+				child_process: false,
+				os: false,
 			};
 		}
 

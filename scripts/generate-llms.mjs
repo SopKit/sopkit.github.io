@@ -49,6 +49,12 @@ const HUB_MAP = {
 	"exam-tools": "/exam-tools",
 	"extraction-tools": "/extraction-tools",
 	"privacy-tools": "/privacy-tools",
+	"security-tools": "/security-tools",
+	"data-tools": "/data-tools",
+	"design-tools": "/design-tools",
+	"file-tools": "/file-tools",
+	"business-tools": "/business-tools",
+	"social-media-tools": "/social-media-tools",
 	health: "/health",
 	guides: "/tool-guides",
 };

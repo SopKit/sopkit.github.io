@@ -2,8 +2,8 @@ import { SITE_URL } from "@/constants/config";
 import { pageHref } from "@/seo/canonical";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { Card, CardContent } from "@/components/ui/card";
-import { Code, Globe, Lock, Zap, Users, ShieldAlert, CheckCircle } from "lucide-react";
-import { SITE_CONFIG } from "@/constants/config";
+import { Code, Globe, Lock, Zap, Users, ShieldAlert, CheckCircle, Heart } from "lucide-react";
+import { SITE_CONFIG, SUPPORT_LINKS } from "@/constants/config";
 
 export const metadata = {
 	title: "About SopKit — Privacy-First Free Online Tools Platform",
@@ -165,17 +165,35 @@ export default async function AboutPage() {
 							<section className="space-y-4 pt-4 border-t border-border/20">
 								<h2 className="text-2xl font-bold text-foreground">Supporting Open Source</h2>
 								<p className="text-sm leading-relaxed text-muted-foreground">
-									SopKit is built on open-source values and welcomes contributions from developers worldwide. Check out our GitHub repository to report bugs, suggest features, or build new tools for our directory.
+									SopKit is built on open-source values and welcomes contributions from developers worldwide. Check out our GitHub repository to report bugs, suggest features, or build new tools for our directory, and view our <a href="/THIRD_PARTY_NOTICES.md" className="text-primary underline">third-party open-source license notices</a>.
 								</p>
 								<div className="flex flex-wrap gap-3 pt-2">
 									<a
 										href={SITE_CONFIG.githubRepoUrl}
 										target="_blank"
-										rel="noreferrer"
+										rel="noopener noreferrer"
 										className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-xl text-sm font-bold shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all"
 									>
 										<Code className="h-4.5 w-4.5" />
 										View Project on GitHub
+									</a>
+									<a
+										href={SUPPORT_LINKS.razorpay}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="inline-flex items-center gap-2 px-5 py-2.5 border border-border hover:bg-muted/40 rounded-xl text-sm font-bold transition-all"
+									>
+										<Heart className="h-4 w-4 text-rose-500" />
+										Support via Razorpay
+									</a>
+									<a
+										href={SUPPORT_LINKS.paypal}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="inline-flex items-center gap-2 px-5 py-2.5 border border-border hover:bg-muted/40 rounded-xl text-sm font-bold transition-all"
+									>
+										<Heart className="h-4 w-4 text-blue-500" />
+										Support via PayPal
 									</a>
 									<a
 										href="/contact/"

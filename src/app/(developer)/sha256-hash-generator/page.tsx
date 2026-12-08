@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { getToolByRoute } from "@/lib/tools";
-import HashGeneratorTool from "@/components/tools/security/HashGeneratorTool";
+import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
@@ -20,7 +20,7 @@ export default async function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<HashGeneratorTool />
+			<IntentToolDispatcher toolId="sha256-hash-generator" />
 		</ToolLayout>
 	);
 }

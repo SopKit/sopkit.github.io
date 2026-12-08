@@ -9,6 +9,7 @@
 
 import type { ManualToolContent } from "@/data/tool-manual-content";
 import { CURATED_TOOL_CONTENT } from "@/data/curated-tool-content";
+import { PORTED_TOOL_CONTENT } from "@/data/ported-manual-content";
 
 const GENERATED_TOOL_CONTENT: Record<string, ManualToolContent> = {
   "75-attendance-calculator": {
@@ -33863,5 +33864,6 @@ Parsing happens locally, and the tool expects a standard first-row header — th
 // the same id. They are written from the tool component code, not a template.
 export const MANUAL_TOOL_CONTENT: Record<string, ManualToolContent> = {
   ...GENERATED_TOOL_CONTENT,
+  ...PORTED_TOOL_CONTENT,
   ...CURATED_TOOL_CONTENT,
 };

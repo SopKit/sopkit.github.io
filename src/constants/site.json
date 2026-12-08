@@ -8,6 +8,10 @@
   "ownerName": "SopKit",
   "githubOrgUrl": "https://github.com/SopKit",
   "githubRepoUrl": "https://github.com/SopKit/sopkit.github.io",
+  "supportLinks": {
+    "razorpay": "https://razorpay.me/@iamsh",
+    "paypal": "https://www.paypal.com/paypalme/sh20raj"
+  },
   "social": {
     "x": "https://x.com/sopkit"
   },

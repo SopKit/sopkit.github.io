@@ -1,0 +1,23 @@
+import { notFound } from "next/navigation";
+import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import ToolLayout from "@/components/tools/shared/ToolLayout";
+import { generateToolMetadata } from "@/lib/seo";
+import { getToolByRoute } from "@/lib/tools";
+
+export const metadata = generateToolMetadata({
+	name: "Film Grain",
+	description: "Add analog grain and noise. Runs locally in your browser with no file uploads. Fast, free, and no signup needed.",
+	route: "/film-grain",
+	category: "image",
+});
+
+export default function ToolPage() {
+	const tool = getToolByRoute("/film-grain");
+	if (!tool) return notFound();
+
+	return (
+		<ToolLayout breadcrumbs={[]} tool={tool}>
+			<IntentToolDispatcher toolId="film-grain" />
+		</ToolLayout>
+	);
+}

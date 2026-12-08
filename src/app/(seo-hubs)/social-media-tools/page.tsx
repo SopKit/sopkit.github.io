@@ -1,7 +1,7 @@
 import { constructPageMetadata } from "@/seo/metadata";
 import type { Metadata } from "next";
 import HubPage from "@/components/seo/HubPage";
-import { getAllTools } from "@/lib/tools";
+import { getAllTools, getAllToolsByCategory } from "@/lib/tools";
 
 export const metadata: Metadata = constructPageMetadata({
 	title: "Social Media Tools — Bio, Caption & Hashtag Tools | SopKit",
@@ -15,7 +15,8 @@ export default function SocialMediaToolsHub() {
 			title="Social Media Tools"
 			description="Boost your social media presence with free generators for bios, captions, hashtags, and text styles. Perfect for creators, influencers, and brand managers."
 			route="/social-media-tools"
-		tools={getAllTools().filter(t => ["instagram-bio-generator","instagram-caption-generator","hashtag-generator","youtube-thumbnail-generator","twitter-card-generator","open-graph-generator","qr-code-generator","bio-generator"].includes(t.id))}			guideTitle="Social Media Copywriting Strategy"
+		tools={Array.from(new Map([...getAllToolsByCategory("social"), ...getAllTools().filter(t => ["instagram-bio-generator","instagram-caption-generator","hashtag-generator","youtube-thumbnail-generator","twitter-card-generator","open-graph-generator","qr-code-generator","bio-generator"].includes(t.id))].map(t => [t.id, t])).values())}
+			guideTitle="Social Media Copywriting Strategy"
 			guidePoints={[
 				"Use bio generators to create aesthetic, formatted descriptions that match your profile brand.",
 				"Generate highly readable captions with logical line breaks and emojis for better engagement.",

@@ -7,9 +7,6 @@ import SeoOpportunityContent from "@/components/seo/SeoOpportunityContent";
 import StructuredData from "@/components/shared/StructuredData";
 import { ToolFAQ, ToolFeatures, ToolSteps } from "./ToolSharedComponents";
 import { getRelatedTools, type Tool } from "@/lib/tools";
-import { Github } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
 import { SITE_CONFIG } from "@/constants/config";
 import AdPlacement from "@/components/ads/AdPlacement";
 import { getSeoOpportunityByRoute } from "@/data/seo-opportunities";
@@ -245,24 +242,21 @@ export default function ToolLayout({
 						</h1>
 					</div>
 
-					<p className="text-sm sm:text-[15px] text-muted-foreground leading-6 max-w-3xl">
+					<p className="text-base text-muted-foreground leading-relaxed max-w-3xl">
 						{finalDescription}
 					</p>
 
-					{/* Factual Processing Model & Category Badges */}
+					{/* Processing Model, Category & Actions */}
 					{!isCompanyPage && (
-						<div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 border-b border-border/40 pb-3">
+						<div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 border-b border-border/50 pb-3">
 							<div className="flex min-w-0 flex-wrap items-center gap-2">
 								<ProcessingBadge
 									model={dataProcessing.type}
 									info={dataProcessing}
 									interactive={true}
 								/>
-								<span className="inline-flex items-center px-2 py-0.5 rounded-md bg-muted/40 text-[11px] font-mono text-muted-foreground border border-border/50">
-									100% Free
-								</span>
 								{enrichedTool.category && (
-									<span className="inline-flex items-center px-2 py-0.5 rounded-md bg-muted/40 text-[11px] font-mono text-muted-foreground capitalize border border-border/50">
+									<span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-muted/60 text-xs font-medium text-muted-foreground capitalize border border-border/60">
 										{enrichedTool.category.replace("-tools", "")}
 									</span>
 								)}
@@ -338,27 +332,6 @@ export default function ToolLayout({
 
 						{/* Compact Embed Option */}
 						<EmbedWidgetGiver toolId={tool.id} toolName={tool.name} />
-
-						{/* Community & Open-Source Footer Notice */}
-						<footer className="pt-8 border-t border-border/40 text-center space-y-3">
-							<p className="text-xs text-muted-foreground max-w-xl mx-auto leading-relaxed">
-								SopKit is a privacy-focused utility platform with transparent processing and privacy choices.
-							</p>
-							<div className="flex flex-wrap items-center justify-center gap-3">
-								<Button variant="outline" size="sm" asChild className="h-7 text-xs gap-1.5 rounded-lg">
-									<a href={SITE_CONFIG.githubRepoUrl} target="_blank" rel="noreferrer">
-										<Github className="h-3.5 w-3.5" />
-										Contribute on GitHub
-									</a>
-								</Button>
-								<Button variant="ghost" size="sm" asChild className="h-7 text-xs rounded-lg text-muted-foreground hover:text-foreground">
-									<Link href="/privacy/">Privacy Notice</Link>
-								</Button>
-								<Button variant="ghost" size="sm" asChild className="h-7 text-xs rounded-lg text-muted-foreground hover:text-foreground">
-									<Link href="/terms/">Terms of Service</Link>
-								</Button>
-							</div>
-						</footer>
 					</div>
 				)}
 				<JumpToToolButton />

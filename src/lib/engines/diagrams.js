@@ -1,0 +1,88 @@
+import { area, pick } from './common.js';
+
+const themes = { Default: 'default', Neutral: 'neutral', Dark: 'dark' };
+const flowchart = 'flowchart TD\n    A[Choose a local file] --> B[Process in the browser]\n    B --> C[Download the result]';
+const sequence = 'sequenceDiagram\n    participant U as User\n    participant B as Browser\n    U->>B: Choose a file\n    B-->>U: Show the result';
+
+function render(input, theme, sequenceOnly, signal) {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(signal.reason ?? new DOMException('Aborted', 'AbortError'));
+      return;
+    }
+    const channel = new MessageChannel();
+    const frame = document.createElement('iframe');
+    const abort = () => finish(signal?.reason ?? new DOMException('Aborted', 'AbortError'));
+    const timeout = setTimeout(() => finish(new Error('The diagram renderer timed out. Try a smaller diagram.')), 20000);
+    function finish(error, result) {
+      clearTimeout(timeout);
+      signal?.removeEventListener('abort', abort);
+      channel.port1.close();
+      frame.remove();
+      if (error) reject(error);
+      else resolve(result);
+    }
+    channel.port1.onmessage = ({ data }) => finish(data.error ? new Error(data.error) : null, data);
+    frame.title = 'Local diagram renderer';
+    frame.setAttribute('aria-hidden', 'true');
+    frame.tabIndex = -1;
+    frame.sandbox = 'allow-scripts allow-same-origin';
+    frame.style.cssText = 'position:fixed;left:-10000px;top:0;width:1200px;height:900px;border:0';
+    frame.onload = () => frame.contentWindow?.postMessage({ input, theme, sequenceOnly }, location.origin, [channel.port2]);
+    frame.onerror = () => finish(new Error('The local diagram renderer could not be loaded.'));
+    frame.src = '/renderers/diagram/';
+    signal?.addEventListener('abort', abort, { once: true });
+    document.body.append(frame);
+  });
+}
+
+async function rasterize(svg, width, height) {
+  if (width > 8192 || height > 8192 || width * height > 16000000) {
+    throw new Error('The diagram is too large for PNG export. Choose SVG or reduce the diagram size.');
+  }
+  const url = URL.createObjectURL(svg);
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Could not initialize canvas for PNG export.');
+    ctx.drawImage(image, 0, 0, width, height);
+    const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    if (!png) throw new Error('The browser could not export the diagram as PNG.');
+    return png;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function diagramEngine(sequenceOnly) {
+  const name = sequenceOnly ? 'sequence-diagram' : 'mermaid-diagram';
+  return {
+    action: 'Render diagram',
+    fields: [
+      { ...area('input', 'Mermaid source', sequenceOnly ? sequence : flowchart), rows: 12 },
+      pick('theme', 'Theme', Object.keys(themes)),
+      pick('format', 'Download format', ['SVG', 'PNG']),
+    ],
+    async run({ input, theme, format }, { signal } = {}) {
+      if (!input.trim() || input.length > 25000) {
+        throw new Error('Enter Mermaid source with 1 to 25,000 characters.');
+      }
+      const { markup, width, height } = await render(input, themes[theme], sequenceOnly, signal);
+      const svg = new Blob([markup], { type: 'image/svg+xml' });
+      if (format === 'PNG') {
+        return [{ name: `${name}.png`, blob: await rasterize(svg, width, height), preview: true }];
+      }
+      return [{ name: `${name}.svg`, text: markup, blob: svg, preview: true }];
+    },
+  };
+}
+
+export const diagrams = {
+  'mermaid-diagram-editor': diagramEngine(false),
+  'sequence-diagram-generator': diagramEngine(true),
+};

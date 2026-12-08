@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { getToolByRoute } from "@/lib/tools";
-import JSONFormatterTool from "@/components/tools/developer/JSONFormatterTool";
+import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
@@ -20,7 +20,7 @@ export default async function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<JSONFormatterTool />
+			<IntentToolDispatcher toolId="json-formatter" />
 		</ToolLayout>
 	);
 }

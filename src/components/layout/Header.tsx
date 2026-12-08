@@ -44,7 +44,7 @@ export function Header() {
 		setIsMenuOpen(false);
 	}, [pathname]);
 
-	if (pathname.startsWith("/embed")) {
+	if (pathname?.startsWith("/embed") || pathname?.startsWith("/renderers")) {
 		return null;
 	}
 
