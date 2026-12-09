@@ -209,7 +209,7 @@ export function CsvStudioWorkspace({ initialRaw = "" }: CsvStudioWorkspaceProps)
 		setIsDrawing(true);
 		try {
 			const labelCol = columns[Number(labelIndex)] ?? columns[0] ?? "";
-			const valueCol = columns[Number(valueIndex)] ?? columns.at(-1) ?? "";
+			const valueCol = columns[Number(valueIndex)] ?? columns[columns.length - 1] ?? "";
 			const csv = Papa.unparse([columns, ...visible]);
 			const { data } = await import("@/lib/engines/data.js");
 			const result = await data["csv-chart"].run({ files: [], input: csv, label: labelCol, value: valueCol });

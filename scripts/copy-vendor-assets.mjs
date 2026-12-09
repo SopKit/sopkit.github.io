@@ -51,6 +51,9 @@ const ASSETS = [
 	["node_modules/@jspawn/qpdf-wasm/qpdf.js", "public/vendor/qpdf/qpdf.js", true],
 	["node_modules/@jspawn/qpdf-wasm/qpdf.wasm", "public/vendor/qpdf/qpdf.wasm", true],
 
+	// Mermaid pre-bundled browser runtime (avoids bundling 1,495 modular dist chunks during next build)
+	["node_modules/mermaid/dist/mermaid.min.js", "public/vendor/mermaid/mermaid.min.js", true],
+
 	// sql.js (SQLite WASM playground & inspector)
 	["node_modules/sql.js/dist/sql-wasm-browser.wasm", "public/vendor/sql/sql-wasm-browser.wasm", true],
 	["node_modules/sql.js/dist/sql-wasm-browser.js", "public/vendor/sql/sql-wasm-browser.js", true],
