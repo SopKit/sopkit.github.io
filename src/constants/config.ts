@@ -25,6 +25,7 @@ export const GITHUB_REPO_URL = site.githubRepoUrl;
 export const GITHUB_ORG_URL = site.githubOrgUrl;
 export const SUPPORT_LINKS = site.supportLinks;
 export const SOPKIT_BACKEND_URL = process.env.NEXT_PUBLIC_SOPKIT_BACKEND_URL || site.backendUrl;
+export const SOPKIT_MEDIA_API_URL = process.env.NEXT_PUBLIC_SOPKIT_MEDIA_API_URL || site.mediaApiUrl || "https://sopkit-api.campusloop.space";
 
 // NOTE: The sequential slot IDs 9876543210-9876543215 are unverified mock placeholders.
 // They are disabled by default until verified against owner AdSense account to avoid CLS and invalid requests.

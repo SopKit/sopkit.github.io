@@ -221,6 +221,9 @@ export function resolveDataProcessing(tool: {
     id.includes("whois") ||
     id.includes("dns") ||
     id.includes("http-header") ||
+    id.includes("security-header") ||
+    id.includes("domain-reputation") ||
+    id.includes("website-ranking") ||
     id.includes("redirect-checker") ||
     id.includes("ssl")
   ) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { SOPKIT_MEDIA_API_URL } from "@/constants/config";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -71,39 +72,46 @@ export default function SeoToolsSuite({ toolId }: { toolId: string }) {
 				toast.success("Done");
 				return;
 			}
-			if (toolId === "website-ranking-checker") {
-				setOut(
-					"Live ranking requires SERP APIs. Use Google Search Console for your own domain, or connect a rank-tracking provider.",
-				);
-				toast.success("Done");
-				return;
-			}
-			const res = await fetch("/api/tools/safe-http", {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ url, mode: "getText", maxBytes: 250_000 }),
-			});
-			const data = (await res.json()) as { error?: string; text?: string; status?: number };
-			if (!res.ok) throw new Error(data.error || "Fetch failed");
-			const html = data.text || "";
-			if (toolId === "open-graph-checker" || toolId === "google-cache-checker") {
-				const ogTitle =
-					extractOg(html, "og:title") ||
-					html.match(/<title>([^<]+)<\/title>/i)?.[1] ||
-					"";
-				const ogDesc =
-					extractOg(html, "og:description") || extractMeta(html, "description");
-				setOut(
-					[
-						`HTTP: ${data.status}`,
-						`og:title: ${ogTitle || "—"}`,
-						`og:description: ${ogDesc || "—"}`,
-						`twitter:card: ${extractMeta(html, "twitter:card") || "—"}`,
-					].join("\n"),
-				);
-				toast.success("Done");
-				return;
-			}
+			const base = SOPKIT_MEDIA_API_URL.replace(/\/+$/, "");
+			const res = await fetch(`${base}/v1/net/meta?url=${encodeURIComponent(url.trim())}`);
+			const data = (await res.json()) as {
+				error?: string;
+				finalUrl?: string;
+				status?: number;
+				elapsedMs?: number;
+				title?: string;
+				description?: string;
+				canonical?: string;
+				robots?: string;
+				ogTitle?: string;
+				ogDescription?: string;
+				ogImage?: string;
+				twitterCard?: string;
+				h1Count?: number;
+				h2Count?: number;
+				imageCount?: number;
+				imgsWithAlt?: number;
+				wordCount?: number;
+			};
+			if (!res.ok || data.error) throw new Error(data.error || `Inspection failed (HTTP ${res.status})`);
+			setOut(
+				[
+					`Final URL: ${data.finalUrl || url}`,
+					`HTTP Status: ${data.status} (${data.elapsedMs}ms)`,
+					`Title (${(data.title || "").length} chars): ${data.title || "—"}`,
+					`Description (${(data.description || "").length} chars): ${data.description || "—"}`,
+					`Canonical: ${data.canonical || "—"}`,
+					`Robots: ${data.robots || "default (index, follow)"}`,
+					`og:title: ${data.ogTitle || "—"}`,
+					`og:description: ${data.ogDescription || "—"}`,
+					`og:image: ${data.ogImage || "—"}`,
+					`twitter:card: ${data.twitterCard || "—"}`,
+					`Headings: H1=${data.h1Count ?? 0}, H2=${data.h2Count ?? 0} · Words: ${data.wordCount ?? 0}`,
+					`Images w/ alt: ${data.imgsWithAlt ?? 0}/${data.imageCount ?? 0}`,
+				].join("\n"),
+			);
+			toast.success("SEO inspection complete");
+			return;
 		} catch (e) {
 			toast.error(e instanceof Error ? e.message : "Failed");
 		}

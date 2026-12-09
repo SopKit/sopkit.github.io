@@ -1,81 +1,109 @@
 "use client";
 
 import { useState } from "react";
+import { SOPKIT_MEDIA_API_URL } from "@/constants/config";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
-const IMPORTANT_HEADERS: Record<string, { good: string; desc: string }> = {
-  "strict-transport-security": { good: "present", desc: "HSTS enforces HTTPS connections" },
-  "content-security-policy": { good: "present", desc: "CSP prevents XSS attacks" },
-  "x-frame-options": { good: "DENY|SAMEORIGIN", desc: "Prevents clickjacking" },
-  "x-content-type-options": { good: "nosniff", desc: "Prevents MIME type sniffing" },
-  "referrer-policy": { good: "present", desc: "Controls referrer information" },
-  "permissions-policy": { good: "present", desc: "Restricts browser feature access" },
-  "x-xss-protection": { good: "1; mode=block", desc: "Cross-site scripting filter" },
-  "cache-control": { good: "present", desc: "Browser caching directives" },
-};
+interface HeadersApiResponse {
+	finalUrl: string;
+	status: number;
+	statusText: string;
+	elapsedMs: number;
+	redirectChain: Array<{ url: string; status: number }>;
+	headers: Record<string, string>;
+	score: number;
+	passed: string[];
+	issues: string[];
+	error?: string;
+}
 
 export default function SecurityHeadersChecker() {
-  const [url, setUrl] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<{ headers: Record<string, string>; score: number; issues: string[] } | null>(null);
-  const [error, setError] = useState("");
+	const [url, setUrl] = useState("");
+	const [loading, setLoading] = useState(false);
+	const [result, setResult] = useState<HeadersApiResponse | null>(null);
+	const [error, setError] = useState("");
 
-  const check = async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const target = url.startsWith("http") ? url : "https://" + url;
-      const resp = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(target)}`);
-      const data: any = await resp.json();
-      const entries = (data.contents?.headers || []).map((h: string) => h.split(": "));
-      const headers: Record<string, string> = {};
-      entries.forEach(([k, v]: string[]) => { headers[k?.toLowerCase()] = v; });
+	const check = async () => {
+		setLoading(true);
+		setError("");
+		setResult(null);
+		try {
+			const target = url.trim().startsWith("http") ? url.trim() : `https://${url.trim()}`;
+			const base = SOPKIT_MEDIA_API_URL.replace(/\/+$/, "");
+			const resp = await fetch(`${base}/v1/net/headers?url=${encodeURIComponent(target)}`);
+			const data = (await resp.json()) as HeadersApiResponse;
+			if (!resp.ok || data.error) throw new Error(data.error || `Inspection failed (HTTP ${resp.status})`);
+			setResult(data);
+		} catch (err) {
+			setError(err instanceof Error ? err.message : "Could not inspect headers for that URL.");
+		} finally {
+			setLoading(false);
+		}
+	};
 
-      let score = 0;
-      const issues: string[] = [];
-      for (const [name, cfg] of Object.entries(IMPORTANT_HEADERS)) {
-        const val = headers[name];
-        if (val) {
-          if (cfg.good === "present" || new RegExp(cfg.good, "i").test(val)) score += 12.5;
-          else issues.push(`${name}: present but misconfigured`);
-        } else {
-          issues.push(`${name}: missing — ${cfg.desc}`);
-        }
-      }
-      setResult({ headers, score: Math.round(score), issues });
-    } catch {
-      setError("Could not fetch headers. The site may not allow CORS requests.");
-    }
-    setLoading(false);
-  };
+	return (
+		<Card>
+			<CardHeader>
+				<CardTitle className="text-lg">Security Headers & Redirect Checker</CardTitle>
+			</CardHeader>
+			<CardContent className="space-y-3">
+				<div className="flex flex-col gap-2 sm:flex-row">
+					<Input
+						placeholder="https://example.com"
+						value={url}
+						onChange={(e) => setUrl(e.target.value)}
+						className="rounded-xl"
+					/>
+					<Button onClick={check} disabled={loading || !url.trim()} className="rounded-xl shrink-0">
+						{loading ? "Checking..." : "Check Headers"}
+					</Button>
+				</div>
+				<p className="text-[11px] text-muted-foreground">
+					Inspected via SopKit Network API (SSRF-guarded server-side HTTP tracer).
+				</p>
+				{error && <p className="text-sm text-destructive">{error}</p>}
+				{result && (
+					<div className="space-y-3 pt-1">
+						<div className="flex flex-wrap items-center gap-3">
+							<span className="text-xl font-bold">{result.score}/100</span>
+							<span
+								className={`text-sm font-medium ${
+									result.score >= 75 ? "text-emerald-600" : result.score >= 50 ? "text-amber-600" : "text-destructive"
+								}`}
+							>
+								{result.score >= 75 ? "Good" : result.score >= 50 ? "Fair" : "Weak"}
+							</span>
+							<span className="font-mono text-xs text-muted-foreground">
+								HTTP {result.status} · {result.elapsedMs}ms · {result.redirectChain.length} hop(s)
+							</span>
+						</div>
 
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-lg">Security Headers Checker</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        <Input placeholder="https://example.com" value={url} onChange={e => setUrl(e.target.value)} />
-        <Button onClick={check} disabled={loading || !url}>{loading ? "Checking..." : "Check Headers"}</Button>
-        {error && <p className="text-sm text-red-500">{error}</p>}
-        {result && (
-          <div className="space-y-2">
-            <div className="flex gap-2 items-center">
-              <span className="text-xl font-bold">{result.score}/100</span>
-              <span className={`text-sm ${result.score >= 75 ? "text-green-600" : result.score >= 50 ? "text-yellow-600" : "text-red-600"}`}>
-                {result.score >= 75 ? "Good" : result.score >= 50 ? "Average" : "Poor"}
-              </span>
-            </div>
-            {result.issues.length > 0 && (
-              <ul className="list-disc pl-4 text-xs text-muted-foreground space-y-1">
-                {result.issues.map((iss, i) => <li key={i}>{iss}</li>)}
-              </ul>
-            )}
-          </div>
-        )}
-      </CardContent>
-    </Card>
-  );
+						{result.passed.length > 0 && (
+							<div className="space-y-1">
+								<p className="text-xs font-semibold text-foreground">Present Security Headers</p>
+								<ul className="list-disc pl-4 text-xs text-emerald-700 dark:text-emerald-400 space-y-1 font-mono">
+									{result.passed.map((item, i) => (
+										<li key={i}>{item}</li>
+									))}
+								</ul>
+							</div>
+						)}
+
+						{result.issues.length > 0 && (
+							<div className="space-y-1">
+								<p className="text-xs font-semibold text-foreground">Missing / Weak Headers</p>
+								<ul className="list-disc pl-4 text-xs text-muted-foreground space-y-1">
+									{result.issues.map((iss, i) => (
+										<li key={i}>{iss}</li>
+									))}
+								</ul>
+							</div>
+						)}
+					</div>
+				)}
+			</CardContent>
+		</Card>
+	);
 }

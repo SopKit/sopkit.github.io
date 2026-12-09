@@ -30,6 +30,8 @@ const nextConfig = {
 	// Performance optimizations
 	experimental: {
 		optimizeCss: true,
+		webpackMemoryOptimizations: true,
+		turbopackClientSideNestedAsyncChunking: false,
 		optimizePackageImports: [
 			"lucide-react",
 			"@radix-ui/react-accordion",
@@ -74,16 +76,23 @@ const nextConfig = {
 		resolveAlias: {
 			fs: { browser: "./src/lib/shims/empty-node.ts" },
 			"node:fs": { browser: "./src/lib/shims/empty-node.ts" },
+			"node:fs/promises": { browser: "./src/lib/shims/empty-node.ts" },
 			path: { browser: "./src/lib/shims/empty-node.ts" },
 			"node:path": { browser: "./src/lib/shims/empty-node.ts" },
 			module: { browser: "./src/lib/shims/empty-node.ts" },
+			"node:module": { browser: "./src/lib/shims/empty-node.ts" },
 			child_process: { browser: "./src/lib/shims/empty-node.ts" },
+			"node:child_process": { browser: "./src/lib/shims/empty-node.ts" },
 			os: { browser: "./src/lib/shims/empty-node.ts" },
+			"node:os": { browser: "./src/lib/shims/empty-node.ts" },
+			"node:https": { browser: "./src/lib/shims/empty-node.ts" },
+			"node:url": { browser: "./src/lib/shims/empty-node.ts" },
+			"node:process": { browser: "./src/lib/shims/empty-node.ts" },
 		},
 	},
 
 	// Webpack optimizations
-	webpack: (config, { dev, isServer }) => {
+	webpack: (config, { dev, isServer, webpack }) => {
 		// Production optimizations
 		if (!dev) {
 			config.optimization.sideEffects = true;
@@ -98,9 +107,14 @@ const nextConfig = {
 			};
 		}
 
-		// Fix for Stack framework cookie dependency issue
+		// Fix for Stack framework cookie dependency and universal node:* browser fallbacks
 		config.externals = config.externals || [];
 		if (!isServer) {
+			config.plugins.push(
+				new webpack.NormalModuleReplacementPlugin(/^node:/, (resource) => {
+					resource.request = resource.request.replace(/^node:/, "");
+				}),
+			);
 			config.resolve.fallback = {
 				...config.resolve.fallback,
 				cookie: false,
@@ -108,10 +122,15 @@ const nextConfig = {
 				stream: false,
 				util: false,
 				fs: false,
+				"fs/promises": false,
 				path: false,
 				module: false,
 				child_process: false,
 				os: false,
+				https: false,
+				http: false,
+				url: false,
+				process: false,
 			};
 		}
 

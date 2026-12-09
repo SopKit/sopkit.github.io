@@ -20,5 +20,6 @@
   "gaMeasurementId": "G-HKX99R92SE",
   "clarityProjectId": "uh6y61lx9p",
   "indexNowKey": "ddc248a1620c45638eca52bca376f0cd",
-  "backendUrl": "https://sopkit-backend.shraj.workers.dev"
+  "backendUrl": "https://sopkit-backend.shraj.workers.dev",
+  "mediaApiUrl": "https://sopkit-api.campusloop.space"
 }
