@@ -22,14 +22,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Bun Runtime
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
-      - name: Install Dependencies
-        run: bun install --frozen-lockfile
-
       - name: Broadcast URLs to IndexNow & Bing Search Console
         run: node submit-urls.mjs ${{ inputs.submit_all == true && '--all' || '' }}
         env:

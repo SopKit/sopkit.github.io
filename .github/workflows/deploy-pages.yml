@@ -34,7 +34,7 @@ jobs:
         uses: actions/configure-pages@v4
 
       - name: Install dependencies
-        run: bun install --frozen-lockfile
+        run: bun install --frozen-lockfile --no-summary
 
       - name: Cache Next.js build artifacts
         uses: actions/cache@v4
@@ -47,14 +47,32 @@ jobs:
       - name: Verify Types, Architecture & Registry
         run: |
           bun run typecheck
-          bun run test:arch
+          bun run test:arch --dots
           bun run validate:registry
 
       - name: Build with Next.js
-        run: bun run build
+        run: |
+          set -o pipefail
+          bun run build 2>&1 | awk '
+            BEGIN { in_css_warn = 0 }
+            /Found [0-9]+ warnings while optimizing generated CSS:/ {
+              if (!in_css_warn) {
+                print "::group::CSS optimizer warnings (non-fatal @property inside @layer)"
+                in_css_warn = 1
+              }
+            }
+            in_css_warn && (/Compiled successfully/ || /Failed to compile/ || /Error occurred/ || /Creating an optimized production build/ || /Running TypeScript/) {
+              print "::endgroup::"
+              in_css_warn = 0
+            }
+            { print; fflush() }
+            END {
+              if (in_css_warn) print "::endgroup::"
+            }
+          '
         env:
           NEXT_TELEMETRY_DISABLED: "1"
-          NODE_OPTIONS: "--max-old-space-size=6144"
+          NODE_OPTIONS: "--max-old-space-size=6144 --no-warnings"
           NEXT_PUBLIC_STACK_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_STACK_PROJECT_ID }}
           NEXT_PUBLIC_STACK_PUBLISHABLE_CLIENT_KEY: ${{ secrets.NEXT_PUBLIC_STACK_PUBLISHABLE_CLIENT_KEY }}
       - name: Upload artifact
@@ -79,14 +97,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
 
       - name: Submit URLs to Search Engines
         run: node submit-urls.mjs
