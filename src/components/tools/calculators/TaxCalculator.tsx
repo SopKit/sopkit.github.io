@@ -16,44 +16,56 @@ export default function TaxCalculator() {
 	const taxStats = useMemo(() => {
 		const gross = parseFloat(grossIncome) || 0;
 		
-		// 1. New Regime Calculation (FY 2026-27 / AY 2027-28)
+		// 1. New Regime Calculation (FY 2025-26 / FY 2026-27)
 		// Standard deduction for New Regime is ₹75,000
 		const standardDeductionNew = 75000;
 		const taxableNew = Math.max(0, gross - standardDeductionNew);
 		let taxNew = 0;
 
-		// New slabs:
-		// Up to 3L: Nil
-		// 3L to 7L: 5%
-		// 7L to 10L: 10%
-		// 10L to 12L: 15%
-		// 12L to 15L: 20%
-		// Above 15L: 30%
-		if (taxableNew > 1500000) {
-			taxNew += (taxableNew - 1500000) * 0.30;
-			taxNew += 300000 * 0.20; // 12L to 15L
-			taxNew += 200000 * 0.15; // 10L to 12L
-			taxNew += 300000 * 0.10; // 7L to 10L
-			taxNew += 400000 * 0.05; // 3L to 7L
+		// New slabs (Union Budget FY 2025-26 onwards):
+		// Up to ₹4L: Nil
+		// ₹4L to ₹8L: 5%
+		// ₹8L to ₹12L: 10%
+		// ₹12L to ₹16L: 15%
+		// ₹16L to ₹20L: 20%
+		// ₹20L to ₹24L: 25%
+		// Above ₹24L: 30%
+		if (taxableNew > 2400000) {
+			taxNew += (taxableNew - 2400000) * 0.30;
+			taxNew += 400000 * 0.25; // 20L to 24L
+			taxNew += 400000 * 0.20; // 16L to 20L
+			taxNew += 400000 * 0.15; // 12L to 16L
+			taxNew += 400000 * 0.10; // 8L to 12L
+			taxNew += 400000 * 0.05; // 4L to 8L
+		} else if (taxableNew > 2000000) {
+			taxNew += (taxableNew - 2000000) * 0.25;
+			taxNew += 400000 * 0.20;
+			taxNew += 400000 * 0.15;
+			taxNew += 400000 * 0.10;
+			taxNew += 400000 * 0.05;
+		} else if (taxableNew > 1600000) {
+			taxNew += (taxableNew - 1600000) * 0.20;
+			taxNew += 400000 * 0.15;
+			taxNew += 400000 * 0.10;
+			taxNew += 400000 * 0.05;
 		} else if (taxableNew > 1200000) {
-			taxNew += (taxableNew - 1200000) * 0.20;
-			taxNew += 200000 * 0.15;
-			taxNew += 300000 * 0.10;
+			taxNew += (taxableNew - 1200000) * 0.15;
+			taxNew += 400000 * 0.10;
 			taxNew += 400000 * 0.05;
-		} else if (taxableNew > 1000000) {
-			taxNew += (taxableNew - 1000000) * 0.15;
-			taxNew += 300000 * 0.10;
+		} else if (taxableNew > 800000) {
+			taxNew += (taxableNew - 800000) * 0.10;
 			taxNew += 400000 * 0.05;
-		} else if (taxableNew > 700000) {
-			taxNew += (taxableNew - 700000) * 0.10;
-			taxNew += 400000 * 0.05;
-		} else if (taxableNew > 300000) {
-			taxNew += (taxableNew - 300000) * 0.05;
+		} else if (taxableNew > 400000) {
+			taxNew += (taxableNew - 400000) * 0.05;
 		}
 
-		// Rebate under Section 87A: If taxable income <= ₹7,00,000, tax is fully rebated
-		if (taxableNew <= 700000) {
+		// Section 87A Rebate & Marginal Relief:
+		// Taxable income <= ₹12,00,000 pays zero tax (salaried up to ₹12.75L gross).
+		// Marginal relief ensures tax never exceeds income above ₹12,00,000.
+		if (taxableNew <= 1200000) {
 			taxNew = 0;
+		} else {
+			taxNew = Math.min(taxNew, taxableNew - 1200000);
 		}
 		
 		// Health & Education Cess: 4%
@@ -255,7 +267,7 @@ export default function TaxCalculator() {
 						<Info className="h-4 w-4 shrink-0 mt-0.5" />
 						<div>
 							<span className="font-bold block mb-1">FY 2026-27 New Regime Highlights:</span>
-							The New Tax Regime standard deduction is set to ₹75,000. Tax rebate under 87A remains applicable up to a taxable income of ₹7,00,000. Under the New Regime, deductions under 80C, 80D, and HRA cannot be claimed.
+							The New Tax Regime includes a ₹75,000 standard deduction for salaried taxpayers and progressive slabs (0% up to ₹4L, 5% ₹4–8L, 10% ₹8–12L, 15% ₹12–16L, 20% ₹16–20L, 25% ₹20–24L, 30% above ₹24L). Under Section 87A, taxable income up to ₹12,00,000 (₹12.75L gross salary) qualifies for full tax rebate with marginal relief just above ₹12L. Under the New Regime, 80C, 80D, and HRA cannot be claimed.
 						</div>
 					</div>
 				</div>

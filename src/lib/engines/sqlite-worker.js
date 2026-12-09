@@ -1,4 +1,4 @@
-import initSqlJs from 'sql.js';
+import initSqlJs from 'sql.js/dist/sql-wasm-browser.js';
 import Papa from 'papaparse';
 import { b64 } from './common.js';
 

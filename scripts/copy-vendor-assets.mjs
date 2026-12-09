@@ -20,11 +20,16 @@ function copyAsset(srcRel, destRel, { optional = false } = {}) {
 		throw new Error(`copy-vendor-assets: missing source asset ${srcRel}`);
 	}
 	mkdirSync(path.dirname(dest), { recursive: true });
-	const srcBuf = readFileSync(src);
+	const srcStat = statSync(src);
 	let same = false;
 	if (existsSync(dest)) {
 		try {
-			same = statSync(dest).size === srcBuf.length && Buffer.compare(readFileSync(dest), srcBuf) === 0;
+			const destStat = statSync(dest);
+			if (destStat.size === srcStat.size && destStat.mtimeMs >= srcStat.mtimeMs) {
+				same = true;
+			} else if (destStat.size === srcStat.size && srcStat.size < 2 * 1024 * 1024) {
+				same = Buffer.compare(readFileSync(dest), readFileSync(src)) === 0;
+			}
 		} catch {
 			same = false;
 		}
@@ -45,6 +50,9 @@ const ASSETS = [
 	// qpdf-wasm (PDF repair, encrypt, decrypt, restrict, linearize)
 	["node_modules/@jspawn/qpdf-wasm/qpdf.js", "public/vendor/qpdf/qpdf.js", true],
 	["node_modules/@jspawn/qpdf-wasm/qpdf.wasm", "public/vendor/qpdf/qpdf.wasm", true],
+
+	// Mermaid pre-bundled browser runtime (avoids bundling 1,495 modular dist chunks during next build)
+	["node_modules/mermaid/dist/mermaid.min.js", "public/vendor/mermaid/mermaid.min.js", true],
 
 	// sql.js (SQLite WASM playground & inspector)
 	["node_modules/sql.js/dist/sql-wasm-browser.wasm", "public/vendor/sql/sql-wasm-browser.wasm", true],

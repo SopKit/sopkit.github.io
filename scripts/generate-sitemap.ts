@@ -186,11 +186,13 @@ for (const p of staticPages) {
 // this script must fail loudly rather than emit a wrong sitemap, so there
 // is deliberately no fallback here.
 const { getMonetizationDecision } = await import('../src/data/monetization');
+const { isCuratedContent } = await import('../src/data/content-curation');
 for (const tool of allTools) {
   if (!tool.route || !tool.route.startsWith('/')) continue;
   if (tool.route.includes('?')) continue;
   if (tool.route.startsWith('/search')) continue;
   if (!getMonetizationDecision({ slug: tool.id, category: tool.category }).indexable) continue;
+  if (!isCuratedContent(tool.id)) continue;
   const priority = tool.popular ? '0.90' : '0.75';
   const perToolLastmod = toolLastmod[tool.route];
   if (!perToolLastmod) {

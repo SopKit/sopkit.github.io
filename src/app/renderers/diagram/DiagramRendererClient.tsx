@@ -7,6 +7,39 @@ const ALLOWED_START =
 const FRAGMENT_RE = /^#[\w.-]+$/;
 const LOCAL_URL_RE = /url\(\s*(['"]?)#[\w.-]+\1\s*\)/gi;
 
+interface MermaidRuntime {
+	initialize: (config: Record<string, unknown>) => void;
+	render: (id: string, text: string) => Promise<{ svg: string }>;
+}
+
+let mermaidLoadPromise: Promise<MermaidRuntime> | null = null;
+
+function loadMermaidRuntime(): Promise<MermaidRuntime> {
+	const existing = (globalThis as { mermaid?: MermaidRuntime }).mermaid;
+	if (existing) return Promise.resolve(existing);
+	if (mermaidLoadPromise) return mermaidLoadPromise;
+	mermaidLoadPromise = new Promise((resolve, reject) => {
+		const script = document.createElement("script");
+		script.src = "/vendor/mermaid/mermaid.min.js";
+		script.async = true;
+		script.onload = () => {
+			const loaded = (globalThis as { mermaid?: MermaidRuntime }).mermaid;
+			if (loaded) {
+				resolve(loaded);
+			} else {
+				mermaidLoadPromise = null;
+				reject(new Error("The local Mermaid diagram engine failed to initialize."));
+			}
+		};
+		script.onerror = () => {
+			mermaidLoadPromise = null;
+			reject(new Error("Could not load the local Mermaid diagram engine."));
+		};
+		document.head.appendChild(script);
+	});
+	return mermaidLoadPromise;
+}
+
 function cleanCss(value: string): boolean {
 	const withoutFragments = value.replace(LOCAL_URL_RE, "");
 	return !/(?:url|src|(?:-webkit-)?image-set|image|cross-fade)\s*\(|@(?:import|font-face)|\/\*|\\/i.test(
@@ -47,8 +80,8 @@ export default function DiagramRendererClient() {
 					throw new Error("Remove diagram links, callbacks, and embedded images before rendering.");
 				}
 
-				const [{ default: mermaid }, { default: DOMPurify }] = await Promise.all([
-					import("mermaid"),
+				const [mermaid, { default: DOMPurify }] = await Promise.all([
+					loadMermaidRuntime(),
 					import("dompurify"),
 				]);
 

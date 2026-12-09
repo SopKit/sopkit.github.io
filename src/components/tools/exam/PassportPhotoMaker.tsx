@@ -139,6 +139,7 @@ export default function PassportPhotoMaker() {
         }
         
         const finalScale = baseScale * zoom;
+        pCtx.scale(finalScale, finalScale);
         
         pCtx.drawImage(
             image,
@@ -148,40 +149,38 @@ export default function PassportPhotoMaker() {
             image.height
         );
         
-        // Apply scaling
+        // Restore state after scaling and rotation
         pCtx.restore();
         
-        // Draw image onto canvas or generate grid sheet
+        // Draw image onto canvas or generate physical-scale print sheets (150 DPI = 5.9055 px/mm)
         if (sheetSize === "single") {
             canvas.width = dims.w;
             canvas.height = dims.h;
             ctx.drawImage(photoCanvas, 0, 0);
         } else {
-            // Generate sheet layout
-            // A4 is 210 x 297 mm, aspect ratio 1.414 (approx 1240 x 1754 px at 150 DPI)
-            // 4x6 is 4 x 6 inches, aspect ratio 1.5 (approx 600 x 900 px at 150 DPI)
-            let sheetW, sheetH, cols, rows, photoW, photoH, padding, gap;
+            const pxPerMm = 150 / 25.4;
+            const photoMmW = preset === "3.5x4.5" ? 35 : 50.8;
+            const photoMmH = preset === "3.5x4.5" ? 45 : 50.8;
+            const photoW = Math.round(photoMmW * pxPerMm);
+            const photoH = Math.round(photoMmH * pxPerMm);
+            let sheetW, sheetH, cols, rows, padding, gap;
             
             if (sheetSize === "A4-grid") {
+                // A4 210 x 297 mm at 150 DPI = 1240 x 1754 px
                 sheetW = 1240;
                 sheetH = 1754;
-                // Calculate dimensions for passport photos on A4
-                photoW = dims.w * 1.5;
-                photoH = dims.h * 1.5;
-                cols = 5;
-                rows = 7;
-                gap = 30;
+                gap = 20;
                 padding = 50;
+                cols = Math.max(1, Math.floor((sheetW - padding * 2 + gap) / (photoW + gap)));
+                rows = Math.max(1, Math.floor((sheetH - padding * 2 + gap) / (photoH + gap)));
             } else {
-                // 4x6 grid
+                // 4x6 inch landscape print (152.4 x 101.6 mm) at 150 DPI = 900 x 600 px
                 sheetW = 900;
                 sheetH = 600;
-                photoW = dims.w * 1.1;
-                photoH = dims.h * 1.1;
-                cols = 4;
-                rows = 2;
-                gap = 25;
-                padding = 40;
+                gap = 18;
+                padding = 24;
+                cols = Math.max(1, Math.floor((sheetW - padding * 2 + gap) / (photoW + gap)));
+                rows = Math.max(1, Math.floor((sheetH - padding * 2 + gap) / (photoH + gap)));
             }
             
             canvas.width = sheetW;

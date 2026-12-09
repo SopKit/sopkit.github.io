@@ -275,7 +275,7 @@ export function ImageLayerWorkspace({ incoming, remember }: ImageLayerWorkspaceP
 								: createLayerDocument(selected))
 				) as LayerProject;
 				commit(next, !append || Boolean(psds.length));
-				setActive(next.layers.at(-1)?.id ?? "");
+				setActive(next.layers[next.layers.length - 1]?.id ?? "");
 				remember?.(selected);
 			});
 		},
@@ -574,7 +574,7 @@ export function ImageLayerWorkspace({ incoming, remember }: ImageLayerWorkspaceP
 										>
 											{layerBlendModes.map((mode) => (
 												<option key={mode} value={mode}>
-													{mode.replaceAll("-", " ")}
+													{mode.replace(/-/g, " ")}
 												</option>
 											))}
 										</select>
