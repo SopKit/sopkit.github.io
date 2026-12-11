@@ -53,7 +53,7 @@ export function Header() {
 	return (
 		<header className="sticky top-0 z-40">
 			<Section variant="section" padding={0} dividers={["bottom"]}>
-				<Container size="xl" className="px-2 sm:px-4 lg:px-6">
+				<Container size="full" className="px-3 sm:px-5 lg:px-6">
 					<TopNav
 						label="Main navigation"
 						heading={
@@ -132,7 +132,7 @@ export function Header() {
 				}
 			>
 				<TopNavRenderContext value="drawer">
-					<div className="-mx-2 h-[calc(100dvh-5.5rem)]">
+					<div className="-mx-2 h-[calc(100dvh-5rem)]">
 						<SidebarExplorerTree idPrefix="mobile-sidebar" onNavigate={closeMenu} />
 					</div>
 				</TopNavRenderContext>

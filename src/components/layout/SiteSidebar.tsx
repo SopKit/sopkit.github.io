@@ -5,10 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
 	ArrowRight,
+	BookOpen,
 	ChevronDown,
 	ChevronRight,
 	Clock,
 	Compass,
+	FileText,
 	FolderKanban,
 	LayoutGrid,
 	PanelLeftClose,
@@ -40,13 +42,13 @@ interface SidebarGroup {
 const SIDEBAR_GROUPS: readonly SidebarGroup[] = [
 	{
 		id: "docs-media",
-		label: "Documents, Image & Audio",
+		label: "Documents & Media",
 		keys: ["pdf", "image", "design", "audio", "files", "social"],
 		defaultOpen: true,
 	},
 	{
 		id: "dev-data",
-		label: "Developer, Data & Text",
+		label: "Developer, Data & SEO",
 		keys: ["developer", "data", "text", "extraction", "seo", "ai-tools"],
 		defaultOpen: true,
 	},
@@ -58,7 +60,7 @@ const SIDEBAR_GROUPS: readonly SidebarGroup[] = [
 	},
 	{
 		id: "calc-utility",
-		label: "Calculators & Everyday",
+		label: "Calculators & Daily",
 		keys: ["calculators", "business", "utilities", "exam-tools", "generators", "health"],
 		defaultOpen: false,
 	},
@@ -87,16 +89,22 @@ const CATEGORY_ACCENTS: Record<string, string> = {
 	health: "var(--cat-mint)",
 };
 
-const QUICK_RAIL_ITEMS: readonly { short: string; name: string; href: string; accent: string }[] = [
-	{ short: "PDF", name: "PDF tools", href: "/pdf-tools", accent: "var(--cat-coral)" },
-	{ short: "IMG", name: "Image tools", href: "/image-tools", accent: "var(--cat-blue)" },
-	{ short: "DEV", name: "Developer tools", href: "/developer-tools", accent: "var(--cat-lavender)" },
-	{ short: "DAT", name: "Data & SQLite", href: "/data-tools", accent: "var(--cat-acid)" },
-	{ short: "TXT", name: "Text tools", href: "/text-tools", accent: "var(--cat-yellow)" },
-	{ short: "SEC", name: "Security tools", href: "/security-tools", accent: "var(--cat-cyan)" },
-	{ short: "SEO", name: "SEO tools", href: "/seo-tools", accent: "var(--cat-lavender)" },
-	{ short: "AUD", name: "Audio tools", href: "/audio-tools", accent: "var(--cat-blue)" },
+const QUICK_RAIL_ITEMS: readonly { short: string; name: string; href: string }[] = [
+	{ short: "PDF", name: "PDF tools", href: "/pdf-tools" },
+	{ short: "IMG", name: "Image tools", href: "/image-tools" },
+	{ short: "DEV", name: "Developer tools", href: "/developer-tools" },
+	{ short: "DAT", name: "Data & SQLite", href: "/data-tools" },
+	{ short: "TXT", name: "Text tools", href: "/text-tools" },
+	{ short: "SEC", name: "Security tools", href: "/security-tools" },
+	{ short: "SEO", name: "SEO tools", href: "/seo-tools" },
+	{ short: "AUD", name: "Audio tools", href: "/audio-tools" },
 ];
+
+const PRIMARY_NAV_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+	"/tools": LayoutGrid,
+	"/tool-guides": BookOpen,
+	"/blog": FileText,
+};
 
 const HUB_BY_KEY = new Map<string, HubCategory>(HUB_CATEGORIES.map((hub) => [hub.key, hub]));
 
@@ -158,12 +166,21 @@ export function SidebarExplorerTree({ onNavigate, idPrefix = "sidebar" }: Sideba
 		}
 	}, [indexedTools, loadingIndex]);
 
-	// Resolve saved favorite IDs when user has pinned tools.
 	React.useEffect(() => {
 		if (isHydrated && favorites.length > 0 && !indexedTools) {
 			void ensureIndexLoaded();
 		}
 	}, [isHydrated, favorites.length, indexedTools, ensureIndexLoaded]);
+
+	// Auto-open the category group matching the active route.
+	React.useEffect(() => {
+		const activeHub = HUB_CATEGORIES.find((hub) => isRouteActive(pathname, hub.href));
+		if (!activeHub) return;
+		const ownerGroup = SIDEBAR_GROUPS.find((g) => g.keys.includes(activeHub.key));
+		if (ownerGroup) {
+			setOpenGroups((prev) => (prev[ownerGroup.id] ? prev : { ...prev, [ownerGroup.id]: true }));
+		}
+	}, [pathname]);
 
 	const trimmedFilter = filterQuery.trim().toLowerCase();
 
@@ -222,26 +239,13 @@ export function SidebarExplorerTree({ onNavigate, idPrefix = "sidebar" }: Sideba
 
 	return (
 		<div className="flex flex-col h-full min-h-0">
-			{/* Search & Filter Controls */}
-			<div className="p-3 space-y-2 border-b border-border/70 shrink-0">
-				<button
-					type="button"
-					onClick={() => {
-						onNavigate?.();
-						openUnifiedSearch();
-					}}
-					className="flex w-full items-center justify-between gap-2 rounded-xl border border-border bg-card px-3 py-2 text-left text-xs font-medium text-muted-foreground hover:border-foreground/30 hover:text-foreground transition-colors"
-				>
-					<span className="inline-flex items-center gap-2 truncate">
-						<Search className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
-						<span className="truncate">Search {TOOL_COUNT_STRING} tools...</span>
-					</span>
-					<kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] font-semibold text-foreground shrink-0">
-						⌘K
-					</kbd>
-				</button>
-
-				<div className="relative">
+			{/* Unified Filter & Quick Global Search */}
+			<div className="px-3 py-2.5 border-b border-border/60 shrink-0">
+				<div className="relative flex items-center">
+					<Search
+						className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-muted-foreground"
+						aria-hidden="true"
+					/>
 					<input
 						id={`${idPrefix}-category-filter`}
 						type="search"
@@ -252,122 +256,144 @@ export function SidebarExplorerTree({ onNavigate, idPrefix = "sidebar" }: Sideba
 								setFilterQuery("");
 							}
 						}}
-						placeholder="Filter sidebar..."
+						placeholder={`Filter ${TOOL_COUNT_STRING} tools...`}
 						aria-label="Filter sidebar categories and tools"
-						className="w-full rounded-lg border border-border/80 bg-background px-2.5 py-1.5 pr-7 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
+						className="h-9 w-full rounded-xl border border-border/80 bg-card/80 pl-8 pr-12 text-xs text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary/50 focus:bg-background focus:outline-none focus:ring-2 focus:ring-primary/20"
 					/>
-					{filterQuery ? (
-						<button
-							type="button"
-							aria-label="Clear sidebar filter"
-							onClick={() => setFilterQuery("")}
-							className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-muted-foreground hover:text-foreground"
-						>
-							<X className="h-3.5 w-3.5" aria-hidden="true" />
-						</button>
-					) : null}
+					<div className="absolute right-1.5 flex items-center gap-1">
+						{filterQuery ? (
+							<button
+								type="button"
+								aria-label="Clear sidebar filter"
+								onClick={() => setFilterQuery("")}
+								className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+							>
+								<X className="h-3.5 w-3.5" aria-hidden="true" />
+							</button>
+						) : (
+							<button
+								type="button"
+								onClick={() => {
+									onNavigate?.();
+									openUnifiedSearch();
+								}}
+								aria-label="Open full command search"
+								title="Open full search (Ctrl+K)"
+								className="rounded-md border border-border bg-muted/80 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground hover:border-foreground/30 hover:text-foreground transition-colors"
+							>
+								⌘K
+							</button>
+						)}
+					</div>
 				</div>
 			</div>
 
-			{/* Scrollable Organized Directory */}
+			{/* Scrollable Navigation Directory */}
 			<nav
 				aria-label="Organized tool categories"
-				className="flex-1 overflow-y-auto px-2.5 py-3 space-y-4"
+				className="flex-1 overflow-y-auto px-2.5 py-3 space-y-4 [scrollbar-width:thin]"
 			>
-				{/* Quick Tool Search Matches when filtering */}
+				{/* Instant Matching Tools */}
 				{trimmedFilter.length >= 2 && (
 					<div className="space-y-1.5">
-						<div className="px-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-							Matching Tools ({matchingTools.length})
+						<div className="px-2 text-xs font-semibold text-muted-foreground">
+							Matching tools ({matchingTools.length})
 						</div>
 						{loadingIndex && !indexedTools ? (
-							<div className="px-2 py-1 text-xs text-muted-foreground">Searching index...</div>
+							<div className="px-2.5 py-1.5 text-xs text-muted-foreground">Searching...</div>
 						) : matchingTools.length > 0 ? (
 							<ul className="space-y-0.5">
-								{matchingTools.map((tool) => (
-									<li key={tool.id}>
-										<Link
-											href={pageHref(tool.route)}
-											onClick={onNavigate}
-											className={cn(
-												"flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors",
-												isRouteActive(pathname, tool.route)
-													? "bg-primary/10 text-primary font-semibold"
-													: "text-foreground/90 hover:bg-muted",
-											)}
-										>
-											<span className="truncate">{tool.name}</span>
-											<ArrowRight className="h-3 w-3 shrink-0 opacity-50" aria-hidden="true" />
-										</Link>
-									</li>
-								))}
+								{matchingTools.map((tool) => {
+									const active = isRouteActive(pathname, tool.route);
+									return (
+										<li key={tool.id}>
+											<Link
+												href={pageHref(tool.route)}
+												onClick={onNavigate}
+												aria-current={active ? "page" : undefined}
+												className={cn(
+													"flex items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-xs font-medium transition-colors",
+													active
+														? "bg-primary/10 text-primary font-semibold"
+														: "text-foreground/90 hover:bg-muted/80",
+												)}
+											>
+												<span className="truncate">{tool.name}</span>
+												<ArrowRight className="h-3 w-3 shrink-0 opacity-45" aria-hidden="true" />
+											</Link>
+										</li>
+									);
+								})}
 							</ul>
 						) : (
-							<div className="px-2 py-1 text-xs text-muted-foreground">No direct tool match.</div>
+							<div className="px-2.5 py-1 text-xs text-muted-foreground">
+								No direct match — press ⌘K for full search.
+							</div>
 						)}
 					</div>
 				)}
 
-				{/* Primary Workspace Links */}
+				{/* Primary Destinations */}
 				{!trimmedFilter && (
-					<div className="space-y-1">
-						<div className="px-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-							Browse
-						</div>
-						<ul className="space-y-0.5">
-							<li>
-								<Link
-									href={pageHref("/")}
-									onClick={onNavigate}
-									className={cn(
-										"flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors",
-										pathname === "/"
-											? "bg-primary/10 text-primary"
-											: "text-foreground hover:bg-muted",
-									)}
-								>
-									<Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-									<span>Home & Discovery</span>
-								</Link>
-							</li>
-							{PRIMARY_NAV.map((item) => (
+					<ul className="space-y-0.5">
+						<li>
+							<Link
+								href={pageHref("/")}
+								onClick={onNavigate}
+								aria-current={pathname === "/" ? "page" : undefined}
+								className={cn(
+									"flex items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-[13px] font-medium transition-colors",
+									pathname === "/"
+										? "bg-primary/10 text-primary font-semibold"
+										: "text-foreground/90 hover:bg-muted/80",
+								)}
+							>
+								<Compass className="h-4 w-4 shrink-0 opacity-80" aria-hidden="true" />
+								<span>Home</span>
+							</Link>
+						</li>
+						{PRIMARY_NAV.filter((item) => item.href !== "/about").map((item) => {
+							const Icon = PRIMARY_NAV_ICONS[item.href] || LayoutGrid;
+							const active = isRouteActive(pathname, item.href);
+							return (
 								<li key={item.href}>
 									<Link
 										href={pageHref(item.href)}
 										onClick={onNavigate}
+										aria-current={active ? "page" : undefined}
 										className={cn(
-											"flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors",
-											isRouteActive(pathname, item.href)
+											"flex items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-[13px] font-medium transition-colors",
+											active
 												? "bg-primary/10 text-primary font-semibold"
-												: "text-foreground/90 hover:bg-muted",
+												: "text-foreground/90 hover:bg-muted/80",
 										)}
 									>
-										<LayoutGrid className="h-3.5 w-3.5 shrink-0 opacity-75" aria-hidden="true" />
+										<Icon className="h-4 w-4 shrink-0 opacity-80" aria-hidden="true" />
 										<span>{item.label}</span>
 									</Link>
 								</li>
-							))}
-						</ul>
-					</div>
+							);
+						})}
+					</ul>
 				)}
 
 				{/* My Toolbox: Favorites & Recent */}
 				{!trimmedFilter && isHydrated && (favoriteTools.length > 0 || recents.length > 0) && (
-					<div className="space-y-1.5">
+					<div className="space-y-1.5 pt-1 border-t border-border/50">
 						<button
 							type="button"
 							onClick={() => setToolboxOpen((v) => !v)}
 							aria-expanded={toolboxOpen}
-							className="flex w-full items-center justify-between px-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground"
+							className="flex w-full items-center justify-between px-2 py-1 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
 						>
 							<span className="inline-flex items-center gap-1.5">
-								<FolderKanban className="h-3 w-3 text-primary" aria-hidden="true" />
+								<FolderKanban className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
 								<span>My Toolbox</span>
 							</span>
 							{toolboxOpen ? (
-								<ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+								<ChevronDown className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
 							) : (
-								<ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+								<ChevronRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
 							)}
 						</button>
 
@@ -375,7 +401,7 @@ export function SidebarExplorerTree({ onNavigate, idPrefix = "sidebar" }: Sideba
 							<div className="space-y-2">
 								{favoriteTools.length > 0 && (
 									<div className="space-y-0.5">
-										<div className="flex items-center gap-1 px-2.5 text-[11px] font-medium text-muted-foreground">
+										<div className="flex items-center gap-1.5 px-2.5 text-[11px] font-medium text-muted-foreground/90">
 											<Star className="h-3 w-3 text-amber-500" aria-hidden="true" />
 											<span>Starred ({favorites.length})</span>
 										</div>
@@ -389,7 +415,7 @@ export function SidebarExplorerTree({ onNavigate, idPrefix = "sidebar" }: Sideba
 															"block truncate rounded-lg px-2.5 py-1 text-xs transition-colors",
 															isRouteActive(pathname, tool.route)
 																? "bg-primary/10 text-primary font-semibold"
-																: "text-foreground/85 hover:bg-muted",
+																: "text-foreground/85 hover:bg-muted/75",
 														)}
 													>
 														{tool.name}
@@ -402,7 +428,7 @@ export function SidebarExplorerTree({ onNavigate, idPrefix = "sidebar" }: Sideba
 
 								{recents.length > 0 && (
 									<div className="space-y-0.5">
-										<div className="flex items-center gap-1 px-2.5 text-[11px] font-medium text-muted-foreground">
+										<div className="flex items-center gap-1.5 px-2.5 text-[11px] font-medium text-muted-foreground/90">
 											<Clock className="h-3 w-3" aria-hidden="true" />
 											<span>Recent</span>
 										</div>
@@ -416,7 +442,7 @@ export function SidebarExplorerTree({ onNavigate, idPrefix = "sidebar" }: Sideba
 															"block truncate rounded-lg px-2.5 py-1 text-xs transition-colors",
 															isRouteActive(pathname, item.route)
 																? "bg-primary/10 text-primary font-semibold"
-																: "text-foreground/85 hover:bg-muted",
+																: "text-foreground/85 hover:bg-muted/75",
 														)}
 													>
 														{item.name}
@@ -431,148 +457,150 @@ export function SidebarExplorerTree({ onNavigate, idPrefix = "sidebar" }: Sideba
 					</div>
 				)}
 
-				{/* Grouped Category Accordion Tree */}
-				{SIDEBAR_GROUPS.map((group) => {
-					const hubs = group.keys
-						.map((k) => HUB_BY_KEY.get(k))
-						.filter((hub): hub is HubCategory => Boolean(hub))
-						.filter((hub) => {
-							if (!trimmedFilter) return true;
-							return (
-								hub.name.toLowerCase().includes(trimmedFilter) ||
-								hub.blurb.toLowerCase().includes(trimmedFilter) ||
-								hub.key.toLowerCase().includes(trimmedFilter)
-							);
-						});
+				{/* Organized Category Groups */}
+				<div className="space-y-3 pt-1 border-t border-border/50">
+					{SIDEBAR_GROUPS.map((group) => {
+						const hubs = group.keys
+							.map((k) => HUB_BY_KEY.get(k))
+							.filter((hub): hub is HubCategory => Boolean(hub))
+							.filter((hub) => {
+								if (!trimmedFilter) return true;
+								return (
+									hub.name.toLowerCase().includes(trimmedFilter) ||
+									hub.blurb.toLowerCase().includes(trimmedFilter) ||
+									hub.key.toLowerCase().includes(trimmedFilter)
+								);
+							});
 
-					if (hubs.length === 0) return null;
-					const isOpen = trimmedFilter.length > 0 || Boolean(openGroups[group.id]);
+						if (hubs.length === 0) return null;
+						const isOpen = trimmedFilter.length > 0 || Boolean(openGroups[group.id]);
 
-					return (
-						<div key={group.id} className="space-y-1">
-							<button
-								type="button"
-								onClick={() => toggleGroup(group.id)}
-								aria-expanded={isOpen}
-								className="flex w-full items-center justify-between px-2 py-0.5 text-left text-[11px] font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors"
-							>
-								<span>{group.label}</span>
-								{isOpen ? (
-									<ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-								) : (
-									<ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-								)}
-							</button>
+						return (
+							<div key={group.id} className="space-y-1">
+								<button
+									type="button"
+									onClick={() => toggleGroup(group.id)}
+									aria-expanded={isOpen}
+									className="flex w-full items-center justify-between px-2 py-1 text-left text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
+								>
+									<span>{group.label}</span>
+									{isOpen ? (
+										<ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden="true" />
+									) : (
+										<ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden="true" />
+									)}
+								</button>
 
-							{isOpen && (
-								<ul className="space-y-0.5">
-									{hubs.map((hub) => {
-										const count = CATEGORY_TOOL_COUNTS[hub.key] ?? 0;
-										const active = isRouteActive(pathname, hub.href);
-										const isExpanded = expandedCategory === hub.key;
-										const previewTools = (toolsByCategory.get(hub.key) || []).slice(0, 6);
+								{isOpen && (
+									<ul className="space-y-0.5">
+										{hubs.map((hub) => {
+											const count = CATEGORY_TOOL_COUNTS[hub.key] ?? 0;
+											const active = isRouteActive(pathname, hub.href);
+											const isExpanded = expandedCategory === hub.key;
+											const previewTools = (toolsByCategory.get(hub.key) || []).slice(0, 6);
 
-										return (
-											<li key={hub.key} className="space-y-0.5">
-												<div
-													className={cn(
-														"flex items-center gap-1 rounded-lg px-2 py-1.5 transition-colors",
-														active
-															? "bg-primary/10 text-primary"
-															: "text-foreground/90 hover:bg-muted",
-													)}
-												>
-													<button
-														type="button"
-														onClick={() => toggleCategoryExpand(hub.key)}
-														aria-expanded={isExpanded}
-														aria-label={isExpanded ? `Collapse ${hub.name} preview` : `Expand ${hub.name} tools`}
-														className="rounded p-0.5 text-muted-foreground hover:text-foreground shrink-0"
-													>
-														{isExpanded ? (
-															<ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-														) : (
-															<ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+											return (
+												<li key={hub.key} className="space-y-0.5">
+													<div
+														className={cn(
+															"group flex items-center gap-1 rounded-xl px-1.5 py-1.5 transition-colors",
+															active
+																? "bg-primary/10 text-primary font-semibold"
+																: "text-foreground/90 hover:bg-muted/80",
 														)}
-													</button>
-
-													<Link
-														href={pageHref(hub.href)}
-														onClick={onNavigate}
-														aria-current={active ? "page" : undefined}
-														className="flex min-w-0 flex-1 items-center justify-between gap-2 text-xs font-medium"
 													>
-														<span className="flex min-w-0 items-center gap-2">
-															<span
-																aria-hidden="true"
-																className="h-2.5 w-2.5 shrink-0 rounded-full border border-foreground/20"
-																style={{ backgroundColor: CATEGORY_ACCENTS[hub.key] || "var(--cat-yellow)" }}
-															/>
-															<span className="truncate">{hub.name}</span>
-														</span>
-														{count > 0 && (
-															<span className="shrink-0 rounded-full bg-muted px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground">
-																{count}
+														<Link
+															href={pageHref(hub.href)}
+															onClick={onNavigate}
+															aria-current={active ? "page" : undefined}
+															className="flex min-w-0 flex-1 items-center justify-between gap-2 px-1 text-[13px] leading-snug"
+														>
+															<span className="flex min-w-0 items-center gap-2.5">
+																<span
+																	aria-hidden="true"
+																	className="h-2.5 w-2.5 shrink-0 rounded-full border border-foreground/15"
+																	style={{ backgroundColor: CATEGORY_ACCENTS[hub.key] || "var(--cat-yellow)" }}
+																/>
+																<span className="truncate">{hub.name}</span>
 															</span>
-														)}
-													</Link>
-												</div>
+															{count > 0 && (
+																<span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground/80">
+																	{count}
+																</span>
+															)}
+														</Link>
 
-												{isExpanded && (
-													<div className="ml-5 border-l border-border pl-2.5 py-1 space-y-0.5">
-														{loadingIndex && !indexedTools ? (
-															<div className="text-[11px] text-muted-foreground py-0.5">
-																Loading tools...
-															</div>
-														) : previewTools.length > 0 ? (
-															<>
-																{previewTools.map((tool) => (
+														<button
+															type="button"
+															onClick={() => toggleCategoryExpand(hub.key)}
+															aria-expanded={isExpanded}
+															aria-label={isExpanded ? `Collapse ${hub.name} preview` : `Expand ${hub.name} tools`}
+															className="rounded-lg p-1 text-muted-foreground/75 hover:bg-background/80 hover:text-foreground shrink-0 transition-colors"
+														>
+															{isExpanded ? (
+																<ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+															) : (
+																<ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+															)}
+														</button>
+													</div>
+
+													{isExpanded && (
+														<div className="ml-4 border-l border-border/70 pl-2.5 py-1 space-y-0.5">
+															{loadingIndex && !indexedTools ? (
+																<div className="px-2 py-1 text-[11px] text-muted-foreground">
+																	Loading tools...
+																</div>
+															) : previewTools.length > 0 ? (
+																<>
+																	{previewTools.map((tool) => (
+																		<Link
+																			key={tool.id}
+																			href={pageHref(tool.route)}
+																			onClick={onNavigate}
+																			className={cn(
+																				"block truncate rounded-lg px-2 py-1 text-xs transition-colors",
+																				isRouteActive(pathname, tool.route)
+																					? "bg-primary/10 text-primary font-semibold"
+																					: "text-muted-foreground hover:bg-muted/75 hover:text-foreground",
+																			)}
+																		>
+																			{tool.name}
+																		</Link>
+																	))}
 																	<Link
-																		key={tool.id}
-																		href={pageHref(tool.route)}
+																		href={pageHref(hub.href)}
 																		onClick={onNavigate}
-																		className={cn(
-																			"block truncate rounded-md px-2 py-1 text-[11px] transition-colors",
-																			isRouteActive(pathname, tool.route)
-																				? "bg-primary/10 text-primary font-semibold"
-																				: "text-muted-foreground hover:bg-muted hover:text-foreground",
-																		)}
+																		className="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold text-primary hover:underline"
 																	>
-																		{tool.name}
+																		<span>View all {count}</span>
+																		<ArrowRight className="h-3 w-3" aria-hidden="true" />
 																	</Link>
-																))}
+																</>
+															) : (
 																<Link
 																	href={pageHref(hub.href)}
 																	onClick={onNavigate}
-																	className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-primary hover:underline"
+																	className="block px-2 py-1 text-xs font-medium text-primary hover:underline"
 																>
-																	<span>View all {count}</span>
-																	<ArrowRight className="h-3 w-3" aria-hidden="true" />
+																	Open {hub.name}
 																</Link>
-															</>
-														) : (
-															<Link
-																href={pageHref(hub.href)}
-																onClick={onNavigate}
-																className="block px-2 py-1 text-[11px] font-medium text-primary hover:underline"
-															>
-																Open {hub.name}
-															</Link>
-														)}
-													</div>
-												)}
-											</li>
-										);
-									})}
-								</ul>
-							)}
-						</div>
-					);
-				})}
+															)}
+														</div>
+													)}
+												</li>
+											);
+										})}
+									</ul>
+								)}
+							</div>
+						);
+					})}
+				</div>
 			</nav>
 
-			{/* Highlighted Exclusive Sponsor Card */}
-			<div className="p-3 border-t border-border/70 bg-background/80 shrink-0">
+			{/* Sidebar Footer: Join CampusLoop Button Only */}
+			<div className="p-3 border-t border-border/60 bg-background/80 shrink-0">
 				<CampusLoopSponsorCard variant="sidebar" />
 			</div>
 		</div>
@@ -615,7 +643,7 @@ export function SiteSidebar() {
 		return (
 			<aside
 				aria-label="Collapsed toolkit navigation rail"
-				className="hidden lg:flex lg:flex-col items-center justify-between shrink-0 sticky top-16 h-[calc(100dvh-4rem)] w-14 border-r border-border bg-background/95 py-3 z-20"
+				className="hidden lg:flex lg:flex-col items-center justify-between shrink-0 sticky top-16 h-[calc(100dvh-4rem)] w-14 border-r border-border/70 bg-background/95 py-3 z-20"
 			>
 				<div className="flex flex-col items-center gap-2">
 					<button
@@ -652,7 +680,7 @@ export function SiteSidebar() {
 						<LayoutGrid className="h-4 w-4" aria-hidden="true" />
 					</Link>
 
-					<div className="my-1 h-px w-7 bg-border" />
+					<div className="my-1 h-px w-7 bg-border/80" />
 
 					{QUICK_RAIL_ITEMS.map((item) => {
 						const active = isRouteActive(pathname, item.href);
@@ -685,18 +713,18 @@ export function SiteSidebar() {
 	return (
 		<aside
 			aria-label="Toolkit navigation sidebar"
-			className="hidden lg:flex lg:flex-col shrink-0 sticky top-16 h-[calc(100dvh-4rem)] w-64 xl:w-72 border-r border-border bg-background/95 z-20"
+			className="hidden lg:flex lg:flex-col shrink-0 sticky top-16 h-[calc(100dvh-4rem)] w-64 xl:w-[272px] border-r border-border/70 bg-background/95 z-20"
 		>
-			<div className="flex items-center justify-between px-3 py-2.5 border-b border-border/70 shrink-0">
-				<span className="text-xs font-extrabold uppercase tracking-wider text-foreground">
-					Toolkit Explorer
+			<div className="flex items-center justify-between px-3.5 py-2.5 border-b border-border/60 shrink-0">
+				<span className="text-xs font-bold tracking-wide text-muted-foreground uppercase">
+					Toolkit
 				</span>
 				<button
 					type="button"
 					onClick={toggleCollapse}
 					aria-label="Collapse sidebar navigation"
 					title="Collapse sidebar"
-					className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+					className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
 				>
 					<PanelLeftClose className="h-4 w-4" aria-hidden="true" />
 				</button>

@@ -98,50 +98,32 @@ export function CampusLoopSponsorCard({
 	}
 
 	return (
-		<aside
-			aria-label={`Sponsored by ${name}`}
+		<a
+			href={url}
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label={`Join ${name}`}
 			className={cn(
-				"rounded-xl border-2 border-primary/35 bg-primary/[0.06] p-3 space-y-2.5",
+				"group flex w-full items-center justify-between gap-2.5 rounded-xl bg-primary px-3.5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
 				className,
 			)}
 		>
-			<div className="flex items-center gap-2.5">
+			<span className="flex min-w-0 items-center gap-2.5">
 				<img
 					src={logo}
-					alt={name}
-					width={34}
-					height={34}
-					className="h-8.5 w-8.5 rounded-lg border border-border object-cover shrink-0 bg-background"
+					alt=""
+					width={22}
+					height={22}
+					className="h-5.5 w-5.5 rounded-md bg-background object-cover shrink-0"
 					loading="lazy"
 					decoding="async"
 				/>
-				<div className="min-w-0">
-					<div className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-primary">
-						<Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
-						Official Sponsor
-					</div>
-					<div className="text-sm font-extrabold text-foreground truncate leading-tight">
-						{name}
-					</div>
-				</div>
-			</div>
-
-			<p className="text-xs font-semibold text-foreground leading-snug">
-				{tagline}
-			</p>
-			<p className="text-xs text-muted-foreground leading-relaxed">
-				{pitch}
-			</p>
-
-			<a
-				href={url}
-				target="_blank"
-				rel="noopener noreferrer"
-				className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-bold text-primary-foreground hover:opacity-90 transition-opacity"
-			>
-				<span>{cta}</span>
-				<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-			</a>
-		</aside>
+				<span className="truncate">Join {name}</span>
+			</span>
+			<ArrowUpRight
+				className="h-4 w-4 shrink-0 opacity-85 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+				aria-hidden="true"
+			/>
+		</a>
 	);
 }
