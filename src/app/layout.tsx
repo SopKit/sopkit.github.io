@@ -3,7 +3,7 @@ import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { SITE_URL, TOOL_COUNT_STRING, GITHUB_REPO_URL, ADSENSE_CLIENT_ID } from "@/constants/config";
 import "./globals.css";
-import { Figtree } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 // NOTE: Do NOT use next/dynamic inside this Server Component.
 // In Next 16, next/dynamic within an RSC throws an uncaught
@@ -20,6 +20,7 @@ import { ClientStackAuthProvider } from "@/components/shared/ClientStackAuthProv
 
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { SiteSidebar } from "@/components/layout/SiteSidebar";
 import ConsentBanner from "@/components/privacy/ConsentBanner";
 import ConsentAwareThirdPartyScripts from "@/components/privacy/ConsentAwareThirdPartyScripts";
 import { SearchModalHost } from "@/components/shared/SearchModalHost";
@@ -158,9 +159,9 @@ export const metadata: Metadata = {
 	},
 };
 
-const figtree = Figtree({
-	subsets: ["latin"],
-	weight: ["400", "500", "600", "700"],
+const figtree = localFont({
+	src: "./fonts/figtree-latin.woff2",
+	weight: "400 700",
 	display: "swap",
 	variable: "--font-figtree",
 });
@@ -258,10 +259,15 @@ gtag("consent", "default", {
 				<ClientStackAuthProvider>
 					<ThemeProvider>
 						<Header />
-						<main id="main-content">
-							{children}
-						</main>
-						<Footer />
+						<div className="lg:flex lg:items-start min-h-[calc(100dvh-4rem)]">
+							<SiteSidebar />
+							<div className="min-w-0 flex-1 flex flex-col">
+								<main id="main-content">
+									{children}
+								</main>
+								<Footer />
+							</div>
+						</div>
 						<Toaster />
 						<SearchModalHost />
 						<OfflineIndicator />

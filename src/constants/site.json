@@ -8,9 +8,13 @@
   "ownerName": "SopKit",
   "githubOrgUrl": "https://github.com/SopKit",
   "githubRepoUrl": "https://github.com/SopKit/sopkit.github.io",
-  "supportLinks": {
-    "razorpay": "https://razorpay.me/@iamsh",
-    "paypal": "https://www.paypal.com/paypalme/sh20raj"
+  "sponsor": {
+    "name": "CampusLoop",
+    "tagline": "Your campus. Only your campus.",
+    "pitch": "Verified college confessions, polls, study notes, events & clubs exclusively from your own college.",
+    "cta": "Join CampusLoop Free",
+    "url": "https://campusloop.space/",
+    "logo": "/sponsors/campusloop-logo.png"
   },
   "social": {
     "x": "https://x.com/sopkit"

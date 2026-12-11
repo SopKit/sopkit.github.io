@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { getMonetizationDecision } from "@/data/monetization";
 import { ArrowRight, Sparkles } from "lucide-react";
-import { SHOW_SCRIPTLY_ADS, ADSENSE_SLOT_IDS, isValidAdSenseSlotId } from "@/constants/config";
+import { SHOW_SCRIPTLY_ADS, ADSENSE_SLOT_IDS, SPONSOR_CONFIG, isValidAdSenseSlotId } from "@/constants/config";
 import AdSlot from "./AdSlot";
 
 interface AdPlacementProps {
@@ -13,68 +13,16 @@ interface AdPlacementProps {
   category?: string;
 }
 
-const SCRIPTLY_PRODUCTS = [
-  {
-    title: "AURA | Premium Editorial Portfolio Theme",
-    tagline: "Close $10k+ client contracts with a cinematic portfolio.",
-    copy: "Ditch the rigid, boring template. Aura features hypnotic GSAP infinite scrolling, buttery parallax depth, and ultra-sleek dark mode. Built for elite creative photographers and designers who want to command premium rates.",
-    imageUrl: "https://github.com/30tools/scriptly-assets/releases/download/dwq/Screen.Recording.2026-06-22.at.11.26.34.AM.gif",
-    link: "https://scriptly.store/products/aura-premium-editorial-fashion-portfolio-html-theme",
-    cta: "Download Aura & Launch in 5 Mins",
-    badge: "Cinema GSAP",
-    price: "$26.10"
-  },
-  {
-    title: "LUMIÈRE | Elite Digital Agency HTML Theme",
-    tagline: "Get the visual prestige of a world-class digital agency.",
-    copy: "Perception is everything. If your site looks cheap, you get paid cheap. Lumière delivers Awwwards-winning text reveals, immersive GSAP animations, and zero-bloat code. Start closing high-ticket agency contracts today.",
-    imageUrl: "https://github.com/30tools/scriptly-assets/releases/download/dwq/lumiere-theme-scriptly.surge.sh.gif",
-    link: "https://scriptly.store/products/lumiere-elite-digital-agency-html-theme",
-    cta: "Elevate Your Agency Website Now",
-    badge: "Awwwards Style",
-    price: "$39.00"
-  },
-  {
-    title: "KRAFT | Immersive 3D Paper Portfolio Theme",
-    tagline: "Interactive 3D sketch paper corridor portfolio.",
-    copy: "Stop sending flat PDFs. Kraft is a premium, game-like 3D portfolio corridor built with React Three Fiber. Users walk through paper sketch rooms showcasing your projects, CRT monitor displays, and message-in-a-bottle contact form.",
-    imageUrl: "https://github.com/30tools/scriptly-assets/releases/download/dwq/portfolio.gif",
-    link: "https://scriptly.store/products/kraft-premium-3d-hand-drawn-portfolio-theme",
-    cta: "Get the 3D Sketch Portfolio Template",
-    badge: "R3F + WebGL",
-    price: "$29.00"
-  },
-  {
-    title: "SmileFlow | Premium Next.js 16 Dental Practice Theme",
-    tagline: "The ultimate dental clinic growth template.",
-    copy: "Fully custom built for high-end clinics. Includes an interactive smile cost calculator, before-after slider comparisons, beautiful clinical bento service grid, and automated Dentist schema markup for Local SEO.",
-    imageUrl: "https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/mg9cudxnyl4k7b67o5a3.gif",
-    link: "https://scriptly.store/products/smileflow-premium-next-js-16-dental-practice-template",
-    cta: "Launch SmileFlow Practice Site",
-    badge: "Next.js 16 + Tailwind v4",
-    price: "$50.40"
-  },
-  {
-    title: "Aero UI | Next.js 15 & Tailwind v4 Boilerplate",
-    tagline: "Stunning modern glassmorphism UI template.",
-    copy: "A state-of-the-art landing page utilizing Tailwind CSS v4's lightning-fast native compilation. Loaded with premium typography, pre-built pricing tiers, user-proof widgets, and dark mode compatibility.",
-    imageUrl: "https://cdn.jsdelivr.net/gh/30tools/scriptly-assets@main/ezgif-8ffc075a5e9e8ef3.gif",
-    link: "https://scriptly.store/products/aero-ui-premium-next-js-15-tailwind-v4-landing-page-template",
-    cta: "Boost Your SaaS Landing Page",
-    badge: "Tailwind v4 Boiler",
-    price: "$23.75"
-  },
-  {
-    title: "Panda Scroll Travel Animation Portfolio",
-    tagline: "Turn portfolio scrolling into a cinematic journey.",
-    copy: "Storytelling travel portfolio template that pulls visitors into your work. Custom scroll-driven layout, micro-interactions, and fully responsive screen handling that makes recruiters hire you instantly.",
-    imageUrl: "https://github.com/30tools/coders/releases/download/few/ezgif-2ee9d1440f71911b.gif",
-    link: "https://scriptly.store/products/panda-scroll-travel-animation-portfolio",
-    cta: "Get the Travel Portfolio Now",
-    badge: "Animation Heavy",
-    price: "$40.00"
-  }
-];
+const SPONSOR_PRODUCT = {
+  title: `${SPONSOR_CONFIG.name} — ${SPONSOR_CONFIG.tagline}`,
+  tagline: "Built for verified college students across campuses.",
+  copy: SPONSOR_CONFIG.pitch,
+  imageUrl: SPONSOR_CONFIG.logo,
+  link: SPONSOR_CONFIG.url,
+  cta: SPONSOR_CONFIG.cta,
+  badge: "Official Sponsor",
+  price: "Free Student Access",
+};
 
 export default function AdPlacement({
   placement,
@@ -99,14 +47,8 @@ export default function AdPlacement({
     window.addEventListener("sopkit-consent-updated", readConsent);
 
     if (SHOW_SCRIPTLY_ADS) {
-      const rand = Math.random();
-      if (rand < 0.80) {
-        setAdDecision("ad");
-        const productIndex = Math.floor(Math.random() * SCRIPTLY_PRODUCTS.length);
-        setSelectedProduct(SCRIPTLY_PRODUCTS[productIndex]);
-      } else {
-        setAdDecision("empty");
-      }
+      setAdDecision("ad");
+      setSelectedProduct(SPONSOR_PRODUCT);
     }
 
     return () => window.removeEventListener("sopkit-consent-updated", readConsent);

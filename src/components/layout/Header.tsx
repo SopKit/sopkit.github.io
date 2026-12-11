@@ -15,11 +15,11 @@ import { MobileNav } from "@astryxdesign/core/MobileNav";
 import { Button } from "@astryxdesign/core/Button";
 import { Section } from "@astryxdesign/core/Section";
 import { Grid } from "@astryxdesign/core/Grid";
-import { HStack, VStack } from "@astryxdesign/core/Stack";
-import { Divider } from "@astryxdesign/core/Divider";
+import { HStack } from "@astryxdesign/core/Stack";
 import { Text } from "@astryxdesign/core/Text";
 import { Container } from "@/components/layout/Container";
 import { SearchButton, ThemeSwitch } from "@/components/layout/SiteActions";
+import { SidebarExplorerTree } from "@/components/layout/SiteSidebar";
 import { HUB_CATEGORIES, PRIMARY_NAV } from "@/components/layout/site-nav";
 import { SITE_NAME, TOOL_COUNT_STRING } from "@/constants/config";
 import { STATIC_ROUTES } from "@/constants/routes";
@@ -100,7 +100,7 @@ export function Header() {
 									<SearchButton variant="ghost" isIconOnly />
 								</div>
 								<ThemeSwitch />
-								<div className="md:hidden">
+								<div className="lg:hidden">
 									<Button
 										label="Open menu"
 										tooltip="Menu"
@@ -132,34 +132,9 @@ export function Header() {
 				}
 			>
 				<TopNavRenderContext value="drawer">
-					<VStack gap={4}>
-						<VStack gap={0.5}>
-							{PRIMARY_NAV.map((item) => (
-								<TopNavItem
-									key={item.href}
-									label={item.label}
-									href={pageHref(item.href)}
-									isSelected={isActive(pathname, item.href)}
-									onClick={closeMenu}
-								/>
-							))}
-						</VStack>
-						<Divider />
-						<VStack gap={0.5}>
-							<Text type="supporting" color="secondary">
-								Categories
-							</Text>
-							{HUB_CATEGORIES.map((category) => (
-								<TopNavItem
-									key={category.key}
-									label={category.name}
-									href={pageHref(category.href)}
-									isSelected={isActive(pathname, category.href)}
-									onClick={closeMenu}
-								/>
-							))}
-						</VStack>
-					</VStack>
+					<div className="-mx-2 h-[calc(100dvh-5.5rem)]">
+						<SidebarExplorerTree idPrefix="mobile-sidebar" onNavigate={closeMenu} />
+					</div>
 				</TopNavRenderContext>
 			</MobileNav>
 		</header>

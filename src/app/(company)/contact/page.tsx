@@ -1,8 +1,9 @@
 import { SITE_URL } from "@/constants/config";
 import { pageHref } from "@/seo/canonical";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
-import { ArrowUpRight, Heart } from "lucide-react";
-import { SITE_CONFIG, SUPPORT_LINKS } from "@/constants/config";
+import { ArrowUpRight } from "lucide-react";
+import { SITE_CONFIG } from "@/constants/config";
+import { CampusLoopSponsorCard } from "@/components/shared/CampusLoopSponsorCard";
 
 export const metadata = {
 	title: "Contact SopKit — Support & Feedback",
@@ -106,33 +107,7 @@ export default async function ToolPage() {
 						</div>
 					</div>
 
-					<section className="p-6 rounded-2xl bg-card border border-border space-y-3">
-						<div className="flex items-center gap-2">
-							<Heart className="h-5 w-5 text-rose-500" />
-							<h2 className="text-xl font-bold">Support SopKit</h2>
-						</div>
-						<p className="text-sm text-muted-foreground">
-							SopKit is free to use without paywalls or signups. If these browser tools save you time, you can support ongoing development directly:
-						</p>
-						<div className="flex flex-wrap gap-3 pt-1">
-							<a
-								href={SUPPORT_LINKS.razorpay}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border bg-background hover:bg-muted font-semibold text-sm transition-colors"
-							>
-								Razorpay <ArrowUpRight className="h-4 w-4" />
-							</a>
-							<a
-								href={SUPPORT_LINKS.paypal}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border bg-background hover:bg-muted font-semibold text-sm transition-colors"
-							>
-								PayPal <ArrowUpRight className="h-4 w-4" />
-							</a>
-						</div>
-					</section>
+					<CampusLoopSponsorCard variant="banner" />
 
 					<section className="space-y-4">
 						<h2 className="text-2xl font-bold">What to send where</h2>

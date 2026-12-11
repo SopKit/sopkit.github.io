@@ -85,17 +85,39 @@ export function Footer() {
 								<Link href={SITE_CONFIG.githubRepoUrl} type="supporting" color="secondary" isStandalone isExternalLink>
 									Source code on GitHub
 								</Link>
-								<HStack gap={3} wrap="wrap" vAlign="center">
-									<Text type="supporting" color="secondary">
-										Support:
-									</Text>
-									<Link href={SITE_CONFIG.supportLinks.razorpay} type="supporting" color="secondary" isStandalone isExternalLink>
-										Razorpay
+								<div className="mt-1 rounded-xl border border-border bg-card p-3 space-y-2">
+									<div className="flex items-center gap-2.5">
+										<img
+											src={SITE_CONFIG.sponsor.logo}
+											alt={SITE_CONFIG.sponsor.name}
+											width={32}
+											height={32}
+											className="h-8 w-8 rounded-lg border border-border object-cover shrink-0"
+											loading="lazy"
+											decoding="async"
+										/>
+										<div className="min-w-0">
+											<div className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+												Official Sponsor
+											</div>
+											<div className="text-sm font-bold text-foreground truncate">
+												{SITE_CONFIG.sponsor.name}
+											</div>
+										</div>
+									</div>
+									<p className="text-xs text-muted-foreground leading-relaxed">
+										{SITE_CONFIG.sponsor.tagline} {SITE_CONFIG.sponsor.pitch}
+									</p>
+									<Link
+										href={SITE_CONFIG.sponsor.url}
+										type="supporting"
+										color="primary"
+										isStandalone
+										isExternalLink
+									>
+										{SITE_CONFIG.sponsor.cta}
 									</Link>
-									<Link href={SITE_CONFIG.supportLinks.paypal} type="supporting" color="secondary" isStandalone isExternalLink>
-										PayPal
-									</Link>
-								</HStack>
+								</div>
 							</VStack>
 							<LinkColumn title="Categories" links={CATEGORY_LINKS} />
 							<LinkColumn title="Resources" links={RESOURCE_LINKS} />

@@ -178,9 +178,7 @@ export default function PricingPage() {
 								</div>
 							</div>
 							<a
-								href="https://sh20raj.github.io"
-								target="_blank"
-								rel="noopener noreferrer"
+								href="/contact/"
 								className="mt-8 w-full text-center inline-flex justify-center items-center rounded-full bg-primary text-primary-foreground py-3 text-xs font-bold hover:bg-primary/90 transition-all"
 							>
 								Contact Sales

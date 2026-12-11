@@ -9,6 +9,7 @@ import {
 } from "@/components/home/HomeToolkitClient";
 import AdPlacement from "@/components/ads/AdPlacement";
 import { HUB_CATEGORIES, POPULAR_TOOL_IDS } from "@/components/layout/site-nav";
+import { CampusLoopSponsorCard } from "@/components/shared/CampusLoopSponsorCard";
 import StructuredData from "@/components/shared/StructuredData";
 import { SITE_CONFIG } from "@/constants/config";
 import { generateMetadata as baseGenerateMetadata } from "@/lib/seo";
@@ -169,6 +170,9 @@ export default function LandingPage() {
 
 				{/* Favorites & Recently Used (rendered when local history exists) */}
 				<HomePersonalToolboxClient />
+
+				{/* Exclusive Sponsor Highlight */}
+				<CampusLoopSponsorCard variant="banner" />
 
 				{/* Category Discovery */}
 				<section aria-labelledby="categories-heading" className="space-y-4">

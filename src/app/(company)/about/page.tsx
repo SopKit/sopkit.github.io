@@ -2,8 +2,9 @@ import { SITE_URL } from "@/constants/config";
 import { pageHref } from "@/seo/canonical";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { Card, CardContent } from "@/components/ui/card";
-import { Code, Globe, Lock, Zap, Users, ShieldAlert, CheckCircle, Heart } from "lucide-react";
-import { SITE_CONFIG, SUPPORT_LINKS } from "@/constants/config";
+import { Code, Globe, Lock, Zap, Users, ShieldAlert, CheckCircle } from "lucide-react";
+import { SITE_CONFIG } from "@/constants/config";
+import { CampusLoopSponsorCard } from "@/components/shared/CampusLoopSponsorCard";
 
 export const metadata = {
 	title: "About SopKit — Privacy-First Free Online Tools Platform",
@@ -178,29 +179,14 @@ export default async function AboutPage() {
 										View Project on GitHub
 									</a>
 									<a
-										href={SUPPORT_LINKS.razorpay}
-										target="_blank"
-										rel="noopener noreferrer"
-										className="inline-flex items-center gap-2 px-5 py-2.5 border border-border hover:bg-muted/40 rounded-xl text-sm font-bold transition-all"
-									>
-										<Heart className="h-4 w-4 text-rose-500" />
-										Support via Razorpay
-									</a>
-									<a
-										href={SUPPORT_LINKS.paypal}
-										target="_blank"
-										rel="noopener noreferrer"
-										className="inline-flex items-center gap-2 px-5 py-2.5 border border-border hover:bg-muted/40 rounded-xl text-sm font-bold transition-all"
-									>
-										<Heart className="h-4 w-4 text-blue-500" />
-										Support via PayPal
-									</a>
-									<a
 										href="/contact/"
 										className="inline-flex items-center gap-2 px-5 py-2.5 border border-border hover:bg-muted/40 rounded-xl text-sm font-bold transition-all"
 									>
 										Contact Team
 									</a>
+								</div>
+								<div className="pt-2">
+									<CampusLoopSponsorCard variant="banner" />
 								</div>
 							</section>
 						</CardContent>
