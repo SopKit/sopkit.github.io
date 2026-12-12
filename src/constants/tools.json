@@ -2,9 +2,9 @@
   "metadata": {
     "version": "11.2",
     "lastUpdated": "2026-12-12",
-    "totalTools": 977,
+    "totalTools": 991,
     "totalCategories": 22,
-    "toolCount": 977
+    "toolCount": 991
   },
   "categories": {
     "generators": {
@@ -5861,6 +5861,24 @@
           "seoTitle": "Free MAC Address Parser Online — Browser Tool",
           "seoDescription": "Normalize MAC addresses and inspect assignment and group flags. Free MAC Address Parser on SopKit — Runs locally in your browser with most tools process on-device.",
           "isClientOnly": true
+        },
+        {
+          "id": "env-file-converter",
+          "name": ".env File Converter",
+          "description": "Parse a .env file locally into JSON, Docker flags, Compose, Kubernetes env and shell exports.",
+          "route": "/env-file-converter",
+          "popular": false,
+          "seoDescription": "Convert .env files to JSON, Docker -e flags, Docker Compose, Kubernetes env and shell exports entirely in your browser. Secrets never upload.",
+          "seoTitle": ".env File Converter — JSON, Docker, Kubernetes"
+        },
+        {
+          "id": "snowflake-id-decoder",
+          "name": "Snowflake ID Decoder",
+          "description": "Decode Discord and Twitter snowflake IDs into exact creation timestamp, worker, process and sequence.",
+          "route": "/snowflake-id-decoder",
+          "popular": false,
+          "seoDescription": "Extract creation date and time, worker, process and sequence from Discord and Twitter snowflake IDs instantly. Free, runs in your browser.",
+          "seoTitle": "Snowflake ID Decoder — Discord & Twitter"
         }
       ]
     },
@@ -6776,6 +6794,60 @@
           "seoTitle": "Free Random Team Maker Online — Browser Tool",
           "seoDescription": "Shuffle participants into teams with balanced sizes. Free Random Team Maker on SopKit — Runs locally in your browser with most tools process on-device.",
           "isClientOnly": true
+        },
+        {
+          "id": "ifsc-code-validator",
+          "name": "IFSC Code Validator",
+          "description": "Validate the 11-character IFSC format and split bank and branch codes before NEFT, RTGS or IMPS transfers.",
+          "route": "/ifsc-code-validator",
+          "popular": false,
+          "seoDescription": "Check whether an IFSC code follows the 11-character bank and branch format before making a NEFT, RTGS or IMPS transfer. Free, runs in your browser.",
+          "seoTitle": "IFSC Code Validator — Check Format Free"
+        },
+        {
+          "id": "upi-id-validator",
+          "name": "UPI ID Validator & Pay Link",
+          "description": "Validate a UPI ID (VPA) format and generate a shareable upi://pay link with optional amount.",
+          "route": "/upi-id-validator",
+          "popular": false,
+          "seoDescription": "Validate a UPI ID format, split handle and bank suffix, and build a upi://pay link with amount for sharing or QR codes. Free, no signup.",
+          "seoTitle": "UPI ID Validator — VPA Check & Pay Link"
+        },
+        {
+          "id": "indian-number-formatter",
+          "name": "Indian Number Formatter",
+          "description": "Format numbers with Indian lakh-crore digit grouping and read the shorthand instantly.",
+          "route": "/indian-number-formatter",
+          "popular": false,
+          "seoDescription": "Format any number with Indian digit grouping like 1,23,45,678 and see lakh and crore shorthand plus western format. Free, no signup.",
+          "seoTitle": "Indian Number Formatter — Lakh & Crore"
+        },
+        {
+          "id": "data-size-converter",
+          "name": "Data Size Converter",
+          "description": "Convert bytes, KB, MB, GB, TB and binary KiB/MiB/GiB, with download time at your internet speed.",
+          "route": "/data-size-converter",
+          "popular": false,
+          "seoDescription": "Convert between bytes, KB, MB, GB, TB and binary KiB, MiB, GiB units, and estimate download time at your Mbps speed. Free, no signup.",
+          "seoTitle": "Data Size Converter — MB, GB, GiB & Download Time"
+        },
+        {
+          "id": "paper-size-converter",
+          "name": "Paper Size Converter",
+          "description": "Exact A4, A3, A5, Letter and Legal dimensions in mm, cm, inches and pixels at any DPI.",
+          "route": "/paper-size-converter",
+          "popular": false,
+          "seoDescription": "Get exact A4, A3, A5, Letter and Legal paper dimensions in millimetres, inches and pixels at 300 DPI or any DPI. Free, no signup.",
+          "seoTitle": "Paper Size Converter — A4 in mm, Inches & Pixels"
+        },
+        {
+          "id": "typing-speed-test",
+          "name": "Typing Speed Test",
+          "description": "Measure typing speed in words per minute with live accuracy on three practice paragraphs.",
+          "route": "/typing-speed-test",
+          "popular": true,
+          "seoDescription": "Test your typing speed in words per minute with live character accuracy on practice paragraphs. Free online WPM test, no signup needed.",
+          "seoTitle": "Typing Speed Test — WPM & Accuracy"
         }
       ]
     },
@@ -7158,7 +7230,7 @@
           "description": "Start typing in one search box or filter by category to narrow the whole SopKit library down to the converter, calculator or checker you need.",
           "route": "/search",
           "seoDescription": "One search box spans the whole library: type a task or keyword and jump straight to the converter, calculator or checker that matches what you need.",
-          "seoTitle": "Search All Tools — 977 Free Utilities"
+          "seoTitle": "Search All Tools — 991 Free Utilities"
         },
         {
           "id": "generators",
@@ -7953,6 +8025,51 @@
           "seoTitle": "Free Weighted Grade Calculator Online — Browser Tool",
           "seoDescription": "Calculate a grade from assignment scores and relative weights. Free Weighted Grade Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
           "isClientOnly": true
+        },
+        {
+          "id": "nps-calculator",
+          "name": "NPS Calculator",
+          "description": "Project your National Pension System corpus at 60 from monthly contributions, with the 60% lump sum and 40% annuity pension split.",
+          "route": "/nps-calculator",
+          "popular": true,
+          "seoDescription": "Estimate your NPS retirement corpus, tax-free lump sum and monthly annuity pension from monthly contributions, age and expected returns. Free, no signup.",
+          "seoTitle": "NPS Calculator — Corpus & Pension"
+        },
+        {
+          "id": "sukanya-samriddhi-yojana-calculator",
+          "name": "Sukanya Samriddhi Yojana Calculator",
+          "description": "Calculate SSY maturity value with 15 years of deposits, the Rs 1.5 lakh yearly cap and government interest rate.",
+          "route": "/sukanya-samriddhi-yojana-calculator",
+          "popular": false,
+          "seoDescription": "Calculate Sukanya Samriddhi Yojana maturity value, total deposits and interest with the 15-year deposit and 21-year maturity rules. Free, no signup.",
+          "seoTitle": "Sukanya Samriddhi Calculator — SSY Maturity"
+        },
+        {
+          "id": "notice-period-calculator",
+          "name": "Notice Period Calculator",
+          "description": "Find your last working day from resignation date and notice days, plus the buyout cost of leaving early.",
+          "route": "/notice-period-calculator",
+          "popular": true,
+          "seoDescription": "Calculate your last working day from resignation date and notice period, and estimate the notice buyout amount for unserved days. Free, no signup.",
+          "seoTitle": "Notice Period Calculator — Last Working Day"
+        },
+        {
+          "id": "salary-hike-calculator",
+          "name": "Salary Hike Calculator",
+          "description": "See your new CTC after a hike percentage, the monthly gain, and what the same hike compounds to over years.",
+          "route": "/salary-hike-calculator",
+          "popular": false,
+          "seoDescription": "Calculate new CTC after a salary hike percentage, extra monthly pay, and multi-year compounding at the same increment rate. Free, no signup.",
+          "seoTitle": "Salary Hike Calculator — New CTC After Increment"
+        },
+        {
+          "id": "marks-to-percentage-calculator",
+          "name": "Marks to Percentage Calculator",
+          "description": "Add subject-wise marks to get total, percentage and division for board, semester and entrance results.",
+          "route": "/marks-to-percentage-calculator",
+          "popular": false,
+          "seoDescription": "Convert subject-wise marks into total, percentage and division for board and semester results. Add any number of subjects free, no signup.",
+          "seoTitle": "Marks to Percentage Calculator — All Subjects"
         }
       ]
     },
@@ -10180,6 +10297,15 @@
           "seoTitle": "Free Meeting Cost Calculator Online — Browser Tool",
           "seoDescription": "Estimate meeting cost from duration, rate and number of participants. Runs locally in your browser with most tools process on-device.",
           "isClientOnly": true
+        },
+        {
+          "id": "quotation-generator",
+          "name": "Quotation Generator",
+          "description": "Build an itemised quotation or estimate with GST breakup and copy it for WhatsApp or email.",
+          "route": "/quotation-generator",
+          "popular": false,
+          "seoDescription": "Create an itemised quotation with quantity, rate, GST breakup and total, ready to copy into WhatsApp or email. Free, no signup.",
+          "seoTitle": "Quotation Generator — Estimate with GST"
         }
       ]
     },
