@@ -6150,7 +6150,7 @@
           "description": "Check your internet connection speed online free. Measure your download speed, upload speed, and ping instantly.",
           "route": "/internet-speed-test",
           "popular": true,
-          "seoDescription": "Click through a sample connection check and watch the download, upload, ping and jitter panels fill in to see how a connection speed report is structured.",
+          "seoDescription": "Measure real download, upload, ping and jitter by transferring test data to Cloudflare speed endpoints and timing it in your browser.",
           "seoTitle": "Internet Speed Test — Mbps in Seconds"
         },
         {
@@ -6381,12 +6381,12 @@
         },
         {
           "id": "url-shortener",
-          "name": "URL Shortener",
-          "description": "Shorten long web URLs into compact, easily shareable links for social media, marketing campaigns, and messages with zero tracking.",
+          "name": "URL Shortener Alternative — UTM Link & QR Builder",
+          "description": "Build campaign links with UTM parameters and a QR code. SopKit does not host redirects, so links are not shortened and no clicks are tracked.",
           "route": "/url-shortener",
           "popular": false,
-          "seoDescription": "Draft short links in a demo workbench: enter a URL, add a custom alias, process a batch, and preview every result with a QR code and visit count.",
-          "seoTitle": "URL Shortener — Short Links, No Signup"
+          "seoDescription": "Add UTM source, medium and campaign parameters to any URL, copy the built link, download its QR code, or build links in bulk — no signup, no tracking.",
+          "seoTitle": "UTM Link & QR Builder — No Signup"
         },
         {
           "id": "utm-builder",
@@ -6914,11 +6914,11 @@
         {
           "id": "seotoolkit",
           "name": "SEO Toolkit",
-          "description": "Comprehensive all-in-one technical SEO audit and website analysis tool covering meta tags, performance headers, mobile viewports, and links.",
+          "description": "Audit a live page's title, meta description, headings, canonical, Open Graph tags and image alt text, or paste HTML to analyze it locally.",
           "route": "/seotoolkit",
           "popular": true,
-          "seoDescription": "Browse the 27 checks a thorough technical SEO sweep covers, from title tags and structured data to mobile viewport, iframes and broken links worth fixing.",
-          "seoTitle": "Free SEO Toolkit — 27+ Tools in One"
+          "seoDescription": "Run a real SEO audit on any URL: title and description length, H1 structure, canonical, Open Graph, alt text and word count, with a copyable report.",
+          "seoTitle": "Free SEO Audit Toolkit — Meta & Heading Checks"
         },
         {
           "id": "twitter-card-generator",
@@ -6931,12 +6931,12 @@
         },
         {
           "id": "website-ranking-checker",
-          "name": "Website Ranking Checker",
-          "description": "Run a domain and the panel explains why live Google positions require SERP data feeds, then points to free routes for checking your own rankings.",
+          "name": "Website Meta / SEO Inspector",
+          "description": "Inspect any public page's title, meta description, canonical, robots, Open Graph tags, headings and image alt coverage. This is a meta/SEO inspector, not a Google rank tracker.",
           "route": "/website-ranking-checker",
           "popular": false,
-          "seoDescription": "Learn why live Google positions need SERP data feeds, and where to check your own site's rankings at no cost before paying for a tracking subscription.",
-          "seoTitle": "Rank Checker — Google Positions, Free"
+          "seoDescription": "Free website meta and SEO inspector: check title, description, canonical, robots, Open Graph tags, headings and image alt text for any public URL.",
+          "seoTitle": "Website Meta / SEO Inspector — Free"
         },
         {
           "id": "sitemap-generator",
@@ -8432,11 +8432,11 @@
         {
           "id": "data-breach-checker",
           "name": "Data Breach Checker",
-          "description": "Check if your email or phone number has appeared in a known data breach. Get breach details and security recommendations.",
+          "description": "Check a password against Have I Been Pwned using k-anonymity and an email address against the XposedOrNot breach database.",
           "route": "/data-breach-checker",
           "popular": true,
-          "seoTitle": "Data Breach Check — Email & Phone",
-          "seoDescription": "Search an email address or phone number against known breach records and see which named incidents it appears in, plus steps to lock things down."
+          "seoTitle": "Data Breach Check — Password & Email",
+          "seoDescription": "See if a password appears in known breaches without sending it anywhere, and whether an email shows up in the XposedOrNot breach database."
         },
         {
           "id": "email-deliverability-checker",
