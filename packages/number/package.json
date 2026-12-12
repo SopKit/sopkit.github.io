@@ -1,0 +1,53 @@
+{
+  "name": "@sopkit/number",
+  "version": "1.0.0",
+  "description": "Number formatting with Indian (lakh/crore) and international digit grouping, compact notation, byte sizes, and ordinals \u2014 deterministic, no Intl.",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "type": "module",
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "test": "node --test test/index.test.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "unpkg": "./dist/index.js",
+  "jsdelivr": "./dist/index.js",
+  "sideEffects": false,
+  "keywords": [
+    "sopkit",
+    "number",
+    "format",
+    "indian",
+    "lakh",
+    "crore",
+    "bytes",
+    "ordinal",
+    "zero-dependency"
+  ],
+  "author": "Shaswat Raj",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://sopkit.space/packages/number/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SopKit/sopkit.github.io.git",
+    "directory": "packages/number"
+  },
+  "bugs": {
+    "url": "https://github.com/SopKit/sopkit.github.io/issues"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

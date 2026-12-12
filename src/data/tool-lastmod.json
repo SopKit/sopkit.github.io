@@ -1003,6 +1003,20 @@
     "/profile-picture-maker": "2026-12-08",
     "/line-break-formatter": "2026-12-08",
     "/hashtag-formatter": "2026-12-08",
-    "/thread-splitter": "2026-12-08"
+    "/thread-splitter": "2026-12-08",
+    "/nps-calculator": "2026-12-12",
+    "/sukanya-samriddhi-yojana-calculator": "2026-12-12",
+    "/notice-period-calculator": "2026-12-12",
+    "/salary-hike-calculator": "2026-12-12",
+    "/marks-to-percentage-calculator": "2026-12-12",
+    "/ifsc-code-validator": "2026-12-12",
+    "/upi-id-validator": "2026-12-12",
+    "/indian-number-formatter": "2026-12-12",
+    "/data-size-converter": "2026-12-12",
+    "/paper-size-converter": "2026-12-12",
+    "/env-file-converter": "2026-12-12",
+    "/snowflake-id-decoder": "2026-12-12",
+    "/typing-speed-test": "2026-12-12",
+    "/quotation-generator": "2026-12-12"
   }
 }
