@@ -704,7 +704,7 @@ export default function BioDataMaker() {
 						<div className="space-y-3 text-xs text-muted-foreground leading-relaxed">
 							<h3 className="font-semibold text-foreground text-sm flex items-center gap-1.5">
 								<ShieldCheck className="h-4 w-4 text-emerald-500" />
-								100% Client-Side Privacy
+								Browser-Based Privacy
 							</h3>
 							<p>
 								Personal family details, photographs, salary records, and contact numbers should never be uploaded to matrimonial portals without your consent.

@@ -77,7 +77,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/base64",
 		badge: "Encoding",
 		toolLink: "/base64-tool",
-		version: "1.0.0",
+		version: "1.0.1",
 		bundleSize: "1.0 KB",
 	},
 	{
@@ -91,7 +91,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/uuid",
 		badge: "Security & ID",
 		toolLink: "/uuid-generator",
-		version: "1.0.0",
+		version: "1.0.1",
 		bundleSize: "1.1 KB",
 	},
 	{
@@ -105,7 +105,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/slug",
 		badge: "SEO / Text",
 		toolLink: "/slug-generator",
-		version: "1.0.0",
+		version: "1.0.1",
 		bundleSize: "1.2 KB",
 	},
 	{
@@ -119,7 +119,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/password",
 		badge: "Crypto & Auth",
 		toolLink: "/password-generator",
-		version: "1.0.0",
+		version: "1.0.1",
 		bundleSize: "1.8 KB",
 	},
 	{
@@ -133,7 +133,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/color",
 		badge: "Design",
 		toolLink: "/rgb-to-hex-converter",
-		version: "1.0.0",
+		version: "1.0.1",
 		bundleSize: "1.4 KB",
 	},
 	{
@@ -147,7 +147,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/json",
 		badge: "Developer Tools",
 		toolLink: "/json-formatter",
-		version: "1.0.0",
+		version: "1.0.1",
 		bundleSize: "1.9 KB",
 	},
 	{
@@ -161,7 +161,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/validator",
 		badge: "Validation",
 		toolLink: "/email-validator",
-		version: "1.0.0",
+		version: "1.0.1",
 		bundleSize: "2.1 KB",
 	},
 	{
@@ -175,7 +175,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/xml",
 		badge: "Developer Tools",
 		toolLink: "/xml-formatter",
-		version: "1.0.0",
+		version: "1.0.1",
 		bundleSize: "2.4 KB",
 	},
 	{
@@ -189,8 +189,22 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/jwt",
 		badge: "Security & Auth",
 		toolLink: "/jwt-decoder",
-		version: "1.0.0",
+		version: "1.0.1",
 		bundleSize: "1.5 KB",
+	},
+	{
+		id: "sopkit",
+		name: "@sopkit/sopkit",
+		description: "Official SopKit developer toolkit and interactive CLI with offline developer tools in your terminal.",
+		category: "cli",
+		categoryLabel: "CLI & Terminal",
+		npmLink: "https://www.npmjs.com/package/@sopkit/sopkit",
+		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/sopkit`,
+		packageBase: "@sopkit/sopkit",
+		isExec: true,
+		badge: "Toolkit CLI",
+		version: "1.0.2",
+		bundleSize: "Zero Dep",
 	},
 ];
 
@@ -269,7 +283,7 @@ export default function PackagesGrid() {
 					</h1>
 					<p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
 						Strictly typed, ultra-lightweight TypeScript and JavaScript packages for modern web applications.
-						Dual ESM + CJS output, zero external dependencies, free and open source forever.
+						Dual ESM + CJS output, zero external dependencies, free to use under the SopKit Non-Commercial License.
 					</p>
 
 					{/* Global Package Manager Switcher */}

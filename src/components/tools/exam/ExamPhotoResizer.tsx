@@ -62,7 +62,7 @@ function ExamPhotoResizerInner({
         minKbLabel: isHindi ? "न्यूनतम साइज (KB)" : "Min Size (KB)",
         maxKbLabel: isHindi ? "अधिकतम साइज (KB)" : "Max Size (KB)",
         reprocess: isHindi ? "पुनः प्रोसेस करें" : "Reprocess",
-        privateLabel: isHindi ? "ब्राउज़र-आधारित (100% सुरक्षित और निजी)" : "Browser-based (100% private)",
+        privateLabel: isHindi ? "ब्राउज़र-आधारित (100% सुरक्षित और निजी)" : "Browser-based (privacy-focused)",
         previewTitle: isHindi ? "आउटपुट प्रीव्यू" : "Output Preview",
         previewSub: isHindi ? "रीसाइज और कंप्रेस किया हुआ आउटपुट देखने के लिए एक इमेज अपलोड करें।" : "Upload an image to view the resized and compressed output.",
         dimensions: isHindi ? "डाइमेंशन्स" : "Dimensions",

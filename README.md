@@ -1,14 +1,14 @@
 <div align="center">
 
-# 🛠️ SopKit — Free Online Tools & Privacy-First Utility Engine
+# 🛠️ SopKit — Free Online Tools & Local-First Utility Engine
 
-### **640+ Browser-Based Utilities for Developers, Creators, Students & Teams — 100% Client-Side & No Signup**
+### **977 Browser-Based Tools for Developers, Creators, Students & Teams — No Signup**
 
 <p align="center">
   <a href="https://github.com/SopKit/sopkit.github.io/stargazers"><img src="https://img.shields.io/github/stars/SopKit/sopkit.github.io?style=for-the-badge&color=ffd700" alt="GitHub stars" /></a>
-  <a href="https://github.com/SopKit/sopkit.github.io/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-2ecc71?style=for-the-badge" alt="License" /></a>
-  <a href="https://sopkit.space"><img src="https://img.shields.io/badge/Tools-640%2B%20Live-38bdf8?style=for-the-badge" alt="640+ Tools" /></a>
-  <a href="https://sopkit.space/sitemap.xml"><img src="https://img.shields.io/badge/Sitemap-752%20URLs%20(100%25%20OK)-22c55e?style=for-the-badge" alt="Sitemap Health" /></a>
+  <a href="https://github.com/SopKit/sopkit.github.io/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-SopKit%20Non--Commercial-orange?style=for-the-badge" alt="License" /></a>
+  <a href="https://sopkit.space"><img src="https://img.shields.io/badge/Tools-640%2B%20Live-38bdf8?style=for-the-badge" alt="977 Tools" /></a>
+  <a href="https://sopkit.space/sitemap.xml"><img src="https://img.shields.io/badge/Sitemap-977%20Tools-22c55e?style=for-the-badge" alt="Tool Count" /></a>
   <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16%20(App%20Router)-black?style=for-the-badge&logo=next.js" alt="Next.js 16" /></a>
   <a href="https://bun.sh/"><img src="https://img.shields.io/badge/Bun-Fast%20Runtime-FBF0DF?style=for-the-badge&logo=bun&logoColor=black" alt="Bun Runtime" /></a>
   <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" /></a>
@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://sopkit.space"><strong>Explore Platform</strong></a> •
-  <a href="https://sopkit.space/online-tools"><strong>All 640+ Tools</strong></a> •
+  <a href="https://sopkit.space/online-tools"><strong>All 977 Tools</strong></a> •
   <a href="#-sopkit-cli"><strong>Terminal CLI</strong></a> •
   <a href="#-sopkit-npm-ecosystem"><strong>NPM Packages</strong></a> •
   <a href="#-embed-any-tool-on-your-site"><strong>Embed Widgets</strong></a> •
@@ -35,7 +35,7 @@
 
 <br />
 
-**[sopkit.space](https://sopkit.space)** is a high-performance, open-source platform hosting **640+ free browser-based tools**. From image compression, PDF manipulation, and video conversions to developer utilities, SEO analyzers, and student calculators — everything runs directly on your device via modern web standards (WebAssembly, Web Crypto, Canvas API, PDF-lib) with **zero file uploads** to external servers.
+**[sopkit.space](https://sopkit.space)** is a high-performance, public-source platform hosting **977 free browser-based tools**. From image compression, PDF manipulation, and video conversions to developer utilities, SEO analyzers, and student calculators — most tools run directly on your device via modern web standards (WebAssembly, Web Crypto, Canvas API, PDF-lib) with **local-first processing for most tools** to external servers.
 
 </div>
 
@@ -45,7 +45,7 @@
 
 | Feature | Description |
 | :--- | :--- |
-| 🔒 **100% Privacy-First** | Files, passwords, and sensitive documents are processed locally inside your browser sandbox. No file ever uploads to remote servers. |
+| 🔒 **Privacy-First, Local-First** | Files, passwords, and sensitive documents are processed locally inside your browser sandbox. Most tools process files on-device; tools that use a network service say so on the page. |
 | ⚡ **Zero-Latency Execution** | Powered by WebAssembly and local JavaScript engines for instantaneous results without upload/download lag. |
 | 🚫 **No Signup & No Friction** | Unlimited access forever without credit cards, captchas, paywalls, or accounts. |
 | 🧩 **Embeddable Everywhere** | Any tool can be embedded into third-party blogs or platforms as a responsive, sandboxed iframe widget. |
@@ -106,7 +106,7 @@ sopkit validator email "dev@sopkit.space"
 
 ## 📦 SopKit NPM Ecosystem
 
-SopKit's core algorithms are open-sourced as standalone, zero-dependency, strictly-typed npm packages under the `@sopkit` scope:
+SopKit's core algorithms are published as standalone, zero-dependency, strictly-typed npm packages under the `@sopkit` scope:
 
 | Package | Install Command | Functionality |
 | :--- | :--- | :--- |
@@ -129,27 +129,32 @@ SopKit's core algorithms are open-sourced as standalone, zero-dependency, strict
 
 ## 🧰 Tools Directory
 
-Browse SopKit's catalog of 640+ utilities across 20 specialized categories:
+Browse SopKit's catalog of 977 tools across 22 categories (audited 12 Dec 2026 from `src/constants/tools.json`, excluding site/guide pages and category hubs):
 
-| Category | Tools | Capabilities & Popular Tools |
+| Category | Tools | Capabilities |
 | :--- | :---: | :--- |
-| 💻 **[Developer Tools](https://sopkit.space/developer-tools)** | 114 | [JSON Formatter](https://sopkit.space/json-formatter) · [Base64 Encode](https://sopkit.space/base64-encode) · [UUID Generator](https://sopkit.space/uuid-generator) · Regex Testers · JWT Inspectors |
-| 🛠️ **[Utilities](https://sopkit.space/online-tools)** | 93 | Unit converters, time zone tools, encoding helpers, batch processors, and web utilities. |
-| 🎬 **[Video Tools](https://sopkit.space/video-tools)** | 82 | Client-side video compressors, frame extractors, format converters, and players. |
-| 🖼️ **[Image Tools](https://sopkit.space/image-tools)** | 54 | [Image Compressor](https://sopkit.space/image-compressor) · [Image Converter](https://sopkit.space/image-converter) · [Image Resizer](https://sopkit.space/image-resizer) · WebP/PNG conversions |
-| 📊 **[Calculators](https://sopkit.space/calculators)** | 48 | Financial loan/EMI calculators, percentage calculators, scientific computation, and student math. |
-| 📝 **[Text Tools](https://sopkit.space/text-tools)** | 38 | Word & character counters, diff checkers, case converters, line sorters, and typography formatters. |
-| 🎲 **[Fun Generators](https://sopkit.space/generators)** | 36 | QR code generators, secure password generators, mock data makers, and lorem ipsum builders. |
-| 📹 **[YouTube Tools](https://sopkit.space/youtube-tag-extractor)** | 31 | Tag extractors, thumbnail downloaders, hashtag analyzers, description formatters, and channel utilities. |
-| 🛡️ **[Privacy Tools](https://sopkit.space/privacy-tools)** | 23 | Metadata strippers, local file encryptors, hash generators, password audits, and safe storage check. |
-| 📄 **[PDF Tools](https://sopkit.space/pdf-tools)** | 22 | [PDF Merger](https://sopkit.space/pdf-merger) · [PDF Splitter](https://sopkit.space/pdf-splitter) · [PDF Compressor](https://sopkit.space/pdf-compressor) · PDF Rotate/Protect |
-| 🔍 **[SEO Tools](https://sopkit.space/seo-tools)** | 21 | [Meta Tag Generator](https://sopkit.space/meta-tag-generator) · [Sitemap Generator](https://sopkit.space/sitemap-generator) · OpenGraph builders · Robots.txt analyzers |
-| 🎓 **[Exam Tools](https://sopkit.space/exam-tools)** | 20 | Government & academic form image dimension resizers (UPSC, SSC, NEET, JEE, GATE, PAN). |
-| 📥 **[Extraction Tools](https://sopkit.space/url-extractor)** | 11 | [URL Extractor](https://sopkit.space/url-extractor) · Email Extractor · Regex Extractor · JSON Path Extractor · HTML Link Extractor |
-| 🤖 **[AI Tools](https://sopkit.space/ai-prompt-generator)** | 12 | Prompt generators, AI model cost estimators, system prompt templates, and token calculators. |
-| 🎵 **[Audio Tools](https://sopkit.space/audio-tools)** | 12 | Audio trim, tone generators, format converters, bit-depth converters, and frequency analyzers. |
-| 🩺 **[Health Tools](https://sopkit.space/bmi-calculator)** | 5 | Body mass index (BMI), basal metabolic rate (BMR), calorie estimators, and body composition. |
-| 📹 **[Video Downloaders](https://sopkit.space/all-downloaders)** | Multi | Media retrieval helpers for open platforms and educational video archives. |
+| **[💻 Developer Tools](https://sopkit.space/developer-tools)** | 181 | JSON Formatter · Base64 · UUID · Regex · JWT |
+| **[🖼️ Image Tools](https://sopkit.space/image-tools)** | 118 | Compress · resize · crop · convert · vectorize |
+| **[🛠️ Utility Tools](https://sopkit.space/other-tools)** | 93 | Unit converters · QR codes · timers · world clock |
+| **[📄 PDF Tools](https://sopkit.space/pdf-tools)** | 87 | Merge · split · compress · OCR · sign |
+| **[📝 Text Tools](https://sopkit.space/text-tools)** | 82 | Word counter · Markdown · diff · subtitles |
+| **[📊 Data & Spreadsheets](https://sopkit.space/data-tools)** | 71 | CSV Studio · Excel · JSON · SQLite · XML |
+| **[🧮 Calculators](https://sopkit.space/calculators)** | 69 | Finance · loan · GPA · science · construction |
+| **[🎨 Design & Diagrams](https://sopkit.space/design-tools)** | 35 | Color contrast · CSS grids · SVG · Mermaid · 3D |
+| **[🎲 Fun Generators](https://sopkit.space/generators)** | 33 | Names · bios · captions · letters |
+| **[🎵 Audio Tools](https://sopkit.space/audio-tools)** | 29 | Trim · convert · equalize · record |
+| **[🛡️ Privacy Tools](https://sopkit.space/privacy-tools)** | 23 | Password/email/header/policy checks |
+| **[🔍 SEO Tools](https://sopkit.space/seo-tools)** | 21 | Sitemaps · robots.txt · JSON-LD · SERP preview |
+| **[🎬 Video Tools](https://sopkit.space/video-tools)** | 20 | Compress · extract frames · convert |
+| **[📱 Social & Creator](https://sopkit.space/social-media-tools)** | 17 | OG banners · resizers · captions |
+| **[💼 Business & Docs](https://sopkit.space/business-tools)** | 17 | Invoices · quotes · receipts · margins |
+| **[🎓 Exam Form Tools](https://sopkit.space/exam-tools)** | 16 | Photo/signature resize to official limits |
+| **[🔐 Security & Crypto](https://sopkit.space/security-tools)** | 16 | AES-256-GCM · checksums · TOTP · key pairs |
+| **[🤖 AI Prompt Tools](https://sopkit.space/ai-tools)** | 12 | Build, clean and compare prompts |
+| **[📥 Extraction Tools](https://sopkit.space/extraction-tools)** | 11 | URLs, emails, numbers from text/HTML/CSV |
+| **[🗂️ File & Archive Tools](https://sopkit.space/file-tools)** | 11 | ZIP studio · hex viewer · batch rename |
+| **[📹 YouTube Tools](https://sopkit.space/youtube-tools)** | 10 | Tags · thumbnails · hashtags |
+| **[🩺 Health & Fitness](https://sopkit.space/health)** | 5 | BMI · BMR · TDEE · macros |
 
 > 🔍 **Need a specific tool?** Use the live instant search at [sopkit.space/search](https://sopkit.space/search) or explore [sopkit.space/online-tools](https://sopkit.space/online-tools).
 
@@ -184,7 +189,7 @@ SopKit is engineered with a strict **data-driven architecture** ensuring extreme
 ```mermaid
 flowchart TD
     subgraph Registry["Data Source of Truth"]
-        toolsJSON["tools.json (640 Canonical Tools)"]
+        toolsJSON["tools.json (977 audited tools)"]
         manualContent["generated-manual-content.ts (Unique SEO Content)"]
     end
 
@@ -253,7 +258,7 @@ Visit [http://localhost:3000](http://localhost:3000) to view the application.
 Run the verification pipeline before committing changes:
 
 ```bash
-# 1. Validate tool registry integrity (0 duplicates, 640 tools)
+# 1. Validate tool registry integrity (0 duplicates, 977 tools)
 bun scripts/validate-registry.ts
 
 # 2. Run automated technical SEO & canonical validation
@@ -288,7 +293,7 @@ Contributions are warmly welcomed! Please read our [Contributing Guide](CONTRIBU
 
 ## 📄 License
 
-Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for complete details.
+Distributed under the **SopKit Non-Commercial License**. See [`LICENSE`](LICENSE) for complete details.
 
 ---
 

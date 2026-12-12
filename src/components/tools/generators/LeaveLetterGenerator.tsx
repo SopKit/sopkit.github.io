@@ -274,7 +274,7 @@ ${organizationName}`;
                     <div className="p-4 rounded-xl bg-indigo-500/5 border border-indigo-500/10 flex items-start gap-3 no-print mt-6 text-foreground">
                         <Shield className="h-5 w-5 text-indigo-500 mt-0.5 flex-shrink-0" />
                         <div className="space-y-1">
-                            <h4 className="text-sm font-medium">100% Client-Side Generator</h4>
+                            <h4 className="text-sm font-medium">Browser-Based Generator</h4>
                             <p className="text-xs text-muted-foreground">
                                 Your personal, career, and scheduling details are kept entirely private. The letter is rendered inside your browser and is never processed on any remote server.
                             </p>

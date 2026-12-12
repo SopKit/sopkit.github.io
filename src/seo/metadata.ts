@@ -325,7 +325,7 @@ export function constructCategoryMetadata(input: CategoryMetadataInput): Metadat
 
   const rawDesc =
     input.description ||
-    `Explore ${countStr}free online ${cleanName.toLowerCase()} on SopKit. Private, high-speed, browser-based utilities with zero server uploads and no account required.`;
+    `Explore ${countStr}free online ${cleanName.toLowerCase()} on SopKit. Private, high-speed, browser-based utilities with local-first processing for most tools and no account required.`;
   const description = formatSeoDescription(rawDesc);
 
   const ogImageUrl = resolveOgImage(catSlug.replace(/-tools$/, ""), input.ogImage);

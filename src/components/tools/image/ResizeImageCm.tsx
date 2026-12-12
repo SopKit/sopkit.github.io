@@ -421,7 +421,7 @@ export default function ResizeImageCm({ defaultUnit = "cm", defaultDpi = "300" }
                                 <div className="flex items-center justify-between text-[10px] text-muted-foreground">
                                     <span className="flex items-center gap-1">
                                         <Shield className="h-3.5 w-3.5 text-emerald-500" />
-                                        100% private local operation
+                                        privacy-focused local operation
                                     </span>
                                 </div>
                             </div>

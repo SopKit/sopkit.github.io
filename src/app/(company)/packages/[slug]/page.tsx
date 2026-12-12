@@ -11,7 +11,7 @@ const PACKAGES_MAP: Record<string, any> = {
 	cli: {
 		name: "@sopkit/cli",
 		badge: "CLI Tool",
-		version: "1.0.0",
+		version: "1.2.0",
 		description: "Interactive command-line interface dashboard for running all SopKit utilities directly inside your terminal.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/cli",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/cli`,
@@ -39,7 +39,7 @@ sopkit`
 	base64: {
 		name: "@sopkit/base64",
 		badge: "Encoding",
-		version: "1.0.0",
+		version: "1.0.1",
 		description: "Premium Unicode-safe and URL-safe Base64 encoder and decoder for both Browser and Node.js.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/base64",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/base64`,
@@ -69,7 +69,7 @@ const dec = decode(enc); // "SopKit 🚀"`
 	uuid: {
 		name: "@sopkit/uuid",
 		badge: "Security & ID",
-		version: "1.0.0",
+		version: "1.0.1",
 		description: "Cryptographically secure, lightweight UUID v4 and v1 generator/validator.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/uuid",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/uuid`,
@@ -98,7 +98,7 @@ console.log(validate(id)); // true`
 	slug: {
 		name: "@sopkit/slug",
 		badge: "Text Utility",
-		version: "1.0.0",
+		version: "1.0.1",
 		description: "Multilingual URL-safe slug generator with complete accent and diacritics normalization.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/slug",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/slug`,
@@ -125,7 +125,7 @@ const slug = slugify("Café & Résumé!", { lowercase: true }); // "cafe-resume"
 	json: {
 		name: "@sopkit/json",
 		badge: "Developer Tools",
-		version: "1.0.0",
+		version: "1.0.1",
 		description: "Fast JSON syntax validator with precise line/column reporting, formatting, and minification.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/json",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/json`,
@@ -154,7 +154,7 @@ console.log(res.line, res.column); // prints line/col offsets`
 	color: {
 		name: "@sopkit/color",
 		badge: "Design Utility",
-		version: "1.0.0",
+		version: "1.0.1",
 		description: "High-performance colorspace converter supporting HEX, RGB, and HSL representations.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/color",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/color`,
@@ -184,7 +184,7 @@ const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);`
 	validator: {
 		name: "@sopkit/validator",
 		badge: "Validation",
-		version: "1.0.0",
+		version: "1.0.1",
 		description: "Fast, zero-dependency validation suite for email, URLs, domains, IP addresses, credit cards, and MAC addresses.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/validator",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/validator`,
@@ -215,7 +215,7 @@ isCreditCard("49927398716");`
 	password: {
 		name: "@sopkit/password",
 		badge: "Security & Crypto",
-		version: "1.0.0",
+		version: "1.0.1",
 		description: "Customizable password generator and security entropy analyzer using information entropy.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/password",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/password`,
@@ -588,7 +588,7 @@ export default async function PackageDetailPage({ params }: PageProps) {
 									</h4>
 								</div>
 								<p className="text-xs text-muted-foreground leading-relaxed">
-									All libraries in the SopKit ecosystem are guaranteed to have <strong>zero server calls</strong>, <strong>zero analytical trackers</strong>, and <strong>100% client-side privacy-first execution</strong>.
+									All libraries in the SopKit ecosystem are guaranteed to have <strong>zero server calls</strong>, <strong>zero analytical trackers</strong>, and <strong>browser-based privacy-first execution</strong>.
 								</p>
 							</div>
 						</div>

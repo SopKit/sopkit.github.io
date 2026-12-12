@@ -16,7 +16,7 @@ how to tell whether each decision worked. Totals after the change: sitemap 752 t
 | 4 | `VisuallyHiddenSeoContext`: an `sr-only` block of SEO prose on every tool page | `ToolLayout.tsx` | Hidden text |
 | 5 | Templated fallback article, features, steps and FAQ generated at render time for any tool lacking content | `ToolLayout.tsx`, `StructuredData.tsx` | Scaled content abuse |
 | 6 | JSON-LD on every tool page: `Article` (wrong type for a tool), `HowTo` (rich result retired 2023), `FAQPage` with templated fallback questions | `StructuredData.tsx`, live check of /bmi-calculator (14 JSON-LD blocks) | Structured data guidelines (markup must match visible, meaningful content) |
-| 7 | `/tool-markdown/<id>` serves the same prose as text/markdown for all 640 tools, indexable, 200 live | live HEAD check | Duplicate content |
+| 7 | `/tool-markdown/<id>` serves the same prose as text/markdown for all 977 tools, indexable, 200 live | live HEAD check | Duplicate content |
 | 8 | Duplicate tools under two URLs with the identical component (gst-calculator vs gst-calculator-india, cgpa-to-percentage vs -india, marks-needed vs required-marks, freelance-rate vs freelance-hourly-rate, passport-photo-maker vs -india) | page.tsx comparison | Doorway / duplicate |
 | 9 | 38 of 100 blog posts under 180 words; 41 posts dated 2026-09-20 and 25 dated 2026-07-12 | `scripts/audit-blog-thinness.ts` | Thin content, scaled content |
 | 10 | 404 page emits both `noindex` and `index, follow` robots meta | live fetch of an alias URL | Correctness |
@@ -108,7 +108,7 @@ blog 62 to 49 posts, sitemap 569 to 494 URLs, redirect rules 208 to 364.
 |---|--------|----------|------------------|
 | 11 | 98 tool routes depend on `/api/*` or `"use server"` actions that cannot exist on a static export: every downloader, the 18 `BuiltInSafeHttp` SEO checkers, the YouTube stats and extractor tools, `/ai-music-generator`, `/visual-sitemap`. Live checks: `/api/proxy/universal`, `/api/tools/*`, `/api/search` return 404 and the backend worker is a hello-world page | `src/app/_api` is a private folder; route-level grep of fetch targets | Every one of those pages shows an error for every input: deceptive/thin pages |
 | 12 | 42 bait or duplicate routes: pages whose tool does not do what the URL says (`/article-rewriter` rendered a line sorter, `/flip-image` a resizer, `/jpg-to-ico-converter` saved a PNG with an `.ico` name, `/keyword-research-tool` showed hard-coded mock volumes), prop mistakes (`/poetry-generator` rendered the bio generator, `/jpg-to-webp-converter` output JPEG), and 13 duplicate pairs rendering one component under two URLs | bait-route scan of 563 `ToolLayout` routes | Doorway/duplicate pages, misleading content |
-| 13 | Site-wide copy claimed "no tracking", "100% client-side", "zero data collection" while GA4, Clarity, OneDollarStats, AdSense and the Stack auth SDK load (after consent) and some tools call third parties | trust scan | Misleading claims (trust, not a ranking policy) |
+| 13 | Site-wide copy claimed "no tracking", "browser-based", "zero data collection" while GA4, Clarity, OneDollarStats, AdSense and the Stack auth SDK load (after consent) and some tools call third parties | trust scan | Misleading claims (trust, not a ranking policy) |
 | 14 | Canonical, sitemap, IndexNow and JSON-LD disagreed on trailing slashes: `buildCanonicalUrl` stripped the slash, Next re-added it in HTML, so every sitemap URL 301ed to the page in the JSON-LD | technical scan against Next 16.3 source | Wasted crawl, split signals |
 | 15 | A `CollectionPage` JSON-LD for the hub was emitted on 498 non-hub tool pages via 13 route-group layouts; WebSite/Organization JSON-LD rendered client-side only via `next/script`; `keywords` meta on every page; SearchAction targeting a robots-blocked `/search` | technical scan | Structured data mismatch |
 | 16 | Shared client chunk carried `tools.json` plus four content JSONs (about 930 KB raw) through `Header` and `config.ts`; `ClientStackAuthProvider` remounted the whole app after hydration; a COOP/COEP service worker reloaded every first visit | performance scan | LCP/TBT on every page |
@@ -175,7 +175,7 @@ blog 62 to 49 posts, sitemap 569 to 494 URLs, redirect rules 208 to 364.
 
 ## Not changed (deliberately)
 
-- The ~260 `page.tsx` metadata literals that still read "100% client-side sandbox" are
+- The ~260 `page.tsx` metadata literals that still read "browser-based sandbox" are
   dead text: `constructToolMetadata` always prefers the registry `seoDescription`.
 - `/terabox-downloader` keeps its URL although it is a player; its copy says so.
 - The `*-api-key-tester` tools post the key to the vendor from the browser; their

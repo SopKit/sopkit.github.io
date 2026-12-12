@@ -186,7 +186,7 @@ export default function FaviconGeneratorTool() {
             {/* Privacy Badge */}
             <div className="flex items-center gap-2 p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-sm backdrop-blur-sm">
                 <ShieldCheck className="h-4.5 w-4.5 text-emerald-500 shrink-0" />
-                <span>🔒 100% Client-Side Sandbox: Favicon generation runs locally in your browser. No files are uploaded to any server.</span>
+                <span>🔒 Browser-Based Sandbox: Favicon generation runs locally in your browser. No files are uploaded to any server.</span>
             </div>
 
             {/* Header Section */}

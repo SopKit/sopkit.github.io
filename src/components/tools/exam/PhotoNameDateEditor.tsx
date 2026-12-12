@@ -341,7 +341,7 @@ export default function PhotoNameDateEditor() {
                                 <div className="flex items-center justify-between text-[10px] text-muted-foreground">
                                     <span className="flex items-center gap-1">
                                         <Shield className="h-3.5 w-3.5 text-emerald-500" />
-                                        100% private in-browser edit
+                                        privacy-focused in-browser edit
                                     </span>
                                 </div>
                             </div>
