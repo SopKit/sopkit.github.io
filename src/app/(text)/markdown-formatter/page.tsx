@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Markdown Formatter",
-	description: "Consistent headings, bullets and spacing. Free Markdown Formatter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Consistent headings, bullets and spacing. Free Markdown Formatter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/markdown-formatter",
 	category: "text",
 });

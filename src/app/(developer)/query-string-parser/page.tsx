@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Query String Parser",
-	description: "See every parameter in a URL, decoded. Free Query String Parser on SopKit — Runs locally in your browser with no file uploads.",
+	description: "See every parameter in a URL, decoded. Free Query String Parser on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/query-string-parser",
 	category: "developer",
 });

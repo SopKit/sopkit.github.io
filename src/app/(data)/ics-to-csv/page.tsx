@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "iCalendar to CSV",
-	description: "Export calendar event definitions, timezone labels and recurrence rules. Free iCalendar to CSV on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Export calendar event definitions, timezone labels and recurrence rules. Free iCalendar to CSV on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/ics-to-csv",
 	category: "data",
 });

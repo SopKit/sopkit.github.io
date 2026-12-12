@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Pad Image to Square",
-	description: "Center an image in a square without rescaling. Free Pad Image to Square on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Center an image in a square without rescaling. Free Pad Image to Square on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/image-pad-square",
 	category: "image",
 });

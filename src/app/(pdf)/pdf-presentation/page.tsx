@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Presentation Mode",
-	description: "Full-screen slides with keyboard navigation. Free PDF Presentation Mode on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Full-screen slides with keyboard navigation. Free PDF Presentation Mode on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-presentation",
 	category: "pdf",
 });

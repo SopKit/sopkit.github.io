@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "macOS Window Frame",
-	description: "Screenshot in a macOS window with traffic lights. Free macOS Window Frame on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Screenshot in a macOS window with traffic lights. Free macOS Window Frame on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/macos-window-frame",
 	category: "image",
 });

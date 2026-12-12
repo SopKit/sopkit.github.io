@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Percentile Calculator",
-	description: "Quartiles, IQR and P10–P99. Free Percentile Calculator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Quartiles, IQR and P10–P99. Free Percentile Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/percentile-calculator",
 	category: "data",
 });

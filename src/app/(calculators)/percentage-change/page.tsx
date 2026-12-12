@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Percentage Change",
-	description: "Increase or decrease between two values. Free Percentage Change on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Increase or decrease between two values. Free Percentage Change on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/percentage-change",
 	category: "calculators",
 });

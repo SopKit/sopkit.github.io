@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Audio Spectrogram",
-	description: "See frequencies over time; find the dominant pitch. Free Audio Spectrogram on SopKit — Runs locally in your browser with no file uploads.",
+	description: "See frequencies over time; find the dominant pitch. Free Audio Spectrogram on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/audio-spectrogram",
 	category: "audio",
 });

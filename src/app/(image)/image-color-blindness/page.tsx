@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Color Blindness Check (Image)",
-	description: "Preview a screenshot or chart under four types of color blindness. Runs locally in your browser with no file uploads.",
+	description: "Preview a screenshot or chart under four types of color blindness. Runs locally in your browser with most tools process on-device.",
 	route: "/image-color-blindness",
 	category: "image",
 });

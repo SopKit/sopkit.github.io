@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Audio Noise Gate",
-	description: "Reduce audio below a threshold while preserving its length. Free Audio Noise Gate on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Reduce audio below a threshold while preserving its length. Free Audio Noise Gate on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/audio-noise-gate",
 	category: "audio",
 });

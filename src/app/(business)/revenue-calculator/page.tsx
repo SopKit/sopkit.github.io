@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Revenue Calculator",
-	description: "Revenue now and projected with monthly growth. Free Revenue Calculator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Revenue now and projected with monthly growth. Free Revenue Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/revenue-calculator",
 	category: "business",
 });

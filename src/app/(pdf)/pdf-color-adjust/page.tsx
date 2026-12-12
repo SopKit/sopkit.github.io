@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Adjust PDF Page Colors",
-	description: "Render PDF pages in grayscale, inverted color, or adjusted brightness and contrast. Runs locally in your browser with no file uploads.",
+	description: "Render PDF pages in grayscale, inverted color, or adjusted brightness and contrast. Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-color-adjust",
 	category: "pdf",
 });

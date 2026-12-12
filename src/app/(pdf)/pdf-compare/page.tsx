@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Compare PDFs",
-	description: "Side-by-side, overlay, blink and difference views with per-page change scores. Free Compare PDFs on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Side-by-side, overlay, blink and difference views with per-page change scores. Free Compare PDFs on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-compare",
 	category: "pdf",
 });

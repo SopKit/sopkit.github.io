@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Size Analyzer",
-	description: "See what makes a PDF large: images, fonts, pages. Free PDF Size Analyzer on SopKit — Runs locally in your browser with no file uploads.",
+	description: "See what makes a PDF large: images, fonts, pages. Free PDF Size Analyzer on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-size-analyzer",
 	category: "pdf",
 });

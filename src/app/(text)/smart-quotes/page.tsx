@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Smart Quotes to Straight",
-	description: "Replace curly quotes and apostrophes with straight ones. Free Smart Quotes to Straight on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Replace curly quotes and apostrophes with straight ones. Free Smart Quotes to Straight on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/smart-quotes",
 	category: "text",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Hashtag Formatter",
-	description: "Turn words into clean, unique #CamelCase hashtags. Free Hashtag Formatter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Turn words into clean, unique #CamelCase hashtags. Free Hashtag Formatter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/hashtag-formatter",
 	category: "social",
 });

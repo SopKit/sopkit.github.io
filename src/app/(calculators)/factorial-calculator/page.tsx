@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Factorial Calculator",
-	description: "Exact n! for large numbers. Free Factorial Calculator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Exact n! for large numbers. Free Factorial Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/factorial-calculator",
 	category: "calculators",
 });

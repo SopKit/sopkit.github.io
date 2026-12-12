@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "IPv6 Calculator",
-	description: "Compress, expand and analyse IPv6 addresses and prefixes. Free IPv6 Calculator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Compress, expand and analyse IPv6 addresses and prefixes. Free IPv6 Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/ipv6-calculator",
 	category: "developer",
 });

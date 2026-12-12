@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Exponent & Root Calculator",
-	description: "Powers and nth roots. Free Exponent & Root Calculator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Powers and nth roots. Free Exponent & Root Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/exponent-calculator",
 	category: "calculators",
 });

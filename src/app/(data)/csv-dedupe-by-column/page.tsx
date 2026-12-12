@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Deduplicate CSV by Columns",
-	description: "Keep the first or last row for each group of matching column values. Runs locally in your browser with no file uploads.",
+	description: "Keep the first or last row for each group of matching column values. Runs locally in your browser with most tools process on-device.",
 	route: "/csv-dedupe-by-column",
 	category: "data",
 });

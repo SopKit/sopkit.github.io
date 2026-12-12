@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Noise Texture Generator",
-	description: "Grainy textures as PNG. Free Noise Texture Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Grainy textures as PNG. Free Noise Texture Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/noise-texture-generator",
 	category: "design",
 });

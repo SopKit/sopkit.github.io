@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "File Type Detector",
-	description: "Identify a file by its contents, not its name. Free File Type Detector on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Identify a file by its contents, not its name. Free File Type Detector on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/file-type-detector",
 	category: "files",
 });

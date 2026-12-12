@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "TOML Formatter",
-	description: "Normalize TOML spacing while retaining comments and values. Free TOML Formatter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Normalize TOML spacing while retaining comments and values. Free TOML Formatter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/toml-formatter",
 	category: "developer",
 });

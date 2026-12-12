@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Caption Formatter",
-	description: "Instagram-safe line breaks and tidy hashtags. Free Caption Formatter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Instagram-safe line breaks and tidy hashtags. Free Caption Formatter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/caption-formatter",
 	category: "social",
 });

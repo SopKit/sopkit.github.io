@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "White / Pink / Brown Noise",
-	description: "Noise for focus, sleep or acoustic testing. Free White / Pink / Brown Noise on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Noise for focus, sleep or acoustic testing. Free White / Pink / Brown Noise on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/noise-generator",
 	category: "audio",
 });

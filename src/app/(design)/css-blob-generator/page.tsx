@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSS Blob Generator",
-	description: "Organic blob shapes with pure border-radius. Free CSS Blob Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Organic blob shapes with pure border-radius. Free CSS Blob Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/css-blob-generator",
 	category: "design",
 });

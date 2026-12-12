@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Frequency Sweep",
-	description: "A tone gliding from low to high, test speakers and hearing. Free Frequency Sweep on SopKit — Runs locally in your browser with no file uploads.",
+	description: "A tone gliding from low to high, test speakers and hearing. Free Frequency Sweep on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/frequency-sweep",
 	category: "audio",
 });

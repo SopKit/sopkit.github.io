@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "ISO 8601 Formatter",
-	description: "A date in ISO 8601, RFC 2822, Unix and more. Free ISO 8601 Formatter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "A date in ISO 8601, RFC 2822, Unix and more. Free ISO 8601 Formatter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/iso-8601-formatter",
 	category: "utilities",
 });

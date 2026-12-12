@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Modulo Calculator",
-	description: "Modulo vs. remainder, and the integer quotient. Free Modulo Calculator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Modulo vs. remainder, and the integer quotient. Free Modulo Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/modulo-calculator",
 	category: "calculators",
 });

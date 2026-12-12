@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "fetch() Code Generator",
-	description: "JavaScript fetch code for any request. Free fetch() Code Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "JavaScript fetch code for any request. Free fetch() Code Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/fetch-generator",
 	category: "developer",
 });

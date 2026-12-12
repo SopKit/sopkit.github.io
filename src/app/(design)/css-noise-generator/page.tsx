@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSS Noise Generator",
-	description: "Grain texture as a tiny inline SVG. Free CSS Noise Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Grain texture as a tiny inline SVG. Free CSS Noise Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/css-noise-generator",
 	category: "design",
 });

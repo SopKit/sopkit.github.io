@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSS Filter Generator",
-	description: "Preview CSS color and blur filters and download the generated stylesheet. Runs locally in your browser with no file uploads.",
+	description: "Preview CSS color and blur filters and download the generated stylesheet. Runs locally in your browser with most tools process on-device.",
 	route: "/css-filter-generator",
 	category: "design",
 });

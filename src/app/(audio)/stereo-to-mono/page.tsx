@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Stereo ↔ Mono",
-	description: "Mix to mono, duplicate to stereo, swap or extract channels. Free Stereo ↔ Mono on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Mix to mono, duplicate to stereo, swap or extract channels. Free Stereo ↔ Mono on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/stereo-to-mono",
 	category: "audio",
 });

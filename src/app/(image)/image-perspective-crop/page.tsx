@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Document Perspective Crop",
-	description: "Straighten a photo of a document using its four corner coordinates. Runs locally in your browser with no file uploads.",
+	description: "Straighten a photo of a document using its four corner coordinates. Runs locally in your browser with most tools process on-device.",
 	route: "/image-perspective-crop",
 	category: "image",
 });

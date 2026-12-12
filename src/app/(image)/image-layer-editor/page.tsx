@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Image Layer Editor",
-	description: "Stack images or open a raster PSD, edit layers and masks, then export PNG or PSD. Runs locally in your browser with no file uploads.",
+	description: "Stack images or open a raster PSD, edit layers and masks, then export PNG or PSD. Runs locally in your browser with most tools process on-device.",
 	route: "/image-layer-editor",
 	category: "image",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Spacing Calculator",
-	description: "px ⇄ rem and spacing scales as CSS tokens. Free Spacing Calculator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "px ⇄ rem and spacing scales as CSS tokens. Free Spacing Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/spacing-calculator",
 	category: "design",
 });

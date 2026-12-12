@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Running Pace Calculator",
-	description: "Pace, speed and race-time predictions. Free Running Pace Calculator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Pace, speed and race-time predictions. Free Running Pace Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pace-calculator",
 	category: "calculators",
 });

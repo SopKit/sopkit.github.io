@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Prime Number Checker",
-	description: "Is it prime? Prime factorization and the next prime. Free Prime Number Checker on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Is it prime? Prime factorization and the next prime. Free Prime Number Checker on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/prime-checker",
 	category: "calculators",
 });

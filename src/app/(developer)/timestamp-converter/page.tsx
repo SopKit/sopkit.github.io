@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Timestamp Converter",
-	description: "Unix time, ISO 8601 and time zones. Free Timestamp Converter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Unix time, ISO 8601 and time zones. Free Timestamp Converter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/timestamp-converter",
 	category: "developer",
 });

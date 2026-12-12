@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "UPC-A Barcode",
-	description: "Create UPC-A US/Canada retail barcodes locally as crisp SVG or PNG files. Free UPC-A Barcode on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Create UPC-A US/Canada retail barcodes locally as crisp SVG or PNG files. Free UPC-A Barcode on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/upc-barcode",
 	category: "utilities",
 });

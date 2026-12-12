@@ -6,7 +6,7 @@ import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
 	name: "Data Breach Checker",
-	description: "Check if your email or credentials have been compromised in known security data breaches. 100% private, anonymous hashing.",
+	description: "Check if your email or credentials have been compromised in known security data breaches. privacy-focused, anonymous hashing.",
 	route: "/data-breach-checker",
 	category: "privacy-tools",
 });

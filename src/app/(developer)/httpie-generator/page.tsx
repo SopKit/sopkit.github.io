@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "HTTPie Command Generator",
-	description: "HTTPie commands for any request. Free HTTPie Command Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "HTTPie commands for any request. Free HTTPie Command Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/httpie-generator",
 	category: "developer",
 });

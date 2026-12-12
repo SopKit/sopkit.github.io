@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PNG DPI Editor",
-	description: "Change PNG print resolution metadata without re-encoding pixels. Free PNG DPI Editor on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Change PNG print resolution metadata without re-encoding pixels. Free PNG DPI Editor on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/png-dpi-editor",
 	category: "image",
 });

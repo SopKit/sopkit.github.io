@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Golden Ratio Calculator",
-	description: "Split a size by φ and build a golden type scale. Free Golden Ratio Calculator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Split a size by φ and build a golden type scale. Free Golden Ratio Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/golden-ratio",
 	category: "design",
 });
