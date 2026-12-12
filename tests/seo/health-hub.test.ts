@@ -74,10 +74,13 @@ describe("Health tools hub", () => {
 		expect(source).toContain("not medical advice");
 	});
 
-	it("both sitemaps list the hub", () => {
-		expect(readSource("src/app/sitemap.ts")).toContain("/health");
+	it("the sitemap generator lists the hub", () => {
+		// Single sitemap source: scripts/generate-sitemap.ts -> public/sitemap.xml.
 		expect(readSource("scripts/generate-sitemap.ts")).toContain(
 			"'/health'",
+		);
+		expect(readSource("public/sitemap.xml")).toContain(
+			"https://sopkit.space/health/",
 		);
 	});
 });

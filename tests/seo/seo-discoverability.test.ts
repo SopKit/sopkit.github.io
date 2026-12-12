@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { buildCanonicalUrl } from "@/seo/canonical";
 import { RelatedToolsServer } from "@/components/tools/shared/RelatedToolsServer";
 import { ToolSteps, ToolFeatures } from "@/components/tools/shared/ToolSharedComponents";
-import sitemap from "@/app/sitemap";
+import fs from "node:fs";
 import robots from "@/app/robots";
 import React from "react";
 import ReactDOMServer from "react-dom/server";
@@ -25,19 +25,24 @@ describe("SEO, Semantic HTML & Discoverability Platform Invariants", () => {
 	});
 
 	it("verifies sitemap generates canonical URLs with a trailing slash for every page route", () => {
-		const pages = sitemap();
-		expect(pages.length).toBeGreaterThan(100);
+		// Single sitemap source: scripts/generate-sitemap.ts writes
+		// public/sitemap.xml in prebuild; there is no app sitemap route.
+		const xml = fs.readFileSync(
+			new URL("../../public/sitemap.xml", import.meta.url),
+			"utf8",
+		);
+		const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+		expect(urls.length).toBeGreaterThan(100);
 
 		// Root page should be https://sopkit.space/
-		const rootPage = pages.find((p) => p.url === "https://sopkit.space/");
-		expect(rootPage).toBeDefined();
+		expect(urls).toContain("https://sopkit.space/");
 
-		for (const page of pages) {
+		for (const url of urls) {
 			// Every page URL must carry the export's trailing slash
-			expect(page.url.endsWith("/")).toBe(true);
-			expect(page.url.includes("//", "https://".length)).toBe(false);
+			expect(url.endsWith("/")).toBe(true);
+			expect(url.includes("//", "https://".length)).toBe(false);
 			// Search routes should never be in sitemap
-			expect(page.url.includes("/search")).toBe(false);
+			expect(url.includes("/search")).toBe(false);
 		}
 	});
 

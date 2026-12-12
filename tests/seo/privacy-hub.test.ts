@@ -79,10 +79,13 @@ describe("Privacy tools hub", () => {
 		expect(source).not.toContain("browser-based");
 	});
 
-	it("both sitemaps list the hub", () => {
-		expect(readSource("src/app/sitemap.ts")).toContain("/privacy-tools");
+	it("the sitemap generator lists the hub", () => {
+		// Single sitemap source: scripts/generate-sitemap.ts -> public/sitemap.xml.
 		expect(readSource("scripts/generate-sitemap.ts")).toContain(
 			"'/privacy-tools'",
+		);
+		expect(readSource("public/sitemap.xml")).toContain(
+			"https://sopkit.space/privacy-tools/",
 		);
 	});
 });

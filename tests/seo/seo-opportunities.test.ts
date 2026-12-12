@@ -230,10 +230,13 @@ describe("Retired opportunity pages are redirected, not rendered", () => {
 	) as { from: string; to: string; reason: string }[];
 
 	it("covers the retired set (guard against an emptied manifest)", () => {
-		// 148 original entries minus 18 survivors minus the two retired
+		// 148 original entries minus 18 survivors minus the retired
 		// entries whose slug is itself a registry tool route (no redirect
-		// needed there; the tool page answers).
-		expect(manifest.length).toBeGreaterThanOrEqual(128);
+		// needed there; the tool page answers). 12 Dec 2026: six more
+		// colliding entries removed (color-converter, grade-calculator,
+		// json-validator, json-viewer, robots-txt-generator,
+		// sitemap-generator) — they shadowed real registry tool pages.
+		expect(manifest.length).toBeGreaterThanOrEqual(124);
 	});
 
 	const HUB_TARGETS = new Set(["/seo-tools", "/video-tools", "/youtube-tools", "/image-tools", "/pdf-tools", "/text-tools", "/developer-tools", "/other-tools", "/calculators", "/generators"]);

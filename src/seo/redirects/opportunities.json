@@ -150,14 +150,9 @@
 		"reason": "Attendance synonym page rendering the same calculator as the parent."
 	},
 	{
-		"from": "/grade-calculator",
-		"to": "/sgpa-calculator",
-		"reason": "GPA/grade synonym page rendering the same academic grades calculator tab as the parent."
-	},
-	{
 		"from": "/final-grade-calculator",
-		"to": "/sgpa-calculator",
-		"reason": "GPA/grade synonym page rendering the same academic grades calculator tab as the parent."
+		"to": "/grade-calculator",
+		"reason": "Weighted grade calculator is a real tool at /grade-calculator."
 	},
 	{
 		"from": "/high-school-gpa-calculator",
@@ -390,19 +385,14 @@
 		"reason": "GPA/grade synonym page rendering the same academic grades calculator tab as the parent."
 	},
 	{
-		"from": "/robots-txt-generator",
-		"to": "/seo-tools",
-		"reason": "SEO-check page rendered a meta-tag or Open Graph tool that did not match the URL promise; folded into the real tool.; target later retired, now /seo-tools"
-	},
-	{
 		"from": "/sitemap-xml-generator",
-		"to": "/seo-tools",
-		"reason": "SEO-check page rendered a meta-tag or Open Graph tool that did not match the URL promise; folded into the real tool.; target later retired, now /seo-tools"
+		"to": "/sitemap-generator",
+		"reason": "XML sitemap generator is a real tool at /sitemap-generator."
 	},
 	{
 		"from": "/visual-sitemap-generator",
-		"to": "/seo-tools",
-		"reason": "SEO-check page rendered a meta-tag or Open Graph tool that did not match the URL promise; folded into the real tool.; target later retired, now /seo-tools"
+		"to": "/sitemap-generator",
+		"reason": "Nearest real tool: XML sitemap generator at /sitemap-generator."
 	},
 	{
 		"from": "/url-slug-generator",

@@ -480,11 +480,6 @@
     "reason": "retired: depended on /api/proxy/universal which the static export cannot serve"
   },
   {
-    "from": "/sitemap-generator",
-    "to": "/seo-tools",
-    "reason": "retired: depended on /api/tools/safe-http which the static export cannot serve"
-  },
-  {
     "from": "/sitemap-url-downloader",
     "to": "/video-tools",
     "reason": "retired: depended on /api/proxy/universal which the static export cannot serve"
@@ -781,8 +776,8 @@
   },
   {
     "from": "/robots-txt-sitemap-generator",
-    "to": "/seo-tools",
-    "reason": "retired: no dedicated robots.txt generator route; nearest hub"
+    "to": "/robots-txt-generator",
+    "reason": "robots.txt generator is a real tool at /robots-txt-generator."
   },
   {
     "from": "/compress-pdf-to-exact-kb",
@@ -795,22 +790,7 @@
     "reason": "folded into /pan-card-photo-resizer"
   },
   {
-    "from": "/color-converter",
-    "to": "/hex-to-rgb-converter",
-    "reason": "folded into /hex-to-rgb-converter"
-  },
-  {
-    "from": "/json-validator",
-    "to": "/json-formatter",
-    "reason": "duplicate of /json-formatter"
-  },
-  {
     "from": "/json-editor",
-    "to": "/json-formatter",
-    "reason": "duplicate of /json-formatter"
-  },
-  {
-    "from": "/json-viewer",
     "to": "/json-formatter",
     "reason": "duplicate of /json-formatter"
   },
