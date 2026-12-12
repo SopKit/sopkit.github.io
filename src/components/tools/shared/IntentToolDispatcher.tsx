@@ -14,6 +14,20 @@ const StoryIdeaGenerator = dynamic(() => import("@/components/tools/generators/S
 const PixelArtMaker = dynamic(() => import("@/components/tools/generators/PixelArtMaker"), { ssr: false });
 const AvatarGenerator = dynamic(() => import("@/components/tools/generators/AvatarGenerator"), { ssr: false });
 const AttendanceCalculator = dynamic(() => import("@/components/tools/calculators/AttendanceCalculator"), { ssr: false });
+const NpsCalculator = dynamic(() => import("@/components/tools/calculators/NewHeroTools").then((m) => m.NpsCalculator), { ssr: false });
+const SukanyaCalculator = dynamic(() => import("@/components/tools/calculators/NewHeroTools").then((m) => m.SukanyaCalculator), { ssr: false });
+const NoticePeriodCalculator = dynamic(() => import("@/components/tools/calculators/NewHeroTools").then((m) => m.NoticePeriodCalculator), { ssr: false });
+const SalaryHikeCalculator = dynamic(() => import("@/components/tools/calculators/NewHeroTools").then((m) => m.SalaryHikeCalculator), { ssr: false });
+const MarksPercentageCalculator = dynamic(() => import("@/components/tools/calculators/NewHeroTools").then((m) => m.MarksPercentageCalculator), { ssr: false });
+const IfscValidator = dynamic(() => import("@/components/tools/calculators/NewHeroTools").then((m) => m.IfscValidator), { ssr: false });
+const UpiValidator = dynamic(() => import("@/components/tools/calculators/NewHeroTools").then((m) => m.UpiValidator), { ssr: false });
+const IndianNumberFormatter = dynamic(() => import("@/components/tools/calculators/NewHeroTools").then((m) => m.IndianNumberFormatter), { ssr: false });
+const DataSizeConverter = dynamic(() => import("@/components/tools/calculators/NewHeroTools").then((m) => m.DataSizeConverter), { ssr: false });
+const PaperSizeConverter = dynamic(() => import("@/components/tools/calculators/NewHeroTools").then((m) => m.PaperSizeConverter), { ssr: false });
+const EnvFileConverter = dynamic(() => import("@/components/tools/calculators/NewHeroTools").then((m) => m.EnvFileConverter), { ssr: false });
+const SnowflakeDecoder = dynamic(() => import("@/components/tools/calculators/NewHeroTools").then((m) => m.SnowflakeDecoder), { ssr: false });
+const TypingSpeedTest = dynamic(() => import("@/components/tools/calculators/NewHeroTools").then((m) => m.TypingSpeedTest), { ssr: false });
+const QuotationGenerator = dynamic(() => import("@/components/tools/calculators/NewHeroTools").then((m) => m.QuotationGenerator), { ssr: false });
 const BackgroundRemoverTool = dynamic(() => import("@/components/tools/image/BackgroundRemoverTool"), { ssr: false });
 const Base64ToImageTool = dynamic(() => import("@/components/tools/image/Base64ToImageTool"), { ssr: false });
 const Base64Tool = dynamic(() => import("@/components/tools/developer/Base64Tool"), { ssr: false });
@@ -392,6 +406,20 @@ export const INTENT_TOOL_REGISTRY: Record<string, { component: React.ComponentTy
     "remove-pages-from-pdf": { component: PDFPageDelete, props: {} },
     "pdf-to-jpg-converter": { component: PDFToImage, props: {} },
     "75-attendance-calculator": { component: AttendanceCalculator, props: {} },
+    "nps-calculator": { component: NpsCalculator, props: {} },
+    "sukanya-samriddhi-yojana-calculator": { component: SukanyaCalculator, props: {} },
+    "notice-period-calculator": { component: NoticePeriodCalculator, props: {} },
+    "salary-hike-calculator": { component: SalaryHikeCalculator, props: {} },
+    "marks-to-percentage-calculator": { component: MarksPercentageCalculator, props: {} },
+    "ifsc-code-validator": { component: IfscValidator, props: {} },
+    "upi-id-validator": { component: UpiValidator, props: {} },
+    "indian-number-formatter": { component: IndianNumberFormatter, props: {} },
+    "data-size-converter": { component: DataSizeConverter, props: {} },
+    "paper-size-converter": { component: PaperSizeConverter, props: {} },
+    "env-file-converter": { component: EnvFileConverter, props: {} },
+    "snowflake-id-decoder": { component: SnowflakeDecoder, props: {} },
+    "typing-speed-test": { component: TypingSpeedTest, props: {} },
+    "quotation-generator": { component: QuotationGenerator, props: {} },
     "adsense-calculator": { component: BuiltInCalculators, props: {"kind": "adsense-calculator"} },
     "age-calculator": { component: AgeCalculatorTool, props: {} },
     "ai-image-generator": { component: AIImageGeneratorTool, props: {} },
