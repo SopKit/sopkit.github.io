@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "AI Voice Generator",
-	description: "Privacy-friendly, 100% client-side ai voice generation. Run secure local processing in your browser with zero file uploads and no data selling. No AI training on your data. Fast, safe, and free forever.",
+	description: "Privacy-friendly, browser-based ai voice generation. Run secure local processing in your browser with local-first processing for most tools and no data selling. No AI training on your data. Fast, safe, and free forever.",
 	route: "/ai-voice-generator",
 	category: "generators",
 });

@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Gemini Watermark Remover",
-	description: "Remove the Google Gemini AI logo and watermarks from your images online. Process 100% client-side inside your browser for complete privacy — no uploads, no data selling, no AI training.",
+	description: "Remove the Google Gemini AI logo and watermarks from your images online. Process browser-based inside your browser for complete privacy — no uploads, no data selling, no AI training.",
 	route: "/gemini-watermark-remover",
 	category: "image",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Stitch Screenshots (Vertical)",
-	description: "Combine screenshots into one long image. Free Stitch Screenshots (Vertical) on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Combine screenshots into one long image. Free Stitch Screenshots (Vertical) on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/screenshot-stitch-vertical",
 	category: "image",
 });

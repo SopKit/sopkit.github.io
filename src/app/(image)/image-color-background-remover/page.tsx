@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Remove Solid Image Background",
-	description: "Remove connected background color starting at the edges. Free Remove Solid Image Background on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Remove connected background color starting at the edges. Free Remove Solid Image Background on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/image-color-background-remover",
 	category: "image",
 });

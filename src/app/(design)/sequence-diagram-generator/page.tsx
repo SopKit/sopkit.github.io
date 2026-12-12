@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Sequence Diagram Generator",
-	description: "Render Mermaid sequence interactions and export SVG or PNG. Free Sequence Diagram Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Render Mermaid sequence interactions and export SVG or PNG. Free Sequence Diagram Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/sequence-diagram-generator",
 	category: "design",
 });

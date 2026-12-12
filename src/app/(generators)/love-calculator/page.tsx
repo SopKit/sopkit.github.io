@@ -6,7 +6,7 @@ import LoveCalculator from "@/components/tools/calculators/LoveCalculator";
 
 export const metadata = generateToolMetadata({
 	name: "Love Calculator",
-	description: "Privacy-friendly, 100% client-side love calculation. Run secure local processing in your browser with zero file uploads and no data selling. No AI training on your data. Fast, safe, and free forever.",
+	description: "Privacy-friendly, browser-based love calculation. Run secure local processing in your browser with local-first processing for most tools and no data selling. No AI training on your data. Fast, safe, and free forever.",
 	route: "/love-calculator",
 	category: "generators",
 });

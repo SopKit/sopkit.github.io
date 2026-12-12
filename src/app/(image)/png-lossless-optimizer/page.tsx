@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Lossless PNG Optimizer",
-	description: "Optimize PNG compression with OxiPNG while retaining pixel values. Free Lossless PNG Optimizer on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Optimize PNG compression with OxiPNG while retaining pixel values. Free Lossless PNG Optimizer on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/png-lossless-optimizer",
 	category: "image",
 });
