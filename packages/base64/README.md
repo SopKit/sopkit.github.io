@@ -1,61 +1,89 @@
 # `@sopkit/base64`
 
-[![Playground](https://img.shields.io/badge/SopKit-Playground-blueviolet?style=for-the-badge&logo=javascript)](https://sopkit.space/base64-encode/)
-[![Security](https://img.shields.io/badge/Sandbox-100%25%20Client--Side-emerald?style=for-the-badge)](https://sopkit.space/base64-encode/)
-<a href="https://visitorbadge.io/status?path=https%3A%2F%2Fsopkit.space%2Fbase64-encode%2F"><img src="https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fsopkit.space%2Fbase64-encode%2F&countColor=%23263759&style=flat" /></a>
+[![npm version](https://img.shields.io/npm/v/@sopkit/base64.svg?style=flat-square&color=06b6d4)](https://www.npmjs.com/package/@sopkit/base64)
+[![npm downloads](https://img.shields.io/npm/dm/@sopkit/base64.svg?style=flat-square&color=22c55e)](https://www.npmjs.com/package/@sopkit/base64)
+[![License: SopKit Non-Commercial](https://img.shields.io/badge/License-SopKit%20Non--Commercial-orange.svg?style=flat-square)](./LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg?style=flat-square)](https://sopkit.space/packages/base64/)
 
-Premium, lightweight Base64 encoder and decoder for both Browser and Node.js environments. Part of the SopKit utility ecosystem.
+Premium, lightweight Base64 utility for browser and Node.js with URL-safe encoding/decoding. Part of the [SopKit](https://sopkit.space/) utility ecosystem.
 
-## Online Interactive Tool
-You can use the browser-based interactive version of this tool at [SopKit Base64 Encoder/Decoder](https://sopkit.space/base64-encode/).
+[Package docs](https://sopkit.space/packages/base64/) · [Live tool](https://sopkit.space/base64-encode/)
 
 ## Features
-- Full Unicode/UTF-8 support (unlike standard `btoa`/`atob` which fail on emojis and special chars)
-- URL-safe encoding/decoding (`+` ➜ `-`, `/` ➜ `_`, strips `=`)
-- Zero dependencies
-- Fully typed API with strict TypeScript
-- ESM and CommonJS support
+
+- Full Unicode/UTF-8 support (unlike raw `btoa`/`atob`, which fail on emojis)
+- URL-safe variant (`+` → `-`, `/` → `_`, padding stripped)
+- Zero dependencies, strictly typed, dual ESM + CJS
 
 ## Installation
+
 ```bash
 npm install @sopkit/base64
+# or
+pnpm add @sopkit/base64
+yarn add @sopkit/base64
+bun add @sopkit/base64
 ```
 
-## Quick Start
+## Usage
 
 ### ESM
+
 ```typescript
 import { encode, decode, urlEncode, urlDecode, isValid } from "@sopkit/base64";
 
-const text = "Hello World 🚀";
-
-// Standard base64
-const encoded = encode(text); // "SGVsbG8gV29ybGQg8J+Zog=="
-const decoded = decode(encoded); // "Hello World 🚀"
-
-// URL-safe base64
-const urlSafeEncoded = urlEncode(text); // "SGVsbG8gV29ybGQg8J-Zog"
-const urlSafeDecoded = urlDecode(urlSafeEncoded); // "Hello World 🚀"
-
-// Validation
-isValid("SGVsbG8gV29ybGQg8J+Zog=="); // true
-isValid("invalid base64!"); // false
+const encoded = encode("Hello World 🚀"); // "SGVsbG8gV29ybGQg8J+agA=="
+decode(encoded);                            // "Hello World 🚀"
+urlEncode("Hello World 🚀");                // "SGVsbG8gV29ybGQg8J-agA"
+urlDecode("SGVsbG8gV29ybGQg8J-agA");        // "Hello World 🚀"
+isValid(encoded);                           // true
 ```
 
 ### CommonJS
-```javascript
-const { encode, decode } = require("@sopkit/base64");
 
-const encoded = encode("Hello World");
-const decoded = decode(encoded);
+```javascript
+const { encode } = require("@sopkit/base64");
 ```
 
+### TypeScript
+
+Types ship with the package (`dist/index.d.ts`) — no `@types/*` install needed:
+
+```typescript
+import { encode } from "@sopkit/base64";
+```
+
+## CDN / Browser (no build step)
+
+Use it directly in the browser as an ES module:
+
+```html
+<script type="module">
+  import { encode } from "https://cdn.jsdelivr.net/npm/@sopkit/base64@1.0.2/+esm";
+</script>
+```
+
+| CDN | URL |
+| :--- | :--- |
+| jsDelivr (ESM bundle) | `https://cdn.jsdelivr.net/npm/@sopkit/base64@1.0.2/+esm` |
+| jsDelivr (file) | `https://cdn.jsdelivr.net/npm/@sopkit/base64@1.0.2/dist/index.js` |
+| unpkg | `https://unpkg.com/@sopkit/base64@1.0.2/dist/index.js` |
+| unpkg (module) | `https://unpkg.com/@sopkit/base64@1.0.2/dist/index.js?module` |
+| esm.sh | `https://esm.sh/@sopkit/base64@1.0.2` |
+
+## API Reference
+
+| Export | Description |
+| :--- | :--- |
+| `encode(input: string): string` | Standard Base64 encoding with full UTF-8 support. |
+| `decode(input: string): string` | Decodes standard Base64 back to a UTF-8 string. |
+| `urlEncode(input: string): string` | URL-safe Base64 (`-`/`_`, no padding). |
+| `urlDecode(input: string): string` | Decodes URL-safe Base64. |
+| `isValid(input: string): boolean` | Whether the string is well-formed Base64. |
+
 ## License
-MIT © [SopKit](https://sopkit.space/)
 
-
-## License
-
-SopKit Non-Commercial License — see [LICENSE](./LICENSE). Free for personal and non-commercial use; commercial use requires permission.
+SopKit Non-Commercial License — see [LICENSE](./LICENSE) (`SEE LICENSE IN LICENSE`).
+Free for personal and non-commercial use; commercial use requires permission.
 
 Part of [SopKit](https://sopkit.space/) — 977 free browser-based tools, no signup.

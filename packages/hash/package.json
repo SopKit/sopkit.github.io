@@ -1,6 +1,6 @@
 {
   "name": "@sopkit/hash",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Ultra-fast, zero-dependency hashing library (SHA-256, SHA-512, SHA-1, MD5, HMAC) for Browser and Node.js.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -16,6 +16,9 @@
       "require": "./dist/index.cjs"
     }
   },
+  "unpkg": "./dist/index.js",
+  "jsdelivr": "./dist/index.js",
+  "sideEffects": false,
   "keywords": [
     "sopkit",
     "hash",

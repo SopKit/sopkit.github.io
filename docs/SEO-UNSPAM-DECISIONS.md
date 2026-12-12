@@ -16,7 +16,7 @@ how to tell whether each decision worked. Totals after the change: sitemap 752 t
 | 4 | `VisuallyHiddenSeoContext`: an `sr-only` block of SEO prose on every tool page | `ToolLayout.tsx` | Hidden text |
 | 5 | Templated fallback article, features, steps and FAQ generated at render time for any tool lacking content | `ToolLayout.tsx`, `StructuredData.tsx` | Scaled content abuse |
 | 6 | JSON-LD on every tool page: `Article` (wrong type for a tool), `HowTo` (rich result retired 2023), `FAQPage` with templated fallback questions | `StructuredData.tsx`, live check of /bmi-calculator (14 JSON-LD blocks) | Structured data guidelines (markup must match visible, meaningful content) |
-| 7 | `/tool-markdown/<id>` serves the same prose as text/markdown for all 977 tools, indexable, 200 live | live HEAD check | Duplicate content |
+| 7 | `/tool-markdown/<id>` serves the same prose as text/markdown for all 991 tools, indexable, 200 live | live HEAD check | Duplicate content |
 | 8 | Duplicate tools under two URLs with the identical component (gst-calculator vs gst-calculator-india, cgpa-to-percentage vs -india, marks-needed vs required-marks, freelance-rate vs freelance-hourly-rate, passport-photo-maker vs -india) | page.tsx comparison | Doorway / duplicate |
 | 9 | 38 of 100 blog posts under 180 words; 41 posts dated 2026-09-20 and 25 dated 2026-07-12 | `scripts/audit-blog-thinness.ts` | Thin content, scaled content |
 | 10 | 404 page emits both `noindex` and `index, follow` robots meta | live fetch of an alias URL | Correctness |

@@ -2,13 +2,13 @@
 
 # 🛠️ SopKit — Free Online Tools & Local-First Utility Engine
 
-### **977 Browser-Based Tools for Developers, Creators, Students & Teams — No Signup**
+### **991 Browser-Based Tools for Developers, Creators, Students & Teams — No Signup**
 
 <p align="center">
   <a href="https://github.com/SopKit/sopkit.github.io/stargazers"><img src="https://img.shields.io/github/stars/SopKit/sopkit.github.io?style=for-the-badge&color=ffd700" alt="GitHub stars" /></a>
   <a href="https://github.com/SopKit/sopkit.github.io/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-SopKit%20Non--Commercial-orange?style=for-the-badge" alt="License" /></a>
-  <a href="https://sopkit.space"><img src="https://img.shields.io/badge/Tools-640%2B%20Live-38bdf8?style=for-the-badge" alt="977 Tools" /></a>
-  <a href="https://sopkit.space/sitemap.xml"><img src="https://img.shields.io/badge/Sitemap-977%20Tools-22c55e?style=for-the-badge" alt="Tool Count" /></a>
+  <a href="https://sopkit.space"><img src="https://img.shields.io/badge/Tools-640%2B%20Live-38bdf8?style=for-the-badge" alt="991 Tools" /></a>
+  <a href="https://sopkit.space/sitemap.xml"><img src="https://img.shields.io/badge/Sitemap-991%20Tools-22c55e?style=for-the-badge" alt="Tool Count" /></a>
   <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16%20(App%20Router)-black?style=for-the-badge&logo=next.js" alt="Next.js 16" /></a>
   <a href="https://bun.sh/"><img src="https://img.shields.io/badge/Bun-Fast%20Runtime-FBF0DF?style=for-the-badge&logo=bun&logoColor=black" alt="Bun Runtime" /></a>
   <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" /></a>
@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://sopkit.space"><strong>Explore Platform</strong></a> •
-  <a href="https://sopkit.space/online-tools"><strong>All 977 Tools</strong></a> •
+  <a href="https://sopkit.space/online-tools"><strong>All 991 Tools</strong></a> •
   <a href="#-sopkit-cli"><strong>Terminal CLI</strong></a> •
   <a href="#-sopkit-npm-ecosystem"><strong>NPM Packages</strong></a> •
   <a href="#-embed-any-tool-on-your-site"><strong>Embed Widgets</strong></a> •
@@ -35,7 +35,7 @@
 
 <br />
 
-**[sopkit.space](https://sopkit.space)** is a high-performance, public-source platform hosting **977 free browser-based tools**. From image compression, PDF manipulation, and video conversions to developer utilities, SEO analyzers, and student calculators — most tools run directly on your device via modern web standards (WebAssembly, Web Crypto, Canvas API, PDF-lib) with **local-first processing for most tools** to external servers.
+**[sopkit.space](https://sopkit.space)** is a high-performance, public-source platform hosting **991 free browser-based tools**. From image compression, PDF manipulation, and video conversions to developer utilities, SEO analyzers, and student calculators — most tools run directly on your device via modern web standards (WebAssembly, Web Crypto, Canvas API, PDF-lib) with **local-first processing for most tools** to external servers.
 
 </div>
 
@@ -108,28 +108,34 @@ sopkit validator email "dev@sopkit.space"
 
 SopKit's core algorithms are published as standalone, zero-dependency, strictly-typed npm packages under the `@sopkit` scope:
 
-| Package | Install Command | Functionality |
-| :--- | :--- | :--- |
-| **[`@sopkit/cli`](https://www.npmjs.com/package/@sopkit/cli)** | `npm i -g @sopkit/cli` | Interactive prompt-driven CLI & terminal utility suite. |
-| **[`@sopkit/base64`](https://www.npmjs.com/package/@sopkit/base64)** | `npm i @sopkit/base64` | Unicode & URL-safe Base64 encoder/decoder with zero dependencies. |
-| **[`@sopkit/uuid`](https://www.npmjs.com/package/@sopkit/uuid)** | `npm i @sopkit/uuid` | Cryptographically secure UUID v4 & v1 generator. |
-| **[`@sopkit/slug`](https://www.npmjs.com/package/@sopkit/slug)** | `npm i @sopkit/slug` | Multilingual, accent-normalized URL slug generator. |
-| **[`@sopkit/json`](https://www.npmjs.com/package/@sopkit/json)** | `npm i @sopkit/json` | Blazing-fast JSON validator, formatter, and minifier. |
-| **[`@sopkit/color`](https://www.npmjs.com/package/@sopkit/color)** | `npm i @sopkit/color` | Complete HEX, RGB, and HSL colorspace converter. |
-| **[`@sopkit/validator`](https://www.npmjs.com/package/@sopkit/validator)** | `npm i @sopkit/validator` | Lightweight email, URL, IP, credit card, and MAC address validation. |
-| **[`@sopkit/password`](https://www.npmjs.com/package/@sopkit/password)** | `npm i @sopkit/password` | Secure password generator and Shannon entropy analyzer. |
-| **[`@sopkit/xml`](https://www.npmjs.com/package/@sopkit/xml)** | `npm i @sopkit/xml` | XML syntax validator, tree formatter, and minifier. |
-| **[`@sopkit/jwt`](https://www.npmjs.com/package/@sopkit/jwt)** | `npm i @sopkit/jwt` | Lightweight, zero-dependency JWT inspector and token decoder. |
-| **[`@sopkit/hash`](https://www.npmjs.com/package/@sopkit/hash)** | `npm i @sopkit/hash` | High-performance SHA-256, SHA-512, MD5, and HMAC suite. |
-| **[`@sopkit/player`](https://www.npmjs.com/package/@sopkit/player)** | `npm i @sopkit/player` | Core playback, time-formatting, and clamping utilities. |
+| Package | Install Command | Functionality | CDN |
+| :--- | :--- | :--- | :--- |
+| **[`@sopkit/cli`](https://www.npmjs.com/package/@sopkit/cli)** | `npm i -g @sopkit/cli` | Interactive prompt-driven CLI & terminal utility suite. | — (terminal app; use `npx`) |
+| **[`@sopkit/sopkit`](https://www.npmjs.com/package/@sopkit/sopkit)** | `npm i -g @sopkit/sopkit` | Official SopKit developer toolkit & interactive terminal CLI. | — (terminal app; use `npx`) |
+| **[`@sopkit/base64`](https://www.npmjs.com/package/@sopkit/base64)** | `npm i @sopkit/base64` | Unicode & URL-safe Base64 encoder/decoder with zero dependencies. | [jsDelivr](https://cdn.jsdelivr.net/npm/@sopkit/base64@1.0.2/+esm) · [unpkg](https://unpkg.com/@sopkit/base64@1.0.2/dist/index.js) · [esm.sh](https://esm.sh/@sopkit/base64@1.0.2) |
+| **[`@sopkit/uuid`](https://www.npmjs.com/package/@sopkit/uuid)** | `npm i @sopkit/uuid` | Cryptographically secure UUID v4 & v1 generator. | [jsDelivr](https://cdn.jsdelivr.net/npm/@sopkit/uuid@1.0.2/+esm) · [unpkg](https://unpkg.com/@sopkit/uuid@1.0.2/dist/index.js) · [esm.sh](https://esm.sh/@sopkit/uuid@1.0.2) |
+| **[`@sopkit/slug`](https://www.npmjs.com/package/@sopkit/slug)** | `npm i @sopkit/slug` | Multilingual, accent-normalized URL slug generator. | [jsDelivr](https://cdn.jsdelivr.net/npm/@sopkit/slug@1.0.2/+esm) · [unpkg](https://unpkg.com/@sopkit/slug@1.0.2/dist/index.js) · [esm.sh](https://esm.sh/@sopkit/slug@1.0.2) |
+| **[`@sopkit/json`](https://www.npmjs.com/package/@sopkit/json)** | `npm i @sopkit/json` | Blazing-fast JSON validator, formatter, and minifier. | [jsDelivr](https://cdn.jsdelivr.net/npm/@sopkit/json@1.0.2/+esm) · [unpkg](https://unpkg.com/@sopkit/json@1.0.2/dist/index.js) · [esm.sh](https://esm.sh/@sopkit/json@1.0.2) |
+| **[`@sopkit/color`](https://www.npmjs.com/package/@sopkit/color)** | `npm i @sopkit/color` | Complete HEX, RGB, and HSL colorspace converter. | [jsDelivr](https://cdn.jsdelivr.net/npm/@sopkit/color@1.0.2/+esm) · [unpkg](https://unpkg.com/@sopkit/color@1.0.2/dist/index.js) · [esm.sh](https://esm.sh/@sopkit/color@1.0.2) |
+| **[`@sopkit/validator`](https://www.npmjs.com/package/@sopkit/validator)** | `npm i @sopkit/validator` | Lightweight email, URL, IP, credit card, and MAC address validation. | [jsDelivr](https://cdn.jsdelivr.net/npm/@sopkit/validator@1.0.2/+esm) · [unpkg](https://unpkg.com/@sopkit/validator@1.0.2/dist/index.js) · [esm.sh](https://esm.sh/@sopkit/validator@1.0.2) |
+| **[`@sopkit/password`](https://www.npmjs.com/package/@sopkit/password)** | `npm i @sopkit/password` | Secure password generator and Shannon entropy analyzer. | [jsDelivr](https://cdn.jsdelivr.net/npm/@sopkit/password@1.0.2/+esm) · [unpkg](https://unpkg.com/@sopkit/password@1.0.2/dist/index.js) · [esm.sh](https://esm.sh/@sopkit/password@1.0.2) |
+| **[`@sopkit/xml`](https://www.npmjs.com/package/@sopkit/xml)** | `npm i @sopkit/xml` | XML syntax validator, tree formatter, and minifier. | [jsDelivr](https://cdn.jsdelivr.net/npm/@sopkit/xml@1.0.1/+esm) · [unpkg](https://unpkg.com/@sopkit/xml@1.0.1/dist/index.js) · [esm.sh](https://esm.sh/@sopkit/xml@1.0.1) |
+| **[`@sopkit/jwt`](https://www.npmjs.com/package/@sopkit/jwt)** | `npm i @sopkit/jwt` | Lightweight, zero-dependency JWT inspector and token decoder. | [jsDelivr](https://cdn.jsdelivr.net/npm/@sopkit/jwt@1.0.1/+esm) · [unpkg](https://unpkg.com/@sopkit/jwt@1.0.1/dist/index.js) · [esm.sh](https://esm.sh/@sopkit/jwt@1.0.1) |
+| **[`@sopkit/hash`](https://www.npmjs.com/package/@sopkit/hash)** | `npm i @sopkit/hash` | High-performance SHA-256, SHA-512, MD5, and HMAC suite. | [jsDelivr](https://cdn.jsdelivr.net/npm/@sopkit/hash@1.0.1/+esm) · [unpkg](https://unpkg.com/@sopkit/hash@1.0.1/dist/index.js) · [esm.sh](https://esm.sh/@sopkit/hash@1.0.1) |
+| **[`@sopkit/player`](https://www.npmjs.com/package/@sopkit/player)** | `npm i @sopkit/player` | Zero-dependency HTML5 video player engine with custom controls and PiP. | [jsDelivr](https://cdn.jsdelivr.net/npm/@sopkit/player@1.0.1/+esm) · [unpkg](https://unpkg.com/@sopkit/player@1.0.1/dist/index.js) · [esm.sh](https://esm.sh/@sopkit/player@1.0.1) |
+| **[`@sopkit/csv`](https://www.npmjs.com/package/@sopkit/csv)** | `npm i @sopkit/csv` | RFC 4180 CSV parser/stringifier with headers and delimiter detection. | [jsDelivr](https://cdn.jsdelivr.net/npm/@sopkit/csv@1.0.0/+esm) · [unpkg](https://unpkg.com/@sopkit/csv@1.0.0/dist/index.js) · [esm.sh](https://esm.sh/@sopkit/csv@1.0.0) |
+| **[`@sopkit/date`](https://www.npmjs.com/package/@sopkit/date)** | `npm i @sopkit/date` | Date arithmetic, deterministic formatting, relative time, business days. | [jsDelivr](https://cdn.jsdelivr.net/npm/@sopkit/date@1.0.0/+esm) · [unpkg](https://unpkg.com/@sopkit/date@1.0.0/dist/index.js) · [esm.sh](https://esm.sh/@sopkit/date@1.0.0) |
+| **[`@sopkit/number`](https://www.npmjs.com/package/@sopkit/number)** | `npm i @sopkit/number` | Indian (lakh/crore) & international number formatting, bytes, ordinals. | [jsDelivr](https://cdn.jsdelivr.net/npm/@sopkit/number@1.0.0/+esm) · [unpkg](https://unpkg.com/@sopkit/number@1.0.0/dist/index.js) · [esm.sh](https://esm.sh/@sopkit/number@1.0.0) |
+| **[`@sopkit/text`](https://www.npmjs.com/package/@sopkit/text)** | `npm i @sopkit/text` | Case conversions, truncation, word count, reading time, HTML stripping. | [jsDelivr](https://cdn.jsdelivr.net/npm/@sopkit/text@1.0.0/+esm) · [unpkg](https://unpkg.com/@sopkit/text@1.0.0/dist/index.js) · [esm.sh](https://esm.sh/@sopkit/text@1.0.0) |
+| **[`@sopkit/url`](https://www.npmjs.com/package/@sopkit/url)** | `npm i @sopkit/url` | Query-string parse/build, parameter rewriting, URL normalisation. | [jsDelivr](https://cdn.jsdelivr.net/npm/@sopkit/url@1.0.0/+esm) · [unpkg](https://unpkg.com/@sopkit/url@1.0.0/dist/index.js) · [esm.sh](https://esm.sh/@sopkit/url@1.0.0) |
 
-*Explore full documentation and live playgrounds at [sopkit.space/packages](https://sopkit.space/packages).*
+*Explore full documentation and live playgrounds at [sopkit.space/packages](https://sopkit.space/packages). Every library also works straight from a CDN with no build step, e.g. `import { parse } from "https://cdn.jsdelivr.net/npm/@sopkit/csv@1.0.0/+esm"`. Packages are licensed under the SopKit Non-Commercial License (see each package's LICENSE).*
 
 ---
 
 ## 🧰 Tools Directory
 
-Browse SopKit's catalog of 977 tools across 22 categories (audited 12 Dec 2026 from `src/constants/tools.json`, excluding site/guide pages and category hubs):
+Browse SopKit's catalog of 991 tools across 22 categories (audited 12 Dec 2026 from `src/constants/tools.json`, excluding site/guide pages and category hubs):
 
 | Category | Tools | Capabilities |
 | :--- | :---: | :--- |
@@ -189,7 +195,7 @@ SopKit is engineered with a strict **data-driven architecture** ensuring extreme
 ```mermaid
 flowchart TD
     subgraph Registry["Data Source of Truth"]
-        toolsJSON["tools.json (977 audited tools)"]
+        toolsJSON["tools.json (991 audited tools)"]
         manualContent["generated-manual-content.ts (Unique SEO Content)"]
     end
 
@@ -258,7 +264,7 @@ Visit [http://localhost:3000](http://localhost:3000) to view the application.
 Run the verification pipeline before committing changes:
 
 ```bash
-# 1. Validate tool registry integrity (0 duplicates, 977 tools)
+# 1. Validate tool registry integrity (0 duplicates, 991 tools)
 bun scripts/validate-registry.ts
 
 # 2. Run automated technical SEO & canonical validation

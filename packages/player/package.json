@@ -1,6 +1,6 @@
 {
   "name": "@sopkit/player",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Ultra-fast, zero-dependency modern HTML5 video player engine with custom controls, PiP, keyboard shortcuts, and theme support.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -17,6 +17,9 @@
       "require": "./dist/index.cjs"
     }
   },
+  "unpkg": "./dist/index.js",
+  "jsdelivr": "./dist/index.js",
+  "sideEffects": false,
   "keywords": [
     "sopkit",
     "player",

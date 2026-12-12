@@ -1,63 +1,86 @@
 # `@sopkit/xml`
 
-[![Playground](https://img.shields.io/badge/SopKit-Playground-blueviolet?style=for-the-badge&logo=javascript)](https://sopkit.space/xml-formatter/)
-[![Security](https://img.shields.io/badge/Sandbox-100%25%20Client--Side-emerald?style=for-the-badge)](https://sopkit.space/xml-formatter/)
-<a href="https://visitorbadge.io/status?path=https%3A%2F%2Fsopkit.space%2Fxml-formatter%2F"><img src="https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fsopkit.space%2Fxml-formatter%2F&countColor=%23263759&style=flat" /></a>
+[![npm version](https://img.shields.io/npm/v/@sopkit/xml.svg?style=flat-square&color=06b6d4)](https://www.npmjs.com/package/@sopkit/xml)
+[![npm downloads](https://img.shields.io/npm/dm/@sopkit/xml.svg?style=flat-square&color=22c55e)](https://www.npmjs.com/package/@sopkit/xml)
+[![License: SopKit Non-Commercial](https://img.shields.io/badge/License-SopKit%20Non--Commercial-orange.svg?style=flat-square)](./LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg?style=flat-square)](https://sopkit.space/packages/xml/)
 
-Premium, lightweight XML formatter, validator, and minifier for both Browser and Node.js. Part of the SopKit utility ecosystem.
+Lightweight XML validator, formatter, and minifier with customizable indentation. Part of the [SopKit](https://sopkit.space/) utility ecosystem.
 
-## Online Interactive Tool
-You can use the browser-based interactive version of this tool at [SopKit XML Formatter](https://sopkit.space/xml-formatter/).
+[Package docs](https://sopkit.space/packages/xml/) · [Live tool](https://sopkit.space/xml-formatter/)
 
 ## Features
-- XML syntax validation with nested tag mismatch checking.
-- Clean hierarchical formatting (custom space indents).
-- XML minification (removes comments and whitespace).
-- Cross-compatible with Browser and Node.js.
-- Zero dependencies.
-- ESM and CommonJS support.
+
+- Well-formedness validation with error messages
+- Indentation-aware formatting and minification
+- Zero dependencies, strictly typed, dual ESM + CJS
 
 ## Installation
+
 ```bash
 npm install @sopkit/xml
+# or
+pnpm add @sopkit/xml
+yarn add @sopkit/xml
+bun add @sopkit/xml
 ```
 
-## Quick Start
+## Usage
 
 ### ESM
+
 ```typescript
 import { validate, format, minify } from "@sopkit/xml";
 
-const rawXml = "<store><book id='1'><title>The Hobbit</title></book></store>";
-
-// Validation
-const res = validate(rawXml);
-if (res.valid) {
-  console.log("Valid XML!");
-} else {
-  console.log("Invalid:", res.error);
-}
-
-// Formatting
-const pretty = format(rawXml, 4);
-
-// Minification
-const mini = minify(pretty);
+validate("<root><a>1</a></root>"); // { valid: true }
+format("<root><a>1</a></root>", 2); // indented XML
+minify("<root>\n  <a>1</a>\n</root>"); // "<root><a>1</a></root>"
 ```
 
 ### CommonJS
-```javascript
-const { format } = require("@sopkit/xml");
 
-const pretty = format("<root><child>text</child></root>");
+```javascript
+const { validate } = require("@sopkit/xml");
 ```
 
+### TypeScript
+
+Types ship with the package (`dist/index.d.ts`) — no `@types/*` install needed:
+
+```typescript
+import { validate } from "@sopkit/xml";
+```
+
+## CDN / Browser (no build step)
+
+Use it directly in the browser as an ES module:
+
+```html
+<script type="module">
+  import { validate } from "https://cdn.jsdelivr.net/npm/@sopkit/xml@1.0.1/+esm";
+</script>
+```
+
+| CDN | URL |
+| :--- | :--- |
+| jsDelivr (ESM bundle) | `https://cdn.jsdelivr.net/npm/@sopkit/xml@1.0.1/+esm` |
+| jsDelivr (file) | `https://cdn.jsdelivr.net/npm/@sopkit/xml@1.0.1/dist/index.js` |
+| unpkg | `https://unpkg.com/@sopkit/xml@1.0.1/dist/index.js` |
+| unpkg (module) | `https://unpkg.com/@sopkit/xml@1.0.1/dist/index.js?module` |
+| esm.sh | `https://esm.sh/@sopkit/xml@1.0.1` |
+
+## API Reference
+
+| Export | Description |
+| :--- | :--- |
+| `validate(xml: string): ValidationResult` | `{ valid, error? }`. |
+| `format(xml: string, indentSize?: number): string` | Pretty-prints with the given indent (default 2). |
+| `minify(xml: string): string` | Strips insignificant whitespace. |
+| `ValidationResult` | Exported TypeScript interface. |
+
 ## License
-MIT © [SopKit](https://sopkit.space/)
 
-
-## License
-
-SopKit Non-Commercial License — see [LICENSE](./LICENSE). Free for personal and non-commercial use; commercial use requires permission.
+SopKit Non-Commercial License — see [LICENSE](./LICENSE) (`SEE LICENSE IN LICENSE`).
+Free for personal and non-commercial use; commercial use requires permission.
 
 Part of [SopKit](https://sopkit.space/) — 977 free browser-based tools, no signup.

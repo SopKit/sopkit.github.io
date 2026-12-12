@@ -19,6 +19,16 @@ This directory hosts the standalone, reusable developer packages maintained by S
 - **[`@sopkit/jwt`](./jwt)**: Zero-dependency JWT inspector and token parser.
 - **[`@sopkit/player`](./player)**: Zero-dependency modern HTML5 video player engine with custom controls, PiP, and keyboard shortcuts.
 - **[`@sopkit/hash`](./hash)**: High-performance SHA-256, SHA-512, MD5, and HMAC hashing suite.
+- **[`@sopkit/csv`](./csv)**: RFC 4180 CSV parser/stringifier with headers and delimiter detection.
+- **[`@sopkit/date`](./date)**: Date arithmetic, deterministic formatting, relative time, and business days.
+- **[`@sopkit/number`](./number)**: Indian (lakh/crore) & international number formatting, bytes, and ordinals.
+- **[`@sopkit/text`](./text)**: Case conversions, truncation, word count, reading time, and HTML stripping.
+- **[`@sopkit/url`](./url)**: Query-string parse/build, parameter rewriting, and URL normalisation.
+
+Every library also works from a CDN with no build step, e.g.
+`import { parse } from "https://cdn.jsdelivr.net/npm/@sopkit/csv@1.0.0/+esm"`
+(jsDelivr `+esm`, unpkg `dist/index.js`, and esm.sh patterns are documented in each package README).
+All packages are licensed under the SopKit Non-Commercial License — see each package's LICENSE.
 
 ---
 

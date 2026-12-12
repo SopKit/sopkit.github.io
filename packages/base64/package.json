@@ -1,6 +1,6 @@
 {
   "name": "@sopkit/base64",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Premium, lightweight Base64 utility for browser and Node.js with URL-safe encoding/decoding.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -16,6 +16,9 @@
       "require": "./dist/index.cjs"
     }
   },
+  "unpkg": "./dist/index.js",
+  "jsdelivr": "./dist/index.js",
+  "sideEffects": false,
   "keywords": [
     "sopkit",
     "base64",

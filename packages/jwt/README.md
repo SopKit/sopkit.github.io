@@ -1,54 +1,86 @@
 # `@sopkit/jwt`
 
-[![Playground](https://img.shields.io/badge/SopKit-Playground-blueviolet?style=for-the-badge&logo=javascript)](https://sopkit.space/jwt-decoder/)
-[![Security](https://img.shields.io/badge/Sandbox-100%25%20Client--Side-emerald?style=for-the-badge)](https://sopkit.space/jwt-decoder/)
-<a href="https://visitorbadge.io/status?path=https%3A%2F%2Fsopkit.space%2Fjwt-decoder%2F"><img src="https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fsopkit.space%2Fjwt-decoder%2F&countColor=%23263759&style=flat" /></a>
+[![npm version](https://img.shields.io/npm/v/@sopkit/jwt.svg?style=flat-square&color=06b6d4)](https://www.npmjs.com/package/@sopkit/jwt)
+[![npm downloads](https://img.shields.io/npm/dm/@sopkit/jwt.svg?style=flat-square&color=22c55e)](https://www.npmjs.com/package/@sopkit/jwt)
+[![License: SopKit Non-Commercial](https://img.shields.io/badge/License-SopKit%20Non--Commercial-orange.svg?style=flat-square)](./LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg?style=flat-square)](https://sopkit.space/packages/jwt/)
 
-Premium, lightweight JSON Web Token (JWT) decoder and format validator for both Browser and Node.js. Part of the SopKit utility ecosystem.
+Unicode-safe JSON Web Token (JWT) decoder and format validator — inspect header, payload, and signature client-side. Part of the [SopKit](https://sopkit.space/) utility ecosystem.
 
-## Online Interactive Tool
-You can use the browser-based interactive version of this tool at [SopKit JWT Decoder](https://sopkit.space/jwt-decoder/).
+[Package docs](https://sopkit.space/packages/jwt/) · [Live tool](https://sopkit.space/jwt-decoder/)
 
 ## Features
-- Unicode/UTF-8 compliant decoding of token payloads (supports emjois and localized strings).
-- Strictly parses and isolates Token Header, Payload, and Signature components.
-- Zero dependencies.
-- ESM and CommonJS support.
+
+- Decodes header/payload/signature without a server round-trip
+- Format validation before decoding
+- Zero dependencies, strictly typed, dual ESM + CJS
 
 ## Installation
+
 ```bash
 npm install @sopkit/jwt
+# or
+pnpm add @sopkit/jwt
+yarn add @sopkit/jwt
+bun add @sopkit/jwt
 ```
 
-## Quick Start
+## Usage
 
 ### ESM
+
 ```typescript
 import { decode, verifyFormat } from "@sopkit/jwt";
 
-const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
-
-if (verifyFormat(token)) {
-  const { header, payload, signature } = decode(token);
-  console.log("Header:", header); // { alg: "HS256", typ: "JWT" }
-  console.log("Payload:", payload); // { sub: "1234567890", name: "John Doe", ... }
-  console.log("Signature Hash:", signature);
-}
+verifyFormat(token);        // true for three-part base64url tokens
+const { header, payload, signature } = decode(token);
+// header: { alg: "HS256", typ: "JWT" }, payload: { sub: "...", exp: ... }
+// Note: decoding does not verify the signature.
 ```
 
 ### CommonJS
+
 ```javascript
 const { decode } = require("@sopkit/jwt");
-
-const { payload } = decode(token);
 ```
 
+### TypeScript
+
+Types ship with the package (`dist/index.d.ts`) — no `@types/*` install needed:
+
+```typescript
+import { decode } from "@sopkit/jwt";
+```
+
+## CDN / Browser (no build step)
+
+Use it directly in the browser as an ES module:
+
+```html
+<script type="module">
+  import { decode } from "https://cdn.jsdelivr.net/npm/@sopkit/jwt@1.0.1/+esm";
+</script>
+```
+
+| CDN | URL |
+| :--- | :--- |
+| jsDelivr (ESM bundle) | `https://cdn.jsdelivr.net/npm/@sopkit/jwt@1.0.1/+esm` |
+| jsDelivr (file) | `https://cdn.jsdelivr.net/npm/@sopkit/jwt@1.0.1/dist/index.js` |
+| unpkg | `https://unpkg.com/@sopkit/jwt@1.0.1/dist/index.js` |
+| unpkg (module) | `https://unpkg.com/@sopkit/jwt@1.0.1/dist/index.js?module` |
+| esm.sh | `https://esm.sh/@sopkit/jwt@1.0.1` |
+
+## API Reference
+
+| Export | Description |
+| :--- | :--- |
+| `decode(token: string): DecodedJWT` | `{ header, payload, signature }`. Does not verify the signature. |
+| `verifyFormat(token: string): boolean` | Whether the token has a well-formed three-part JWT shape. |
+| `DecodedJWT` | Exported TypeScript interface. |
+
 ## License
-MIT © [SopKit](https://sopkit.space/)
 
-
-## License
-
-SopKit Non-Commercial License — see [LICENSE](./LICENSE). Free for personal and non-commercial use; commercial use requires permission.
+SopKit Non-Commercial License — see [LICENSE](./LICENSE) (`SEE LICENSE IN LICENSE`).
+Free for personal and non-commercial use; commercial use requires permission.
 
 Part of [SopKit](https://sopkit.space/) — 977 free browser-based tools, no signup.

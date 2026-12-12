@@ -2,7 +2,7 @@
 
 ![SopKit](https://sopkit.space/og-image.jpg)
 
-First off, thank you for considering contributing to **SopKit**! With **977 tools** and a massive SEO ecosystem, your help is vital in making this the premier public-source utility engine.
+First off, thank you for considering contributing to **SopKit**! With **991 tools** and a massive SEO ecosystem, your help is vital in making this the premier public-source utility engine.
 
 ---
 

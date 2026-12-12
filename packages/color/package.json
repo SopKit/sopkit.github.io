@@ -1,6 +1,6 @@
 {
   "name": "@sopkit/color",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Premium, lightweight color conversion utility for Hex, RGB, RGBA, and HSL colorspaces.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -16,6 +16,9 @@
       "require": "./dist/index.cjs"
     }
   },
+  "unpkg": "./dist/index.js",
+  "jsdelivr": "./dist/index.js",
+  "sideEffects": false,
   "keywords": [
     "sopkit",
     "color",

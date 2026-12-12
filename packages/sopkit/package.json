@@ -1,6 +1,6 @@
 {
   "name": "@sopkit/sopkit",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Official SopKit developer toolkit & interactive CLI \u2014 17+ high-performance offline developer tools directly in your terminal.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -17,6 +17,8 @@
       "require": "./dist/index.cjs"
     }
   },
+  "unpkg": "./dist/index.js",
+  "jsdelivr": "./dist/index.js",
   "files": [
     "bin",
     "dist",

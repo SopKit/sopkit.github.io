@@ -1,6 +1,6 @@
 {
   "name": "@sopkit/uuid",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Premium, lightweight UUID v4 and v1 generator and validator for browser and Node.js.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -16,6 +16,9 @@
       "require": "./dist/index.cjs"
     }
   },
+  "unpkg": "./dist/index.js",
+  "jsdelivr": "./dist/index.js",
+  "sideEffects": false,
   "keywords": [
     "sopkit",
     "uuid",

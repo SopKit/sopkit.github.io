@@ -1,6 +1,6 @@
 {
   "name": "@sopkit/cli",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Interactive mouse-and-keyboard terminal application and CLI for SopKit utilities.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -17,6 +17,8 @@
       "require": "./dist/index.cjs"
     }
   },
+  "unpkg": "./dist/index.js",
+  "jsdelivr": "./dist/index.js",
   "dependencies": {},
   "devDependencies": {
     "tsup": "^8.5.1",

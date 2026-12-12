@@ -1,7 +1,7 @@
 # Tool Architecture & Runtime Platform
 
 ## Overview
-SopKit provides a catalog of 977 web utilities. Prior to this redesign, monolithic imports of client packages and indiscriminate JSON loading degraded initial page loads.
+SopKit provides a catalog of 991 web utilities. Prior to this redesign, monolithic imports of client packages and indiscriminate JSON loading degraded initial page loads.
 
 The new architecture decouples tool definitions, metadata querying, and execution runtimes.
 

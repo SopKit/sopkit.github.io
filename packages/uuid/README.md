@@ -1,62 +1,87 @@
 # `@sopkit/uuid`
 
-[![Playground](https://img.shields.io/badge/SopKit-Playground-blueviolet?style=for-the-badge&logo=javascript)](https://sopkit.space/uuid-generator/)
-[![Security](https://img.shields.io/badge/Sandbox-100%25%20Client--Side-emerald?style=for-the-badge)](https://sopkit.space/uuid-generator/)
-<a href="https://visitorbadge.io/status?path=https%3A%2F%2Fsopkit.space%2Fuuid-generator%2F"><img src="https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fsopkit.space%2Fuuid-generator%2F&countColor=%23263759&style=flat" /></a>
+[![npm version](https://img.shields.io/npm/v/@sopkit/uuid.svg?style=flat-square&color=06b6d4)](https://www.npmjs.com/package/@sopkit/uuid)
+[![npm downloads](https://img.shields.io/npm/dm/@sopkit/uuid.svg?style=flat-square&color=22c55e)](https://www.npmjs.com/package/@sopkit/uuid)
+[![License: SopKit Non-Commercial](https://img.shields.io/badge/License-SopKit%20Non--Commercial-orange.svg?style=flat-square)](./LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg?style=flat-square)](https://sopkit.space/packages/uuid/)
 
-Premium, lightweight UUID v4 and v1 generator and validator for Browser and Node.js. Part of the SopKit utility ecosystem.
+Cryptographically secure UUID v4 (random) and v1 (timestamp) generation and validation. Part of the [SopKit](https://sopkit.space/) utility ecosystem.
 
-## Online Interactive Tool
-You can use the browser-based interactive version of this tool at [SopKit UUID Generator](https://sopkit.space/uuid-generator/).
+[Package docs](https://sopkit.space/packages/uuid/) · [Live tool](https://sopkit.space/uuid-generator/)
 
 ## Features
-- Cryptographically secure UUID v4 generation using Web Crypto API.
-- Fully compatible UUID v1 generation.
-- Highly optimized UUID validation.
-- UUID version detection.
-- Zero dependencies.
-- ESM and CommonJS support.
+
+- Secure random v4 and time-based v1 generation
+- Validation and version extraction
+- Zero dependencies, strictly typed, dual ESM + CJS
 
 ## Installation
+
 ```bash
 npm install @sopkit/uuid
+# or
+pnpm add @sopkit/uuid
+yarn add @sopkit/uuid
+bun add @sopkit/uuid
 ```
 
-## Quick Start
+## Usage
 
 ### ESM
+
 ```typescript
 import { v4, v1, validate, getVersion } from "@sopkit/uuid";
 
-// Generate UUID v4
-const uuid4 = v4(); // "f81d4fae-7dec-11d0-a765-00a0c91e6bf6"
-
-// Generate UUID v1
-const uuid1 = v1();
-
-// Validate
-validate(uuid4); // true
-validate("not-a-uuid"); // false
-
-// Get version
-getVersion(uuid4); // 4
-getVersion(uuid1); // 1
+v4();                    // "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d" (random)
+v1();                    // time-based UUID
+validate(v4());          // true
+getVersion(v4());        // 4
 ```
 
 ### CommonJS
-```javascript
-const { v4, validate } = require("@sopkit/uuid");
 
-const id = v4();
-console.log(validate(id)); // true
+```javascript
+const { v4 } = require("@sopkit/uuid");
 ```
 
+### TypeScript
+
+Types ship with the package (`dist/index.d.ts`) — no `@types/*` install needed:
+
+```typescript
+import { v4 } from "@sopkit/uuid";
+```
+
+## CDN / Browser (no build step)
+
+Use it directly in the browser as an ES module:
+
+```html
+<script type="module">
+  import { v4 } from "https://cdn.jsdelivr.net/npm/@sopkit/uuid@1.0.2/+esm";
+</script>
+```
+
+| CDN | URL |
+| :--- | :--- |
+| jsDelivr (ESM bundle) | `https://cdn.jsdelivr.net/npm/@sopkit/uuid@1.0.2/+esm` |
+| jsDelivr (file) | `https://cdn.jsdelivr.net/npm/@sopkit/uuid@1.0.2/dist/index.js` |
+| unpkg | `https://unpkg.com/@sopkit/uuid@1.0.2/dist/index.js` |
+| unpkg (module) | `https://unpkg.com/@sopkit/uuid@1.0.2/dist/index.js?module` |
+| esm.sh | `https://esm.sh/@sopkit/uuid@1.0.2` |
+
+## API Reference
+
+| Export | Description |
+| :--- | :--- |
+| `v4(): string` | Cryptographically secure random UUID. |
+| `v1(): string` | Timestamp-based UUID. |
+| `validate(uuid: string): boolean` | Whether the string is a well-formed UUID. |
+| `getVersion(uuid: string): number | null` | UUID version digit, or null if invalid. |
+
 ## License
-MIT © [SopKit](https://sopkit.space/)
 
-
-## License
-
-SopKit Non-Commercial License — see [LICENSE](./LICENSE). Free for personal and non-commercial use; commercial use requires permission.
+SopKit Non-Commercial License — see [LICENSE](./LICENSE) (`SEE LICENSE IN LICENSE`).
+Free for personal and non-commercial use; commercial use requires permission.
 
 Part of [SopKit](https://sopkit.space/) — 977 free browser-based tools, no signup.

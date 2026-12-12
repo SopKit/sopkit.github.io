@@ -4,7 +4,8 @@
 
 [![npm version](https://img.shields.io/npm/v/@sopkit/cli.svg?style=flat-square&color=06b6d4)](https://www.npmjs.com/package/@sopkit/cli)
 <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fwww.npmjs.com%2Fpackage%2F%40sopkit%2Fcli"><img src="https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fwww.npmjs.com%2Fpackage%2F%40sopkit%2Fcli&countColor=%23263759&style=flat" alt="Visitors" /></a>
-[![license](https://img.shields.io/npm/l/@sopkit/cli.svg?style=flat-square)](https://github.com/SopKit/sopkit.github.io/blob/main/LICENSE)
+[![npm downloads](https://img.shields.io/npm/dm/@sopkit/cli.svg?style=flat-square&color=22c55e)](https://www.npmjs.com/package/@sopkit/cli)
+[![License: SopKit Non-Commercial](https://img.shields.io/badge/License-SopKit%20Non--Commercial-orange.svg?style=flat-square)](./LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg?style=flat-square)](https://sopkit.space/packages/cli)
 
 Zero-dependency, standalone terminal application and developer toolkit. Operates both as an **interactive mouse-and-keyboard driven TUI app** (with live search and spatial hit testing) and as **direct scriptable CLI commands** for shell pipelines and CI workflows.
@@ -115,12 +116,16 @@ When executed without arguments (`sopkit`), the CLI launches the full interactiv
 
 ---
 
-## 📄 License
-MIT © [SopKit](https://sopkit.space/)
+## CDN
 
+Not applicable — `@sopkit/cli` is a terminal application, not a browser library.
+Run it with `npx @sopkit/cli` (or `pnpm dlx` / `yarn dlx` / `bunx`), or install it
+globally as shown above. For browser/CDN use, pick the individual libraries
+(`@sopkit/base64`, `@sopkit/csv`, …) — see [sopkit.space/packages](https://sopkit.space/packages/).
 
 ## License
 
-SopKit Non-Commercial License — see [LICENSE](./LICENSE). Free for personal and non-commercial use; commercial use requires permission.
+SopKit Non-Commercial License — see [LICENSE](./LICENSE) (`SEE LICENSE IN LICENSE`).
+Free for personal and non-commercial use; commercial use requires permission.
 
 Part of [SopKit](https://sopkit.space/) — 977 free browser-based tools, no signup.

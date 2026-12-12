@@ -55,7 +55,7 @@ Components are scattered across legacy and overlapping directories:
 1. **Desktop CLS (0.49)**: Unreserved ad container dimensions in `AdPlacement` and dynamic hydration shifts caused substantial layout displacement on initial desktop loads.
 2. **First-Party JavaScript Bloat**: The entire tool registry in `tools.json` (~355 KB raw) was loaded and parsed into client components during bundle initialization.
 3. **Cache Policy Inefficiencies**: Static assets and API responses were served with short default lifetimes (~10 minutes) instead of long-lived immutable content-hashed caching (`max-age=31536000, immutable`), creating ~444 KiB of redundant network re-fetching.
-4. **DOM Tree Over-Expansion**: Mobile DOM nodes exceeded 2,365 elements; Desktop DOM nodes reached 6,902 elements due to rendering massive lists of 977 tools directly into the DOM instead of utilizing virtualization or pagination.
+4. **DOM Tree Over-Expansion**: Mobile DOM nodes exceeded 2,365 elements; Desktop DOM nodes reached 6,902 elements due to rendering massive lists of 991 tools directly into the DOM instead of utilizing virtualization or pagination.
 5. **Third-Party Execution Contention**: Google Tag Manager and AdSense executed synchronously on initial thread startup without priority scheduling or idle deferral.
 
 ---

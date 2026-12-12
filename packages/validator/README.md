@@ -1,49 +1,89 @@
 # `@sopkit/validator`
 
-[![Playground](https://img.shields.io/badge/SopKit-Playground-blueviolet?style=for-the-badge&logo=javascript)](https://sopkit.space/seotoolkit/)
-[![Security](https://img.shields.io/badge/Sandbox-100%25%20Client--Side-emerald?style=for-the-badge)](https://sopkit.space/seotoolkit/)
-<a href="https://visitorbadge.io/status?path=https%3A%2F%2Fsopkit.space%2Fseotoolkit%2F"><img src="https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fsopkit.space%2Fseotoolkit%2F&countColor=%23263759&style=flat" /></a>
+[![npm version](https://img.shields.io/npm/v/@sopkit/validator.svg?style=flat-square&color=06b6d4)](https://www.npmjs.com/package/@sopkit/validator)
+[![npm downloads](https://img.shields.io/npm/dm/@sopkit/validator.svg?style=flat-square&color=22c55e)](https://www.npmjs.com/package/@sopkit/validator)
+[![License: SopKit Non-Commercial](https://img.shields.io/badge/License-SopKit%20Non--Commercial-orange.svg?style=flat-square)](./LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg?style=flat-square)](https://sopkit.space/packages/validator/)
 
-Premium, ultra-fast validation library for email, URLs, domains, IP addresses, credit cards, and MAC addresses. Part of the SopKit utility ecosystem.
+Strict, zero-dependency validation for emails, URLs, domains, IP addresses, MAC addresses, and credit cards. Part of the [SopKit](https://sopkit.space/) utility ecosystem.
 
-## Online Interactive Tool
-You can use the browser-based interactive version of this tool at [SopKit SEO Toolkit](https://sopkit.space/seotoolkit/).
+[Package docs](https://sopkit.space/packages/validator/) · [Live tool](https://sopkit.space/email-validator/)
 
 ## Features
-- Full RFC compliant Email validation
-- Standard URL parsing checks
-- Strict Domain name validation
-- IPv4 & IPv6 format validation
-- MAC address checks
-- Luhn Algorithm for Credit Card validation
-- Zero dependencies
-- ESM and CommonJS support
+
+- Email, URL, domain, IP, MAC, and credit-card checks
+- Boolean API — no exceptions on bad input
+- Zero dependencies, strictly typed, dual ESM + CJS
 
 ## Installation
+
 ```bash
 npm install @sopkit/validator
+# or
+pnpm add @sopkit/validator
+yarn add @sopkit/validator
+bun add @sopkit/validator
 ```
 
-## Quick Start
+## Usage
 
 ### ESM
-```typescript
-import { isEmail, isUrl, isDomain, isIp, isMacAddress, isCreditCard } from "@sopkit/validator";
 
-isEmail("shaswatraj3@gmail.com"); // true
+```typescript
+import { isEmail, isUrl, isIp, isCreditCard } from "@sopkit/validator";
+
+isEmail("dev@sopkit.space");   // true
 isUrl("https://sopkit.space"); // true
-isDomain("sopkit.space"); // true
-isIp("192.168.1.1"); // true
-isMacAddress("00:1A:2B:3C:4D:5E"); // true
-isCreditCard("49927398716"); // true (or false based on Luhn check)
+isIp("192.168.1.1");           // true
+isCreditCard("4242 4242 4242 4242"); // true (Luhn-checked)
 ```
 
+### CommonJS
+
+```javascript
+const { isEmail } = require("@sopkit/validator");
+```
+
+### TypeScript
+
+Types ship with the package (`dist/index.d.ts`) — no `@types/*` install needed:
+
+```typescript
+import { isEmail } from "@sopkit/validator";
+```
+
+## CDN / Browser (no build step)
+
+Use it directly in the browser as an ES module:
+
+```html
+<script type="module">
+  import { isEmail } from "https://cdn.jsdelivr.net/npm/@sopkit/validator@1.0.2/+esm";
+</script>
+```
+
+| CDN | URL |
+| :--- | :--- |
+| jsDelivr (ESM bundle) | `https://cdn.jsdelivr.net/npm/@sopkit/validator@1.0.2/+esm` |
+| jsDelivr (file) | `https://cdn.jsdelivr.net/npm/@sopkit/validator@1.0.2/dist/index.js` |
+| unpkg | `https://unpkg.com/@sopkit/validator@1.0.2/dist/index.js` |
+| unpkg (module) | `https://unpkg.com/@sopkit/validator@1.0.2/dist/index.js?module` |
+| esm.sh | `https://esm.sh/@sopkit/validator@1.0.2` |
+
+## API Reference
+
+| Export | Description |
+| :--- | :--- |
+| `isEmail(email: string): boolean` | Email address validation. |
+| `isUrl(url: string): boolean` | Absolute URL validation. |
+| `isDomain(domain: string): boolean` | Domain name validation. |
+| `isIp(ip: string): boolean` | IPv4/IPv6 address validation. |
+| `isMacAddress(mac: string): boolean` | MAC address validation. |
+| `isCreditCard(cardNumber: string): boolean` | Card number validation (Luhn). |
+
 ## License
-MIT © [SopKit](https://sopkit.space/)
 
-
-## License
-
-SopKit Non-Commercial License — see [LICENSE](./LICENSE). Free for personal and non-commercial use; commercial use requires permission.
+SopKit Non-Commercial License — see [LICENSE](./LICENSE) (`SEE LICENSE IN LICENSE`).
+Free for personal and non-commercial use; commercial use requires permission.
 
 Part of [SopKit](https://sopkit.space/) — 977 free browser-based tools, no signup.

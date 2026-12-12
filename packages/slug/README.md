@@ -1,60 +1,85 @@
 # `@sopkit/slug`
 
-[![Playground](https://img.shields.io/badge/SopKit-Playground-blueviolet?style=for-the-badge&logo=javascript)](https://sopkit.space/slug-generator/)
-[![Security](https://img.shields.io/badge/Sandbox-100%25%20Client--Side-emerald?style=for-the-badge)](https://sopkit.space/slug-generator/)
-<a href="https://visitorbadge.io/status?path=https%3A%2F%2Fsopkit.space%2Fslug-generator%2F"><img src="https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fsopkit.space%2Fslug-generator%2F&countColor=%23263759&style=flat" /></a>
+[![npm version](https://img.shields.io/npm/v/@sopkit/slug.svg?style=flat-square&color=06b6d4)](https://www.npmjs.com/package/@sopkit/slug)
+[![npm downloads](https://img.shields.io/npm/dm/@sopkit/slug.svg?style=flat-square&color=22c55e)](https://www.npmjs.com/package/@sopkit/slug)
+[![License: SopKit Non-Commercial](https://img.shields.io/badge/License-SopKit%20Non--Commercial-orange.svg?style=flat-square)](./LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg?style=flat-square)](https://sopkit.space/packages/slug/)
 
-Premium, lightweight URL slug generator and text clean-up utility with full Unicode/diacritics support. Part of the SopKit utility ecosystem.
+Accent-normalized, multilingual URL slug generator for SEO-friendly routing. Part of the [SopKit](https://sopkit.space/) utility ecosystem.
 
-## Online Interactive Tool
-You can use the browser-based interactive version of this tool at [SopKit Slug Generator](https://sopkit.space/slug-generator/).
+[Package docs](https://sopkit.space/packages/slug/) · [Live tool](https://sopkit.space/slug-generator/)
 
 ## Features
-- Unicode normalization (decomposes accents and diacritics like `é` ➜ `e`)
-- Custom separators (e.g. `-`, `_`, or custom characters)
-- Case control (force lowercase/preserve case)
-- Strict clean-up filters out special URL-breaking symbols
-- Zero dependencies
-- ESM and CommonJS support
+
+- Diacritics/accent normalization (Café → cafe)
+- Custom separator, lowercase, and strict modes
+- Zero dependencies, strictly typed, dual ESM + CJS
 
 ## Installation
+
 ```bash
 npm install @sopkit/slug
+# or
+pnpm add @sopkit/slug
+yarn add @sopkit/slug
+bun add @sopkit/slug
 ```
 
-## Quick Start
+## Usage
 
 ### ESM
+
 ```typescript
 import { slugify, isValid } from "@sopkit/slug";
 
-// Standard slugification
-slugify("Hello World & Universe!"); // "hello-world-universe"
-
-// Accent normalization
-slugify("Café & résumé"); // "cafe-resume"
-
-// Custom options
-slugify("User Profile ID", { separator: "_", lowercase: false }); // "User_Profile_ID"
-
-// Validation
-isValid("hello-world"); // true
-isValid("hello world!"); // false
+slugify("Café & Résumé!");                    // "cafe-resume"
+slugify("Hello World", { separator: "_" });   // "hello_world"
+isValid("cafe-resume");                       // true
 ```
 
 ### CommonJS
+
 ```javascript
 const { slugify } = require("@sopkit/slug");
-
-const slug = slugify("SopKit Slugify"); // "sopkit-slugify"
 ```
 
+### TypeScript
+
+Types ship with the package (`dist/index.d.ts`) — no `@types/*` install needed:
+
+```typescript
+import { slugify } from "@sopkit/slug";
+```
+
+## CDN / Browser (no build step)
+
+Use it directly in the browser as an ES module:
+
+```html
+<script type="module">
+  import { slugify } from "https://cdn.jsdelivr.net/npm/@sopkit/slug@1.0.2/+esm";
+</script>
+```
+
+| CDN | URL |
+| :--- | :--- |
+| jsDelivr (ESM bundle) | `https://cdn.jsdelivr.net/npm/@sopkit/slug@1.0.2/+esm` |
+| jsDelivr (file) | `https://cdn.jsdelivr.net/npm/@sopkit/slug@1.0.2/dist/index.js` |
+| unpkg | `https://unpkg.com/@sopkit/slug@1.0.2/dist/index.js` |
+| unpkg (module) | `https://unpkg.com/@sopkit/slug@1.0.2/dist/index.js?module` |
+| esm.sh | `https://esm.sh/@sopkit/slug@1.0.2` |
+
+## API Reference
+
+| Export | Description |
+| :--- | :--- |
+| `slugify(text: string, options?: SlugOptions): string` | Options: `separator` (default `-`), `lowercase`, `strict`. |
+| `isValid(slug: string, separator?: string): boolean` | Whether a string conforms to slug format. |
+| `SlugOptions` | Exported TypeScript interface. |
+
 ## License
-MIT © [SopKit](https://sopkit.space/)
 
-
-## License
-
-SopKit Non-Commercial License — see [LICENSE](./LICENSE). Free for personal and non-commercial use; commercial use requires permission.
+SopKit Non-Commercial License — see [LICENSE](./LICENSE) (`SEE LICENSE IN LICENSE`).
+Free for personal and non-commercial use; commercial use requires permission.
 
 Part of [SopKit](https://sopkit.space/) — 977 free browser-based tools, no signup.

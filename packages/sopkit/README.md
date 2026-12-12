@@ -1,11 +1,12 @@
-# sopkit
+# `@sopkit/sopkit`
 
 > ⚡ **Official SopKit Developer Toolkit & Terminal Suite** — 17+ high-performance offline developer tools directly in your terminal.
 
-[![npm version](https://img.shields.io/npm/v/sopkit.svg?style=flat-square&color=38bdf8)](https://www.npmjs.com/package/sopkit)
-[![npm downloads](https://img.shields.io/npm/dm/sopkit.svg?style=flat-square&color=22c55e)](https://www.npmjs.com/package/sopkit)
+[![npm version](https://img.shields.io/npm/v/@sopkit/sopkit.svg?style=flat-square&color=38bdf8)](https://www.npmjs.com/package/@sopkit/sopkit)
+[![npm downloads](https://img.shields.io/npm/dm/@sopkit/sopkit.svg?style=flat-square&color=22c55e)](https://www.npmjs.com/package/@sopkit/sopkit)
 <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fwww.npmjs.com%2Fpackage%2F%40sopkit%2Fsopkit"><img src="https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fwww.npmjs.com%2Fpackage%2F%40sopkit%2Fsopkit&countColor=%23263759&style=flat" /></a>
-[![License: SopKit Non-Commercial](https://img.shields.io/badge/License-SopKit%20Non--Commercial-orange.svg?style=flat-square)](../../LICENSE)
+[![License: SopKit Non-Commercial](https://img.shields.io/badge/License-SopKit%20Non--Commercial-orange.svg?style=flat-square)](./LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg?style=flat-square)](https://sopkit.space/packages/sopkit/)
 
 Run 17+ essential developer tools in your terminal without internet, zero tracking, and instant execution.
 
@@ -14,13 +15,15 @@ Run 17+ essential developer tools in your terminal without internet, zero tracki
 ## ⚡ Instant Usage (No Installation Required)
 
 ```bash
-npx sopkit
+npx @sopkit/sopkit
+# or: pnpm dlx @sopkit/sopkit / yarn dlx @sopkit/sopkit / bunx @sopkit/sopkit
 ```
 
 Or install globally:
 
 ```bash
-npm install -g sopkit
+npm install -g @sopkit/sopkit
+# or: pnpm add -g @sopkit/sopkit / yarn global add @sopkit/sopkit / bun add -g @sopkit/sopkit
 ```
 
 Then run anywhere:
@@ -97,6 +100,16 @@ sopkit validator ip "192.168.1.1"
 
 Looking for graphical browser-based tools? Visit [sopkit.space](https://sopkit.space) for 977 free online utilities.
 
+## CDN
+
+Not applicable — `@sopkit/sopkit` is a terminal application, not a browser library.
+Run it with `npx @sopkit/sopkit` (or `pnpm dlx` / `yarn dlx` / `bunx`), or install it
+globally as shown above. For browser/CDN use, pick the individual libraries
+(`@sopkit/base64`, `@sopkit/csv`, …) — see [sopkit.space/packages](https://sopkit.space/packages/).
+
 ## License
 
-MIT © [SopKit](https://sopkit.space)
+SopKit Non-Commercial License — see [LICENSE](./LICENSE) (`SEE LICENSE IN LICENSE`).
+Free for personal and non-commercial use; commercial use requires permission.
+
+Part of [SopKit](https://sopkit.space/) — 977 free browser-based tools, no signup.
