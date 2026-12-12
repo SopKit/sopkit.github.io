@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Extract PDF Images",
-	description: "Save the images embedded inside a PDF. Free Extract PDF Images on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Save the images embedded inside a PDF. Free Extract PDF Images on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-images",
 	category: "pdf",
 });

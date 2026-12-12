@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Add / Subtract Days",
-	description: "The date N days before or after another. Free Add / Subtract Days on SopKit — Runs locally in your browser with no file uploads.",
+	description: "The date N days before or after another. Free Add / Subtract Days on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/add-days",
 	category: "calculators",
 });

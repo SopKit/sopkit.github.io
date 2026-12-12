@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Small Caps Text",
-	description: "sᴍᴀʟʟ ᴄᴀᴘs Unicode text. Runs locally in your browser with no file uploads. Fast, free, and no signup needed.",
+	description: "sᴍᴀʟʟ ᴄᴀᴘs Unicode text. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
 	route: "/small-caps-text",
 	category: "text",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Encrypt Text",
-	description: "Turn a message into password-protected Base64. Free Encrypt Text on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Turn a message into password-protected Base64. Free Encrypt Text on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/encrypt-text",
 	category: "security",
 });

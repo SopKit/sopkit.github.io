@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON Lines to CSV",
-	description: "Export JSON Lines objects as a CSV table. Free JSON Lines to CSV on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Export JSON Lines objects as a CSV table. Free JSON Lines to CSV on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/jsonl-to-csv",
 	category: "data",
 });

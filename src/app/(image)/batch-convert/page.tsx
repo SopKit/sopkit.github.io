@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Batch Converter",
-	description: "Convert many images to one format. Free Batch Converter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Convert many images to one format. Free Batch Converter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/batch-convert",
 	category: "image",
 });

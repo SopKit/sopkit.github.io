@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON Sort Keys",
-	description: "Alphabetize keys at every level. Free JSON Sort Keys on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Alphabetize keys at every level. Free JSON Sort Keys on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/json-sort-keys",
 	category: "developer",
 });

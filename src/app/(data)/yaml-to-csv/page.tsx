@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "YAML to CSV",
-	description: "Convert a YAML sequence of maps into a CSV table. Free YAML to CSV on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Convert a YAML sequence of maps into a CSV table. Free YAML to CSV on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/yaml-to-csv",
 	category: "data",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Excel to CSV",
-	description: "Export cell values from an XLSX sheet to CSV. Free Excel to CSV on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Export cell values from an XLSX sheet to CSV. Free Excel to CSV on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/xlsx-to-csv",
 	category: "data",
 });

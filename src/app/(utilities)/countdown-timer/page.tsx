@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Countdown",
-	description: "Live countdown to (or time since) any date. Free Countdown on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Live countdown to (or time since) any date. Free Countdown on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/countdown-timer",
 	category: "utilities",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Browser Mockup",
-	description: "Put a screenshot in a browser window. Free Browser Mockup on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Put a screenshot in a browser window. Free Browser Mockup on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/browser-mockup",
 	category: "image",
 });

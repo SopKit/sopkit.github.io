@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSV to vCard",
-	description: "Build a VCF contact file from named CSV fields. Free CSV to vCard on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Build a VCF contact file from named CSV fields. Free CSV to vCard on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/csv-to-vcard",
 	category: "data",
 });

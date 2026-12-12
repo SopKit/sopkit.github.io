@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Video Joiner",
-	description: "Combine video clips in order, with optional audio. Free Video Joiner on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Combine video clips in order, with optional audio. Free Video Joiner on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/video-joiner",
 	category: "video",
 });

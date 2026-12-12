@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Line Counter",
-	description: "Lines, blank lines and the longest line. Free Line Counter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Lines, blank lines and the longest line. Free Line Counter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/line-counter",
 	category: "text",
 });

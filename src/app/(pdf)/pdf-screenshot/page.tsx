@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Screenshot",
-	description: "Capture a region of a page as a crisp PNG. Free PDF Screenshot on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Capture a region of a page as a crisp PNG. Free PDF Screenshot on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-screenshot",
 	category: "pdf",
 });

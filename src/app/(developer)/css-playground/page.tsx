@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSS Playground",
-	description: "Try CSS against live HTML. Runs locally in your browser with no file uploads. Fast, free, and no signup needed.",
+	description: "Try CSS against live HTML. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
 	route: "/css-playground",
 	category: "developer",
 });

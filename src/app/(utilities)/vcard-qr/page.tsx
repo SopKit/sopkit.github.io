@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Contact QR Code (vCard)",
-	description: "A scannable business card. Free Contact QR Code (vCard) on SopKit — Runs locally in your browser with no file uploads.",
+	description: "A scannable business card. Free Contact QR Code (vCard) on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/vcard-qr",
 	category: "utilities",
 });

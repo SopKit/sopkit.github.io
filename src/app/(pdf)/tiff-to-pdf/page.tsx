@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "TIFF to PDF",
-	description: "Convert ordered pages from a TIFF scan into one PDF. Free TIFF to PDF on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Convert ordered pages from a TIFF scan into one PDF. Free TIFF to PDF on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/tiff-to-pdf",
 	category: "pdf",
 });

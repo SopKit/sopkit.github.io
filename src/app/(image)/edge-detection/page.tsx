@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Edge Detection",
-	description: "Sobel edges: outlines of an image. Free Edge Detection on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Sobel edges: outlines of an image. Free Edge Detection on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/edge-detection",
 	category: "image",
 });

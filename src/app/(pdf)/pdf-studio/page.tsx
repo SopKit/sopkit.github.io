@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Studio",
-	description: "Organize, annotate, sign and watermark, all in one workspace. Free PDF Studio on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Organize, annotate, sign and watermark, all in one workspace. Free PDF Studio on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-studio",
 	category: "pdf",
 });

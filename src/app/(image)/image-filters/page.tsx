@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Image Filters",
-	description: "Apply film looks like Noir, Warm and Matte. Free Image Filters on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Apply film looks like Noir, Warm and Matte. Free Image Filters on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/image-filters",
 	category: "image",
 });

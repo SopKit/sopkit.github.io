@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Encrypt File",
-	description: "Lock any file with a password (AES-256-GCM). Free Encrypt File on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Lock any file with a password (AES-256-GCM). Free Encrypt File on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/encrypt-file",
 	category: "security",
 });

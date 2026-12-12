@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "TSV to CSV",
-	description: "Tab-separated to comma-separated, with correct quoting. Free TSV to CSV on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Tab-separated to comma-separated, with correct quoting. Free TSV to CSV on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/tsv-to-csv",
 	category: "data",
 });

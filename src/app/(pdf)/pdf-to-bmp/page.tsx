@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF to BMP",
-	description: "Render selected PDF pages as individual bitmap images. Free PDF to BMP on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Render selected PDF pages as individual bitmap images. Free PDF to BMP on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-to-bmp",
 	category: "pdf",
 });

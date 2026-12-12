@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "SVG Optimizer",
-	description: "Minify SVG and strip editor metadata. Free SVG Optimizer on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Minify SVG and strip editor metadata. Free SVG Optimizer on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/svg-optimizer",
 	category: "design",
 });

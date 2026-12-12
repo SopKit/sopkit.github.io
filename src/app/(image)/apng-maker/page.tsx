@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Animated PNG Maker",
-	description: "Make an APNG from still PNGs with individual frame durations and loop settings. Runs locally in your browser with no file uploads.",
+	description: "Make an APNG from still PNGs with individual frame durations and loop settings. Runs locally in your browser with most tools process on-device.",
 	route: "/apng-maker",
 	category: "image",
 });

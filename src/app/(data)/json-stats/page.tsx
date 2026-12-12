@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON Statistics",
-	description: "Count JSON values, types, keys and nesting depth. Free JSON Statistics on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Count JSON values, types, keys and nesting depth. Free JSON Statistics on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/json-stats",
 	category: "data",
 });

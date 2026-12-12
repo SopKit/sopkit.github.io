@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Photo Editor",
-	description: "Crop, adjust, filter, annotate and layer photos. Free Photo Editor on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Crop, adjust, filter, annotate and layer photos. Free Photo Editor on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/photo-editor",
 	category: "image",
 });

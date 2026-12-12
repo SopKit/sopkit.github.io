@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Contact Sheet",
-	description: "Lay out many images in a captioned grid. Free Contact Sheet on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Lay out many images in a captioned grid. Free Contact Sheet on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/contact-sheet",
 	category: "image",
 });

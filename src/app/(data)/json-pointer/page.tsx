@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON Pointer",
-	description: "Select a value using an RFC 6901 JSON Pointer. Free JSON Pointer on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Select a value using an RFC 6901 JSON Pointer. Free JSON Pointer on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/json-pointer",
 	category: "data",
 });

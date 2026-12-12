@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON5 to JSON",
-	description: "Convert JSON5 documents to standard JSON. Free JSON5 to JSON on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Convert JSON5 documents to standard JSON. Free JSON5 to JSON on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/json5-to-json",
 	category: "data",
 });

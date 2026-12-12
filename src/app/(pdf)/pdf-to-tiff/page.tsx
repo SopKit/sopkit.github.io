@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF to TIFF",
-	description: "Render selected PDF pages as individual TIFF images. Free PDF to TIFF on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Render selected PDF pages as individual TIFF images. Free PDF to TIFF on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-to-tiff",
 	category: "pdf",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Gamma Correction",
-	description: "Brighten or darken midtones. Free Gamma Correction on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Brighten or darken midtones. Free Gamma Correction on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/gamma-correction",
 	category: "image",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Extract Hashtags",
-	description: "Collect #hashtags from posts. Free Extract Hashtags on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Collect #hashtags from posts. Free Extract Hashtags on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/extract-hashtags",
 	category: "text",
 });

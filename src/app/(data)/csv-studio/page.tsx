@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSV Studio",
-	description: "Explore, profile, clean, chart and export tabular data. Free CSV Studio on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Explore, profile, clean, chart and export tabular data. Free CSV Studio on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/csv-studio",
 	category: "data",
 });

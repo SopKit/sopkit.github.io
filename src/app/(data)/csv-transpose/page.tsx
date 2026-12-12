@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSV Transpose",
-	description: "Swap rows and columns in a CSV table. Free CSV Transpose on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Swap rows and columns in a CSV table. Free CSV Transpose on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/csv-transpose",
 	category: "data",
 });

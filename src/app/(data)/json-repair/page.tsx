@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON Repair",
-	description: "Repair common JSON syntax errors and download valid JSON. Free JSON Repair on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Repair common JSON syntax errors and download valid JSON. Free JSON Repair on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/json-repair",
 	category: "data",
 });

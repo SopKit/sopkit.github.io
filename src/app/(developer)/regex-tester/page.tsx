@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Regex Tester",
-	description: "Live matching, capture groups and replace. Free Regex Tester on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Live matching, capture groups and replace. Free Regex Tester on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/regex-tester",
 	category: "developer",
 });

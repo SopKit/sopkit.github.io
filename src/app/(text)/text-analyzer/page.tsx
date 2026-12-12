@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Text Analyzer",
-	description: "Words, sentences, paragraphs, reading time. Free Text Analyzer on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Words, sentences, paragraphs, reading time. Free Text Analyzer on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/text-analyzer",
 	category: "text",
 });

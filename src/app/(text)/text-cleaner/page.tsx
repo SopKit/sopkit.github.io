@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Text Cleaner",
-	description: "Trim, dedupe, sort and clean up messy text. Free Text Cleaner on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Trim, dedupe, sort and clean up messy text. Free Text Cleaner on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/text-cleaner",
 	category: "text",
 });

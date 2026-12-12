@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "World Clock",
-	description: "Current time across cities and time zones. Free World Clock on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Current time across cities and time zones. Free World Clock on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/world-clock",
 	category: "utilities",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Bubble Text",
-	description: "Ⓒⓘⓡⓒⓛⓔⓓ and squared letters. Runs locally in your browser with no file uploads. Fast, free, and no signup needed.",
+	description: "Ⓒⓘⓡⓒⓛⓔⓓ and squared letters. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
 	route: "/bubble-text",
 	category: "text",
 });

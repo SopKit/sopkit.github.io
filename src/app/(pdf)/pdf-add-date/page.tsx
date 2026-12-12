@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Add Date to PDF",
-	description: "Stamp today’s (or any) date on every page. Free Add Date to PDF on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Stamp today’s (or any) date on every page. Free Add Date to PDF on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-add-date",
 	category: "pdf",
 });

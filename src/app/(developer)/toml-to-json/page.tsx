@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "TOML to JSON",
-	description: "Convert TOML settings to standard JSON. Free TOML to JSON on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Convert TOML settings to standard JSON. Free TOML to JSON on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/toml-to-json",
 	category: "developer",
 });

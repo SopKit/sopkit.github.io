@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Mock JSON Generator",
-	description: "Synthetic JSON records from a schema. Free Mock JSON Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Synthetic JSON records from a schema. Free Mock JSON Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/mock-json",
 	category: "developer",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Extract Mentions",
-	description: "Collect @mentions from posts. Free Extract Mentions on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Collect @mentions from posts. Free Extract Mentions on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/extract-mentions",
 	category: "text",
 });

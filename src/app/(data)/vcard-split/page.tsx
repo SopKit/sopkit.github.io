@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Split vCard Files",
-	description: "Save each contact as its own VCF download. Free Split vCard Files on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Save each contact as its own VCF download. Free Split vCard Files on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/vcard-split",
 	category: "data",
 });

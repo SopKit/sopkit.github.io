@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Find & Replace",
-	description: "Replace text with plain or regex search. Free Find & Replace on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Replace text with plain or regex search. Free Find & Replace on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/find-replace",
 	category: "text",
 });

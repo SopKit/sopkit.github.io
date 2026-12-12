@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Audio Trimmer",
-	description: "Cut a section of audio and save it as WAV. Free Audio Trimmer on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Cut a section of audio and save it as WAV. Free Audio Trimmer on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/audio-trimmer",
 	category: "audio",
 });
