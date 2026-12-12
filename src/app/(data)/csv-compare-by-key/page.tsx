@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Compare CSV by Key",
-	description: "Find added, removed and changed records by a shared key. Free Compare CSV by Key on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Find added, removed and changed records by a shared key. Free Compare CSV by Key on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/csv-compare-by-key",
 	category: "data",
 });

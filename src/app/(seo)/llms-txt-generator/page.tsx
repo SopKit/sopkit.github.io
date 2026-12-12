@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "llms.txt Generator",
-	description: "Build an llms.txt file with a site summary and page links. Free llms.txt Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Build an llms.txt file with a site summary and page links. Free llms.txt Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/llms-txt-generator",
 	category: "seo",
 });

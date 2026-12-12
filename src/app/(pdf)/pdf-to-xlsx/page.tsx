@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Text Tables to Excel",
-	description: "Extract aligned selectable PDF text to separate workbook sheets. Free PDF Text Tables to Excel on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Extract aligned selectable PDF text to separate workbook sheets. Free PDF Text Tables to Excel on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-to-xlsx",
 	category: "pdf",
 });

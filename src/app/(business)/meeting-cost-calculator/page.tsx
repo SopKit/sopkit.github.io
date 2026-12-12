@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Meeting Cost Calculator",
-	description: "Estimate meeting cost from duration, rate and number of participants. Runs locally in your browser with no file uploads.",
+	description: "Estimate meeting cost from duration, rate and number of participants. Runs locally in your browser with most tools process on-device.",
 	route: "/meeting-cost-calculator",
 	category: "business",
 });

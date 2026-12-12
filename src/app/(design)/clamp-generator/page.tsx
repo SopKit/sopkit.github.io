@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSS clamp() Generator",
-	description: "Fluid font sizes and spacing between two viewport widths. Free CSS clamp() Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Fluid font sizes and spacing between two viewport widths. Free CSS clamp() Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/clamp-generator",
 	category: "design",
 });

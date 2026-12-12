@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Keyboard Inspector",
-	description: "See key, code and modifiers for any keypress, plus app shortcuts. Free Keyboard Inspector on SopKit — Runs locally in your browser with no file uploads.",
+	description: "See key, code and modifiers for any keypress, plus app shortcuts. Free Keyboard Inspector on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/keyboard-tester",
 	category: "developer",
 });

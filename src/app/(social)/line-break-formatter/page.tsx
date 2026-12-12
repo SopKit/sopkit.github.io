@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Line Break Formatter",
-	description: "Keep blank lines in Instagram and LinkedIn posts. Free Line Break Formatter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Keep blank lines in Instagram and LinkedIn posts. Free Line Break Formatter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/line-break-formatter",
 	category: "social",
 });

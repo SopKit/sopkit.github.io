@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Random Team Maker",
-	description: "Shuffle participants into teams with balanced sizes. Free Random Team Maker on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Shuffle participants into teams with balanced sizes. Free Random Team Maker on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/random-team-maker",
 	category: "utilities",
 });

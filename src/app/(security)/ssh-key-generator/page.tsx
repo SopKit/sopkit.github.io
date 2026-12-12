@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "SSH Key Generator",
-	description: "id_ed25519 / id_rsa key pairs ready for ~/.ssh and GitHub. Free SSH Key Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "id_ed25519 / id_rsa key pairs ready for ~/.ssh and GitHub. Free SSH Key Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/ssh-key-generator",
 	category: "security",
 });

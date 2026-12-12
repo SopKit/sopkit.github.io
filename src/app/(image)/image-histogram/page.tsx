@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Image Channel Histogram",
-	description: "Count red, green, blue and alpha values by intensity. Free Image Channel Histogram on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Count red, green, blue and alpha values by intensity. Free Image Channel Histogram on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/image-histogram",
 	category: "image",
 });

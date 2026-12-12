@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Key Pair Generator",
-	description: "Ed25519, RSA and ECDSA keys as OpenSSH, PEM and JWK. Free Key Pair Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Ed25519, RSA and ECDSA keys as OpenSSH, PEM and JWK. Free Key Pair Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/key-pair-generator",
 	category: "security",
 });

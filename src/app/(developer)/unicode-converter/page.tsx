@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Unicode Escape Converter",
-	description: "Text ⇄ \\u escapes, code points and back. Free Unicode Escape Converter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Text ⇄ \\u escapes, code points and back. Free Unicode Escape Converter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/unicode-converter",
 	category: "developer",
 });

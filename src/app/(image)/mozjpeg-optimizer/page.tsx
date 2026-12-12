@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "MozJPEG Optimizer",
-	description: "Re-encode images as JPEG with MozJPEG compression controls. Free MozJPEG Optimizer on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Re-encode images as JPEG with MozJPEG compression controls. Free MozJPEG Optimizer on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/mozjpeg-optimizer",
 	category: "image",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "X / Twitter Header (1500×500)",
-	description: "Profile header with avatar overlap guide. Free X / Twitter Header (1500×500) on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Profile header with avatar overlap guide. Free X / Twitter Header (1500×500) on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/x-header-image",
 	category: "social",
 });

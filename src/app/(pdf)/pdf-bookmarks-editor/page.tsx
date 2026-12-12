@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Replace PDF Bookmarks",
-	description: "Create or replace PDF bookmarks from a JSON outline. Free Replace PDF Bookmarks on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Create or replace PDF bookmarks from a JSON outline. Free Replace PDF Bookmarks on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-bookmarks-editor",
 	category: "pdf",
 });

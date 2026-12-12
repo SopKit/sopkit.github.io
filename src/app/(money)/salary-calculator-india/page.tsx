@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Salary Calculator India",
-	description: "Calculate monthly in-hand take-home salary from annual CTC in India with PF, professional tax, and income tax deductions. 100% private browser calculator.",
+	description: "Calculate monthly in-hand take-home salary from annual CTC in India with PF, professional tax, and income tax deductions. privacy-focused browser calculator.",
 	route: "/salary-calculator-india",
 	category: "money",
 });

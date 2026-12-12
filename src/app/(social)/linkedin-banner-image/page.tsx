@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "LinkedIn Banner (1584×396)",
-	description: "Profile background banner. Free LinkedIn Banner (1584×396) on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Profile background banner. Free LinkedIn Banner (1584×396) on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/linkedin-banner-image",
 	category: "social",
 });

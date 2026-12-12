@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "GeoJSON Coordinate Bounds",
-	description: "Calculate longitude and latitude extrema for GeoJSON. Free GeoJSON Coordinate Bounds on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Calculate longitude and latitude extrema for GeoJSON. Free GeoJSON Coordinate Bounds on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/geojson-bounds",
 	category: "data",
 });

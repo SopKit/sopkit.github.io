@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Whitespace Visualizer",
-	description: "Reveal tabs, NBSPs and invisible characters. Free Whitespace Visualizer on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Reveal tabs, NBSPs and invisible characters. Free Whitespace Visualizer on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/whitespace-visualizer",
 	category: "text",
 });

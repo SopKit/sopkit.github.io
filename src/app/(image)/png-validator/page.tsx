@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PNG Structure Validator",
-	description: "Check PNG signature, required chunks, ordering and CRCs. Free PNG Structure Validator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Check PNG signature, required chunks, ordering and CRCs. Free PNG Structure Validator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/png-validator",
 	category: "image",
 });

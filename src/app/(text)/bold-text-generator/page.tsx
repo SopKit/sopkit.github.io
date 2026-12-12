@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Bold Text Generator",
-	description: "𝐁𝐨𝐥𝐝 Unicode text for posts and bios. Free Bold Text Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "𝐁𝐨𝐥𝐝 Unicode text for posts and bios. Free Bold Text Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/bold-text-generator",
 	category: "text",
 });

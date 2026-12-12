@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON Structural Diff",
-	description: "Compare JSON values and export changes as JSON Patch. Free JSON Structural Diff on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Compare JSON values and export changes as JSON Patch. Free JSON Structural Diff on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/json-structural-diff",
 	category: "data",
 });

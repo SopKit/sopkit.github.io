@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Repeated Phrase Finder",
-	description: "Phrases you used more than once. Free Repeated Phrase Finder on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Phrases you used more than once. Free Repeated Phrase Finder on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/repeated-phrase-finder",
 	category: "text",
 });

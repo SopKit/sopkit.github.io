@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Social Image Resizer",
-	description: "Fit a photo to any platform size with safe areas. Free Social Image Resizer on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Fit a photo to any platform size with safe areas. Free Social Image Resizer on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/social-image-resizer",
 	category: "social",
 });

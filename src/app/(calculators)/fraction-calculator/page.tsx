@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Fraction Calculator",
-	description: "Add, subtract, multiply and divide fractions. Free Fraction Calculator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Add, subtract, multiply and divide fractions. Free Fraction Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/fraction-calculator",
 	category: "calculators",
 });

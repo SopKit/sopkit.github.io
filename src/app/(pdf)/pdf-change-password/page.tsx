@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Change PDF Password",
-	description: "Replace the password or permissions of a protected PDF. Free Change PDF Password on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Replace the password or permissions of a protected PDF. Free Change PDF Password on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-change-password",
 	category: "pdf",
 });

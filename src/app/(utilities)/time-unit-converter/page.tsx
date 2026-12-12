@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Time Unit Converter",
-	description: "Convert nanoseconds through centuries using Gregorian averages for calendar units. Runs locally in your browser with no file uploads.",
+	description: "Convert nanoseconds through centuries using Gregorian averages for calendar units. Runs locally in your browser with most tools process on-device.",
 	route: "/time-unit-converter",
 	category: "utilities",
 });

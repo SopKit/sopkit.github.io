@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Audio BPM Detector",
-	description: "Estimate tempo and the first beat from an audio recording. Free Audio BPM Detector on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Estimate tempo and the first beat from an audio recording. Free Audio BPM Detector on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/audio-bpm-detector",
 	category: "audio",
 });

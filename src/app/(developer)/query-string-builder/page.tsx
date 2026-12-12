@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Query String Builder",
-	description: "Build properly encoded ?key=value strings. Free Query String Builder on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Build properly encoded ?key=value strings. Free Query String Builder on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/query-string-builder",
 	category: "developer",
 });

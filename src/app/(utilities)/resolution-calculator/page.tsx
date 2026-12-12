@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Resolution Calculator",
-	description: "Megapixels, aspect ratio and pixel density. Free Resolution Calculator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Megapixels, aspect ratio and pixel density. Free Resolution Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/resolution-calculator",
 	category: "utilities",
 });

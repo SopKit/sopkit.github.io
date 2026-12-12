@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Random Number Generator",
-	description: "Secure random numbers in any range, unique or sorted. Free Random Number Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Secure random numbers in any range, unique or sorted. Free Random Number Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/random-number",
 	category: "utilities",
 });

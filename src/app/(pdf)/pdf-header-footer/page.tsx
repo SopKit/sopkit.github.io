@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Header & Footer",
-	description: "Add file name, dates and page numbers to the top and bottom. Free PDF Header & Footer on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Add file name, dates and page numbers to the top and bottom. Free PDF Header & Footer on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-header-footer",
 	category: "pdf",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Color Blindness Simulator",
-	description: "See images and palettes as people with color vision deficiencies do. Runs locally in your browser with no file uploads.",
+	description: "See images and palettes as people with color vision deficiencies do. Runs locally in your browser with most tools process on-device.",
 	route: "/color-blindness-simulator",
 	category: "design",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Replace Video Audio",
-	description: "Swap the video soundtrack with a local audio file. Free Replace Video Audio on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Swap the video soundtrack with a local audio file. Free Replace Video Audio on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/video-replace-audio",
 	category: "video",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Color Space Inspector",
-	description: "Image color spaces (RGB, CMYK, gray) and annotation types. Free PDF Color Space Inspector on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Image color spaces (RGB, CMYK, gray) and annotation types. Free PDF Color Space Inspector on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-color-space",
 	category: "pdf",
 });

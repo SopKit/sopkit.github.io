@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "X / Twitter Post Image (1600×900)",
-	description: "In-feed images that don’t get cropped. Free X / Twitter Post Image (1600×900) on SopKit — Runs locally in your browser with no file uploads.",
+	description: "In-feed images that don’t get cropped. Free X / Twitter Post Image (1600×900) on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/x-post-image",
 	category: "social",
 });

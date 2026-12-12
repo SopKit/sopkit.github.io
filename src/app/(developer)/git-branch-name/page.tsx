@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Git Branch Name Generator",
-	description: "Clean branch names from a ticket and description. Free Git Branch Name Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Clean branch names from a ticket and description. Free Git Branch Name Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/git-branch-name",
 	category: "developer",
 });

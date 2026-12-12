@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "SQLite Database Viewer",
-	description: "Inspect the tables, indexes and schema of a local SQLite database. Free SQLite Database Viewer on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Inspect the tables, indexes and schema of a local SQLite database. Free SQLite Database Viewer on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/sqlite-viewer",
 	category: "data",
 });

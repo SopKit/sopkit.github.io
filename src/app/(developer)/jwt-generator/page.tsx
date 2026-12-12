@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JWT Generator / Signer",
-	description: "Create and sign JSON Web Tokens locally using HS256/384/512 or PEM/JWK RSA, ECDSA, and EdDSA keys. Runs locally in your browser with no file uploads.",
+	description: "Create and sign JSON Web Tokens locally using HS256/384/512 or PEM/JWK RSA, ECDSA, and EdDSA keys. Runs locally in your browser with most tools process on-device.",
 	route: "/jwt-generator",
 	category: "developer",
 });

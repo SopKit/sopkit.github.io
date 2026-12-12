@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Windows Window Frame",
-	description: "Screenshot in a Windows-style title bar. Free Windows Window Frame on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Screenshot in a Windows-style title bar. Free Windows Window Frame on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/windows-window-frame",
 	category: "image",
 });

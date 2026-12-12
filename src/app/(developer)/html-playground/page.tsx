@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "HTML / CSS / JS Playground",
-	description: "Write code and see it run in a locked-down sandbox. Free HTML / CSS / JS Playground on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Write code and see it run in a locked-down sandbox. Free HTML / CSS / JS Playground on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/html-playground",
 	category: "developer",
 });
