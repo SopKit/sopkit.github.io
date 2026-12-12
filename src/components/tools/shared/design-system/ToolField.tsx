@@ -14,6 +14,8 @@ interface ToolFieldProps
 	htmlFor?: string;
 	/** Optional helper text or hint beneath the input. */
 	hint?: React.ReactNode;
+	/** Validation message; rendered with role="alert" and wired via aria-describedby/aria-invalid. */
+	error?: React.ReactNode;
 	children?: React.ReactNode;
 }
 
@@ -29,6 +31,7 @@ export function ToolField({
 	htmlFor,
 	id,
 	hint,
+	error,
 	children,
 	className,
 	...inputProps
@@ -36,19 +39,41 @@ export function ToolField({
 	const reactId = React.useId();
 	const resolvedId = htmlFor || fieldId || id || reactId;
 	const hintId = hint ? `${resolvedId}-hint` : undefined;
+	const errorId = error ? `${resolvedId}-error` : undefined;
+	const describedBy = [errorId, hintId].filter(Boolean).join(" ") || undefined;
+	// Custom controls (select/textarea/button) must carry the id the Astryx
+	// Field label points at, plus described-by/invalid wiring.
+	const control =
+		children == null
+			? null
+			: React.isValidElement(children)
+				? React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
+						id: (children.props as { id?: string }).id ?? resolvedId,
+						"aria-describedby":
+							(children.props as { "aria-describedby"?: string })["aria-describedby"] ?? describedBy,
+						"aria-invalid":
+							(children.props as { "aria-invalid"?: boolean })["aria-invalid"] ?? (error ? true : undefined),
+					})
+				: children;
 
 	return (
 		<div className={cn(DS.field.wrapper, className)}>
 			<Field label={label} inputID={resolvedId} isDisabled={inputProps.disabled}>
-				{children ?? (
+				{control ?? (
 					<Input
 						id={resolvedId}
-						aria-describedby={hintId}
+						aria-describedby={describedBy}
+						aria-invalid={error ? true : undefined}
 						className={DS.field.input}
 						{...inputProps}
 					/>
 				)}
 			</Field>
+			{error && (
+				<p id={errorId} role="alert" className="text-xs font-medium text-rose-700 dark:text-rose-300 mt-1">
+					{error}
+				</p>
+			)}
 			{hint && (
 				<p id={hintId} className="text-xs text-(--color-text-secondary) mt-1">
 					{hint}

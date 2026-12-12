@@ -71,14 +71,14 @@ export const DS = {
 		container:
 			"grid gap-1 p-1 bg-(--color-background-muted) border border-(--color-border) rounded-(--radius-container)",
 		button:
-			"py-1.5 px-3 text-xs font-medium rounded-(--radius-element) transition-colors focus-visible:outline-2 focus-visible:outline-(--color-accent)",
+			"min-h-10 py-2.5 px-3 text-xs font-medium rounded-(--radius-element) transition-colors focus-visible:outline-2 focus-visible:outline-(--color-accent)",
 		active: "bg-(--color-background-card) text-(--color-text-primary) shadow-(--shadow-low) font-semibold",
 		inactive: "text-(--color-text-secondary) hover:text-(--color-text-primary)",
 	} as const,
 
 	field: {
 		wrapper: "space-y-1.5",
-		input: "h-9 text-sm rounded-(--radius-element)",
+		input: "min-h-11 h-11 text-base sm:text-sm rounded-(--radius-element)",
 	} as const,
 
 	kpiBar: {

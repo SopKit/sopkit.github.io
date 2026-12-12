@@ -45,6 +45,9 @@ const getFullscreenClient = () =>
 const getFullscreenServer = () => false;
 
 export interface PdfWorkspaceToolProps {
+	/** "presentation" (from /pdf-presentation) starts fullscreen-first with
+	 *  slide navigation and the reader chrome hidden. */
+	mode?: string;
 	tool?: {
 		id?: string;
 		slug?: string;
@@ -138,7 +141,8 @@ function PdfPageCanvas({ doc, pageNumber, scale, rotation = 0 }: PdfPageCanvasPr
 	);
 }
 
-export function PdfReaderWorkspace(_props: PdfWorkspaceToolProps) {
+export function PdfReaderWorkspace({ mode }: PdfWorkspaceToolProps) {
+	const isPresentation = mode === "presentation";
 	const [file, setFile] = React.useState<File | null>(null);
 	const [password, setPassword] = React.useState("");
 	const [secret, setSecret] = React.useState("");
@@ -148,7 +152,8 @@ export function PdfReaderWorkspace(_props: PdfWorkspaceToolProps) {
 	const [locked, setLocked] = React.useState(false);
 
 	const [pageNumber, setPageNumber] = React.useState(1);
-	const [zoom, setZoom] = React.useState<number>(100);
+	const [zoom, setZoom] = React.useState<number>(isPresentation ? 150 : 100);
+	const [showControls, setShowControls] = React.useState(!isPresentation);
 	const [rotation, setRotation] = React.useState(0);
 	const [query, setQuery] = React.useState("");
 	const [matches, setMatches] = React.useState<number[]>([]);
@@ -310,7 +315,7 @@ export function PdfReaderWorkspace(_props: PdfWorkspaceToolProps) {
 			{!file ? (
 				<ToolPanel>
 					<ToolDropzone
-						title="Choose or drop a PDF to view"
+						title={isPresentation ? "Choose or drop a PDF to present" : "Choose or drop a PDF to view"}
 						subtitle="Processed locally inside your browser — nothing is uploaded"
 						accept=".pdf,application/pdf"
 						onFiles={(incoming) => {
@@ -320,6 +325,7 @@ export function PdfReaderWorkspace(_props: PdfWorkspaceToolProps) {
 				</ToolPanel>
 			) : (
 				<ToolPanel className="space-y-4">
+					{showControls && (
 					<ToolFileBar>
 						<div className="flex items-center gap-2 min-w-0">
 							<FileText className="h-4 w-4 shrink-0 text-(--color-text-primary)" />
@@ -343,6 +349,7 @@ export function PdfReaderWorkspace(_props: PdfWorkspaceToolProps) {
 							Open PDF
 						</Button>
 					</ToolFileBar>
+					)}
 
 					{loading && (
 						<div
@@ -395,6 +402,44 @@ export function PdfReaderWorkspace(_props: PdfWorkspaceToolProps) {
 
 					{doc && (
 						<>
+							{isPresentation && (
+								<div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-(--color-text-primary) px-4 py-3 text-(--color-background)">
+									<div className="flex items-center gap-2">
+										<Button type="button" variant="outline" size="sm" disabled={currentPage <= 1} onClick={() => goRelative(-1)} className="rounded-xl">
+											<ArrowLeft className="h-4 w-4" /> Prev slide
+										</Button>
+										<span className="text-sm font-mono">Slide {currentPage} / {totalPages}</span>
+										<Button type="button" variant="outline" size="sm" disabled={currentPage >= totalPages} onClick={() => goRelative(1)} className="rounded-xl">
+											Next slide <ArrowRight className="h-4 w-4" />
+										</Button>
+									</div>
+									<div className="flex items-center gap-2">
+										<span className="hidden text-xs opacity-80 sm:inline">Arrow keys / Space / click slide to advance</span>
+										<Button type="button" variant="outline" size="sm" onClick={() => setShowControls((v) => !v)} className="rounded-xl">
+											{showControls ? "Hide controls" : "Show controls"}
+										</Button>
+										{canFullscreen && (
+											<Button
+												type="button"
+												size="sm"
+												className="gap-1.5 rounded-xl"
+												onClick={() => {
+													void stageRef.current
+														?.requestFullscreen()
+														.then(() => stageRef.current?.focus())
+														.catch((err: unknown) => {
+															setSearchStatus(err instanceof Error ? err.message : "Fullscreen unavailable.");
+														});
+												}}
+											>
+												<Maximize className="h-4 w-4" /> Present full screen
+											</Button>
+										)}
+									</div>
+								</div>
+							)}
+							{showControls && (
+							<>
 							<div className="flex flex-wrap items-center justify-between gap-3">
 								<div className="flex flex-wrap items-center gap-2">
 									<Button
@@ -527,19 +572,24 @@ export function PdfReaderWorkspace(_props: PdfWorkspaceToolProps) {
 									</span>
 								)}
 							</form>
+							</>
+							)}
 
 							<ToolPreviewFrame className="p-0 overflow-hidden">
 								<div
 									ref={stageRef}
 									aria-label="PDF preview. Use arrow keys to turn pages."
 									tabIndex={0}
+									onClick={() => {
+										if (isPresentation) goRelative(1);
+									}}
 									onKeyDown={(event) => {
 										if (["ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown", " "].includes(event.key)) {
 											event.preventDefault();
 											goRelative(["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 1);
 										}
 									}}
-									className="flex justify-center items-start overflow-auto max-h-[75vh] p-4 sm:p-6 outline-none focus-visible:ring-2 focus-visible:ring-(--color-accent)"
+									className={`flex justify-center items-start overflow-auto p-4 sm:p-6 outline-none focus-visible:ring-2 focus-visible:ring-(--color-accent) ${isPresentation ? "max-h-[85vh] cursor-pointer bg-black/90" : "max-h-[75vh]"}`}
 								>
 									<PdfPageCanvas
 										doc={doc}

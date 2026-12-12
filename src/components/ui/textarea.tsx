@@ -40,7 +40,7 @@ function Textarea({
 				maxLength={maxLength}
 				style={style}
 				className={cn(
-					"flex min-h-16 w-full rounded-[var(--radius-element)] border border-[var(--color-border-emphasized)] bg-[var(--color-background-surface)] px-3 py-2 text-sm text-[var(--color-text-primary)] outline-none placeholder:text-[var(--color-text-secondary)] focus-visible:border-[var(--color-accent)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/30 disabled:cursor-not-allowed disabled:opacity-50",
+					"flex min-h-16 w-full rounded-[var(--radius-element)] border border-[var(--color-border-emphasized)] bg-[var(--color-background-surface)] px-3 py-2 text-base sm:text-sm text-[var(--color-text-primary)] outline-none placeholder:text-[var(--color-text-secondary)] focus-visible:border-[var(--color-accent)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/30 disabled:cursor-not-allowed disabled:opacity-50",
 					className,
 				)}
 				{...props}
@@ -71,8 +71,8 @@ function Textarea({
 		htmlMaxLength: maxLength,
 		width: "100%",
 		controlClassName: cn(
-			"flex flex-col [&_textarea]:min-h-0 [&_textarea]:flex-1",
-			hasType && "[&_textarea]:[font:inherit] [&_textarea]:tracking-[inherit]",
+			"flex flex-col [&_textarea]:min-h-0 [&_textarea]:flex-1 [&_textarea]:text-base sm:[&_textarea]:text-sm",
+			hasType && "[&_textarea]:[font-family:inherit] [&_textarea]:tracking-[inherit]",
 			noResize && "[&_textarea]:resize-none",
 			className,
 		),

@@ -35,7 +35,7 @@ function splitClasses(className?: string) {
  * (number, date, time, color, file, range…) and for uncontrolled inputs.
  */
 const NATIVE_CLASS =
-	"flex h-9 w-full min-w-0 rounded-[var(--radius-element)] border border-[var(--color-border-emphasized)] bg-[var(--color-background-surface)] px-3 py-1 text-sm text-[var(--color-text-primary)] outline-none transition-[color,box-shadow] placeholder:text-[var(--color-text-secondary)] focus-visible:border-[var(--color-accent)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/30 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-[var(--color-error)] file:mr-3 file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-[var(--color-text-primary)]";
+	"flex h-11 min-h-11 w-full min-w-0 rounded-[var(--radius-element)] border border-[var(--color-border-emphasized)] bg-[var(--color-background-surface)] px-3 py-2 text-base sm:text-sm text-[var(--color-text-primary)] outline-none transition-[color,box-shadow] placeholder:text-[var(--color-text-secondary)] focus-visible:border-[var(--color-accent)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/30 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-[var(--color-error)] file:mr-3 file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-[var(--color-text-primary)]";
 
 function Input({
 	className,
@@ -94,7 +94,7 @@ function Input({
 		hasAutoFocus: autoFocus,
 		width: "100%",
 		containerClassName: cn("min-w-0", layout),
-		controlClassName: cn(control, hasType && "[&_input]:[font:inherit] [&_input]:tracking-[inherit]"),
+		controlClassName: cn("min-h-11 [&_input]:min-h-11 [&_input]:text-base sm:[&_input]:text-sm", control, hasType && "[&_input]:[font-family:inherit] [&_input]:tracking-[inherit]"),
 		controlStyle: style,
 	} as unknown as TextInputProps;
 
