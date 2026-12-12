@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Purchase Order Generator",
-	description: "Purchase orders to send to suppliers. Free Purchase Order Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Purchase orders to send to suppliers. Free Purchase Order Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/purchase-order",
 	category: "business",
 });

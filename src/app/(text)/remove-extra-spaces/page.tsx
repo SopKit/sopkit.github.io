@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Remove Extra Spaces",
-	description: "Collapse runs of spaces into one. Free Remove Extra Spaces on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Collapse runs of spaces into one. Free Remove Extra Spaces on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/remove-extra-spaces",
 	category: "text",
 });

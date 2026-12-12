@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Duplicate File Finder",
-	description: "Find identical files by content hash. Free Duplicate File Finder on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Find identical files by content hash. Free Duplicate File Finder on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/duplicate-files",
 	category: "files",
 });

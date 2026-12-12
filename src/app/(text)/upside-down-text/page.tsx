@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Upside Down Text",
-	description: "Flip text upside down (ʇxǝʇ uʍop ǝpısdn). Free Upside Down Text on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Flip text upside down (ʇxǝʇ uʍop ǝpısdn). Free Upside Down Text on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/upside-down-text",
 	category: "text",
 });

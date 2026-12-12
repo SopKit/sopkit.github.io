@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "cURL Converter",
-	description: "Convert cURL commands into JavaScript fetch, Axios, cURL, or HTTPie code in your browser. Runs locally in your browser with no file uploads.",
+	description: "Convert cURL commands into JavaScript fetch, Axios, cURL, or HTTPie code in your browser. Runs locally in your browser with most tools process on-device.",
 	route: "/curl-converter",
 	category: "developer",
 });

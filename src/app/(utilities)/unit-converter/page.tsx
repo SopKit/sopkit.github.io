@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Unit Converter",
-	description: "Length, mass, temperature, data, speed and more. Free Unit Converter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Length, mass, temperature, data, speed and more. Free Unit Converter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/unit-converter",
 	category: "utilities",
 });

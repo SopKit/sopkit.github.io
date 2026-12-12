@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Video Thumbnails",
-	description: "A grid of evenly spaced thumbnails from a video. Free Video Thumbnails on SopKit — Runs locally in your browser with no file uploads.",
+	description: "A grid of evenly spaced thumbnails from a video. Free Video Thumbnails on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/video-thumbnails",
 	category: "video",
 });

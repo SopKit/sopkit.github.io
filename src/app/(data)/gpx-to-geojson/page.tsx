@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "GPX to GeoJSON",
-	description: "Convert GPS tracks, routes and waypoints from GPX to GeoJSON. Free GPX to GeoJSON on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Convert GPS tracks, routes and waypoints from GPX to GeoJSON. Free GPX to GeoJSON on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/gpx-to-geojson",
 	category: "data",
 });

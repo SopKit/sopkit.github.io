@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Receipt Generator",
-	description: "Payment receipts as printable PDFs. Free Receipt Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Payment receipts as printable PDFs. Free Receipt Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/receipt-generator",
 	category: "business",
 });

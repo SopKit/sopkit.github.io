@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "8px Grid Calculator",
-	description: "Snap sizes to an 8-point (or any) grid. Free 8px Grid Calculator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Snap sizes to an 8-point (or any) grid. Free 8px Grid Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/grid-calculator",
 	category: "design",
 });

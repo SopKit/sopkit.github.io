@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Animated PNG Frame Extractor",
-	description: "Export composited APNG frames and their timing and loop settings. Runs locally in your browser with no file uploads.",
+	description: "Export composited APNG frames and their timing and loop settings. Runs locally in your browser with most tools process on-device.",
 	route: "/apng-extract-frames",
 	category: "image",
 });

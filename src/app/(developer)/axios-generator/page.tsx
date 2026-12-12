@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Axios Code Generator",
-	description: "Axios request code for any request. Free Axios Code Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Axios request code for any request. Free Axios Code Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/axios-generator",
 	category: "developer",
 });

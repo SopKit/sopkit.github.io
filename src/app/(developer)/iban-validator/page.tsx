@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "IBAN Validator",
-	description: "Check the IBAN checksum and country-specific format. Free IBAN Validator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Check the IBAN checksum and country-specific format. Free IBAN Validator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/iban-validator",
 	category: "developer",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Normalize Audio",
-	description: "Raise the level so the loudest peak hits a target. Free Normalize Audio on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Raise the level so the loudest peak hits a target. Free Normalize Audio on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/normalize-audio",
 	category: "audio",
 });

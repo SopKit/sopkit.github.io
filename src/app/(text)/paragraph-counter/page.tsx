@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Paragraph Counter",
-	description: "How many paragraphs, words per paragraph. Free Paragraph Counter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "How many paragraphs, words per paragraph. Free Paragraph Counter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/paragraph-counter",
 	category: "text",
 });

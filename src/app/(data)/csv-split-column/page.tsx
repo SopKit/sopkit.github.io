@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Column Splitter",
-	description: "Split one column into several by a delimiter. Free Column Splitter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Split one column into several by a delimiter. Free Column Splitter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/csv-split-column",
 	category: "data",
 });

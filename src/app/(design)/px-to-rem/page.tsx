@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "px ⇄ rem / em Converter",
-	description: "Pixels to rem and em (and back) for any root size. Free px ⇄ rem / em Converter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Pixels to rem and em (and back) for any root size. Free px ⇄ rem / em Converter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/px-to-rem",
 	category: "design",
 });

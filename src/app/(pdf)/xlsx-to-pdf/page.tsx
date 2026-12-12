@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Excel Sheet to Text PDF",
-	description: "Export cell values from one Excel sheet to a PDF. Free Excel Sheet to Text PDF on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Export cell values from one Excel sheet to a PDF. Free Excel Sheet to Text PDF on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/xlsx-to-pdf",
 	category: "pdf",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Fast Web View",
-	description: "Linearize a PDF for progressive loading on the web. Free PDF Fast Web View on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Linearize a PDF for progressive loading on the web. Free PDF Fast Web View on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-linearize",
 	category: "pdf",
 });

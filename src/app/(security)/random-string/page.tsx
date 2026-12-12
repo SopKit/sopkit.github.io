@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Random String Generator",
-	description: "Random strings from any character set. Free Random String Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Random strings from any character set. Free Random String Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/random-string",
 	category: "security",
 });

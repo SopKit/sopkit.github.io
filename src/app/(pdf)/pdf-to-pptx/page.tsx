@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF to PowerPoint",
-	description: "Export PDF pages as images in a PowerPoint presentation. Free PDF to PowerPoint on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Export PDF pages as images in a PowerPoint presentation. Free PDF to PowerPoint on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-to-pptx",
 	category: "pdf",
 });

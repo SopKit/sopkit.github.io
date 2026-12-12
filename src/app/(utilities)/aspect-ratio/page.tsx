@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Aspect Ratio Calculator",
-	description: "Calculate and scale dimensions by ratio. Free Aspect Ratio Calculator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Calculate and scale dimensions by ratio. Free Aspect Ratio Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/aspect-ratio",
 	category: "utilities",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Batch Image Processor",
-	description: "Resize, convert and compress many images to a ZIP. Free Batch Image Processor on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Resize, convert and compress many images to a ZIP. Free Batch Image Processor on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/batch-images",
 	category: "files",
 });

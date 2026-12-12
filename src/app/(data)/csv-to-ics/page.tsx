@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSV to iCalendar",
-	description: "Create ICS events from CSV dates, times and recurrence rules. Free CSV to iCalendar on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Create ICS events from CSV dates, times and recurrence rules. Free CSV to iCalendar on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/csv-to-ics",
 	category: "data",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "File Size Analyzer",
-	description: "See what takes up space in a folder. Free File Size Analyzer on SopKit — Runs locally in your browser with no file uploads.",
+	description: "See what takes up space in a folder. Free File Size Analyzer on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/file-size-analyzer",
 	category: "files",
 });

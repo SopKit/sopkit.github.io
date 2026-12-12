@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "MIME Type Lookup",
-	description: "Find the MIME type for an extension, or the reverse. Free MIME Type Lookup on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Find the MIME type for an extension, or the reverse. Free MIME Type Lookup on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/mime-lookup",
 	category: "developer",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON Path List",
-	description: "List JSON Pointers and value types in a JSON document. Free JSON Path List on SopKit — Runs locally in your browser with no file uploads.",
+	description: "List JSON Pointers and value types in a JSON document. Free JSON Path List on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/json-paths-list",
 	category: "data",
 });

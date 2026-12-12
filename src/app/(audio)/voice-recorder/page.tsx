@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Voice Recorder",
-	description: "Record audio from your microphone, save as WebM/M4A or WAV. Free Voice Recorder on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Record audio from your microphone, save as WebM/M4A or WAV. Free Voice Recorder on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/voice-recorder",
 	category: "audio",
 });

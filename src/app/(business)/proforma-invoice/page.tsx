@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Proforma Invoice",
-	description: "A preliminary invoice for quotes and customs. Free Proforma Invoice on SopKit — Runs locally in your browser with no file uploads.",
+	description: "A preliminary invoice for quotes and customs. Free Proforma Invoice on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/proforma-invoice",
 	category: "business",
 });

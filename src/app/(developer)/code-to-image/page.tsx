@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Code to Image",
-	description: "Beautiful highlighted code screenshots for slides and posts. Free Code to Image on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Beautiful highlighted code screenshots for slides and posts. Free Code to Image on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/code-to-image",
 	category: "developer",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Photo to Pencil Sketch",
-	description: "Turn a photo into a pencil drawing. Free Photo to Pencil Sketch on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Turn a photo into a pencil drawing. Free Photo to Pencil Sketch on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/photo-to-sketch",
 	category: "image",
 });

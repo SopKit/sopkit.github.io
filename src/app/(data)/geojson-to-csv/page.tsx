@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "GeoJSON Points to CSV",
-	description: "Convert GeoJSON point features to a CSV table. Free GeoJSON Points to CSV on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Convert GeoJSON point features to a CSV table. Free GeoJSON Points to CSV on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/geojson-to-csv",
 	category: "data",
 });

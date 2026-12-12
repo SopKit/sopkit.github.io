@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Unit Price Comparison",
-	description: "Which pack is better value per gram, ml or piece. Free Unit Price Comparison on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Which pack is better value per gram, ml or piece. Free Unit Price Comparison on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/unit-price",
 	category: "calculators",
 });

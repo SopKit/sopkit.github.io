@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Git Command Reference",
-	description: "Everyday git commands, with undo recipes. Free Git Command Reference on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Everyday git commands, with undo recipes. Free Git Command Reference on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/git-commands",
 	category: "developer",
 });

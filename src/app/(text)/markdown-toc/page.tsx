@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Markdown TOC Generator",
-	description: "Table of contents with GitHub-style anchors. Free Markdown TOC Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Table of contents with GitHub-style anchors. Free Markdown TOC Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/markdown-toc",
 	category: "text",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Audio to WAV Converter",
-	description: "Convert MP3, M4A, Ogg, FLAC or video audio to WAV (16/24/32-bit, any sample rate). Runs locally in your browser with no file uploads.",
+	description: "Convert MP3, M4A, Ogg, FLAC or video audio to WAV (16/24/32-bit, any sample rate). Runs locally in your browser with most tools process on-device.",
 	route: "/audio-converter",
 	category: "audio",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Change Audio Speed",
-	description: "Speed up or slow down audio (pitch follows, like a tape). Free Change Audio Speed on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Speed up or slow down audio (pitch follows, like a tape). Free Change Audio Speed on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/audio-speed",
 	category: "audio",
 });

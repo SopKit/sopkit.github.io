@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Trim Whitespace",
-	description: "Remove spaces at the start and end of every line. Free Trim Whitespace on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Remove spaces at the start and end of every line. Free Trim Whitespace on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/trim-whitespace",
 	category: "text",
 });

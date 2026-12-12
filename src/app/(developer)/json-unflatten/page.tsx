@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON Unflatten",
-	description: "Rebuild nested JSON from dot-path keys or JSON Pointers. Free JSON Unflatten on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Rebuild nested JSON from dot-path keys or JSON Pointers. Free JSON Unflatten on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/json-unflatten",
 	category: "developer",
 });

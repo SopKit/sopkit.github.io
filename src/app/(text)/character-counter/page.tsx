@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Character Counter",
-	description: "Characters with and without spaces, bytes. Free Character Counter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Characters with and without spaces, bytes. Free Character Counter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/character-counter",
 	category: "text",
 });

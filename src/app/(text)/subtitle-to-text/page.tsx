@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Subtitles to Text",
-	description: "Extract plain captions from SRT or WebVTT files. Free Subtitles to Text on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Extract plain captions from SRT or WebVTT files. Free Subtitles to Text on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/subtitle-to-text",
 	category: "text",
 });

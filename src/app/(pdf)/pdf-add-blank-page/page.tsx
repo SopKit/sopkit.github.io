@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Add Blank PDF Pages",
-	description: "Insert or append blank pages in a PDF. Free Add Blank PDF Pages on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Insert or append blank pages in a PDF. Free Add Blank PDF Pages on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-add-blank-page",
 	category: "pdf",
 });

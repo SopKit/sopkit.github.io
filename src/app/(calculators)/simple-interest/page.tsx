@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Simple Interest",
-	description: "Interest on a principal without compounding. Free Simple Interest on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Interest on a principal without compounding. Free Simple Interest on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/simple-interest",
 	category: "calculators",
 });

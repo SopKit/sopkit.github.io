@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "GeoJSON to WKT",
-	description: "Convert WGS84 GeoJSON geometry to well-known text or CSV. Free GeoJSON to WKT on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Convert WGS84 GeoJSON geometry to well-known text or CSV. Free GeoJSON to WKT on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/geojson-to-wkt",
 	category: "data",
 });
