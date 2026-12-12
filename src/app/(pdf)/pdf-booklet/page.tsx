@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Booklet Maker",
-	description: "Impose pages for printing and folding into a booklet. Free PDF Booklet Maker on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Impose pages for printing and folding into a booklet. Free PDF Booklet Maker on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-booklet",
 	category: "pdf",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "SVG Inspector",
-	description: "viewBox, dimensions, elements and safety report. Free SVG Inspector on SopKit — Runs locally in your browser with no file uploads.",
+	description: "viewBox, dimensions, elements and safety report. Free SVG Inspector on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/svg-inspector",
 	category: "design",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Waveform Viewer",
-	description: "Render a waveform image for any audio file. Free Waveform Viewer on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Render a waveform image for any audio file. Free Waveform Viewer on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/audio-waveform",
 	category: "audio",
 });

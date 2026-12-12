@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSV Formatter",
-	description: "Normalize quoting, trim cells and fix line endings. Free CSV Formatter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Normalize quoting, trim cells and fix line endings. Free CSV Formatter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/csv-formatter",
 	category: "data",
 });

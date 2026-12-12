@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Relative Time",
-	description: "“3 days ago” or “in 2 hours” for any date. Free Relative Time on SopKit — Runs locally in your browser with no file uploads.",
+	description: "“3 days ago” or “in 2 hours” for any date. Free Relative Time on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/relative-time",
 	category: "utilities",
 });

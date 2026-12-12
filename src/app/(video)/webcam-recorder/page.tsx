@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Webcam Recorder",
-	description: "Record video from your camera and microphone. Free Webcam Recorder on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Record video from your camera and microphone. Free Webcam Recorder on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/webcam-recorder",
 	category: "video",
 });

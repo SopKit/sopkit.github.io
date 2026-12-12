@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "cURL Generator",
-	description: "Build a cURL command from a request form. Free cURL Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Build a cURL command from a request form. Free cURL Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/curl-generator",
 	category: "developer",
 });

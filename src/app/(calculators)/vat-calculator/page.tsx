@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "VAT / GST / Sales Tax",
-	description: "Add or remove tax from a price. Free VAT / GST / Sales Tax on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Add or remove tax from a price. Free VAT / GST / Sales Tax on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/vat-calculator",
 	category: "calculators",
 });

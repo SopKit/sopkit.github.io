@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Duplicate Row Finder",
-	description: "Count and remove exact duplicate rows. Free Duplicate Row Finder on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Count and remove exact duplicate rows. Free Duplicate Row Finder on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/csv-duplicates",
 	category: "data",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "TIFF Converter",
-	description: "Convert a selected TIFF page to PNG, JPEG or WebP. Free TIFF Converter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Convert a selected TIFF page to PNG, JPEG or WebP. Free TIFF Converter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/tiff-converter",
 	category: "image",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Subnet Splitter",
-	description: "Divide a network into equal smaller subnets. Free Subnet Splitter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Divide a network into equal smaller subnets. Free Subnet Splitter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/cidr-splitter",
 	category: "developer",
 });

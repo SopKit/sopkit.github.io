@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Version Checker",
-	description: "PDF version, encryption, tagging and fast web view. Free PDF Version Checker on SopKit — Runs locally in your browser with no file uploads.",
+	description: "PDF version, encryption, tagging and fast web view. Free PDF Version Checker on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-version",
 	category: "pdf",
 });

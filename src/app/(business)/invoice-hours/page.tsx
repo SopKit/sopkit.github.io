@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Timesheet to Invoice",
-	description: "Turn hours × rate into an invoice. Free Timesheet to Invoice on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Turn hours × rate into an invoice. Free Timesheet to Invoice on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/invoice-hours",
 	category: "business",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Font Preview",
-	description: "Preview local font files and type specimens. Free Font Preview on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Preview local font files and type specimens. Free Font Preview on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/font-inspector",
 	category: "design",
 });

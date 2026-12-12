@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "SemVer Parser",
-	description: "Major, minor, patch, pre-release and build parts. Free SemVer Parser on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Major, minor, patch, pre-release and build parts. Free SemVer Parser on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/semver-parser",
 	category: "developer",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Binaural Beats",
-	description: "Slightly different tones in each ear (headphones). Free Binaural Beats on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Slightly different tones in each ear (headphones). Free Binaural Beats on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/binaural-beats",
 	category: "audio",
 });

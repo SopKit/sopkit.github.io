@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "EAN-13 Barcode",
-	description: "Create EAN-13 and EAN-8 retail barcodes with automatic check digit as SVG or PNG. Runs locally in your browser with no file uploads.",
+	description: "Create EAN-13 and EAN-8 retail barcodes with automatic check digit as SVG or PNG. Runs locally in your browser with most tools process on-device.",
 	route: "/ean-barcode",
 	category: "utilities",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON to JSON Lines",
-	description: "Export a JSON array with one value per line. Free JSON to JSON Lines on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Export a JSON array with one value per line. Free JSON to JSON Lines on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/json-to-jsonl",
 	category: "data",
 });

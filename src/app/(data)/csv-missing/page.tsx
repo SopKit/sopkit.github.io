@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Missing Value Analyzer",
-	description: "Find empty cells per column at a glance. Free Missing Value Analyzer on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Find empty cells per column at a glance. Free Missing Value Analyzer on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/csv-missing",
 	category: "data",
 });

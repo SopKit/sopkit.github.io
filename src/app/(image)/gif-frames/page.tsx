@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "GIF Frame Extractor",
-	description: "Split an animated GIF into individual frames. Free GIF Frame Extractor on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Split an animated GIF into individual frames. Free GIF Frame Extractor on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/gif-frames",
 	category: "image",
 });

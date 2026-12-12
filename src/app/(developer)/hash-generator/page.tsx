@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Hash Generator",
-	description: "SHA-1, SHA-256, SHA-384, SHA-512 and HMAC. Free Hash Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "SHA-1, SHA-256, SHA-384, SHA-512 and HMAC. Free Hash Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/hash-generator",
 	category: "developer",
 });

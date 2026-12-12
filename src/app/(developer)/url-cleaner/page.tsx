@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "URL Cleaner",
-	description: "Strip utm_, fbclid, gclid and other tracking from links. Free URL Cleaner on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Strip utm_, fbclid, gclid and other tracking from links. Free URL Cleaner on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/url-cleaner",
 	category: "developer",
 });

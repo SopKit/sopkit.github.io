@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Remove Silence",
-	description: "Cut long pauses and trim silent starts and ends. Free Remove Silence on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Cut long pauses and trim silent starts and ends. Free Remove Silence on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/remove-silence",
 	category: "audio",
 });

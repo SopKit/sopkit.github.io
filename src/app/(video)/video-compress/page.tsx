@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Compress Video",
-	description: "Smaller video by lowering resolution and bitrate. Free Compress Video on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Smaller video by lowering resolution and bitrate. Free Compress Video on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/video-compress",
 	category: "video",
 });

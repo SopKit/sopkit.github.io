@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Instagram Post (1080×1080)",
-	description: "Square posts. Runs locally in your browser with no file uploads. Fast, free, and no signup needed.",
+	description: "Square posts. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
 	route: "/instagram-post-image",
 	category: "social",
 });

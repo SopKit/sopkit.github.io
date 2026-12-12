@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON Unescape",
-	description: "Turn a JSON string literal back into text. Free JSON Unescape on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Turn a JSON string literal back into text. Free JSON Unescape on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/json-unescape",
 	category: "developer",
 });

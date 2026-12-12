@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Markdown Editor",
-	description: "Write Markdown with a live, sanitized preview. Free Markdown Editor on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Write Markdown with a live, sanitized preview. Free Markdown Editor on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/markdown-editor",
 	category: "text",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Simple Bill Generator",
-	description: "A quick bill for a customer. Free Simple Bill Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "A quick bill for a customer. Free Simple Bill Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/bill-generator",
 	category: "business",
 });

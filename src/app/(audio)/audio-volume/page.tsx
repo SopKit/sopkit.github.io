@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Change Audio Volume",
-	description: "Make audio louder or quieter, with fades. Free Change Audio Volume on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Make audio louder or quieter, with fades. Free Change Audio Volume on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/audio-volume",
 	category: "audio",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "GCD & LCM Calculator",
-	description: "Greatest common divisor and least common multiple. Free GCD & LCM Calculator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Greatest common divisor and least common multiple. Free GCD & LCM Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/gcd-lcm",
 	category: "calculators",
 });

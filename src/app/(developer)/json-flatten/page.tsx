@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON Flatten",
-	description: "Flatten nested JSON into dot-path keys or JSON Pointers. Free JSON Flatten on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Flatten nested JSON into dot-path keys or JSON Pointers. Free JSON Flatten on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/json-flatten",
 	category: "developer",
 });

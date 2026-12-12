@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Pitch Shifter",
-	description: "Shift pitch up or down in semitones, keeping the length. Free Pitch Shifter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Shift pitch up or down in semitones, keeping the length. Free Pitch Shifter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/audio-pitch",
 	category: "audio",
 });

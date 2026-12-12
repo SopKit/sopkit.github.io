@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Image Vectorizer",
-	description: "Trace a raster image into SVG paths. Free Image Vectorizer on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Trace a raster image into SVG paths. Free Image Vectorizer on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/image-vectorizer",
 	category: "image",
 });

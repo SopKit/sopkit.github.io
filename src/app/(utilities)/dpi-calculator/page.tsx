@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "DPI & Print Size",
-	description: "Pixels, inches and DPI for printing. Free DPI & Print Size on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Pixels, inches and DPI for printing. Free DPI & Print Size on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/dpi-calculator",
 	category: "utilities",
 });

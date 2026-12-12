@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Batch Rename",
-	description: "Rename many files with patterns, then download as ZIP. Free Batch Rename on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Rename many files with patterns, then download as ZIP. Free Batch Rename on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/batch-rename",
 	category: "files",
 });

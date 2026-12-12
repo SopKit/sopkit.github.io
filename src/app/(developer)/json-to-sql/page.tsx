@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON to SQL INSERT",
-	description: "INSERT statements from an array of JSON objects. Free JSON to SQL INSERT on SopKit — Runs locally in your browser with no file uploads.",
+	description: "INSERT statements from an array of JSON objects. Free JSON to SQL INSERT on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/json-to-sql",
 	category: "developer",
 });

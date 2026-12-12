@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSV to Markdown",
-	description: "Export CSV records as a Markdown table. Free CSV to Markdown on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Export CSV records as a Markdown table. Free CSV to Markdown on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/csv-to-markdown",
 	category: "data",
 });

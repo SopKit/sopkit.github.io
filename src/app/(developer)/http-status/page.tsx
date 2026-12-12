@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "HTTP Status Codes",
-	description: "Every status code with meaning and usage. Free HTTP Status Codes on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Every status code with meaning and usage. Free HTTP Status Codes on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/http-status",
 	category: "developer",
 });

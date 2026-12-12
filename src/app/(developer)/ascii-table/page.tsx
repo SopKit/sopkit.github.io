@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "ASCII Table",
-	description: "All 128 ASCII characters with decimal, hex, octal and binary. Free ASCII Table on SopKit — Runs locally in your browser with no file uploads.",
+	description: "All 128 ASCII characters with decimal, hex, octal and binary. Free ASCII Table on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/ascii-table",
 	category: "developer",
 });

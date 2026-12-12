@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Flatten PDF Form",
-	description: "Turn filled-in form fields into fixed page content. Free Flatten PDF Form on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Turn filled-in form fields into fixed page content. Free Flatten PDF Form on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-flatten",
 	category: "pdf",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CTR Calculator",
-	description: "Click-through rate from impressions and clicks. Free CTR Calculator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Click-through rate from impressions and clicks. Free CTR Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/ctr-calculator",
 	category: "business",
 });

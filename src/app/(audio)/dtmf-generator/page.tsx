@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "DTMF Tone Generator",
-	description: "Telephone keypad tones for any number. Free DTMF Tone Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Telephone keypad tones for any number. Free DTMF Tone Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/dtmf-generator",
 	category: "audio",
 });
