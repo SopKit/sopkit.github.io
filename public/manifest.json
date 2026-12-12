@@ -1,7 +1,7 @@
 {
-	"name": "SopKit — 977 Free Offline Browser Tools",
+	"name": "SopKit — 991 Free Offline Browser Tools",
 	"short_name": "SopKit",
-	"description": "977 free online developer tools, PDF utilities, image editors, and converters. browser-based, with most tools processing on-device and no login.",
+	"description": "991 free online developer tools, PDF utilities, image editors, and converters. browser-based, with most tools processing on-device and no login.",
 	"id": "https://sopkit.space/",
 	"start_url": "/",
 	"scope": "/",
@@ -103,7 +103,7 @@
 			"description": "JSON Formatter, Base64, and Regex testers"
 		},
 		{
-			"name": "Browse All 977 Tools",
+			"name": "Browse All 991 Tools",
 			"url": "/tools/",
 			"description": "Search the complete SopKit directory"
 		}

@@ -626,6 +626,8 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Phone Number Parser](https://sopkit.space/phone-number-parser/) - Validate and format phone numbers with offline numbering data
 - [IBAN Validator](https://sopkit.space/iban-validator/) - Check the IBAN checksum and country-specific format
 - [MAC Address Parser](https://sopkit.space/mac-address-parser/) - Normalize MAC addresses and inspect assignment and group flags
+- [.env File Converter](https://sopkit.space/env-file-converter/) - Parse a .env file locally into JSON, Docker flags, Compose, Kubernetes env and shell exports.
+- [Snowflake ID Decoder](https://sopkit.space/snowflake-id-decoder/) - Decode Discord and Twitter snowflake IDs into exact creation timestamp, worker, process and sequence.
 
 ### Utility Tools
 
@@ -724,6 +726,12 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Time Unit Converter](https://sopkit.space/time-unit-converter/) - Convert nanoseconds through centuries using Gregorian averages for calendar units
 - [Fuel Economy Converter](https://sopkit.space/fuel-economy-converter/) - Convert US MPG, imperial MPG, liters per 100 km and other fuel economy units
 - [Random Team Maker](https://sopkit.space/random-team-maker/) - Shuffle participants into teams with balanced sizes
+- [IFSC Code Validator](https://sopkit.space/ifsc-code-validator/) - Validate the 11-character IFSC format and split bank and branch codes before NEFT, RTGS or IMPS transfers.
+- [UPI ID Validator & Pay Link](https://sopkit.space/upi-id-validator/) - Validate a UPI ID (VPA) format and generate a shareable upi://pay link with optional amount.
+- [Indian Number Formatter](https://sopkit.space/indian-number-formatter/) - Format numbers with Indian lakh-crore digit grouping and read the shorthand instantly.
+- [Data Size Converter](https://sopkit.space/data-size-converter/) - Convert bytes, KB, MB, GB, TB and binary KiB/MiB/GiB, with download time at your internet speed.
+- [Paper Size Converter](https://sopkit.space/paper-size-converter/) - Exact A4, A3, A5, Letter and Legal dimensions in mm, cm, inches and pixels at any DPI.
+- [Typing Speed Test](https://sopkit.space/typing-speed-test/) - Measure typing speed in words per minute with live accuracy on three practice paragraphs.
 
 ### SEO Tools
 
@@ -863,6 +871,11 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Electricity Cost Calculator](https://sopkit.space/electricity-cost-calculator/) - Running cost of a device per day, month and year
 - [Running Pace Calculator](https://sopkit.space/pace-calculator/) - Pace, speed and race-time predictions
 - [Weighted Grade Calculator](https://sopkit.space/grade-calculator/) - Calculate a grade from assignment scores and relative weights
+- [NPS Calculator](https://sopkit.space/nps-calculator/) - Project your National Pension System corpus at 60 from monthly contributions, with the 60% lump sum and 40% annuity pension split.
+- [Sukanya Samriddhi Yojana Calculator](https://sopkit.space/sukanya-samriddhi-yojana-calculator/) - Calculate SSY maturity value with 15 years of deposits, the Rs 1.5 lakh yearly cap and government interest rate.
+- [Notice Period Calculator](https://sopkit.space/notice-period-calculator/) - Find your last working day from resignation date and notice days, plus the buyout cost of leaving early.
+- [Salary Hike Calculator](https://sopkit.space/salary-hike-calculator/) - See your new CTC after a hike percentage, the monthly gain, and what the same hike compounds to over years.
+- [Marks to Percentage Calculator](https://sopkit.space/marks-to-percentage-calculator/) - Add subject-wise marks to get total, percentage and division for board, semester and entrance results.
 
 ### Exam Image & Form Tools
 
@@ -1095,6 +1108,7 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Proforma Invoice](https://sopkit.space/proforma-invoice/) - A preliminary invoice for quotes and customs
 - [Credit Note](https://sopkit.space/credit-note/) - Credit notes for refunds and invoice corrections
 - [Meeting Cost Calculator](https://sopkit.space/meeting-cost-calculator/) - Estimate meeting cost from duration, rate and number of participants
+- [Quotation Generator](https://sopkit.space/quotation-generator/) - Build an itemised quotation or estimate with GST breakup and copy it for WhatsApp or email.
 
 ### Social & Creator
 
