@@ -42,13 +42,21 @@ export default function AiTextDetector() {
         <CardTitle className="text-lg">AI Text Detector</CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
+        <p className="text-xs text-muted-foreground">
+          Heuristic only: this checks surface patterns (average word/sentence length, a list of
+          AI-typical phrases, vocabulary variation) in your browser. It is not a trained AI
+          detector, the band below is not a probability, and it will misjudge both human and
+          AI-written text. Do not use it as evidence of authorship.
+        </p>
         <Textarea placeholder="Paste text to analyze..." value={input} onChange={e => setInput(e.target.value)} rows={6} />
         <Button onClick={analyze} disabled={input.length < 20}>Analyze</Button>
         {result && (
           <div className="space-y-2">
             <div className="flex gap-2 items-center">
-              <div className="text-2xl font-bold">{result.score}%</div>
-              <span className="text-sm">{result.score >= 60 ? "Likely AI-generated" : result.score >= 35 ? "Uncertain" : "Likely human-written"}</span>
+              <div className="text-lg font-bold">
+                Heuristic band: {result.score >= 60 ? "High AI-typical signals" : result.score >= 35 ? "Mixed signals" : "Low AI-typical signals"}
+              </div>
+              <span className="text-sm text-muted-foreground">(heuristic points {result.score}/100 — not a probability)</span>
             </div>
             {result.details.length > 0 && (
               <ul className="list-disc pl-4 text-xs text-muted-foreground space-y-1">

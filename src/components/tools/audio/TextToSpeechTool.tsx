@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Pause, Play, Settings, Square, Volume2 } from "lucide-react";
+import { Pause, Play, Settings, Square, Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -126,38 +126,6 @@ export default function TextToSpeechTool() {
 		setIsPaused(false);
 	};
 
-	const downloadAudio = async () => {
-		if (!("MediaRecorder" in window)) {
-			toast.error("Audio recording is not supported in your browser");
-			return;
-		}
-
-		if (!text.trim()) {
-			toast.error("Please enter text to convert to audio");
-			return;
-		}
-
-		try {
-			// Create audio context for recording
-			const audioContext = new (
-				window.AudioContext || (window as any).webkitAudioContext
-			)();
-			const _destination = audioContext.createMediaStreamDestination();
-
-			// We'll simulate audio generation since direct TTS recording has limitations
-			// In a real implementation, you might use Web Audio API or server-side TTS
-
-			toast.success(
-				"Note: Direct TTS audio download requires additional browser permissions. Using speech synthesis instead.",
-			);
-
-			// For now, just play the audio - in production you'd implement proper audio capture
-			speakText();
-		} catch (error) {
-			toast.error("Could not generate downloadable audio file");
-		}
-	};
-
 	const getVoicesByLanguage = (): Record<string, SpeechSynthesisVoice[]> => {
 		const grouped = voices.reduce<Record<string, SpeechSynthesisVoice[]>>((acc, voice) => {
 			const lang = voice.lang.split("-")[0];
@@ -237,15 +205,16 @@ export default function TextToSpeechTool() {
 									Stop
 								</Button>
 
-								<Button
-									onClick={downloadAudio}
-									disabled={!text.trim()}
-									variant="outline"
-								>
-									<Download className="h-4 w-4 mr-2" />
-									Download
+								<Button disabled variant="outline" title="Browser speech synthesis cannot be recorded to a file">
+									Download unavailable
 								</Button>
 							</div>
+							<p className="text-xs text-muted-foreground">
+								Playback uses your browser&apos;s built-in speech synthesis, which cannot be
+								recorded or downloaded as an audio file directly — so there is no download
+								button that pretends otherwise. To capture the audio, use your operating
+								system&apos;s screen/audio recorder while it plays.
+							</p>
 						</CardContent>
 					</Card>
 				</div>

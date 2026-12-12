@@ -96,23 +96,73 @@ export default function ResumeATSChecker() {
   };
 
   const generateFindings = (resume, job) => {
-    const findings = [
-      { type: "success", text: "Contact information found." },
-      { type: "success", text: "Education section detected." },
-      { type: "warning", text: "Consider using more action verbs (e.g., 'Directed', 'Developed')." },
-    ];
+    const findings = [];
+    const text = resume || "";
+    const lower = text.toLowerCase();
+
+    // Contact details: detected by pattern, never assumed.
+    const email = text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+    // Phone: optional +country code, then 7-15 digits with common separators.
+    const phone = text.match(/(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?){2}\d{4}|\+?\d[\d\s.-]{8,}\d/);
+    const hasLink = /(linkedin\.com|github\.com|https?:\/\/)/i.test(text);
+    if (email && phone) {
+      findings.push({ type: "success", text: `Contact information found (email: ${email[0]}, phone detected).` });
+    } else if (email || phone) {
+      findings.push({
+        type: "warning",
+        text: email
+          ? "Email address found, but no phone number detected — add one so recruiters can reach you."
+          : "Phone number found, but no email address detected — add one so recruiters can reach you.",
+      });
+    } else {
+      findings.push({ type: "error", text: "No email address or phone number detected. ATS parsers and recruiters need contact details at the top." });
+    }
+    if (hasLink) {
+      findings.push({ type: "success", text: "Profile/portfolio link detected (LinkedIn, GitHub or URL)." });
+    }
+
+    // Education section: heading or degree/institution signals.
+    const hasEducation =
+      /\beducation\b/.test(lower) ||
+      /\b(b\.?tech|b\.?e\.?|bachelor|master|m\.?tech|mba|ph\.?d|b\.?sc|m\.?sc|degree|university|college|institute of technology)\b/.test(lower);
+    if (hasEducation) {
+      findings.push({ type: "success", text: "Education section detected." });
+    } else {
+      findings.push({ type: "warning", text: "No education section detected — add an 'Education' heading with your degree and institution." });
+    }
+
+    // Experience / skills section headings.
+    if (/\b(experience|employment|work history)\b/.test(lower)) {
+      findings.push({ type: "success", text: "Experience section detected." });
+    } else {
+      findings.push({ type: "warning", text: "No experience section heading detected — label it 'Experience' so parsers can find it." });
+    }
+    if (/\b(skills|technologies|tech stack)\b/.test(lower)) {
+      findings.push({ type: "success", text: "Skills section detected." });
+    } else {
+      findings.push({ type: "warning", text: "No skills section detected — a labelled 'Skills' list helps keyword matching." });
+    }
+
+    // Action verbs: count real occurrences instead of always advising more.
+    const actionVerbs = ["directed", "developed", "built", "led", "designed", "implemented", "launched", "improved", "reduced", "increased", "automated", "delivered", "created", "optimized", "managed", "shipped"];
+    const verbCount = actionVerbs.filter((v) => new RegExp(`\\b${v}\\b`).test(lower)).length;
+    if (verbCount >= 5) {
+      findings.push({ type: "success", text: `Strong action verbs detected (${verbCount} distinct verbs such as built/led/shipped).` });
+    } else {
+      findings.push({ type: "warning", text: `Only ${verbCount} distinct action verb(s) detected. Consider using more (e.g., 'Directed', 'Developed', 'Shipped').` });
+    }
 
     if (resume.length < 800) {
       findings.push({ type: "error", text: "Resume content is quite short. Add more detail about your impact." });
     }
 
     if (job.trim()) {
-      const jobKws = job.toLowerCase().split(/\W+/).filter(w => w.length > 5);
-      const missing = jobKws.filter(kw => !resume.toLowerCase().includes(kw)).slice(0, 5);
+      const jobKws = [...new Set(job.toLowerCase().split(/\W+/).filter(w => w.length > 5))];
+      const missing = jobKws.filter(kw => !lower.includes(kw)).slice(0, 5);
       if (missing.length > 0) {
-        findings.push({ 
-          type: "info", 
-          text: `Missing potential keywords: ${missing.join(", ")}` 
+        findings.push({
+          type: "info",
+          text: `Missing potential keywords: ${missing.join(", ")}`
         });
       }
     }

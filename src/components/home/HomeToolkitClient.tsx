@@ -21,6 +21,7 @@ import {
 import { useUserToolbox } from "@/hooks/useUserToolbox";
 import { getCachedSearchIndex, loadClientSearchIndex } from "@/lib/search-index-client";
 import { pageHref } from "@/seo/canonical";
+import { TOOL_COUNT } from "@/constants/tool-stats";
 
 export interface HomePopularSeedItem {
 	id: string;
@@ -94,18 +95,25 @@ export function HomeToolkitSearchHero({ popularSeeds }: HomeToolkitClientProps) 
 		() => getCachedSearchIndex()?.tools ?? [],
 	);
 	const [isDragOver, setIsDragOver] = React.useState(false);
+	const [isOpen, setIsOpen] = React.useState(false);
+	const [activeIndex, setActiveIndex] = React.useState(0);
+	const indexRequestedRef = React.useRef(false);
 	const [droppedMatch, setDroppedMatch] = React.useState<{
 		label: string;
 		items: SearchableTool[];
 	} | null>(null);
 	const fileInputRef = React.useRef<HTMLInputElement>(null);
 
-	React.useEffect(() => {
-		if (!indexTools.length) {
-			loadClientSearchIndex()
-				.then((data) => setIndexTools(data.tools))
-				.catch(() => {});
-		}
+	// Lazy: the ~260KB search index loads on first focus/typing/drop, not on
+	// mount, so it never competes with LCP. Popular seeds cover the gap.
+	const ensureIndex = React.useCallback(() => {
+		if (indexRequestedRef.current || indexTools.length) return;
+		indexRequestedRef.current = true;
+		loadClientSearchIndex()
+			.then((data) => setIndexTools(data.tools))
+			.catch(() => {
+				indexRequestedRef.current = false;
+			});
 	}, [indexTools.length]);
 
 	const results = React.useMemo(() => {
@@ -146,31 +154,62 @@ export function HomeToolkitSearchHero({ popularSeeds }: HomeToolkitClientProps) 
 	return (
 		<div className="space-y-4">
 			{/* Prominent Inline Global Search */}
-			<div className="relative">
-				<div className="flex items-center gap-2 rounded-2xl border-2 border-foreground/20 bg-popover px-4 py-3 shadow-xs focus-within:border-primary transition-colors">
-					<Search className="h-5 w-5 text-muted-foreground shrink-0" />
+			<div
+				className="relative"
+				onBlur={(e) => {
+					if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsOpen(false);
+				}}
+			>
+				<div className="flex items-center gap-2 rounded-2xl border-2 border-foreground/20 bg-popover px-4 py-2 shadow-xs focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30 transition-colors">
+					<Search className="h-5 w-5 text-muted-foreground shrink-0" aria-hidden="true" />
 					<input
 						type="text"
+						role="combobox"
+						aria-expanded={isOpen && query.trim().length > 0}
+						aria-controls="hero-search-listbox"
+						aria-activedescendant={
+							isOpen && results[activeIndex] ? `hero-search-option-${results[activeIndex].tool.id}` : undefined
+						}
+						aria-autocomplete="list"
+						autoComplete="off"
 						value={query}
-						onChange={(e) => setQuery(e.target.value)}
+						onFocus={() => {
+							ensureIndex();
+							if (query.trim()) setIsOpen(true);
+						}}
+						onChange={(e) => {
+							ensureIndex();
+							setQuery(e.target.value);
+							setActiveIndex(0);
+							setIsOpen(true);
+						}}
 						onKeyDown={(e) => {
-							if (e.key === "Enter" && results[0]) {
+							if (e.key === "ArrowDown" && results.length) {
 								e.preventDefault();
-								router.push(pageHref(results[0].tool.route));
+								setIsOpen(true);
+								setActiveIndex((i) => (i + 1) % results.length);
+							} else if (e.key === "ArrowUp" && results.length) {
+								e.preventDefault();
+								setIsOpen(true);
+								setActiveIndex((i) => (i - 1 + results.length) % results.length);
+							} else if (e.key === "Enter" && isOpen && results[activeIndex]) {
+								e.preventDefault();
+								router.push(pageHref(results[activeIndex].tool.route));
 							} else if (e.key === "Escape") {
-								setQuery("");
+								if (isOpen) setIsOpen(false);
+								else setQuery("");
 							}
 						}}
 						aria-label="Search browser tools"
-						placeholder={`Search ${indexTools.length || "400+"} browser tools (e.g. merge pdf, compress image, sqlite, regex, ocr)...`}
-						className="w-full bg-transparent text-base text-foreground placeholder:text-muted-foreground outline-none"
+						placeholder={`Search ${TOOL_COUNT} browser tools (e.g. merge pdf, compress image, sqlite, regex, ocr)...`}
+						className="w-full min-h-11 bg-transparent text-base text-foreground placeholder:text-muted-foreground outline-none"
 					/>
 					{query ? (
 						<button
 							type="button"
 							onClick={() => setQuery("")}
 							aria-label="Clear hero search"
-							className="p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+							className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
 						>
 							<X className="h-4 w-4" />
 						</button>
@@ -178,40 +217,61 @@ export function HomeToolkitSearchHero({ popularSeeds }: HomeToolkitClientProps) 
 						<button
 							type="button"
 							onClick={() => window.dispatchEvent(new CustomEvent(OPEN_SEARCH_EVENT))}
-							className="hidden sm:inline-flex items-center gap-1 rounded-full border border-border bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground hover:text-foreground shrink-0 transition-colors"
+							aria-label="Open full search"
+							className="hidden sm:inline-flex min-h-10 items-center gap-1 rounded-full border border-border bg-muted px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground shrink-0 transition-colors"
 						>
 							<span>⌘K</span>
 						</button>
 					)}
 				</div>
 
-				{/* Live Dropdown Results */}
-				{query.trim().length > 0 && (
-					<div className="mt-2 rounded-2xl border border-border bg-popover p-2 shadow-lg space-y-1">
+				<p aria-live="polite" className="sr-only">
+					{query.trim()
+						? results.length
+							? `${results.length} tool${results.length === 1 ? "" : "s"} found. Use arrow keys and Enter to open.`
+							: `No tools matched ${query}.`
+						: ""}
+				</p>
+
+				{/* Live dropdown: absolutely positioned so typing never pushes page content */}
+				{isOpen && query.trim().length > 0 && (
+					<div
+						id="hero-search-listbox"
+						role="listbox"
+						aria-label="Tool search results"
+						className="absolute inset-x-0 top-full z-50 mt-2 max-h-[70vh] overflow-y-auto rounded-2xl border border-border bg-popover p-2 shadow-lg space-y-1"
+					>
 						{results.length === 0 ? (
 							<div className="px-3 py-4 text-sm text-muted-foreground text-center">
-								No tools matched &ldquo;{query}&rdquo;. Press{" "}
+								No tools matched &ldquo;{query}&rdquo;. Try a task word like
+								&ldquo;pdf&rdquo;, &ldquo;image&rdquo; or &ldquo;json&rdquo;, or{" "}
 								<button
 									type="button"
 									onClick={() => window.dispatchEvent(new CustomEvent(OPEN_SEARCH_EVENT))}
 									className="underline font-medium text-foreground"
 								>
-									⌘K search
+									open full search
 								</button>{" "}
-								to filter by category.
+								to browse by category.
 							</div>
 						) : (
-							results.map((res) => (
+							results.map((res, i) => (
 								<Link
 									key={res.tool.id}
+									id={`hero-search-option-${res.tool.id}`}
+									role="option"
+									aria-selected={i === activeIndex}
 									href={pageHref(res.tool.route)}
-									className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 hover:bg-muted/70 transition-colors"
+									onMouseEnter={() => setActiveIndex(i)}
+									className={`flex min-h-11 items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors ${
+										i === activeIndex ? "bg-muted" : "hover:bg-muted/70"
+									}`}
 								>
 									<div className="min-w-0">
 										<div className="text-sm font-semibold text-foreground truncate">{res.tool.name}</div>
 										<p className="text-xs text-muted-foreground truncate">{res.tool.description}</p>
 									</div>
-									<span className="shrink-0 rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground capitalize">
+									<span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-xs text-muted-foreground capitalize">
 										{res.tool.category.replace(/-tools$/, "")}
 									</span>
 								</Link>
@@ -260,7 +320,7 @@ export function HomeToolkitSearchHero({ popularSeeds }: HomeToolkitClientProps) 
 					<button
 						type="button"
 						onClick={() => fileInputRef.current?.click()}
-						className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors"
+						className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm font-semibold text-foreground hover:bg-muted transition-colors"
 					>
 						Choose a file
 					</button>
@@ -277,7 +337,7 @@ export function HomeToolkitSearchHero({ popularSeeds }: HomeToolkitClientProps) 
 							type="button"
 							onClick={() => setDroppedMatch(null)}
 							aria-label="Close file suggestions"
-							className="p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted"
+							className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted"
 						>
 							<X className="h-4 w-4" />
 						</button>
@@ -287,7 +347,7 @@ export function HomeToolkitSearchHero({ popularSeeds }: HomeToolkitClientProps) 
 							<Link
 								key={tool.id}
 								href={pageHref(tool.route)}
-								className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-3 py-2 text-sm font-medium text-foreground hover:border-foreground/40 transition-colors"
+								className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm font-medium text-foreground hover:border-foreground/40 transition-colors"
 							>
 								<span>{tool.name}</span>
 								<ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
@@ -320,7 +380,18 @@ export function HomePersonalToolboxClient() {
 		[favorites, byId],
 	);
 
-	if (favItems.length === 0 && recents.length === 0) return null;
+	if (favItems.length === 0 && recents.length === 0) {
+		// Returning user whose favourites have not resolved yet: reserve the
+		// section height instead of popping in and shifting content below.
+		if (favorites.length > 0) {
+			return (
+				<section aria-label="Your toolbox" aria-busy="true" className="min-h-36 rounded-2xl border border-border bg-card p-5">
+					<p className="text-sm text-muted-foreground">Loading your toolbox…</p>
+				</section>
+			);
+		}
+		return null;
+	}
 
 	return (
 		<section aria-label="Your toolbox" className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -336,7 +407,7 @@ export function HomePersonalToolboxClient() {
 						{favItems.map((tool) => (
 							<div
 								key={tool.id}
-								className="inline-flex items-center gap-1 rounded-xl border border-border bg-background px-3 py-1.5 text-sm"
+								className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-border bg-background py-1 pl-3.5 pr-1 text-sm"
 							>
 								<Link href={pageHref(tool.route)} className="font-medium text-foreground hover:underline">
 									{tool.name}
@@ -345,7 +416,7 @@ export function HomePersonalToolboxClient() {
 									type="button"
 									onClick={() => toggleFavorite(tool.id)}
 									aria-label={`Remove ${tool.name} from favorites`}
-									className="text-muted-foreground hover:text-foreground ml-1"
+									className="grid h-9 w-9 place-items-center rounded-lg text-muted-foreground hover:text-foreground ml-1"
 								>
 									<X className="h-3.5 w-3.5" />
 								</button>
@@ -368,7 +439,7 @@ export function HomePersonalToolboxClient() {
 							<Link
 								key={item.id}
 								href={pageHref(item.route)}
-								className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-3 py-1.5 text-sm font-medium text-foreground hover:border-foreground/40 transition-colors"
+								className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm font-medium text-foreground hover:border-foreground/40 transition-colors"
 							>
 								<span>{item.name}</span>
 								<ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
@@ -391,15 +462,40 @@ export function HomeSearchableDirectoryClient() {
 		() => getCachedSearchIndex()?.tools ?? [],
 	);
 	const [expanded, setExpanded] = React.useState(false);
+	const sectionRef = React.useRef<HTMLElement>(null);
+	const requestedRef = React.useRef(false);
 
-	React.useEffect(() => {
+	// Lazy: fetch the search index when the directory nears the viewport or
+	// the visitor interacts with its filter — never eagerly on mount.
+	const ensureIndex = React.useCallback(() => {
+		if (requestedRef.current) return;
+		requestedRef.current = true;
 		loadClientSearchIndex()
 			.then((payload) => {
 				setCategories(payload.categories);
 				setTools(payload.tools);
 			})
-			.catch(() => {});
+			.catch(() => {
+				requestedRef.current = false;
+			});
 	}, []);
+
+	React.useEffect(() => {
+		if (tools.length) return;
+		const el = sectionRef.current;
+		if (!el || typeof IntersectionObserver === "undefined") return;
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((entry) => entry.isIntersecting)) {
+					ensureIndex();
+					observer.disconnect();
+				}
+			},
+			{ rootMargin: "400px" },
+		);
+		observer.observe(el);
+		return () => observer.disconnect();
+	}, [ensureIndex, tools.length]);
 
 	const filtered = React.useMemo(() => {
 		if (!query.trim()) {
@@ -412,13 +508,52 @@ export function HomeSearchableDirectoryClient() {
 		return searchToolsInPool(query, tools, { limit: 120, category: activeCategory }).map((r) => r.tool);
 	}, [query, activeCategory, tools]);
 
-	if (!tools.length) return null;
+	if (!tools.length) {
+		// Reserved-height skeleton: the section occupies its space from first
+		// paint, so loading the index causes no layout shift above the FAQ.
+		return (
+			<section ref={sectionRef} aria-labelledby="directory-heading" aria-busy="true" className="min-h-[42rem] space-y-4">
+				<div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+					<div>
+						<h2 id="directory-heading" className="text-xl font-bold text-foreground inline-flex items-center gap-2">
+							<Sparkles className="h-5 w-5 text-primary" />
+							Explore the Full Toolkit
+						</h2>
+						<p className="text-sm text-muted-foreground mt-0.5">
+							Filter {TOOL_COUNT} tools by category or search by keyword.
+						</p>
+					</div>
+					<div className="flex min-h-11 items-center gap-2 rounded-xl border border-border bg-popover px-3 py-1 w-full sm:w-72 focus-within:ring-2 focus-within:ring-primary/30">
+						<Search className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
+						<input
+							type="text"
+							value={query}
+							onFocus={ensureIndex}
+							onChange={(e) => {
+								ensureIndex();
+								setQuery(e.target.value);
+							}}
+							aria-label="Filter complete tool directory"
+							placeholder="Filter directory..."
+							className="w-full bg-transparent text-base sm:text-sm text-foreground placeholder:text-muted-foreground outline-none"
+						/>
+					</div>
+				</div>
+				<div aria-hidden="true" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+					{Array.from({ length: 6 }).map((_, i) => (
+						<div key={i} className="min-h-28 animate-pulse rounded-2xl border border-border bg-card p-4" />
+					))}
+				</div>
+				<p role="status" className="text-sm text-muted-foreground">Loading the tool directory…</p>
+			</section>
+		);
+	}
 
 	const visibleLimit = expanded || query.trim().length > 0 || activeCategory !== "all" ? 60 : 18;
 	const visibleTools = filtered.slice(0, visibleLimit);
 
 	return (
-		<section aria-labelledby="directory-heading" className="space-y-4">
+		<section ref={sectionRef} aria-labelledby="directory-heading" className="space-y-4">
 			<div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
 				<div>
 					<h2 id="directory-heading" className="text-xl font-bold text-foreground inline-flex items-center gap-2">
@@ -430,7 +565,7 @@ export function HomeSearchableDirectoryClient() {
 					</p>
 				</div>
 
-				<div className="flex items-center gap-2 rounded-xl border border-border bg-popover px-3 py-2 w-full sm:w-72">
+				<div className="flex min-h-11 items-center gap-2 rounded-xl border border-border bg-popover px-3 py-1 w-full sm:w-72 focus-within:ring-2 focus-within:ring-primary/30">
 					<Search className="h-4 w-4 text-muted-foreground shrink-0" />
 					<input
 						type="text"
@@ -438,14 +573,14 @@ export function HomeSearchableDirectoryClient() {
 						onChange={(e) => setQuery(e.target.value)}
 						aria-label="Filter complete tool directory"
 						placeholder="Filter directory..."
-						className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none"
+						className="w-full bg-transparent text-base sm:text-sm text-foreground placeholder:text-muted-foreground outline-none"
 					/>
 					{query && (
 						<button
 							type="button"
 							onClick={() => setQuery("")}
 							aria-label="Clear directory filter"
-							className="text-muted-foreground hover:text-foreground"
+							className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-muted-foreground hover:text-foreground"
 						>
 							<X className="h-3.5 w-3.5" />
 						</button>
@@ -457,8 +592,9 @@ export function HomeSearchableDirectoryClient() {
 			<div className="flex items-center gap-1.5 overflow-x-auto pb-1">
 				<button
 					type="button"
+					aria-pressed={activeCategory === "all"}
 					onClick={() => setActiveCategory("all")}
-					className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+					className={`shrink-0 min-h-10 px-3.5 py-2.5 rounded-full text-xs font-medium border transition-colors ${
 						activeCategory === "all"
 							? "bg-foreground text-background border-foreground"
 							: "bg-card text-foreground border-border hover:bg-muted"
@@ -472,8 +608,9 @@ export function HomeSearchableDirectoryClient() {
 						<button
 							key={cat.slug}
 							type="button"
+							aria-pressed={active}
 							onClick={() => setActiveCategory(active ? "all" : cat.slug)}
-							className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+							className={`shrink-0 min-h-10 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-xs font-medium border transition-colors ${
 								active
 									? "bg-foreground text-background border-foreground"
 									: "bg-card text-foreground border-border hover:bg-muted"
@@ -491,7 +628,30 @@ export function HomeSearchableDirectoryClient() {
 				})}
 			</div>
 
+			<p aria-live="polite" className="sr-only">
+				{filtered.length} tool{filtered.length === 1 ? "" : "s"} shown
+				{activeCategory !== "all" ? " in the selected category" : ""}
+				{query.trim() ? ` matching ${query}` : ""}.
+			</p>
+
 			{/* Grid */}
+			{filtered.length === 0 ? (
+				<div className="rounded-2xl border border-dashed border-border bg-card p-8 text-center space-y-3">
+					<p className="text-sm text-muted-foreground">
+						No tools matched{query.trim() ? <> &ldquo;{query}&rdquo;</> : ""} in this category.
+					</p>
+					<button
+						type="button"
+						onClick={() => {
+							setQuery("");
+							setActiveCategory("all");
+						}}
+						className="min-h-10 rounded-xl border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted transition-colors"
+					>
+						Clear filter
+					</button>
+				</div>
+			) : (
 			<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
 				{visibleTools.map((tool) => (
 					<Link
@@ -514,19 +674,20 @@ export function HomeSearchableDirectoryClient() {
 					</Link>
 				))}
 			</div>
+			)}
 
 			{filtered.length > visibleLimit && (
 				<div className="flex items-center justify-center gap-3 pt-2">
 					<button
 						type="button"
 						onClick={() => setExpanded(true)}
-						className="rounded-xl border border-border bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-muted transition-colors"
+						className="min-h-11 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted transition-colors"
 					>
 						Show more in view ({filtered.length - visibleLimit} remaining)
 					</button>
 					<Link
 						href={pageHref("/tools")}
-						className="rounded-xl border border-border bg-popover px-4 py-2 text-sm font-semibold text-foreground hover:bg-muted transition-colors"
+						className="inline-flex min-h-11 items-center rounded-xl border border-border bg-popover px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-muted transition-colors"
 					>
 						Browse full A–Z index
 					</Link>

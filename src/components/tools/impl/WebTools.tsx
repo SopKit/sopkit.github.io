@@ -171,9 +171,11 @@ export default function WebTools({ defaultTab = "domain" }) {
                 </CardHeader>
                 <CardContent className="space-y-6">
                    <p className="text-sm text-muted-foreground">This is a rough estimate for design and development. Hosting and maintenance not included.</p>
-                   <Button className="w-full h-12 gap-2">
-                     <Zap className="h-4 w-4" />
-                     Hire a Developer
+                   <Button asChild className="w-full h-12 gap-2">
+                     <a href="/hire/">
+                       <Zap className="h-4 w-4" />
+                       Hire a Developer
+                     </a>
                    </Button>
                 </CardContent>
               </Card>

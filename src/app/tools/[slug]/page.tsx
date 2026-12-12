@@ -26,5 +26,11 @@ export async function generateStaticParams() {
 		if (t.id) slugs.add(t.id);
 		if (t.route) slugs.add(t.route.replace(/^\//, ""));
 	});
-	return Array.from(slugs).map((slug) => ({ slug }));
+	// [slug] is a single segment: nested routes (e.g. api-key-tester/openai)
+	// can never match it, so emitting them as static params only produces
+	// invalid/unreachable entries. Their canonical pages live at the nested
+	// route itself, not under /tools/.
+	return Array.from(slugs)
+		.filter((slug) => slug.length > 0 && !slug.includes("/"))
+		.map((slug) => ({ slug }));
 }

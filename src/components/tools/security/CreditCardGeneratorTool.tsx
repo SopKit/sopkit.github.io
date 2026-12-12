@@ -19,9 +19,11 @@ function generateCardNumber(prefix) {
   while (number.length < length - 1) {
     number += Math.floor(Math.random() * 10);
   }
-  // Compute check digit
+  // Compute check digit. In the finished number the check digit is the
+  // rightmost digit and is never doubled; the digit immediately to its
+  // left (the rightmost payload digit, where this loop starts) IS doubled.
   let sum = 0;
-  let isEven = false;
+  let isEven = true;
   for (let i = number.length - 1; i >= 0; i--) {
     let digit = parseInt(number[i], 10);
     if (isEven) {

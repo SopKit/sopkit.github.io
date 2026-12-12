@@ -98,11 +98,12 @@ function pick(arr) {
 	return arr[Math.floor(Math.random() * arr.length)];
 }
 
-function generateBio() {
+function generateBio(topic = "") {
 	const t = TEMPLATES.bio;
 	let bio = pick(t.placeholders);
 	bio = bio.replace("{adj}", pick(t.adjectives));
-	bio = bio.replace("{role}", pick(t.roles));
+	// The user's role/niche input wins over the random role when provided.
+	bio = bio.replace("{role}", topic.trim() || pick(t.roles));
 	bio = bio.replace("{hobby}", pick(t.hobbies));
 	bio = bio.replace("{emoji}", pick(t.emojis));
 	bio = bio.replace("{city}", pick(t.cities));
@@ -149,8 +150,27 @@ function generateExcuse() {
 	return excuse;
 }
 
-function generateBusinessName() {
+function generateBusinessName(topic = "") {
 	const t = TEMPLATES["business-name"];
+	const industry = topic.trim();
+	if (industry) {
+		// Build every suggestion around the user's industry word(s).
+		const word = industry
+			.split(/\s+/)
+			.map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+			.join("");
+		const spaced = industry.charAt(0).toUpperCase() + industry.slice(1);
+		return pick([
+			`${word}${pick(t.suffixes)}`,
+			`${pick(t.adjectives)} ${spaced} ${pick(t.nouns)}`,
+			`${spaced} ${pick(t.nouns)}`,
+			`${pick(t.prefixes)}${word}`,
+			`The ${spaced} ${pick(t.nouns)}`,
+			`${word} & ${pick(t.words)}`,
+			`${pick(t.prefixes)} ${spaced}`,
+			`${word}${pick(t.words)}`,
+		]);
+	}
 	let name = pick(t.patterns);
 	name = name.replace("{prefix}", pick(t.prefixes));
 	name = name.replace("{suffix}", pick(t.suffixes));
@@ -175,10 +195,10 @@ export default function TextGeneratorTool({ toolId = "bio-generator" }) {
 	const [topic, setTopic] = useState("");
 
 	const generate = useCallback(() => {
-		const items = Array.from({ length: config.count }, () => config.fn());
+		const items = Array.from({ length: config.count }, () => config.fn(topic));
 		setResults(items);
 		toast.success("Generated!");
-	}, [config]);
+	}, [config, topic]);
 
 	const copyAll = () => {
 		navigator.clipboard.writeText(results.join("\n\n---\n\n"));

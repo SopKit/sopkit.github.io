@@ -122,33 +122,90 @@ function PctCalc() {
 }
 
 function GstCalc() {
-	const [amount, setAmount] = useState("100");
+	const [amount, setAmount] = useState("118");
 	const [rate, setRate] = useState("18");
-	const { base, tax, total } = useMemo(() => {
+	// "add": amount is the GST-exclusive base. "remove": amount already includes GST.
+	const [mode, setMode] = useState<"add" | "remove">("remove");
+	// Intra-state supply splits GST into CGST + SGST (half each); inter-state is IGST.
+	const [supply, setSupply] = useState<"intra" | "inter">("intra");
+	const { base, tax, total, cgst, sgst, igst } = useMemo(() => {
 		const a = Number(amount);
 		const r = Number(rate) / 100;
-		if (!Number.isFinite(a) || !Number.isFinite(r)) return { base: "", tax: "", total: "" };
-		const t = a * r;
-		return { base: a.toFixed(2), tax: t.toFixed(2), total: (a + t).toFixed(2) };
-	}, [amount, rate]);
+		if (!Number.isFinite(a) || !Number.isFinite(r) || r < 0)
+			return { base: "", tax: "", total: "", cgst: "", sgst: "", igst: "" };
+		const baseAmt = mode === "add" ? a : a / (1 + r);
+		const taxAmt = mode === "add" ? a * r : a - baseAmt;
+		const half = (taxAmt / 2).toFixed(2);
+		return {
+			base: baseAmt.toFixed(2),
+			tax: taxAmt.toFixed(2),
+			total: (baseAmt + taxAmt).toFixed(2),
+			cgst: supply === "intra" ? half : "0.00",
+			sgst: supply === "intra" ? half : "0.00",
+			igst: supply === "inter" ? taxAmt.toFixed(2) : "0.00",
+		};
+	}, [amount, rate, mode, supply]);
+	const selectCls =
+		"h-9 w-full rounded-lg border border-border/35 bg-background px-3 text-sm";
 	return (
 		<Card className="">
 			<CardHeader className="">
 				<CardTitle className="text-lg">GST breakdown</CardTitle>
 			</CardHeader>
 			<CardContent className="grid gap-4 md:grid-cols-2">
-				<Field id="a" label="Exclusive base amount" value={amount} onChange={setAmount} />
+				<div className="space-y-1">
+					<Label htmlFor="gst-mode">Mode</Label>
+					<select
+						id="gst-mode"
+						className={selectCls}
+						value={mode}
+						onChange={(e) => setMode(e.target.value as "add" | "remove")}
+					>
+						<option value="add">Add GST to base amount (exclusive)</option>
+						<option value="remove">Remove GST from total (inclusive)</option>
+					</select>
+				</div>
+				<div className="space-y-1">
+					<Label htmlFor="gst-supply">Supply type</Label>
+					<select
+						id="gst-supply"
+						className={selectCls}
+						value={supply}
+						onChange={(e) => setSupply(e.target.value as "intra" | "inter")}
+					>
+						<option value="intra">Intra-state (CGST + SGST)</option>
+						<option value="inter">Inter-state (IGST)</option>
+					</select>
+				</div>
+				<Field
+					id="a"
+					label={mode === "add" ? "Exclusive base amount" : "GST-inclusive total amount"}
+					value={amount}
+					onChange={setAmount}
+				/>
 				<Field id="r" label="GST rate (%)" value={rate} onChange={setRate} />
-				<Input readOnly className="bg-muted/40" value={`Base: ${base}`} />
-				<Input readOnly className="bg-muted/40" value={`Tax: ${tax}`} />
+				<Input readOnly className="bg-muted/40" value={`Base (excl. GST): ${base}`} />
+				<Input readOnly className="bg-muted/40" value={`GST amount: ${tax}`} />
+				{supply === "intra" ? (
+					<>
+						<Input readOnly className="bg-muted/40" value={`CGST (${Number(rate) / 2 || 0}%): ${cgst}`} />
+						<Input readOnly className="bg-muted/40" value={`SGST (${Number(rate) / 2 || 0}%): ${sgst}`} />
+					</>
+				) : (
+					<div className="md:col-span-2">
+						<Input readOnly className="bg-muted/40" value={`IGST (${rate}%): ${igst}`} />
+					</div>
+				)}
 				<div className="md:col-span-2">
-					<Input readOnly className="bg-muted/40" value={`Total: ${total}`} />
+					<Input readOnly className="bg-muted/40" value={`Total (incl. GST): ${total}`} />
 				</div>
 				<div className="md:col-span-2 shrink-0">
 					<AdPlacement placement="in-content" slug="gst-calculator" category="calculators" />
 				</div>
 				<p className="text-xs text-muted-foreground md:col-span-2">
-					Exclusive amount plus GST. Confirm rounding rules on real invoices.
+					Inclusive mode extracts the base as total / (1 + rate). Intra-state GST splits
+					equally into CGST and SGST; inter-state GST is charged as IGST. Confirm rounding
+					rules on real invoices.
 				</p>
 			</CardContent>
 		</Card>
@@ -286,22 +343,55 @@ function SalesTaxCalc() {
 
 function AverageCalc() {
 	const [txt, setTxt] = useState("1, 2, 3, 4");
-	const avg = useMemo(() => {
+	const stats = useMemo(() => {
+		// Filter empty tokens first: Number("") === 0 would count a trailing
+		// comma (or double space) as a real zero.
 		const nums = txt
 			.split(/[\s,]+/)
+			.filter((t) => t.trim() !== "")
 			.map(Number)
 			.filter((n) => Number.isFinite(n));
-		if (!nums.length) return "";
-		return (nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(6);
+		if (!nums.length) return null;
+		const sorted = [...nums].sort((a, b) => a - b);
+		const mean = nums.reduce((a, b) => a + b, 0) / nums.length;
+		const mid = Math.floor(sorted.length / 2);
+		const median =
+			sorted.length % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+		const freq = new Map<number, number>();
+		for (const n of nums) freq.set(n, (freq.get(n) ?? 0) + 1);
+		const maxFreq = Math.max(...freq.values());
+		const modes = [...freq.entries()].filter(([, c]) => c === maxFreq).map(([n]) => n);
+		const fmt = (n: number) => String(Number(n.toFixed(6)));
+		return {
+			count: String(nums.length),
+			mean: fmt(mean),
+			median: fmt(median),
+			mode: maxFreq === 1 ? "No mode (all values unique)" : modes.map(fmt).join(", "),
+			range: fmt(sorted[sorted.length - 1] - sorted[0]),
+			min: fmt(sorted[0]),
+			max: fmt(sorted[sorted.length - 1]),
+		};
 	}, [txt]);
 	return (
 		<Card className="">
 			<CardHeader className="">
-				<CardTitle className="text-lg">Average</CardTitle>
+				<CardTitle className="text-lg">Average, median, mode &amp; range</CardTitle>
 			</CardHeader>
 			<CardContent className="space-y-3">
 				<Field id="nums" label="Numbers (comma or space separated)" value={txt} onChange={setTxt} />
-				<Field id="av" label="Mean" value={avg} onChange={() => {}} />
+				<div className="grid gap-3 md:grid-cols-2">
+					<Field id="av" label="Mean" value={stats?.mean ?? ""} onChange={() => {}} />
+					<Field id="med" label="Median" value={stats?.median ?? ""} onChange={() => {}} />
+					<Field id="mod" label="Mode" value={stats?.mode ?? ""} onChange={() => {}} />
+					<Field id="rng" label="Range (max − min)" value={stats?.range ?? ""} onChange={() => {}} />
+					<Field id="cnt" label="Count" value={stats?.count ?? ""} onChange={() => {}} />
+					<Field
+						id="minmax"
+						label="Min / Max"
+						value={stats ? `${stats.min} / ${stats.max}` : ""}
+						onChange={() => {}}
+					/>
+				</div>
 			</CardContent>
 		</Card>
 	);
@@ -538,14 +628,24 @@ function CurrencyConverter() {
 	const [out, setOut] = useState("");
 
 	const load = async () => {
+		const fromCode = from.trim().toUpperCase();
+		const toCode = to.trim().toUpperCase();
+		// Frankfurter excludes the base currency from `rates`, so a same-currency
+		// pair has no entry — its rate is exactly 1.0 by definition.
+		if (fromCode && fromCode === toCode) {
+			const a = Number(amount);
+			setOut(Number.isFinite(a) ? a.toFixed(4) : "");
+			if (Number.isFinite(a)) toast.success(`Same currency (${fromCode}): rate 1.0`);
+			return;
+		}
 		try {
 			const res = await fetch(
-				`https://api.frankfurter.app/latest?from=${encodeURIComponent(from)}`,
+				`https://api.frankfurter.app/latest?from=${encodeURIComponent(fromCode)}`,
 			);
 			if (!res.ok) throw new Error("rate fetch failed");
 			const data = (await res.json()) as { rates: Record<string, number> };
 			setRates(data.rates);
-			const r = data.rates[to];
+			const r = toCode === fromCode ? 1 : data.rates[toCode];
 			const a = Number(amount);
 			if (!Number.isFinite(a) || r === undefined) {
 				setOut("");

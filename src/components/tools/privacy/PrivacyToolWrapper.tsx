@@ -20,6 +20,7 @@ import SpamScoreCheckerTool from "./SpamScoreChecker";
 import ConsentManagementGeneratorTool from "./ConsentManagementGenerator";
 import BreachNotificationGeneratorTool from "./BreachNotificationGenerator";
 import DataAnonymizationReportGeneratorTool from "./DataAnonymizationReportGenerator";
+import DataBreachCheckerTool from "./DataBreachChecker";
 
 const PRIVACY_TOOL_REGISTRY = {
   "pii-scrubber": { component: PiiScrubberTool, props: {} },
@@ -44,6 +45,7 @@ const PRIVACY_TOOL_REGISTRY = {
   "consent-management-generator": { component: ConsentManagementGeneratorTool, props: {} },
   "breach-notification-generator": { component: BreachNotificationGeneratorTool, props: {} },
   "data-anonymization-report-generator": { component: DataAnonymizationReportGeneratorTool, props: {} },
+  "data-breach-checker": { component: DataBreachCheckerTool, props: {} },
 };
 
 interface PrivacyToolWrapperProps {

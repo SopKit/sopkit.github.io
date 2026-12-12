@@ -183,11 +183,17 @@ export default function SeoToolsSuite({ toolId }: { toolId: string }) {
 		return (
 			<Card>
 				<CardHeader>
-					<CardTitle>SEO fetch / helper</CardTitle>
+					<CardTitle>
+						{toolId === "website-ranking-checker"
+							? "Website meta / SEO inspector"
+							: "SEO fetch / helper"}
+					</CardTitle>
 					<CardDescription>
 						{toolId === "keywords-suggestion-tool"
 							? "Paste article copy to extract repeated meaningful tokens."
-							: "Uses the SopKit safe HTTP proxy for public pages."}
+							: toolId === "website-ranking-checker"
+								? "Inspects a page's title, meta description, canonical, robots, Open Graph tags, headings and image alt coverage via the SopKit safe HTTP proxy. It does not check Google rankings or SERP positions — no rank data is fetched."
+								: "Uses the SopKit safe HTTP proxy for public pages."}
 					</CardDescription>
 				</CardHeader>
 				<CardContent className="space-y-4">
@@ -197,7 +203,7 @@ export default function SeoToolsSuite({ toolId }: { toolId: string }) {
 						<Textarea value={text} onChange={(e) => setText(e.target.value)} className="min-h-[200px]" />
 					)}
 					<Button type="button" onClick={fetchPage}>
-						Run
+						{toolId === "website-ranking-checker" ? "Inspect meta / SEO tags" : "Run"}
 					</Button>
 					<pre className="rounded border bg-muted/40 p-3 text-sm whitespace-pre-wrap">{out}</pre>
 				</CardContent>

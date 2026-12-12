@@ -1,12 +1,11 @@
 /**
- * Server-rendered A–Z directory of every listable tool, grouped by category.
+ * Server-rendered A–Z directory of every registry tool, grouped by category.
  * Used by /tools and /online-tools. Server only: it reads the registry at
  * build time and renders plain links, so no catalog is shipped as props.
  */
 import { Token } from "@astryxdesign/core/Token";
 import { HStack } from "@astryxdesign/core/Stack";
 import { categories as registryCategories, type Tool } from "@/lib/tools";
-import { getMonetizationDecision } from "@/data/monetization";
 import { HUB_CATEGORIES } from "@/components/layout/site-nav";
 import { PageSection, ToolLinkList, type ToolCardItem } from "@/components/layout/PageBlocks";
 
@@ -23,12 +22,11 @@ export interface DirectoryCategory {
 	tools: ToolCardItem[];
 }
 
-function isListable(tool: Tool, categoryKey: string): boolean {
-	if (HUB_ROUTE.test(tool.route) || HUB_CATEGORIES.some((c) => c.href === tool.route)) return false;
-	// Same rule the video hub applies: tools the monetization rules mark
-	// non-indexable stay reachable from their own hub but are not promoted
-	// from site-wide listings.
-	return getMonetizationDecision({ slug: tool.id, category: tool.category || categoryKey }).indexable;
+function isListable(tool: Tool): boolean {
+	// The directory claims "every tool", so it lists every registry tool.
+	// Only category-hub routes themselves are excluded (they are not tools);
+	// indexability/monetization status does not hide a tool from the A–Z list.
+	return !HUB_ROUTE.test(tool.route) && !HUB_CATEGORIES.some((c) => c.href === tool.route);
 }
 
 export function getDirectoryCategories(): DirectoryCategory[] {
@@ -37,7 +35,7 @@ export function getDirectoryCategories(): DirectoryCategory[] {
 		.map(([key, category]) => {
 			const hub = HUB_CATEGORIES.find((c) => c.key === key);
 			const tools = (category.tools || [])
-				.filter((tool) => isListable(tool, key))
+				.filter((tool) => isListable(tool))
 				.map(({ id, name, route }) => ({ id, name, route }))
 				.sort((a, b) => a.name.localeCompare(b.name));
 			return {

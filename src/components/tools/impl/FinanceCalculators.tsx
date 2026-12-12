@@ -29,6 +29,7 @@ export default function FinanceCalculators({ defaultTab = "sip" }) {
   // Salary States
   const [ctc, setCtc] = useState("1200000");
   const [bonus, setBonus] = useState("100000");
+  const [basicPct, setBasicPct] = useState("50");
 
   // --- SIP Calculations ---
   const sipResult = useMemo(() => {
@@ -62,29 +63,52 @@ export default function FinanceCalculators({ defaultTab = "sip" }) {
     };
   }, [fdPrincipal, fdRate, fdYears]);
 
-  // --- Salary Calculations (India) ---
+  // --- Salary Calculations (India, new regime FY 2025-26) ---
+  // Assumptions (also disclosed in the UI): CTC is treated as gross annual pay
+  // including the bonus; basic = basicPct% of fixed pay (CTC - bonus); employee
+  // PF is 12% of basic with no wage-ceiling cap; professional tax is a flat
+  // Rs 2,500/yr; employer PF/gratuity inside CTC are not modelled. Tax uses the
+  // FY 2025-26 new-regime slabs, Rs 75,000 standard deduction, section 87A
+  // rebate (taxable income up to Rs 12 lakh, rebate capped at Rs 60,000, with
+  // marginal relief just above Rs 12 lakh) and 4% health & education cess.
   const salaryResult = useMemo(() => {
     const annualCtc = parseFloat(ctc) || 0;
-    const annualBonus = parseFloat(bonus) || 0;
-    const baseCtc = annualCtc - annualBonus;
-    
-    const epf = Math.min(baseCtc * 0.12, 1800 * 12); // Simple EPF rule
-    const professionalTax = 2500;
-    const taxableIncome = baseCtc - epf - professionalTax - 50000; // Standard deduction
-    
-    // Very simplified tax (Old regime-ish)
-    let tax = 0;
-    if (taxableIncome > 1000000) tax += (taxableIncome - 1000000) * 0.3 + 112500;
-    else if (taxableIncome > 500000) tax += (taxableIncome - 500000) * 0.2 + 12500;
-    else if (taxableIncome > 250000) tax += (taxableIncome - 250000) * 0.05;
+    const annualBonus = Math.min(parseFloat(bonus) || 0, annualCtc);
+    const fixedPay = annualCtc - annualBonus;
+    const basic = fixedPay * Math.min(100, Math.max(0, parseFloat(basicPct) || 0)) / 100;
 
-    const netAnnual = baseCtc - epf - professionalTax - tax;
+    const epf = basic * 0.12; // Employee PF: 12% of basic salary
+    const professionalTax = 2500;
+
+    // Bonus is part of gross pay: it is taxed and paid out, never subtracted.
+    const taxableIncome = Math.max(0, annualCtc - 75000); // standard deduction
+    const slabs: Array<[number, number]> = [
+      [400000, 0], [800000, 0.05], [1200000, 0.10], [1600000, 0.15],
+      [2000000, 0.20], [2400000, 0.25], [Infinity, 0.30],
+    ];
+    let tax = 0;
+    let prev = 0;
+    for (const [limit, rate] of slabs) {
+      if (taxableIncome <= prev) break;
+      tax += (Math.min(taxableIncome, limit) - prev) * rate;
+      prev = limit;
+    }
+    // Section 87A rebate + marginal relief
+    if (taxableIncome <= 1200000) tax = Math.max(0, tax - Math.min(tax, 60000));
+    else tax = Math.min(tax, taxableIncome - 1200000);
+    tax *= 1.04; // 4% health & education cess
+
+    const netAnnual = annualCtc - epf - professionalTax - tax;
     return {
       monthly: Math.round(netAnnual / 12),
       annual: Math.round(netAnnual),
-      deductions: Math.round(epf + professionalTax + tax)
+      deductions: Math.round(epf + professionalTax + tax),
+      epf: Math.round(epf),
+      professionalTax,
+      tax: Math.round(tax),
+      taxableIncome: Math.round(taxableIncome),
     };
-  }, [ctc, bonus]);
+  }, [ctc, bonus, basicPct]);
 
   const formatCurrency = (val) => {
     return new Intl.NumberFormat('en-IN', {
@@ -170,8 +194,12 @@ export default function FinanceCalculators({ defaultTab = "sip" }) {
                     <Input type="number" value={ctc} onChange={(e) => setCtc(e.target.value)} />
                   </div>
                   <div className="space-y-2">
-                    <Label>Annual Bonus (₹)</Label>
+                    <Label>Annual Bonus included in CTC (₹)</Label>
                     <Input type="number" value={bonus} onChange={(e) => setBonus(e.target.value)} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Basic salary (% of fixed pay, for PF)</Label>
+                    <Input type="number" value={basicPct} onChange={(e) => setBasicPct(e.target.value)} />
                   </div>
                 </CardContent>
               </Card>
@@ -238,10 +266,36 @@ export default function FinanceCalculators({ defaultTab = "sip" }) {
                         <p className="text-xl font-bold text-red-600">-{formatCurrency(salaryResult.deductions)}</p>
                       </div>
                     </div>
+                    <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div className="space-y-1">
+                        <p className="text-muted-foreground">Employee PF (12% of basic)</p>
+                        <p className="font-bold">-{formatCurrency(salaryResult.epf)}</p>
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-muted-foreground">Income tax incl. 4% cess</p>
+                        <p className="font-bold">-{formatCurrency(salaryResult.tax)}</p>
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-muted-foreground">Professional tax (assumed)</p>
+                        <p className="font-bold">-{formatCurrency(salaryResult.professionalTax)}</p>
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-muted-foreground">Taxable income</p>
+                        <p className="font-bold">{formatCurrency(salaryResult.taxableIncome)}</p>
+                      </div>
+                    </div>
                     <div className="pt-6 border-t bg-background/40 p-6 rounded-2xl border">
                       <p className="text-sm text-muted-foreground mb-1">Monthly Take-Home Salary</p>
                       <p className="text-4xl font-black text-primary">{formatCurrency(salaryResult.monthly)}</p>
                     </div>
+                    <p className="text-xs text-muted-foreground">
+                      Assumptions: new tax regime FY 2025-26 slabs with ₹75,000 standard deduction,
+                      section 87A rebate up to ₹12 lakh taxable income and 4% cess. The bonus is
+                      included in CTC, taxed, and paid out in the in-hand figure. PF is 12% of basic
+                      (basic % of fixed pay above, no wage-ceiling cap); professional tax is assumed
+                      ₹2,500/year. Employer PF, gratuity and other CTC components are not modelled,
+                      so treat this as an estimate.
+                    </p>
                   </>
                 )}
               </CardContent>

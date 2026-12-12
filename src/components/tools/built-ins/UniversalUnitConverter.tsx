@@ -216,7 +216,7 @@ function buildUnits(preset: UnitPreset): UnitDef[] {
 		case "charge":
 			return [
 				{ id: "C", label: "Coulomb", ...linear(1) },
-				{ id: "mAh", label: "Milliamp-hour (at 3.7 V)", ...linear(3.7 * 3.6) },
+				{ id: "mAh", label: "Milliamp-hour (mAh)", ...linear(3.6) }, // 1 mAh = 0.001 A x 3600 s = 3.6 C (charge is voltage-independent)
 			];
 		case "illuminance":
 			return [
