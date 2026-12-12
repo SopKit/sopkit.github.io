@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Duration Calculator",
-	description: "Add durations like 1h 30m + 2:20:00, convert to ISO 8601. Free Duration Calculator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Add durations like 1h 30m + 2:20:00, convert to ISO 8601. Free Duration Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/duration-calculator",
 	category: "calculators",
 });

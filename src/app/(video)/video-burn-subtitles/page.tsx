@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Burn Subtitles into Video",
-	description: "Render captions from SRT or WebVTT directly into the video. Free Burn Subtitles into Video on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Render captions from SRT or WebVTT directly into the video. Free Burn Subtitles into Video on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/video-burn-subtitles",
 	category: "video",
 });

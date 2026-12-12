@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Page Size & Orientation",
-	description: "Exact size, paper name, rotation and boxes for every page. Free PDF Page Size & Orientation on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Exact size, paper name, rotation and boxes for every page. Free PDF Page Size & Orientation on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-page-dimensions",
 	category: "pdf",
 });

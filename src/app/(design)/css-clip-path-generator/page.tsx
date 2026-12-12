@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSS Clip Path Generator",
-	description: "Generate polygon, circle, ellipse or inset clip paths. Free CSS Clip Path Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Generate polygon, circle, ellipse or inset clip paths. Free CSS Clip Path Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/css-clip-path-generator",
 	category: "design",
 });

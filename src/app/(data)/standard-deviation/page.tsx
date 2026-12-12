@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Standard Deviation Calculator",
-	description: "Sample and population standard deviation and variance. Free Standard Deviation Calculator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Sample and population standard deviation and variance. Free Standard Deviation Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/standard-deviation",
 	category: "data",
 });

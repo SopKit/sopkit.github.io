@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Cursive Text Generator",
-	description: "𝒮𝒸𝓇𝒾𝓅𝓉 and cursive Unicode letters. Free Cursive Text Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "𝒮𝒸𝓇𝒾𝓅𝓉 and cursive Unicode letters. Free Cursive Text Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/cursive-text-generator",
 	category: "text",
 });

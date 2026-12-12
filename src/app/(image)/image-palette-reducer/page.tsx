@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Image Palette Reducer",
-	description: "Reduce an image to a selected maximum number of colors. Free Image Palette Reducer on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Reduce an image to a selected maximum number of colors. Free Image Palette Reducer on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/image-palette-reducer",
 	category: "image",
 });

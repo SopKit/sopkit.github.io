@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Placeholder Image Generator",
-	description: "Dummy images of any size as PNG, JPG, WebP or SVG. Free Placeholder Image Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Dummy images of any size as PNG, JPG, WebP or SVG. Free Placeholder Image Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/placeholder-image",
 	category: "image",
 });

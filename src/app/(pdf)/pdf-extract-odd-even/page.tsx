@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Extract Odd or Even Pages",
-	description: "Split out odd or even pages (e.g. for duplex scans). Free Extract Odd or Even Pages on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Split out odd or even pages (e.g. for duplex scans). Free Extract Odd or Even Pages on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-extract-odd-even",
 	category: "pdf",
 });

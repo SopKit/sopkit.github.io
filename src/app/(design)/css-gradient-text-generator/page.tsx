@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSS Gradient Text Generator",
-	description: "Preview gradient text and export CSS with a solid-color fallback. Runs locally in your browser with no file uploads.",
+	description: "Preview gradient text and export CSS with a solid-color fallback. Runs locally in your browser with most tools process on-device.",
 	route: "/css-gradient-text-generator",
 	category: "design",
 });

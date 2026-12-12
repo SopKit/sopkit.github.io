@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Subtitle Time Shifter",
-	description: "Shift SRT or WebVTT subtitle cues forward or backward. Free Subtitle Time Shifter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Shift SRT or WebVTT subtitle cues forward or backward. Free Subtitle Time Shifter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/subtitle-time-shifter",
 	category: "text",
 });

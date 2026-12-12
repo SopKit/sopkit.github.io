@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Amount in Words (Cheque Writer)",
-	description: "Money amounts written out for cheques and invoices. Free Amount in Words (Cheque Writer) on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Money amounts written out for cheques and invoices. Free Amount in Words (Cheque Writer) on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/amount-in-words",
 	category: "utilities",
 });

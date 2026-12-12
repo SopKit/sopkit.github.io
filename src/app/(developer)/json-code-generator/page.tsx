@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON to Code Generator",
-	description: "Generate typed models in ten languages from sample JSON. Free JSON to Code Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Generate typed models in ten languages from sample JSON. Free JSON to Code Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/json-code-generator",
 	category: "developer",
 });

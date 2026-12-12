@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Fancy Text to Plain Text",
-	description: "Turn Unicode-styled text back into normal letters. Free Fancy Text to Plain Text on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Turn Unicode-styled text back into normal letters. Free Fancy Text to Plain Text on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/fancy-to-plain-text",
 	category: "text",
 });

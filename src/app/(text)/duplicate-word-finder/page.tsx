@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Duplicate Word Finder",
-	description: "Overused words and accidental doubles like “the the”. Free Duplicate Word Finder on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Overused words and accidental doubles like “the the”. Free Duplicate Word Finder on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/duplicate-word-finder",
 	category: "text",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "MAC Address Parser",
-	description: "Normalize MAC addresses and inspect assignment and group flags. Free MAC Address Parser on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Normalize MAC addresses and inspect assignment and group flags. Free MAC Address Parser on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/mac-address-parser",
 	category: "developer",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Breadcrumb Schema Auditor",
-	description: "Check BreadcrumbList positions, names and URLs. Free Breadcrumb Schema Auditor on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Check BreadcrumbList positions, names and URLs. Free Breadcrumb Schema Auditor on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/breadcrumb-schema-auditor",
 	category: "seo",
 });

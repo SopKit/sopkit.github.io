@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Number Base Converter",
-	description: "Binary, octal, decimal, hex and any base 2–36, any size. Free Number Base Converter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Binary, octal, decimal, hex and any base 2–36, any size. Free Number Base Converter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/number-base-converter",
 	category: "utilities",
 });

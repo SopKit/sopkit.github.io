@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Markdown Link Extractor",
-	description: "Every link, image and reference in a Markdown file. Free Markdown Link Extractor on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Every link, image and reference in a Markdown file. Free Markdown Link Extractor on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/markdown-link-extractor",
 	category: "text",
 });

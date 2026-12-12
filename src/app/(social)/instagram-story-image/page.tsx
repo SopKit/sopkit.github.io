@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Instagram Story (1080×1920)",
-	description: "Stories and Reels covers with safe areas. Free Instagram Story (1080×1920) on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Stories and Reels covers with safe areas. Free Instagram Story (1080×1920) on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/instagram-story-image",
 	category: "social",
 });

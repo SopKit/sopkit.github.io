@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON to Markdown Table",
-	description: "Export an array of JSON objects as a Markdown table. Free JSON to Markdown Table on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Export an array of JSON objects as a Markdown table. Free JSON to Markdown Table on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/json-to-markdown-table",
 	category: "data",
 });

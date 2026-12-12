@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Rotate, Flip & Crop (Batch)",
-	description: "Rotate, flip, crop to a ratio and frame, one image or hundreds. Free Rotate, Flip & Crop (Batch) on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Rotate, flip, crop to a ratio and frame, one image or hundreds. Free Rotate, Flip & Crop (Batch) on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/image-transform",
 	category: "image",
 });

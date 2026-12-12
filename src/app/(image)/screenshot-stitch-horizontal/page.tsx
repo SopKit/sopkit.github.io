@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Stitch Images (Side by Side)",
-	description: "Join images left to right. Free Stitch Images (Side by Side) on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Join images left to right. Free Stitch Images (Side by Side) on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/screenshot-stitch-horizontal",
 	category: "image",
 });

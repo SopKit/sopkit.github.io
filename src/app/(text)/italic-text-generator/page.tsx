@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Italic Text Generator",
-	description: "𝘐𝘵𝘢𝘭𝘪𝘤 Unicode text that pastes anywhere. Free Italic Text Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "𝘐𝘵𝘢𝘭𝘪𝘤 Unicode text that pastes anywhere. Free Italic Text Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/italic-text-generator",
 	category: "text",
 });

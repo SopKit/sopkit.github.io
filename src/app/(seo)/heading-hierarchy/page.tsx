@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Heading Hierarchy Checker",
-	description: "Inspect heading levels and skipped levels in pasted HTML. Free Heading Hierarchy Checker on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Inspect heading levels and skipped levels in pasted HTML. Free Heading Hierarchy Checker on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/heading-hierarchy",
 	category: "seo",
 });

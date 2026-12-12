@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Weighted Grade Calculator",
-	description: "Calculate a grade from assignment scores and relative weights. Free Weighted Grade Calculator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Calculate a grade from assignment scores and relative weights. Free Weighted Grade Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/grade-calculator",
 	category: "calculators",
 });

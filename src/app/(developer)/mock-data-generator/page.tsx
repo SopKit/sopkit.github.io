@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Mock Data Generator",
-	description: "Synthetic users, orders and more, JSON, CSV, SQL or TypeScript. Free Mock Data Generator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Synthetic users, orders and more, JSON, CSV, SQL or TypeScript. Free Mock Data Generator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/mock-data-generator",
 	category: "developer",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSV Column Redactor",
-	description: "Replace selected columns with fixed text or repeatable labels. Free CSV Column Redactor on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Replace selected columns with fixed text or repeatable labels. Free CSV Column Redactor on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/csv-column-redactor",
 	category: "data",
 });

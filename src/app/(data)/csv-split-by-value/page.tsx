@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Split CSV by Column Value",
-	description: "Export a ZIP with one CSV for each distinct column value. Free Split CSV by Column Value on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Export a ZIP with one CSV for each distinct column value. Free Split CSV by Column Value on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/csv-split-by-value",
 	category: "data",
 });
