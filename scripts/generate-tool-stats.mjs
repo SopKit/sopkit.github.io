@@ -20,14 +20,26 @@ const outputPath = path.join(rootDir, "src", "constants", "tool-stats.ts");
 
 const registry = JSON.parse(readFileSync(toolsJsonPath, "utf8"));
 const categories = registry.categories || {};
-const allTools = Object.values(categories).flatMap((category) => category?.tools || []);
+// Audited tool count: registry entries that are actual tools. Excludes
+// non-tool categories (company policy pages, content guides, empty blog,
+// "others" site pages) and category-hub routes (e.g. /pdf-tools) that are
+// listing pages, not tools. 999 entries - 16 non-tool - 6 hub = 977 tools.
+const NON_TOOL_CATEGORIES = new Set(["company", "content", "blog", "others"]);
+const HUB_ROUTE_RE = /^\/[a-z-]+-tools$/;
+const isTool = (key, tool) => !NON_TOOL_CATEGORIES.has(key) && !HUB_ROUTE_RE.test(tool?.route || "");
+const allTools = Object.entries(categories).flatMap(([key, category]) =>
+	(category?.tools || []).filter((tool) => isTool(key, tool)),
+);
 
 const stats = {
 	toolCount: allTools.length,
-	categoryCount: Object.keys(categories).length,
+	categoryCount: Object.keys(categories).filter((key) => !NON_TOOL_CATEGORIES.has(key)).length,
 	popularToolCount: allTools.filter((tool) => tool?.popular).length,
 	categoryToolCounts: Object.fromEntries(
-		Object.entries(categories).map(([key, category]) => [key, (category?.tools || []).length]),
+		Object.entries(categories).map(([key, category]) => [
+			key,
+			(category?.tools || []).filter((tool) => isTool(key, tool)).length,
+		]),
 	),
 };
 

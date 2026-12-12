@@ -6,7 +6,7 @@ import CategoryToolGrid from "@/components/seo/CategoryToolGrid";
 
 export const metadata = generateToolMetadata({
 	name: "Free Image Tools Online",
-	description: "Private Free Image Tools: privately process images entirely in your browser. 100% client-side sandbox — no server uploads, no AI training on your files. Unlike tools that sell your data, SopKit processes everything locally. Free, instant, and secure.",
+	description: "Private Free Image Tools: privately process images entirely in your browser. browser-based sandbox — most tools process on-device, no AI training on your files. Unlike tools that sell your data, most SopKit tools process on-device. Free, instant, and secure.",
 	route: "/image-tools",
 	category: "image",
 });

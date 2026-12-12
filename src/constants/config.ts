@@ -18,7 +18,7 @@ export const LAST_UPDATED = "2026-11-15";
 // Counts are generated at build time by scripts/generate-tool-stats.mjs so
 // this module (imported by many client components) never pulls tools.json.
 export { TOOL_COUNT, CATEGORY_COUNT, POPULAR_TOOL_COUNT };
-export const TOOL_COUNT_STRING = `${Math.floor(TOOL_COUNT / 5) * 5}+`;
+export const TOOL_COUNT_STRING = `${TOOL_COUNT}`; // exact audited count, no rounding
 
 export const SHOW_SCRIPTLY_ADS = false;
 export const GITHUB_REPO_URL = site.githubRepoUrl;

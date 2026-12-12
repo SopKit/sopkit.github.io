@@ -5,7 +5,7 @@ import CollectionPageJsonLd from "@/components/seo/CollectionPageJsonLd";
 
 export const metadata = generateToolMetadata({
 	name: "Audio Tools",
-	description: "Private Audio Tools: privately convert audio files entirely in your browser. 100% client-side sandbox — no server uploads, no AI training on your files. Unlike tools that sell your data, SopKit processes everything locally. Free, instant, and secure.",
+	description: "Private Audio Tools: privately convert audio files entirely in your browser. browser-based sandbox — most tools process on-device, no AI training on your files. Unlike tools that sell your data, most SopKit tools process on-device. Free, instant, and secure.",
 	route: "/audio-tools",
 	category: "audio",
 });

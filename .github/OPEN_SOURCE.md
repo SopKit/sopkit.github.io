@@ -1,10 +1,10 @@
-# The SopKit Open Source Mission
+# The SopKit Public-Source Mission
 
 ## 🌍 Vision: The Global Utility Layer
 
 SopKit was founded on a simple belief: **Universal access to high-quality digital tools should be a fundamental right.** 
 
-For too long, the internet has been cluttered with "utility" sites that are filled with intrusive ads, paywalls, and aggressive data tracking. We are here to change that. SopKit is an open-source movement to build the most comprehensive, privacy-first, and premium utility ecosystem in the world.
+For too long, the internet has been cluttered with "utility" sites that are filled with intrusive ads, paywalls, and aggressive data tracking. We are here to change that. SopKit is a public-source project to build the most comprehensive, privacy-first, and premium utility ecosystem in the world.
 
 ---
 
@@ -21,7 +21,7 @@ By open-sourcing our core engine, we empower thousands of developers to fork, de
 
 ---
 
-## 🛰️ Why We Are Open Source
+## 🛰️ Why Our Source Is Public
 
 - **Democratic Development**: A single individual cannot build 1,000 tools alone. By opening the repository, we tap into a global reservoir of talent.
 - **Radical Transparency**: Users should know exactly what happens when they click "Convert" or "Compress". Open source allows for peer-reviewed trust.

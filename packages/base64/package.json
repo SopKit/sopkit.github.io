@@ -1,6 +1,6 @@
 {
   "name": "@sopkit/base64",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Premium, lightweight Base64 utility for browser and Node.js with URL-safe encoding/decoding.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -25,7 +25,23 @@
     "atob",
     "btoa"
   ],
-  "author": "SopKit",
-  "license": "MIT",
-  "homepage": "https://sopkit.space/base64-encode/"
+  "author": "Shaswat Raj",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://sopkit.space/base64-encode/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SopKit/sopkit.github.io.git",
+    "directory": "packages/base64"
+  },
+  "bugs": {
+    "url": "https://github.com/SopKit/sopkit.github.io/issues"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

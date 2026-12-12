@@ -35,7 +35,24 @@
     "hash",
     "password"
   ],
-  "author": "SopKit",
-  "license": "MIT",
-  "homepage": "https://sopkit.space/"
+  "author": "Shaswat Raj",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://sopkit.space/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SopKit/sopkit.github.io.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/SopKit/sopkit.github.io/issues"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "bin"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

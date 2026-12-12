@@ -1,6 +1,6 @@
 {
   "name": "@sopkit/json",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Premium, lightweight JSON utility for browser and Node.js supporting formatting, minification, and strict syntax validation.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -26,7 +26,23 @@
     "parse",
     "lint"
   ],
-  "author": "SopKit",
-  "license": "MIT",
-  "homepage": "https://sopkit.space/json-formatter/"
+  "author": "Shaswat Raj",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://sopkit.space/json-formatter/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SopKit/sopkit.github.io.git",
+    "directory": "packages/json"
+  },
+  "bugs": {
+    "url": "https://github.com/SopKit/sopkit.github.io/issues"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

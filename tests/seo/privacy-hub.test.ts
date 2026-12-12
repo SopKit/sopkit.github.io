@@ -76,7 +76,7 @@ describe("Privacy tools hub", () => {
 		expect(source).toContain("robots: { index: true, follow: true }");
 		// The hub lists tools only; it must not claim blanket
 		// client-side processing for tools that look up public data.
-		expect(source).not.toContain("100% client-side");
+		expect(source).not.toContain("browser-based");
 	});
 
 	it("both sitemaps list the hub", () => {

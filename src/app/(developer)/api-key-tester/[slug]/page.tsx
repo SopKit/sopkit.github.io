@@ -16,6 +16,9 @@ export async function generateMetadata({ params }) {
 		description: tool.seoDescription || tool.description,
 		route: tool.route,
 		category: tool.category || "developer",
+		// Templated per-provider tester pages: keep them usable and linked
+		// from the hub, but out of the index (thin, near-duplicate pages).
+		noindex: true,
 	});
 }
 

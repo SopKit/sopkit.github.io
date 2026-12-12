@@ -42,3 +42,10 @@ const isValid = compareHash(hash, "b94d27b9934d3e08a52e52d7da7dabfac484efe37a538
 ## License
 
 MIT © [SopKit](https://sopkit.space/)
+
+
+## License
+
+SopKit Non-Commercial License — see [LICENSE](./LICENSE). Free for personal and non-commercial use; commercial use requires permission.
+
+Part of [SopKit](https://sopkit.space/) — 977 free browser-based tools, no signup.

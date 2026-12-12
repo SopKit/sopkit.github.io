@@ -5,7 +5,7 @@ import CollectionPageJsonLd from "@/components/seo/CollectionPageJsonLd";
 
 export const metadata = generateToolMetadata({
 	name: "Developer Tools",
-	description: "Privacy-friendly, 100% client-side Developer Tools online. Run secure local processing in your browser with zero file uploads. Fast, safe, and free forever.",
+	description: "Privacy-friendly, browser-based Developer Tools online. Run secure local processing in your browser with local-first processing for most tools. Fast, safe, and free forever.",
 	route: "/developer-tools",
 	category: "others",
 });

@@ -1,6 +1,6 @@
 {
   "name": "@sopkit/color",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Premium, lightweight color conversion utility for Hex, RGB, RGBA, and HSL colorspaces.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -26,7 +26,23 @@
     "convert",
     "conversion"
   ],
-  "author": "SopKit",
-  "license": "MIT",
-  "homepage": "https://sopkit.space/color-converter/"
+  "author": "Shaswat Raj",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://sopkit.space/color-converter/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SopKit/sopkit.github.io.git",
+    "directory": "packages/color"
+  },
+  "bugs": {
+    "url": "https://github.com/SopKit/sopkit.github.io/issues"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

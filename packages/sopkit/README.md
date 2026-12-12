@@ -5,7 +5,7 @@
 [![npm version](https://img.shields.io/npm/v/sopkit.svg?style=flat-square&color=38bdf8)](https://www.npmjs.com/package/sopkit)
 [![npm downloads](https://img.shields.io/npm/dm/sopkit.svg?style=flat-square&color=22c55e)](https://www.npmjs.com/package/sopkit)
 <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fwww.npmjs.com%2Fpackage%2F%40sopkit%2Fsopkit"><img src="https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fwww.npmjs.com%2Fpackage%2F%40sopkit%2Fsopkit&countColor=%23263759&style=flat" /></a>
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+[![License: SopKit Non-Commercial](https://img.shields.io/badge/License-SopKit%20Non--Commercial-orange.svg?style=flat-square)](../../LICENSE)
 
 Run 17+ essential developer tools in your terminal without internet, zero tracking, and instant execution.
 
@@ -95,7 +95,7 @@ sopkit validator ip "192.168.1.1"
 
 ## 🌐 Web Utilities
 
-Looking for graphical browser-based tools? Visit [sopkit.space](https://sopkit.space) for 600+ free online utilities.
+Looking for graphical browser-based tools? Visit [sopkit.space](https://sopkit.space) for 977 free online utilities.
 
 ## License
 

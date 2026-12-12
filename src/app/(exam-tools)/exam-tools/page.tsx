@@ -45,7 +45,7 @@ Quickly crop your passport photo to NTA specifications (10KB to 200KB) and signa
 ### UPSC & SSC Form Resizers
 Apply the required UPSC IAS/IFS square dimensions (350x350 pixels) or the standard SSC 3.5cm x 4.5cm dimensions to your photo and signature with correct KB weight targets.
 
-### 100% Client-Side Processing
+### Browser-Based Processing
 We respect your privacy. No personal files are uploaded to our servers. All document cropping, resizing, and compression are processed locally inside your browser window.
 		`
 	};

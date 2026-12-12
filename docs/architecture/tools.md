@@ -1,7 +1,7 @@
 # Tool Architecture & Runtime Platform
 
 ## Overview
-SopKit provides a catalog of 600+ web utilities. Prior to this redesign, monolithic imports of client packages and indiscriminate JSON loading degraded initial page loads.
+SopKit provides a catalog of 977 web utilities. Prior to this redesign, monolithic imports of client packages and indiscriminate JSON loading degraded initial page loads.
 
 The new architecture decouples tool definitions, metadata querying, and execution runtimes.
 
@@ -23,5 +23,5 @@ Every tool declares its execution footprint:
 
 ## Client-Side Zero-Knowledge Privacy
 - All file processing happens entirely in the browser memory sandbox.
-- No file uploads are transmitted to backend servers.
+- Most tools process on-device are transmitted to backend servers.
 - When processing finishes, Object URLs are revoked to prevent browser memory leaks.

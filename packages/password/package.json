@@ -1,6 +1,6 @@
 {
   "name": "@sopkit/password",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Premium, lightweight password generation and strength analysis library for browser and Node.js.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -25,7 +25,23 @@
     "security",
     "random-password"
   ],
-  "author": "SopKit",
-  "license": "MIT",
-  "homepage": "https://sopkit.space/password-generator/"
+  "author": "Shaswat Raj",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://sopkit.space/password-generator/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SopKit/sopkit.github.io.git",
+    "directory": "packages/password"
+  },
+  "bugs": {
+    "url": "https://github.com/SopKit/sopkit.github.io/issues"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

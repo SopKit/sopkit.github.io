@@ -1,7 +1,7 @@
 {
   "name": "@sopkit/sopkit",
-  "version": "1.0.1",
-  "description": "Official SopKit developer toolkit & interactive CLI — 17+ high-performance offline developer tools directly in your terminal.",
+  "version": "1.0.2",
+  "description": "Official SopKit developer toolkit & interactive CLI \u2014 17+ high-performance offline developer tools directly in your terminal.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "type": "module",
@@ -47,14 +47,18 @@
     "lorem-ipsum",
     "url-parser"
   ],
-  "author": "SopKit <shaswatraj3@gmail.com>",
-  "license": "MIT",
+  "author": "Shaswat Raj",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/SopKit/sopkit.github.io.git"
+    "url": "git+https://github.com/SopKit/sopkit.github.io.git",
+    "directory": "packages/sopkit"
   },
   "bugs": {
     "url": "https://github.com/SopKit/sopkit.github.io/issues"
   },
-  "homepage": "https://sopkit.space/"
+  "homepage": "https://sopkit.space/",
+  "publishConfig": {
+    "access": "public"
+  }
 }

@@ -5,7 +5,7 @@ import CollectionPageJsonLd from "@/components/seo/CollectionPageJsonLd";
 
 export const metadata = generateToolMetadata({
 	name: "Fun Generators",
-	description: "Privacy-friendly, 100% client-side fun generators. Run secure local processing in your browser with zero file uploads. Fast, safe, and free forever.",
+	description: "Privacy-friendly, browser-based fun generators. Run secure local processing in your browser with local-first processing for most tools. Fast, safe, and free forever.",
 	route: "/generators",
 	category: "others",
 });

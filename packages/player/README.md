@@ -2,7 +2,7 @@
 
 [![NPM Version](https://img.shields.io/npm/v/@sopkit/player.svg?style=flat-square&color=06b6d4)](https://www.npmjs.com/package/@sopkit/player)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg?style=flat-square)](https://sopkit.space/packages/player)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+[![License: SopKit Non-Commercial](https://img.shields.io/badge/License-SopKit%20Non--Commercial-orange.svg?style=flat-square)](../../LICENSE)
 <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fsopkit.space%2Fpackages%2Fplayer"><img src="https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fsopkit.space%2Fpackages%2Fplayer&countColor=%23263759&style=flat" alt="Visitors" /></a>
 
 Ultra-fast, modern HTML5 video player engine with zero external dependencies. Features smooth timeline scrubbing, Picture-in-Picture (PiP), fullscreen mode, keyboard navigation, and theme customization.

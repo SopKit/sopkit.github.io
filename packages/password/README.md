@@ -39,3 +39,10 @@ console.log("Suggestions:", analysis.suggestions);
 
 ## License
 MIT © [SopKit](https://sopkit.space/)
+
+
+## License
+
+SopKit Non-Commercial License — see [LICENSE](./LICENSE). Free for personal and non-commercial use; commercial use requires permission.
+
+Part of [SopKit](https://sopkit.space/) — 977 free browser-based tools, no signup.

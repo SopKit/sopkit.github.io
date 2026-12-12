@@ -4,13 +4,13 @@ import { permanentRedirect } from "next/navigation";
 
 export const metadata = {
 	title: "Hire Online Free | SopKit",
-	description: "Free online Hire tool. Fast, secure, and privacy-focused browser utility. No signup, no uploads, 100% private browser-based tool.",
+	description: "Free online Hire tool. Fast, secure, and privacy-focused browser utility. No signup, no uploads, privacy-focused browser-based tool.",
 	alternates: {
 		canonical: `${SITE_URL}/hire`,
 	},
 	openGraph: {
 		title: "Hire Online Free - No Signup | SopKit",
-		description: "Free online Hire tool. Fast, secure, and privacy-focused browser utility. No signup, no uploads, 100% private browser-based tool.",
+		description: "Free online Hire tool. Fast, secure, and privacy-focused browser utility. No signup, no uploads, privacy-focused browser-based tool.",
 		url: `${SITE_URL}/hire`,
 		siteName: "SopKit",
 		images: [{ url: "/og-image.jpg" }],
@@ -19,7 +19,7 @@ export const metadata = {
 	twitter: {
 		card: "summary_large_image",
 		title: "Hire Online Free - Fast & Secure",
-		description: "Free online Hire tool. Fast, secure, and privacy-focused browser utility. No signup, no uploads, 100% private browser-based tool.",
+		description: "Free online Hire tool. Fast, secure, and privacy-focused browser utility. No signup, no uploads, privacy-focused browser-based tool.",
 		images: ["/og-image.jpg"],
 	},
 	robots: { index: true, follow: true },

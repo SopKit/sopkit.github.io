@@ -1,6 +1,6 @@
 {
   "name": "@sopkit/slug",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Premium, lightweight URL slug generator and text clean-up utility with full Unicode/diacritics support.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -24,7 +24,23 @@
     "clean-url",
     "seo"
   ],
-  "author": "SopKit",
-  "license": "MIT",
-  "homepage": "https://sopkit.space/slug-generator/"
+  "author": "Shaswat Raj",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://sopkit.space/slug-generator/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SopKit/sopkit.github.io.git",
+    "directory": "packages/slug"
+  },
+  "bugs": {
+    "url": "https://github.com/SopKit/sopkit.github.io/issues"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

@@ -1,6 +1,6 @@
 {
   "name": "@sopkit/validator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Premium, ultra-fast validation library for email, URLs, domains, IP addresses, credit cards, phone numbers, and MAC addresses.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -26,7 +26,23 @@
     "credit-card",
     "validation"
   ],
-  "author": "SopKit",
-  "license": "MIT",
-  "homepage": "https://sopkit.space/seotoolkit/"
+  "author": "Shaswat Raj",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://sopkit.space/seotoolkit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SopKit/sopkit.github.io.git",
+    "directory": "packages/validator"
+  },
+  "bugs": {
+    "url": "https://github.com/SopKit/sopkit.github.io/issues"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }
