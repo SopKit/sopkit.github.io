@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Crop Video",
-	description: "Crop to 1:1, 9:16, 4:5 or 16:9. Free Crop Video on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Crop to 1:1, 9:16, 4:5 or 16:9. Free Crop Video on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/video-crop",
 	category: "video",
 });

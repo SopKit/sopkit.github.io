@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Film Grain",
-	description: "Add analog grain and noise. Runs locally in your browser with no file uploads. Fast, free, and no signup needed.",
+	description: "Add analog grain and noise. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
 	route: "/film-grain",
 	category: "image",
 });

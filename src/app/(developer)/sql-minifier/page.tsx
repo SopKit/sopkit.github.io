@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "SQL Minifier",
-	description: "Collapse SQL onto a single line. Free SQL Minifier on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Collapse SQL onto a single line. Free SQL Minifier on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/sql-minifier",
 	category: "developer",
 });

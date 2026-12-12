@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON Escape",
-	description: "Turn text into a JSON string literal. Free JSON Escape on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Turn text into a JSON string literal. Free JSON Escape on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/json-escape",
 	category: "developer",
 });

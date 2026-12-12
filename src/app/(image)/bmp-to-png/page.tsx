@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "BMP to PNG",
-	description: "Convert BMP images to PNG, one or many. Free BMP to PNG on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Convert BMP images to PNG, one or many. Free BMP to PNG on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/bmp-to-png",
 	category: "image",
 });

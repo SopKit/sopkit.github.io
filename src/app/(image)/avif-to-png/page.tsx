@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "AVIF to PNG",
-	description: "Convert AVIF images to PNG, one or many. Free AVIF to PNG on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Convert AVIF images to PNG, one or many. Free AVIF to PNG on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/avif-to-png",
 	category: "image",
 });

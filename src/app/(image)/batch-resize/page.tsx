@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Batch Resize",
-	description: "Resize dozens of images at once. Free Batch Resize on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Resize dozens of images at once. Free Batch Resize on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/batch-resize",
 	category: "image",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "GIF to PNG",
-	description: "Convert GIF images to PNG, one or many. Free GIF to PNG on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Convert GIF images to PNG, one or many. Free GIF to PNG on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/gif-to-png",
 	category: "image",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSV to HTML",
-	description: "Export CSV records as an HTML table. Free CSV to HTML on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Export CSV records as an HTML table. Free CSV to HTML on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/csv-to-html",
 	category: "data",
 });

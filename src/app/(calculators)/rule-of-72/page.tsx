@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Rule of 72",
-	description: "Years for an investment to double. Free Rule of 72 on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Years for an investment to double. Free Rule of 72 on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/rule-of-72",
 	category: "calculators",
 });

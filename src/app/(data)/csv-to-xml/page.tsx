@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSV to XML",
-	description: "Convert CSV records to an XML document. Free CSV to XML on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Convert CSV records to an XML document. Free CSV to XML on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/csv-to-xml",
 	category: "data",
 });

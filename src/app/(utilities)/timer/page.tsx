@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Countdown Timer",
-	description: "Minutes-and-seconds timer with an alarm. Free Countdown Timer on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Minutes-and-seconds timer with an alarm. Free Countdown Timer on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/timer",
 	category: "utilities",
 });

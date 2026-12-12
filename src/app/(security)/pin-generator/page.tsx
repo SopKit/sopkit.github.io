@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PIN Generator",
-	description: "Random numeric PINs. Runs locally in your browser with no file uploads. Fast, free, and no signup needed.",
+	description: "Random numeric PINs. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
 	route: "/pin-generator",
 	category: "security",
 });

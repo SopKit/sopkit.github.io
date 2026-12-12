@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON Patch",
-	description: "Apply RFC 6902 operations to a JSON document. Free JSON Patch on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Apply RFC 6902 operations to a JSON document. Free JSON Patch on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/json-patch",
 	category: "data",
 });

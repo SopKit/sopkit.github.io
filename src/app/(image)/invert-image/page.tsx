@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Invert Colors",
-	description: "Negative of an image. Runs locally in your browser with no file uploads. Fast, free, and no signup needed.",
+	description: "Negative of an image. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
 	route: "/invert-image",
 	category: "image",
 });

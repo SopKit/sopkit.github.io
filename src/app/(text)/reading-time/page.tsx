@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Reading Time",
-	description: "Estimate reading and speaking time. Free Reading Time on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Estimate reading and speaking time. Free Reading Time on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/reading-time",
 	category: "text",
 });

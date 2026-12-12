@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF to Text",
-	description: "Extract the text layer from every page. Free PDF to Text on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Extract the text layer from every page. Free PDF to Text on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-to-text",
 	category: "pdf",
 });

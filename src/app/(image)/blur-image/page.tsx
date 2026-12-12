@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Blur Image",
-	description: "Blur a whole image (for backgrounds). Free Blur Image on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Blur a whole image (for backgrounds). Free Blur Image on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/blur-image",
 	category: "image",
 });

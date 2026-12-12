@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Type Scale",
-	description: "Modular typographic scale as CSS. Free Type Scale on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Modular typographic scale as CSS. Free Type Scale on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/type-scale",
 	category: "design",
 });

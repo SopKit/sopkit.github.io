@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "ZIP Extractor",
-	description: "Browse a ZIP and extract selected files. Free ZIP Extractor on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Browse a ZIP and extract selected files. Free ZIP Extractor on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/zip-studio",
 	category: "files",
 });

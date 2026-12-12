@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "snake_case",
-	description: "Convert text to snake_case. Runs locally in your browser with no file uploads. Fast, free, and no signup needed.",
+	description: "Convert text to snake_case. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
 	route: "/snake-case",
 	category: "text",
 });

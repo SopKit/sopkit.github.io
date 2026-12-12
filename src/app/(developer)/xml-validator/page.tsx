@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "XML Validator",
-	description: "Check that XML is well-formed. Free XML Validator on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Check that XML is well-formed. Free XML Validator on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/xml-validator",
 	category: "developer",
 });

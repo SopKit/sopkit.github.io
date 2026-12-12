@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Packing Slip",
-	description: "Shipment contents without prices. Free Packing Slip on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Shipment contents without prices. Free Packing Slip on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/packing-slip",
 	category: "business",
 });

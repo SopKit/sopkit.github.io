@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Image Splitter",
-	description: "Cut an image into a grid of tiles. Free Image Splitter on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Cut an image into a grid of tiles. Free Image Splitter on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/image-split",
 	category: "image",
 });

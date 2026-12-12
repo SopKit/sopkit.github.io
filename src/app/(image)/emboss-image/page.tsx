@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Emboss Effect",
-	description: "Raised relief look. Runs locally in your browser with no file uploads. Fast, free, and no signup needed.",
+	description: "Raised relief look. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
 	route: "/emboss-image",
 	category: "image",
 });

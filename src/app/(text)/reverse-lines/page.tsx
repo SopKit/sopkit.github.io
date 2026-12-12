@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Reverse Lines",
-	description: "Flip the order of lines. Runs locally in your browser with no file uploads. Fast, free, and no signup needed.",
+	description: "Flip the order of lines. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
 	route: "/reverse-lines",
 	category: "text",
 });

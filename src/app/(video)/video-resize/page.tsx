@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Resize Video",
-	description: "Scale a video down to any size. Free Resize Video on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Scale a video down to any size. Free Resize Video on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/video-resize",
 	category: "video",
 });

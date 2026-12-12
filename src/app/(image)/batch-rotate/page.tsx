@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Batch Rotate",
-	description: "Rotate or flip many images at once. Free Batch Rotate on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Rotate or flip many images at once. Free Batch Rotate on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/batch-rotate",
 	category: "image",
 });

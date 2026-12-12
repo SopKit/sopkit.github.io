@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Extract Pages",
-	description: "Pick pages and save them as a new PDF. Free Extract Pages on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Pick pages and save them as a new PDF. Free Extract Pages on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/pdf-extract",
 	category: "pdf",
 });

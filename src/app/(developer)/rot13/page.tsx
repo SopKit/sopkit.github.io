@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "ROT13",
-	description: "The classic letter-rotation cipher. Runs locally in your browser with no file uploads. Fast, free, and no signup needed.",
+	description: "The classic letter-rotation cipher. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
 	route: "/rot13",
 	category: "developer",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Audio Fade In / Out",
-	description: "Add smooth fades to a clip. Free Audio Fade In / Out on SopKit — Runs locally in your browser with no file uploads.",
+	description: "Add smooth fades to a clip. Free Audio Fade In / Out on SopKit — Runs locally in your browser with most tools process on-device.",
 	route: "/audio-fade",
 	category: "audio",
 });

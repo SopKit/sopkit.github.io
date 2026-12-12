@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CPC Calculator",
-	description: "Cost per click. Runs locally in your browser with no file uploads. Fast, free, and no signup needed.",
+	description: "Cost per click. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
 	route: "/cpc-calculator",
 	category: "business",
 });
