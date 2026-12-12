@@ -13,7 +13,7 @@ Zero-dependency, standalone terminal application and developer toolkit. Operates
   <img src="assets/demo.gif" alt="SopKit CLI Interactive Terminal Demo" width="760" style="border-radius: 8px;" />
 </div>
 
-Full web version with 600+ tools available at: **[sopkit.space](https://sopkit.space/)**
+Full web version with 977 tools available at: **[sopkit.space](https://sopkit.space/)**
 
 ---
 
@@ -117,3 +117,10 @@ When executed without arguments (`sopkit`), the CLI launches the full interactiv
 
 ## 📄 License
 MIT © [SopKit](https://sopkit.space/)
+
+
+## License
+
+SopKit Non-Commercial License — see [LICENSE](./LICENSE). Free for personal and non-commercial use; commercial use requires permission.
+
+Part of [SopKit](https://sopkit.space/) — 977 free browser-based tools, no signup.

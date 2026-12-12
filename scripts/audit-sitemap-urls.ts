@@ -150,7 +150,7 @@ async function runAudit() {
   }
 
   const reportPath = path.join(reportsDir, 'sitemap-audit-report.md');
-  const markdown = `# SopKit Sitemap Health & 200 Status Audit Report
+  const markdown = `# SopKit Tool Count & 200 Status Audit Report
 
 - **Date:** ${new Date().toISOString()}
 - **Total Sitemap URLs:** ${results.length}

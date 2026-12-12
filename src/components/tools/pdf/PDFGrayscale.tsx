@@ -120,7 +120,7 @@ export default function PDFGrayscale() {
                         Grayscale PDF Converter
                     </CardTitle>
                     <p className="text-muted-foreground mt-2 max-w-lg mx-auto">
-                        Convert color PDFs to black & white for cheaper printing and smaller file sizes. 100% private.
+                        Convert color PDFs to black & white for cheaper printing and smaller file sizes. privacy-focused.
                     </p>
                 </CardHeader>
                 <CardContent className="px-6 md:px-12 pb-12 space-y-8">

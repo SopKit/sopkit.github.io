@@ -215,7 +215,7 @@ export function resolveDataProcessing(tool: {
     };
   }
 
-  // SEO, DNS, HTTP inspection tools (network metadata, zero file uploads)
+  // SEO, DNS, HTTP inspection tools (network metadata, local-first processing for most tools)
   if (
     category.includes("seo") ||
     id.includes("whois") ||

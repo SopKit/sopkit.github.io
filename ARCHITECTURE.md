@@ -13,7 +13,7 @@ sopkit.github.io/
 │   │   ├── (landing)/page.tsx             # Editorial landing page
 │   │   ├── (image)/image-tools/           # Image suite pillar hub
 │   │   ├── (pdf)/pdf-tools/               # PDF suite pillar hub
-│   │   ├── tools/page.tsx                 # Full 600+ tool directory
+│   │   ├── tools/page.tsx                 # Full 977 tool directory
 │   │   ├── embed-tool/                    # Ad-free iframe embed route
 │   │   └── layout.tsx                     # Root application layout (Newsreader + Inter)
 │   ├── components/
@@ -29,7 +29,7 @@ sopkit.github.io/
 │   │   │   ├── ToolDirectorySection.tsx   # Live searchable directory with filter pills
 │   │   │   ├── TrustSection.tsx           # Four honest client-side pillars
 │   │   │   └── FAQSection.tsx             # Interactive editorial accordion
-│   │   ├── tools/                         # 600+ interactive tool implementations
+│   │   ├── tools/                         # 977 interactive tool implementations
 │   │   │   └── shared/
 │   │   │       ├── ToolLayout.tsx         # Unified tool layout wrapper
 │   │   │       ├── IntentToolDispatcher   # Dynamic dispatcher for client tools

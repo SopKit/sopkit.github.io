@@ -81,7 +81,7 @@ export default async function ToolPage() {
 						</div>
 
 						<div className="p-8 rounded-2xl bg-primary/5 border border-primary/10 shadow-xl space-y-4">
-							<h2 className="text-2xl font-bold text-primary">Open Source</h2>
+							<h2 className="text-2xl font-bold text-primary">Public Source</h2>
 							<p className="text-muted-foreground">
 								Ideal for bug reports and code contributions.
 							</p>

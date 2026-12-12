@@ -1,11 +1,10 @@
 import { getAllCategories, type Tool } from "@/lib/tools";
-import { LAST_UPDATED, SITE_URL } from "@/constants/config";
+import { CATEGORY_COUNT, LAST_UPDATED, SITE_URL } from "@/constants/config";
 import toolLastmod from "@/data/tool-lastmod.json";
 import { buildCanonicalUrl } from "@/seo/canonical";
 import { isCuratedContent } from "@/data/content-curation";
 
 const allCategories = getAllCategories();
-const CATEGORY_COUNT = allCategories.length;
 
 const categoryLookup = Object.fromEntries(
 	allCategories.map((category) => [
@@ -267,44 +266,8 @@ export default function StructuredData({
 			],
 		};
 
-		const faqStructuredData = {
-			"@context": "https://schema.org",
-			"@type": "FAQPage",
-			mainEntity: [
-				{
-					"@type": "Question",
-					name: "Are the tools on SopKit really free?",
-					acceptedAnswer: {
-						"@type": "Answer",
-						text: "Yes. All tools on SopKit are free to use. We prioritize a browser-first execution model that runs locally, providing fast utilities without subscription barriers.",
-					},
-				},
-				{
-					"@type": "Question",
-					name: "Do I need to create an account to use the tools?",
-					acceptedAnswer: {
-						"@type": "Answer",
-						text: "No. You can use any utility instantly without mandatory account creation or registration steps.",
-					},
-				},
-				{
-					"@type": "Question",
-					name: "Are my files safe when using SopKit?",
-					acceptedAnswer: {
-						"@type": "Answer",
-						text: "Our core tools (including Image and PDF tools) process data locally within your browser sandbox. Your files and private media are not uploaded to our servers. Tools that require external APIs explicitly disclose their external processing before submission.",
-					},
-				},
-				{
-					"@type": "Question",
-					name: "What types of tools are available on SopKit?",
-					acceptedAnswer: {
-						"@type": "Answer",
-						text: `SopKit delivers utilities across ${CATEGORY_COUNT} categories, including browser-based image processing, PDF manipulation, developer utilities, format converters, and text helpers.`,
-					},
-				},
-			],
-		};
+		// Homepage FAQ schema is emitted once by the landing page itself,
+		// matching its visible FAQ items. Do not emit a second FAQPage here.
 
 		// Note: WebSite and Organization JSON-LD are already rendered globally in app/layout.tsx
 		return (
@@ -315,14 +278,6 @@ export default function StructuredData({
 						__html: JSON.stringify(breadcrumbStructuredData).replace(/</g, "\\u003c"),
 					}}
 				/>
-				{includeFAQ && (
-					<script
-						type="application/ld+json"
-						dangerouslySetInnerHTML={{
-							__html: JSON.stringify(faqStructuredData).replace(/</g, "\\u003c"),
-						}}
-					/>
-				)}
 			</>
 		);
 	}

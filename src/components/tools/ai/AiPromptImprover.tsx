@@ -245,7 +245,7 @@ export default function AiPromptImprover() {
 			<div className="flex items-center gap-2 p-3.5 rounded-xl border border-violet-500/20 bg-violet-500/5 text-violet-600 dark:text-violet-400 text-xs font-semibold">
 				<Sparkles className="h-4.5 w-4.5 shrink-0" />
 				<span>
-					Heuristic scoring runs 100% in your browser — your prompt never leaves
+					Heuristic scoring runs in your browser — your prompt never leaves
 					this page.
 				</span>
 			</div>

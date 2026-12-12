@@ -25,7 +25,7 @@ describe("SEO Platform & Canonical Resolution", () => {
   it("validates SEO metadata constraints", () => {
     const result = validateSeoMetadata({
       title: "AI Image Generator — Free Text to Image Online | SopKit",
-      description: "Generate stunning AI images from text prompts instantly. 100% private, free forever in browser with zero file uploads or logins required.",
+      description: "Generate stunning AI images from text prompts instantly. privacy-focused, free forever in browser with local-first processing for most tools or logins required.",
       canonical: "https://sopkit.space/ai-image-generator/",
       h1Count: 1,
     });

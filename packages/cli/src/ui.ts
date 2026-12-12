@@ -128,8 +128,8 @@ export function printBanner(): void {
     console.log(gradient(line, GRADIENT_CYBERPUNK));
   }
 
-  const b1 = badge("600+ Web Tools", [99, 102, 241]);
-  const b2 = badge("100% Client-Side Private", [16, 185, 129]);
+  const b1 = badge("977 Web Tools", [99, 102, 241]);
+  const b2 = badge("Browser-Based Private", [16, 185, 129]);
   const b3 = badge("v1.0.2", [6, 182, 212]);
   const url = `${c.dim}https://${c.reset}${c.bold}${c.cyan}sopkit.space${c.reset}`;
 

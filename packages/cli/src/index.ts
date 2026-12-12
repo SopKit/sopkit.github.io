@@ -190,7 +190,7 @@ ${c.bold}USAGE:${c.reset}
   sopkit uuid                   ${c.dim}# Generate UUID v4${c.reset}
   sopkit password [len]         ${c.dim}# High-entropy password generator${c.reset}
 
-${c.dim}Visit https://sopkit.space for 600+ web developer utilities.${c.reset}
+${c.dim}Visit https://sopkit.space for 977 web developer utilities.${c.reset}
 `);
     return;
   }

@@ -19,7 +19,7 @@ import { pageHref } from "@/seo/canonical";
 export async function generateMetadata(): Promise<Metadata> {
 	return baseGenerateMetadata({
 		title: `Free Online Tools (${SITE_CONFIG.toolCountString}) — Private & Browser-Based`,
-		description: `${SITE_CONFIG.toolCountString} free online tools for PDF, image, audio, developer code, and SEO. Most tools process files in your browser without uploading them. No signup required.`,
+		description: `${SITE_CONFIG.toolCountString} free online tools for PDF, image, audio, developer code, and SEO. Most tools process files in your browser with most tools processing on-device. No signup required.`,
 		path: "/",
 	});
 }
@@ -37,7 +37,7 @@ const FAQ_ITEMS: { question: string; answer: string }[] = [
 	},
 	{
 		question: "Who maintains these tools?",
-		answer: `${SITE_CONFIG.siteName} is an independent, open-source project maintained with public source code on GitHub.`,
+		answer: `${SITE_CONFIG.siteName} is an independent project maintained by Shaswat Raj, with public source code on GitHub under the SopKit Non-Commercial License.`,
 	},
 	{
 		question: "Can I use the tools on my phone?",

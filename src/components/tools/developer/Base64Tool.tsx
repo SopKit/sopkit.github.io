@@ -87,7 +87,7 @@ export default function Base64Tool({
     setError("");
     setFileInfo(null);
     if (newMode === "encode") {
-      setInput("SopKit - 100% private developer tools!");
+      setInput("SopKit - privacy-focused developer tools!");
     } else if (newMode === "decode") {
       setInput("U29wS2l0IC0gMTAwJSBwcml2YXRlIGRldmVsb3BlciB0b29scyE=");
     }

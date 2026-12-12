@@ -240,7 +240,7 @@ export default function AiVideoSummarizerTool() {
 		<div className="space-y-8 max-w-5xl mx-auto">
 			<div className="flex items-center gap-2 p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-sm backdrop-blur-sm">
 				<ShieldCheck className="h-4.5 w-4.5 text-emerald-500 shrink-0" />
-				<span>🔒 100% Client-Side: All text processing runs locally. No data sent to any server.</span>
+				<span>🔒 Browser-Based: All text processing runs locally. No data sent to any server.</span>
 			</div>
 
 			<div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card/20 p-6 border border-border/40 backdrop-blur-sm rounded-2xl">

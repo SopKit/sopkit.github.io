@@ -101,7 +101,7 @@ export default async function ToolIdPage() {
 					</h1>
 					<p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl">
 						Explore complete tool IDs, direct routes, and responsive iframe embed snippets for every
-						utility on SopKit. Embed ad-free, 100% client-side converters, generators, and privacy tools
+						utility on SopKit. Embed ad-free, browser-based converters, generators, and privacy tools
 						directly into your blog, documentation, or SaaS application.
 					</p>
 				</div>
@@ -113,7 +113,7 @@ export default async function ToolIdPage() {
 				<div className="mt-16 pt-12 border-t border-border grid grid-cols-1 md:grid-cols-3 gap-8">
 					<div className="space-y-3">
 						<h2 className="text-base font-semibold text-foreground font-sans">
-							100% Client-Side Execution
+							Browser-Based Execution
 						</h2>
 						<p className="text-sm text-muted-foreground leading-relaxed">
 							When you embed any SopKit tool using the <code className="text-xs bg-muted px-1.5 py-0.5 rounded font-mono">/embed-tool/?id=...</code> endpoint, all file processing, image transformations, and PDF calculations happen directly in the user&apos;s local browser session. Zero file uploads or payload transfers reach external servers.

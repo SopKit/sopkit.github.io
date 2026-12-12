@@ -112,7 +112,7 @@ export default function ApiKeyTester({ toolName = "OpenAI API Key" }: { toolName
             {/* Privacy Badge */}
             <div className="flex items-center gap-2 p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-sm backdrop-blur-sm">
                 <ShieldCheck className="h-4.5 w-4.5 text-emerald-500 shrink-0" />
-                <span>🔒 100% Client-Side Sandbox: Direct connections are initiated straight from your browser. We never see or store your API keys.</span>
+                <span>🔒 Your key is sent directly from your browser to that provider's API to validate it. SopKit does not receive or store it. Use a restricted or test key, and rotate it after testing.</span>
             </div>
 
             {/* Header Section */}
@@ -123,7 +123,7 @@ export default function ApiKeyTester({ toolName = "OpenAI API Key" }: { toolName
                     </div>
                     <div>
                         <h2 className="text-xl font-bold">API Key Tester & Diagnostics</h2>
-                        <p className="text-xs text-muted-foreground">Test the validity and authorization limits of developer API keys directly from your browser locally</p>
+                        <p className="text-xs text-muted-foreground">Test developer API keys with a direct request from your browser to the provider's API. Use a restricted or test key and rotate it after testing.</p>
                     </div>
                 </div>
             </div>

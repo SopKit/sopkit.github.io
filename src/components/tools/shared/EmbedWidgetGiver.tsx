@@ -162,7 +162,7 @@ export function EmbedWidgetGiver({ toolId, toolName }: EmbedWidgetGiverProps) {
 					</div>
 
 					<p className="text-xs text-muted-foreground leading-relaxed">
-						Copy the code snippet below and paste it into your site's HTML editor. The tool runs 100% client-side inside your visitor's browser, consuming none of your server bandwidth, and is completely free to use.
+						Copy the code snippet below and paste it into your site's HTML editor. The tool runs browser-based inside your visitor's browser, consuming none of your server bandwidth, and is completely free to use.
 					</p>
 
 					{/* Code output and copy box */}

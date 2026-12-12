@@ -263,7 +263,7 @@ export default function HealthCalculators({ defaultTab = "bmr" }) {
           <div className="p-2 rounded-lg bg-primary/10"><Shield className="h-5 w-5 text-primary" /></div>
           <div>
             <h5 className="font-bold text-sm">Safe & Secure</h5>
-            <p className="text-xs text-muted-foreground">Your health data never leaves your browser. 100% private.</p>
+            <p className="text-xs text-muted-foreground">Your health data never leaves your browser. privacy-focused.</p>
           </div>
         </div>
         <div className="flex items-start gap-3">

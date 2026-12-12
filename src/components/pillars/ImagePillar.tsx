@@ -100,7 +100,7 @@ export default function ImagePillar() {
                                 High-quality images shouldn&apos;t slow down your workflow or your website. Our suite of free online image tools is designed for creators, developers, and social media managers who need professional results without the bloat of traditional photo editing software. From background removal to advanced WebP compression, we handle it all.
                             </p>
                             <p>
-                                <strong className="text-foreground">Privacy is our Core Feature.</strong> Most online editors upload your personal photos to their servers. SopKit processes your images <strong className="text-foreground">locally in your browser</strong>. Your data never leaves your device, ensuring that sensitive documents, personal photos, and proprietary designs remain 100% private.
+                                <strong className="text-foreground">Privacy is our Core Feature.</strong> Most online editors upload your personal photos to their servers. SopKit processes your images <strong className="text-foreground">locally in your browser</strong>. Your data never leaves your device, ensuring that sensitive documents, personal photos, and proprietary designs remain privacy-focused.
                             </p>
                         </div>
                         <div className="space-y-4">

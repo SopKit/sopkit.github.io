@@ -247,7 +247,7 @@ export default function PdfCompressor200kb() {
                                 </Button>
                                 <div className="flex items-center justify-center text-[10px] text-muted-foreground">
                                     <Shield className="h-3.5 w-3.5 text-emerald-500 mr-1" />
-                                    100% private local operation
+                                    privacy-focused local operation
                                 </div>
                             </div>
                         </CardContent>

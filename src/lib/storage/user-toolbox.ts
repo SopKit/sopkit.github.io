@@ -1,7 +1,7 @@
 /**
  * @file src/lib/storage/user-toolbox.ts
  * @description Privacy-first local storage for user favorites, recents, and search history.
- * 100% client-side, zero tracking, cross-tab reactive synchronization.
+ * browser-based, zero tracking, cross-tab reactive synchronization.
  */
 
 export interface RecentToolItem {

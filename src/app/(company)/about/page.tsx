@@ -9,7 +9,7 @@ import { CampusLoopSponsorCard } from "@/components/shared/CampusLoopSponsorCard
 export const metadata = {
 	title: "About SopKit — Privacy-First Free Online Tools Platform",
 	description: `Who builds SopKit, how its ${SITE_CONFIG.toolCountString} free browser-based tools handle your files, and how each tool discloses where processing happens.`,
-	keywords: "about SopKit, client-side tools, private online utility, no upload pdf editor, local image converter, browser sandbox tools, secure developer tools, open source browser utilities",
+	keywords: "about SopKit, client-side tools, private online utility, no upload pdf editor, local image converter, browser sandbox tools, secure developer tools, public-source browser utilities",
 	alternates: {
 		canonical: `${SITE_CONFIG.siteUrl}/about`,
 	},
@@ -90,7 +90,7 @@ export default async function AboutPage() {
 									<Users className="h-5 w-5 text-primary" /> Who Builds and Maintains SopKit
 								</h2>
 								<p className="text-sm leading-relaxed text-muted-foreground">
-									SopKit is an independent project started in February 2024 and maintained by Shaswat Raj, who publishes it as open source on GitHub (<a href="https://github.com/SH20RAJ" target="_blank" rel="noopener noreferrer" className="text-primary underline">@SH20RAJ</a>). It is not backed by an agency or a content network: the tools, the page text and the fixes are made by the maintainer and outside contributors through public pull requests, so every change to a tool or a policy page is visible in the repository history.
+									SopKit is an independent project started in February 2024 and maintained by Shaswat Raj, who publishes its source code on GitHub under the SopKit Non-Commercial License (<a href="https://github.com/SH20RAJ" target="_blank" rel="noopener noreferrer" className="text-primary underline">@SH20RAJ</a>). It is not backed by an agency or a content network: the tools, the page text and the fixes are made by the maintainer and outside contributors through public pull requests, so every change to a tool or a policy page is visible in the repository history.
 								</p>
 								<p className="text-sm leading-relaxed text-muted-foreground">
 									The project is funded by its maintainer, and may show Google AdSense ads to cover hosting. Ads never sit inside a tool&apos;s working area and are not shown on credential-handling tools. Tool output and page content are never written to favour an advertiser.
@@ -140,8 +140,8 @@ export default async function AboutPage() {
 									<div className="flex gap-3 p-5 border border-border/30 bg-muted/10 rounded-2xl">
 										<Code className="h-5 w-5 text-primary shrink-0 mt-0.5" />
 										<div>
-											<h3 className="font-bold text-sm text-foreground">Open-Source Transparency</h3>
-											<p className="text-xs text-muted-foreground mt-1">Every utility is open source and verifiable. Anyone can open the browser network tab to see exactly what a tool sends.</p>
+											<h3 className="font-bold text-sm text-foreground">Public-Source Transparency</h3>
+											<p className="text-xs text-muted-foreground mt-1">Every utility's source is public and verifiable. Anyone can open the browser network tab to see exactly what a tool sends.</p>
 										</div>
 									</div>
 									<div className="flex gap-3 p-5 border border-border/30 bg-muted/10 rounded-2xl">
@@ -164,9 +164,9 @@ export default async function AboutPage() {
 							</section>
 
 							<section className="space-y-4 pt-4 border-t border-border/20">
-								<h2 className="text-2xl font-bold text-foreground">Supporting Open Source</h2>
+								<h2 className="text-2xl font-bold text-foreground">Supporting SopKit</h2>
 								<p className="text-sm leading-relaxed text-muted-foreground">
-									SopKit is built on open-source values and welcomes contributions from developers worldwide. Check out our GitHub repository to report bugs, suggest features, or build new tools for our directory, and view our <a href="/THIRD_PARTY_NOTICES.md" className="text-primary underline">third-party open-source license notices</a>.
+									SopKit is built in public and welcomes contributions from developers worldwide. Check out our GitHub repository to report bugs, suggest features, or build new tools for our directory, and view our <a href="/THIRD_PARTY_NOTICES.md" className="text-primary underline">third-party open-source license notices</a>.
 								</p>
 								<div className="flex flex-wrap gap-3 pt-2">
 									<a

@@ -229,7 +229,7 @@ Features:
 						</h4>
 						<ul className="text-sm text-primary dark:text-indigo-300 space-y-1">
 							<li>• Your notes auto-save as you type</li>
-							<li>• All data stays in your browser (100% private)</li>
+							<li>• All data stays in your browser (privacy-focused)</li>
 							<li>• Works offline once loaded</li>
 							<li>
 								• Use keyboard shortcuts: Ctrl+A (select all), Ctrl+C (copy)
