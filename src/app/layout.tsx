@@ -29,6 +29,11 @@ export const viewport: Viewport = {
 	width: "device-width",
 	initialScale: 1,
 	maximumScale: 5,
+	// Matches --color-background-body in globals.css (light/dark).
+	themeColor: [
+		{ media: "(prefers-color-scheme: light)", color: "#f7f5f0" },
+		{ media: "(prefers-color-scheme: dark)", color: "#161513" },
+	],
 };
 const WEBSITE_JSON_LD = {
 	"@context": "https://schema.org",

@@ -5,8 +5,8 @@ import URLShortenerTool from "@/components/tools/utilities/URLShortenerTool";
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
-	name: "URL Shortener",
-	description: "Private URL Shortener: privately process web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	name: "UTM Link & QR Builder",
+	description: "Build campaign links with UTM parameters and a QR code, entirely in your browser. SopKit does not host redirect links, so this tool does not shorten URLs or track clicks.",
 	route: "/url-shortener",
 	category: "utilities",
 });

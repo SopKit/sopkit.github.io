@@ -157,7 +157,7 @@ export default function LandingPage() {
 									<Link
 										key={tool.id}
 										href={pageHref(tool.route)}
-										className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-3 py-1.5 text-sm font-medium text-foreground hover:border-foreground/40 transition-colors"
+										className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm font-medium text-foreground hover:border-foreground/40 transition-colors"
 									>
 										<span>{tool.name}</span>
 										<ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />

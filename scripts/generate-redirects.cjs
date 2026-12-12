@@ -58,8 +58,37 @@ function buildRedirectsFile(entries) {
 	return { content: lines.join("\n"), count: seen.size, map: seen };
 }
 
+// A redirect whose `from` is a live registry tool route shadows the real
+// tool page: the stub HTML written into out/ below overwrites the exported
+// tool page, and _redirects 301s away from it on Cloudflare. That is how
+// /robots-txt-generator, /sitemap-generator, /color-converter,
+// /grade-calculator, /json-validator and /json-viewer served noindex
+// "Redirecting" stubs while real registry tools existed at those routes.
+// Fail the build instead of silently shadowing a tool.
+function assertNoRegistryCollisions(entries) {
+	const registry = JSON.parse(
+		fs.readFileSync(path.join(BASE_DIR, "src", "constants", "tools.json"), "utf8"),
+	);
+	const toolRoutes = new Set();
+	for (const category of Object.values(registry.categories || {})) {
+		for (const tool of category.tools || []) {
+			if (tool.route) toolRoutes.add(normalizePath(tool.route));
+		}
+	}
+	const collisions = entries
+		.map((entry) => normalizePath(entry.from))
+		.filter((from) => toolRoutes.has(from));
+	if (collisions.length > 0) {
+		throw new Error(
+			`Redirect(s) shadow live registry tool route(s): ${[...new Set(collisions)].join(", ")}. ` +
+				"Remove the redirect manifest entry (or the registry tool) — a route cannot be both.",
+		);
+	}
+}
+
 function generateRedirects() {
 	const entries = [...MANUAL_REDIRECTS, ...loadManifests()];
+	assertNoRegistryCollisions(entries);
 	// Chained redirects (a -> b -> c) are collapsed so every hop is a single 301.
 	const { map } = buildRedirectsFile(entries);
 	const flattened = entries.map((entry) => {

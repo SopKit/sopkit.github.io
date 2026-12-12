@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Copy, Check, Search, Terminal, Sparkles, BookOpen } from "lucide-react";
+import { ArrowRight, ExternalLink, Copy, Check, Search, Sparkles, BookOpen } from "lucide-react";
 import { GridPattern } from "@/components/shared/GridPattern";
 import { GITHUB_REPO_URL } from "@/constants/config";
 import { trackPackageCopy } from "@/lib/analytics";
@@ -275,6 +275,29 @@ const ALL_PACKAGES: PackageItem[] = [
 
 type PackageManager = "npm" | "pnpm" | "bun" | "yarn";
 
+/** Real named export per library package (verified in packages/<id>/src). */
+const EXAMPLE_IMPORTS: Record<string, string> = {
+	player: "createPlayer",
+	hash: "sha256",
+	base64: "encode",
+	uuid: "v4",
+	slug: "slugify",
+	password: "generate",
+	color: "hexToRgb",
+	json: "format",
+	validator: "isEmail",
+	xml: "format",
+	jwt: "decode",
+	csv: "parse",
+	date: "addDays",
+	number: "formatIndian",
+	text: "camelCase",
+	url: "parseQuery",
+};
+
+const importSnippet = (pkg: PackageItem): string =>
+	`import { ${EXAMPLE_IMPORTS[pkg.id] ?? "/* see docs */"} } from "${pkg.packageBase}";`;
+
 export default function PackagesGrid() {
 	const [search, setSearch] = useState("");
 	const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -332,7 +355,7 @@ export default function PackagesGrid() {
 	};
 
 	const handleCopyImport = async (pkg: PackageItem) => {
-		const snippet = `import { /* ... */ } from "${pkg.packageBase}";`;
+		const snippet = importSnippet(pkg);
 		try {
 			await navigator.clipboard.writeText(snippet);
 			trackPackageCopy(pkg.name, packageManager);
@@ -357,7 +380,7 @@ export default function PackagesGrid() {
 				{/* Hero Section */}
 				<section className="container mx-auto max-w-5xl px-6 pt-16 pb-10 text-center space-y-4">
 					<div className="flex items-center justify-center gap-2">
-						<span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800/60 px-3 py-1 rounded-full shadow-sm">
+						<span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-800 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800/60 px-3 py-1 rounded-full shadow-sm">
 							<Sparkles className="h-3 w-3" /> Zero-Dependency NPM Ecosystem
 						</span>
 					</div>
@@ -375,8 +398,10 @@ export default function PackagesGrid() {
 							{(["npm", "pnpm", "bun", "yarn"] as PackageManager[]).map((pm) => (
 								<button
 									key={pm}
+									type="button"
+									aria-pressed={packageManager === pm}
 									onClick={() => setPackageManager(pm)}
-									className={`px-3 py-1 rounded-lg font-semibold transition-all ${
+									className={`min-h-10 px-3.5 py-2.5 rounded-lg font-semibold transition-all ${
 										packageManager === pm
 											? "bg-background text-foreground shadow-sm border border-border/40"
 											: "text-muted-foreground hover:text-foreground"
@@ -397,23 +422,26 @@ export default function PackagesGrid() {
 							<Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
 							<input
 								type="text"
+								aria-label="Search packages"
 								value={search}
 								onChange={(e) => setSearch(e.target.value)}
 								placeholder="Search packages (e.g. player, hash, base64)..."
-								className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-card border border-border/80 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-500 transition-all text-foreground placeholder:text-muted-foreground/70"
+								className="w-full min-h-11 pl-10 pr-12 py-2.5 rounded-xl text-base sm:text-sm bg-card border border-border/80 focus:outline-none focus:ring-2 focus:ring-cyan-700/40 focus:border-cyan-700 dark:focus:border-cyan-300 transition-all text-foreground placeholder:text-muted-foreground"
 							/>
 							{search && (
 								<button
+									type="button"
+									aria-label="Clear package search"
 									onClick={() => setSearch("")}
-									className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground hover:text-foreground"
+									className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-lg text-sm text-muted-foreground hover:text-foreground"
 								>
-									✕
+									<span aria-hidden="true">✕</span>
 								</button>
 							)}
 						</div>
 
 						{/* Results Count */}
-						<div className="text-xs text-muted-foreground font-mono shrink-0">
+						<div aria-live="polite" className="text-xs text-muted-foreground font-mono shrink-0">
 							Showing {filteredPackages.length} of {ALL_PACKAGES.length} packages
 						</div>
 					</div>
@@ -423,8 +451,10 @@ export default function PackagesGrid() {
 						{categories.map((cat) => (
 							<button
 								key={cat.id}
+								type="button"
+								aria-pressed={activeCategory === cat.id}
 								onClick={() => setActiveCategory(cat.id)}
-								className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
+								className={`min-h-10 px-3.5 py-2.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
 									activeCategory === cat.id
 										? "bg-primary text-primary-foreground font-bold shadow-sm"
 										: "bg-secondary/70 hover:bg-secondary text-muted-foreground hover:text-foreground border border-border/40"
@@ -446,7 +476,7 @@ export default function PackagesGrid() {
 									setSearch("");
 									setActiveCategory("all");
 								}}
-								className="text-xs text-cyan-500 hover:underline font-medium"
+								className="min-h-10 px-3 py-2.5 text-sm text-cyan-800 dark:text-cyan-300 underline font-semibold"
 							>
 								Reset search filters
 							</button>
@@ -458,12 +488,12 @@ export default function PackagesGrid() {
 								return (
 									<div
 										key={pkg.id}
-										className="p-6 rounded-2xl border border-border/70 bg-card hover:border-cyan-500/50 hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-5 group"
+										className="p-6 rounded-2xl border border-border/70 bg-card hover:border-cyan-700/60 dark:hover:border-cyan-300/60 hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-5 group"
 									>
 										<div className="space-y-3">
 											<div className="flex items-center justify-between">
 												<div className="flex items-center gap-2">
-													<span className="text-[10px] font-bold tracking-wider text-cyan-600 dark:text-cyan-400 uppercase bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900/60 px-2 py-0.5 rounded-md">
+													<span className="text-[10px] font-bold tracking-wider text-cyan-800 dark:text-cyan-300 uppercase bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900/60 px-2 py-0.5 rounded-md">
 														{pkg.badge}
 													</span>
 													<span className="text-[10px] text-muted-foreground font-mono font-semibold">
@@ -478,10 +508,10 @@ export default function PackagesGrid() {
 											<div className="space-y-1">
 												<Link
 													href={`/packages/${pkg.id}`}
-													className="text-xl font-bold text-foreground tracking-tight hover:text-cyan-500 transition-colors flex items-center gap-1.5"
+													className="text-xl font-bold text-foreground tracking-tight hover:text-cyan-800 dark:hover:text-cyan-300 transition-colors flex items-center gap-1.5"
 												>
 													{pkg.name}
-													<ArrowRight className="h-4 w-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all text-cyan-500" />
+													<ArrowRight className="h-4 w-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all text-cyan-800 dark:text-cyan-300" />
 												</Link>
 												<p className="text-xs text-muted-foreground leading-relaxed">
 													{pkg.description}
@@ -492,11 +522,13 @@ export default function PackagesGrid() {
 										<div className="space-y-4 pt-2">
 											{/* Interactive Copy Command */}
 											<div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-950/90 dark:bg-zinc-900/90 border border-border/30 font-mono text-[11px] text-zinc-300 shadow-inner group/copy">
-												<span className="truncate select-all text-cyan-300/90">{installCmd}</span>
+												<span className="break-all select-all text-cyan-200">{installCmd}</span>
 												<button
+													type="button"
 													onClick={() => handleCopy(pkg)}
+													aria-label={`Copy ${packageManager} install command for ${pkg.name}`}
 													title={`Copy ${packageManager} install command`}
-													className="p-1.5 hover:bg-zinc-800 rounded-lg text-muted-foreground hover:text-foreground transition-colors shrink-0"
+													className="grid h-10 w-10 place-items-center hover:bg-zinc-800 rounded-lg text-zinc-300 hover:text-white transition-colors shrink-0"
 												>
 													{copiedId === pkg.id ? (
 														<Check className="h-3.5 w-3.5 text-emerald-400" />
@@ -509,11 +541,13 @@ export default function PackagesGrid() {
 											{/* Copyable Import Snippet (libraries only) */}
 											{!pkg.isExec && (
 												<div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-muted/40 border border-border/30 font-mono text-[11px] text-muted-foreground">
-													<span className="truncate select-all">{`import { /* ... */ } from "${pkg.packageBase}";`}</span>
+													<span className="break-all select-all">{importSnippet(pkg)}</span>
 													<button
+														type="button"
 														onClick={() => handleCopyImport(pkg)}
+														aria-label={`Copy import snippet for ${pkg.name}`}
 														title={`Copy import snippet for ${pkg.name}`}
-														className="p-1.5 hover:bg-muted rounded-lg text-muted-foreground hover:text-foreground transition-colors shrink-0"
+														className="grid h-10 w-10 place-items-center hover:bg-muted rounded-lg text-muted-foreground hover:text-foreground transition-colors shrink-0"
 													>
 														{copiedId === `${pkg.id}-import` ? (
 															<Check className="h-3.5 w-3.5 text-emerald-400" />
@@ -528,7 +562,7 @@ export default function PackagesGrid() {
 											<div className="flex flex-wrap gap-2.5 text-[11px] font-medium items-center text-muted-foreground">
 												<Link
 													href={`/packages/${pkg.id}`}
-													className="inline-flex items-center gap-1 text-foreground hover:text-cyan-500 transition-colors font-semibold"
+													className="inline-flex items-center gap-1 text-foreground hover:text-cyan-800 dark:hover:text-cyan-300 transition-colors font-semibold"
 												>
 													<BookOpen className="h-3 w-3" /> Docs & API
 												</Link>
@@ -569,7 +603,7 @@ export default function PackagesGrid() {
 														<span className="text-border/40">•</span>
 														<Link
 															href={pkg.toolLink}
-															className="inline-flex items-center gap-0.5 text-cyan-600 dark:text-cyan-400 hover:underline font-semibold"
+															className="inline-flex items-center gap-0.5 text-cyan-800 dark:text-cyan-300 hover:underline font-semibold"
 														>
 															Live Demo <ArrowRight className="h-3 w-3 ml-0.5" />
 														</Link>
@@ -593,34 +627,35 @@ export default function PackagesGrid() {
 						</p>
 					</div>
 
-					<div className="overflow-hidden rounded-2xl border border-border/60 bg-card/40 backdrop-blur-md shadow-lg">
-						<table className="w-full text-left border-collapse text-xs">
+					<div className="overflow-x-auto rounded-2xl border border-border/60 bg-card/40 backdrop-blur-md shadow-lg">
+						<table className="w-full min-w-[560px] text-left border-collapse text-xs">
+							<caption className="sr-only">Comparison of @sopkit packages with standard npm packages</caption>
 							<thead>
 								<tr className="border-b border-border/20 bg-muted/40 text-muted-foreground font-bold">
-									<th className="p-4">Metric</th>
-									<th className="p-4 text-cyan-600 dark:text-cyan-400 font-bold">@sopkit Package</th>
-									<th className="p-4">Standard Alternates</th>
+									<th scope="col" className="p-4">Metric</th>
+									<th scope="col" className="p-4 text-cyan-800 dark:text-cyan-300 font-bold">@sopkit Package</th>
+									<th scope="col" className="p-4">Standard Alternates</th>
 								</tr>
 							</thead>
 							<tbody className="divide-y divide-border/15 text-muted-foreground">
 								<tr className="hover:bg-muted/20 transition-colors">
 									<td className="p-4 font-semibold text-foreground">Dependencies</td>
-									<td className="p-4 text-cyan-600 dark:text-cyan-400 font-bold">0 (Zero external bloat)</td>
+									<td className="p-4 text-cyan-800 dark:text-cyan-300 font-bold">0 (Zero external bloat)</td>
 									<td className="p-4">Varies (multiple nested sub-deps)</td>
 								</tr>
 								<tr className="hover:bg-muted/20 transition-colors">
 									<td className="p-4 font-semibold text-foreground">Bundle Weight</td>
-									<td className="p-4 text-cyan-600 dark:text-cyan-400 font-bold">Ultra-light (&lt; 2KB avg)</td>
+									<td className="p-4 text-cyan-800 dark:text-cyan-300 font-bold">Ultra-light (&lt; 2KB avg)</td>
 									<td className="p-4">Heavy (often includes legacy shims)</td>
 								</tr>
 								<tr className="hover:bg-muted/20 transition-colors">
 									<td className="p-4 font-semibold text-foreground">Format Native</td>
-									<td className="p-4 text-cyan-600 dark:text-cyan-400 font-bold">ESM + CommonJS (Dual build)</td>
+									<td className="p-4 text-cyan-800 dark:text-cyan-300 font-bold">ESM + CommonJS (Dual build)</td>
 									<td className="p-4">ESM-only or CJS-only</td>
 								</tr>
 								<tr className="hover:bg-muted/20 transition-colors">
 									<td className="p-4 font-semibold text-foreground">Types</td>
-									<td className="p-4 text-cyan-600 dark:text-cyan-400 font-bold">First-class strictly typed (.d.ts)</td>
+									<td className="p-4 text-cyan-800 dark:text-cyan-300 font-bold">First-class strictly typed (.d.ts)</td>
 									<td className="p-4">Requires installing @types/ scope</td>
 								</tr>
 							</tbody>

@@ -121,6 +121,8 @@ llmsFullLines.push("");
 llmsFullLines.push(`Canonical Base URL: ${BASE}`);
 llmsFullLines.push(`LLMs Index: ${BASE}/llms.txt`);
 llmsFullLines.push(`Agent Policy: ${BASE}/ai.txt`);
+llmsFullLines.push(`Sitemap: ${BASE}/sitemap.xml`);
+llmsFullLines.push(`RSS: ${BASE}/feed.xml`);
 llmsFullLines.push("");
 llmsFullLines.push("## Core Architecture & Security Model");
 llmsFullLines.push("");

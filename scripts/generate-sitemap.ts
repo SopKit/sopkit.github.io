@@ -177,9 +177,9 @@ for (const p of staticPages) {
   registerUrl(p.path, p.priority, p.changefreq);
 }
 
-// 2. Add tools. Inclusion uses the same monetization decision as the Next.js
-// route sitemap (src/app/sitemap.ts): generateToolMetadata emits noindex for
-// non-indexable tools, so those URLs must not appear in any sitemap. Do NOT
+// 2. Add tools. Inclusion uses the monetization decision:
+// generateToolMetadata emits noindex for non-indexable tools, so those
+// URLs must not appear in the sitemap. Do NOT
 // reintroduce a hand-rolled slug/category regex here — it drifted from the
 // decision function and listed 45 noindex tools (every youtube-* tool, saver
 // tools, credit-card-validator, ...). If the decision module cannot load,
@@ -221,7 +221,7 @@ try {
   const { seoOpportunities } = await import('../src/data/seo-opportunities');
   if (Array.isArray(seoOpportunities)) {
     for (const opp of seoOpportunities) {
-      // Same rule as src/app/sitemap.ts: only standalone opportunities own
+      // Only standalone opportunities own
       // a URL; the rest enrich a tool page that is already registered.
       if (opp.standalone && opp.route) {
         const priority = opp.priority === 1 ? '0.90' : opp.priority === 2 ? '0.86' : '0.84';
@@ -238,7 +238,7 @@ try {
   const { intentData } = await import('../src/lib/intent-data');
   if (intentData && typeof intentData === 'object') {
     for (const slug of Object.keys(intentData)) {
-      // Same decision as the route sitemap (slug only, no category there).
+      // Same monetization decision (slug only, no category here).
       if (!getMonetizationDecision({ slug }).indexable) continue;
       registerUrl(`/${slug}`, '0.85', 'weekly');
     }
@@ -279,7 +279,8 @@ ${urlNodes.join('\n')}
 fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf8');
 console.log(`✅ Generated unified public/sitemap.xml with ${entriesMap.size} URLs.`);
 
-// robots.txt is NOT generated here: on the static export the app route
-// src/app/robots.ts wins over public/robots.txt (the public copy was never
-// deployed and drifted from the route). src/app/robots.ts is the single
-// source of truth for the crawl policy.
+// robots.txt is NOT generated here: src/app/robots.ts is the single source
+// of truth for the crawl policy. Conversely this script is the single
+// source for sitemap.xml (public/sitemap.xml, copied into out/ by the
+// static export); there is deliberately no app sitemap route, which would
+// also claim out/sitemap.xml and drift from this generator.

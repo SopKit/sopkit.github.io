@@ -1,12 +1,13 @@
-// Validates that no non-indexable or redirect-only URL is listed in either
-// sitemap. A sitemap must list URLs a crawler can index: a noindex page
+// Validates that no non-indexable or redirect-only URL is listed in the
+// sitemap. There is exactly one sitemap source: scripts/generate-sitemap.ts
+// writes public/sitemap.xml in prebuild (the former app sitemap route
+// duplicated it and, under output:"export", both claimed out/sitemap.xml). A sitemap must list URLs a crawler can index: a noindex page
 // or a 308 redirect listed there is a contradictory signal (Google
 // reports both as sitemap errors) and wastes crawl budget.
 //
 // Why this exists: static sitemap entries bypass the monetization
-// indexable filter. In src/app/sitemap.ts the static list is prepended
-// and wins the first-registration dedup, and in
-// scripts/generate-sitemap.ts static pages are registered before tools,
+// indexable filter. In scripts/generate-sitemap.ts static pages are
+// registered before tools and win the first-registration dedup,
 // so a static entry for a noindex hub or a redirect page is listed even
 // though the same route's tool-page path is correctly filtered out.
 // That is exactly how /video-tools and /api-key-tester (hub pages whose
@@ -32,7 +33,7 @@
 //      templates, and conditional redirects there (e.g. blog archive
 //      page 1, intent extra-slug redirects) also serve real content.
 //   2. Listed set: public/sitemap.xml <loc> paths, plus the static
-//      entry lists in src/app/sitemap.ts and scripts/generate-sitemap.ts
+//      entry list in scripts/generate-sitemap.ts
 //      (entry lines only — the comments naming excluded routes are not
 //      entries and are ignored by the entry patterns).
 //   3. Fail loudly (non-zero exit, listing every violation) if any
@@ -43,8 +44,8 @@
 //     generateToolMetadata's robots output is what the page serves
 //     (page metadata overrides layout metadata in Next.js), and that
 //     a redirect-only file serves a redirect for its whole route.
-//   - Tool-page listings are already decision-filtered in both
-//     sitemaps, so they cannot regress through the static lists; the
+//   - Tool-page listings are already decision-filtered in the
+//     generator, so they cannot regress through the static list; the
 //     static lists are where this validator looks.
 //   - If a hub is deliberately flipped to indexable by a policy
 //     change, its entry must be re-added by hand — this validator
@@ -204,17 +205,6 @@ if (!fs.existsSync(publicSitemap)) fail(`public/sitemap.xml not found`);
 const xml = fs.readFileSync(publicSitemap, "utf8");
 for (const m of xml.matchAll(/<loc>https:\/\/sopkit\.space([^<]*)<\/loc>/g)) {
   addListed(m[1] === "" || m[1] === "/" ? "/" : m[1].replace(/\/$/, ""), "public/sitemap.xml");
-}
-
-const routeSitemap = path.join(rootDir, "src", "app", "sitemap.ts");
-const routeSrc = fs.readFileSync(routeSitemap, "utf8");
-// Entry lines only, with a literal path after SITE_URL: template entries
-// such as `${SITE_URL}${tool.route}` are tool/blog/opportunity entries,
-// not static entries, and their path characters keep them out here.
-for (const m of routeSrc.matchAll(
-  /\{\s*url:\s*`\$\{SITE_URL\}([A-Za-z0-9\-_/]*)`/g,
-)) {
-  addListed(m[1] === "" ? "/" : m[1], "src/app/sitemap.ts static list");
 }
 
 const generator = path.join(rootDir, "scripts", "generate-sitemap.ts");
