@@ -146,7 +146,7 @@ Agent Policy: https://sopkit.space/ai.txt
 ### Image Tools Tools
 
 #### [Gemini Watermark Remover](https://sopkit.space/gemini-watermark-remover/)
-- **Description**: Remove the Google Gemini AI logo and watermarks from your images online. Process 100% client-side inside your browser for complete privacy.
+- **Description**: Remove the Google Gemini AI logo and watermarks from your images online. Process browser-based inside your browser for complete privacy.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/gemini-watermark-remover.md
 
 #### [SVG to PNG Converter](https://sopkit.space/svg-to-png/)
@@ -1408,14 +1408,14 @@ Agent Policy: https://sopkit.space/ai.txt
 - **Markdown Representation**: https://sopkit.space/tool-markdown/jwt-decoder.md
 
 #### [API Key Tester Suite](https://sopkit.space/api-key-tester/)
-- **Description**: Secure, client-side, browser-based API credentials validators for developers. Verify your OpenAI, Gemini, DeepSeek, Stripe, and other API keys instantly.
+- **Description**: Browser-based API credential validators for developers. Your key is sent directly from your browser to that provider's API to validate it; use a restricted or test key and rotate it after. Verify your OpenAI, Gemini, DeepSeek, Stripe, and other API keys instantly.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/api-key-tester.md
 
 #### [Amazon SES API Key Tester](https://sopkit.space/api-key-tester/amazon-ses/)
-- **Description**: Safely validate your Amazon SES API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Amazon SES API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Anthropic Claude API Key Tester](https://sopkit.space/api-key-tester/anthropic/)
-- **Description**: Safely validate your Anthropic Claude API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Anthropic Claude API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [ASCII to Binary Converter](https://sopkit.space/ascii-to-binary-converter/)
 - **Description**: Convert ASCII text to binary code instantly. Our free online converter is perfect for computer science students, developers, and hobbyists. Fast, secure, and browser-based.
@@ -1426,7 +1426,7 @@ Agent Policy: https://sopkit.space/ai.txt
 - **Markdown Representation**: https://sopkit.space/tool-markdown/ascii-to-text-converter.md
 
 #### [Attio API Key Tester](https://sopkit.space/api-key-tester/attio/)
-- **Description**: Safely validate your Attio API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Attio API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Binary to ASCII Converter](https://sopkit.space/binary-to-ascii-converter/)
 - **Description**: Convert 8-bit binary groups into ASCII letters, digits and punctuation, handling spaced octets or a single unbroken bit run and letting you swap direction.
@@ -1445,19 +1445,19 @@ Agent Policy: https://sopkit.space/ai.txt
 - **Markdown Representation**: https://sopkit.space/tool-markdown/binary-to-text-converter.md
 
 #### [Brevo API Key Tester](https://sopkit.space/api-key-tester/brevo/)
-- **Description**: Safely validate your Brevo API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Brevo API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Clearbit API Key Tester](https://sopkit.space/api-key-tester/clearbit/)
-- **Description**: Safely validate your Clearbit API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Clearbit API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Cohere API Key Tester](https://sopkit.space/api-key-tester/cohere/)
-- **Description**: Safely validate your Cohere API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Cohere API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Coresignal API Key Tester](https://sopkit.space/api-key-tester/coresignal/)
-- **Description**: Safely validate your Coresignal API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Coresignal API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Crunchbase API Key Tester](https://sopkit.space/api-key-tester/crunchbase/)
-- **Description**: Safely validate your Crunchbase API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Crunchbase API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [CSS Beautifier](https://sopkit.space/css-beautifier/)
 - **Description**: Format and prettify your CSS code instantly with our free online CSS Beautifier. Improve code readability, fix indentation, and organize your stylesheets for better maintenance. Fast and secure.
@@ -1469,10 +1469,10 @@ Agent Policy: https://sopkit.space/ai.txt
 - **Description**: Convert CSV files to JSON format instantly. Our free online converter makes it easy to transform spreadsheet data into developer-friendly JSON code for web applications and APIs.
 
 #### [Data Axle API Key Tester](https://sopkit.space/api-key-tester/data-axle/)
-- **Description**: Safely validate your Data Axle API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Data Axle API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Datanyze API Key Tester](https://sopkit.space/api-key-tester/datanyze/)
-- **Description**: Safely validate your Datanyze API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Datanyze API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Decimal to Binary Converter](https://sopkit.space/decimal-to-binary-converter/)
 - **Description**: Convert decimal numbers (Base-10) to binary code (Base-2) instantly. Our free online converter is perfect for students, developers, and data analysis tasks. Fast, secure, and accurate.
@@ -1491,25 +1491,25 @@ Agent Policy: https://sopkit.space/ai.txt
 - **Markdown Representation**: https://sopkit.space/tool-markdown/decimal-to-text-converter.md
 
 #### [DeepSeek API Key Tester](https://sopkit.space/api-key-tester/deepseek/)
-- **Description**: Safely validate your DeepSeek API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your DeepSeek API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Demandbase API Key Tester](https://sopkit.space/api-key-tester/demandbase/)
-- **Description**: Safely validate your Demandbase API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Demandbase API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Enrich API Key Tester](https://sopkit.space/api-key-tester/enrich/)
-- **Description**: Safely validate your Enrich API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Enrich API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Freshdesk API Key Tester](https://sopkit.space/api-key-tester/freshdesk/)
-- **Description**: Safely validate your Freshdesk API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Freshdesk API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [FullContact API Key Tester](https://sopkit.space/api-key-tester/fullcontact/)
-- **Description**: Safely validate your FullContact API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your FullContact API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Google Gemini API Key Tester](https://sopkit.space/api-key-tester/google-gemini/)
-- **Description**: Safely validate your Google Gemini API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Google Gemini API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Groq API Key Tester](https://sopkit.space/api-key-tester/groq/)
-- **Description**: Safely validate your Groq API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Groq API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [HEX to Binary Converter](https://sopkit.space/hex-to-binary-converter/)
 - **Description**: Transform hexadecimal values into binary code instantly. Our free online HEX to Binary converter is perfect for developers, hardware engineers, and technical students. Fast and secure.
@@ -1528,7 +1528,7 @@ Agent Policy: https://sopkit.space/ai.txt
 - **Markdown Representation**: https://sopkit.space/tool-markdown/hex-to-text-converter.md
 
 #### [HG Insights API Key Tester](https://sopkit.space/api-key-tester/hg-insights/)
-- **Description**: Safely validate your HG Insights API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your HG Insights API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [HTML Beautifier](https://sopkit.space/html-beautifier/)
 - **Description**: Format and prettify your HTML code instantly. Our free online HTML Beautifier fixes indentation, improves readability, and cleans up messy markup for better web development.
@@ -1542,10 +1542,10 @@ Agent Policy: https://sopkit.space/ai.txt
 - **Markdown Representation**: https://sopkit.space/tool-markdown/html-encoder.md
 
 #### [HubSpot API Key Tester](https://sopkit.space/api-key-tester/hubspot/)
-- **Description**: Safely validate your HubSpot API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your HubSpot API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Intercom API Key Tester](https://sopkit.space/api-key-tester/intercom/)
-- **Description**: Safely validate your Intercom API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Intercom API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [JavaScript Beautifier](https://sopkit.space/javascript-beautifier/)
 - **Description**: Format and prettify your JavaScript code instantly. Our free online JS Beautifier improves code readability, fixes indentation, and helps you understand complex scripts easily.
@@ -1588,25 +1588,25 @@ Agent Policy: https://sopkit.space/ai.txt
 - **Markdown Representation**: https://sopkit.space/tool-markdown/json-to-xml-converter.md
 
 #### [LeadGenius API Key Tester](https://sopkit.space/api-key-tester/leadgenius/)
-- **Description**: Safely validate your LeadGenius API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your LeadGenius API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Leadspace API Key Tester](https://sopkit.space/api-key-tester/leadspace/)
-- **Description**: Safely validate your Leadspace API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Leadspace API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Loops API Key Tester](https://sopkit.space/api-key-tester/loops/)
-- **Description**: Safely validate your Loops API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Loops API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Lusha API Key Tester](https://sopkit.space/api-key-tester/lusha/)
-- **Description**: Safely validate your Lusha API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Lusha API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Mailgun API Key Tester](https://sopkit.space/api-key-tester/mailgun/)
-- **Description**: Safely validate your Mailgun API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Mailgun API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Mattermark API Key Tester](https://sopkit.space/api-key-tester/mattermark/)
-- **Description**: Safely validate your Mattermark API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Mattermark API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Melissa API Key Tester](https://sopkit.space/api-key-tester/melissa/)
-- **Description**: Safely validate your Melissa API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Melissa API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Octal to Binary Converter](https://sopkit.space/octal-to-binary-converter/)
 - **Description**: Convert octal numbers to binary code instantly. Our free online converter provides fast and accurate base transformations for computer science students and developers.
@@ -1625,34 +1625,34 @@ Agent Policy: https://sopkit.space/ai.txt
 - **Markdown Representation**: https://sopkit.space/tool-markdown/octal-to-text-converter.md
 
 #### [OpenAI API Key Tester](https://sopkit.space/api-key-tester/openai/)
-- **Description**: Safely validate your OpenAI API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your OpenAI API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [People Data Labs API Key Tester](https://sopkit.space/api-key-tester/people-data-labs/)
-- **Description**: Test your People Data Labs API key with the person enrichment endpoint to verify it works correctly. Free online API key tester that runs securely from your browser with no data storage.
+- **Description**: Test your People Data Labs API key with the person enrichment endpoint to verify it works correctly. Free online API key tester that sends your key directly from your browser to the provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Pipedrive API Key Tester](https://sopkit.space/api-key-tester/pipedrive/)
-- **Description**: Test your Pipedrive API token with the deals endpoint to verify it works. Free online API key tester that runs securely from your browser — no server storage, no data collection.
+- **Description**: Test your Pipedrive API token with the deals endpoint to verify it works. Free online API key tester that sends your key directly from your browser to the provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Pipl API Key Tester](https://sopkit.space/api-key-tester/pipl/)
-- **Description**: Safely validate your Pipl API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Pipl API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Postmark Server Token Tester](https://sopkit.space/api-key-tester/postmark/)
-- **Description**: Safely validate your Postmark API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Postmark API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Resend API Key Tester](https://sopkit.space/api-key-tester/resend/)
-- **Description**: Safely validate your Resend API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Resend API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [SendGrid API Key Tester](https://sopkit.space/api-key-tester/sendgrid/)
-- **Description**: Safely validate your SendGrid API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your SendGrid API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Snov.io API Key Tester](https://sopkit.space/api-key-tester/snov-io/)
-- **Description**: Safely validate your Snov.io API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Snov.io API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [SparkPost API Key Tester](https://sopkit.space/api-key-tester/sparkpost/)
-- **Description**: Test your SparkPost API key with the transmissions endpoint to verify it works. Free online API key validator that runs securely from your browser — no server storage, no data collection.
+- **Description**: Test your SparkPost API key with the transmissions endpoint to verify it works. Free online API key validator that sends your key directly from your browser to the provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Stripe API Key Tester](https://sopkit.space/api-key-tester/stripe/)
-- **Description**: Safely validate your Stripe API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Stripe API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Text to ASCII Converter](https://sopkit.space/text-to-ascii-converter/)
 - **Description**: Convert plain text into ASCII character codes instantly. Our free online tool provides decimal ASCII values for every character in your input string. Fast and secure.
@@ -1678,16 +1678,16 @@ Agent Policy: https://sopkit.space/ai.txt
 - **Description**: Convert Tab-Separated Values (TSV) into JSON format instantly. Our free online tool makes it easy to transform structured data for web applications and API development.
 
 #### [Twilio API Key Tester](https://sopkit.space/api-key-tester/twilio/)
-- **Description**: Safely validate your Twilio API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Twilio API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [XML to JSON Converter](https://sopkit.space/xml-to-json-converter/)
 - **Description**: Convert XML documents to JSON format instantly. Our free online converter handles complex XML hierarchies to provide clean, developer-friendly JSON output for web apps.
 
 #### [Zendesk API Key Tester](https://sopkit.space/api-key-tester/zendesk/)
-- **Description**: Safely validate your Zendesk API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your Zendesk API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [ZoomInfo API Key Tester](https://sopkit.space/api-key-tester/zoominfo/)
-- **Description**: Safely validate your ZoomInfo API credentials and test endpoint connectivity in real-time with 100% client-side browser execution.
+- **Description**: Safely validate your ZoomInfo API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Base64 Tool](https://sopkit.space/base64-tool/)
 - **Description**: Encode and decode Base64 strings instantly with our free online tool. Perfect for web development, data transmission, and working with binary data in text format.
@@ -1703,7 +1703,7 @@ Agent Policy: https://sopkit.space/ai.txt
 - **Description**: Beautify, format, and indent HTML, CSS, JavaScript, JSON, and SQL source code cleanly with customizable tab indentation.
 
 #### [JavaScript Notebook](https://sopkit.space/javascript-notebook/)
-- **Description**: Interactively write, run, and debug JavaScript code with a Jupyter-style notebook. Supports multi-cell editing, console output, async/await, and ES2024 features. 100% client-side execution.
+- **Description**: Interactively write, run, and debug JavaScript code with a Jupyter-style notebook. Supports multi-cell editing, console output, async/await, and ES2024 features. browser-based execution.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/javascript-notebook.md
 
 #### [CSS Glassmorphism Generator](https://sopkit.space/css-glassmorphism-generator/)
