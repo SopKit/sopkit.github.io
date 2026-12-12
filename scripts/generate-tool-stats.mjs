@@ -23,7 +23,7 @@ const categories = registry.categories || {};
 // Audited tool count: registry entries that are actual tools. Excludes
 // non-tool categories (company policy pages, content guides, empty blog,
 // "others" site pages) and category-hub routes (e.g. /pdf-tools) that are
-// listing pages, not tools. 999 entries - 16 non-tool - 6 hub = 977 tools.
+// listing pages, not tools. 1013 entries - 16 non-tool - 6 hub = 991 tools.
 const NON_TOOL_CATEGORIES = new Set(["company", "content", "blog", "others"]);
 const HUB_ROUTE_RE = /^\/[a-z-]+-tools$/;
 const isTool = (key, tool) => !NON_TOOL_CATEGORIES.has(key) && !HUB_ROUTE_RE.test(tool?.route || "");

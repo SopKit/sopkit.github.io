@@ -5,6 +5,9 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// Every package with a build + node:test suite. @sopkit/sopkit is excluded:
+// it has no src/test of its own (it bundles ../cli/src), so building/testing
+// "cli" covers it.
 const packages = [
   "base64",
   "uuid",
@@ -16,6 +19,12 @@ const packages = [
   "xml",
   "jwt",
   "hash",
+  "csv",
+  "date",
+  "number",
+  "text",
+  "url",
+  "player",
   "cli"
 ];
 
@@ -71,7 +80,7 @@ async function main() {
   console.log("\n🧪 Executing native Node.js tests in parallel...");
   const testPromises = packages.map(async (pkg) => {
     const pkgPath = path.resolve(__dirname, "../packages", pkg);
-    const result = await runCmd("node --test test/index.test.js", pkgPath);
+    const result = await runCmd('node --test "test/*.test.js"', pkgPath);
     return { pkg, type: "Test", ...result };
   });
 

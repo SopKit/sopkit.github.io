@@ -35,7 +35,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/player",
 		badge: "Media Engine",
 		toolLink: "/ai-video-summarizer",
-		version: "1.0.0",
+		version: "1.0.1",
 		bundleSize: "< 4.2 KB",
 	},
 	{
@@ -49,7 +49,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/cli",
 		isExec: true,
 		badge: "Terminal App",
-		version: "1.2.0",
+		version: "1.2.1",
 		bundleSize: "Zero Dep",
 	},
 	{
@@ -63,7 +63,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/hash",
 		badge: "Crypto & Hash",
 		toolLink: "/sha256-hash-generator",
-		version: "1.0.0",
+		version: "1.0.1",
 		bundleSize: "1.6 KB",
 	},
 	{
@@ -77,7 +77,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/base64",
 		badge: "Encoding",
 		toolLink: "/base64-tool",
-		version: "1.0.1",
+		version: "1.0.2",
 		bundleSize: "1.0 KB",
 	},
 	{
@@ -91,7 +91,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/uuid",
 		badge: "Security & ID",
 		toolLink: "/uuid-generator",
-		version: "1.0.1",
+		version: "1.0.2",
 		bundleSize: "1.1 KB",
 	},
 	{
@@ -105,7 +105,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/slug",
 		badge: "SEO / Text",
 		toolLink: "/slug-generator",
-		version: "1.0.1",
+		version: "1.0.2",
 		bundleSize: "1.2 KB",
 	},
 	{
@@ -119,7 +119,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/password",
 		badge: "Crypto & Auth",
 		toolLink: "/password-generator",
-		version: "1.0.1",
+		version: "1.0.2",
 		bundleSize: "1.8 KB",
 	},
 	{
@@ -133,7 +133,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/color",
 		badge: "Design",
 		toolLink: "/rgb-to-hex-converter",
-		version: "1.0.1",
+		version: "1.0.2",
 		bundleSize: "1.4 KB",
 	},
 	{
@@ -147,7 +147,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/json",
 		badge: "Developer Tools",
 		toolLink: "/json-formatter",
-		version: "1.0.1",
+		version: "1.0.2",
 		bundleSize: "1.9 KB",
 	},
 	{
@@ -161,7 +161,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/validator",
 		badge: "Validation",
 		toolLink: "/email-validator",
-		version: "1.0.1",
+		version: "1.0.2",
 		bundleSize: "2.1 KB",
 	},
 	{
@@ -193,6 +193,71 @@ const ALL_PACKAGES: PackageItem[] = [
 		bundleSize: "1.5 KB",
 	},
 	{
+		id: "csv",
+		name: "@sopkit/csv",
+		description: "RFC 4180 CSV parser and stringifier with quoted-field handling, header-row objects, and delimiter detection.",
+		category: "data",
+		categoryLabel: "Data & Format",
+		npmLink: "https://www.npmjs.com/package/@sopkit/csv",
+		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/csv`,
+		packageBase: "@sopkit/csv",
+		badge: "Data & Format",
+		version: "1.0.0",
+		bundleSize: "1.3 KB",
+	},
+	{
+		id: "date",
+		name: "@sopkit/date",
+		description: "Date arithmetic, deterministic token formatting (no Intl surprises), relative time, and business-day helpers.",
+		category: "data",
+		categoryLabel: "Data & Format",
+		npmLink: "https://www.npmjs.com/package/@sopkit/date",
+		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/date`,
+		packageBase: "@sopkit/date",
+		badge: "Date & Time",
+		version: "1.0.0",
+		bundleSize: "1.6 KB",
+	},
+	{
+		id: "number",
+		name: "@sopkit/number",
+		description: "Indian (lakh/crore) and international number formatting, compact notation, byte sizes, and ordinals.",
+		category: "data",
+		categoryLabel: "Data & Format",
+		npmLink: "https://www.npmjs.com/package/@sopkit/number",
+		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/number`,
+		packageBase: "@sopkit/number",
+		badge: "Number Format",
+		version: "1.0.0",
+		bundleSize: "1.2 KB",
+	},
+	{
+		id: "text",
+		name: "@sopkit/text",
+		description: "Case conversions, word-boundary truncation, word count, reading time, and HTML stripping/entity decoding.",
+		category: "data",
+		categoryLabel: "Data & Text",
+		npmLink: "https://www.npmjs.com/package/@sopkit/text",
+		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/text`,
+		packageBase: "@sopkit/text",
+		badge: "Text Tools",
+		version: "1.0.0",
+		bundleSize: "1.5 KB",
+	},
+	{
+		id: "url",
+		name: "@sopkit/url",
+		description: "Query-string parse/build, parameter rewriting on relative or absolute URLs, and canonical URL normalisation.",
+		category: "data",
+		categoryLabel: "Data & Format",
+		npmLink: "https://www.npmjs.com/package/@sopkit/url",
+		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/url`,
+		packageBase: "@sopkit/url",
+		badge: "URL Tools",
+		version: "1.0.0",
+		bundleSize: "1.6 KB",
+	},
+	{
 		id: "sopkit",
 		name: "@sopkit/sopkit",
 		description: "Official SopKit developer toolkit and interactive CLI with offline developer tools in your terminal.",
@@ -203,7 +268,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		packageBase: "@sopkit/sopkit",
 		isExec: true,
 		badge: "Toolkit CLI",
-		version: "1.0.2",
+		version: "1.0.3",
 		bundleSize: "Zero Dep",
 	},
 ];
@@ -265,6 +330,24 @@ export default function PackagesGrid() {
 			console.error("Copy failed", err);
 		}
 	};
+
+	const handleCopyImport = async (pkg: PackageItem) => {
+		const snippet = `import { /* ... */ } from "${pkg.packageBase}";`;
+		try {
+			await navigator.clipboard.writeText(snippet);
+			trackPackageCopy(pkg.name, packageManager);
+			setCopiedId(`${pkg.id}-import`);
+			setTimeout(() => setCopiedId(null), 2000);
+		} catch (err) {
+			console.error("Copy failed", err);
+		}
+	};
+
+	const cdnLinks = (pkg: PackageItem) => [
+		{ label: "jsDelivr", href: `https://cdn.jsdelivr.net/npm/${pkg.packageBase}@${pkg.version}/+esm` },
+		{ label: "unpkg", href: `https://unpkg.com/${pkg.packageBase}@${pkg.version}/dist/index.js` },
+		{ label: "esm.sh", href: `https://esm.sh/${pkg.packageBase}@${pkg.version}` },
+	];
 
 	return (
 		<div className="min-h-screen bg-background flex flex-col font-sans relative overflow-hidden">
@@ -423,6 +506,24 @@ export default function PackagesGrid() {
 												</button>
 											</div>
 
+											{/* Copyable Import Snippet (libraries only) */}
+											{!pkg.isExec && (
+												<div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-muted/40 border border-border/30 font-mono text-[11px] text-muted-foreground">
+													<span className="truncate select-all">{`import { /* ... */ } from "${pkg.packageBase}";`}</span>
+													<button
+														onClick={() => handleCopyImport(pkg)}
+														title={`Copy import snippet for ${pkg.name}`}
+														className="p-1.5 hover:bg-muted rounded-lg text-muted-foreground hover:text-foreground transition-colors shrink-0"
+													>
+														{copiedId === `${pkg.id}-import` ? (
+															<Check className="h-3.5 w-3.5 text-emerald-400" />
+														) : (
+															<Copy className="h-3.5 w-3.5" />
+														)}
+													</button>
+												</div>
+											)}
+
 											{/* Action Links */}
 											<div className="flex flex-wrap gap-2.5 text-[11px] font-medium items-center text-muted-foreground">
 												<Link
@@ -449,6 +550,20 @@ export default function PackagesGrid() {
 												>
 													GitHub <ExternalLink className="h-2.5 w-2.5" />
 												</a>
+												{!pkg.isExec &&
+													cdnLinks(pkg).map((cdn) => (
+														<span key={cdn.label} className="inline-flex items-center gap-2.5">
+															<span className="text-border/40">•</span>
+															<a
+																href={cdn.href}
+																target="_blank"
+																rel="noopener noreferrer"
+																className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+															>
+																{cdn.label} <ExternalLink className="h-2.5 w-2.5" />
+															</a>
+														</span>
+													))}
 												{pkg.toolLink && (
 													<>
 														<span className="text-border/40">•</span>

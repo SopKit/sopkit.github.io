@@ -11,7 +11,7 @@ const PACKAGES_MAP: Record<string, any> = {
 	cli: {
 		name: "@sopkit/cli",
 		badge: "CLI Tool",
-		version: "1.2.0",
+		version: "1.2.1",
 		description: "Interactive command-line interface dashboard for running all SopKit utilities directly inside your terminal.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/cli",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/cli`,
@@ -22,7 +22,7 @@ const PACKAGES_MAP: Record<string, any> = {
 			legacyName: "Individual manual shell scripts",
 			reasons: [
 				{ metric: "Workflow", ours: "Single interactive prompt console", legacy: "Fragmented CLI scripts" },
-				{ metric: "Dependencies", ours: "1 dependency (prompts)", legacy: "Heavy node-modules trees" },
+				{ metric: "Dependencies", ours: "0 (Zero dependencies)", legacy: "Heavy node-modules trees" },
 				{ metric: "Speed", ours: "Instant boots (< 50ms)", legacy: "Varies" }
 			]
 		},
@@ -39,7 +39,7 @@ sopkit`
 	base64: {
 		name: "@sopkit/base64",
 		badge: "Encoding",
-		version: "1.0.1",
+		version: "1.0.2",
 		description: "Premium Unicode-safe and URL-safe Base64 encoder and decoder for both Browser and Node.js.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/base64",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/base64`,
@@ -69,7 +69,7 @@ const dec = decode(enc); // "SopKit 🚀"`
 	uuid: {
 		name: "@sopkit/uuid",
 		badge: "Security & ID",
-		version: "1.0.1",
+		version: "1.0.2",
 		description: "Cryptographically secure, lightweight UUID v4 and v1 generator/validator.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/uuid",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/uuid`,
@@ -98,7 +98,7 @@ console.log(validate(id)); // true`
 	slug: {
 		name: "@sopkit/slug",
 		badge: "Text Utility",
-		version: "1.0.1",
+		version: "1.0.2",
 		description: "Multilingual URL-safe slug generator with complete accent and diacritics normalization.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/slug",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/slug`,
@@ -125,7 +125,7 @@ const slug = slugify("Café & Résumé!", { lowercase: true }); // "cafe-resume"
 	json: {
 		name: "@sopkit/json",
 		badge: "Developer Tools",
-		version: "1.0.1",
+		version: "1.0.2",
 		description: "Fast JSON syntax validator with precise line/column reporting, formatting, and minification.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/json",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/json`,
@@ -154,7 +154,7 @@ console.log(res.line, res.column); // prints line/col offsets`
 	color: {
 		name: "@sopkit/color",
 		badge: "Design Utility",
-		version: "1.0.1",
+		version: "1.0.2",
 		description: "High-performance colorspace converter supporting HEX, RGB, and HSL representations.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/color",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/color`,
@@ -184,7 +184,7 @@ const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);`
 	validator: {
 		name: "@sopkit/validator",
 		badge: "Validation",
-		version: "1.0.1",
+		version: "1.0.2",
 		description: "Fast, zero-dependency validation suite for email, URLs, domains, IP addresses, credit cards, and MAC addresses.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/validator",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/validator`,
@@ -215,7 +215,7 @@ isCreditCard("49927398716");`
 	password: {
 		name: "@sopkit/password",
 		badge: "Security & Crypto",
-		version: "1.0.1",
+		version: "1.0.2",
 		description: "Customizable password generator and security entropy analyzer using information entropy.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/password",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/password`,
@@ -243,7 +243,7 @@ const res = analyze(pass);`
 	xml: {
 		name: "@sopkit/xml",
 		badge: "Developer Tools",
-		version: "1.0.0",
+		version: "1.0.1",
 		description: "Premium XML formatter, validator, and minifier supporting nested tag validation and custom indent sizes.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/xml",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/xml`,
@@ -272,7 +272,7 @@ const clean = format("<tag>val</tag>", 2);`
 	jwt: {
 		name: "@sopkit/jwt",
 		badge: "Security & Crypto",
-		version: "1.0.0",
+		version: "1.0.1",
 		description: "Unicode-safe JSON Web Token (JWT) decoder and format validator checking header and payload.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/jwt",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/jwt`,
@@ -302,7 +302,7 @@ if (verifyFormat(myToken)) {
 	hash: {
 		name: "@sopkit/hash",
 		badge: "Crypto & Hash",
-		version: "1.0.0",
+		version: "1.0.1",
 		description: "High-performance cryptographic hashing suite supporting SHA-256, SHA-512, SHA-1, MD5, and HMAC-SHA256.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/hash",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/hash`,
@@ -335,7 +335,7 @@ const matches = compareHash(hash, expectedHash);`
 	player: {
 		name: "@sopkit/player",
 		badge: "Media & Player",
-		version: "1.0.0",
+		version: "1.0.1",
 		description: "Zero-dependency, modern HTML5 video player engine with custom controls, PiP, keyboard shortcuts, and theme support.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/player",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/player`,
@@ -353,12 +353,13 @@ const matches = compareHash(hash, expectedHash);`
 		},
 		api: [
 			{ name: "createPlayer(options: SopKitPlayerOptions): SopKitPlayer", desc: "Factory to instantiate player in any DOM container." },
-			{ name: "player.play(): Promise<void>", desc: "Starts video playback." },
+			{ name: "player.togglePlay(): void", desc: "Toggles play/pause." },
 			{ name: "player.pause(): void", desc: "Pauses active video playback." },
 			{ name: "player.seek(seconds: number): void", desc: "Seeks directly to timestamp in seconds." },
 			{ name: "player.setPlaybackRate(rate: number): void", desc: "Changes speed (0.5x, 1x, 1.25x, 1.5x, 2x)." },
-			{ name: "player.togglePip(): Promise<void>", desc: "Toggles native Picture-in-Picture window." },
-			{ name: "player.toggleFullscreen(): Promise<void>", desc: "Toggles container fullscreen mode." },
+			{ name: "player.setVolume(volume: number): void", desc: "Sets volume (0-1); toggleMute() mutes/unmutes." },
+			{ name: "player.getState(): PlayerState", desc: "Snapshot: playing, currentTime, duration, volume, muted, playbackRate, isFullscreen, isPip." },
+			{ name: "isPipSupported(): boolean / isFullscreenSupported(): boolean", desc: "Browser capability checks for PiP and fullscreen." },
 			{ name: "player.on(event, handler): () => void", desc: "Subscribes to playback state events with cleanup callback." }
 		],
 		usage: `import { createPlayer } from "@sopkit/player";
@@ -373,6 +374,184 @@ const player = createPlayer({
 player.on("play", (state) => {
   console.log("Playing at:", state.currentTime);
 });`
+	},
+	csv: {
+		name: "@sopkit/csv",
+		badge: "Data & Format",
+		version: "1.0.0",
+		description: "RFC 4180 CSV parser and stringifier with quoted-field handling, header-row objects, custom delimiters, and delimiter detection.",
+		npmLink: "https://www.npmjs.com/package/@sopkit/csv",
+		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/csv`,
+		installCmd: "npm install @sopkit/csv",
+		detailedDesc: "Spreadsheet exports break naive split(',') parsers: quoted commas, escaped quotes, and embedded newlines. @sopkit/csv handles the full RFC 4180 grammar in both directions, with header-row objects and TSV/PSV delimiter support.",
+		rivals: {
+			title: "Rivals Comparison",
+			legacyName: "papaparse",
+			reasons: [
+				{ metric: "Dependencies", ours: "0 (Zero dependencies)", legacy: "Single-purpose but comparatively large" },
+				{ metric: "Formats", ours: "Parse + stringify + detect", legacy: "Parse-focused" },
+				{ metric: "Types", ours: "Strict TypeScript, dual ESM + CJS", legacy: "Ships its own types" }
+			]
+		},
+		api: [
+			{ name: "parse(text: string, options?: CsvParseOptions): string[][]", desc: "Parses CSV into rows of fields." },
+			{ name: "parseObjects(text: string, options?: CsvParseOptions): Record<string, string>[]", desc: "Header-row parsing into objects." },
+			{ name: "stringify(rows, options?: CsvStringifyOptions): string", desc: "Serialises arrays or objects with correct quoting." },
+			{ name: "detectDelimiter(text: string): string", desc: "Guesses comma/semicolon/tab/pipe from the first line." }
+		],
+		usage: `import { parse, parseObjects, stringify } from "@sopkit/csv";
+
+const rows = parseObjects("name,age\nAda,36");
+const csv = stringify(rows);`
+	},
+	date: {
+		name: "@sopkit/date",
+		badge: "Date & Time",
+		version: "1.0.0",
+		description: "Date arithmetic, deterministic token formatting with no Intl locale surprises, relative time, and business-day helpers.",
+		npmLink: "https://www.npmjs.com/package/@sopkit/date",
+		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/date`,
+		installCmd: "npm install @sopkit/date",
+		detailedDesc: "Intl formatting varies by runtime and locale, which breaks snapshots and server/client hydration. @sopkit/date formats deterministically with fixed English tokens, and adds business-day arithmetic that skips weekends.",
+		rivals: {
+			title: "Rivals Comparison",
+			legacyName: "date-fns / dayjs",
+			reasons: [
+				{ metric: "Dependencies", ours: "0 (Zero dependencies)", legacy: "0, but far larger surface" },
+				{ metric: "Formatting", ours: "Deterministic, locale-free", legacy: "Locale-dependent output" },
+				{ metric: "Business days", ours: "Built in", legacy: "Plugin or manual" }
+			]
+		},
+		api: [
+			{ name: "addDays / addMonths / addYears(input, n): Date", desc: "Calendar arithmetic; month ends clamp (Jan 31 + 1mo = Feb 28)." },
+			{ name: "diffDays(a, b): number", desc: "Whole calendar days between two dates." },
+			{ name: "addBusinessDays(input, days) / businessDaysBetween(a, b)", desc: "Mon-Fri arithmetic skipping weekends." },
+			{ name: "formatDate(input, pattern?): string", desc: "Token formatting: YYYY-MM-DD, DD MMM YYYY, hh:mm A, and more." },
+			{ name: "relativeTime(input, options?): string", desc: "Fixed-English relative time like '5 minutes ago'." }
+		],
+		usage: `import { addBusinessDays, formatDate, relativeTime } from "@sopkit/date";
+
+formatDate(addBusinessDays("2026-12-11T12:00:00", 1), "DD MMM YYYY");
+relativeTime("2026-12-12T11:55:00", { from: "2026-12-12T12:00:00" }); // "5 minutes ago"`
+	},
+	number: {
+		name: "@sopkit/number",
+		badge: "Number Format",
+		version: "1.0.0",
+		description: "Indian (lakh/crore) and international digit grouping, compact notation, byte sizes, ordinals, and float-safe rounding.",
+		npmLink: "https://www.npmjs.com/package/@sopkit/number",
+		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/number`,
+		installCmd: "npm install @sopkit/number",
+		detailedDesc: "Indian users read 1,23,45,678 and 5.6Cr, not 12,345,678 and 56M. @sopkit/number formats both systems deterministically without Intl, plus byte sizes and ordinals.",
+		rivals: {
+			title: "Rivals Comparison",
+			legacyName: "Intl.NumberFormat wrappers",
+			reasons: [
+				{ metric: "Indian grouping", ours: "Native lakh/crore", legacy: "Locale-dependent" },
+				{ metric: "Compact", ours: "K/L/Cr and K/M/B/T", legacy: "One system per locale" },
+				{ metric: "Dependencies", ours: "0 (Zero dependencies)", legacy: "Varies" }
+			]
+		},
+		api: [
+			{ name: "formatIndian(value: number, decimals?): string", desc: "Indian digit grouping: 1,23,45,678." },
+			{ name: "formatInternational(value: number, decimals?): string", desc: "Groups of three: 12,345,678." },
+			{ name: "formatCompactIndian(value: number): string", desc: "3.4L, 5.6Cr compact notation." },
+			{ name: "formatBytes(bytes: number, options?): string", desc: "Human byte sizes: 1.5 KiB." },
+			{ name: "ordinal(value: number): string", desc: "1st, 2nd, 3rd, 21st." }
+		],
+		usage: `import { formatIndian, formatCompactIndian } from "@sopkit/number";
+
+formatIndian(12345678.5);      // "1,23,45,678.5"
+formatCompactIndian(56000000); // "5.6Cr"`
+	},
+	text: {
+		name: "@sopkit/text",
+		badge: "Text Tools",
+		version: "1.0.0",
+		description: "Case conversions, word-boundary truncation, word counting, reading time, and HTML stripping with entity decoding.",
+		npmLink: "https://www.npmjs.com/package/@sopkit/text",
+		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/text`,
+		installCmd: "npm install @sopkit/text",
+		detailedDesc: "The text helpers every product rewrites: camel/Pascal/snake/kebab/CONSTANT case from any input style, truncation that respects word boundaries, reading-time estimates, and safe HTML-to-text conversion.",
+		rivals: {
+			title: "Rivals Comparison",
+			legacyName: "lodash string helpers",
+			reasons: [
+				{ metric: "Dependencies", ours: "0 (Zero dependencies)", legacy: "Large utility bundle" },
+				{ metric: "Case input", ours: "Any style, incl. acronyms", legacy: "Varies" },
+				{ metric: "Reading time", ours: "Built in", legacy: "Separate package" }
+			]
+		},
+		api: [
+			{ name: "camelCase / pascalCase / snakeCase / kebabCase / constantCase", desc: "Case conversions accepting any input style." },
+			{ name: "truncate(text, maxLength, options?): string", desc: "Ellipsis truncation, optional word boundary." },
+			{ name: "wordCount(text: string): number", desc: "Whitespace-separated word count." },
+			{ name: "readingTime(text, wpm?): ReadingTimeResult", desc: "Words, minutes, and a '4 min read' label." },
+			{ name: "stripHtml(html: string): string", desc: "Tags/script/style removed, entities decoded." }
+		],
+		usage: `import { camelCase, readingTime, stripHtml } from "@sopkit/text";
+
+camelCase("hello brave world"); // "helloBraveWorld"
+readingTime(article).text;      // "4 min read"`
+	},
+	url: {
+		name: "@sopkit/url",
+		badge: "URL Tools",
+		version: "1.0.0",
+		description: "Query-string parse/build with repeated-key support, parameter rewriting on relative or absolute URLs, and canonical URL normalisation.",
+		npmLink: "https://www.npmjs.com/package/@sopkit/url",
+		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/url`,
+		installCmd: "npm install @sopkit/url",
+		detailedDesc: "URLSearchParams encodes spaces as '+' and cannot rewrite relative URLs cleanly. @sopkit/url parses repeated keys into arrays, encodes slug-safely with %20, preserves fragments, and normalises URLs for canonical comparison.",
+		rivals: {
+			title: "Rivals Comparison",
+			legacyName: "query-string / qs",
+			reasons: [
+				{ metric: "Dependencies", ours: "0 (Zero dependencies)", legacy: "Has downstream dependencies" },
+				{ metric: "Relative URLs", ours: "Supported", legacy: "Absolute only" },
+				{ metric: "Normalisation", ours: "Sort, strip tracking, default ports", legacy: "Manual" }
+			]
+		},
+		api: [
+			{ name: "parseQuery(input: string): QueryParams", desc: "Repeated keys collect into arrays." },
+			{ name: "buildQuery(params): string", desc: "Slug-safe %20 encoding, skips null/undefined." },
+			{ name: "setQueryParam(url, key, value) / removeQueryParam(url, key)", desc: "Rewrites parameters, preserving path and fragment." },
+			{ name: "normalizeUrl(input: string, options?): string", desc: "Canonical form: sorted query, no default port/tracking params." },
+			{ name: "isValidUrl(input: string, protocols?): boolean", desc: "Absolute-URL validation." }
+		],
+		usage: `import { parseQuery, setQueryParam, normalizeUrl } from "@sopkit/url";
+
+parseQuery("?a=1&b=2&b=3"); // { a: "1", b: ["2", "3"] }
+setQueryParam("/search?q=a#top", "page", 2); // "/search?q=a&page=2#top"`
+	},
+	sopkit: {
+		name: "@sopkit/sopkit",
+		badge: "Toolkit CLI",
+		version: "1.0.3",
+		description: "Official SopKit developer toolkit and interactive CLI with offline developer tools in your terminal.",
+		npmLink: "https://www.npmjs.com/package/@sopkit/sopkit",
+		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/sopkit`,
+		installCmd: "npx @sopkit/sopkit",
+		detailedDesc: "The full SopKit terminal suite: UUIDs, timestamps, case conversion, lorem ipsum, URL inspection, hashes, slugs, passwords, colors, and validators — offline, zero tracking, instant via npx.",
+		rivals: {
+			title: "Rivals Comparison",
+			legacyName: "Individual manual shell scripts",
+			reasons: [
+				{ metric: "Dependencies", ours: "0 (Zero dependencies)", legacy: "Heavy node-modules trees" },
+				{ metric: "Workflow", ours: "Single interactive console + one-liners", legacy: "Fragmented CLI scripts" },
+				{ metric: "Install", ours: "npx, zero install", legacy: "Manual setup" }
+			]
+		},
+		api: [
+			{ name: "npx @sopkit/sopkit", desc: "Run the interactive toolkit without installing." },
+			{ name: "npm i -g @sopkit/sopkit", desc: "Install globally to add the 'sopkit' command." }
+		],
+		usage: `# Run without installing
+npx @sopkit/sopkit
+
+# Direct commands after global install
+sopkit uuid v4 3
+sopkit hash sha256 "secret"`
 	}
 };
 
@@ -549,6 +728,45 @@ export default async function PackageDetailPage({ params }: PageProps) {
 									))}
 								</div>
 							</div>
+
+							{/* CDN / Import */}
+							{slug !== "cli" && slug !== "sopkit" ? (
+								<div className="space-y-4">
+									<div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-foreground">
+										<Code2 className="h-4 w-4 text-primary" />
+										<span>CDN / Browser (no build step)</span>
+									</div>
+									<pre className="p-4 rounded-2xl border border-border/40 bg-muted/40 font-mono text-xs overflow-x-auto text-foreground leading-relaxed">
+										{`<script type="module">\n  import { /* ... */ } from "https://cdn.jsdelivr.net/npm/${pkg.name}@${pkg.version}/+esm";\n</script>`}
+									</pre>
+									<div className="flex flex-wrap gap-2.5 text-[11px] font-medium items-center text-muted-foreground">
+										<a href={`https://cdn.jsdelivr.net/npm/${pkg.name}@${pkg.version}/+esm`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-foreground transition-colors">
+											jsDelivr <ExternalLink className="h-2.5 w-2.5" />
+										</a>
+										<span className="text-border/40">•</span>
+										<a href={`https://unpkg.com/${pkg.name}@${pkg.version}/dist/index.js`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-foreground transition-colors">
+											unpkg <ExternalLink className="h-2.5 w-2.5" />
+										</a>
+										<span className="text-border/40">•</span>
+										<a href={`https://esm.sh/${pkg.name}@${pkg.version}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-foreground transition-colors">
+											esm.sh <ExternalLink className="h-2.5 w-2.5" />
+										</a>
+									</div>
+								</div>
+							) : (
+								<div className="space-y-4">
+									<div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-foreground">
+										<Terminal className="h-4 w-4 text-primary" />
+										<span>Run it</span>
+									</div>
+									<p className="text-sm text-muted-foreground leading-relaxed">
+										This is a terminal application, so CDN/browser usage does not apply.
+										Run it with <code className="font-mono text-xs">npx {pkg.name}</code> or install it globally.
+										For browser use, pick an individual library from the{" "}
+										<Link href="/packages" className="text-primary hover:underline font-semibold">packages index</Link>.
+									</p>
+								</div>
+							)}
 						</div>
 
 						{/* Right Column: Rival Comparison Box */}
