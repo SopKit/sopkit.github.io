@@ -4,53 +4,103 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { SITE_URL } from "@/constants/config";
 
-interface VisitorBadgeProps {
-  /** Path to track (e.g. "/love-calculator" or full URL). If omitted or "global", tracks root domain. */
+export type VisitorBadgeEndpoint = "combined" | "visitors" | "daily";
+export type VisitorBadgeStyle = "flat" | "flat-square" | "plastic" | "for-the-badge";
+
+export interface VisitorBadgeProps {
+  /** Path to track (e.g. "/text-to-speech" or full URL). If omitted or "global", tracks root domain. */
   path?: string;
-  /** Optional label text or tooltip descriptor */
+  /** Optional label text displayed on the left side of the badge. */
   label?: string;
+  /** Background hex color for the label side (e.g. "#1c1917"). */
+  labelColor?: string;
   /** Background hex color for the count side (default: "#263759"). */
   countColor?: string;
+  /** VisitorBadge API endpoint mode (default: "combined"). */
+  endpoint?: VisitorBadgeEndpoint;
   /** Badge visual style (default: "flat"). */
-  style?: "flat" | "plastic";
+  style?: VisitorBadgeStyle;
+  /** Image loading strategy (default: "lazy"). */
+  loading?: "lazy" | "eager";
   className?: string;
 }
 
+function normalizeColorParam(color: string): string {
+  const trimmed = color.trim();
+  if (trimmed.startsWith("%23")) return `#${trimmed.slice(3)}`;
+  return trimmed;
+}
+
+export function normalizeVisitorTargetUrl(path?: string, baseUrl: string = SITE_URL): string {
+  const root = baseUrl.replace(/\/+$/, "");
+  if (!path || path === "/" || path === "global") {
+    return `${root}/`;
+  }
+  const withoutQueryOrHash = path.split("?")[0]?.split("#")[0] ?? "";
+  if (!withoutQueryOrHash || withoutQueryOrHash === "/") {
+    return `${root}/`;
+  }
+  if (withoutQueryOrHash.startsWith("http://") || withoutQueryOrHash.startsWith("https://")) {
+    return withoutQueryOrHash.endsWith("/") ? withoutQueryOrHash : `${withoutQueryOrHash}/`;
+  }
+  const cleanPath = withoutQueryOrHash.replace(/^\/+/, "").replace(/\/+$/, "");
+  return cleanPath ? `${root}/${cleanPath}/` : `${root}/`;
+}
+
+export function buildVisitorBadgeUrls({
+  path,
+  label,
+  labelColor,
+  countColor = "#263759",
+  endpoint = "combined",
+  style = "flat",
+  baseUrl = SITE_URL,
+}: Pick<VisitorBadgeProps, "path" | "label" | "labelColor" | "countColor" | "endpoint" | "style"> & {
+  baseUrl?: string;
+}) {
+  const targetUrl = normalizeVisitorTargetUrl(path, baseUrl);
+  const params = new URLSearchParams({
+    path: targetUrl,
+    countColor: normalizeColorParam(countColor),
+    style,
+  });
+  if (label) params.set("label", label);
+  if (labelColor) params.set("labelColor", normalizeColorParam(labelColor));
+
+  return {
+    targetUrl,
+    statusUrl: `https://visitorbadge.io/status?path=${encodeURIComponent(targetUrl)}`,
+    badgeImageUrl: `https://api.visitorbadge.io/api/${endpoint}?${params.toString()}`,
+  };
+}
+
 /**
- * VisitorBadge Component — displays a live visitor hit counter from visitorbadge.io using /api/combined.
+ * VisitorBadge Component — displays a live visitor hit counter from visitorbadge.io.
  * Links to https://visitorbadge.io/status?path=...
  * If blocked by adblockers/privacy shields or offline, gracefully fails without showing broken image icons.
  */
 export function VisitorBadge({
   path,
   label = "Visitors",
-  countColor = "%23263759",
+  labelColor,
+  countColor = "#263759",
+  endpoint = "combined",
   style = "flat",
+  loading = "lazy",
   className,
 }: VisitorBadgeProps) {
-  const [hasError, setHasError] = React.useState(false);
+  const [failedUrl, setFailedUrl] = React.useState<string | null>(null);
 
-  // Normalize target URL with trailing slash
-  let targetUrl = `${SITE_URL}/`;
-  if (path && path !== "/" && path !== "global") {
-    if (path.startsWith("http://") || path.startsWith("https://")) {
-      targetUrl = path.endsWith("/") ? path : `${path}/`;
-    } else {
-      const cleanPath = path.replace(/^\/+/, "").replace(/\/+$/, "");
-      targetUrl = `${SITE_URL}/${cleanPath}/`;
-    }
-  }
+  const { targetUrl, statusUrl, badgeImageUrl } = buildVisitorBadgeUrls({
+    path,
+    label,
+    labelColor,
+    countColor,
+    endpoint,
+    style,
+  });
 
-  const encodedPath = encodeURIComponent(targetUrl);
-  // Ensure %23 is formatted properly if raw hex passed
-  const formattedCountColor = countColor.startsWith("#")
-    ? encodeURIComponent(countColor)
-    : countColor;
-
-  const statusUrl = `https://visitorbadge.io/status?path=${encodedPath}`;
-  const badgeImageUrl = `https://api.visitorbadge.io/api/combined?path=${encodedPath}&countColor=${formattedCountColor}&style=${style}`;
-
-  if (hasError) {
+  if (failedUrl === badgeImageUrl) {
     return null;
   }
 
@@ -60,7 +110,7 @@ export function VisitorBadge({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "inline-flex items-center transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded",
+        "inline-flex h-5 items-center transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded",
         className
       )}
       title={`Visitor Analytics for ${targetUrl}`}
@@ -68,10 +118,12 @@ export function VisitorBadge({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={badgeImageUrl}
-        alt="Visitors Counter"
-        loading="lazy"
+        alt={`${label} counter for ${targetUrl}`}
+        width={120}
+        height={20}
+        loading={loading}
         decoding="async"
-        onError={() => setHasError(true)}
+        onError={() => setFailedUrl(badgeImageUrl)}
         className="h-5 w-auto rounded"
       />
     </a>

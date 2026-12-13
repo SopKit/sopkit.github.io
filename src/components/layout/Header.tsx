@@ -19,6 +19,7 @@ import { HStack } from "@astryxdesign/core/Stack";
 import { Text } from "@astryxdesign/core/Text";
 import { Container } from "@/components/layout/Container";
 import { SearchButton, ThemeSwitch } from "@/components/layout/SiteActions";
+import { VisitorBadge } from "@/components/shared/VisitorBadge";
 import { SidebarExplorerTree } from "@/components/layout/SiteSidebar";
 import { HUB_CATEGORIES, PRIMARY_NAV } from "@/components/layout/site-nav";
 import { SITE_NAME, TOOL_COUNT_STRING } from "@/constants/config";
@@ -92,7 +93,16 @@ export function Header() {
 							</div>
 						}
 						endContent={
-							<HStack gap={1} vAlign="center">
+							<HStack gap={2} vAlign="center">
+								<div className="hidden min-[400px]:inline-flex h-5 items-center shrink-0">
+									<VisitorBadge
+										path="global"
+										label="Site"
+										labelColor="#1c1917"
+										countColor="#263759"
+										loading="eager"
+									/>
+								</div>
 								<div className="hidden lg:block">
 									<SearchButton label={`Search ${TOOL_COUNT_STRING} tools`} />
 								</div>
