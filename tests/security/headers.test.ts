@@ -7,6 +7,7 @@ describe("Security Headers", () => {
     expect(headers["Content-Security-Policy"]).toBeDefined();
     expect(headers["Content-Security-Policy"]).toContain("'wasm-unsafe-eval'");
     expect(headers["Content-Security-Policy"]).toContain("worker-src 'self' blob:");
+    expect(headers["Content-Security-Policy"]).toContain("media-src 'self' blob:");
   });
 
   it("includes HSTS and nosniff protections", () => {

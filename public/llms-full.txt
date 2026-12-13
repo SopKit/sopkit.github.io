@@ -1231,8 +1231,12 @@ RSS: https://sopkit.space/feed.xml
 ### Audio Tools Tools
 
 #### [Text to Speech](https://sopkit.space/text-to-speech/)
-- **Description**: Choose a voice, set the speed and pitch sliders, then hear the passage read back with play, pause and resume controls.
+- **Description**: Create WAV audio with Kokoro running locally, use system voices for instant playback, or generate an MP3 with your OpenAI API key. Choose a voice and pace.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/text-to-speech.md
+
+#### [Speech to Text](https://sopkit.space/speech-to-text/)
+- **Description**: Record or upload audio and transcribe it locally with Whisper. Choose a model, track its download, edit the transcript, and save it.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/speech-to-text.md
 
 #### [Audio Tools](https://sopkit.space/audio-tools/)
 - **Description**: Compress and convert audio files between formats.
@@ -2165,8 +2169,8 @@ RSS: https://sopkit.space/feed.xml
 #### [URL Parser](https://sopkit.space/url-parser/)
 - **Description**: Break an address into protocol, hostname, port, path, query string and fragment so you can see every part of a long link at a glance.
 
-#### [URL Shortener](https://sopkit.space/url-shortener/)
-- **Description**: Shorten long web URLs into compact, easily shareable links for social media, marketing campaigns, and messages with zero tracking.
+#### [URL Shortener Alternative — UTM Link & QR Builder](https://sopkit.space/url-shortener/)
+- **Description**: Build campaign links with UTM parameters and a QR code. SopKit does not host redirects, so links are not shortened and no clicks are tracked.
 
 #### [UTM Builder](https://sopkit.space/utm-builder/)
 - **Description**: Build a tracked campaign URL by filling the five utm_ fields: source, medium, campaign, term and content, then copy the finished link.
@@ -2357,15 +2361,15 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/open-graph-generator.md
 
 #### [SEO Toolkit](https://sopkit.space/seotoolkit/)
-- **Description**: Comprehensive all-in-one technical SEO audit and website analysis tool covering meta tags, performance headers, mobile viewports, and links.
+- **Description**: Audit a live page's title, meta description, headings, canonical, Open Graph tags and image alt text, or paste HTML to analyze it locally.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/seotoolkit.md
 
 #### [Twitter Card Generator](https://sopkit.space/twitter-card-generator/)
 - **Description**: Generate the twitter:card meta block for a page: choose summary or summary_large_image, add title, description, image URL and a site handle.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/twitter-card-generator.md
 
-#### [Website Ranking Checker](https://sopkit.space/website-ranking-checker/)
-- **Description**: Run a domain and the panel explains why live Google positions require SERP data feeds, then points to free routes for checking your own rankings.
+#### [Website Meta / SEO Inspector](https://sopkit.space/website-ranking-checker/)
+- **Description**: Inspect any public page's title, meta description, canonical, robots, Open Graph tags, headings and image alt coverage. This is a meta/SEO inspector, not a Google rank tracker.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/website-ranking-checker.md
 
 #### [XML Sitemap Generator](https://sopkit.space/sitemap-generator/)
@@ -2956,7 +2960,7 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Load a picture to get a rough synthetic-image score that considers file format, resolution, aspect ratio and file size relative to dimensions.
 
 #### [Data Breach Checker](https://sopkit.space/data-breach-checker/)
-- **Description**: Check if your email or phone number has appeared in a known data breach. Get breach details and security recommendations.
+- **Description**: Check a password against Have I Been Pwned using k-anonymity and an email address against the XposedOrNot breach database.
 
 #### [Email Deliverability Checker](https://sopkit.space/email-deliverability-checker/)
 - **Description**: Check email deliverability by analyzing SPF, DKIM, and DMARC records. Ensure your emails reach the inbox, not spam.

@@ -1,25 +1,32 @@
 {
-  "version": 1,
   "skills": {
+    "impeccable": {
+      "commit": "6a5c946804d4429fbc04662917b5f1d1cd276be9",
+      "computedHash": "0634d05b0db7b63057386f22005717c2a4757426b2e719817d6092c738cb6cd2",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
     "seo": {
+      "computedHash": "071aacf8e8997f533e9bb9ace609efd1d912a5c9f782fecc3d9a376e613d0078",
       "source": "addyosmani/web-quality-skills",
-      "sourceType": "github",
-      "computedHash": "f1fed683b76913d26fbf1aa1e008e6932f7771701fc3a79925b042236aa4681a"
+      "sourceType": "github"
     },
     "seo-audit": {
+      "computedHash": "bbed5ac800ae794d17e307961957e5fbd42117661957f583b034b92fff779004",
       "source": "coreyhaines31/marketingskills",
-      "sourceType": "github",
-      "computedHash": "1eef04180a5278a6869fab117c75fa2acf512bfda0a4b16569409b88b7bcb343"
+      "sourceType": "github"
     },
     "seo-content-writer": {
+      "computedHash": "4e0455ac4cfbff8e806cc1bf38f017fbf30c37cc00b07029ef7a5794f73c9323",
       "source": "aaron-he-zhu/seo-geo-claude-skills",
-      "sourceType": "github",
-      "computedHash": "7ec1d32d71b6e8075280f8dcbbabb2ddd94fc8d8c7840fd30cc63fcac4db79ea"
+      "sourceType": "github"
     },
     "seo-geo": {
+      "computedHash": "",
       "source": "resciencelab/opc-skills",
-      "sourceType": "github",
-      "computedHash": "56f90ba46b36563bb5461feb8462aed9283e74dfc4cdac2a98c42c4bc86a95be"
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

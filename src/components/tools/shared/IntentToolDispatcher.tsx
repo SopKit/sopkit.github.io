@@ -88,6 +88,7 @@ const FontGeneratorTool = dynamic(() => import("@/components/tools/generators/Fo
 const FormImageSizeChecker = dynamic(() => import("@/components/tools/exam/FormImageSizeChecker"), { ssr: false });
 const GuitarTunerTool = dynamic(() => import("@/components/tools/audio/GuitarTunerTool"), { ssr: false });
 const AudioEqualizerTool = dynamic(() => import("@/components/tools/audio/AudioEqualizerTool"), { ssr: false });
+const SpeechToTextTool = dynamic(() => import("@/components/tools/audio/SpeechToTextTool"), { ssr: false });
 const AudioJoinerTool = dynamic(() => import("@/components/tools/audio/AudioJoinerTool"), { ssr: false });
 const AiVideoSummarizerTool = dynamic(() => import("@/components/tools/video/AiVideoSummarizerTool"), { ssr: false });
 const HashGeneratorTool = dynamic(() => import("@/components/tools/security/HashGeneratorTool"), { ssr: false });
@@ -634,6 +635,7 @@ export const INTENT_TOOL_REGISTRY: Record<string, { component: React.ComponentTy
     "text-to-octal-converter": { component: BaseConverter, props: {"converterKind": "text-to-octal"} },
     "text-to-handwriting": { component: TextToHandwriting, props: {} },
     "text-to-speech": { component: TextToSpeechTool, props: {} },
+    "speech-to-text": { component: SpeechToTextTool, props: {} },
     "text-to-tags-converter": { component: TagsFromTextTool, props: { prefix: "" } },
     "tile-calculator": { component: ConstructionCalculator, props: {"defaultTab": "tile"} },
     "time-converter": { component: UniversalUnitConverter, props: {"preset": "time"} },

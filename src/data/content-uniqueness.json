@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-12T17:22:09.861Z",
+	"generated": "2026-12-13T09:50:14.450Z",
 	"threshold": 0.4,
 	"minWords": 120,
 	"curated": [
@@ -428,6 +428,7 @@
 		"small-caps-text",
 		"snowflake-id-decoder",
 		"social-meta-validator",
+		"speech-to-text",
 		"split-bill",
 		"sql-formatter",
 		"sqlite-playground",
@@ -1859,8 +1860,8 @@
 			"shared": 0.081
 		},
 		"text-to-speech": {
-			"words": 288,
-			"shared": 0.342
+			"words": 343,
+			"shared": 0
 		},
 		"text-to-tags-converter": {
 			"words": 634,
@@ -2252,7 +2253,7 @@
 		},
 		"ascii-art-generator": {
 			"words": 277,
-			"shared": 0.018
+			"shared": 0.022
 		},
 		"terabox-downloader": {
 			"words": 308,
@@ -3141,6 +3142,10 @@
 		"pdf-extract-odd-even": {
 			"words": 326,
 			"shared": 0.377
+		},
+		"speech-to-text": {
+			"words": 354,
+			"shared": 0.003
 		},
 		"csv-to-xlsx": {
 			"words": 276,

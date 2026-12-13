@@ -14,7 +14,8 @@ export function buildSecurityHeaders(): Record<string, string> {
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob: https:",
-    "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://pagead2.googlesyndication.com",
+    "media-src 'self' blob:",
+    "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://pagead2.googlesyndication.com https://api.openai.com https://huggingface.co https://cdn-lfs.huggingface.co https://cdn-lfs.hf.co https://*.hf.co",
     "worker-src 'self' blob:",
     "frame-src 'self' https://googleads.g.doubleclick.net",
     "object-src 'none'",
@@ -30,6 +31,6 @@ export function buildSecurityHeaders(): Record<string, string> {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "SAMEORIGIN",
     "Referrer-Policy": "strict-origin-when-cross-origin",
-    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+    "Permissions-Policy": "camera=(), microphone=(self), geolocation=(), interest-cohort=()",
   };
 }

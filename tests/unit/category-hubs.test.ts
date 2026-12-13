@@ -45,7 +45,7 @@ describe("Category hub lookup", () => {
 	it("returns every hub page's tools (no empty hub grids)", () => {
 		const expected: Record<string, number> = {
 			"ai-tools": 12,
-			audio: 30,
+			audio: 31,
 			business: 18,
 			calculators: 74,
 			data: 71,

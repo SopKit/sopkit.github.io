@@ -1,10 +1,10 @@
 {
   "metadata": {
     "version": "11.2",
-    "lastUpdated": "2026-12-12",
-    "totalTools": 991,
+    "lastUpdated": "2026-12-13",
+    "totalTools": 992,
     "totalCategories": 22,
-    "toolCount": 991
+    "toolCount": 992
   },
   "categories": {
     "generators": {
@@ -3765,11 +3765,20 @@
         {
           "id": "text-to-speech",
           "name": "Text to Speech",
-          "description": "Choose a voice, set the speed and pitch sliders, then hear the passage read back with play, pause and resume controls.",
+          "description": "Create WAV audio with Kokoro running locally, use system voices for instant playback, or generate an MP3 with your OpenAI API key. Choose a voice and pace.",
           "route": "/text-to-speech",
           "popular": true,
-          "seoDescription": "Choose from the available voices, adjust pace and pitch, then have the passage read aloud with play, pause and resume controls for revision or accessibility.",
-          "seoTitle": "Free Text to Speech Online — Natural Voice Generator"
+          "seoDescription": "Write a script, choose a Kokoro or OpenAI voice, adjust the pace, then generate and download WAV or MP3 audio. Local generation runs privately in your browser.",
+          "seoTitle": "Free Text to Speech — Voice Generator & Audio Download"
+        },
+        {
+          "id": "speech-to-text",
+          "name": "Speech to Text",
+          "description": "Record or upload audio and transcribe it locally with Whisper. Choose a model, track its download, edit the transcript, and save it.",
+          "route": "/speech-to-text",
+          "popular": false,
+          "seoDescription": "Record or upload audio to transcribe with a browser-based Whisper model. Choose English or multilingual models, edit the transcript, and save it as a text file.",
+          "seoTitle": "Free Speech to Text — Private Whisper Transcription"
         },
         {
           "id": "audio-tools",

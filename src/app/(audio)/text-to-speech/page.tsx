@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Text to Speech",
-	description: "Private Text to Speech: privately convert audio files entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Write a script, choose a Kokoro or OpenAI voice, adjust the pace, then generate and download WAV or MP3 audio. Local generation runs privately in your browser.",
 	route: "/text-to-speech",
 	category: "audio",
 });

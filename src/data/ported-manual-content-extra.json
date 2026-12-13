@@ -13120,45 +13120,86 @@
 		"seoDescription": "Extract Odd or Even Pages (/pdf-extract-odd-even): Split out odd or even pages (e.g. for duplex scans) with pdf-lib & pdf.js workers. Runs offline cleanly."
 	},
 	"text-to-speech": {
-		"whatItIs": "Text to Speech on SopKit (/text-to-speech) lets you choose a voice, set the speed and pitch sliders, then hear the passage read back with play, pause and resume controls interactively using Web Audio PCM channels.\n\n## How Text to Speech handles Float32 sample buffers\n\nBuilt around Web Audio PCM channels, Text to Speech works over Float32 sample buffers to deliver local MP3/WAV encoding strictly in browser RAM.\nInputs in Text to Speech—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Text to Speech output\n\nInside Text to Speech, adjust workspace options and preview Text to Speech output prior to saving.\nVery large binaries or deeply nested payloads in Text to Speech depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Text to Speech turns a short script into downloadable speech. Choose Kokoro for browser-local generation, enter an OpenAI API key for cloud-generated MP3, or use a system voice for a quick read-aloud preview.\n\n## Choose a voice and model\n\nKokoro runs on your device after you select and download a model. The compact WebAssembly option is about 90 MB; the WebGPU option is about 326 MB and requires browser support. The browser caches model files for later visits. Select from voice characters, adjust speaking pace, and download the finished clip as WAV.\n\n## Use an API or system voice\n\nOpenAI generation sends the script and your temporary API key directly from the browser to OpenAI; the provider may charge for usage. The current OpenAI Speech API is scheduled to retire on January 6, 2027. System voices play without a model download but cannot be exported as an audio file. Scripts stay in the page unless you choose a cloud provider.",
 		"features": [
-			"Text to Speech evaluates pasted content locally at /text-to-speech",
-			"Powered by Web Audio PCM channels for Text to Speech workflows",
-			"Configurable workspace options in Text to Speech preview pane",
-			"Local MP3/WAV encoding during Text to Speech exports"
+			"Choose from Kokoro, OpenAI, or browser system voices",
+			"Pick a compact WebAssembly or full-precision WebGPU Kokoro model",
+			"Select voice characters and adjust speaking pace",
+			"Listen to generated audio and download WAV or MP3 files"
 		],
 		"howToUse": {
 			"name": "Using Text to Speech",
 			"steps": [
 				{
-					"name": "Open Text to Speech input",
-					"text": "Paste target input into the Text to Speech editor area."
+					"name": "Write a script",
+					"text": "Enter up to 4,096 characters in the script editor or load the sample passage."
 				},
 				{
-					"name": "Configure mode settings in Text to Speech",
-					"text": "Adjust workspace options for Text to Speech until results match needs."
+					"name": "Choose a provider and voice",
+					"text": "Choose a local Kokoro model, OpenAI API, or a system voice, then select a voice character and pace."
 				},
 				{
-					"name": "Export Text to Speech result",
-					"text": "Verify the Text to Speech preview output, then download locally."
+					"name": "Generate and save audio",
+					"text": "Generate the voiceover, check the audio preview, and download the WAV or MP3 file."
 				}
 			]
 		},
 		"faqs": [
 			{
-				"question": "How private is Text to Speech at /text-to-speech?",
-				"answer": "Text to Speech runs Web Audio PCM channels purely inside local browser memory without uploading pasted content to servers."
+				"question": "Does Text to Speech send my script to a server?",
+				"answer": "Kokoro and system voice playback run in your browser. If you select OpenAI, your script and API key are sent directly to OpenAI for generation."
 			},
 			{
-				"question": "Which options does Text to Speech support?",
-				"answer": "Text to Speech handles Float32 sample buffers with interactive workspace options controls and immediate local export."
+				"question": "Can I download the audio?",
+				"answer": "Yes. Kokoro audio downloads as WAV and OpenAI audio downloads as MP3. Browser system voices are for playback only and cannot be exported."
 			},
 			{
-				"question": "Are originals altered by Text to Speech?",
-				"answer": "No. Text to Speech reads copied bytes in your tab and saves a fresh output artifact."
+				"question": "Do local voices need a model download?",
+				"answer": "Kokoro downloads the selected model on demand and caches it in your browser. System voices are available without a model download."
 			}
 		],
-		"seoDescription": "Text to Speech (/text-to-speech): Choose a voice, set the speed and pitch sliders, then hear the passage read back with play, pause and resume controls with..."
+		"seoDescription": "Write a script, select an AI voice, then generate and download WAV or MP3 speech. Choose a private local model, OpenAI API, or system voice."
+	},
+	"speech-to-text": {
+		"whatItIs": "Speech to Text records a microphone clip or imports an audio file, then turns it into editable text with a Whisper model running in your browser. Choose from English and multilingual models, see the model download progress, then transcribe without uploading audio to SopKit.\n\n## Choose a model for your audio\n\nWhisper Tiny is the smallest English option. Whisper Base and Small cover multiple languages and trade a larger download for additional model capacity. Model files are fetched from Hugging Face only after you choose to prepare one, then cached by the browser for later use.\n\n## Add audio, transcribe, and edit\n\nGrant microphone access only when you start recording, or import an MP3, WAV, M4A, OGG, WebM, FLAC, or AAC file up to 25 MB and five minutes long. The tool resamples audio for local inference and returns an editable transcript. Copy the corrected text or save it as a plain text file. The audio remains in this tab and is discarded when the page closes.",
+		"features": [
+			"Choose a Whisper model by language coverage and download size",
+			"See model download progress before recording",
+			"Record up to five minutes or import an audio file up to 25 MB",
+			"Transcribe locally, edit the result, and save a TXT file"
+		],
+		"howToUse": {
+			"name": "How to transcribe speech locally",
+			"steps": [
+				{
+					"name": "Choose and prepare a model",
+					"text": "Select an English or multilingual Whisper model and download it to the browser cache."
+				},
+				{
+					"name": "Record or choose a clip",
+					"text": "Allow microphone access to record up to five minutes, or choose an audio file up to 25 MB and five minutes long."
+				},
+				{
+					"name": "Transcribe and save",
+					"text": "Run transcription, edit the recognized words, then copy or save the text file."
+				}
+			]
+		},
+		"faqs": [
+			{
+			"question": "Does Speech to Text upload my audio?",
+			"answer": "No. Whisper runs in your browser and recorded or imported audio stays in the current tab. The model file is downloaded from Hugging Face when you choose a model."
+			},
+			{
+				"question": "Which languages can I transcribe?",
+				"answer": "Whisper Tiny is English-only. The Base and Small model choices are multilingual and recognize many languages supported by Whisper."
+			},
+			{
+				"question": "Can I edit or download the transcript?",
+				"answer": "Yes. The transcript remains editable, and you can copy it or download it as a plain text file."
+			}
+		],
+		"seoDescription": "Record or upload audio to transcribe with a browser-based Whisper model. Choose English or multilingual models, edit the transcript, and save it as a text file."
 	},
 	"crunchbase-api-key-tester": {
 		"whatItIs": "Crunchbase API Key Tester on SopKit (/api-key-tester/crunchbase) lets you safely validate your Crunchbase API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing interactively using Crunchbase API Key Tester client formulas.\n\n## How Crunchbase API Key Tester handles browser state evaluation\n\nBuilt around Crunchbase API Key Tester client formulas, Crunchbase API Key Tester works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Crunchbase API Key Tester—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Crunchbase API Key Tester output\n\nInside Crunchbase API Key Tester, adjust workspace options and preview Crunchbase API Key Tester output prior to saving.\nVery large binaries or deeply nested payloads in Crunchbase API Key Tester depend on tab memory, so verify downloaded copies first.",

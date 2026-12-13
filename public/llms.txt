@@ -412,7 +412,8 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 
 ### Audio Tools
 
-- [Text to Speech](https://sopkit.space/text-to-speech/) - Choose a voice, set the speed and pitch sliders, then hear the passage read back with play, pause and resume controls.
+- [Text to Speech](https://sopkit.space/text-to-speech/) - Create WAV audio with Kokoro running locally, use system voices for instant playback, or generate an MP3 with your OpenAI API key. Choose a voice and pace.
+- [Speech to Text](https://sopkit.space/speech-to-text/) - Record or upload audio and transcribe it locally with Whisper. Choose a model, track its download, edit the transcript, and save it.
 - [Audio Tools](https://sopkit.space/audio-tools/) - Compress and convert audio files between formats.
 - [Guitar Tuner](https://sopkit.space/guitar-tuner/) - Free online guitar tuner. Uses your microphone to tune your guitar accurately.
 - [Audio Equalizer](https://sopkit.space/audio-equalizer/) - Adjust audio frequencies with a 10-band graphic equalizer. Choose from presets like Rock, Pop, Jazz, and Vocal Boost, or customize your own profile. Free and private browser-based processing.
@@ -685,7 +686,7 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [URL Decode](https://sopkit.space/url-decode/) - Read percent-encoded links and query strings as plain text again: decoding happens live as you paste, with a one-click copy of the result.
 - [URL Encode](https://sopkit.space/url-encode/) - Escape spaces, accents, slashes and ampersands into percent-encoded form for query strings, emails and analytics tags, with instant output.
 - [URL Parser](https://sopkit.space/url-parser/) - Break an address into protocol, hostname, port, path, query string and fragment so you can see every part of a long link at a glance.
-- [URL Shortener](https://sopkit.space/url-shortener/) - Shorten long web URLs into compact, easily shareable links for social media, marketing campaigns, and messages with zero tracking.
+- [URL Shortener Alternative — UTM Link & QR Builder](https://sopkit.space/url-shortener/) - Build campaign links with UTM parameters and a QR code. SopKit does not host redirects, so links are not shortened and no clicks are tracked.
 - [UTM Builder](https://sopkit.space/utm-builder/) - Build a tracked campaign URL by filling the five utm_ fields: source, medium, campaign, term and content, then copy the finished link.
 - [Voltage Converter](https://sopkit.space/voltage-converter/) - Type a voltage in V, mV or kV and read the matching values instantly, helpful for battery packs, sensor datasheets and circuit diagrams.
 - [Volume Converter](https://sopkit.space/volume-converter/) - Convert volume between liters, gallons, cups and mL. Cooking and lab — free.
@@ -741,9 +742,9 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Keyword Density Checker](https://sopkit.space/keyword-density-checker/) - Enter a base keyword to see a sample table of related search terms, each row showing an illustrative search volume, CPC figure and difficulty label.
 - [Meta Tag Generator](https://sopkit.space/meta-tag-generator/) - Generate complete meta tag sets: title, description, OG, Twitter and robots. Copy all — free.
 - [Open Graph Generator](https://sopkit.space/open-graph-generator/) - Build OG title, description and image tags for perfect social shares. Copy code — free.
-- [SEO Toolkit](https://sopkit.space/seotoolkit/) - Comprehensive all-in-one technical SEO audit and website analysis tool covering meta tags, performance headers, mobile viewports, and links.
+- [SEO Toolkit](https://sopkit.space/seotoolkit/) - Audit a live page's title, meta description, headings, canonical, Open Graph tags and image alt text, or paste HTML to analyze it locally.
 - [Twitter Card Generator](https://sopkit.space/twitter-card-generator/) - Generate the twitter:card meta block for a page: choose summary or summary_large_image, add title, description, image URL and a site handle.
-- [Website Ranking Checker](https://sopkit.space/website-ranking-checker/) - Run a domain and the panel explains why live Google positions require SERP data feeds, then points to free routes for checking your own rankings.
+- [Website Meta / SEO Inspector](https://sopkit.space/website-ranking-checker/) - Inspect any public page's title, meta description, canonical, robots, Open Graph tags, headings and image alt coverage. This is a meta/SEO inspector, not a Google rank tracker.
 - [XML Sitemap Generator](https://sopkit.space/sitemap-generator/) - Create a sitemap from page URLs and optional metadata
 - [XML Sitemap Validator](https://sopkit.space/xml-sitemap-validator/) - Check sitemap structure, URL scope and size limits
 - [Heading Hierarchy Checker](https://sopkit.space/heading-hierarchy/) - Inspect heading levels and skipped levels in pasted HTML
@@ -921,7 +922,7 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Data Retention Policy Generator](https://sopkit.space/data-retention-policy-generator/) - Generate a data retention policy for your business. Customize by industry, data types, and jurisdiction — export in minutes.
 - [Email Header Analyzer](https://sopkit.space/email-header-analyzer/) - Analyze email headers for deliverability issues, spoofing, and routing problems. Inspect SPF, DKIM, DMARC, and IP paths.
 - [AI Image Detector](https://sopkit.space/ai-image-detector/) - Load a picture to get a rough synthetic-image score that considers file format, resolution, aspect ratio and file size relative to dimensions.
-- [Data Breach Checker](https://sopkit.space/data-breach-checker/) - Check if your email or phone number has appeared in a known data breach. Get breach details and security recommendations.
+- [Data Breach Checker](https://sopkit.space/data-breach-checker/) - Check a password against Have I Been Pwned using k-anonymity and an email address against the XposedOrNot breach database.
 - [Email Deliverability Checker](https://sopkit.space/email-deliverability-checker/) - Check email deliverability by analyzing SPF, DKIM, and DMARC records. Ensure your emails reach the inbox, not spam.
 - [Privacy Policy Auditor](https://sopkit.space/privacy-policy-auditor/) - Audit your privacy policy for GDPR, CCPA, and other regulation compliance. Get a checklist and improvement suggestions.
 - [Email Preview Generator](https://sopkit.space/email-preview-generator/) - Generate email previews across desktop, mobile, and dark mode. Test how your email looks in different clients before sending.
