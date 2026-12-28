@@ -307,7 +307,12 @@ Distributed under the **SopKit Non-Commercial License**. See [`LICENSE`](LICENSE
 
 ### ⭐ Support SopKit
 
-If SopKit saved you time or helped your project, give us a star on GitHub — it helps others discover these free, privacy-first tools!
+If you find these tools useful:
+- **Star the repo** — it helps more developers discover privacy-first tools
+- Open a simple issue (tool request, bug, UX feedback)
+- Check the [good first issues](https://github.com/SopKit/sopkit.github.io/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+
+Even small contributions make a difference.
 
 [![Stargazers repo roster for @SopKit/sopkit.github.io](https://reporoster.com/stars/SopKit/sopkit.github.io)](https://github.com/SopKit/sopkit.github.io/stargazers)
 
