@@ -662,9 +662,9 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Turn ALL CAPS or Title Case text into sentence case and keep names, acronyms, weekdays and the word I in capitals.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/sentence-case.md
 
-#### [Markdown Editor](https://sopkit.space/markdown-editor/)
+#### [Markdown Editor](https://sopkit.space/online-markdown-editor/)
 - **Description**: Write Markdown with a live preview. Export .md, HTML code or a complete web page. GitHub tables and task lists.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/markdown-editor.md
+- **Markdown Representation**: https://sopkit.space/tool-markdown/online-markdown-editor.md
 
 #### [Text Cleaner](https://sopkit.space/text-cleaner/)
 - **Description**: Remove extra spaces, empty lines, invisible characters and curly quotes from pasted text in one pass.
