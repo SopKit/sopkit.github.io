@@ -1,7 +1,6 @@
 "use client";
 
 import {
-	ArrowLeftIcon,
 	CopyIcon,
 	DownloadIcon,
 	ImageIcon,
@@ -14,10 +13,7 @@ import {
 	UserIcon,
 	WifiIcon,
 } from "lucide-react";
-import Link from "next/link";
 import { useEffect, useRef, useState, useCallback } from "react";
-import { STATIC_ROUTES } from "@/constants/routes";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -41,6 +37,7 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { SITE_URL } from "@/constants/config";
 import { loadQrCodeLibrary } from "@/lib/load-qrcode";
+import type { QRCodeErrorCorrectionLevel } from "qrcode";
 
 export default function QRCodeGeneratorTool() {
 	const [qrType, setQrType] = useState("url");
@@ -48,7 +45,7 @@ export default function QRCodeGeneratorTool() {
 	const [qrSize, setQrSize] = useState([256]);
 	const [foregroundColor, setForegroundColor] = useState("#000000");
 	const [backgroundColor, setBackgroundColor] = useState("#ffffff");
-	const [errorCorrectionLevel, setErrorCorrectionLevel] = useState("M");
+	const [errorCorrectionLevel, setErrorCorrectionLevel] = useState<QRCodeErrorCorrectionLevel>("M");
 	const [includeMargin, setIncludeMargin] = useState(true);
 	const [qrCodeSvg, setQrCodeSvg] = useState("");
 	const qrContainerRef = useRef(null);
@@ -82,13 +79,7 @@ export default function QRCodeGeneratorTool() {
 	const [locationLat, setLocationLat] = useState("");
 	const [locationLng, setLocationLng] = useState("");
 
-	// Enhanced QR Code generation function using QRCode.js library
 	const generateQRCode = useCallback(async () => {
-		const win = typeof window !== "undefined" ? (window as any) : null;
-		if (!win?.QRCode) {
-			return;
-		}
-
 		setIsGenerating(true);
 
 		let dataToEncode = "";
@@ -125,10 +116,10 @@ export default function QRCodeGeneratorTool() {
 				qrContainerRef.current.innerHTML = "";
 			}
 
-			// Generate QR code using QRCode.js
+			const QRCode = await loadQrCodeLibrary();
 			const canvas = canvasRef.current;
 			if (canvas) {
-				await win.QRCode.toCanvas(canvas, dataToEncode, {
+				await QRCode.toCanvas(canvas, dataToEncode, {
 					width: qrSize[0],
 					margin: includeMargin ? 2 : 0,
 					color: {
@@ -140,7 +131,7 @@ export default function QRCodeGeneratorTool() {
 			}
 
 			// Generate SVG version
-			const svgString = await win.QRCode.toString(dataToEncode, {
+			const svgString = await QRCode.toString(dataToEncode, {
 				type: "svg",
 				width: qrSize[0],
 				margin: includeMargin ? 2 : 0,
@@ -159,7 +150,7 @@ export default function QRCodeGeneratorTool() {
 		}
 	}, [qrType, qrData, qrSize, foregroundColor, backgroundColor, errorCorrectionLevel, includeMargin, wifiSSID, wifiPassword, wifiSecurity, wifiHidden, contactName, contactPhone, contactEmail, contactOrg, contactUrl, emailTo, emailSubject, emailBody, smsNumber, smsMessage, locationLat, locationLng]);
 
-	// Load once and reuse across QR tools; includes CDN fallbacks.
+	// Load once and reuse across QR tools.
 	useEffect(() => {
 		void loadQrCodeLibrary()
 			.then(() => setQrCodeLibLoaded(true))
@@ -584,7 +575,7 @@ export default function QRCodeGeneratorTool() {
 										<Label className="text-sm">Error Correction</Label>
 										<Select
 											value={errorCorrectionLevel}
-											onValueChange={setErrorCorrectionLevel}
+											onValueChange={(value) => setErrorCorrectionLevel(value as QRCodeErrorCorrectionLevel)}
 										>
 											<SelectTrigger>
 												<SelectValue />

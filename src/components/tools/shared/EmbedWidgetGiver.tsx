@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { Code, Copy, Check, Palette, Moon, Sun, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ToolModeTabs } from "./design-system";
@@ -17,7 +17,6 @@ export function EmbedWidgetGiver({ toolId, toolName }: EmbedWidgetGiverProps) {
 	const [theme, setTheme] = useState("dark");
 	const [accent, setAccent] = useState("blue");
 	const [height, setHeight] = useState("550");
-	const codeRef = useRef<HTMLElement>(null);
 
 	const embedUrl = `${SITE_URL}/embed-tool/?id=${toolId}&theme=${theme}&accent=${accent}`;
 	const embedCode = `<iframe src="${embedUrl}" width="100%" height="${height}" style="border:0; border-radius:12px; overflow:hidden;" title="Free Local ${toolName} by SopKit"></iframe>`;
@@ -27,43 +26,6 @@ export function EmbedWidgetGiver({ toolId, toolName }: EmbedWidgetGiverProps) {
 		setCopied(true);
 		setTimeout(() => setCopied(false), 2000);
 	};
-
-	useEffect(() => {
-		if (!isOpen) return;
-
-		// Load Prism CSS
-		if (!document.getElementById("prism-css")) {
-			const link = document.createElement("link");
-			link.id = "prism-css";
-			link.rel = "stylesheet";
-			link.href = "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css";
-			document.head.appendChild(link);
-		}
-
-		// Load Prism Core + Markup component
-		if (!document.getElementById("prism-js")) {
-			const script = document.createElement("script");
-			script.id = "prism-js";
-			script.src = "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js";
-			script.onload = () => {
-				const markupScript = document.createElement("script");
-				markupScript.src = "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js";
-				markupScript.onload = () => {
-					if ((window as any).Prism && codeRef.current) {
-						(window as any).Prism.highlightElement(codeRef.current);
-					}
-				};
-				document.head.appendChild(markupScript);
-			};
-			document.head.appendChild(script);
-		} else {
-			setTimeout(() => {
-				if ((window as any).Prism && codeRef.current) {
-					(window as any).Prism.highlightElement(codeRef.current);
-				}
-			}, 50);
-		}
-	}, [isOpen, theme, accent, height]);
 
 	return (
 		<section className="max-w-2xl mx-auto p-6 border border-border/40 bg-card/20 rounded-2xl space-y-4">
@@ -168,7 +130,7 @@ export function EmbedWidgetGiver({ toolId, toolName }: EmbedWidgetGiverProps) {
 					{/* Code output and copy box */}
 					<div className="relative group/embed">
 						<pre className="w-full p-4 bg-zinc-950 text-zinc-100 rounded-xl overflow-x-auto text-[11px] font-mono leading-relaxed border border-zinc-800 focus:outline-none max-h-36">
-							<code ref={codeRef} className="language-html">
+							<code>
 								{embedCode}
 							</code>
 						</pre>

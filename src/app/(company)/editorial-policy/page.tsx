@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE_CONFIG, SITE_URL } from "@/constants/config";
+import { SITE_CONFIG } from "@/constants/config";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { pageHref } from "@/seo/canonical";
 import { constructPageMetadata } from "@/seo/metadata";

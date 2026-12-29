@@ -12,10 +12,9 @@ import {
 } from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { Printer, RotateCcw, AlertTriangle, ShieldCheck, ChevronLeft, ChevronRight, IndianRupee, FileText } from "lucide-react";
+import { Printer, RotateCcw, AlertTriangle, ShieldCheck, ChevronLeft, ChevronRight } from "lucide-react";
 
 type CurrencyCode = "INR" | "USD" | "EUR" | "GBP" | "CAD" | "AUD" | "AED";
 type Frequency = "monthly" | "quarterly" | "half_yearly" | "annual";

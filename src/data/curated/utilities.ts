@@ -185,7 +185,7 @@ Dates are compared with the browser's own date functions. Nothing is uploaded or
 	},
 
 	"qr-code-generator": {
-		whatItIs: `This generator turns a link or a short piece of text into a static QR code, previews it as you type, and saves it as a PNG or an SVG. It uses the open-source qrcode JavaScript library (version 1.5.3), which picks the smallest QR version that fits your content at the library's default medium error-correction level (M, able to recover roughly 15% of damaged modules).
+		whatItIs: `This generator turns a link or a short piece of text into a static QR code, previews it as you type, and saves it as a PNG or an SVG. It uses the open-source qrcode JavaScript library, which picks the smallest QR version that fits your content at the library's default medium error-correction level (M, able to recover roughly 15% of damaged modules).
 
 ## What goes into the code
 
@@ -213,7 +213,7 @@ Each extra character makes the grid denser. A 25-character URL produces a small,
 
 ## Privacy and network use
 
-The QR pattern is drawn in your browser. When the page opens it downloads the qrcode library script from a public CDN (unpkg, with jsDelivr and cdnjs as fallbacks); the text you encode is not sent anywhere.`,
+The QR pattern is drawn in your browser. The qrcode library ships with SopKit, so the page contacts no third-party server to make a code, and the text you encode is not sent anywhere.`,
 		features: [
 			"Live preview that redraws as you type, change colours or resize",
 			"PNG download of the on-screen canvas and SVG download for print",

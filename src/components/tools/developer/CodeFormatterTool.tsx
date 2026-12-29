@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import {
   Download,
-  Code as CodeIcon,
   Loader2,
   Check,
   Copy,

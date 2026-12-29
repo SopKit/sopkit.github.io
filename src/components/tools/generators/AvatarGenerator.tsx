@@ -98,7 +98,7 @@ export default function AvatarGenerator() {
           <canvas ref={canvasRef} width={gridSize * cellSize} height={gridSize * cellSize} className="rounded-xl border shadow-sm" style={{ imageRendering: "pixelated" }} />
           <div className="flex gap-2 flex-wrap justify-center">
             {PALETTES.map((p, i) => (
-              <button key={i} onClick={() => setPaletteIdx(i)} className="w-8 h-8 rounded-full border-2 overflow-hidden" style={{ borderColor: paletteIdx === i ? "#000" : "transparent" }}>
+              <button key={i} type="button" aria-label={`Colour palette ${i + 1}`} aria-pressed={paletteIdx === i} onClick={() => setPaletteIdx(i)} className={`w-8 h-8 rounded-full border-2 overflow-hidden ${paletteIdx === i ? "border-foreground" : "border-transparent"}`}>
                 <div className="w-full h-full" style={{ background: `linear-gradient(135deg, ${p.bg} 50%, ${p.fg} 50%)` }} />
               </button>
             ))}

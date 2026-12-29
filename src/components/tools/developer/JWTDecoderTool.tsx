@@ -1,22 +1,16 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import {
   Key,
   Copy,
   Check,
   Trash2,
-  Sparkles,
-  Clock,
   AlertCircle,
   ShieldAlert,
   ShieldCheck,
-  Layers,
-  Code2,
-  FileJson,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { decode } from "@sopkit/jwt";

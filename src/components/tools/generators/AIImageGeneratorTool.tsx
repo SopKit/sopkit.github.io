@@ -10,7 +10,6 @@ import {
 	InfoIcon,
 	Palette,
 	RefreshCwIcon,
-	Settings,
 	Sparkles,
 	Star,
 	TrashIcon,

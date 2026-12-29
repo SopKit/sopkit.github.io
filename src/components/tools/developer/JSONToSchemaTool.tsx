@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import {
   Download,
-  FileJson,
   Check,
   Copy,
   Trash2,

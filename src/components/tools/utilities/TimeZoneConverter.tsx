@@ -326,7 +326,8 @@ export default function TimeZoneConverter() {
 									.join(", ")} ${computed.source.abbreviation}.`
 							: "No hour falls inside 09:00–18:00 for every zone on this date."}
 					</p>
-					<div className="overflow-x-auto">
+					{/* relative keeps the absolutely positioned sr-only text inside this scroller */}
+					<div className="relative overflow-x-auto">
 						<table className="text-xs tabular-nums border-separate border-spacing-0.5">
 							<caption className="sr-only">Local time in each zone for every hour of the selected date</caption>
 							<thead>

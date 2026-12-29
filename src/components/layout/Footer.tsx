@@ -13,6 +13,7 @@ import { Container } from "@/components/layout/Container";
 import { PrivacyChoicesLink } from "@/components/layout/SiteActions";
 import { COMPANY_LINKS, HUB_CATEGORIES, RESOURCE_LINKS, type NavLink } from "@/components/layout/site-nav";
 import { VisitorBadge } from "@/components/shared/VisitorBadge";
+import { useAnalyticsConsent } from "@/features/analytics/use-analytics-consent";
 import { SITE_CONFIG, SITE_URL } from "@/constants/config";
 import { STATIC_ROUTES } from "@/constants/routes";
 import { pageHref } from "@/seo/canonical";
@@ -46,6 +47,7 @@ const CATEGORY_LINKS: NavLink[] = HUB_CATEGORIES.slice(0, 8).map((c) => ({ label
 
 export function Footer() {
 	const pathname = usePathname();
+	const analyticsAllowed = useAnalyticsConsent();
 	if (pathname?.startsWith("/embed") || pathname?.startsWith("/renderers")) {
 		return null;
 	}
@@ -118,21 +120,27 @@ export function Footer() {
 									<span>Live Page &amp; Site Traffic</span>
 								</div>
 								<p className="text-xs text-muted-foreground truncate">
-									Monitoring <code className="font-mono text-foreground/90">{currentRoute}</code> via VisitorBadge
+									{analyticsAllowed ? (
+										<>Monitoring <code className="font-mono text-foreground/90">{currentRoute}</code> via VisitorBadge</>
+									) : (
+										"Visitor counts load only if you allow analytics."
+									)}
 								</p>
 							</div>
 							<div className="flex flex-wrap items-center gap-2.5">
-								<div className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-background/80 px-2.5 py-1.5">
-									<span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-										This page
-									</span>
-									<VisitorBadge
-										path={currentRoute}
-										label="Page"
-										labelColor="#1c1917"
-										countColor="#2563eb"
-									/>
-								</div>
+								{analyticsAllowed && (
+									<div className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-background/80 px-2.5 py-1.5">
+										<span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+											This page
+										</span>
+										<VisitorBadge
+											path={currentRoute}
+											label="Page"
+											labelColor="#1c1917"
+											countColor="#2563eb"
+										/>
+									</div>
+								)}
 								<a
 									href={fullSiteStatusUrl}
 									target="_blank"

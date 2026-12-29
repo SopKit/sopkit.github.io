@@ -17,7 +17,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { Printer, Plus, Trash2, ShieldCheck, RotateCcw, Upload, Download, FileText, Check } from "lucide-react";
+import { Printer, Plus, Trash2, ShieldCheck, RotateCcw, Upload, Download } from "lucide-react";
 
 interface InvoiceItem {
 	id: number;

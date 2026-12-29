@@ -8997,7 +8997,7 @@ The tool automatically accepts numbers separated by spaces, commas, or line brea
       },
       {
         "question": "Is my GIF assembled on a server when I generate it?",
-        "answer": "No — frames are compiled in the page with the gifshot library, which the page loads once from the cdnjs CDN; your images themselves stay on your device."
+        "answer": "No — frames are encoded in the page by an encoder that ships with SopKit, and your images stay on your device."
       }
     ],
     "seoDescription": "Private GIF: privately generate images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure."
@@ -15659,7 +15659,7 @@ The hex string "48 65 6C 6C 6F" decodes directly to "Hello". This tool accepts h
     "whatItIs": "MD5 Generator is a creative online tool that helps you generate web data instantly. Unlike SaaS platforms that require accounts, subscriptions, or data collection, this generator processes everything on your device. It is designed for content creators, marketers, students, and professionals who need quick, high-quality web data without compromising their privacy or spending money on premium tools.\n\n## Why Choose MD5 Generator?\n\nFree md5 generator tool to process your data instantly with privacy-friendly browser-based workflows.. What sets SopKit apart is our commitment to privacy-focused, browser-based processing (most tools process on-device). SopKit does none of this. Your web data remain on your device from start to finish. No server uploads. No AI training. No data collection.\n\n## Who Is It For?\n\nMD5 Generator is built for privacy-conscious users who need reliable results without compromising their data. Whether you are a professional working with confidential documents, a student preparing academic submissions, or a casual user who simply values their privacy, this tool delivers the functionality you need without tracking, ads, data harvesting, or AI model training. It is also ideal for developers who need to process sensitive data without exposing it to third-party infrastructure.",
     "features": [
       "MD5 digest is generated for any pasted text or loaded sample instantly",
-      "Five generators run together: MD5, SHA-1, SHA-256, SHA-512 and SHA-3",
+      "Five generators run together: MD5, SHA-1, SHA-256, SHA-512 and SHA3-512",
       "File tab reads text files up to 10MB as the hashing input",
       "Per-algorithm copy buttons grab individual digests from the results",
       "Hash comparison card checks whether two hex strings match exactly",
@@ -15693,7 +15693,7 @@ The hex string "48 65 6C 6C 6F" decodes directly to "Hello". This tool accepts h
     "faqs": [
       {
         "question": "Which hash algorithms does the generator compute?",
-        "answer": "Five at once: MD5, SHA-1, SHA-256, SHA-512 and SHA-3, each shown as a lowercase hexadecimal digest with its own copy button."
+        "answer": "Five at once: MD5, SHA-1, SHA-256, SHA-512 and SHA3-512, each shown as a lowercase hexadecimal digest with its own copy button."
       },
       {
         "question": "Can I hash a file instead of typed text?",
@@ -15711,11 +15711,11 @@ The hex string "48 65 6C 6C 6F" decodes directly to "Hello". This tool accepts h
     "seoDescription": "Private MD5: privately generate web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure."
   },
   "sha256-hash-generator": {
-    "whatItIs": "Free SHA-256 Hash Generator is a high-performance cryptographic digest tool that computes SHA-256, SHA-512, SHA-1, and MD5 hashes instantly in your browser using the native Web Cryptography API.\n\n## Why Choose SopKit SHA-256 Generator?\n\nUnlike online hash generators that transmit your sensitive passwords, API tokens, and secret files across the network to third-party servers, SopKit computes every cryptographic digest completely inside your browser's local sandbox. No strings or file contents are ever uploaded, recorded, or logged anywhere.\n\n## Key Features & Capabilities\n\nCompute 256-bit hexadecimal digests for strings and binary files with sub-millisecond execution. Supports uppercase and lowercase formatting, HMAC signing with custom secret keys, and instantaneous comparison against known checksums to detect data corruption or tampering.",
+    "whatItIs": "Free SHA-256 Hash Generator is a high-performance cryptographic digest tool that computes SHA-256, SHA-512, SHA-1, and MD5 hashes instantly in your browser using the native Web Cryptography API.\n\n## Why Choose SopKit SHA-256 Generator?\n\nUnlike online hash generators that transmit your sensitive passwords, API tokens, and secret files across the network to third-party servers, SopKit computes every cryptographic digest completely inside your browser's local sandbox. No strings or file contents are ever uploaded, recorded, or logged anywhere.\n\n## Key Features & Capabilities\n\nCompute 256-bit hexadecimal digests for strings and binary files with sub-millisecond execution. Compare the result with a known checksum to detect data corruption or tampering.",
     "features": [
       "SHA-256 digests are produced for text typed or pasted into the editor",
-      "MD5, SHA-1, SHA-512 and SHA-3 are computed alongside for comparison",
-      "Drag-and-drop or browse a text file up to 10MB to hash its contents",
+      "MD5, SHA-1, SHA-512 and SHA3-512 are computed alongside for comparison",
+      "Drag and drop or browse any file to hash its exact bytes",
       "Each algorithm row carries its own copy button and bit-length note",
       "Hash Comparison section verifies two checksums against each other",
       "Hashes.txt download collects all five digests in one file"
@@ -15728,12 +15728,12 @@ The hex string "48 65 6C 6C 6F" decodes directly to "Hello". This tool accepts h
           "text": "Type or paste your text into the input field, or upload a local file to calculate its cryptographic hash."
         },
         {
-          "name": "Select Hash Algorithm",
-          "text": "Choose SHA-256 (default), SHA-512, SHA-1, or MD5 depending on your verification requirements."
+          "name": "Read the Digest You Need",
+          "text": "SHA-256, SHA-512, SHA-1, SHA3-512 and MD5 are all calculated at once, so read the row you need."
         },
         {
-          "name": "Optional HMAC Secret",
-          "text": "If you are calculating an API signature, toggle HMAC mode and provide your secret key."
+          "name": "Check a Download",
+          "text": "To check a download, paste its published checksum and your result into Hash Comparison. For HMAC signatures, use the separate Hash Generator tool."
         },
         {
           "name": "Copy or Compare Digest",
@@ -15760,10 +15760,10 @@ The hex string "48 65 6C 6C 6F" decodes directly to "Hello". This tool accepts h
       },
       {
         "question": "Where does SHA-256 hashing of my file happen?",
-        "answer": "The file is read and digested inside your browser, and no content is uploaded; the only network request involved is the download of the CryptoJS library script."
+        "answer": "The file is read and digested inside your browser, and no content is uploaded. The hashing code ships with SopKit, so no third-party script is involved."
       }
     ],
-    "seoDescription": "Free SHA-256 hash generator online. Calculate secure 256-bit SHA-256, SHA-512, MD5, and HMAC digests instantly in your browser with browser-based privacy."
+    "seoDescription": "Free SHA-256 hash generator online. Hash text or any file with SHA-256, SHA-512, SHA-1, SHA3-512 and MD5 at once, right in your browser."
   },
   "melissa-api-key-tester": {
     "whatItIs": "Melissa API Key Tester is a quality assurance tool that checks, validates, and tests your code and data for correctness and compliance. It operates as a fully client-side sandbox — your code and data never leaves your browser. This makes it suitable for validating sensitive data, proprietary code, or confidential documents without exposing them to third-party servers.\n\n## Why Choose Melissa API Key Tester?\n\nTest your Melissa API key with the address verification endpoint.. What sets SopKit apart is our commitment to privacy-focused, browser-based processing (most tools process on-device). SopKit does none of this. Your code and data remain on your device from start to finish. No server uploads. No AI training. No data collection.\n\n## Who Is It For?\n\nMelissa API Key Tester is built for privacy-conscious users who need reliable results without compromising their data. Whether you are a professional working with confidential documents, a student preparing academic submissions, or a casual user who simply values their privacy, this tool delivers the functionality you need without tracking, ads, data harvesting, or AI model training. It is also ideal for developers who need to process sensitive data without exposing it to third-party infrastructure.",
@@ -20526,7 +20526,7 @@ The tool accepts numbers delimited by spaces, commas, tabs, or line breaks, upda
       },
       {
         "question": "Does the QR image I upload get sent to a server?",
-        "answer": "The image is read and decoded in your browser; only the jsQR scanner library is fetched from a CDN, and the scan history is held in your local storage."
+        "answer": "The image is read and decoded in your browser by the jsQR scanner, which ships with SopKit. The scan history is held in your local storage."
       }
     ],
     "seoDescription": "Private QR Code Decoder: privately process web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure."

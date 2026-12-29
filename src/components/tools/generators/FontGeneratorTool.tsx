@@ -9,7 +9,6 @@ import {
   ToolPanel,
   ToolSectionTitle,
   ToolField,
-  DS,
 } from "@/components/tools/shared/design-system";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -20,11 +19,7 @@ import {
   Type,
   Copy,
   Check,
-  Sparkles,
-  Instagram,
-  Twitter,
   Search,
-  SlidersHorizontal,
 } from "lucide-react";
 
 interface FontStyle {

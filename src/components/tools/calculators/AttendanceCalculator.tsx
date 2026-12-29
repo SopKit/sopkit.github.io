@@ -6,12 +6,10 @@ import {
 	Check,
 	AlertCircle,
 	HelpCircle,
-	RefreshCw,
 	Copy,
 	Plus,
 	Trash2,
 	TrendingUp,
-	TrendingDown,
 	GraduationCap,
 	BookOpen,
 } from "lucide-react";

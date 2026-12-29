@@ -15,7 +15,6 @@ import {
     seoOpportunities,
     type SeoOpportunity,
 } from "@/data/seo-opportunities";
-import { SITE_URL } from "@/constants/config";
 
 // This route serves exactly two kinds of page:
 //   1. Standalone SEO opportunity pages from src/data/seo-opportunities.ts

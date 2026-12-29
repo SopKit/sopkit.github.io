@@ -2,10 +2,9 @@
 
 import * as React from "react";
 import {
-  Layers, Plus, Trash2, ArrowRight, Share2, Download, Copy,
-  Check, Play, Activity, Server, Database, Globe, Cpu, Radio, Shield, HardDrive
+  Layers, Plus, Trash2, Copy,
+  Check, Play, Activity, Server, Database, Globe, Cpu, Radio, Shield
 } from "lucide-react";
-import { PillButton } from "@/components/ui/pill-button";
 
 export interface ArchNode {
   id: string;

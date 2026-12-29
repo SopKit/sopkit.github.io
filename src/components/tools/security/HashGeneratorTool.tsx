@@ -8,10 +8,10 @@ import {
 	HashIcon,
 	RefreshCwIcon,
 	ShieldIcon,
-	UploadIcon,
 } from "lucide-react";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { ToolDropzone } from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -27,9 +27,9 @@ import { Textarea } from "@/components/ui/textarea";
 
 export default function HashGeneratorTool() {
 	const [inputText, setInputText] = useState("");
-	const [hashes, setHashes] = useState({});
+	const [hashes, setHashes] = useState<Record<string, string>>({});
 	const [copied, setCopied] = useState("");
-	const [file, setFile] = useState(null);
+	const [file, setFile] = useState<File | null>(null);
 	const [isHashing, setIsHashing] = useState(false);
 
 	const hashAlgorithms = [
@@ -46,7 +46,7 @@ export default function HashGeneratorTool() {
 			name: "SHA-512",
 			description: "512-bit hash, high security applications",
 		},
-		{ name: "SHA-3", description: "Latest SHA standard, quantum-resistant" },
+		{ name: "SHA3-512", description: "512-bit hash from the SHA-3 standard (FIPS 202)" },
 	];
 
 	const sampleTexts = [
@@ -57,86 +57,37 @@ export default function HashGeneratorTool() {
 		"This is a sample text for hashing demonstration.",
 	];
 
-	const loadCryptoJS = useCallback(() => {
-		return new Promise<void>((resolve, reject) => {
-			if (typeof document === "undefined") return resolve();
-			const script = document.createElement("script");
-			script.src =
-				"https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js";
-			script.onload = () => resolve();
-			script.onerror = reject;
-			document.head.appendChild(script);
-		});
-	}, []);
-
-	const generateHashes = useCallback(async (text: string) => {
-		if (typeof window === "undefined") return;
-		setIsHashing(true);
-		const encoder = new TextEncoder();
-		const data = encoder.encode(text);
-		const win = typeof window !== "undefined" ? (window as any) : null;
-
-		try {
-			const results: Record<string, string> = {};
-
-			// MD5 (using crypto-js CDN)
-			if (win?.CryptoJS) {
-				results.MD5 = win.CryptoJS.MD5(text).toString();
-				results["SHA-1"] = win.CryptoJS.SHA1(text).toString();
-				results["SHA-256"] = win.CryptoJS.SHA256(text).toString();
-				results["SHA-512"] = win.CryptoJS.SHA512(text).toString();
-				results["SHA-3"] = win.CryptoJS.SHA3(text).toString();
-			} else {
-				// Fallback to Web Crypto API for supported algorithms
-				if (typeof crypto !== "undefined" && crypto.subtle) {
-					try {
-						const sha256Buffer = await crypto.subtle.digest("SHA-256", data);
-						results["SHA-256"] = Array.from(new Uint8Array(sha256Buffer))
-							.map((b) => b.toString(16).padStart(2, "0"))
-							.join("");
-
-						const sha1Buffer = await crypto.subtle.digest("SHA-1", data);
-						results["SHA-1"] = Array.from(new Uint8Array(sha1Buffer))
-							.map((b) => b.toString(16).padStart(2, "0"))
-							.join("");
-
-						const sha512Buffer = await crypto.subtle.digest("SHA-512", data);
-						results["SHA-512"] = Array.from(new Uint8Array(sha512Buffer))
-							.map((b) => b.toString(16).padStart(2, "0"))
-							.join("");
-					} catch (error) {
-						console.error("Error generating hashes:", error);
-					}
-				}
-
-				// Load crypto-js if not available
-				if (!win?.CryptoJS) {
-					await loadCryptoJS();
-					if (win?.CryptoJS) {
-						results.MD5 = win.CryptoJS.MD5(text).toString();
-						results["SHA-1"] = win.CryptoJS.SHA1(text).toString();
-						results["SHA-256"] = win.CryptoJS.SHA256(text).toString();
-						results["SHA-512"] = win.CryptoJS.SHA512(text).toString();
-						results["SHA-3"] = win.CryptoJS.SHA3(text).toString();
-					}
-				}
-			}
-
-			setHashes(results);
-		} catch (error) {
-			console.error("Error generating hashes:", error);
-		} finally {
-			setIsHashing(false);
-		}
-	}, [loadCryptoJS]);
-
+	// A chosen file is hashed from its raw bytes; typed text from its UTF-8 bytes.
 	useEffect(() => {
-		if (inputText) {
-			generateHashes(inputText);
-		} else {
-			setHashes({});
-		}
-	}, [inputText, generateHashes]);
+		if (!file && !inputText) return;
+		let cancelled = false;
+		const run = async () => {
+			setIsHashing(true);
+			try {
+				const bytes = file
+					? new Uint8Array(await file.arrayBuffer())
+					: new TextEncoder().encode(inputText);
+				const { hashBytes } = await import("@/lib/text-hashes");
+				const results = await hashBytes(bytes);
+				if (!cancelled) setHashes(results);
+			} catch (error) {
+				console.error("Error generating hashes:", error);
+				if (!cancelled) toast.error("Could not hash this input.");
+			} finally {
+				if (!cancelled) setIsHashing(false);
+			}
+		};
+		void run();
+		return () => {
+			cancelled = true;
+		};
+	}, [file, inputText]);
+
+	const updateText = (value: string) => {
+		setFile(null);
+		setInputText(value);
+		if (!value) setHashes({});
+	};
 
 	const copyToClipboard = (text, algorithm) => {
 		navigator.clipboard.writeText(text);
@@ -144,23 +95,14 @@ export default function HashGeneratorTool() {
 		setTimeout(() => setCopied(""), 2000);
 	};
 
-	const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-		const uploadedFile = event.target.files?.[0];
-		if (uploadedFile) {
-			setFile(uploadedFile);
-			const reader = new FileReader();
-			reader.onload = (e) => {
-				const content = e.target?.result;
-				if (typeof content === "string") {
-					setInputText(content);
-				}
-			};
-			reader.readAsText(uploadedFile);
-		}
+	const handleFiles = ([chosen]: File[]) => {
+		if (!chosen) return;
+		setInputText("");
+		setFile(chosen);
 	};
 
 	const loadSampleText = (sample) => {
-		setInputText(sample);
+		updateText(sample);
 	};
 
 	const clearAll = () => {
@@ -184,7 +126,7 @@ export default function HashGeneratorTool() {
 	};
 
 	const compareHashes = (hash1, hash2) => {
-		return hash1.toLowerCase() === hash2.toLowerCase();
+		return hash1.trim().toLowerCase() === hash2.trim().toLowerCase();
 	};
 
 	return (
@@ -213,7 +155,7 @@ export default function HashGeneratorTool() {
 								<TabsContent value="text" className="space-y-4">
 									<Textarea
 										value={inputText}
-										onChange={(e) => setInputText(e.target.value)}
+										onChange={(e) => updateText(e.target.value)}
 										placeholder="Enter your text here to generate hashes..."
 										className="min-h-[150px] font-mono"
 									/>
@@ -230,25 +172,12 @@ export default function HashGeneratorTool() {
 								</TabsContent>
 
 								<TabsContent value="file" className="space-y-4">
-									<div className="border-2 border-dashed border-border ">
-										<UploadIcon className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
-										<Label htmlFor="file-upload" className="cursor-pointer">
-											<span className="text-primary font-medium">
-												Click to upload
-											</span>{" "}
-											or drag and drop
-										</Label>
-										<Input
-											id="file-upload"
-											type="file"
-											onChange={handleFileUpload}
-											className="hidden"
-											accept=".txt,.json,.xml,.csv,.log"
-										/>
-										<p className="text-xs text-muted-foreground mt-1">
-											Supports text files up to 10MB
-										</p>
-									</div>
+									<ToolDropzone
+										title="Click or drag a file here"
+										subtitle="Any file type. It is hashed in your browser."
+										onFiles={handleFiles}
+										enablePaste={false}
+									/>
 
 									{file && (
 										<div className="flex items-center gap-2 p-3 bg-muted ">
@@ -310,7 +239,7 @@ export default function HashGeneratorTool() {
 													)}
 												</Button>
 											</div>
-											<div className="font-mono text-sm bg-muted p-3 ">
+											<div className="font-mono text-sm bg-muted p-3 break-all">
 												{hash}
 											</div>
 										</div>
@@ -368,7 +297,8 @@ export default function HashGeneratorTool() {
 									const hash2 = (document.getElementById("hash2") as HTMLInputElement)?.value;
 									if (hash1 && hash2) {
 										const match = compareHashes(hash1, hash2);
-										toast.success(match ? "Hashes match!" : "Hashes do not match.");
+										if (match) toast.success("Hashes match.");
+										else toast.error("Hashes do not match.");
 									}
 								}}
 								className="w-full"

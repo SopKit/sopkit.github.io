@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useCallback } from "react";
+import React, { useState, useCallback } from "react";
 import {
 	ToolShell,
 	ToolGrid,
@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { Sparkles, Copy, Download, RefreshCw, Palette, Type, Compass, Check, Layers } from "lucide-react";
+import { Sparkles, Copy, Download, Palette, Type, Check } from "lucide-react";
 
 type Industry = "tech" | "coffee" | "fitness" | "luxury" | "finance" | "eco" | "gaming" | "creative";
 type Personality = "minimalist" | "luxury" | "playful" | "bold" | "vintage" | "cyber";

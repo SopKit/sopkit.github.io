@@ -208,6 +208,8 @@ async function submitIndexNowBatch(urlList, batchNumber, totalBatches) {
 		{ name: "Yandex (IndexNow)", url: "https://yandex.com/indexnow" },
 		{ name: "Naver (IndexNow)", url: "https://searchadvisor.naver.com/indexnow" },
 		{ name: "Seznam.cz (IndexNow)", url: "https://search.seznam.cz/indexnow" },
+		{ name: "Yep (IndexNow)", url: "https://indexnow.yep.com/indexnow" },
+		{ name: "Amazonbot (IndexNow)", url: "https://indexnow.amazonbot.amazon/indexnow" },
 	];
 
 	for (const ep of endpoints) {
@@ -266,6 +268,7 @@ async function submitBingWebmasterApi(allUrls) {
 	if (res.ok) {
 		console.log(`  ✓ Successfully submitted ${urlsToSubmit.length} priority URLs to Bing Webmaster API.`);
 	} else {
+		console.log(`  ⚠️  Bing Webmaster API rejected the batch: ${res.status || res.error}`);
 	}
 
 	// 3. Query Crawl Stats for visibility
@@ -284,7 +287,7 @@ async function main() {
 	console.log(`🌐 SopKit Global Search Indexing Engine`);
 	console.log(`   Target Site: ${SITE_URL}`);
 	console.log(`   IndexNow Key: ${INDEXNOW_KEY.slice(0, 8)}...`);
-	console.log(`   Bing API Key: ${BING_API_KEY ? BING_API_KEY.slice(0, 8) + "..." : "Not set"}`);
+	console.log(`   Bing API Key: ${BING_API_KEY ? "set" : "Not set"}`);
 	console.log("=======================================================");
 
 	let urls = loadUrlsFromSitemap();

@@ -68,6 +68,8 @@ export default function BreadcrumbsEnhanced({
 
 		pathSegments.forEach((segment, index) => {
 			currentPath += `/${segment}`;
+			// "/blog/page/" is only a URL prefix. It has no page of its own to link to.
+			if (segment === "page") return;
 
 			// Beautify segment names
 			const name = segment

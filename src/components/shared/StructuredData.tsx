@@ -1,5 +1,5 @@
 import { getAllCategories, type Tool } from "@/lib/tools";
-import { CATEGORY_COUNT, LAST_UPDATED, SITE_URL } from "@/constants/config";
+import { LAST_UPDATED, SITE_URL } from "@/constants/config";
 import toolLastmod from "@/data/tool-lastmod.json";
 import { buildCanonicalUrl } from "@/seo/canonical";
 import { isCuratedContent } from "@/data/content-curation";

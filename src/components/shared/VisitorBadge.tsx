@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { SITE_URL } from "@/constants/config";
+import { useAnalyticsConsent } from "@/features/analytics/use-analytics-consent";
 
 export type VisitorBadgeEndpoint = "combined" | "visitors" | "daily";
 export type VisitorBadgeStyle = "flat" | "flat-square" | "plastic" | "for-the-badge";
@@ -77,6 +78,7 @@ export function buildVisitorBadgeUrls({
 /**
  * VisitorBadge Component — displays a live visitor hit counter from visitorbadge.io.
  * Links to https://visitorbadge.io/status?path=...
+ * Requesting the image tells visitorbadge.io about the visit, so it waits for analytics consent.
  * If blocked by adblockers/privacy shields or offline, gracefully fails without showing broken image icons.
  */
 export function VisitorBadge({
@@ -90,6 +92,7 @@ export function VisitorBadge({
   className,
 }: VisitorBadgeProps) {
   const [failedUrl, setFailedUrl] = React.useState<string | null>(null);
+  const analyticsAllowed = useAnalyticsConsent();
 
   const { targetUrl, statusUrl, badgeImageUrl } = buildVisitorBadgeUrls({
     path,
@@ -100,7 +103,7 @@ export function VisitorBadge({
     style,
   });
 
-  if (failedUrl === badgeImageUrl) {
+  if (!analyticsAllowed || failedUrl === badgeImageUrl) {
     return null;
   }
 

@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useMemo, useCallback } from "react";
-import { Copy, Check, Palette, Sparkles, RefreshCw } from "lucide-react";
+import React, { useMemo } from "react";
+import { Copy, Check, Palette, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

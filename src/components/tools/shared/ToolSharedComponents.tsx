@@ -4,7 +4,7 @@
  * Designed with restraint, strong typography, high information density, and zero card bloat.
  */
 
-import { Check, HelpCircle, ArrowRight } from "lucide-react";
+import { Check, HelpCircle } from "lucide-react";
 
 /**
  * Deprecated generic trust banner: returns null to eliminate repeated boilerplate cards.

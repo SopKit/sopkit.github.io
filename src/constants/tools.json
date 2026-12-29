@@ -6193,10 +6193,10 @@
         {
           "id": "sha256-hash-generator",
           "name": "SHA256 Hash Generator",
-          "description": "Compute a SHA-256 digest from pasted text or an uploaded text file, with SHA-1, SHA-512, SHA-3 and MD5 results shown alongside for comparison.",
+          "description": "Compute a SHA-256 digest from pasted text or an uploaded file, with SHA-1, SHA-512, SHA3-512 and MD5 results shown alongside for comparison.",
           "route": "/sha256-hash-generator",
           "popular": true,
-          "seoDescription": "Compute SHA-256 digests for pasted text or an uploaded file, with SHA-1, SHA-512, SHA-3 and MD5 results shown together on the same screen for comparison.",
+          "seoDescription": "Compute SHA-256 digests for pasted text or an uploaded file, with SHA-1, SHA-512, SHA3-512 and MD5 results shown together on the same screen for comparison.",
           "seoTitle": "SHA256 Hash Generator Online — Free & Secure"
         },
         {

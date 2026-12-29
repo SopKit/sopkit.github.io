@@ -4,14 +4,8 @@ import { useState, useEffect } from "react";
 import {
 	Copy,
 	RefreshCw,
-	Rocket,
-	Flame,
 	Check,
 	Sparkles,
-	Sliders,
-	Share2,
-	Terminal,
-	Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackToolExecution } from "@/lib/analytics";

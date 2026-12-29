@@ -31,7 +31,7 @@ Because the output is pictures of pages, the compressed file loses things you ma
 
 ## Privacy and processing
 
-The PDF is read with the browser's File API and never posted anywhere. The page does fetch the PDF.js library (version 3.4.120) and its worker script from cdnjs the first time you compress, so it needs a connection for that download, but the document bytes stay in memory on your machine. Progress is shown page by page, and a long file is limited only by your device's memory, not by an upload cap. Password-protected PDFs fail with an error; remove the password first with the PDF Unlocker if you own the file.
+The PDF is read with the browser's File API and never posted anywhere. The page fetches the PDF.js library from sopkit.space the first time you compress, so it needs a connection for that download, but the document bytes stay in memory on your machine. Progress is shown page by page, and a long file is limited only by your device's memory, not by an upload cap. Password-protected PDFs fail with an error; remove the password first with the PDF Unlocker if you own the file.
 
 ## Picking a tool for the job
 
@@ -59,7 +59,7 @@ If a portal demands a file under a fixed size, try Recommended first, then Extre
 			{ question: "Will I still be able to search or copy text in the compressed file?", answer: "No. Each page becomes an image, so the text layer, links, bookmarks and form fields are gone. Keep the original if you need searchable text, or run the result through OCR software afterwards." },
 			{ question: "Which preset should I use to email a scanned document?", answer: "Start with Recommended (70% quality at 75% resolution). If it is still above your mail provider's attachment limit, try Extreme, then check that the smallest text is still legible." },
 			{ question: "Does the page size change?", answer: "Yes, unless the resolution factor is 100%. The new page is the rendered image size in points, so an A4 page at 75% becomes a 446 x 632 point sheet. Use Low or Custom at 100% to keep the original dimensions." },
-			{ question: "Is my PDF uploaded to a server?", answer: "No. The file is processed in your browser's memory. Only the PDF.js library is downloaded from cdnjs when you start, and no document data is sent with that request." },
+			{ question: "Is my PDF uploaded to a server?", answer: "No. The file is processed in your browser's memory. Only the PDF.js library is downloaded from sopkit.space when you start, and no document data is sent with that request." },
 			{ question: "Can it compress a password-protected PDF?", answer: "No. Encrypted files fail to open and an error asks you to check for a password. Unlock the file first with the password, then compress it." },
 		],
 		seoDescription: "Shrink scanned and image-heavy PDFs in your browser by re-rendering pages as JPEG, with Low, Recommended, Extreme or custom quality and resolution.",

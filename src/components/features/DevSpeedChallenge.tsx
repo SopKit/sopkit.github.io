@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Play, RotateCcw, Volume2, VolumeX, Trophy, Sparkles, Zap, Code2, CheckCircle2, AlertCircle } from "lucide-react";
+import { RotateCcw, Volume2, VolumeX, Trophy, Sparkles, Zap, Code2, CheckCircle2 } from "lucide-react";
 import { PillButton } from "@/components/ui/pill-button";
 import { SITE_URL } from "@/constants/config";
 

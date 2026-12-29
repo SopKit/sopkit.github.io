@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo } from "react";
-import { Copy, Check, Trash2, Sparkles, Clock, Mic, AlignLeft } from "lucide-react";
+import { Copy, Check, Trash2, Sparkles, Clock, AlignLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";

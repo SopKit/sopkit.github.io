@@ -8,7 +8,6 @@ import CollectionLinks from "@/components/seo/CollectionLinks";
 import { getCollectionsForCategory } from "@/data/collections";
 import { ToolFAQ, ToolFeatures, ToolSteps } from "./ToolSharedComponents";
 import { getRelatedTools, type Tool } from "@/lib/tools";
-import { SITE_CONFIG } from "@/constants/config";
 import AdPlacement from "@/components/ads/AdPlacement";
 import { getSeoOpportunityByRoute } from "@/data/seo-opportunities";
 import { ToolToolbar } from "./ToolToolbar";

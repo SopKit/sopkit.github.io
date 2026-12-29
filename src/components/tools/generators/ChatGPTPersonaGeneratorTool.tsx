@@ -4,7 +4,6 @@ import {
 	Copy,
 	Download,
 	RefreshCw,
-	Share2,
 	Shuffle,
 	Sparkles,
 } from "lucide-react";

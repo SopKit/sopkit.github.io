@@ -563,7 +563,7 @@ export const INTENT_TOOL_REGISTRY: Record<string, { component: React.ComponentTy
     "markdown-table-generator": { component: MarkdownTableGenerator, props: {} },
     "markdown-to-text": { component: MarkdownToText, props: {} },
     "md5-generator": { component: HashGeneratorTool, props: {} },
-    "sha256-hash-generator": { component: EngineWorkspace, props: { toolId: "sha256-hash-generator", toolName: "SHA-256 & Hash Generator", bundle: "filesSecurity", engineSlug: "hash-generator" } },
+    "sha256-hash-generator": { component: HashGeneratorTool, props: {} },
     "midjourney-prompt-builder": { component: MidjourneyPromptBuilder, props: {} },
     "meta-tag-generator": { component: MetaTagGenerator, props: {} },
     "neet-photo-resizer": { component: ExamPhotoResizer, props: {"examName": "NEET"} },

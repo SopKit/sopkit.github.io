@@ -17,7 +17,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
 export default function HTMLToPDF() {
-    const [html, setHtml] = useState<string>("<h1>Hello World</h1>\n<p>This is a sample HTML document that will be converted to PDF locally in your browser.</p>\n<div style='background: #f1f5f9; padding: 20px; border-radius: 12px; margin-top: 15px;'>\n  <h2 style='color: #3b82f6;'>Interactive PDF Generation</h2>\n  <p>Everything runs client-side inside your browser sandbox.</p>\n</div>");
+    const [html, setHtml] = useState<string>("<h2>Hello World</h2>\n<p>This is a sample HTML document that will be converted to PDF locally in your browser.</p>\n<div style='background: #f1f5f9; padding: 20px; border-radius: 12px; margin-top: 15px;'>\n  <h2 style='color: #3b82f6;'>Interactive PDF Generation</h2>\n  <p>Everything runs client-side inside your browser sandbox.</p>\n</div>");
     const [isProcessing, setIsProcessing] = useState(false);
     const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
     const previewRef = useRef<HTMLDivElement>(null);

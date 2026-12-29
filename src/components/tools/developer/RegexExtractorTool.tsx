@@ -1,6 +1,6 @@
 
 "use client";
-import { Copy, Download, FileText, Regex, X } from "lucide-react";
+import { Copy, Download, FileText, Regex } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";

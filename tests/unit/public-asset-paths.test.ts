@@ -5,10 +5,11 @@ import { join } from "node:path";
 const ROOT = join(import.meta.dir, "..", "..");
 const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
 
-// GitHub Pages answers every /icons/* URL with its own "Site not found" page,
-// so files placed there never reach visitors even though they deploy fine.
+// The SopKit GitHub organisation has a repository named "icons" with Pages
+// enabled. A project site owns its /<repo>/ path on sopkit.space, so files we
+// put in public/icons deploy fine but every /icons/* URL returns 404.
 describe("site icons", () => {
-	test("no public/icons folder, because GitHub Pages does not serve /icons/", () => {
+	test("no public/icons folder, because the SopKit/icons project site owns /icons/", () => {
 		expect(existsSync(join(ROOT, "public/icons"))).toBe(false);
 	});
 

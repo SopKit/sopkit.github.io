@@ -6,13 +6,8 @@ import {
 	RefreshCw,
 	Copy,
 	Check,
-	Sparkles,
-	Sliders,
-	Share2,
-	Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import { trackToolExecution } from "@/lib/analytics";
 
 const WORK_ARCHETYPES = [

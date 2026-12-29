@@ -17,7 +17,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { Copy, Hash, Trash2, Plus, Download, Sparkles, Check, CheckSquare } from "lucide-react";
+import { Copy, Hash, Trash2, Plus, Download, Check } from "lucide-react";
 
 interface TagsFromTextProps {
 	prefix?: string;

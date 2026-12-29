@@ -6,14 +6,12 @@ import {
 	Heart,
 	Play,
 	RefreshCw,
-	Share2,
 	Shuffle,
 	ThumbsUp,
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 // Import SocialShareButtons component
-import SocialShareButtons from "@/components/shared/SocialShareButtons";
 import { Button } from "@/components/ui/button";
 import {
 	Card,

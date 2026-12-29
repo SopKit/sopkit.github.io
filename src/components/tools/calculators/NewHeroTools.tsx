@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Calculator, Check, Copy, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -723,9 +723,13 @@ export function EnvFileConverter() {
 
 /* 12. Snowflake ID Decoder ---------------------------------------------- */
 
+const noopSubscribe = () => () => {};
+
 export function SnowflakeDecoder() {
 	const [id, setId] = useState("175928847299117063");
 	const [epoch, setEpoch] = useState("discord");
+	// The static HTML is built in another timezone, so local time waits for the browser.
+	const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
 	const epochs: Record<string, number> = {
 		discord: 1420070400000,
 		twitter: 1288834974657,
@@ -780,7 +784,7 @@ export function SnowflakeDecoder() {
 				</select>
 			</ToolField>
 			<ResultGrid items={[
-				{ label: "Created (your timezone)", value: r.ok ? r.date : "Invalid ID", accent: r.ok },
+				{ label: "Created (your timezone)", value: r.ok ? (hydrated ? r.date : "—") : "Invalid ID", accent: r.ok },
 				{ label: "ISO timestamp (UTC)", value: r.iso },
 				{ label: "Worker / Process / Seq", value: r.ok ? `${r.worker} / ${r.process} / ${r.increment}` : "—" },
 			]} />

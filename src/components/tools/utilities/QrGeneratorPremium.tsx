@@ -27,11 +27,10 @@ export default function QrGeneratorPremium({
     const canvasRef = useRef<HTMLDivElement>(null);
 
     const generateQR = useCallback(async () => {
-        if (!(window as any).QRCode) return;
         if (!text.trim()) return;
         setIsGenerating(true);
         try {
-            const QRCode = (window as any).QRCode;
+            const QRCode = await loadQrCodeLibrary();
             const canvas = document.createElement("canvas");
             await QRCode.toCanvas(canvas, text, {
                 width: size,
@@ -63,7 +62,7 @@ export default function QrGeneratorPremium({
         } catch (error) {
             console.error("Failed to load QR code library", error);
             setQrcodeReady(false);
-            setLoadError("Could not load the QR engine. Check your connection or try again.");
+            setLoadError("Could not load the QR engine. Check your connection and try again.");
         }
     }, []);
 

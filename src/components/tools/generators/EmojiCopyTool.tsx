@@ -1,17 +1,10 @@
 "use client";
 
-import { ArrowLeftIcon, ClockIcon, SearchIcon, SmileIcon } from "lucide-react";
-import Link from "next/link";
+import { ClockIcon, SearchIcon } from "lucide-react";
 import { useEffect, useState } from "react";
-import SocialShareButtons from "@/components/shared/SocialShareButtons";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
 	Card,
 	CardContent,
-	CardDescription,
-	CardHeader,
-	CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";

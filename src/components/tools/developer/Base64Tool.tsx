@@ -10,10 +10,8 @@ import {
   Sparkles,
   AlertCircle,
   FileCode,
-  ArrowRightLeft,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";

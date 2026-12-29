@@ -37,31 +37,20 @@ export default function WhatsAppLinkGeneratorTool() {
 
     const generateQR = async () => {
       try {
-        if (!(window as any).QRCode) {
-          await loadQrCodeLibrary();
-        }
-        drawQR(canvas);
+        const QRCode = await loadQrCodeLibrary();
+        await QRCode.toCanvas(canvas as HTMLCanvasElement, link, {
+          width: 200,
+          margin: 2,
+          color: { dark: "#128C7E", light: "#FFFFFF" },
+        });
+        setQrCodeLoaded(true);
       } catch (err) {
         console.error("QR Code generation error:", err);
       }
     };
 
-    generateQR();
+    void generateQR();
   }, [link]);
-
-  const drawQR = (canvas: any) => {
-    (window as any).QRCode.toCanvas(canvas, link, {
-      width: 200,
-      margin: 2,
-      color: {
-        dark: "#128C7E",
-        light: "#FFFFFF"
-      }
-    }, (err) => {
-      if (err) console.error(err);
-      else setQrCodeLoaded(true);
-    });
-  };
 
   const copyLink = () => {
     if (!link) return;

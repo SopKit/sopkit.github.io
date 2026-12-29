@@ -12,25 +12,11 @@ import { Scan, Upload, Copy, ExternalLink, History, Camera } from "lucide-react"
 export default function QrReaderPremium() {
     const [scannedResult, setScannedResult] = useState<string | null>(null);
     const [isScanning, setIsScanning] = useState(false);
-    const [jsqrReady, setJsqrReady] = useState(false);
     const [history, setHistory] = useState<string[]>([]);
     const videoRef = useRef<HTMLVideoElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
     useEffect(() => {
-        if (typeof window !== "undefined" && !(window as any).jsQR) {
-            const script = document.createElement("script");
-            script.src = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js";
-            script.onload = () => setJsqrReady(true);
-            script.onerror = () => {
-                toast.error("Failed to load QR scanner library. Please refresh the page.");
-                setJsqrReady(false);
-            };
-            document.head.appendChild(script);
-        } else {
-            setJsqrReady(true);
-        }
-
         // Load history from localStorage
         const saved = localStorage.getItem("qr_history");
         if (saved) setHistory(JSON.parse(saved));
@@ -45,12 +31,12 @@ export default function QrReaderPremium() {
 
     const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
-        if (!file || !jsqrReady) return;
+        if (!file) return;
 
         const reader = new FileReader();
         reader.onload = (event) => {
             const img = new Image();
-            img.onload = () => {
+            img.onload = async () => {
                 const canvas = document.createElement("canvas");
                 canvas.width = img.width;
                 canvas.height = img.height;
@@ -58,7 +44,8 @@ export default function QrReaderPremium() {
                 if (!ctx) return;
                 ctx.drawImage(img, 0, 0);
                 const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-                const code = (window as any).jsQR(imageData.data, imageData.width, imageData.height);
+                const { default: jsQR } = await import("jsqr");
+                const code = jsQR(imageData.data, imageData.width, imageData.height);
                 
                 if (code) {
                     setScannedResult(code.data);

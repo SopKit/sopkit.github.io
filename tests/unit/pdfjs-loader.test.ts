@@ -53,11 +53,8 @@ describe("pdf.js worker delivery", () => {
 // Libraries that are still fetched from a CDN because they are not in
 // package.json (adding a dependency needs a lockfile update, which this host
 // cannot produce). Shrink this list, never grow it.
-const CDN_ALLOWLIST = new Set([
-	"src/components/tools/security/HashGeneratorTool.tsx", // crypto-js
-	"src/components/tools/utilities/QrReaderPremium.tsx", // jsqr
-	"src/components/tools/shared/EmbedWidgetGiver.tsx", // prism theme for the embed snippet
-]);
+// Every tool engine ships with the site. Keep this list empty.
+const CDN_ALLOWLIST = new Set<string>([]);
 
 describe("tool components load engines from the bundle, never a CDN", () => {
 	const toolFiles = walk(path.join(rootDir, "src/components/tools"));

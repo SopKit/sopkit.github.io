@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, Database, RotateCcw } from "lucide-react";
+import { Check, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 

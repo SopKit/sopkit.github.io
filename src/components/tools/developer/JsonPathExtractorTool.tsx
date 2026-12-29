@@ -1,6 +1,6 @@
 
 "use client";
-import { Braces, Check, Clipboard, FileText, Filter, X } from "lucide-react";
+import { Braces, Clipboard, FileText, Filter } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";

@@ -22,26 +22,16 @@ export default function QrCodeGeneratorBusinessTool() {
 
     const generateQR = async () => {
       try {
-        if (!(window as any).QRCode) {
-          await loadQrCodeLibrary();
-        }
-        drawQR(canvas);
+        const QRCode = await loadQrCodeLibrary();
+        await QRCode.toCanvas(canvas as HTMLCanvasElement, data, { width: 220, margin: 2 });
+        setQrLoaded(true);
       } catch (err) {
         console.error(err);
+        toast.error("Could not generate the QR code. Shorten the text and try again.");
       }
     };
-    generateQR();
+    void generateQR();
   }, [data]);
-
-  const drawQR = (canvas: any) => {
-    (window as any).QRCode.toCanvas(canvas, data, {
-      width: 220,
-      margin: 2
-    }, (err) => {
-      if (err) console.error(err);
-      else setQrLoaded(true);
-    });
-  };
 
   const handleDownload = () => {
     const canvas = document.getElementById("biz-qr-canvas");
