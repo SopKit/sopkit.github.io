@@ -34,7 +34,7 @@ const CONFIG_MAP: Record<
 		label: "Local Browser Sandbox",
 		badgeText: "Processed Locally",
 		explanation: "Your files stay on this device. Executed entirely in-browser with zero uploads.",
-		colorClass: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20",
+		colorClass: "bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border-emerald-500/20",
 		dotColor: "bg-emerald-500",
 		icon: ShieldCheck,
 	},
@@ -42,7 +42,7 @@ const CONFIG_MAP: Record<
 		label: "Network Metadata Only",
 		badgeText: "Network Request",
 		explanation: "Queries public endpoints or inspects headers. No file upload is required.",
-		colorClass: "bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-500/20",
+		colorClass: "bg-sky-500/10 text-sky-800 dark:text-sky-400 border-sky-500/20",
 		dotColor: "bg-sky-500",
 		icon: Globe,
 	},
@@ -50,7 +50,7 @@ const CONFIG_MAP: Record<
 		label: "Hybrid Execution",
 		badgeText: "Hybrid Processing",
 		explanation: "Some processing happens locally and some through secure external services.",
-		colorClass: "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20",
+		colorClass: "bg-amber-500/10 text-amber-800 dark:text-amber-400 border-amber-500/20",
 		dotColor: "bg-amber-500",
 		icon: Cpu,
 	},
@@ -58,7 +58,7 @@ const CONFIG_MAP: Record<
 		label: "Secure Cloud API",
 		badgeText: "External Processing",
 		explanation: "Your input is sent to secure API services for processing. No data is stored.",
-		colorClass: "bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/20",
+		colorClass: "bg-purple-500/10 text-purple-800 dark:text-purple-400 border-purple-500/20",
 		dotColor: "bg-purple-500",
 		icon: Cloud,
 	},
@@ -86,7 +86,7 @@ export function ProcessingBadge({
 				onMouseLeave={() => interactive && setTooltipOpen(false)}
 				onFocus={() => interactive && setTooltipOpen(true)}
 				onBlur={() => interactive && setTooltipOpen(false)}
-				className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium transition-all select-none ${
+				className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-all select-none ${
 					config.colorClass
 				} ${interactive ? "cursor-help hover:opacity-90" : "cursor-default"}`}
 				aria-label={`Processing model: ${config.label}. ${config.explanation}`}

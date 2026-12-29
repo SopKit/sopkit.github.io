@@ -774,7 +774,7 @@ export default function LoveCalculator() {
 							</Button>
 						</div>
 
-						<p className="text-[10px] text-center text-muted-foreground/70 leading-normal">
+						<p className="text-[10px] text-center text-muted-foreground leading-normal">
 							Tip: On phones, tap <strong>Share to Apps</strong> to post directly to your Instagram Story or WhatsApp Status!
 						</p>
 					</div>

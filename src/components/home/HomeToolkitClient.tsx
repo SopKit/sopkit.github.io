@@ -8,7 +8,6 @@ import {
 	Clock,
 	FileUp,
 	Search,
-	Sparkles,
 	Star,
 	X,
 } from "lucide-react";
@@ -201,7 +200,7 @@ export function HomeToolkitSearchHero({ popularSeeds }: HomeToolkitClientProps) 
 							}
 						}}
 						aria-label="Search browser tools"
-						placeholder={`Search ${TOOL_COUNT} browser tools (e.g. merge pdf, compress image, sqlite, regex, ocr)...`}
+						placeholder={`Search ${TOOL_COUNT} tools, e.g. merge pdf`}
 						className="w-full min-h-11 bg-transparent text-base text-foreground placeholder:text-muted-foreground outline-none"
 					/>
 					{query ? (
@@ -516,8 +515,7 @@ export function HomeSearchableDirectoryClient() {
 				<div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
 					<div>
 						<h2 id="directory-heading" className="text-xl font-bold text-foreground inline-flex items-center gap-2">
-							<Sparkles className="h-5 w-5 text-primary" />
-							Explore the Full Toolkit
+							All tools
 						</h2>
 						<p className="text-sm text-muted-foreground mt-0.5">
 							Filter {TOOL_COUNT} tools by category or search by keyword.
@@ -557,8 +555,7 @@ export function HomeSearchableDirectoryClient() {
 			<div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
 				<div>
 					<h2 id="directory-heading" className="text-xl font-bold text-foreground inline-flex items-center gap-2">
-						<Sparkles className="h-5 w-5 text-primary" />
-						Explore the Full Toolkit
+						All tools
 					</h2>
 					<p className="text-sm text-muted-foreground mt-0.5">
 						Filter {tools.length} tools by category or search by keyword.

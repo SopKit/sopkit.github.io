@@ -110,7 +110,7 @@ function Button({
 				? String(content) === label
 					? undefined
 					: String(content)
-				: <span className="inline-flex items-center justify-center gap-[inherit]">{content}</span>,
+				: <span className="inline-flex items-center justify-center gap-1.5">{content}</span>,
 	} as unknown as AstryxButtonProps;
 
 	return <AstryxButton {...astryxProps} />;

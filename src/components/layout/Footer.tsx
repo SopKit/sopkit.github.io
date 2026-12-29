@@ -29,7 +29,7 @@ function LinkColumn({ title, links }: { title: string; links: readonly NavLink[]
 			<Text as="h2" type="label" weight="semibold">
 				{title}
 			</Text>
-			<VStack as="ul" gap={2}>
+			<VStack as="ul" gap={3}>
 				{links.map((link) => (
 					<li key={link.href}>
 						<Link href={pageHref(link.href)} type="supporting" color="secondary" isStandalone>
@@ -60,7 +60,7 @@ export function Footer() {
 						<Grid columns={{ minWidth: 180, repeat: "fit" }} gap={8}>
 							<VStack gap={3}>
 								<HStack gap={2} vAlign="center">
-									<img src="/logo.png" alt="" width={24} height={24} loading="lazy" decoding="async" />
+									<img src="/logo-64.webp" alt="" width={24} height={24} loading="lazy" decoding="async" />
 									<Text type="large" weight="semibold">
 										{SITE_CONFIG.siteName}
 									</Text>

@@ -298,7 +298,7 @@ export default function FontGeneratorTool() {
                         <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
                           {font.name}
                         </span>
-                        <span className="text-[9px] px-1.5 py-0.2 rounded bg-muted/60 text-muted-foreground/80 font-mono">
+                        <span className="text-[9px] px-1.5 py-0.2 rounded bg-muted/60 text-muted-foreground font-mono">
                           Unicode
                         </span>
                       </div>

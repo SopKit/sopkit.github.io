@@ -388,7 +388,7 @@ export default function ApiKeyTester({ toolName = "OpenAI API Key" }: { toolName
                                     <div className="flex flex-col items-center justify-center p-6 text-center text-muted-foreground border border-dashed border-border/20 rounded-xl bg-background/30">
                                         <KeyRound className="w-8 h-8 text-muted-foreground/45 mb-2" />
                                         <p className="text-[10px] font-bold uppercase">Console Inactive</p>
-                                        <p className="text-[9px] text-muted-foreground/80 mt-1 max-w-[160px] leading-relaxed">Submit parameters to initiate API diagnostics.</p>
+                                        <p className="text-[9px] text-muted-foreground mt-1 max-w-[160px] leading-relaxed">Submit parameters to initiate API diagnostics.</p>
                                     </div>
                                 )}
 

@@ -1,6 +1,10 @@
 import { SITE_URL } from "@/constants/config";
 import Link from "next/link";
-import { getAllCategories } from "@/lib/tools";	export const metadata = {
+import CollectionLinks from "@/components/seo/CollectionLinks";
+import { GUIDE_PAGES, TOOL_COLLECTIONS } from "@/data/collections";
+import { getAllCategories } from "@/lib/tools";
+
+export const metadata = {
 		title: "Free Tool Guides by Category | SopKit",
 		description:
 			"Browse free tool guides for every category on SopKit. Find the best image, PDF, SEO, developer, downloader, and utility tools online.",
@@ -47,7 +51,9 @@ export default function ToolGuidesIndexPage() {
 					</div>
 				</section>
 
-				<section className="container mx-auto max-w-6xl px-4 py-12 md:py-16">
+				<section className="container mx-auto max-w-6xl px-4 py-12 md:py-16 space-y-12">
+					<CollectionLinks id="guides-heading" heading="Guides and comparisons" links={GUIDE_PAGES} />
+					<CollectionLinks id="collections-heading" heading="Collections" links={TOOL_COLLECTIONS} />
 					<div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
 						{categories.map((category) => (
 							<Link

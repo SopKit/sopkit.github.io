@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { SITE_CONFIG, SITE_URL } from "@/constants/config";
+import { SITE_CONFIG } from "@/constants/config";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { pageHref } from "@/seo/canonical";
+import { constructPageMetadata } from "@/seo/metadata";
 
-export const metadata = {
+export const metadata = constructPageMetadata({
 	title: "How We Test Tools — SopKit Methodology",
 	description: "The checks a SopKit tool passes before its page is published: code review, worked examples, file-format edge cases, privacy checks and automated tests.",
-	alternates: { canonical: `${SITE_URL}/how-we-test-tools/` },
-	robots: { index: true, follow: true },
-};
+	pathname: "/how-we-test-tools",
+});
 
 const CHECKS: { title: string; body: string }[] = [
 	{

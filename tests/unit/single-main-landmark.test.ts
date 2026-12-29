@@ -40,3 +40,32 @@ describe("single <main> landmark", () => {
 		expect(count).toBe(1);
 	});
 });
+
+describe("static HTML content placement", () => {
+	test("has no route-level loading.tsx", () => {
+		// A loading.tsx wraps the page in Suspense. In the static export that ships a
+		// spinner inside <main> and the real content in a hidden <div> after the
+		// footer, which hides it from non-JS crawlers and shifts the layout.
+		const found = walk(join(ROOT, "src/app"))
+			.map((file) => relative(ROOT, file))
+			.filter((file) => file.endsWith("/loading.tsx"));
+		expect(found).toEqual([]);
+	});
+
+	test("every useSearchParams consumer sits behind Suspense", () => {
+		// Without a loading.tsx boundary an unwrapped consumer fails `next build`.
+		const sources = walk(join(ROOT, "src")).map((file) => ({
+			file: relative(ROOT, file),
+			source: readFileSync(file, "utf8"),
+		}));
+		const unwrapped = sources
+			.filter(({ source }) => /\buseSearchParams\(\)/.test(source) && !source.includes("<Suspense"))
+			.filter(({ file }) => {
+				const name = file.split("/").pop()!.replace(".tsx", "");
+				const parents = sources.filter(({ source }) => new RegExp(`<${name}\\b`).test(source));
+				return parents.length === 0 || parents.some(({ source }) => !source.includes("<Suspense"));
+			})
+			.map(({ file }) => file);
+		expect(unwrapped).toEqual([]);
+	});
+});

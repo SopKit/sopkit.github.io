@@ -63,10 +63,14 @@ export const PRIMARY_NAV: readonly NavLink[] = [
 export const COMPANY_LINKS: readonly NavLink[] = [
 	{ label: "About", href: STATIC_ROUTES.ABOUT },
 	{ label: "Contact", href: STATIC_ROUTES.CONTACT },
+	{ label: "Pricing", href: "/pricing" },
+	{ label: "Trust center", href: "/trust-center" },
+	{ label: "How we test tools", href: "/how-we-test-tools" },
 	{ label: "Editorial policy", href: STATIC_ROUTES.EDITORIAL_POLICY },
 	{ label: "Privacy policy", href: STATIC_ROUTES.PRIVACY },
 	{ label: "Terms of service", href: STATIC_ROUTES.TERMS },
 	{ label: "DMCA", href: STATIC_ROUTES.DMCA },
+	{ label: "Advertise", href: "/advertise" },
 ];
 
 export const RESOURCE_LINKS: readonly NavLink[] = [
@@ -75,7 +79,10 @@ export const RESOURCE_LINKS: readonly NavLink[] = [
 	{ label: "Tool guides", href: STATIC_ROUTES.TOOL_GUIDES },
 	{ label: "Blog", href: STATIC_ROUTES.BLOG },
 	{ label: "Embed a tool", href: STATIC_ROUTES.TOOL_ID },
+	{ label: "Embeddable tools", href: "/embed-tools" },
 	{ label: "NPM packages", href: STATIC_ROUTES.PACKAGES },
+	{ label: "Developer resources", href: "/resources" },
+	{ label: "Startup directories", href: "/startup-directories" },
 ];
 
 // Hand-picked everyday tools. Resolved against the registry at build time, so

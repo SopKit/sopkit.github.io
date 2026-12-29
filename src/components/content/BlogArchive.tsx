@@ -133,7 +133,7 @@ export default function BlogArchive({ currentPage }: { currentPage: number }) {
 								className="group flex flex-col justify-between p-6 rounded-2xl border border-border/40 hover:border-primary/30 bg-card/30 hover:bg-card/70 transition-all duration-300 shadow-[0_4px_20px_-12px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_30px_-8px_rgba(0,0,0,0.08)]"
 							>
 								<div>
-									<div className="flex items-center gap-3 text-[11px] font-semibold text-muted-foreground/80">
+									<div className="flex items-center gap-3 text-[11px] font-semibold text-muted-foreground">
 										<span className="flex items-center gap-1">
 											<Calendar className="h-3 w-3" />
 											{article.date}
@@ -172,7 +172,7 @@ export default function BlogArchive({ currentPage }: { currentPage: number }) {
 									Previous
 								</Link>
 							) : (
-								<span className="inline-flex h-9 items-center gap-1 rounded-full border border-border/40 px-3 text-xs font-semibold text-muted-foreground/40">
+								<span className="inline-flex h-9 items-center gap-1 rounded-full border border-border/40 px-3 text-xs font-semibold text-muted-foreground">
 									<ChevronLeft className="h-3.5 w-3.5" />
 									Previous
 								</span>
@@ -209,7 +209,7 @@ export default function BlogArchive({ currentPage }: { currentPage: number }) {
 									<ChevronRight className="h-3.5 w-3.5" />
 								</Link>
 							) : (
-								<span className="inline-flex h-9 items-center gap-1 rounded-full border border-border/40 px-3 text-xs font-semibold text-muted-foreground/40">
+								<span className="inline-flex h-9 items-center gap-1 rounded-full border border-border/40 px-3 text-xs font-semibold text-muted-foreground">
 									Next
 									<ChevronRight className="h-3.5 w-3.5" />
 								</span>

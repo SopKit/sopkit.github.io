@@ -1,10 +1,11 @@
-import { Suspense } from "react";
 import BreadcrumbsEnhanced, { type Breadcrumb } from "@/components/seo/BreadcrumbsEnhanced";
 import { RelatedToolsServer } from "./RelatedToolsServer";
 import { MANUAL_TOOL_CONTENT } from "@/data/generated-manual-content";
 import { isCuratedContent } from "@/data/content-curation";
 import SeoOpportunityContent from "@/components/seo/SeoOpportunityContent";
-import StructuredData from "@/components/shared/StructuredData";
+import StructuredData, { getCategoryHubUrl } from "@/components/shared/StructuredData";
+import CollectionLinks from "@/components/seo/CollectionLinks";
+import { getCollectionsForCategory } from "@/data/collections";
 import { ToolFAQ, ToolFeatures, ToolSteps } from "./ToolSharedComponents";
 import { getRelatedTools, type Tool } from "@/lib/tools";
 import { SITE_CONFIG } from "@/constants/config";
@@ -198,6 +199,17 @@ export default function ToolLayout({
 			? relatedTools.slice(0, 6)
 			: getRelatedTools(tool, 6);
 
+	// Visible trail matches the BreadcrumbList markup: Home > category hub > tool.
+	const categoryHub = tool.categorySlug ? getCategoryHubUrl(tool.categorySlug) : null;
+	const trail: Breadcrumb[] = breadcrumbs?.length
+		? breadcrumbs
+		: categoryHub && !isHubPage && tool.categoryName
+			? [
+					{ name: tool.categoryName, url: categoryHub },
+					{ name: tool.name, url: tool.route, isLast: true },
+				]
+			: [];
+
 	const finalDescription = String(enrichedTool.description || "").replace(/\\n/g, "\n").trim();
 
 	// Archetype and responsive width resolution
@@ -224,13 +236,10 @@ export default function ToolLayout({
 			<StructuredData tool={enrichedTool} includeFAQ={!isCompanyPage} />
 
 			{/* Top Breadcrumb Navigation */}
-			<div className="container mx-auto px-4 pt-3 pb-1">
-				<Suspense fallback={<div className="h-5 w-48 bg-muted/20 animate-pulse rounded" />}>
-					<BreadcrumbsEnhanced
-						customBreadcrumbs={breadcrumbs}
-						suppressSchema={true}
-					/>
-				</Suspense>
+			<div className="container mx-auto px-4 pt-4">
+				<div className="max-w-5xl mx-auto">
+					<BreadcrumbsEnhanced customBreadcrumbs={trail} suppressSchema={true} />
+				</div>
 			</div>
 
 			<div className="container mx-auto px-4 pb-16 space-y-6">
@@ -327,6 +336,15 @@ export default function ToolLayout({
 								currentTool={tool.id}
 								category={tool.category}
 								tools={finalRelatedTools}
+							/>
+						)}
+
+						{!isHubPage && (
+							<CollectionLinks
+								id="collections-heading"
+								heading="Guides and collections"
+								links={getCollectionsForCategory(tool.category)}
+								compact
 							/>
 						)}
 

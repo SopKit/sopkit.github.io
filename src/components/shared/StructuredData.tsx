@@ -70,7 +70,7 @@ const NO_HUB_CATEGORY_SLUGS: ReadonlySet<string> = new Set([
 	"blog",
 ]);
 
-function getCategoryHubUrl(categorySlug: string): string | null {
+export function getCategoryHubUrl(categorySlug: string): string | null {
 	// Known hub-less categories return null explicitly; any other
 	// unmapped slug also returns null (never a guessed URL), and the
 	// validator fails on unmapped registry slugs that are not listed

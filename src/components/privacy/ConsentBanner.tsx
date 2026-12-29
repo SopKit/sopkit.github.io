@@ -45,10 +45,10 @@ export default function ConsentBanner() {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-2xl">
-      <div className="rounded-2xl border border-border bg-background/95 p-4 shadow-2xl backdrop-blur-xl">
+    <div role="region" aria-label="Privacy choices" className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-2xl">
+      <div className="rounded-2xl border border-border bg-popover p-3 shadow-lg sm:p-4">
         <div className="flex items-start gap-3">
-          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <div className="mt-0.5 hidden h-9 w-9 shrink-0 sm:flex items-center justify-center rounded-xl bg-primary/10 text-primary">
             <ShieldCheck className="h-4 w-4" />
           </div>
           <div className="min-w-0 flex-1">
@@ -57,7 +57,7 @@ export default function ConsentBanner() {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                className="-m-1 grid h-8 w-8 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
                 aria-label="Close privacy choices"
               >
                 <X className="h-4 w-4" />
@@ -65,7 +65,7 @@ export default function ConsentBanner() {
             </div>
 
             <p className="mt-1 text-xs leading-5 text-muted-foreground">
-              SopKit keeps optional analytics and advertising disabled until you choose. Core tools remain available.
+              Optional analytics and advertising stay off until you choose. Tools work either way.
               See the <a href="/privacy/" className="font-medium text-primary underline underline-offset-2">Privacy Policy</a> for details.
             </p>
 
@@ -88,7 +88,7 @@ export default function ConsentBanner() {
               </div>
             )}
 
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               {settings ? (
                 <>
                   <Button size="sm" onClick={() => save(analytics, ads)}>Save choices</Button>
@@ -96,10 +96,10 @@ export default function ConsentBanner() {
                 </>
               ) : (
                 <>
-                  <Button size="sm" onClick={() => save(true, true)}>Accept all</Button>
-                  <Button size="sm" variant="outline" onClick={() => save(false, false)}>Reject optional</Button>
-                  <Button size="sm" variant="ghost" onClick={() => setSettings(true)} className="gap-1.5">
-                    <SlidersHorizontal className="h-3.5 w-3.5" />
+                  <Button size="sm" className="max-sm:px-2.5 max-sm:text-sm" onClick={() => save(true, true)}>Accept all</Button>
+                  <Button size="sm" variant="outline" className="max-sm:px-2.5 max-sm:text-sm" onClick={() => save(false, false)}>Reject optional</Button>
+                  <Button size="sm" variant="ghost" onClick={() => setSettings(true)} className="gap-1.5 max-sm:px-2.5 max-sm:text-sm">
+                    <SlidersHorizontal className="hidden h-3.5 w-3.5 sm:block" />
                     Customize
                   </Button>
                 </>

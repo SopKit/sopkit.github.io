@@ -142,7 +142,10 @@ export function SidebarExplorerTree({ onNavigate, idPrefix = "sidebar" }: Sideba
 		return initial;
 	});
 	const [expandedCategory, setExpandedCategory] = React.useState<string | null>(null);
-	const [toolboxOpen, setToolboxOpen] = React.useState(true);
+	// Starts closed: the saved lists only exist after hydration, so opening
+	// them automatically would push the category list down (layout shift).
+	const [toolboxOpen, setToolboxOpen] = React.useState(false);
+	const toolboxCount = isHydrated ? favorites.length + recents.length : 0;
 	const [indexedTools, setIndexedTools] = React.useState<SearchableTool[] | null>(() => {
 		return getCachedSearchIndex()?.tools ?? null;
 	});
@@ -279,7 +282,7 @@ export function SidebarExplorerTree({ onNavigate, idPrefix = "sidebar" }: Sideba
 								}}
 								aria-label="Open full command search"
 								title="Open full search (Ctrl+K)"
-								className="rounded-md border border-border bg-muted/80 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground hover:border-foreground/30 hover:text-foreground transition-colors"
+								className="inline-flex min-h-6 items-center rounded-md border border-border bg-muted/80 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground hover:border-foreground/30 hover:text-foreground transition-colors"
 							>
 								⌘K
 							</button>
@@ -378,7 +381,7 @@ export function SidebarExplorerTree({ onNavigate, idPrefix = "sidebar" }: Sideba
 				)}
 
 				{/* My Toolbox: Favorites & Recent */}
-				{!trimmedFilter && isHydrated && (favoriteTools.length > 0 || recents.length > 0) && (
+				{!trimmedFilter && (
 					<div className="space-y-1.5 pt-1 border-t border-border/50">
 						<button
 							type="button"
@@ -389,6 +392,9 @@ export function SidebarExplorerTree({ onNavigate, idPrefix = "sidebar" }: Sideba
 							<span className="inline-flex items-center gap-1.5">
 								<FolderKanban className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
 								<span>My Toolbox</span>
+								{toolboxCount > 0 && (
+									<span className="font-mono text-[11px] tabular-nums text-muted-foreground">{toolboxCount}</span>
+								)}
 							</span>
 							{toolboxOpen ? (
 								<ChevronDown className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
@@ -399,9 +405,14 @@ export function SidebarExplorerTree({ onNavigate, idPrefix = "sidebar" }: Sideba
 
 						{toolboxOpen && (
 							<div className="space-y-2">
+								{favoriteTools.length === 0 && recents.length === 0 && (
+									<p className="px-2.5 py-1 text-xs leading-relaxed text-muted-foreground">
+										Favorite a tool to keep it here. Tools you open also show up.
+									</p>
+								)}
 								{favoriteTools.length > 0 && (
 									<div className="space-y-0.5">
-										<div className="flex items-center gap-1.5 px-2.5 text-[11px] font-medium text-muted-foreground/90">
+										<div className="flex items-center gap-1.5 px-2.5 text-[11px] font-medium text-muted-foreground">
 											<Star className="h-3 w-3 text-amber-500" aria-hidden="true" />
 											<span>Starred ({favorites.length})</span>
 										</div>
@@ -428,7 +439,7 @@ export function SidebarExplorerTree({ onNavigate, idPrefix = "sidebar" }: Sideba
 
 								{recents.length > 0 && (
 									<div className="space-y-0.5">
-										<div className="flex items-center gap-1.5 px-2.5 text-[11px] font-medium text-muted-foreground/90">
+										<div className="flex items-center gap-1.5 px-2.5 text-[11px] font-medium text-muted-foreground">
 											<Clock className="h-3 w-3" aria-hidden="true" />
 											<span>Recent</span>
 										</div>
@@ -524,7 +535,7 @@ export function SidebarExplorerTree({ onNavigate, idPrefix = "sidebar" }: Sideba
 																<span className="truncate">{hub.name}</span>
 															</span>
 															{count > 0 && (
-																<span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground/80">
+																<span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
 																	{count}
 																</span>
 															)}
@@ -535,7 +546,7 @@ export function SidebarExplorerTree({ onNavigate, idPrefix = "sidebar" }: Sideba
 															onClick={() => toggleCategoryExpand(hub.key)}
 															aria-expanded={isExpanded}
 															aria-label={isExpanded ? `Collapse ${hub.name} preview` : `Expand ${hub.name} tools`}
-															className="rounded-lg p-1 text-muted-foreground/75 hover:bg-background/80 hover:text-foreground shrink-0 transition-colors"
+															className="rounded-lg p-1 text-muted-foreground hover:bg-background/80 hover:text-foreground shrink-0 transition-colors"
 														>
 															{isExpanded ? (
 																<ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -643,7 +654,7 @@ export function SiteSidebar() {
 		return (
 			<aside
 				aria-label="Collapsed toolkit navigation rail"
-				className="hidden lg:flex lg:flex-col items-center justify-between shrink-0 sticky top-16 h-[calc(100dvh-4rem)] w-14 border-r border-border/70 bg-background/95 py-3 z-20"
+				className="hidden lg:flex lg:flex-col items-center justify-between shrink-0 sticky top-12 h-[calc(100dvh-3rem)] w-14 border-r border-border/70 bg-background/95 py-3 z-20"
 			>
 				<div className="flex flex-col items-center gap-2">
 					<button
@@ -713,7 +724,7 @@ export function SiteSidebar() {
 	return (
 		<aside
 			aria-label="Toolkit navigation sidebar"
-			className="hidden lg:flex lg:flex-col shrink-0 sticky top-16 h-[calc(100dvh-4rem)] w-64 xl:w-[272px] border-r border-border/70 bg-background/95 z-20"
+			className="hidden lg:flex lg:flex-col shrink-0 sticky top-12 h-[calc(100dvh-3rem)] w-64 xl:w-[272px] border-r border-border/70 bg-background/95 z-20"
 		>
 			<div className="flex items-center justify-between px-3.5 py-2.5 border-b border-border/60 shrink-0">
 				<span className="text-xs font-bold tracking-wide text-muted-foreground uppercase">

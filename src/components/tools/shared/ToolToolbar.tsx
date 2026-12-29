@@ -173,18 +173,18 @@ export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolb
 	};
 
 	return (
-		<div className="flex items-center flex-wrap justify-center sm:justify-end gap-1.5 select-none text-xs text-muted-foreground">
+		<div className="flex items-center flex-wrap sm:justify-end gap-1.5 select-none text-xs text-muted-foreground">
 			{/* Real 1-Click Favorite Toggle */}
 			<Button
 				variant="ghost"
 				size="sm"
 				onClick={handleToggleFavorite}
-				className={`h-7.5 text-xs px-2.5 gap-1.5 rounded-lg border transition-colors cursor-pointer ${
+				className={`h-9 sm:h-8 text-xs px-2.5 gap-1.5 rounded-lg border transition-colors cursor-pointer ${
 					favorited
 						? "bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400 font-semibold"
 						: "border-border/70 hover:border-foreground/30 text-muted-foreground hover:text-foreground hover:bg-muted/50"
 				}`}
-				aria-label={favorited ? "Remove from favorite tools" : "Save to my toolbox favorites"}
+				aria-label={favorited ? "Favorited, remove from toolbox" : "Favorite this tool"}
 			>
 				<Star className={`h-3.5 w-3.5 ${favorited ? "fill-amber-500 text-amber-500" : ""}`} />
 				<span>{favorited ? "Favorited" : "Favorite"}</span>
@@ -195,7 +195,7 @@ export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolb
 				variant="ghost"
 				size="sm"
 				onClick={handleShare}
-				className="h-7.5 text-xs px-2.5 gap-1.5 rounded-lg border border-border/70 hover:border-foreground/30 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors cursor-pointer"
+				className="h-9 sm:h-8 text-xs px-2.5 gap-1.5 rounded-lg border border-border/70 hover:border-foreground/30 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors cursor-pointer"
 				aria-label="Share this tool"
 			>
 				{shareCopied ? (
@@ -216,8 +216,8 @@ export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolb
 				variant="ghost"
 				size="sm"
 				onClick={handleCopyState}
-				className="hidden sm:inline-flex h-7.5 text-xs px-2.5 gap-1.5 rounded-lg border border-border/70 hover:border-foreground/30 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors cursor-pointer"
-				aria-label="Copy direct link with current input"
+				className="hidden sm:inline-flex h-9 sm:h-8 text-xs px-2.5 gap-1.5 rounded-lg border border-border/70 hover:border-foreground/30 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors cursor-pointer"
+				aria-label="Copy link with current input"
 			>
 				{stateCopied ? (
 					<>
@@ -227,7 +227,7 @@ export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolb
 				) : (
 					<>
 						<LinkIcon className="h-3.5 w-3.5" />
-						<span>Link State</span>
+						<span>Copy link</span>
 					</>
 				)}
 			</Button>
@@ -237,7 +237,7 @@ export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolb
 				variant="ghost"
 				size="sm"
 				onClick={handleScrollToEmbed}
-				className="hidden sm:inline-flex h-7.5 text-xs px-2.5 gap-1.5 rounded-lg border border-border/70 hover:border-foreground/30 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors cursor-pointer"
+				className="hidden sm:inline-flex h-9 sm:h-8 text-xs px-2.5 gap-1.5 rounded-lg border border-border/70 hover:border-foreground/30 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors cursor-pointer"
 				aria-label="Embed this utility"
 			>
 				<Code className="h-3.5 w-3.5" />
@@ -249,15 +249,15 @@ export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolb
 				variant="ghost"
 				size="sm"
 				onClick={handleToggleFullscreen}
-				className="hidden md:inline-flex h-7.5 text-xs px-2.5 gap-1.5 rounded-lg border border-border/70 hover:border-foreground/30 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors cursor-pointer"
-				aria-label={isFullscreen ? "Exit fullscreen" : "Full screen zen mode"}
+				className="hidden md:inline-flex h-9 sm:h-8 text-xs px-2.5 gap-1.5 rounded-lg border border-border/70 hover:border-foreground/30 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors cursor-pointer"
+				aria-label={isFullscreen ? "Exit fullscreen" : "Fullscreen mode"}
 			>
 				{isFullscreen ? (
 					<Minimize2 className="h-3.5 w-3.5" />
 				) : (
 					<Maximize2 className="h-3.5 w-3.5" />
 				)}
-				<span>{isFullscreen ? "Exit" : "Zen"}</span>
+				<span>{isFullscreen ? "Exit" : "Fullscreen"}</span>
 			</Button>
 
 			{isInstallable && (
@@ -265,7 +265,7 @@ export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolb
 					variant="ghost"
 					size="sm"
 					onClick={handleInstallApp}
-					className="h-7.5 text-xs px-2.5 gap-1.5 rounded-lg text-primary font-medium hover:bg-primary/10 transition-colors cursor-pointer"
+					className="h-9 sm:h-8 text-xs px-2.5 gap-1.5 rounded-lg text-primary font-medium hover:bg-primary/10 transition-colors cursor-pointer"
 				>
 					<Download className="h-3.5 w-3.5" />
 					<span>Install</span>

@@ -445,7 +445,7 @@ export default function ImageCompressorTool() {
                     accept="image/jpeg,image/png,image/webp,image/avif"
                     multiple={true}
                     title="Drop images here to compress"
-                    subtitle="or choose files · press Cmd+V / Ctrl+V to paste from clipboard"
+                    subtitle="or choose files from your device"
                     icon={<ImageIcon className="w-6 h-6 text-primary" />}
                 />
 

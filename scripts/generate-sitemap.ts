@@ -177,6 +177,13 @@ for (const p of staticPages) {
   registerUrl(p.path, p.priority, p.changefreq);
 }
 
+// Package docs: one page per publishable workspace in packages/.
+for (const dir of fs.readdirSync(path.join(rootDir, 'packages'), { withFileTypes: true })) {
+  if (dir.isDirectory() && fs.existsSync(path.join(rootDir, 'packages', dir.name, 'package.json'))) {
+    registerUrl(`/packages/${dir.name}`, '0.70', 'monthly');
+  }
+}
+
 // 2. Add tools. Inclusion uses the monetization decision:
 // generateToolMetadata emits noindex for non-indexable tools, so those
 // URLs must not appear in the sitemap. Do NOT

@@ -33,7 +33,7 @@ function isActive(pathname: string, href: string): boolean {
 
 const brandLogo = (
 	// Decorative: the heading text next to it carries the name.
-	<img src="/logo.png" alt="" width={24} height={24} decoding="async" />
+	<img src="/logo-64.webp" alt="" width={24} height={24} decoding="async" />
 );
 
 export function Header() {

@@ -107,8 +107,13 @@
 	}
 }
 
-/* Self-hosted Figtree (next/font) replaces the theme's Google Fonts import. */
-html[data-astryx-theme] {
+/*
+ * SopKit tokens. The selector must match the nested <Theme> wrapper as well as
+ * <html>: Astryx re-declares every token on that wrapper, so an html-only rule
+ * is shadowed and the whole site falls back to the neutral grey theme.
+ * Self-hosted Figtree (next/font) replaces the theme's Google Fonts import.
+ */
+[data-astryx-theme] {
 	--font-family-body: var(--font-figtree), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 	--font-family-heading: var(--font-figtree), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 	--font-family-code: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;

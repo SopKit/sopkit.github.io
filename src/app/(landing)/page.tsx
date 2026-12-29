@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
 	HomePersonalToolboxClient,
 	HomeSearchableDirectoryClient,
@@ -10,7 +10,9 @@ import {
 import AdPlacement from "@/components/ads/AdPlacement";
 import { HUB_CATEGORIES, POPULAR_TOOL_IDS } from "@/components/layout/site-nav";
 import { CampusLoopSponsorCard } from "@/components/shared/CampusLoopSponsorCard";
+import CollectionLinks from "@/components/seo/CollectionLinks";
 import StructuredData from "@/components/shared/StructuredData";
+import { TOOL_COLLECTIONS } from "@/data/collections";
 import { SITE_CONFIG } from "@/constants/config";
 import { generateMetadata as baseGenerateMetadata } from "@/lib/seo";
 import { getAllToolsByCategory, getToolById, type Tool } from "@/lib/tools";
@@ -19,7 +21,7 @@ import { pageHref } from "@/seo/canonical";
 export async function generateMetadata(): Promise<Metadata> {
 	return baseGenerateMetadata({
 		title: `Free Online Tools (${SITE_CONFIG.toolCountString}) — Private & Browser-Based`,
-		description: `${SITE_CONFIG.toolCountString} free online tools for PDF, image, audio, developer code, and SEO. Most tools process files in your browser with most tools processing on-device. No signup required.`,
+		description: `${SITE_CONFIG.toolCountString} free online tools for PDFs, images, audio, code and SEO. Most run entirely in your browser, so files stay on your device. No signup.`,
 		path: "/",
 	});
 }
@@ -115,24 +117,13 @@ export default function LandingPage() {
 			<div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
 				{/* Compact Utility Hero */}
 				<section className="rounded-2xl border border-border bg-card p-5 sm:p-8 space-y-6">
-					<div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-						<div className="space-y-2 max-w-2xl">
-							<h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground leading-tight">
-								One toolkit. Everything you need.
-							</h1>
-							<p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-								Fast, practical browser tools for files, images, PDFs, data, code and everyday tasks.
-							</p>
-						</div>
-
-						<div className="flex flex-wrap items-center gap-2 shrink-0">
-							<span className="inline-flex items-center rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-foreground">
-								{SITE_CONFIG.toolCount} tools
-							</span>
-							<span className="inline-flex items-center rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-foreground">
-								Local-first processing
-							</span>
-						</div>
+					<div className="space-y-2 max-w-3xl">
+						<h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-balance text-foreground leading-tight">
+							Free browser-based tools for PDFs, images, text and code
+						</h1>
+						<p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+							{SITE_CONFIG.toolCount} tools for files, data and everyday calculations. Most run on your own device, and none need an account.
+						</p>
 					</div>
 
 					{/* Prominent Global Search & Drop-Any-File */}
@@ -149,9 +140,7 @@ export default function LandingPage() {
 					{/* Popular Shortcuts */}
 					{popularTools.length > 0 && (
 						<div className="space-y-2">
-							<div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-								Popular Shortcuts
-							</div>
+							<h2 className="text-sm font-semibold text-foreground">Popular tools</h2>
 							<div className="flex flex-wrap gap-2">
 								{popularTools.slice(0, 10).map((tool) => (
 									<Link
@@ -178,8 +167,7 @@ export default function LandingPage() {
 				<section aria-labelledby="categories-heading" className="space-y-4">
 					<div className="flex items-center justify-between">
 						<h2 id="categories-heading" className="text-xl font-bold text-foreground inline-flex items-center gap-2">
-							<Sparkles className="h-5 w-5 text-primary" />
-							Browse by Category
+							Browse by category
 						</h2>
 						<Link
 							href={pageHref("/tools")}
@@ -216,6 +204,8 @@ export default function LandingPage() {
 						))}
 					</div>
 				</section>
+
+				<CollectionLinks id="collections-heading" heading="Collections" links={TOOL_COLLECTIONS} />
 
 				<AdPlacement placement="after-tool" category="home" slug="home" />
 

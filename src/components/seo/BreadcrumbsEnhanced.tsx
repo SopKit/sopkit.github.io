@@ -2,10 +2,8 @@
 
 import { ChevronRight, Home, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
-import { Suspense } from "react";
-import { buildCanonicalUrl } from "@/seo/canonical";
-import { pageHref } from "@/seo/canonical";
+import { usePathname } from "next/navigation";
+import { buildCanonicalUrl, pageHref } from "@/seo/canonical";
 
 export interface Breadcrumb {
 	name: string;
@@ -34,32 +32,37 @@ const generateBreadcrumbSchema = (breadcrumbs: Breadcrumb[]) => {
 	};
 };
 
-function BreadcrumbsInner({
+const ACRONYMS: Record<string, string> = {
+	ai: "AI", api: "API", css: "CSS", csv: "CSV", html: "HTML", jpg: "JPG", json: "JSON",
+	npm: "NPM", ocr: "OCR", pdf: "PDF", png: "PNG", qr: "QR", seo: "SEO", sql: "SQL",
+	svg: "SVG", url: "URL", uuid: "UUID", xml: "XML",
+};
+
+/**
+ * Rendered in the static HTML. Do not read useSearchParams here: it bails the
+ * component out to client-only rendering, which hides these links from crawlers
+ * and shifts the page when they appear.
+ */
+export default function BreadcrumbsEnhanced({
 	customBreadcrumbs = [],
 	homeText = "Home",
 	suppressSchema = false,
 	variant = "default",
 	className = "",
 }: BreadcrumbsEnhancedProps & { variant?: "default" | "pills"; className?: string }) {
-	const pathname = usePathname();
-	const searchParams = useSearchParams();
-	const lang = searchParams.get("lang") || "en";
-	const queryString = lang !== "en" ? `?lang=${lang}` : "";
+	const pathname = usePathname() || "/";
 
 	// Generate breadcrumbs from URL path if custom ones aren't provided
 	const generateBreadcrumbs = (): Breadcrumb[] => {
 		if (customBreadcrumbs.length > 0) {
 			return [
-				{ name: homeText, url: `/${queryString}` },
-				...customBreadcrumbs.map((cb) => ({
-					...cb,
-					url: `${cb.url}${queryString}`,
-				})),
+				{ name: homeText, url: "/" },
+				...customBreadcrumbs,
 			];
 		}
 
 		const pathSegments = pathname.split("/").filter(Boolean);
-		const breadcrumbs: Breadcrumb[] = [{ name: homeText, url: `/${queryString}` }];
+		const breadcrumbs: Breadcrumb[] = [{ name: homeText, url: "/" }];
 
 		let currentPath = "";
 
@@ -69,12 +72,12 @@ function BreadcrumbsInner({
 			// Beautify segment names
 			const name = segment
 				.split("-")
-				.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+				.map((word) => ACRONYMS[word] ?? word.charAt(0).toUpperCase() + word.slice(1))
 				.join(" ");
 
 			breadcrumbs.push({
 				name,
-				url: `${currentPath}${queryString}`,
+				url: currentPath,
 				isLast: index === pathSegments.length - 1,
 			});
 		});
@@ -98,7 +101,7 @@ function BreadcrumbsInner({
 			{/* Visible breadcrumbs */}
 			<nav
 				aria-label="Breadcrumb"
-				className="flex items-center space-x-1 text-sm text-muted-foreground mb-6 bg-muted/30 px-4 py-2 "
+				className={`flex items-center text-sm text-muted-foreground mb-3 py-1 ${className}`}
 			>
 				<ol className="flex items-center space-x-1 overflow-x-auto scrollbar-hide">
 					{breadcrumbs.map((crumb, index) => (
@@ -233,13 +236,5 @@ export function RichBreadcrumbs({
 				</ol>
 			</nav>
 		</>
-	);
-}
-
-export default function BreadcrumbsEnhanced(props: BreadcrumbsEnhancedProps & { variant?: "default" | "pills"; className?: string }) {
-	return (
-		<Suspense fallback={<div className="h-6 w-48 bg-muted/10 animate-pulse rounded-xl mb-6" />}>
-			<BreadcrumbsInner {...props} />
-		</Suspense>
 	);
 }
