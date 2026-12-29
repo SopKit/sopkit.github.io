@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { getToolByRoute } from "@/lib/tools";
-import WebTools from "@/components/tools/impl/WebTools";
+import SeoTitleGenerator from "@/components/tools/seo/SeoTitleGenerator";
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
@@ -20,7 +20,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<WebTools defaultTab="seo" />
+			<SeoTitleGenerator />
 		</ToolLayout>
 	);
 }

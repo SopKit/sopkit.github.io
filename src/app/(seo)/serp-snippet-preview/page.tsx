@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import SerpSnippetPreview from "@/components/tools/seo/SerpSnippetPreview";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
@@ -17,7 +17,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId="serp-snippet-preview" />
+			<SerpSnippetPreview />
 		</ToolLayout>
 	);
 }

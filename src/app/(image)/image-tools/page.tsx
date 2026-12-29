@@ -14,33 +14,33 @@ export const metadata = generateToolMetadata({
 export default async function ToolPage() {
 	const tool = {
         "id": "image-tools",
-        "name": "Professional Image Suite",
-        "description": "Powerful AI-driven and browser-based image utilities for creators, developers, and social media managers.",
+        "name": "Image Tools",
+        "description": "Compress, resize, convert, crop and edit pictures in your browser, without uploading them.",
         "route": "/image-tools",
         "category": "image",
         "article": `
-## Professional Photo Editing and Optimization Online
-SopKit brings the power of desktop photo editors directly to your browser. Our Image Suite is optimized for speed, precision, and privacy, making it the perfect choice for professional workflows.
+## Pick the tool by the problem
+**The file is too large:** the image compressor reduces KB and keeps the pixels. If the picture is also bigger than it needs to be, resize it first, because that saves more than any quality setting.
 
-### AI Subject Isolation & Background Removal
-Leverage cutting-edge machine learning models to remove backgrounds from your photos instantly. Perfect for e-commerce product listings and professional profile pictures.
+**The form or print shop asks for a size:** use the resizer for pixels, and the centimetre resizer for prints such as 3.5 x 4.5 cm. The DPI converter changes the print density tag without touching the picture.
 
-### Advanced Format Compression
-Save up to 80% on file size without visible quality loss. Our compressor uses state-of-the-art algorithms to ensure your website assets are as light as possible for perfect Core Web Vitals.
+**The format is refused:** convert HEIC photos from an iPhone to JPG, or WebP to PNG.
 
-### 100% Secure & Private
-Unlike other online editors, we process your images on your own hardware. Your private photos are never uploaded to our servers, giving you total peace of mind for sensitive projects.
+**The background has to go:** the background remover clears a plain light or dark background. It does not recognise people or objects, so a busy scene needs an editor.
+
+### Where the work happens
+Your browser does the editing on your own device and the picture is not uploaded. The AI image generator is the exception: it sends your text prompt to an outside service, and its page says so.
         `
 };
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<CollectionPageJsonLd groupKey="image" name="Online Image Tools" description="Comprehensive suite of free image editing and generation tools." />
+			<CollectionPageJsonLd groupKey="image" name="Online Image Tools" description="Free tools to compress, resize, convert, crop and edit images." />
 			<ImagePillar />
 			<CategoryToolGrid
 				categorySlug="image"
 				heading="All image tools"
-				intro="Every image utility on SopKit, processed in your browser: compressors, converters, resizers, croppers, and AI helpers."
+				intro="Every image utility on SopKit, processed in your browser: compressors, converters, resizers, croppers and editors."
 			/>
 		</ToolLayout>
 	);

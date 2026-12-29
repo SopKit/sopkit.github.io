@@ -1,28 +1,22 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useMemo } from "react";
-import {
-  Copy,
-  Trash2,
-  Download,
-  Check,
-  ArrowRightLeft,
-  Sparkles,
-  ClipboardPaste,
-  Info,
-} from "lucide-react";
+import React, { useMemo, useState } from "react";
+import { ArrowRightLeft, Check, ClipboardPaste, Copy, Download, Sparkles, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { toast } from "sonner";
 import {
-  ToolShell,
+  ToolField,
   ToolGrid,
+  ToolModeTabs,
   ToolPanel,
   ToolSectionTitle,
+  ToolShell,
 } from "@/components/tools/shared/design-system";
-import { useToolStorage } from "@/hooks/useToolStorage";
 import { ToolAutoSaveIndicator } from "@/components/tools/shared/ToolAutoSaveIndicator";
+import { useToolStorage } from "@/hooks/useToolStorage";
+import { type Converted, type DecimalCodes, type Separator, convertNumbers, decodeText, encodeText } from "@/lib/text/base-convert";
 
 export type BaseConverterKind =
   | "ascii-to-binary"
@@ -50,17 +44,10 @@ export type BaseConverterKind =
   | "octal-to-decimal"
   | "octal-to-hex";
 
-type DelimiterType = "space" | "none" | "comma" | "newline";
-
 interface BaseConverterProps {
-  title?: string;
   inputPlaceholder?: string;
   outputPlaceholder?: string;
   converterKind: BaseConverterKind;
-  onCopy?: (text: string) => void;
-  onClear?: () => void;
-  onDownload?: (text: string) => void;
-  autoConvert?: boolean;
 }
 
 const KIND_METADATA: Record<
@@ -79,7 +66,7 @@ const KIND_METADATA: Record<
     inputTitle: "ASCII Text",
     outputTitle: "8-Bit Binary",
     inputDesc: "Plain text characters",
-    outputDesc: "8-bit binary representation per character",
+    outputDesc: "UTF-8 bytes, 8 bits each",
     sample: "Hello World",
     isTextInput: true,
     isTextOutput: false,
@@ -88,7 +75,7 @@ const KIND_METADATA: Record<
     inputTitle: "Binary Stream",
     outputTitle: "ASCII Text",
     inputDesc: "Binary octets (e.g. 01001000 01100101)",
-    outputDesc: "Decoded ASCII characters",
+    outputDesc: "The characters those bytes stand for",
     sample: "01001000 01100101 01101100 01101100 01101111",
     isTextInput: false,
     isTextOutput: true,
@@ -106,7 +93,7 @@ const KIND_METADATA: Record<
     inputTitle: "Plain Text",
     outputTitle: "ASCII Decimal Codes",
     inputDesc: "Plain text characters",
-    outputDesc: "Decimal ASCII values (base-10)",
+    outputDesc: "Decimal character codes",
     sample: "Hello World",
     isTextInput: true,
     isTextOutput: false,
@@ -124,7 +111,7 @@ const KIND_METADATA: Record<
     inputTitle: "Plain Text",
     outputTitle: "Binary Octets",
     inputDesc: "Plain text characters",
-    outputDesc: "8-bit binary values",
+    outputDesc: "UTF-8 bytes, 8 bits each",
     sample: "SopKit",
     isTextInput: true,
     isTextOutput: false,
@@ -160,8 +147,8 @@ const KIND_METADATA: Record<
     inputTitle: "Hexadecimal Bytes",
     outputTitle: "Binary Bytes",
     inputDesc: "Base-16 hex digits (e.g. FF AA 55)",
-    outputDesc: "8-bit binary values",
-    sample: "FF AA 55 42",
+    outputDesc: "Four bits per hex digit, in groups of eight",
+    sample: "FF AA 55 0F",
     isTextInput: false,
     isTextOutput: false,
   },
@@ -250,7 +237,7 @@ const KIND_METADATA: Record<
     inputTitle: "Plain Text",
     outputTitle: "Hexadecimal Bytes",
     inputDesc: "Plain text characters",
-    outputDesc: "2-digit uppercase hex bytes",
+    outputDesc: "UTF-8 bytes, two hex digits each",
     sample: "SopKit",
     isTextInput: true,
     isTextOutput: false,
@@ -286,7 +273,7 @@ const KIND_METADATA: Record<
     inputTitle: "Plain Text",
     outputTitle: "Octal Codes",
     inputDesc: "Plain text characters",
-    outputDesc: "3-digit octal codes per character",
+    outputDesc: "UTF-8 bytes, three octal digits each",
     sample: "SopKit",
     isTextInput: true,
     isTextOutput: false,
@@ -322,570 +309,238 @@ const RECIPROCAL_MAP: Partial<
   "text-to-octal": { kind: "octal-to-text", label: "Octal to Text" },
 };
 
-function splitTokens(input: string): string[] {
-  return input.trim().split(/[\s,]+/).filter(Boolean);
+const BASES = { binary: 2, octal: 8, decimal: 10, hex: 16 } as const;
+type NumberName = keyof typeof BASES;
+
+const isNumberName = (name: string): name is NumberName => name in BASES;
+
+/** "Text" and "ASCII" mean characters, except in ASCII to Text and Text to ASCII, where ASCII means decimal codes. */
+function convertByKind(kind: BaseConverterKind, input: string, separator: Separator, codes: DecimalCodes): Converted {
+  const [from, to] = kind.split("-to-");
+  if (kind === "text-to-ascii") return encodeText(input, 10, separator, codes);
+  if (kind === "ascii-to-text") return decodeText(input, 10, codes);
+  if (isNumberName(from)) return isNumberName(to) ? convertNumbers(input, BASES[from], BASES[to], separator) : decodeText(input, BASES[from], codes);
+  return encodeText(input, BASES[to as NumberName], separator, codes);
 }
 
-function hexByteTokens(input: string): string[] {
-  const compact = input.replace(/\s+/g, "").replace(/^0x/gi, "");
-  if (!compact) return [];
-  if (input.includes(" ") || input.includes(",")) {
-    return splitTokens(input).map((t) => t.replace(/^0x/gi, ""));
+const VISIBLE: Record<string, string> = { " ": "\u2423", "\n": "\u21b5", "\t": "\u21e5" };
+const ROW_LIMIT = 24;
+
+function characterRows(text: string) {
+  const encoder = new TextEncoder();
+  const rows: { glyph: string; code: number; bytes: number[] }[] = [];
+  for (const glyph of text) {
+    if (rows.length === ROW_LIMIT) break;
+    rows.push({ glyph: VISIBLE[glyph] ?? glyph, code: glyph.codePointAt(0) ?? 0, bytes: Array.from(encoder.encode(glyph)) });
   }
-  const pairs: string[] = [];
-  for (let i = 0; i < compact.length; i += 2) {
-    pairs.push(compact.slice(i, i + 2));
-  }
-  return pairs.filter((p) => p.length > 0);
+  return rows;
 }
 
-function parseBinaryTokens(input: string): string[] {
-  const trimmed = input.trim();
-  if (trimmed.includes(" ") || trimmed.includes(",") || trimmed.includes("\n")) {
-    return splitTokens(trimmed).map((t) => t.replace(/^0b/gi, ""));
-  }
-  const chunks: string[] = [];
-  for (let i = 0; i < trimmed.length; i += 8) {
-    chunks.push(trimmed.slice(i, i + 8));
-  }
-  return chunks.filter(Boolean);
+const inBase = (bytes: number[], base: number, width: number) =>
+  bytes.map((byte) => byte.toString(base).toUpperCase().padStart(width, "0")).join(" ");
+
+interface Entry {
+  kind: BaseConverterKind;
+  text: string;
 }
 
-function joinTokens(tokens: string[], delimiter: DelimiterType): string {
-  switch (delimiter) {
-    case "none":
-      return tokens.join("");
-    case "comma":
-      return tokens.join(", ");
-    case "newline":
-      return tokens.join("\n");
-    case "space":
-    default:
-      return tokens.join(" ");
-  }
-}
-
-function convertByKind(
-  kind: BaseConverterKind,
-  input: string,
-  delimiter: DelimiterType
-): string {
-  if (!input.trim()) return "";
-
-  switch (kind) {
-    case "binary-to-text":
-    case "binary-to-ascii": {
-      const tokens = parseBinaryTokens(input);
-      return tokens
-        .map((bin) => {
-          const num = parseInt(bin, 2);
-          return Number.isNaN(num) ? "" : String.fromCharCode(num);
-        })
-        .join("");
-    }
-    case "binary-to-decimal": {
-      const tokens = splitTokens(input).map((t) => t.replace(/^0b/gi, ""));
-      const converted = tokens.map((bin) => {
-        const num = parseInt(bin, 2);
-        return Number.isNaN(num) ? "?" : num.toString(10);
-      });
-      return joinTokens(converted, delimiter);
-    }
-    case "binary-to-hex": {
-      const tokens = splitTokens(input).map((t) => t.replace(/^0b/gi, ""));
-      const converted = tokens.map((bin) => {
-        const num = parseInt(bin, 2);
-        return Number.isNaN(num) ? "?" : num.toString(16).toUpperCase();
-      });
-      return joinTokens(converted, delimiter);
-    }
-    case "binary-to-octal": {
-      const tokens = splitTokens(input).map((t) => t.replace(/^0b/gi, ""));
-      const converted = tokens.map((bin) => {
-        const num = parseInt(bin, 2);
-        return Number.isNaN(num) ? "?" : num.toString(8);
-      });
-      return joinTokens(converted, delimiter);
-    }
-    case "ascii-to-text":
-    case "decimal-to-text": {
-      return splitTokens(input)
-        .map((dec) => {
-          const num = parseInt(dec, 10);
-          return Number.isNaN(num) ? "" : String.fromCharCode(num);
-        })
-        .join("");
-    }
-    case "text-to-ascii":
-    case "text-to-decimal": {
-      const converted = Array.from(input).map((char) =>
-        String(char.charCodeAt(0))
-      );
-      return joinTokens(converted, delimiter);
-    }
-    case "decimal-to-hex": {
-      const tokens = splitTokens(input);
-      const converted = tokens.map((dec) => {
-        const num = parseInt(dec, 10);
-        return Number.isNaN(num) ? "?" : num.toString(16).toUpperCase();
-      });
-      return joinTokens(converted, delimiter);
-    }
-    case "decimal-to-binary": {
-      const tokens = splitTokens(input);
-      const converted = tokens.map((dec) => {
-        const num = parseInt(dec, 10);
-        return Number.isNaN(num) ? "?" : num.toString(2);
-      });
-      return joinTokens(converted, delimiter);
-    }
-    case "decimal-to-octal": {
-      const tokens = splitTokens(input);
-      const converted = tokens.map((dec) => {
-        const num = parseInt(dec, 10);
-        return Number.isNaN(num) ? "?" : num.toString(8);
-      });
-      return joinTokens(converted, delimiter);
-    }
-    case "ascii-to-binary":
-    case "text-to-binary": {
-      const converted = Array.from(input).map((char) => {
-        const binary = char.charCodeAt(0).toString(2);
-        return binary.padStart(8, "0");
-      });
-      return joinTokens(converted, delimiter);
-    }
-    case "text-to-hex": {
-      const converted = Array.from(input).map((char) =>
-        char.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0")
-      );
-      return joinTokens(converted, delimiter);
-    }
-    case "text-to-octal": {
-      const converted = Array.from(input).map((char) =>
-        char.charCodeAt(0).toString(8).padStart(3, "0")
-      );
-      return joinTokens(converted, delimiter);
-    }
-    case "hex-to-text": {
-      return hexByteTokens(input)
-        .map((h) => {
-          const num = parseInt(h, 16);
-          return Number.isNaN(num) ? "" : String.fromCharCode(num & 0xff);
-        })
-        .join("");
-    }
-    case "hex-to-binary": {
-      const tokens = hexByteTokens(input);
-      const converted = tokens.map((h) => {
-        const num = parseInt(h, 16);
-        return Number.isNaN(num) ? "?" : num.toString(2).padStart(8, "0");
-      });
-      return joinTokens(converted, delimiter);
-    }
-    case "hex-to-decimal": {
-      const tokens = hexByteTokens(input);
-      const converted = tokens.map((h) => {
-        const num = parseInt(h, 16);
-        return Number.isNaN(num) ? "?" : String(num);
-      });
-      return joinTokens(converted, delimiter);
-    }
-    case "hex-to-octal": {
-      const tokens = hexByteTokens(input);
-      const converted = tokens.map((h) => {
-        const num = parseInt(h, 16);
-        return Number.isNaN(num) ? "?" : num.toString(8);
-      });
-      return joinTokens(converted, delimiter);
-    }
-    case "octal-to-text": {
-      return splitTokens(input)
-        .map((o) => {
-          const num = parseInt(o, 8);
-          return Number.isNaN(num) ? "" : String.fromCharCode(num & 0xff);
-        })
-        .join("");
-    }
-    case "octal-to-binary": {
-      const tokens = splitTokens(input);
-      const converted = tokens.map((o) => {
-        const num = parseInt(o, 8);
-        return Number.isNaN(num) ? "?" : num.toString(2);
-      });
-      return joinTokens(converted, delimiter);
-    }
-    case "octal-to-decimal": {
-      const tokens = splitTokens(input);
-      const converted = tokens.map((o) => {
-        const num = parseInt(o, 8);
-        return Number.isNaN(num) ? "?" : String(num);
-      });
-      return joinTokens(converted, delimiter);
-    }
-    case "octal-to-hex": {
-      const tokens = splitTokens(input);
-      const converted = tokens.map((o) => {
-        const num = parseInt(o, 8);
-        return Number.isNaN(num) ? "?" : num.toString(16).toUpperCase();
-      });
-      return joinTokens(converted, delimiter);
-    }
-    default: {
-      const _exhaustive: never = kind;
-      return _exhaustive;
-    }
-  }
-}
-
-export default function BaseConverter({
-  title = "Data Representation Converter",
-  inputPlaceholder,
-  outputPlaceholder,
-  converterKind,
-  autoConvert = true,
-}: BaseConverterProps) {
-  const [activeKind, setActiveKind] = useState<BaseConverterKind>(converterKind);
-  const [delimiter, setDelimiter] = useState<DelimiterType>("space");
+export default function BaseConverter({ inputPlaceholder, outputPlaceholder, converterKind }: BaseConverterProps) {
+  const first = useMemo<Entry>(() => ({ kind: converterKind, text: KIND_METADATA[converterKind].sample }), [converterKind]);
+  // The direction is stored with the text: after Swap the same digits mean something else.
+  const [entry, setEntry, storageMeta] = useToolStorage<Entry>(`converter-${converterKind}`, "entry", first);
+  const [delimiter, setDelimiter] = useState<Separator>("space");
+  const [codes, setCodes] = useState<DecimalCodes>("code-points");
   const [isCopied, setIsCopied] = useState(false);
 
-  useEffect(() => {
-    setActiveKind(converterKind);
-  }, [converterKind]);
+  const kind = entry.kind in KIND_METADATA ? entry.kind : converterKind;
+  const input = entry.text;
+  const meta = KIND_METADATA[kind];
+  const reciprocal = RECIPROCAL_MAP[kind];
+  const setInput = (text: string) => setEntry({ kind, text });
+  const hasCodes = ["ascii-to-text", "text-to-ascii", "decimal-to-text", "text-to-decimal"].includes(kind);
 
-  const meta = KIND_METADATA[activeKind] || KIND_METADATA["ascii-to-binary"];
-  const reciprocal = RECIPROCAL_MAP[activeKind];
-
-  const [input, setInput, storageMeta] = useToolStorage<string>(
-    `converter-${activeKind}`,
-    "input",
-    ""
-  );
-  const [output, setOutput] = useState("");
-
-  const handleConvert = useCallback(() => {
-    if (!input.trim()) {
-      setOutput("");
-      return;
-    }
+  const result = useMemo<Converted & { error?: string }>(() => {
+    if (!(meta.isTextInput ? input : input.trim())) return { output: "" };
     try {
-      const res = convertByKind(activeKind, input, delimiter);
-      setOutput(res);
-    } catch {
-      toast.error("Conversion failed. Please verify input data formatting.");
+      return convertByKind(kind, input, delimiter, hasCodes ? codes : "bytes");
+    } catch (error) {
+      return { output: "", error: error instanceof Error ? error.message : "These values could not be read." };
     }
-  }, [input, activeKind, delimiter]);
+  }, [kind, input, delimiter, codes, hasCodes, meta.isTextInput]);
+  const { output } = result;
 
-  useEffect(() => {
-    if (autoConvert) {
-      handleConvert();
-    }
-  }, [input, activeKind, delimiter, autoConvert, handleConvert]);
-
-  const handleCopy = () => {
+  const handleCopy = async () => {
     if (!output) return;
-    navigator.clipboard.writeText(output);
-    setIsCopied(true);
-    toast.success("Copied to clipboard");
-    setTimeout(() => setIsCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(output);
+      setIsCopied(true);
+      toast.success("Copied to clipboard");
+      setTimeout(() => setIsCopied(false), 2000);
+    } catch {
+      toast.error("The browser blocked copying. Select the result and copy it by hand.");
+    }
   };
 
   const handlePaste = async () => {
     try {
       const text = await navigator.clipboard.readText();
-      if (text) {
-        setInput(text);
-        toast.success("Pasted from clipboard");
-      }
+      if (text) setInput(text);
     } catch {
-      toast.error("Clipboard access was denied.");
+      toast.error("The browser did not allow reading the clipboard. Press Ctrl+V in the box instead.");
     }
-  };
-
-  const handleClear = () => {
-    setInput("");
-    setOutput("");
-    storageMeta.clearStorage();
-    toast.success("Input cleared");
-  };
-
-  const handleLoadSample = () => {
-    setInput(meta.sample);
-    toast.success("Loaded sample data");
   };
 
   const handleDownload = () => {
     if (!output) return;
-    const blob = new Blob([output], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${activeKind}-output.txt`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    const url = URL.createObjectURL(new Blob([output], { type: "text/plain;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${kind}-output.txt`;
+    link.click();
     URL.revokeObjectURL(url);
-    toast.success("Output file downloaded");
   };
 
-  const handleSwapDirection = () => {
+  const handleSwap = () => {
     if (!reciprocal) return;
-    const nextKind = reciprocal.kind;
-    const swappedInput = output || meta.sample;
-    setActiveKind(nextKind);
-    setInput(swappedInput);
-    toast.success(`Switched direction to ${reciprocal.label}`);
+    setEntry({ kind: reciprocal.kind, text: output || KIND_METADATA[reciprocal.kind].sample });
   };
 
-  // Live inspection breakdown for text-based views
-  const inspectionItems = useMemo(() => {
-    const textToInspect = meta.isTextInput ? input : meta.isTextOutput ? output : "";
-    if (!textToInspect) return [];
-    return Array.from(textToInspect.slice(0, 24)).map((char, idx) => {
-      const code = char.charCodeAt(0);
-      return {
-        id: idx,
-        char: char === " " ? "␣" : char === "\n" ? "↵" : char === "\t" ? "⇥" : char,
-        dec: code,
-        hex: code.toString(16).toUpperCase().padStart(2, "0"),
-        bin: code.toString(2).padStart(8, "0"),
-        oct: code.toString(8).padStart(3, "0"),
-      };
-    });
-  }, [input, output, meta.isTextInput, meta.isTextOutput]);
-
-  const inputByteLength = useMemo(() => {
-    return new Blob([input]).size;
-  }, [input]);
-
-  const outputTokenCount = useMemo(() => {
-    if (!output.trim()) return 0;
-    return output.trim().split(/[\s,]+/).length;
-  }, [output]);
+  const rows = useMemo(
+    () => characterRows(meta.isTextInput ? input : meta.isTextOutput ? output : ""),
+    [input, output, meta.isTextInput, meta.isTextOutput],
+  );
+  const inputBytes = useMemo(() => new TextEncoder().encode(input).length, [input]);
+  const inputCharacters = useMemo(() => Array.from(input).length, [input]);
+  const outputCount = meta.isTextOutput
+    ? `${Array.from(output).length} characters`
+    : `${output.trim() ? output.trim().split(/[\s,]+/).length : 0} values`;
 
   return (
     <ToolShell className="max-w-5xl">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-border/40">
-        <div>
-          <h2 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
-            <span>{title}</span>
-            <Badge variant="outline" className="text-xs font-mono uppercase">
-              Client-Side
-            </Badge>
-          </h2>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            Local browser execution with zero server transmission.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <ToolAutoSaveIndicator
-            isSaved={storageMeta.isSaved}
-            hasStoredValue={storageMeta.hasStoredValue}
-            onClear={handleClear}
-          />
-          {reciprocal && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleSwapDirection}
-              className="h-8 gap-1.5 text-xs rounded-lg"
-              title={`Switch conversion to ${reciprocal.label}`}
-            >
-              <ArrowRightLeft className="w-3.5 h-3.5 text-primary" />
-              <span>Swap</span>
-            </Button>
-          )}
-        </div>
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        <ToolAutoSaveIndicator
+          isSaved={storageMeta.isSaved}
+          hasStoredValue={storageMeta.hasStoredValue}
+          onClear={() => setInput("")}
+        />
+        {reciprocal && (
+          <Button variant="outline" size="sm" onClick={handleSwap} className="gap-1.5" title={`Change to ${reciprocal.label}`}>
+            <ArrowRightLeft aria-hidden="true" className="h-3.5 w-3.5" />
+            Swap
+          </Button>
+        )}
       </div>
 
-      <ToolGrid className="grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Input Panel */}
-        <div className="lg:col-span-6 space-y-4">
-          <ToolPanel className="h-full flex flex-col justify-between">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-border/60">
-                <ToolSectionTitle
-                  title={meta.inputTitle}
-                  subtitle={meta.inputDesc}
-                />
-                <div className="flex items-center gap-1.5">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={handleLoadSample}
-                    className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
-                    title="Load sample test input"
-                  >
-                    <Sparkles className="w-3.5 h-3.5 mr-1 text-amber-500" />
-                    Sample
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={handlePaste}
-                    className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
-                    title="Paste from clipboard"
-                  >
-                    <ClipboardPaste className="w-3.5 h-3.5 mr-1" />
-                    Paste
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={handleClear}
-                    disabled={!input}
-                    className="h-7 px-2 text-xs text-muted-foreground hover:text-destructive"
-                    title="Clear input text"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </Button>
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <Textarea
-                  placeholder={inputPlaceholder || `Enter ${meta.inputTitle.toLowerCase()} here...`}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  className="min-h-[260px] font-mono text-sm resize-none bg-background/50 focus:bg-background transition-colors leading-relaxed"
-                />
-
-                <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
-                  <span>{input.length} characters</span>
-                  <span>{inputByteLength} bytes</span>
-                </div>
-              </div>
+      <ToolGrid className="grid-cols-1 lg:grid-cols-2 gap-6">
+        <ToolPanel>
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <ToolSectionTitle title={meta.inputTitle} subtitle={meta.inputDesc} />
+            <div className="flex items-center gap-1">
+              <Button variant="ghost" size="sm" onClick={() => setInput(meta.sample)} className="gap-1">
+                <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
+                Sample
+              </Button>
+              <Button variant="ghost" size="sm" onClick={handlePaste} className="gap-1">
+                <ClipboardPaste aria-hidden="true" className="h-3.5 w-3.5" />
+                Paste
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => setInput("")} disabled={!input} aria-label="Clear the input">
+                <Trash2 aria-hidden="true" className="h-3.5 w-3.5" />
+              </Button>
             </div>
+          </div>
+          <Textarea
+            aria-label={meta.inputTitle}
+            placeholder={inputPlaceholder || `Type or paste ${meta.inputTitle.toLowerCase()}`}
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            spellCheck={false}
+            className="min-h-[200px] font-mono text-sm leading-relaxed"
+          />
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
+            <span>{inputCharacters} characters</span>
+            {meta.isTextInput && <span>{inputBytes} bytes in UTF-8</span>}
+          </div>
+          {!meta.isTextOutput && (
+            <ToolField label="Output delimiter">
+              <ToolModeTabs
+                ariaLabel="Output delimiter"
+                value={delimiter}
+                onChange={(value) => setDelimiter(value as Separator)}
+                tabs={[
+                  { value: "space", label: "Space" },
+                  { value: "comma", label: "Comma" },
+                  { value: "newline", label: "Newline" },
+                  { value: "none", label: "None" },
+                ]}
+              />
+            </ToolField>
+          )}
+          {hasCodes && (
+            <ToolField label="Codes are">
+              <ToolModeTabs
+                ariaLabel="Meaning of the decimal codes"
+                value={codes}
+                onChange={(value) => setCodes(value as DecimalCodes)}
+                tabs={[
+                  { value: "code-points", label: "Unicode code points" },
+                  { value: "bytes", label: "UTF-8 bytes" },
+                ]}
+              />
+            </ToolField>
+          )}
+        </ToolPanel>
 
-            {/* Delimiter Selector */}
-            <div className="pt-4 mt-4 border-t border-border/50 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-medium text-muted-foreground">
-                Output Delimiter:
-              </span>
-              <div className="flex items-center gap-1 p-0.5 bg-muted/60 rounded-lg border border-border/50">
-                {(["space", "comma", "newline", "none"] as DelimiterType[]).map((d) => (
-                  <button
-                    key={d}
-                    type="button"
-                    onClick={() => setDelimiter(d)}
-                    className={`px-2.5 py-1 text-xs rounded-md transition-all capitalize ${
-                      delimiter === d
-                        ? "bg-background text-foreground font-semibold shadow-xs"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    {d}
-                  </button>
-                ))}
-              </div>
+        <ToolPanel>
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <ToolSectionTitle title={meta.outputTitle} subtitle={meta.outputDesc} />
+            <div className="flex items-center gap-1.5">
+              <Button variant="outline" size="sm" onClick={handleCopy} disabled={!output} className="gap-1">
+                {isCopied ? <Check aria-hidden="true" className="h-3.5 w-3.5" /> : <Copy aria-hidden="true" className="h-3.5 w-3.5" />}
+                {isCopied ? "Copied" : "Copy"}
+              </Button>
+              <Button variant="outline" size="sm" onClick={handleDownload} disabled={!output} className="gap-1">
+                <Download aria-hidden="true" className="h-3.5 w-3.5" />
+                Download
+              </Button>
             </div>
-          </ToolPanel>
-        </div>
-
-        {/* Output Panel */}
-        <div className="lg:col-span-6 space-y-4">
-          <ToolPanel className="h-full flex flex-col justify-between">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-border/60">
-                <ToolSectionTitle
-                  title={meta.outputTitle}
-                  subtitle={meta.outputDesc}
-                />
-                <div className="flex items-center gap-1.5">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={handleCopy}
-                    disabled={!output}
-                    className="h-7 px-2.5 text-xs gap-1"
-                  >
-                    {isCopied ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-500" />
-                    ) : (
-                      <Copy className="w-3.5 h-3.5" />
-                    )}
-                    <span>Copy</span>
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={handleDownload}
-                    disabled={!output}
-                    className="h-7 px-2.5 text-xs gap-1"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Download</span>
-                  </Button>
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <Textarea
-                  placeholder={outputPlaceholder || "Converted output will appear here automatically..."}
-                  value={output}
-                  readOnly
-                  className="min-h-[260px] font-mono text-sm resize-none bg-muted/20 text-foreground leading-relaxed"
-                />
-
-                <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
-                  <span>{output.length} characters</span>
-                  <span>{outputTokenCount} items</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-4 mt-4 border-t border-border/50 flex items-center justify-between text-xs text-muted-foreground">
-              <span className="flex items-center gap-1">
-                <Info className="w-3.5 h-3.5 text-primary" />
-                UTF-8 encoded standard ASCII
-              </span>
-              <span>100% Client-side sandbox</span>
-            </div>
-          </ToolPanel>
-        </div>
+          </div>
+          <Textarea
+            aria-label={meta.outputTitle}
+            placeholder={outputPlaceholder || "The result appears here as you type"}
+            value={output}
+            readOnly
+            className="min-h-[200px] font-mono text-sm leading-relaxed"
+          />
+          <p className="text-xs text-muted-foreground" aria-live="polite">{outputCount}</p>
+          {result.error && <p role="alert" className="text-sm text-destructive">{result.error}</p>}
+          {result.note && <p role="alert" className="text-sm text-(--color-text-secondary)">{result.note}</p>}
+        </ToolPanel>
       </ToolGrid>
 
-      {/* Live Inspection Breakdown Table */}
-      {inspectionItems.length > 0 && (
-        <ToolPanel className="p-4 sm:p-5">
-          <div className="flex items-center justify-between mb-3">
-            <ToolSectionTitle
-              title="Character Encoding Breakdown"
-              subtitle="Inspect decimal, hexadecimal, binary, and octal byte codepoints"
-            />
-            <Badge variant="secondary" className="text-xs font-mono">
-              First {inspectionItems.length} chars
-            </Badge>
+      {rows.length > 0 && (
+        <ToolPanel>
+          <div className="flex items-center justify-between gap-2">
+            <ToolSectionTitle title="Character breakdown" subtitle="The code point of each character and its bytes in UTF-8" />
+            <Badge variant="secondary" className="text-xs">{rows.length === ROW_LIMIT ? `First ${ROW_LIMIT}` : rows.length} characters</Badge>
           </div>
-
-          <div className="overflow-x-auto rounded-lg border border-border/60">
+          <div className="overflow-x-auto rounded-xl border border-border/60" tabIndex={0} role="region" aria-label="Character breakdown table">
             <table className="w-full text-xs text-left font-mono">
               <thead className="bg-muted/70 text-muted-foreground border-b border-border/60">
                 <tr>
-                  <th className="px-3 py-2">Glyph</th>
-                  <th className="px-3 py-2">ASCII Dec</th>
-                  <th className="px-3 py-2">Hex (Base-16)</th>
-                  <th className="px-3 py-2">Binary (8-Bit)</th>
-                  <th className="px-3 py-2">Octal (Base-8)</th>
+                  {["Character", "Code point", "Hex bytes", "Binary bytes", "Octal bytes"].map((name) => (
+                    <th key={name} scope="col" className="px-3 py-2 whitespace-nowrap">{name}</th>
+                  ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border/40 bg-card/40">
-                {inspectionItems.map((item) => (
-                  <tr key={item.id} className="hover:bg-muted/30 transition-colors">
-                    <td className="px-3 py-1.5 font-bold text-primary font-sans text-sm">
-                      {item.char}
-                    </td>
-                    <td className="px-3 py-1.5 text-foreground">{item.dec}</td>
-                    <td className="px-3 py-1.5 text-emerald-600 dark:text-emerald-400">
-                      0x{item.hex}
-                    </td>
-                    <td className="px-3 py-1.5 text-amber-600 dark:text-amber-400">
-                      {item.bin}
-                    </td>
-                    <td className="px-3 py-1.5 text-cyan-600 dark:text-cyan-400">
-                      {item.oct}
-                    </td>
+              <tbody className="divide-y divide-border/40">
+                {rows.map((row, index) => (
+                  <tr key={index}>
+                    <td className="px-3 py-1.5 font-sans text-sm font-bold">{row.glyph}</td>
+                    <td className="px-3 py-1.5 whitespace-nowrap">{row.code}</td>
+                    <td className="px-3 py-1.5 whitespace-nowrap">{inBase(row.bytes, 16, 2)}</td>
+                    <td className="px-3 py-1.5 whitespace-nowrap">{inBase(row.bytes, 2, 8)}</td>
+                    <td className="px-3 py-1.5 whitespace-nowrap">{inBase(row.bytes, 8, 3)}</td>
                   </tr>
                 ))}
               </tbody>

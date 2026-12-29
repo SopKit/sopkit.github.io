@@ -1,6 +1,6 @@
 import { SITE_URL } from "@/constants/config";
 import { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/AppLink";
 import { BookOpen, FileText, ArrowRight, Rss, Layers } from "lucide-react";
 import BreadcrumbsEnhanced from "@/components/seo/BreadcrumbsEnhanced";
 import { Suspense } from "react";
@@ -8,6 +8,8 @@ import { Suspense } from "react";
 export const metadata: Metadata = {
 	title: "SopKit Resources — Developer Guides, APIs, and Documentation",
 	description: "Access official guides, cheat sheets, API specifications, and community resources to maximize your developer productivity with SopKit.",
+	// Kept for visitors, left out of search: it answers no search query.
+	robots: { index: false, follow: true },
 	alternates: {
 		canonical: `${SITE_URL}/resources`,
 	},

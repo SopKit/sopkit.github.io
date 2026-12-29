@@ -3,10 +3,8 @@
 import React, { useState } from "react";
 import { 
   Globe, 
-  Search, 
   Sparkles, 
   Copy, 
-  RefreshCw, 
   DollarSign,
   Zap
 } from "lucide-react";
@@ -30,10 +28,6 @@ export default function WebTools({ defaultTab = "domain" }) {
   const [isEcommerce, setIsEcommerce] = useState(false);
   const [designLevel, setDesignLevel] = useState("premium");
 
-  // SEO Generator States
-  const [topic, setTopic] = useState("");
-  const [seoResults, setSeoResults] = useState(null);
-
   // --- Domain Generator ---
   const generateDomains = () => {
     if (!keyword) return;
@@ -51,20 +45,10 @@ export default function WebTools({ defaultTab = "domain" }) {
     return { min: Math.round(base), max: Math.round(base * 1.3) };
   })();
 
-  // --- SEO Generator ---
-  const generateSeo = () => {
-    if (!topic) return;
-    setSeoResults({
-      title: `${topic} | Best Online Tool | SopKit`,
-      description: `Use our free ${topic} tool to process your data instantly. Fast, secure, and 100% browser-based with no signup required.`
-    });
-    toast.success("SEO tags generated!");
-  };
-
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-3 h-14 bg-muted/50 p-1 rounded-2xl">
+        <TabsList className="grid w-full grid-cols-2 h-14 bg-muted/50 p-1 rounded-2xl">
           <TabsTrigger value="domain" className="rounded-xl gap-2">
             <Globe className="h-4 w-4" />
             Domain
@@ -72,10 +56,6 @@ export default function WebTools({ defaultTab = "domain" }) {
           <TabsTrigger value="cost" className="rounded-xl gap-2">
             <DollarSign className="h-4 w-4" />
             Cost Calc
-          </TabsTrigger>
-          <TabsTrigger value="seo" className="rounded-xl gap-2">
-            <Search className="h-4 w-4" />
-            SEO Tags
           </TabsTrigger>
         </TabsList>
 
@@ -179,45 +159,6 @@ export default function WebTools({ defaultTab = "domain" }) {
                    </Button>
                 </CardContent>
               </Card>
-            </div>
-          )}
-
-          {activeTab === "seo" && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <Card className="border-primary/10">
-                <CardHeader>
-                  <CardTitle className="text-lg">SEO Snippet Generator</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <Label>Page Topic or Main Keyword</Label>
-                    <Input placeholder="e.g. PDF Compressor" value={topic} onChange={(e) => setTopic(e.target.value)} />
-                  </div>
-                  <Button className="w-full gap-2" onClick={generateSeo}>
-                    <RefreshCw className="h-4 w-4" />
-                    Generate Tags
-                  </Button>
-                </CardContent>
-              </Card>
-              <div className="space-y-4">
-                {seoResults ? (
-                  <>
-                    <div className="p-4 rounded-xl border bg-card/50 space-y-2">
-                      <Label className="text-xs text-muted-foreground">SEO Title</Label>
-                      <p className="text-blue-600 font-bold hover:underline cursor-pointer">{seoResults.title}</p>
-                    </div>
-                    <div className="p-4 rounded-xl border bg-card/50 space-y-2">
-                      <Label className="text-xs text-muted-foreground">Meta Description</Label>
-                      <p className="text-sm text-muted-foreground">{seoResults.description}</p>
-                    </div>
-                  </>
-                ) : (
-                  <div className="h-full flex flex-col items-center justify-center p-10 text-center border border-dashed rounded-2xl opacity-50">
-                    <Search className="h-10 w-10 mb-2" />
-                    <p className="text-sm">Enter a topic to generate SEO tags.</p>
-                  </div>
-                )}
-              </div>
             </div>
           )}
         </div>

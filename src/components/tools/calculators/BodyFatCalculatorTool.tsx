@@ -1,283 +1,192 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { 
-	ActivityIcon, 
-	CopyIcon, 
-	CheckCircleIcon,
-	TrendingUpIcon 
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { GlassCard } from "../shared/WorkspaceComponents";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { toast } from "sonner";
+import { useState } from "react";
+import { Ruler } from "lucide-react";
+import { ToolShell, ToolGrid, ToolGridMain, ToolGridSide, ToolPanel, ToolSectionTitle, ToolField, ToolModeTabs, DS } from "@/components/tools/shared/design-system";
+import { CopySummaryButton } from "@/components/tools/calculators/CopySummaryButton";
+import { HeightField, SexField, WeightField } from "@/components/tools/calculators/body/BodyFields";
+import { useBodyForm } from "@/components/tools/calculators/body/useBodyForm";
+import { ACE_BANDS, CM_PER_IN, aceBand, kgToLb, navyBodyFat, type UnitSystem } from "@/lib/health/body-metrics";
+import { cn } from "@/lib/utils";
 
-interface BodyFatResult {
-	bodyFat: number;
-	fatMass: number;
-	leanMass: number;
-	category: string;
-	unit: string;
-}
+const read = (text: string) => (text.trim() === "" ? Number.NaN : Number(text));
+const tenth = (n: number) => String(Math.round(n * 10) / 10);
+
+/** Tape sizes outside these cannot belong to an adult. */
+const NECK = { min: 24, max: 65 };
+const TRUNK = { min: 45, max: 200 };
 
 export default function BodyFatCalculatorTool() {
-	const [gender, setGender] = useState("male");
-	const [weight, setWeight] = useState("70");
-	const [weightUnit, setWeightUnit] = useState("kg");
-	const [height, setHeight] = useState("175");
-	const [heightUnit, setHeightUnit] = useState("cm");
-	const [waist, setWaist] = useState("80");
+	const form = useBodyForm();
 	const [neck, setNeck] = useState("38");
-	const [hip, setHip] = useState("95"); // only female
+	const [waist, setWaist] = useState("80");
+	const [hip, setHip] = useState("95");
+	const { sex, units, kg, cm, errors } = form;
+	const metric = units === "metric";
+	const unit = metric ? "cm" : "in";
+	const toCm = (text: string) => (metric ? read(text) : read(text) * CM_PER_IN);
 
-	const [result, setResult] = useState<BodyFatResult | null>(null);
-	const [copied, setCopied] = useState(false);
-
-	const calculateBodyFat = () => {
-		const weightVal = parseFloat(weight);
-		const heightVal = parseFloat(height);
-		const waistVal = parseFloat(waist);
-		const neckVal = parseFloat(neck);
-		const hipVal = parseFloat(hip);
-
-		if (
-			isNaN(weightVal) || isNaN(heightVal) || isNaN(waistVal) || isNaN(neckVal) ||
-			weightVal <= 0 || heightVal <= 0 || waistVal <= 0 || neckVal <= 0
-		) {
-			setResult(null);
-			return;
-		}
-
-		// Convert everything to inches for US Navy Formula
-		const hInches = heightUnit === "cm" ? heightVal / 2.54 : heightVal;
-		const wInches = heightUnit === "cm" ? waistVal / 2.54 : waistVal;
-		const nInches = heightUnit === "cm" ? neckVal / 2.54 : neckVal;
-		const hipInches = heightUnit === "cm" ? hipVal / 2.54 : hipVal;
-
-		let bf = 0;
-
-		if (gender === "male") {
-			// US Navy male formula:
-			// BF% = 86.010 * log10(waist - neck) - 70.041 * log10(height) + 36.76
-			const diff = wInches - nInches;
-			if (diff <= 0) {
-				setResult(null);
-				return;
-			}
-			bf = 86.010 * Math.log10(diff) - 70.041 * Math.log10(hInches) + 36.76;
-		} else {
-			// US Navy female formula:
-			// BF% = 163.205 * log10(waist + hip - neck) - 97.684 * log10(height) - 78.387
-			if (isNaN(hipVal) || hipVal <= 0) {
-				setResult(null);
-				return;
-			}
-			const sum = wInches + hipInches - nInches;
-			if (sum <= 0) {
-				setResult(null);
-				return;
-			}
-			bf = 163.205 * Math.log10(sum) - 97.684 * Math.log10(hInches) - 78.387;
-		}
-
-		const bfPercentage = Math.max(2, Math.min(60, bf));
-		const fatMass = weightVal * (bfPercentage / 100);
-		const leanMass = weightVal - fatMass;
-
-		// Classify category
-		let category = "Average";
-		if (gender === "male") {
-			if (bfPercentage < 6) category = "Essential Fat";
-			else if (bfPercentage < 14) category = "Athletes";
-			else if (bfPercentage < 18) category = "Fitness";
-			else if (bfPercentage < 25) category = "Average";
-			else category = "Obese";
-		} else {
-			if (bfPercentage < 14) category = "Essential Fat";
-			else if (bfPercentage < 21) category = "Athletes";
-			else if (bfPercentage < 25) category = "Fitness";
-			else if (bfPercentage < 32) category = "Average";
-			else category = "Obese";
-		}
-
-		setResult({
-			bodyFat: parseFloat(bfPercentage.toFixed(1)),
-			fatMass: parseFloat(fatMass.toFixed(1)),
-			leanMass: parseFloat(leanMass.toFixed(1)),
-			category,
-			unit: weightUnit
-		});
+	const changeUnits = (next: string) => {
+		if (next === units) return;
+		const convert = (text: string) => {
+			const n = read(text);
+			return Number.isFinite(n) ? tenth(next === "us" ? n / CM_PER_IN : n * CM_PER_IN) : text;
+		};
+		setNeck(convert);
+		setWaist(convert);
+		setHip(convert);
+		form.setUnits(next as UnitSystem);
 	};
 
-	useEffect(() => {
-		calculateBodyFat();
-	}, [gender, weight, weightUnit, height, heightUnit, waist, neck, hip]);
-
-	const copySummary = () => {
-		if (!result) return;
-		const summary = `Body Composition Projections:\n- Body Fat: ${result.bodyFat}%\n- Category: ${result.category}\n- Fat Mass: ${result.fatMass} ${result.unit}\n- Lean Mass: ${result.leanMass} ${result.unit}`;
-		navigator.clipboard.writeText(summary);
-		setCopied(true);
-		toast.success("Metrics copied!");
-		setTimeout(() => setCopied(false), 2000);
+	const tapeError = (value: number, range: { min: number; max: number }, name: string) => {
+		if (!Number.isFinite(value) || value <= 0) return `Enter your ${name} measurement.`;
+		if (value >= range.min && value <= range.max) return null;
+		const [low, high] = metric ? [range.min, range.max] : [Math.ceil(range.min / CM_PER_IN), Math.floor(range.max / CM_PER_IN)];
+		return `Enter a ${name} from ${low} to ${high} ${unit}.`;
 	};
+	const neckCm = toCm(neck);
+	const waistCm = toCm(waist);
+	const hipCm = toCm(hip);
+	const neckError = tapeError(neckCm, NECK, "neck");
+	const waistError = tapeError(waistCm, TRUNK, "waist") ?? (!neckError && waistCm <= neckCm ? "The waist must be larger than the neck." : null);
+	const hipError = sex === "female" ? tapeError(hipCm, TRUNK, "hip") : null;
+
+	const ready = !errors.height && !neckError && !waistError && !hipError;
+	const percent = ready ? navyBodyFat({ sex, heightCm: cm, neckCm, waistCm, hipCm }) : null;
+	const rounded = percent === null ? null : Math.round(percent * 10) / 10;
+	const band = rounded === null ? null : aceBand(sex, rounded);
+	const implausible = rounded !== null && (band === null || rounded > 60);
+	const fatKg = rounded !== null && !implausible && !errors.weight ? (kg * rounded) / 100 : null;
+	const mass = (value: number) => (metric ? `${value.toFixed(1)} kg` : `${kgToLb(value).toFixed(1)} lb`);
+	const ratio = !errors.height && !waistError && !implausible ? waistCm / cm : null;
 
 	return (
-		<div className="w-full max-w-5xl mx-auto space-y-12 pb-24 animate-in">
-			<div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-				{/* Inputs */}
-				<div className="lg:col-span-7 space-y-6">
-					<GlassCard className="p-8 space-y-6">
-						<h3 className="text-2xl font-bold flex items-center gap-2 mb-4">
-							<ActivityIcon className="text-primary w-6 h-6 animate-pulse" />
-							Tape Measurements
-						</h3>
-
-						<div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-							<div className="space-y-2">
-								<label className="text-sm font-bold">Gender</label>
-								<Select value={gender} onValueChange={(v: string) => setGender(v)}>
-									<SelectTrigger className="h-12 rounded-xl bg-muted/20 font-bold border-border/40">
-										<SelectValue />
-									</SelectTrigger>
-									<SelectContent className="rounded-xl border-border/40">
-										<SelectItem value="male" className="rounded-lg">Male</SelectItem>
-										<SelectItem value="female" className="rounded-lg">Female</SelectItem>
-									</SelectContent>
-								</Select>
-							</div>
-
-							<div className="space-y-2">
-								<label className="text-sm font-bold">Weight</label>
-								<div className="relative">
-									<input
-										type="number"
-										value={weight}
-										onChange={(e: React.ChangeEvent<HTMLInputElement>) => setWeight(e.target.value)}
-										className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 pr-24 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-									/>
-									<select
-										value={weightUnit}
-										onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setWeightUnit(e.target.value)}
-										className="absolute right-3 top-3 h-8 rounded-lg bg-background border border-border/60 px-2 text-xs font-bold focus:outline-none"
-									>
-										<option value="kg">kg</option>
-										<option value="lbs">lbs</option>
-									</select>
-								</div>
-							</div>
-
-							<div className="space-y-2">
-								<label className="text-sm font-bold">Height</label>
-								<div className="relative">
-									<input
-										type="number"
-										value={height}
-										onChange={(e: React.ChangeEvent<HTMLInputElement>) => setHeight(e.target.value)}
-										className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 pr-24 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-									/>
-									<select
-										value={heightUnit}
-										onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setHeightUnit(e.target.value)}
-										className="absolute right-3 top-3 h-8 rounded-lg bg-background border border-border/60 px-2 text-xs font-bold focus:outline-none"
-									>
-										<option value="cm">cm</option>
-										<option value="inches">inches</option>
-									</select>
-								</div>
-							</div>
-
-							<div className="space-y-2">
-								<label className="text-sm font-bold">Neck Circumference ({heightUnit})</label>
-								<input
+		<ToolShell>
+			<ToolModeTabs
+				ariaLabel="Units"
+				tabs={[
+					{ value: "metric", label: "Metric (kg, cm)" },
+					{ value: "us", label: "US (lb, ft, in)" },
+				]}
+				value={units}
+				onChange={changeUnits}
+			/>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle
+							icon={<Ruler className="h-4 w-4" aria-hidden="true" />}
+							title="Tape measurements"
+							subtitle="Keep the tape level and snug without pressing in. Measure twice and use the average."
+						/>
+						<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+							<SexField form={form} id="fat-sex" />
+							<HeightField form={form} />
+							<ToolField
+								label={`Neck (${unit})`}
+								type="number"
+								inputMode="decimal"
+								min="0"
+								step="0.1"
+								value={neck}
+								onChange={(e) => setNeck(e.target.value)}
+								error={neckError}
+								hint="Just below the voice box, tape sloping slightly down at the front."
+							/>
+							<ToolField
+								label={`Waist (${unit})`}
+								type="number"
+								inputMode="decimal"
+								min="0"
+								step="0.1"
+								value={waist}
+								onChange={(e) => setWaist(e.target.value)}
+								error={waistError}
+								hint={sex === "male" ? "Men: level with the navel, after breathing out." : "Women: at the narrowest point, after breathing out."}
+							/>
+							{sex === "female" && (
+								<ToolField
+									label={`Hips (${unit})`}
 									type="number"
-									value={neck}
-									onChange={(e: React.ChangeEvent<HTMLInputElement>) => setNeck(e.target.value)}
-									className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
+									inputMode="decimal"
+									min="0"
+									step="0.1"
+									value={hip}
+									onChange={(e) => setHip(e.target.value)}
+									error={hipError}
+									hint="Around the widest part of the buttocks."
 								/>
-							</div>
-
-							<div className="space-y-2">
-								<label className="text-sm font-bold">Waist Circumference ({heightUnit})</label>
-								<input
-									type="number"
-									value={waist}
-									onChange={(e: React.ChangeEvent<HTMLInputElement>) => setWaist(e.target.value)}
-									className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-								/>
-							</div>
-
-							{gender === "female" && (
-								<div className="space-y-2 animate-in">
-									<label className="text-sm font-bold">Hip Circumference ({heightUnit})</label>
-									<input
-										type="number"
-										value={hip}
-										onChange={(e: React.ChangeEvent<HTMLInputElement>) => setHip(e.target.value)}
-										className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-									/>
-								</div>
 							)}
+							<WeightField form={form} optional />
 						</div>
-					</GlassCard>
-				</div>
-
-				{/* Output Display */}
-				<div className="lg:col-span-5 space-y-8">
-					<GlassCard className="p-8 flex flex-col h-full justify-between">
-						<div className="space-y-6">
-							<div className="flex justify-between items-center">
-								<span className="font-bold text-2xl">Analysis</span>
-								<TrendingUpIcon className="text-primary w-6 h-6 animate-pulse" />
-							</div>
-
-							{result && (
-								<div className="space-y-6">
-									<div className="p-6 bg-primary/10 border border-primary/20 rounded-2xl text-center">
-										<div className="text-5xl font-black text-primary font-mono">{result.bodyFat}%</div>
-										<div className="text-sm text-muted-foreground font-bold mt-2">Body Fat Percentage</div>
-									</div>
-
-									<div className="border-t border-border/40 pt-6 space-y-4">
-										<div className="flex justify-between text-sm">
-											<span className="text-muted-foreground font-medium">Category:</span>
-											<span className="font-bold text-foreground">{result.category}</span>
-										</div>
-										<div className="flex justify-between text-sm">
-											<span className="text-muted-foreground font-medium">Fat Mass:</span>
-											<span className="font-bold text-foreground font-mono">{result.fatMass} {result.unit}</span>
-										</div>
-										<div className="flex justify-between text-sm">
-											<span className="text-muted-foreground font-medium">Lean Mass:</span>
-											<span className="font-bold text-foreground font-mono">{result.leanMass} {result.unit}</span>
-										</div>
-									</div>
+						<p className="text-xs text-(--color-text-secondary)">Weight does not change the percentage. It only splits your weight into fat and lean mass.</p>
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<ToolPanel aria-live="polite">
+						<ToolSectionTitle title="Estimated body fat" />
+						{rounded === null && <p className="text-sm text-(--color-text-secondary)">Correct the marked field to see the estimate.</p>}
+						{rounded !== null && implausible && (
+							<p role="status" className="text-sm">
+								The formula gives {rounded.toFixed(1)}%, which is not believable for {sex === "male" ? "a man" : "a woman"}. Measure again and check that every number is in {unit === "in" ? "inches" : "centimetres"}.
+							</p>
+						)}
+						{rounded !== null && !implausible && band && (
+							<>
+								<div>
+									<p className="text-4xl font-bold tracking-tight">{rounded.toFixed(1)}%</p>
+									<p className="mt-1 text-sm text-(--color-text-secondary)">US Navy tape method. Read it as a range of about 3 to 4 points either way.</p>
 								</div>
-							)}
-						</div>
-
-						<div className="mt-8">
-							<Button
-								onClick={copySummary}
-								disabled={!result}
-								className="w-full h-16 rounded-[1.5rem] font-bold bg-primary hover:scale-[1.01] active:scale-[0.99] transition-all shadow-xl shadow-primary/20 flex items-center justify-center gap-2"
-							>
-								{copied ? (
-									<>
-										<CheckCircleIcon className="w-5 h-5" />
-										COPIED RESULTS!
-									</>
-								) : (
-									<>
-										<CopyIcon className="w-5 h-5" />
-										COPY METRICS
-									</>
+								{fatKg !== null && (
+									<dl className="space-y-1.5 text-sm">
+										<div className="flex justify-between gap-3 border-t border-(--color-border) pt-3">
+											<dt className="text-(--color-text-secondary)">Fat mass</dt>
+											<dd className="font-mono">{mass(fatKg)}</dd>
+										</div>
+										<div className="flex justify-between gap-3">
+											<dt className="text-(--color-text-secondary)">Lean mass</dt>
+											<dd className="font-mono">{mass(kg - fatKg)}</dd>
+										</div>
+									</dl>
 								)}
-							</Button>
-						</div>
-					</GlassCard>
-				</div>
-			</div>
-		</div>
+							</>
+						)}
+						{ratio !== null && (
+							<p className="text-sm">
+								Waist-to-height ratio: <strong>{ratio.toFixed(2)}</strong>
+								<span className="block text-xs text-(--color-text-secondary)">UK health advice (NICE) is to keep it under 0.5.</span>
+							</p>
+						)}
+						<CopySummaryButton
+							label="Copy the result"
+							text={
+								rounded !== null && !implausible && band
+									? `Body fat (US Navy tape method): ${rounded.toFixed(1)}%, ACE band: ${band.name}${fatKg !== null ? `. Fat ${mass(fatKg)}, lean ${mass(kg - fatKg)}` : ""}`
+									: null
+							}
+						/>
+						<p className="text-xs text-(--color-text-secondary) leading-relaxed">An estimate for adults, not medical advice. Not valid in pregnancy.</p>
+					</ToolPanel>
+					<ToolPanel>
+						<ToolSectionTitle title={`ACE chart, ${sex === "male" ? "men" : "women"}`} />
+						<ul className="space-y-1 text-sm">
+							{ACE_BANDS[sex].map((b) => {
+								const active = !implausible && band?.name === b.name;
+								return (
+									<li key={b.name} className={cn("flex justify-between gap-3 px-2 py-1", DS.radius.lg, active && "bg-(--color-background-muted) font-semibold")}>
+										<span>
+											{b.name}
+											{active ? " (you)" : ""}
+										</span>
+										<span className="font-mono">{b.label}</span>
+									</li>
+								);
+							})}
+						</ul>
+						<p className="text-xs text-(--color-text-secondary)">Bands from the American Council on Exercise.</p>
+					</ToolPanel>
+				</ToolGridSide>
+			</ToolGrid>
+		</ToolShell>
 	);
 }

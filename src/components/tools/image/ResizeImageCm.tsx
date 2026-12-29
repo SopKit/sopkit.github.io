@@ -1,436 +1,556 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
-import { Upload, Download, RefreshCw, Sliders, Check, AlertCircle, FileImage, Trash2, Shield, Eye } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { ArrowLeftRight, Download, FileImage, Ruler, Trash2 } from "lucide-react";
+import {
+	DS,
+	ToolDropzone,
+	ToolField,
+	ToolFileBar,
+	ToolGrid,
+	ToolGridMain,
+	ToolGridSide,
+	ToolPanel,
+	ToolPreviewFrame,
+	ToolSectionTitle,
+	ToolShell,
+} from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { toast } from "sonner";
+import { readDensity } from "@/lib/image/density";
+import {
+	baseName,
+	decodePhoto,
+	drawToSize,
+	encodeForPrint,
+	type FitShape,
+	looksLikeImage,
+	type PrintFormat,
+	saveBlob,
+	toBlob,
+} from "@/lib/image/print-render";
+import {
+	convertLength,
+	coverCrop,
+	DPI_CHOICES,
+	effectiveDpi,
+	formatLength,
+	fromPixels,
+	type LengthUnit,
+	MAX_PRINT_DPI,
+	MIN_PRINT_DPI,
+	parseLength,
+	SIZE_PRESETS,
+	sizeProblem,
+	toPixels,
+	UNIT_LABEL,
+} from "@/lib/image/print-size";
+import { type Drawable, drawableSize, errorMessage, releaseDrawable } from "@/lib/image/resize-canvas";
+import { cn } from "@/lib/utils";
 
-export default function ResizeImageCm({ defaultUnit = "cm", defaultDpi = "300" } = {}) {
-    const [image, setImage] = useState(null);
-    const [previewUrl, setPreviewUrl] = useState("");
-    const [originalInfo, setOriginalInfo] = useState(null);
-    
-    // Resize settings
-    const [unit, setUnit] = useState(defaultUnit); // "cm", "mm", "inch", "px"
-    const [widthVal, setWidthVal] = useState(
-        defaultUnit === "mm" ? "35" : 
-        defaultUnit === "inch" ? "2.0" : 
-        defaultUnit === "px" ? "600" : "3.5"
-    );
-    const [heightVal, setHeightVal] = useState(
-        defaultUnit === "mm" ? "45" : 
-        defaultUnit === "inch" ? "2.0" : 
-        defaultUnit === "px" ? "600" : "4.5"
-    );
-    const [dpi, setDpi] = useState(defaultDpi); // "150", "200", "300", "600"
-    const [maxKb, setMaxKb] = useState(50);
-    
-    // Processing state
-    const [processing, setProcessing] = useState(false);
-    const [resizedUrl, setResizedUrl] = useState("");
-    const [resizedSize, setResizedSize] = useState(0);
-    const [pixelWidth, setPixelWidth] = useState(0);
-    const [pixelHeight, setPixelHeight] = useState(0);
-    
-    const fileInputRef = useRef(null);
-    const canvasRef = useRef(null);
+type Shape = "keep" | FitShape;
 
-    // Convert values to pixels
-    const getPixelDimensions = () => {
-        const w = parseFloat(widthVal) || 0;
-        const h = parseFloat(heightVal) || 0;
-        const dpiVal = parseInt(dpi) || 300;
-        
-        let pxW = 0;
-        let pxH = 0;
-        
-        if (unit === "cm") {
-            pxW = Math.round((w / 2.54) * dpiVal);
-            pxH = Math.round((h / 2.54) * dpiVal);
-        } else if (unit === "mm") {
-            pxW = Math.round((w / 25.4) * dpiVal);
-            pxH = Math.round((h / 25.4) * dpiVal);
-        } else if (unit === "inch") {
-            pxW = Math.round(w * dpiVal);
-            pxH = Math.round(h * dpiVal);
-        } else {
-            // px
-            pxW = Math.round(w);
-            pxH = Math.round(h);
-        }
-        
-        return { w: pxW, h: pxH };
-    };
+const DEFAULT_SIZE: Record<LengthUnit, [string, string]> = {
+	cm: ["3.5", "4.5"],
+	mm: ["35", "45"],
+	inch: ["2", "2"],
+	px: ["600", "600"],
+};
 
-    const handleFileChange = (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        
-        if (!file.type.startsWith("image/")) {
-            toast.error("Please upload a valid image file.");
-            return;
-        }
-        
-        setOriginalInfo({
-            name: file.name,
-            sizeKb: (file.size / 1024).toFixed(1),
-            type: file.type
-        });
+const SHAPES: { value: Shape; label: string }[] = [
+	{ value: "crop", label: "Crop the edges" },
+	{ value: "pad", label: "Add white bars" },
+	{ value: "keep", label: "Keep its proportions" },
+	{ value: "stretch", label: "Stretch it" },
+];
 
-        const reader = new FileReader();
-        reader.onload = (event) => {
-            const img = new Image();
-            img.onload = () => {
-                setImage(img);
-                setPreviewUrl(event.target.result as string);
-                setTimeout(() => processImage(img), 100);
-            };
-            img.src = event.target.result as string;
-        };
-        reader.readAsDataURL(file);
-    };
+export const SELECT_CLASS =
+	"block h-11 w-full rounded-(--radius-element) border border-(--color-border-emphasized) bg-(--color-background-surface) px-3 text-base sm:text-sm text-(--color-text-primary) focus-visible:outline-2 focus-visible:outline-(--color-accent)";
 
-    const triggerFileSelect = () => {
-        fileInputRef.current.click();
-    };
+interface Photo {
+	image: Drawable;
+	name: string;
+	bytes: number;
+	width: number;
+	height: number;
+}
 
-    const processImage = (activeImage = image) => {
-        if (!activeImage) return;
-        setProcessing(true);
-        setResizedUrl("");
-        
-        setTimeout(() => {
-            try {
-                const canvas = canvasRef.current;
-                const ctx = canvas.getContext("2d");
-                
-                const dims = getPixelDimensions();
-                if (dims.w <= 0 || dims.h <= 0) {
-                    toast.error("Invalid width or height dimensions.");
-                    return;
-                }
-                
-                canvas.width = dims.w;
-                canvas.height = dims.h;
-                
-                // Crop and draw centered aspect-fill
-                const targetRatio = dims.w / dims.h;
-                const imgRatio = activeImage.width / activeImage.height;
-                
-                let sourceX = 0;
-                let sourceY = 0;
-                let sourceWidth = activeImage.width;
-                let sourceHeight = activeImage.height;
-                
-                if (imgRatio > targetRatio) {
-                    sourceWidth = activeImage.height * targetRatio;
-                    sourceX = (activeImage.width - sourceWidth) / 2;
-                } else if (imgRatio < targetRatio) {
-                    sourceHeight = activeImage.width / targetRatio;
-                    sourceY = (activeImage.height - sourceHeight) / 2;
-                }
-                
-                ctx.fillStyle = "#FFFFFF";
-                ctx.fillRect(0, 0, dims.w, dims.h);
-                ctx.drawImage(
-                    activeImage,
-                    sourceX, sourceY, sourceWidth, sourceHeight,
-                    0, 0, dims.w, dims.h
-                );
-                
-                // Binary search compression
-                let quality = 0.9;
-                let dataUrl = "";
-                let sizeBytes = 0;
-                let sizeKb = 0;
-                let minQ = 0.01;
-                let maxQ = 0.99;
-                
-                for (let i = 0; i < 12; i++) {
-                    dataUrl = canvas.toDataURL("image/jpeg", quality);
-                    sizeBytes = Math.round((dataUrl.split(",")[1].length * 3) / 4);
-                    sizeKb = sizeBytes / 1024;
-                    
-                    if (sizeKb > maxKb) {
-                        maxQ = quality;
-                        quality = (minQ + quality) / 2;
-                    } else if (sizeKb < maxKb - 5 && quality < 0.95) {
-                        minQ = quality;
-                        quality = (maxQ + quality) / 2;
-                    } else {
-                        break;
-                    }
-                }
-                
-                setResizedUrl(dataUrl);
-                setResizedSize(parseFloat(sizeKb.toFixed(1)));
-                setPixelWidth(dims.w);
-                setPixelHeight(dims.h);
-                toast.success("Image successfully resized!");
-            } catch (err) {
-                console.error(err);
-                toast.error("Failed to process image.");
-            } finally {
-                setProcessing(false);
-            }
-        }, 100);
-    };
+interface Result {
+	blob: Blob;
+	url: string;
+	name: string;
+	width: number;
+	height: number;
+	quality: number;
+	format: PrintFormat;
+	fits: boolean;
+	/** Read back from the finished file, not assumed. */
+	taggedDpi: number | null;
+	dpi: number;
+}
 
-    // Re-process when dimensions, unit, or limits change
-    useEffect(() => {
-        if (image) {
-            processImage();
-        }
-    }, [image, unit, widthVal, heightVal, dpi, maxKb]);
+const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
 
-    const handleDownload = () => {
-        if (!resizedUrl) return;
-        const link = document.createElement("a");
-        link.download = `resized_${widthVal}x${heightVal}${unit}_${dpi}dpi.jpg`;
-        link.href = resizedUrl;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    };
+interface Props {
+	defaultUnit?: LengthUnit;
+	defaultDpi?: string;
+}
 
-    const handleClear = () => {
-        setImage(null);
-        setPreviewUrl("");
-        setResizedUrl("");
-        setOriginalInfo(null);
-        if (fileInputRef.current) {
-            fileInputRef.current.value = "";
-        }
-    };
+export default function ResizeImageCm({ defaultUnit = "cm", defaultDpi = "300" }: Props = {}) {
+	const [photo, setPhoto] = useState<Photo | null>(null);
+	const [loadError, setLoadError] = useState("");
+	const [unit, setUnit] = useState<LengthUnit>(defaultUnit);
+	const [widthText, setWidthText] = useState(DEFAULT_SIZE[defaultUnit][0]);
+	const [heightText, setHeightText] = useState(DEFAULT_SIZE[defaultUnit][1]);
+	const [driver, setDriver] = useState<"width" | "height">("width");
+	const [shape, setShape] = useState<Shape>("crop");
+	const [cropPosition, setCropPosition] = useState(50);
+	const [dpiChoice, setDpiChoice] = useState(defaultDpi);
+	const [customDpi, setCustomDpi] = useState("250");
+	const [maxKb, setMaxKb] = useState("");
+	const [format, setFormat] = useState<PrintFormat>("jpeg");
+	const [result, setResult] = useState<Result | null>(null);
+	const [working, setWorking] = useState(false);
+	const [renderError, setRenderError] = useState("");
+	const photoRef = useRef<Photo | null>(null);
+	const loadId = useRef(0);
+	const cropId = useId();
 
-    return (
-        <div className="w-full max-w-4xl mx-auto space-y-8 animate-in fade-in duration-300">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-                
-                {/* Control Panel */}
-                <div className="md:col-span-7 space-y-6">
-                    <Card className="border border-border/40 bg-card/20 backdrop-blur-sm shadow-md">
-                        <CardContent className="p-6 space-y-6">
-                            
-                            {/* File Upload Zone */}
-                            {!previewUrl ? (
-                                <div
-                                    onClick={triggerFileSelect}
-                                    className="border-2 border-dashed border-border/60 hover:border-primary/50 transition-all p-12 text-center cursor-pointer space-y-4 hover:bg-muted/10 group rounded-xl"
-                                >
-                                    <input
-                                        type="file"
-                                        ref={fileInputRef}
-                                        onChange={handleFileChange}
-                                        accept="image/*"
-                                        className="hidden"
-                                    />
-                                    <div className="p-4 bg-primary/10 text-primary rounded-full w-fit mx-auto group-hover:scale-110 transition-transform">
-                                        <Upload className="h-8 w-8" />
-                                    </div>
-                                    <div className="space-y-2">
-                                        <p className="font-bold text-lg">Upload Image to Resize</p>
-                                        <p className="text-sm text-muted-foreground">Select JPG, JPEG, PNG, or WebP</p>
-                                    </div>
-                                </div>
-                            ) : (
-                                <div className="space-y-4">
-                                    <div className="relative border border-border/40 bg-muted/10 p-4 rounded-xl">
-                                        <img
-                                            src={previewUrl}
-                                            alt="Uploaded preview"
-                                            className="max-h-[220px] mx-auto object-contain shadow-sm border border-border/20"
-                                        />
-                                        <Button aria-label="Remove file"
-                                            variant="destructive"
-                                            size="icon"
-                                            onClick={handleClear}
-                                            className="absolute top-2 right-2 rounded-full h-8 w-8 shadow-md"
-                                        >
-                                            <Trash2 className="h-4 w-4" />
-                                        </Button>
-                                    </div>
-                                    {originalInfo && (
-                                        <div className="flex flex-wrap items-center justify-between text-xs text-muted-foreground bg-muted/20 px-3 py-2 border border-border/10 rounded-xl">
-                                            <span>Original Size: <strong>{originalInfo.sizeKb} KB</strong></span>
-                                            <span>File Type: <strong>{originalInfo.type.split("/")[1].toUpperCase()}</strong></span>
-                                        </div>
-                                    )}
-                                </div>
-                            )}
+	useEffect(
+		() => () => {
+			if (photoRef.current) releaseDrawable(photoRef.current.image);
+		},
+		[],
+	);
+	useEffect(() => {
+		const url = result?.url;
+		return () => {
+			if (url) URL.revokeObjectURL(url);
+		};
+	}, [result?.url]);
 
-                            {/* Dimension Settings */}
-                            <div className="space-y-4 pt-4 border-t border-border/40">
-                                <div className="flex items-center gap-2 mb-2 text-sm font-semibold text-primary">
-                                    <Sliders className="h-4 w-4" />
-                                    <span>Physical Dimension Rules</span>
-                                </div>
+	const dpi = Number(dpiChoice === "custom" ? customDpi : dpiChoice);
+	const dpiError =
+		Number.isInteger(dpi) && dpi >= MIN_PRINT_DPI && dpi <= MAX_PRINT_DPI
+			? ""
+			: `Use a whole number from ${MIN_PRINT_DPI} to ${MAX_PRINT_DPI}.`;
+	const safeDpi = dpiError ? 300 : dpi;
 
-                                <div className="grid grid-cols-3 gap-4">
-                                    <div className="space-y-2">
-                                        <Label htmlFor="unit-select">Dimension Unit</Label>
-                                        <Select value={unit} onValueChange={(v) => {
-                                            setUnit(v);
-                                            // Reset logical defaults depending on unit selection
-                                            if (v === "cm") { setWidthVal("3.5"); setHeightVal("4.5"); }
-                                            else if (v === "mm") { setWidthVal("35"); setHeightVal("45"); }
-                                            else if (v === "inch") { setWidthVal("1.5"); setHeightVal("2.0"); }
-                                            else { setWidthVal("350"); setHeightVal("450"); }
-                                        }}>
-                                            <SelectTrigger id="unit-select" className="border-primary/10 h-10">
-                                                <SelectValue />
-                                            </SelectTrigger>
-                                            <SelectContent>
-                                                <SelectItem value="cm">Centimeters (cm)</SelectItem>
-                                                <SelectItem value="mm">Millimeters (mm)</SelectItem>
-                                                <SelectItem value="inch">Inches (in)</SelectItem>
-                                                <SelectItem value="px">Pixels (px)</SelectItem>
-                                            </SelectContent>
-                                        </Select>
-                                    </div>
+	const lockRatio = shape === "keep" && photo !== null;
+	const typed = { width: parseLength(widthText), height: parseLength(heightText) };
+	const isLength = (value: number) => Number.isFinite(value) && value > 0;
+	const widthError = !isLength(typed.width) && !(lockRatio && driver === "height") ? "Enter a number above zero." : "";
+	const heightError = !isLength(typed.height) && !(lockRatio && driver === "width") ? "Enter a number above zero." : "";
 
-                                    <div className="space-y-2">
-                                        <Label htmlFor="width-input">Width ({unit})</Label>
-                                        <Input
-                                            id="width-input"
-                                            type="text"
-                                            value={widthVal}
-                                            onChange={(e) => setWidthVal(e.target.value)}
-                                            className="h-10 text-base"
-                                        />
-                                    </div>
+	const target = useMemo(() => {
+		if (dpiError || widthError || heightError) return null;
+		if (lockRatio && photo) {
+			const ratio = photo.width / photo.height;
+			if (driver === "width") {
+				const width = toPixels(typed.width, unit, dpi);
+				return { width, height: Math.max(1, Math.round(width / ratio)) };
+			}
+			const height = toPixels(typed.height, unit, dpi);
+			return { width: Math.max(1, Math.round(height * ratio)), height };
+		}
+		return { width: toPixels(typed.width, unit, dpi), height: toPixels(typed.height, unit, dpi) };
+	}, [dpiError, widthError, heightError, lockRatio, photo, driver, typed.width, typed.height, unit, dpi]);
 
-                                    <div className="space-y-2">
-                                        <Label htmlFor="height-input">Height ({unit})</Label>
-                                        <Input
-                                            id="height-input"
-                                            type="text"
-                                            value={heightVal}
-                                            onChange={(e) => setHeightVal(e.target.value)}
-                                            className="h-10 text-base"
-                                        />
-                                    </div>
-                                </div>
+	const tooBig = target ? sizeProblem(target) : null;
+	const shownWidth =
+		lockRatio && driver === "height" && target ? formatLength(fromPixels(target.width, unit, safeDpi), unit) : widthText;
+	const shownHeight =
+		lockRatio && driver === "width" && target ? formatLength(fromPixels(target.height, unit, safeDpi), unit) : heightText;
 
-                                <div className="grid grid-cols-2 gap-4">
-                                    <div className="space-y-2">
-                                        <Label htmlFor="dpi-select">Print Resolution (DPI)</Label>
-                                        <Select value={dpi} onValueChange={setDpi} disabled={unit === "px"}>
-                                            <SelectTrigger id="dpi-select" className="border-primary/10 h-10">
-                                                <SelectValue />
-                                            </SelectTrigger>
-                                            <SelectContent>
-                                                <SelectItem value="150">150 DPI (Web display)</SelectItem>
-                                                <SelectItem value="200">200 DPI (Exam portals)</SelectItem>
-                                                <SelectItem value="300">300 DPI (Standard print)</SelectItem>
-                                                <SelectItem value="600">600 DPI (High-quality print)</SelectItem>
-                                            </SelectContent>
-                                        </Select>
-                                    </div>
+	const limitKb = maxKb.trim() === "" ? null : parseLength(maxKb);
+	const limitError = limitKb !== null && !(limitKb >= 1) ? "Enter 1 or more, or leave it empty for no limit." : "";
+	const maxBytes = limitKb === null || limitError ? null : Math.floor(limitKb * 1000);
 
-                                    <div className="space-y-2">
-                                        <Label htmlFor="max-kb-input">Max Size Limit (KB)</Label>
-                                        <Input
-                                            id="max-kb-input"
-                                            type="number"
-                                            value={maxKb}
-                                            onChange={(e) => setMaxKb(parseInt(e.target.value) || 0)}
-                                            className="h-10 text-base"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
-                </div>
+	const crop = photo && target ? coverCrop(photo, target, cropPosition / 100) : null;
+	const realDpi =
+		photo && target && crop
+			? shape === "crop"
+				? effectiveDpi(crop.width, target.width, safeDpi)
+				: shape === "stretch"
+					? Math.min(effectiveDpi(photo.width, target.width, safeDpi), effectiveDpi(photo.height, target.height, safeDpi))
+					: Math.max(effectiveDpi(photo.width, target.width, safeDpi), effectiveDpi(photo.height, target.height, safeDpi))
+			: null;
 
-                {/* Output Panel */}
-                <div className="md:col-span-5 space-y-6">
-                    <Card className="border-2 border-primary/10 bg-card/30 backdrop-blur-sm shadow-xl min-h-[300px] flex flex-col justify-between">
-                        <CardContent className="p-6 flex-1 flex flex-col justify-between space-y-6">
-                            <div className="space-y-4 text-center">
-                                <h3 className="text-xl font-bold border-b border-border/20 pb-2 flex items-center justify-center gap-2">
-                                    <Eye className="h-5 w-5 text-primary" />
-                                    <span>Resized Output</span>
-                                </h3>
-                                
-                                {processing && (
-                                    <div className="h-48 flex flex-col items-center justify-center space-y-4">
-                                        <RefreshCw className="h-10 w-10 text-primary animate-spin" />
-                                        <p className="text-muted-foreground text-sm font-medium">Converting physical units...</p>
-                                    </div>
-                                )}
+	const sizeName = `${parseLength(shownWidth)}x${parseLength(shownHeight)}${UNIT_LABEL[unit]}`;
+	const targetWidth = target?.width;
+	const targetHeight = target?.height;
+	useEffect(() => {
+		if (!photo || !targetWidth || !targetHeight || tooBig || limitError) {
+			setResult(null);
+			setWorking(false);
+			return;
+		}
+		let cancelled = false;
+		setWorking(true);
+		setRenderError("");
+		const timer = setTimeout(async () => {
+			try {
+				const canvas = drawToSize(
+					photo.image,
+					{ width: targetWidth, height: targetHeight },
+					{
+						fit: shape === "keep" ? "stretch" : shape,
+						cropPosition: cropPosition / 100,
+						background: format === "jpeg" || shape === "pad" ? "#ffffff" : null,
+					},
+				);
+				const encoded = await encodeForPrint(canvas, format, dpi, maxBytes);
+				if (cancelled) return;
+				const blob = toBlob(encoded.data, format);
+				setResult({
+					blob,
+					url: URL.createObjectURL(blob),
+					name: `${baseName(photo.name)}-${sizeName}-${dpi}dpi.${format === "png" ? "png" : "jpg"}`,
+					width: targetWidth,
+					height: targetHeight,
+					quality: encoded.quality,
+					format,
+					fits: encoded.fits,
+					taggedDpi: readDensity(encoded.data)?.x ?? null,
+					dpi,
+				});
+			} catch (error) {
+				if (!cancelled) {
+					setResult(null);
+					setRenderError(errorMessage(error));
+				}
+			} finally {
+				if (!cancelled) setWorking(false);
+			}
+		}, 200);
+		return () => {
+			cancelled = true;
+			clearTimeout(timer);
+		};
+	}, [photo, targetWidth, targetHeight, tooBig, limitError, shape, cropPosition, format, dpi, maxBytes, sizeName]);
 
-                                {!processing && !resizedUrl && (
-                                    <div className="h-48 flex flex-col items-center justify-center border border-dashed border-border/40 rounded-xl p-6 bg-muted/5">
-                                        <FileImage className="h-10 w-10 text-muted-foreground/40 mb-2" />
-                                        <p className="text-xs text-muted-foreground">Upload a file to preview resized statistics.</p>
-                                    </div>
-                                )}
+	const openFiles = async (files: File[]) => {
+		const file = files[0];
+		if (!file) return;
+		const id = ++loadId.current;
+		if (!looksLikeImage(file)) {
+			setLoadError(`${file.name} is not an image. Choose a JPG, PNG, WebP or HEIC photo.`);
+			return;
+		}
+		setLoadError("");
+		setWorking(true);
+		try {
+			const image = await decodePhoto(file);
+			if (id !== loadId.current) {
+				releaseDrawable(image);
+				return;
+			}
+			if (photoRef.current) releaseDrawable(photoRef.current.image);
+			const next: Photo = { image, name: file.name, bytes: file.size, ...drawableSize(image) };
+			photoRef.current = next;
+			setCropPosition(50);
+			setPhoto(next);
+		} catch (error) {
+			if (id === loadId.current) {
+				setLoadError(errorMessage(error));
+				setWorking(false);
+			}
+		}
+	};
 
-                                {!processing && resizedUrl && (
-                                    <div className="space-y-4">
-                                        <div className="border border-primary/20 bg-muted/10 p-4 rounded-xl flex items-center justify-center">
-                                            <img
-                                                src={resizedUrl}
-                                                alt="Output result"
-                                                className="border border-border/40 shadow-md bg-white object-contain"
-                                                style={{ width: `${pixelWidth}px`, height: `${pixelHeight}px`, maxWidth: "100%", maxHeight: "200px" }}
-                                            />
-                                        </div>
-                                        <div className="grid grid-cols-2 gap-2 text-sm bg-primary/5 border border-primary/10 rounded-xl py-2 px-3 text-left">
-                                            <div>
-                                                <span className="text-xs text-muted-foreground block font-semibold">Equivalent Resolution</span>
-                                                <span className="font-bold font-mono">{pixelWidth} x {pixelHeight} px</span>
-                                            </div>
-                                            <div>
-                                                <span className="text-xs text-muted-foreground block font-semibold">File Size</span>
-                                                <span className={`font-bold font-mono ${resizedSize > maxKb ? 'text-red-500' : 'text-emerald-500'}`}>
-                                                    {resizedSize} KB
-                                                </span>
-                                            </div>
-                                        </div>
-                                        {resizedSize <= maxKb && (
-                                            <div className="flex items-center gap-1.5 justify-center text-xs text-emerald-500 font-semibold bg-emerald-500/10 py-1.5 px-3 border border-emerald-500/20">
-                                                <Check className="h-4 w-4" /> Size compliant
-                                            </div>
-                                        )}
-                                        {resizedSize > maxKb && (
-                                            <div className="flex items-center gap-1.5 justify-center text-xs text-red-500 font-semibold bg-red-500/10 py-1.5 px-3 border border-red-500/20">
-                                                <AlertCircle className="h-4 w-4" /> Mismatch (under {maxKb}KB expected)
-                                            </div>
-                                        )}
-                                    </div>
-                                )}
-                            </div>
+	const clearPhoto = () => {
+		loadId.current++;
+		if (photoRef.current) releaseDrawable(photoRef.current.image);
+		photoRef.current = null;
+		setPhoto(null);
+		setRenderError("");
+	};
 
-                            <div className="space-y-4 pt-4 border-t border-border/20">
-                                <Button
-                                    type="button"
-                                    onClick={handleDownload}
-                                    disabled={!resizedUrl || processing}
-                                    className="w-full h-12 text-base font-bold bg-primary hover:bg-primary/90 text-primary-foreground gap-2"
-                                >
-                                    <Download className="h-5 w-5" />
-                                    Download Resized JPEG
-                                </Button>
-                                <div className="flex items-center justify-between text-[10px] text-muted-foreground">
-                                    <span className="flex items-center gap-1">
-                                        <Shield className="h-3.5 w-3.5 text-emerald-500" />
-                                        privacy-focused local operation
-                                    </span>
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
-                </div>
+	const changeUnit = (next: LengthUnit) => {
+		const convert = (text: string) => {
+			const value = parseLength(text);
+			return Number.isFinite(value) ? formatLength(convertLength(value, unit, next, safeDpi), next) : text;
+		};
+		setWidthText(convert(shownWidth));
+		setHeightText(convert(shownHeight));
+		setUnit(next);
+	};
 
-            </div>
-            <canvas ref={canvasRef} className="hidden" />
-        </div>
-    );
+	const changeShape = (next: Shape) => {
+		// Leaving "keep" hands over the size that was on screen.
+		setWidthText(shownWidth);
+		setHeightText(shownHeight);
+		setShape(next);
+	};
+
+	const paper = (width: number, height: number, at: number) =>
+		`${formatLength(fromPixels(width, "cm", at), "cm")} × ${formatLength(fromPixels(height, "cm", at), "cm")} cm`;
+
+	return (
+		<ToolShell>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						{photo ? (
+							<ToolFileBar>
+								<span className="min-w-0 break-all">
+									<strong className="text-(--color-text-primary)">{photo.name}</strong> · {photo.width} × {photo.height} px ·{" "}
+									{kb(photo.bytes)}
+								</span>
+								<Button variant="ghost" size="sm" onClick={clearPhoto}>
+									<Trash2 aria-hidden="true" className="mr-1.5 h-4 w-4" />
+									Remove photo
+								</Button>
+							</ToolFileBar>
+						) : (
+							<ToolDropzone
+								title="Choose a photo or signature"
+								subtitle="JPG, PNG, WebP or HEIC"
+								accept="image/*,.heic,.heif"
+								onFiles={openFiles}
+								className="p-6 md:p-8"
+							/>
+						)}
+						{loadError && (
+							<p role="alert" className="text-sm text-(--color-text-error)">
+								{loadError}
+							</p>
+						)}
+					</ToolPanel>
+
+					<ToolPanel>
+						<ToolSectionTitle icon={<Ruler aria-hidden="true" className="h-4 w-4" />} title="Size on paper" />
+						<div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+							<ToolField
+								label={`Width (${UNIT_LABEL[unit]})`}
+								inputMode="decimal"
+								value={shownWidth}
+								error={widthError}
+								onChange={(e) => {
+									setHeightText(shownHeight);
+									setDriver("width");
+									setWidthText(e.target.value);
+								}}
+							/>
+							<ToolField
+								label={`Height (${UNIT_LABEL[unit]})`}
+								inputMode="decimal"
+								value={shownHeight}
+								error={heightError}
+								onChange={(e) => {
+									setWidthText(shownWidth);
+									setDriver("height");
+									setHeightText(e.target.value);
+								}}
+							/>
+							<ToolField label="Unit" className="col-span-2 sm:col-span-1">
+								<select value={unit} onChange={(e) => changeUnit(e.target.value as LengthUnit)} className={SELECT_CLASS}>
+									<option value="cm">Centimeters</option>
+									<option value="mm">Millimeters</option>
+									<option value="inch">Inches</option>
+									<option value="px">Pixels</option>
+								</select>
+							</ToolField>
+						</div>
+
+						<div role="group" aria-label="Common sizes" className="flex flex-wrap gap-2">
+							{SIZE_PRESETS.map((preset) => {
+								const active =
+									unit === preset.unit && typed.width === preset.width && typed.height === preset.height && !lockRatio;
+								return (
+									<button
+										key={preset.id}
+										type="button"
+										aria-pressed={active}
+										onClick={() => {
+											setUnit(preset.unit);
+											setWidthText(String(preset.width));
+											setHeightText(String(preset.height));
+											if (shape === "keep") setShape("crop");
+										}}
+										className={cn(
+											"min-h-9 rounded-(--radius-full) border px-3 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)",
+											active
+												? "border-(--color-text-primary) bg-(--color-text-primary) font-semibold text-(--color-background-body)"
+												: "border-(--color-border-emphasized) text-(--color-text-primary) hover:bg-(--color-background-muted)",
+										)}
+									>
+										{preset.label}
+									</button>
+								);
+							})}
+							<button
+								type="button"
+								onClick={() => {
+									setWidthText(shownHeight);
+									setHeightText(shownWidth);
+									if (shape === "keep") setDriver(driver === "width" ? "height" : "width");
+								}}
+								className="inline-flex min-h-9 items-center gap-1.5 rounded-(--radius-full) border border-(--color-border-emphasized) px-3 text-xs text-(--color-text-primary) hover:bg-(--color-background-muted) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
+							>
+								<ArrowLeftRight aria-hidden="true" className="h-3.5 w-3.5" />
+								Swap width and height
+							</button>
+						</div>
+
+						<div className={cn("grid grid-cols-1 gap-4 sm:grid-cols-2", DS.panel.divider)}>
+							<ToolField label="Resolution (DPI)" error={dpiChoice === "custom" ? "" : dpiError}>
+								<select value={dpiChoice} onChange={(e) => setDpiChoice(e.target.value)} className={SELECT_CLASS}>
+									{DPI_CHOICES.map((value) => (
+										<option key={value} value={String(value)}>
+											{value} DPI{value === 300 ? " (print)" : value === 72 ? " (screen)" : ""}
+										</option>
+									))}
+									<option value="custom">Other…</option>
+								</select>
+							</ToolField>
+							{dpiChoice === "custom" && (
+								<ToolField
+									label="Your DPI"
+									inputMode="numeric"
+									value={customDpi}
+									error={dpiError}
+									onChange={(e) => setCustomDpi(e.target.value)}
+								/>
+							)}
+							<ToolField label="If the photo has another shape">
+								<select value={shape} onChange={(e) => changeShape(e.target.value as Shape)} className={SELECT_CLASS}>
+									{SHAPES.map((option) => (
+										<option key={option.value} value={option.value}>
+											{option.label}
+										</option>
+									))}
+								</select>
+							</ToolField>
+							<ToolField label="Save as">
+								<select value={format} onChange={(e) => setFormat(e.target.value as PrintFormat)} className={SELECT_CLASS}>
+									<option value="jpeg">JPG</option>
+									<option value="png">PNG (lossless, larger file)</option>
+								</select>
+							</ToolField>
+							{format === "jpeg" && (
+								<ToolField
+									label="Largest file size in KB (optional)"
+									inputMode="decimal"
+									placeholder="No limit"
+									value={maxKb}
+									error={limitError}
+									onChange={(e) => setMaxKb(e.target.value)}
+								/>
+							)}
+						</div>
+
+						{shape === "crop" && crop?.cuts && (
+							<div className="space-y-1.5">
+								<label htmlFor={cropId} className="text-sm font-medium text-(--color-text-primary)">
+									{crop.cuts === "sides" ? "Which part to keep: left to right" : "Which part to keep: top to bottom"}
+								</label>
+								<input
+									id={cropId}
+									type="range"
+									min={0}
+									max={100}
+									value={cropPosition}
+									onChange={(e) => setCropPosition(Number(e.target.value))}
+									className="h-8 w-full cursor-pointer accent-(--color-text-primary)"
+								/>
+							</div>
+						)}
+					</ToolPanel>
+				</ToolGridMain>
+
+				<ToolGridSide>
+					<ToolPanel aria-busy={working}>
+						<ToolSectionTitle icon={<FileImage aria-hidden="true" className="h-4 w-4" />} title="Result" />
+						{target && !tooBig && (
+							<p className="text-sm text-(--color-text-secondary)">
+								<strong className="block text-lg text-(--color-text-primary)">
+									{target.width} × {target.height} px
+								</strong>
+								{unit === "px"
+									? `prints ${paper(target.width, target.height, safeDpi)} at ${safeDpi} DPI`
+									: `is ${shownWidth || "?"} × ${shownHeight || "?"} ${UNIT_LABEL[unit]} at ${safeDpi} DPI`}
+							</p>
+						)}
+						{(tooBig || renderError) && (
+							<p role="alert" className="text-sm text-(--color-text-error)">
+								{tooBig || renderError}
+							</p>
+						)}
+						{!photo && !tooBig && (
+							<p className="text-sm text-(--color-text-secondary)">Choose a photo and it is resized to this size straight away.</p>
+						)}
+						{photo && !tooBig && !renderError && (
+							<>
+								<ToolPreviewFrame className="flex min-h-40 items-center justify-center">
+									{result ? (
+										// eslint-disable-next-line @next/next/no-img-element
+										<img
+											src={result.url}
+											alt={`Resized photo, ${result.width} by ${result.height} pixels`}
+											className={cn("max-h-72 max-w-full border border-(--color-border) object-contain", working && "opacity-50")}
+										/>
+									) : (
+										<span className="text-sm text-(--color-text-secondary)">{working ? "Resizing…" : ""}</span>
+									)}
+								</ToolPreviewFrame>
+								<div role="status" className="space-y-3">
+									{result && !working && (
+										<>
+											<dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+												<div>
+													<dt className="text-xs text-(--color-text-secondary)">File size</dt>
+													<dd className="font-semibold">{kb(result.blob.size)}</dd>
+												</div>
+												<div>
+													<dt className="text-xs text-(--color-text-secondary)">DPI stored in the file</dt>
+													<dd className="font-semibold">{result.taggedDpi === null ? "None" : Math.round(result.taggedDpi)}</dd>
+												</div>
+												<div>
+													<dt className="text-xs text-(--color-text-secondary)">Prints at</dt>
+													<dd className="font-semibold">{paper(result.width, result.height, result.dpi)}</dd>
+												</div>
+												{result.format === "jpeg" && (
+													<div>
+														<dt className="text-xs text-(--color-text-secondary)">JPG quality</dt>
+														<dd className="font-semibold">{result.quality} of 100</dd>
+													</div>
+												)}
+											</dl>
+											{!result.fits && (
+												<p role="alert" className="text-sm text-(--color-text-error)">
+													This size cannot go under {maxKb} KB: at the lowest quality it is still {kb(result.blob.size)}. Lower the DPI or
+													the size.
+												</p>
+											)}
+											{result.fits && result.format === "jpeg" && result.quality < 40 && (
+												<p className="text-sm text-(--color-text-warning)">
+													The size limit forces heavy compression, so expect visible blocks. A lower DPI will look cleaner at the same
+													file size.
+												</p>
+											)}
+											{realDpi !== null && realDpi < safeDpi * 0.95 && (
+												<p className="text-sm text-(--color-text-warning)">
+													Your photo is smaller than this, so it was enlarged. It holds about {Math.round(realDpi)} DPI of real detail at
+													this size.
+												</p>
+											)}
+										</>
+									)}
+								</div>
+								<Button
+									size="lg"
+									className="w-full"
+									disabled={!result || working}
+									onClick={() => result && saveBlob(result.blob, result.name)}
+								>
+									<Download aria-hidden="true" className="mr-2 h-4 w-4" />
+									{format === "png" ? "Download PNG" : "Download JPG"}
+								</Button>
+							</>
+						)}
+					</ToolPanel>
+				</ToolGridSide>
+			</ToolGrid>
+		</ToolShell>
+	);
 }

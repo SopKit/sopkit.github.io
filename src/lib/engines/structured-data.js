@@ -1,4 +1,5 @@
 import { area, files, number, output, pick, pretty, text, transform } from './common.js';
+import { sortJson } from './json-formats.js';
 import { parseLocalXml } from './local-xml.js';
 
 const stripBom = input => input.replace(/^\ufeff/, '');
@@ -284,7 +285,7 @@ export const structuredData = {
     const ops = json(patch, 'Invalid patch', parse);
     if (!Array.isArray(ops)) throw new Error('Enter an array of JSON Patch operations.');
     let document = json(input, 'Invalid document', parse);
-    for (const operation of ops) {
+    for (const [index, operation] of ops.entries()) try {
       if (!operation || typeof operation.path !== 'string') throw new Error('Each operation needs a string path.');
       if (operation.op === 'move' || operation.op === 'copy') {
         if (typeof operation.from !== 'string') throw new Error('The operation needs a string from path.');
@@ -301,7 +302,16 @@ export const structuredData = {
         }
       }
       pointer(document, operation.path, ['add', 'copy'].includes(operation.op) ? 'add' : 'read');
+      if (operation.op === 'test') {
+        const found = pointer(document, operation.path), sorted = value => JSON.stringify(sortJson(value));
+        if (sorted(found) !== sorted(operation.value)) throw new Error('the value is ' + JSON.stringify(found) + ' and not ' + JSON.stringify(operation.value) + '.');
+        continue;
+      }
       document = applyPatch(document, [operation], true, true, true).newDocument;
+    } catch (error) {
+      const name = typeof operation?.op === 'string' ? ' (' + operation.op + (typeof operation.path === 'string' ? ' ' + (operation.path || 'root') : '') + ')' : '';
+      const [message] = error.message.split('\n');
+      throw new Error('Operation ' + (index + 1) + name + ': ' + message[0].toLowerCase() + message.slice(1).replace(/[^.]$/, '$&.') + ' Nothing was changed.');
     }
     return jsonFile('patched', document);
   }, sample, [area('patch', 'JSON Patch operations', '[{"op":"add","path":"/roles/-","value":"editor"}]')]),
@@ -324,7 +334,7 @@ export const structuredData = {
     };
     const requested = dialects[draft];
     if (!requested) throw new Error('Choose a supported JSON Schema draft.');
-    const [{ registerSchema, validate, unregisterSchema, setShouldValidateFormat }, { removeUriSchemePlugin }, parse] = await Promise.all([
+    const [{ registerSchema, validate, unregisterSchema, setMetaSchemaOutputFormat, setShouldValidateFormat }, { removeUriSchemePlugin }, parse] = await Promise.all([
       requested[1](), import('@hyperjump/browser'), checkedNumberParser(), import('@hyperjump/json-schema/formats-lite'),
     ]);
     const definition = json(schema, 'Invalid schema', parse);
@@ -339,11 +349,19 @@ export const structuredData = {
     const document = json(input, 'Invalid JSON document', parse);
     for (const protocol of ['http', 'https', 'file']) removeUriSchemePlugin(protocol);
     setShouldValidateFormat(true);
+    setMetaSchemaOutputFormat('BASIC');
     if (declared) definition.$schema = dialect[0];
     registerSchema(definition, uri, (dialect ?? requested)[0]);
     try {
       const { valid, errors } = await validate(uri, document, 'BASIC');
-      return pretty({ valid, errors: errors ?? [] });
+      if (valid) return [{ name: 'Result', text: 'Valid. The document meets every rule of the schema.' }];
+      const { explainSchemaErrors, describeFault } = await import('../text/schema-errors');
+      const faults = explainSchemaErrors(errors ?? [], definition, document);
+      return [{ name: 'Result', text: ['Not valid. ' + faults.length + (faults.length === 1 ? ' rule is' : ' rules are') + ' broken:', ...faults.map(describeFault)].join('\n') }, ...jsonFile('errors', faults)];
+    } catch (error) {
+      const places = [...new Set((error.output?.errors ?? []).map(({ instanceLocation }) => decodeURIComponent(instanceLocation.split('#')[1] ?? '')))].filter((place, _, all) => !all.some(other => other.startsWith(place + '/')));
+      if (error.name !== 'InvalidSchemaError' && error.message !== 'Invalid Schema') throw error;
+      throw new Error('The schema itself is not valid' + (places.length ? ' at ' + places.map(place => place || 'the top level').join(', ') : '') + '. Correct it first; the document was not checked.');
     } finally {
       unregisterSchema(uri);
     }

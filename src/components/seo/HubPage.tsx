@@ -5,7 +5,6 @@ import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/Stack";
 import StructuredData from "@/components/shared/StructuredData";
-import { SITE_CONFIG } from "@/constants/config";
 import { buildCanonicalUrl } from "@/seo/canonical";
 import { SearchButton } from "@/components/layout/SiteActions";
 import {
@@ -16,6 +15,8 @@ import {
 	ToolCardGrid,
 } from "@/components/layout/PageBlocks";
 import { toToolCardItems } from "@/components/layout/tool-card-items";
+import { HUB_EXTRA_LINKS } from "@/data/related-clusters";
+import { getToolById, isIndexableTool } from "@/lib/tools";
 
 type HubTool = { id: string; name: string; route: string; description?: string };
 
@@ -45,7 +46,7 @@ export type HubPageProps = {
 	children?: React.ReactNode;
 	/** Emit the shared StructuredData block (seo-hubs historically did). */
 	includeSiteSchema?: boolean;
-	/** Emit the ItemList JSON-LD for the first 20 tools. */
+	/** Emit the ItemList JSON-LD for the first 20 tools offered to search engines. */
 	includeItemList?: boolean;
 	/** Number of tools to list in the flat grid (all by default). */
 	limit?: number;
@@ -70,9 +71,9 @@ function itemListSchema(route: string, items: { route: string; name: string }[])
 			"@type": "ListItem",
 			position: index + 1,
 			name: item.name,
-			url: `${SITE_CONFIG.siteUrl}${item.route}`,
+			url: buildCanonicalUrl(item.route),
 		})),
-		url: `${SITE_CONFIG.siteUrl}${route}`,
+		url: buildCanonicalUrl(route),
 	};
 }
 
@@ -126,12 +127,19 @@ export default function HubPage({
 	const toolsOnly = tools.filter((tool) => !isHubRoute(tool.route, route));
 	const listed = typeof limit === "number" ? toolsOnly.slice(0, limit) : toolsOnly;
 	const total = groups ? groups.reduce((sum, g) => sum + g.tools.length, 0) : listed.length;
+	const shown = new Set((groups ? groups.flatMap((group) => group.tools) : listed).map((tool) => tool.id));
+	const extras = (HUB_EXTRA_LINKS[route] ?? []).flatMap((id) => (shown.has(id) ? [] : (getToolById(id) ?? [])));
+	// A list for search engines must not name pages that ask not to be indexed.
+	const indexable = toolsOnly.filter((tool) => {
+		const entry = getToolById(tool.id);
+		return entry ? isIndexableTool(entry) : false;
+	});
 
 	return (
 		<>
 			{includeSiteSchema ? <StructuredData /> : null}
-			{includeItemList ? (
-				<JsonLd data={itemListSchema(route, toolsOnly.slice(0, 20).map((t) => ({ route: t.route, name: t.name })))} />
+			{includeItemList && indexable.length > 0 ? (
+				<JsonLd data={itemListSchema(route, indexable.slice(0, 20).map((t) => ({ route: t.route, name: t.name })))} />
 			) : null}
 			<JsonLd data={breadcrumbSchema(route, shortTitle)} />
 
@@ -159,6 +167,12 @@ export default function HubPage({
 						<ToolCardGrid tools={toToolCardItems(listed)} />
 					</PageSection>
 				)}
+
+				{extras.length > 0 ? (
+					<PageSection title="Also useful, from other categories">
+						<ToolCardGrid tools={toToolCardItems(extras)} />
+					</PageSection>
+				) : null}
 
 				{guidePoints.length > 0 ? (
 					<PageSection title={guideTitle}>

@@ -1,243 +1,157 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { 
-	PiggyBankIcon, 
-	CopyIcon, 
-	CheckCircleIcon,
-	TrendingUpIcon 
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { GlassCard } from "../shared/WorkspaceComponents";
-import { toast } from "sonner";
+import { useMemo, useState } from "react";
+import { PiggyBank } from "lucide-react";
+import { ToolGrid, ToolGridMain, ToolGridSide, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { EPF_RATE_PERCENT, EPF_WAGE_CEILING, projectEpf } from "@/lib/calculators/epf";
+import { readAmount, readNumber } from "@/lib/calculators/finance-input";
+import { formatMoney, moneyInWords } from "@/lib/calculators/lumpsum";
+import { Choice, CopyResult, DataTable, MoneyField, ResultPanel, ResultRows, SmallNote } from "./finance-ui";
 
-interface EpfResult {
-	totalAccumulated: number;
-	employeeContribution: number;
-	employerContribution: number;
-	interestEarned: number;
-}
+const money = (v: number) => formatMoney(v, "INR");
 
 export default function EpfCalculatorTool() {
-	const [basicSalary, setBasicSalary] = useState("30000");
-	const [currentAge, setCurrentAge] = useState("25");
-	const [retirementAge, setRetirementAge] = useState("58");
-	const [currentBalance, setCurrentBalance] = useState("100000");
-	const [salaryIncrement, setSalaryIncrement] = useState("5"); // 5% yearly hike
-	const [interestRate, setInterestRate] = useState("8.15"); // current EPFO rate
+	const [wage, setWage] = useState("30,000");
+	const [balance, setBalance] = useState("1,00,000");
+	const [age, setAge] = useState("25");
+	const [retirement, setRetirement] = useState("58");
+	const [raise, setRaise] = useState("5");
+	const [rate, setRate] = useState(String(EPF_RATE_PERCENT));
+	const [own, setOwn] = useState("12");
+	const [base, setBase] = useState<"full" | "ceiling">("full");
+	const [pension, setPension] = useState<"yes" | "no">("yes");
+	const [ceiling, setCeiling] = useState("25,000");
 
-	const [result, setResult] = useState<EpfResult | null>(null);
-	const [copied, setCopied] = useState(false);
+	const wageIn = readAmount(wage, { what: "your basic pay" });
+	const balanceIn = readAmount(balance, { optional: true });
+	const ageIn = readNumber(age, { min: 15, max: 69, whole: true });
+	const retirementIn = readNumber(retirement, { min: 16, max: 70, whole: true });
+	const raiseIn = readNumber(raise, { min: 0, max: 30, optional: true, unit: "percent" });
+	const rateIn = readNumber(rate, { min: 0, max: 15, unit: "percent" });
+	const ownIn = readNumber(own, { min: 12, max: 100, unit: "percent" });
+	const ceilingIn = readAmount(ceiling, { what: "a wage ceiling" });
+	if (!ageIn.error && !retirementIn.error && retirementIn.value <= ageIn.value) {
+		retirementIn.error = "The retirement age must be above your current age.";
+	}
+	const ready = [wageIn, balanceIn, ageIn, retirementIn, raiseIn, rateIn, ownIn, ceilingIn].every((r) => r.error === null);
 
-	const calculateEpf = () => {
-		const salaryStart = parseFloat(basicSalary);
-		const age = parseInt(currentAge, 10);
-		const retire = parseInt(retirementAge, 10);
-		const balanceStart = parseFloat(currentBalance) || 0;
-		const hike = parseFloat(salaryIncrement) / 100;
-		const rate = parseFloat(interestRate) / 100;
-
-		if (
-			isNaN(salaryStart) || isNaN(age) || isNaN(retire) || 
-			salaryStart <= 0 || age <= 0 || retire <= age
-		) {
-			setResult(null);
-			return;
-		}
-
-		let currentBalanceVal = balanceStart;
-		let totalEmployeeContrib = 0;
-		let totalEmployerContrib = 0;
-		let totalInterest = 0;
-		let currentSalary = salaryStart;
-
-		const totalYears = retire - age;
-
-		// Calculate EPF month by month
-		for (let year = 0; year < totalYears; year++) {
-			// Employer/Employee monthly contribution calculation
-			// Standard Basic Salary cap for EPF is ₹15,000, but many companies calculate on actual basic.
-			// Let's use the actual entered basic salary.
-			
-			// Employee Contribution: 12% of basic
-			const monthlyEmployee = currentSalary * 0.12;
-			// Employer Contribution: 3.67% to EPF (8.33% goes to EPS pension fund)
-			const monthlyEmployer = currentSalary * 0.0367;
-
-			let yearInterest = 0;
-			for (let month = 0; month < 12; month++) {
-				const monthlyContrib = monthlyEmployee + monthlyEmployer;
-				currentBalanceVal += monthlyContrib;
-				
-				// EPF interest is compounded annually but calculated monthly on the running balance
-				// Interest = Balance * (rate / 12)
-				const monthlyInterest = currentBalanceVal * (rate / 12);
-				yearInterest += monthlyInterest;
-				
-				totalEmployeeContrib += monthlyEmployee;
-				totalEmployerContrib += monthlyEmployer;
-			}
-			
-			currentBalanceVal += yearInterest;
-			totalInterest += yearInterest;
-			
-			// Apply salary hike for the next year
-			currentSalary *= (1 + hike);
-		}
-
-		setResult({
-			totalAccumulated: Math.round(currentBalanceVal),
-			employeeContribution: Math.round(totalEmployeeContrib),
-			employerContribution: Math.round(totalEmployerContrib),
-			interestEarned: Math.round(totalInterest)
-		});
-	};
-
-	useEffect(() => {
-		calculateEpf();
-	}, [basicSalary, currentAge, retirementAge, currentBalance, salaryIncrement, interestRate]);
-
-	const copySummary = () => {
-		if (!result) return;
-		const summary = `EPF Retirement Projection:\n- Retirement Corpus: ₹${result.totalAccumulated.toLocaleString()}\n- Your Contribution: ₹${result.employeeContribution.toLocaleString()}\n- Employer Contribution (EPF portion): ₹${result.employerContribution.toLocaleString()}\n- Interest Earned: ₹${result.interestEarned.toLocaleString()}`;
-		navigator.clipboard.writeText(summary);
-		setCopied(true);
-		toast.success("EPF projection details copied!");
-		setTimeout(() => setCopied(false), 2000);
-	};
+	const result = useMemo(
+		() =>
+			ready
+				? projectEpf({
+						wage: wageIn.value,
+						openingBalance: balanceIn.value,
+						age: ageIn.value,
+						retirementAge: retirementIn.value,
+						yearlyRaisePercent: raiseIn.value,
+						annualPercent: rateIn.value,
+						employeePercent: ownIn.value,
+						onFullWage: base === "full",
+						inPensionScheme: pension === "yes",
+						wageCeiling: ceilingIn.value,
+					})
+				: null,
+		[ready, wageIn.value, balanceIn.value, ageIn.value, retirementIn.value, raiseIn.value, rateIn.value, ownIn.value, base, pension, ceilingIn.value],
+	);
 
 	return (
-		<div className="w-full max-w-5xl mx-auto space-y-12 pb-24 animate-in">
-			<div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-				{/* Inputs */}
-				<div className="lg:col-span-7 space-y-6">
-					<GlassCard className="p-8 space-y-6">
-						<h3 className="text-2xl font-bold flex items-center gap-2 mb-4">
-							<PiggyBankIcon className="text-primary w-6 h-6" />
-							EPF Inputs
-						</h3>
-
-						<div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-							<div className="space-y-2">
-								<label className="text-sm font-bold">Monthly Basic Salary + DA (₹)</label>
-								<input
-									type="number"
-									value={basicSalary}
-									onChange={(e: React.ChangeEvent<HTMLInputElement>) => setBasicSalary(e.target.value)}
-									className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-								/>
-							</div>
-
-							<div className="space-y-2">
-								<label className="text-sm font-bold">Current EPF Balance (₹)</label>
-								<input
-									type="number"
-									value={currentBalance}
-									onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCurrentBalance(e.target.value)}
-									className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-								/>
-							</div>
-
-							<div className="space-y-2">
-								<label className="text-sm font-bold">Current Age</label>
-								<input
-									type="number"
-									value={currentAge}
-									onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCurrentAge(e.target.value)}
-									className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-								/>
-							</div>
-
-							<div className="space-y-2">
-								<label className="text-sm font-bold">Retirement Age</label>
-								<input
-									type="number"
-									value={retirementAge}
-									onChange={(e: React.ChangeEvent<HTMLInputElement>) => setRetirementAge(e.target.value)}
-									className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-								/>
-							</div>
-
-							<div className="space-y-2">
-								<label className="text-sm font-bold">Expected Annual Hike (%)</label>
-								<input
-									type="number"
-									value={salaryIncrement}
-									onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSalaryIncrement(e.target.value)}
-									className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-								/>
-							</div>
-
-							<div className="space-y-2">
-								<label className="text-sm font-bold">EPF Interest Rate (%)</label>
-								<input
-									type="number"
-									step="0.05"
-									value={interestRate}
-									onChange={(e: React.ChangeEvent<HTMLInputElement>) => setInterestRate(e.target.value)}
-									className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-								/>
-							</div>
+		<ToolShell>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle icon={<PiggyBank className="h-4 w-4" aria-hidden="true" />} title="Your EPF account" />
+						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+							<MoneyField label="Monthly basic pay + DA (₹)" value={wage} onChange={setWage} reading={wageIn} />
+							<MoneyField label="EPF balance today (₹)" value={balance} onChange={setBalance} reading={balanceIn} />
+							<MoneyField label="Your age" value={age} onChange={setAge} reading={ageIn} />
+							<MoneyField label="Retirement age" value={retirement} onChange={setRetirement} reading={retirementIn} />
+							<MoneyField label="Yearly pay rise (%)" value={raise} onChange={setRaise} reading={raiseIn} />
+							<MoneyField label="EPF interest rate (%)" value={rate} onChange={setRate} reading={rateIn} hint={`${EPF_RATE_PERCENT}% was declared for 2025-26. It can change every year.`} />
 						</div>
-					</GlassCard>
-				</div>
-
-				{/* Output Display */}
-				<div className="lg:col-span-5 space-y-8">
-					<GlassCard className="p-8 flex flex-col h-full justify-between">
-						<div className="space-y-6">
-							<div className="flex justify-between items-center">
-								<span className="font-bold text-2xl">Accumulated Corpus</span>
-								<TrendingUpIcon className="text-primary w-6 h-6 animate-pulse" />
-							</div>
-
-							{result && (
-								<div className="space-y-6">
-									<div className="p-6 bg-primary/10 border border-primary/20 rounded-2xl text-center">
-										<div className="text-4xl font-black text-primary font-mono">₹{result.totalAccumulated.toLocaleString()}</div>
-										<div className="text-sm text-muted-foreground font-bold mt-2">Retirement Corpus (at age {retirementAge})</div>
-									</div>
-
-									<div className="border-t border-border/40 pt-6 space-y-4">
-										<div className="flex justify-between text-sm">
-											<span className="text-muted-foreground font-medium">Your Total Contribution:</span>
-											<span className="font-bold text-foreground font-mono">₹{result.employeeContribution.toLocaleString()}</span>
-										</div>
-										<div className="flex justify-between text-sm">
-											<span className="text-muted-foreground font-medium">Employer Contribution:</span>
-											<span className="font-bold text-foreground font-mono">₹{result.employerContribution.toLocaleString()}</span>
-										</div>
-										<div className="flex justify-between text-sm">
-											<span className="text-muted-foreground font-medium">Total Interest Accrued:</span>
-											<span className="font-bold text-emerald-500 font-mono">+₹{result.interestEarned.toLocaleString()}</span>
-										</div>
-									</div>
+					</ToolPanel>
+					<ToolPanel>
+						<ToolSectionTitle title="How PF is deducted" subtitle="Your payslip shows this. If your own share is ₹3,000 on a higher basic pay, PF stops at the ceiling." />
+						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+							<Choice
+								id="epf-base"
+								label="PF is paid on"
+								value={base}
+								onChange={setBase}
+								options={[
+									{ value: "full", label: "Full basic pay" },
+									{ value: "ceiling", label: "Pay up to the ceiling" },
+								]}
+							/>
+							<Choice
+								id="epf-pension"
+								label="Pension scheme (EPS) member"
+								value={pension}
+								onChange={setPension}
+								options={[
+									{ value: "yes", label: "Yes" },
+									{ value: "no", label: "No" },
+								]}
+							/>
+							<MoneyField label="Your contribution (%)" value={own} onChange={setOwn} reading={ownIn} hint="12 by law. Enter more if you add VPF." />
+							<MoneyField label="Wage ceiling (₹ a month)" value={ceiling} onChange={setCeiling} reading={ceilingIn} hint={`${money(EPF_WAGE_CEILING)} since 17 September 2026.`} />
+						</div>
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<ResultPanel
+						ready={result !== null}
+						label={`EPF balance at age ${retirementIn.value}`}
+						value={result && money(result.balance)}
+						note={result ? moneyInWords(result.balance, "INR") : undefined}
+					>
+						{result && (
+							<>
+								<ResultRows
+									rows={[
+										{ label: "Balance you start with", value: money(balanceIn.value) },
+										{ label: "Your contributions", value: money(result.employeeTotal) },
+										{ label: "Employer's share to EPF", value: money(result.employerTotal) },
+										{ label: "Interest", value: money(result.interestTotal) },
+									]}
+								/>
+								<div>
+									<p className="text-sm font-medium">First month</p>
+									<ResultRows
+										rows={[
+											{ label: "From your salary", value: money(result.firstMonth.employee) },
+											{ label: "Employer to EPF", value: money(result.firstMonth.employerEpf) },
+											{ label: "Employer to pension (EPS)", value: money(result.firstMonth.employerEps) },
+										]}
+									/>
 								</div>
-							)}
-						</div>
-
-						<div className="mt-8">
-							<Button
-								onClick={copySummary}
-								disabled={!result}
-								className="w-full h-16 rounded-[1.5rem] font-bold bg-primary hover:scale-[1.01] active:scale-[0.99] transition-all shadow-xl shadow-primary/20 flex items-center justify-center gap-2"
-							>
-								{copied ? (
-									<>
-										<CheckCircleIcon className="w-5 h-5" />
-										COPIED EPF SUMMARY!
-									</>
-								) : (
-									<>
-										<CopyIcon className="w-5 h-5" />
-										COPY PROJECTIONS
-									</>
+								{result.pensionTotal > 0 && (
+									<SmallNote>
+										{money(result.pensionTotal)} goes to the pension scheme over the years. It pays a monthly pension later and is not part of the balance above.
+									</SmallNote>
 								)}
-							</Button>
-						</div>
-					</GlassCard>
-				</div>
-			</div>
-		</div>
+								<CopyResult
+									text={[
+										`EPF balance at age ${retirementIn.value}: ${money(result.balance)}`,
+										`Your contributions: ${money(result.employeeTotal)}`,
+										`Employer's share to EPF: ${money(result.employerTotal)}`,
+										`Interest at ${rateIn.value}%: ${money(result.interestTotal)}`,
+									].join("\n")}
+								/>
+							</>
+						)}
+					</ResultPanel>
+				</ToolGridSide>
+			</ToolGrid>
+			{result && (
+				<ToolPanel>
+					<ToolSectionTitle title="Year by year" subtitle="Assumes the interest rate and the wage ceiling stay as entered, with no withdrawals." />
+					<DataTable
+						label="Contributions, interest and balance for each year"
+						head={["Age reached", "Balance", "Interest", "You", "Employer", "Basic pay"]}
+						rows={result.years.map((y) => [y.age, money(y.balance), money(y.interest), money(y.employee), money(y.employer), money(y.wage)])}
+					/>
+				</ToolPanel>
+			)}
+		</ToolShell>
 	);
 }

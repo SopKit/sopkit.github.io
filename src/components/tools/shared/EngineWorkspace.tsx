@@ -7,30 +7,46 @@ import {
 	CheckCircle2,
 	Copy,
 	Download,
+	Eraser,
 	FolderArchive,
 	Info,
 	Loader2,
 	Play,
 	RotateCcw,
-	Trash2,
 	X,
 } from "lucide-react";
 import {
 	ToolDropzone,
 	ToolField,
+	ToolFileList,
 	ToolPanel,
 	ToolPreviewFrame,
 	ToolSectionTitle,
 	ToolShell,
+	describeAccept,
 } from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { trackToolAction } from "@/lib/analytics";
 import { loadEngineTool, type EngineBundleKey } from "@/lib/engines/engine-loader";
-import type { EngineFieldDefinition, EngineOutputItem, EngineToolDefinition } from "@/lib/engines/types";
+import type { EngineOutputItem, EngineToolDefinition } from "@/lib/engines/types";
+import {
+	isOrdered,
+	missingField,
+	runsLive,
+	sameValues,
+	sampleFields,
+	startingValues,
+	takesFolder,
+	toPercent,
+	type WorkspaceDefinition,
+	type WorkspaceField,
+	type WorkspaceValues,
+} from "./engine-workspace-logic";
 
 export interface EngineWorkspaceProps {
 	toolId: string;
@@ -51,6 +67,18 @@ interface NormalizedOutput {
 	objectUrl?: string;
 	kind: "image" | "audio" | "video" | "html" | "binary" | "text";
 }
+
+interface RunProgress {
+	percent: number | null;
+	label?: string;
+}
+
+/** Pause after the last change before a live tool computes again. */
+const LIVE_DELAY_MS = 300;
+/** A run shorter than this finishes before a progress panel would be readable. */
+const PROGRESS_AFTER_S = 2;
+/** Single-line inputs where Enter runs the tool. */
+const ENTER_TYPES = new Set(["text", "number", "password", "datetime-local", "search", "email", "url", "tel"]);
 
 function formatBytes(size: number): string {
 	if (size < 1024) return `${size} B`;
@@ -96,16 +124,24 @@ export default function EngineWorkspace({
 	engineSlug,
 	presetValues,
 }: EngineWorkspaceProps) {
-	const [engineDef, setEngineDef] = React.useState<EngineToolDefinition | null>(null);
+	const [engineDef, setEngineDef] = React.useState<WorkspaceDefinition | null>(null);
 	const [loadError, setLoadError] = React.useState<string>("");
-	const [values, setValues] = React.useState<Record<string, any>>({});
+	const [values, setValues] = React.useState<WorkspaceValues>({});
 	const [outputs, setOutputs] = React.useState<NormalizedOutput[]>([]);
+	/** The values the shown result was made from, to tell when it is out of date. */
+	const [resultValues, setResultValues] = React.useState<WorkspaceValues | null>(null);
 	const [isRunning, setIsRunning] = React.useState(false);
+	const [progress, setProgress] = React.useState<RunProgress | null>(null);
+	const [elapsed, setElapsed] = React.useState(0);
 	const [runError, setRunError] = React.useState<string>("");
 	const [statusMsg, setStatusMsg] = React.useState<string>("");
 	const [copiedId, setCopiedId] = React.useState<string | null>(null);
 	const abortRef = React.useRef<AbortController | null>(null);
 	const urlsRef = React.useRef<string[]>([]);
+	/** Values of the latest run, whatever came of it, so a live tool never repeats one. */
+	const attemptedRef = React.useRef<WorkspaceValues | null>(null);
+	const hasTrackedLiveRef = React.useRef(false);
+	const runButtonRef = React.useRef<HTMLButtonElement>(null);
 
 	const revokeUrls = React.useCallback(() => {
 		for (const url of urlsRef.current) {
@@ -114,10 +150,20 @@ export default function EngineWorkspace({
 		urlsRef.current = [];
 	}, []);
 
+	const clearResults = React.useCallback(() => {
+		revokeUrls();
+		setOutputs([]);
+		setResultValues(null);
+	}, [revokeUrls]);
+
+	const isLive = engineDef ? runsLive(bundle, engineSlug, engineDef) : false;
+
 	React.useEffect(() => {
 		let cancelled = false;
 		setLoadError("");
 		setEngineDef(null);
+		clearResults();
+		attemptedRef.current = null;
 
 		loadEngineTool(bundle, engineSlug)
 			.then((def) => {
@@ -126,24 +172,8 @@ export default function EngineWorkspace({
 					setLoadError(`Processing engine "${engineSlug}" could not be loaded.`);
 					return;
 				}
-				const defaults: Record<string, any> = {};
-				for (const f of def.fields || []) {
-					if (f.type === "file") {
-						defaults[f.name] = [];
-					} else if (presetValues && f.name in presetValues) {
-						defaults[f.name] = presetValues[f.name];
-					} else if (f.default !== undefined) {
-						defaults[f.name] = f.default;
-					} else if (f.type === "select" && f.options?.length) {
-						defaults[f.name] = f.options[0];
-					} else if (f.type === "checkbox") {
-						defaults[f.name] = false;
-					} else {
-						defaults[f.name] = "";
-					}
-				}
 				setEngineDef(def);
-				setValues(defaults);
+				setValues(startingValues(def.fields || [], presetValues));
 			})
 			.catch((err) => {
 				if (!cancelled) {
@@ -156,30 +186,40 @@ export default function EngineWorkspace({
 			abortRef.current?.abort();
 			revokeUrls();
 		};
-	}, [bundle, engineSlug, presetValues, revokeUrls]);
+	}, [bundle, engineSlug, presetValues, revokeUrls, clearResults]);
+
+	React.useEffect(() => {
+		if (!isRunning) return;
+		const startedAt = performance.now();
+		const timer = setInterval(() => setElapsed(Math.floor((performance.now() - startedAt) / 1000)), 1000);
+		return () => clearInterval(timer);
+	}, [isRunning]);
 
 	const handleFieldChange = (name: string, val: unknown) => {
 		setValues((prev) => ({ ...prev, [name]: val }));
 	};
 
-	const handleReset = () => {
-		if (!engineDef) return;
+	const discardRun = () => {
 		abortRef.current?.abort();
-		revokeUrls();
-		const defaults: Record<string, any> = {};
-		for (const f of engineDef.fields || []) {
-			if (f.type === "file") defaults[f.name] = [];
-			else if (presetValues && f.name in presetValues) defaults[f.name] = presetValues[f.name];
-			else if (f.default !== undefined) defaults[f.name] = f.default;
-			else if (f.type === "select" && f.options?.length) defaults[f.name] = f.options[0];
-			else if (f.type === "checkbox") defaults[f.name] = false;
-			else defaults[f.name] = "";
-		}
-		setValues(defaults);
-		setOutputs([]);
+		setIsRunning(false);
+		setProgress(null);
+		clearResults();
 		setRunError("");
 		setStatusMsg("");
+	};
+
+	const handleReset = () => {
+		if (!engineDef) return;
+		discardRun();
+		attemptedRef.current = null;
+		setValues(startingValues(engineDef.fields || [], presetValues));
 		trackToolAction(toolId, "reset");
+	};
+
+	const handleClearText = (names: string[]) => {
+		discardRun();
+		setValues((prev) => ({ ...prev, ...Object.fromEntries(names.map((name) => [name, ""])) }));
+		document.getElementById(`field-${names[0]}`)?.focus();
 	};
 
 	const normalizeResults = React.useCallback(
@@ -221,39 +261,103 @@ export default function EngineWorkspace({
 		[revokeUrls, toolId],
 	);
 
-	const runOperation = async (customFn?: EngineToolDefinition["run"]) => {
+	/**
+	 * A run from the button or Enter drops the old result first, so a failed or
+	 * cancelled run never leaves the previous file under the message. A live run
+	 * takes milliseconds: it keeps the old result until the new one replaces it.
+	 */
+	const runOperation = async (customFn?: EngineToolDefinition["run"], trigger: "visitor" | "live" = "visitor") => {
 		const runner = customFn || engineDef?.run;
 		if (!runner) return;
+		const isLiveRun = trigger === "live";
+		// The first live run happens on page load, before the visitor has done anything worth counting.
+		const isTracked = !isLiveRun || (attemptedRef.current !== null && !hasTrackedLiveRef.current);
+		if (isLiveRun && isTracked) hasTrackedLiveRef.current = true;
 
 		abortRef.current?.abort();
 		const controller = new AbortController();
 		abortRef.current = controller;
+		attemptedRef.current = values;
 
-		setIsRunning(true);
-		setRunError("");
-		setStatusMsg("");
+		if (!isLiveRun) {
+			clearResults();
+			setElapsed(0);
+			setIsRunning(true);
+			setRunError("");
+			setStatusMsg("");
+		}
+		setProgress(null);
 		const startedAt = performance.now();
-		trackToolAction(toolId, "start");
+		let reportedAt = 0;
+		const onProgress = (pct: number, label?: string) => {
+			if (controller.signal.aborted) return;
+			const percent = toPercent(pct);
+			// Engines may report every frame; ten updates a second are enough to look smooth.
+			const now = performance.now();
+			if (percent !== 100 && now - reportedAt < 100) return;
+			reportedAt = now;
+			setProgress({ percent, label });
+		};
+		if (isTracked) trackToolAction(toolId, "start");
 
 		try {
-			const result = await runner(values, { signal: controller.signal });
+			const result = await runner(values, { signal: controller.signal, onProgress });
 			if (controller.signal.aborted) return;
 
-			const normalized = normalizeResults(result);
-			setOutputs(normalized);
-			setStatusMsg("Completed locally in your browser.");
-			trackToolAction(toolId, "complete", { durationMs: Math.round(performance.now() - startedAt) });
+			setOutputs(normalizeResults(result));
+			setResultValues(values);
+			setRunError("");
+			setStatusMsg(isLiveRun ? "Updates as you change the values." : "Completed locally in your browser.");
+			if (isTracked) trackToolAction(toolId, "complete", { durationMs: Math.round(performance.now() - startedAt) });
 		} catch (err: any) {
 			if (controller.signal.aborted) return;
-			const message = err?.message || String(err) || "Operation failed.";
-			setRunError(message);
-			trackToolAction(toolId, "error", { errorType: err?.name || "Error" });
+			clearResults();
+			setStatusMsg("");
+			setRunError(err?.message || String(err) || "Operation failed.");
+			if (isTracked) trackToolAction(toolId, "error", { errorType: err?.name || "Error" });
 		} finally {
 			if (!controller.signal.aborted) {
 				setIsRunning(false);
+				setProgress(null);
 			}
 		}
 	};
+
+	/** Engines that ignore the signal finish in the background; their result is dropped above. */
+	const handleCancel = () => {
+		discardRun();
+		setStatusMsg("Cancelled. Your files and settings are still here.");
+		// The Cancel button is about to go; keep keyboard focus in the same place.
+		runButtonRef.current?.focus();
+	};
+
+	const handleEnter = (event: React.KeyboardEvent) => {
+		if (event.key !== "Enter" || event.defaultPrevented || event.nativeEvent.isComposing) return;
+		if (!(event.target instanceof HTMLInputElement) || !ENTER_TYPES.has(event.target.type)) return;
+		event.preventDefault();
+		if (!isRunning) void runOperation();
+	};
+
+	const computeLive = React.useEffectEvent(() => {
+		if (attemptedRef.current === values) return;
+		const missing = missingField(engineDef?.fields || [], values);
+		if (!missing) {
+			void runOperation(undefined, "live");
+			return;
+		}
+		abortRef.current?.abort();
+		attemptedRef.current = values;
+		setIsRunning(false);
+		clearResults();
+		setRunError("");
+		setStatusMsg(`Fill in "${missing.label}" to see the result.`);
+	});
+
+	React.useEffect(() => {
+		if (!isLive) return;
+		const timer = setTimeout(computeLive, attemptedRef.current === null ? 0 : LIVE_DELAY_MS);
+		return () => clearTimeout(timer);
+	}, [isLive, values]);
 
 	const handleCopy = async (id: string, text: string) => {
 		try {
@@ -329,10 +433,12 @@ export default function EngineWorkspace({
 		);
 	}
 
-	const fields: EngineFieldDefinition[] = engineDef.fields || [];
+	const fields: WorkspaceField[] = engineDef.fields || [];
 	const fileFields = fields.filter((f) => f.type === "file");
 	const otherFields = fields.filter((f) => f.type !== "file");
 	const downloadableCount = outputs.filter((o) => Boolean(o.blob)).length;
+	const samples = sampleFields(fields);
+	const isStale = !isLive && outputs.length > 0 && resultValues !== null && !sameValues(resultValues, values);
 
 	return (
 		<ToolShell>
@@ -355,10 +461,11 @@ export default function EngineWorkspace({
 					<ToolPanel key={field.name} className="space-y-4">
 						<ToolSectionTitle title={field.label || "Select files"} />
 						<ToolDropzone
-							title={field.directory ? "Drop a folder or choose directory files" : `Drop ${field.multiple ? "files" : "a file"} or click to browse`}
-							subtitle={field.accept ? `Accepted: ${field.accept}` : "Processed locally inside your browser"}
+							title={field.directory ? "Drop files or a folder, or click to browse" : `Drop ${field.multiple ? "files" : "a file"} or click to browse`}
+							subtitle={describeAccept(field.accept)}
 							accept={field.accept || undefined}
 							multiple={Boolean(field.multiple || field.directory)}
+							directory={takesFolder(engineSlug, field)}
 							disabled={isRunning}
 							onFiles={(incoming) => {
 								if (!incoming.length) return;
@@ -366,55 +473,12 @@ export default function EngineWorkspace({
 								handleFieldChange(field.name, next);
 							}}
 						/>
-						{selected.length > 0 && (
-							<div className="space-y-2">
-								<div className="flex items-center justify-between text-xs text-muted-foreground">
-									<span>
-										{selected.length} {selected.length === 1 ? "file" : "files"} selected (
-										{formatBytes(selected.reduce((sum, f) => sum + f.size, 0))})
-									</span>
-									<Button
-										type="button"
-										variant="ghost"
-										size="sm"
-										onClick={() => handleFieldChange(field.name, [])}
-										className="h-7 px-2 text-xs gap-1"
-									>
-										<Trash2 className="h-3.5 w-3.5" />
-										Clear files
-									</Button>
-								</div>
-								<div className="flex flex-wrap gap-2">
-									{selected.slice(0, 16).map((file, idx) => (
-										<span
-											key={`${file.name}-${idx}`}
-											className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/50 px-3 py-1 text-xs text-foreground"
-										>
-											<span className="truncate max-w-44">{file.webkitRelativePath || file.name}</span>
-											<span className="text-muted-foreground">{formatBytes(file.size)}</span>
-											<button
-												type="button"
-												aria-label={`Remove ${file.name}`}
-												onClick={() =>
-													handleFieldChange(
-														field.name,
-														selected.filter((_, i) => i !== idx),
-													)
-												}
-												className="text-muted-foreground hover:text-foreground"
-											>
-												<X className="h-3.5 w-3.5" />
-											</button>
-										</span>
-									))}
-									{selected.length > 16 && (
-										<span className="inline-flex items-center rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
-											+{selected.length - 16} more
-										</span>
-									)}
-								</div>
-							</div>
-						)}
+						<ToolFileList
+							files={selected}
+							ordered={isOrdered(engineSlug, field)}
+							disabled={isRunning}
+							onChange={(next) => handleFieldChange(field.name, next)}
+						/>
 					</ToolPanel>
 				);
 			})}
@@ -422,7 +486,7 @@ export default function EngineWorkspace({
 			{otherFields.length > 0 && (
 				<ToolPanel className="space-y-4">
 					<ToolSectionTitle title="Input & Options" />
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+					<div className="grid grid-cols-1 md:grid-cols-2 gap-4" onKeyDown={handleEnter}>
 						{otherFields.map((field) => {
 							const val = values[field.name];
 							const isWide = field.type === "textarea";
@@ -445,13 +509,12 @@ export default function EngineWorkspace({
 
 							if (field.type === "select" && field.options?.length) {
 								return (
-									<div key={field.name} className="space-y-2">
-										<Label htmlFor={`field-${field.name}`}>{field.label}</Label>
+									<ToolField key={field.name} label={field.label} htmlFor={`field-${field.name}`}>
 										<select
 											id={`field-${field.name}`}
 											value={String(val ?? field.options[0])}
 											onChange={(e) => handleFieldChange(field.name, e.target.value)}
-											className="flex h-10 w-full rounded-xl border border-border bg-background px-3 py-2 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+											className="flex h-11 w-full rounded-(--radius-element) border border-(--color-border-emphasized) bg-(--color-background-surface) px-3 py-2 text-base sm:text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
 										>
 											{field.options.map((opt) => (
 												<option key={opt} value={opt}>
@@ -459,7 +522,7 @@ export default function EngineWorkspace({
 												</option>
 											))}
 										</select>
-									</div>
+									</ToolField>
 								);
 							}
 
@@ -484,19 +547,20 @@ export default function EngineWorkspace({
 							if (field.type === "color") {
 								return (
 									<ToolField key={field.name} label={field.label} htmlFor={`field-${field.name}`}>
-										<div className="flex items-center gap-2">
+										<div id={`field-${field.name}-group`} className="flex items-center gap-2">
 											<input
 												id={`field-${field.name}`}
 												type="color"
 												value={String(val || "#2e4be8")}
 												onChange={(e) => handleFieldChange(field.name, e.target.value)}
-												className="h-10 w-14 cursor-pointer rounded-xl border border-border bg-background p-1"
+												className="h-11 w-14 shrink-0 cursor-pointer rounded-xl border border-border bg-background p-1"
 											/>
 											<Input
 												type="text"
 												value={String(val ?? "")}
 												onChange={(e) => handleFieldChange(field.name, e.target.value)}
 												className="font-mono"
+												enterKeyHint="go"
 												aria-label={`${field.label} hex value`}
 											/>
 										</div>
@@ -524,6 +588,7 @@ export default function EngineWorkspace({
 										max={field.max}
 										step={field.step}
 										placeholder={field.placeholder}
+										enterKeyHint="go"
 									/>
 								</div>
 							);
@@ -535,6 +600,7 @@ export default function EngineWorkspace({
 			{/* Action Controls */}
 			<div className="flex flex-wrap items-center gap-3">
 				<Button
+					ref={runButtonRef}
 					type="button"
 					size="lg"
 					disabled={isRunning}
@@ -563,21 +629,31 @@ export default function EngineWorkspace({
 					<Button
 						type="button"
 						variant="outline"
-						onClick={() => {
-							abortRef.current?.abort();
-							setIsRunning(false);
-							setStatusMsg("Cancelled.");
-						}}
+						onClick={handleCancel}
 						className="gap-1.5 rounded-xl"
 					>
 						<X className="h-4 w-4" />
 						Cancel
 					</Button>
 				) : (
-					<Button type="button" variant="outline" onClick={handleReset} className="gap-1.5 rounded-xl">
-						<RotateCcw className="h-4 w-4" />
-						Reset
-					</Button>
+					<>
+						{samples.length > 0 && (
+							<Button
+								type="button"
+								variant="outline"
+								disabled={samples.every((name) => values[name] === "")}
+								onClick={() => handleClearText(samples)}
+								className="gap-1.5 rounded-xl"
+							>
+								<Eraser className="h-4 w-4" />
+								Clear
+							</Button>
+						)}
+						<Button type="button" variant="outline" onClick={handleReset} className="gap-1.5 rounded-xl">
+							<RotateCcw className="h-4 w-4" />
+							Reset
+						</Button>
+					</>
 				)}
 
 				{downloadableCount >= 2 && (
@@ -593,6 +669,22 @@ export default function EngineWorkspace({
 				)}
 			</div>
 
+			{isRunning && (progress !== null || elapsed >= PROGRESS_AFTER_S) && (
+				<ToolPanel>
+					<div className="space-y-2">
+						<div className="flex items-center justify-between gap-3 text-sm text-foreground">
+							<span className="min-w-0 truncate">{progress?.label || "Working on your device"}</span>
+							{/* A screen reader reads the bar; a ticking clock would only interrupt it. */}
+							<span aria-hidden="true" className="shrink-0 tabular-nums text-muted-foreground">
+								{typeof progress?.percent === "number" ? `${progress.percent}% · ` : ""}
+								{elapsed} s
+							</span>
+						</div>
+						<Progress value={progress?.percent ?? null} aria-label={progress?.label || "Working on your device"} />
+					</div>
+				</ToolPanel>
+			)}
+
 			{/* Status & Errors */}
 			{runError && (
 				<div
@@ -604,15 +696,33 @@ export default function EngineWorkspace({
 				</div>
 			)}
 
-			{statusMsg && !runError && outputs.length > 0 && (
-				<div
-					role="status"
-					className="flex items-center gap-2 text-xs font-medium text-emerald-700 dark:text-emerald-400"
-				>
-					<CheckCircle2 className="h-4 w-4 shrink-0" />
-					<span>{statusMsg}</span>
-				</div>
-			)}
+			{/* Always in the page, so screen readers hear the text when it changes. */}
+			<div role="status" className={runError || !(isStale || statusMsg) ? "sr-only" : undefined}>
+				{isStale ? (
+					<div className="flex items-start gap-2.5 rounded-xl border border-amber-500/50 bg-amber-500/10 px-4 py-3 text-sm text-foreground">
+						<AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+						<span>
+							You changed the input after this result was made. It still shows the earlier input: run the tool again to
+							update it.
+						</span>
+					</div>
+				) : statusMsg && !runError ? (
+					<div
+						className={
+							outputs.length > 0
+								? "flex items-center gap-2 text-xs font-medium text-emerald-700 dark:text-emerald-400"
+								: "flex items-center gap-2 text-sm text-muted-foreground"
+						}
+					>
+						{outputs.length > 0 ? (
+							<CheckCircle2 aria-hidden="true" className="h-4 w-4 shrink-0" />
+						) : (
+							<Info aria-hidden="true" className="h-4 w-4 shrink-0" />
+						)}
+						<span>{statusMsg}</span>
+					</div>
+				) : null}
+			</div>
 
 			{/* Results */}
 			{outputs.length > 0 && (
@@ -625,8 +735,13 @@ export default function EngineWorkspace({
 										{item.name || (outputs.length > 1 ? `Output ${idx + 1}` : "Result")}
 									</span>
 									{item.blob && (
-										<span className="rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground">
+										<span className="shrink-0 rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground">
 											{formatBytes(item.blob.size)}
+										</span>
+									)}
+									{isStale && (
+										<span className="shrink-0 rounded-full border border-amber-500/50 bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-foreground">
+											Earlier input
 										</span>
 									)}
 								</div>

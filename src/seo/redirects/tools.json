@@ -923,5 +923,190 @@
     "from": "/svg-to-jpg",
     "to": "/svg-to-png",
     "reason": "near-duplicate of /svg-to-png (same ImageConverterTool; JPEG output drops SVG transparency, PNG is the right default) (2026-11-15 thin-content triage)"
+  },
+  {
+    "from": "/number-to-roman-numerals",
+    "to": "/roman-numerals-converter",
+    "reason": "duplicate of /roman-numerals-converter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/base64-decode",
+    "to": "/base64-tool",
+    "reason": "duplicate of /base64-tool, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/digital-converter",
+    "to": "/data-size-converter",
+    "reason": "duplicate of /data-size-converter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/number-generator",
+    "to": "/random-number",
+    "reason": "duplicate of /random-number, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/text-to-hashtags-converter",
+    "to": "/hashtag-generator",
+    "reason": "duplicate of /hashtag-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/quote-generator",
+    "to": "/quotation-generator",
+    "reason": "duplicate of /quotation-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/bill-generator",
+    "to": "/receipt-generator",
+    "reason": "duplicate of /receipt-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/upsc-photo-resizer-350x350",
+    "to": "/upsc-photo-resizer",
+    "reason": "duplicate of /upsc-photo-resizer, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/qr-code-generator-business",
+    "to": "/qr-code-generator",
+    "reason": "duplicate of /qr-code-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/ean-barcode",
+    "to": "/barcode-generator",
+    "reason": "duplicate of /barcode-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/json-paths-list",
+    "to": "/json-path-extractor",
+    "reason": "duplicate of /json-path-extractor, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/pdf-duplex-collate",
+    "to": "/pdf-interleave",
+    "reason": "duplicate of /pdf-interleave, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/pascal-case",
+    "to": "/case-converter",
+    "reason": "duplicate of /case-converter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/constant-case",
+    "to": "/case-converter",
+    "reason": "duplicate of /case-converter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/dot-case",
+    "to": "/case-converter",
+    "reason": "duplicate of /case-converter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/path-case",
+    "to": "/case-converter",
+    "reason": "duplicate of /case-converter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/reading-time",
+    "to": "/word-counter",
+    "reason": "duplicate of /word-counter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/paragraph-counter",
+    "to": "/word-counter",
+    "reason": "duplicate of /word-counter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/domain-to-ip-converter",
+    "to": "/dns-records-checker",
+    "reason": "duplicate of /dns-records-checker, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/text-to-binary-hex-octal",
+    "to": "/text-to-binary-converter",
+    "reason": "duplicate of /text-to-binary-converter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/hex-to-octal-converter",
+    "to": "/number-base-converter",
+    "reason": "duplicate of /number-base-converter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/seotoolkit",
+    "to": "/meta-tag-checker",
+    "reason": "duplicate of /meta-tag-checker, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/website-ranking-checker",
+    "to": "/meta-tag-checker",
+    "reason": "duplicate of /meta-tag-checker, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/split-bill",
+    "to": "/tip-calculator",
+    "reason": "duplicate of /tip-calculator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/amount-in-words",
+    "to": "/number-to-words-converter",
+    "reason": "duplicate of /number-to-words-converter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/hinglish-to-hindi",
+    "to": "/hindi-typing-tool",
+    "reason": "duplicate of /hindi-typing-tool, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/color-blindness-simulator",
+    "to": "/image-color-blindness",
+    "reason": "duplicate of /image-color-blindness, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/html-entity-encoder",
+    "to": "/html-encoder",
+    "reason": "duplicate of /html-encoder, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/png-dpi-editor",
+    "to": "/image-dpi-converter",
+    "reason": "duplicate of /image-dpi-converter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/margin-calculator",
+    "to": "/profit-margin-calculator",
+    "reason": "duplicate of /profit-margin-calculator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/mock-json",
+    "to": "/mock-data-generator",
+    "reason": "duplicate of /mock-data-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/mock-csv",
+    "to": "/mock-data-generator",
+    "reason": "duplicate of /mock-data-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/trim-whitespace",
+    "to": "/remove-extra-spaces",
+    "reason": "duplicate of /remove-extra-spaces, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/csv-duplicates",
+    "to": "/csv-dedupe-by-column",
+    "reason": "duplicate of /csv-dedupe-by-column, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/resize-image-in-mm",
+    "to": "/resize-image-in-cm",
+    "reason": "duplicate of /resize-image-in-cm, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/resize-image-in-pixels",
+    "to": "/image-resizer",
+    "reason": "duplicate of /image-resizer, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/ai-voice-generator",
+    "to": "/text-to-speech",
+    "reason": "duplicate of /text-to-speech, which now does everything this page did (2026-12-30 consolidation)"
   }
 ]

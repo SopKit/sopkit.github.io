@@ -1,4 +1,5 @@
 import { area, files, number, output, pick, pretty, text } from './common.js';
+import { describeCron, parseCron } from '../dev/cron';
 
 const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const weekdayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -16,7 +17,11 @@ const macros = new Map([
 const sample = '*/15 9-17 * * MON-FRI';
 const minute = 60_000;
 const day = 24 * 60 * minute;
-const daylightRule = 'Nonexistent local times are skipped. Repeated local times run at both offsets.';
+const daylightRules = ['Linux cron (cronie, Debian cron)', 'Every matching clock time'];
+const daylightNotes = {
+  [daylightRules[0]]: 'Clock changes: a job at a fixed time that the clock skips runs right after the change, and one in a repeated hour runs once.',
+  [daylightRules[1]]: 'Clock changes: skipped times do not run, and repeated times run twice.',
+};
 
 function fieldValue(token, { label, min, max, names }) {
   const index = names?.findIndex(name => name.toUpperCase() === token.toUpperCase()) ?? -1;
@@ -120,38 +125,54 @@ function matchesDay(localDay, [,, monthDays, months, weekDays], eitherDay) {
   return eitherDay ? monthDay || weekDay : monthDay && weekDay;
 }
 
-function findRuns(temporal, origin, zone, count, schedule, signal) {
-  const localOrigin = origin.toZonedDateTimeISO(zone);
-  const limit = localOrigin.add({ years: 10 }).epochMilliseconds;
+function findRuns(temporal, origin, zone, count, schedule, linuxRule, signal) {
+  const at = ms => temporal.Instant.fromEpochMilliseconds(ms).toZonedDateTimeISO(zone);
+  const limit = origin.toZonedDateTimeISO(zone).add({ years: 10 }).epochMilliseconds;
   const [minutes, hours] = schedule.breakdown;
   const clockTimes = hours.values.flatMap(hour => minutes.values.map(value => (hour * 60 + value) * minute));
+  // cron's own rule: only jobs whose minute and hour do not start with * get special treatment.
+  const fixedTime = linuxRule && !minutes.startsWithStar && !hours.startsWithStar;
+  const wallTimes = function* (from, to) {
+    for (let date = Math.floor(from / day) * day; date < to; date += day) {
+      if (!matchesDay(date, schedule.breakdown, schedule.eitherDay)) continue;
+      for (const time of clockTimes) if (date + time >= from && date + time < to) yield date + time;
+    }
+  };
+  const clock = wall => new Date(wall).toISOString().slice(11, 16);
   const runs = [];
   let cursor = origin.epochMilliseconds + 1;
+  const before = at(cursor).getTimeZoneTransition('previous');
+  let changedAt = before?.epochMilliseconds ?? null;
+  let oldOffset = changedAt == null ? 0 : at(changedAt - 1).offsetNanoseconds / 1e6;
   // Inside each interval with a constant UTC offset, wall times are ordered and unambiguous.
   while (runs.length < count && cursor < limit) {
     signal?.throwIfAborted();
-    const zoned = temporal.Instant.fromEpochMilliseconds(cursor).toZonedDateTimeISO(zone);
-    const transition = zoned.getTimeZoneTransition('next');
-    const intervalEnd = Math.min(transition?.epochMilliseconds ?? limit, limit);
+    const zoned = at(cursor);
+    const intervalEnd = Math.min(zoned.getTimeZoneTransition('next')?.epochMilliseconds ?? limit, limit);
     const offsetMs = zoned.offsetNanoseconds / 1e6;
-    const localStart = cursor + offsetMs;
-    const localEnd = intervalEnd + offsetMs;
-    for (let date = Math.floor(localStart / day) * day; date < localEnd && runs.length < count; date += day) {
-      if (!matchesDay(date, schedule.breakdown, schedule.eitherDay)) continue;
-      for (const time of clockTimes) {
-        const wallClock = date + time;
-        if (wallClock >= localEnd || runs.length === count) break;
-        if (wallClock < localStart) continue;
-        runs.push({ utc: new Date(wallClock - offsetMs).toISOString(),
-          local: new Date(wallClock).toISOString().slice(0, -5), offset: zoned.offset, zone });
+    const add = (wall, note = '') => runs.push({ utc: new Date(wall - offsetMs).toISOString(),
+      local: new Date(wall).toISOString().slice(0, -5), offset: zoned.offset, zone, note });
+    const shift = changedAt == null ? 0 : offsetMs - oldOffset;
+    const special = fixedTime && Math.abs(shift) < 3 * 60 * minute;
+    if (special && shift > 0 && changedAt >= cursor) {
+      for (const skipped of wallTimes(changedAt + oldOffset, changedAt + offsetMs)) {
+        if (runs.length < count) add(changedAt + offsetMs, clock(skipped) + ' does not exist on this day');
       }
     }
+    const repeatedUntil = shift < 0 ? changedAt + oldOffset : -Infinity;
+    for (const wall of wallTimes(cursor + offsetMs, intervalEnd + offsetMs)) {
+      if (runs.length === count) break;
+      if (wall < repeatedUntil) { if (!special) add(wall, 'second ' + clock(wall) + ' on this day'); }
+      else add(wall);
+    }
+    changedAt = intervalEnd;
+    oldOffset = offsetMs;
     cursor = intervalEnd;
   }
   return runs;
 }
 
-async function nextRuns({ input, origin = '', zone = 'UTC', count = 10 }, { signal } = {}) {
+async function nextRuns({ input, origin = '', zone = 'UTC', count = 10, rule = daylightRules[0] }, { signal } = {}) {
   const schedule = parseSchedule(input);
   if (schedule.reboot) throw new Error('@reboot runs when the cron daemon starts and has no calendar occurrence.');
   const limitCount = Number(count);
@@ -160,13 +181,15 @@ async function nextRuns({ input, origin = '', zone = 'UTC', count = 10 }, { sign
   const temporal = globalThis.Temporal?.ZonedDateTime?.prototype.getTimeZoneTransition
     ? globalThis.Temporal : (await import('@js-temporal/polyfill')).Temporal;
   const start = readOrigin(origin, temporal);
-  const runs = findRuns(temporal, start, timeZone, limitCount, schedule, signal);
-  const csv = ['utc,local,offset,zone', ...runs.map(run => [run.utc, run.local, run.offset, run.zone].join(','))].join('\r\n') + '\r\n';
+  const runs = findRuns(temporal, start, timeZone, limitCount, schedule, rule !== daylightRules[1], signal);
+  const csv = ['utc,local,offset,zone,note', ...runs.map(run => [run.utc, run.local, run.offset, run.zone, run.note].join(','))].join('\r\n') + '\r\n';
   const [file] = output('cron-next-runs.csv', csv, 'text/csv');
-  const limit = runs.length < limitCount ? 'The search found ' + runs.length + ' matching times in ten calendar years.' : '';
-  return [{ ...file, text: [describe(schedule), 'From ' + start.toString() + ' · ' + timeZone, daylightRule, limit, '',
-    ...runs.map(({ utc, local, offset }) => local + ' ' + offset + '  (' + utc + ')'),
-  ].filter(Boolean).join('\n') }];
+  const limit = runs.length < limitCount ? 'Only ' + runs.length + ' matching time' + (runs.length === 1 ? '' : 's') + ' in the next ten years.' : '';
+  const weekday = local => weekdayNames[new Date(local + 'Z').getUTCDay()] + ' ' + local.slice(0, 16).replace('T', ' ');
+  return [{ ...file, text: [describeCron(parseCron(input)), 'After ' + start.toString().replace(/\.\d+Z$/, 'Z') + ', ' + timeZone + ' time',
+    ...(!start.toZonedDateTimeISO(timeZone).getTimeZoneTransition('next') ? [] : [daylightNotes[rule] ?? daylightNotes[daylightRules[0]]]), ...(limit ? [limit] : []), '',
+    ...runs.map(({ utc, local, offset, note }) => weekday(local) + (timeZone === 'UTC' ? ' UTC' : ' ' + offset + '  =  ' + utc.slice(0, 16).replace('T', ' ') + ' UTC') + (note ? '  (' + note + ')' : '')),
+  ].join('\n') }];
 }
 
 function hasCronPercent(command) {
@@ -249,8 +272,9 @@ export const cronSchedules = {
   'cron-next-run-calculator': {
     action: 'Calculate next runs',
     fields: [text('input', 'Five-field Vixie cron expression or standard macro', sample),
+      text('zone', 'Time zone of the server, such as America/New_York', 'UTC'),
       text('origin', 'Start after this ISO time (blank uses the current time)'),
-      text('zone', 'IANA time zone', 'UTC'), number('count', 'Number of occurrences', 10, 1, 100, 1)],
+      number('count', 'Number of runs', 10, 1, 100, 1), pick('rule', 'When clocks change', daylightRules)],
     run: nextRuns,
   },
   'crontab-checker': {

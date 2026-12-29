@@ -1,158 +1,157 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { 
-    Download, 
-    Loader2,
-    ShieldCheck,
-    Code,
-    Eye,
-    Settings
-} from "lucide-react";
+import { useEffect, useState } from "react";
+import { FileCode2, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { toast } from "sonner";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { ToolDropzone, ToolField, ToolModeTabs, ToolPanel, ToolPreviewFrame, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { Choice, ErrorNote, PdfResultPanel, RunButton, usePdfJob } from "./pdf-parts";
+
+const SAMPLE = `<h1>Price list</h1>
+<p>Valid from <strong>1 March</strong>. Prices include tax.</p>
+<table>
+  <tr><th>Item</th><th>Price</th></tr>
+  <tr><td>Notebook, 200 pages</td><td>60</td></tr>
+  <tr><td>Gel pen, blue</td><td>10</td></tr>
+</table>
+<style>
+  body { font-family: sans-serif; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #999; padding: 8px; text-align: left; }
+</style>`;
+const SIZES: Record<string, [number, number]> = { "A4 upright": [595.28, 841.89], "A4 sideways": [841.89, 595.28], "US Letter upright": [612, 792], "US Letter sideways": [792, 612] };
+const MARGINS: Record<string, number> = { None: 0, "Small (10 mm)": 28.35, "Normal (15 mm)": 42.52, "Wide (25 mm)": 70.87 };
 
 export default function HTMLToPDF() {
-    const [html, setHtml] = useState<string>("<h2>Hello World</h2>\n<p>This is a sample HTML document that will be converted to PDF locally in your browser.</p>\n<div style='background: #f1f5f9; padding: 20px; border-radius: 12px; margin-top: 15px;'>\n  <h2 style='color: #3b82f6;'>Interactive PDF Generation</h2>\n  <p>Everything runs client-side inside your browser sandbox.</p>\n</div>");
-    const [isProcessing, setIsProcessing] = useState(false);
-    const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
-    const previewRef = useRef<HTMLDivElement>(null);
+	const { busy, error, result, clear, start } = usePdfJob();
+	const [way, setWay] = useState("code");
+	const [html, setHtml] = useState(SAMPLE);
+	const [name, setName] = useState("");
+	const [size, setSize] = useState("A4 upright");
+	const [margin, setMargin] = useState("Normal (15 mm)");
+	const [step, setStep] = useState("");
+	const [outside, setOutside] = useState(0);
 
-    const generatePDF = async () => {
-        if (!previewRef.current) return;
+	useEffect(() => {
+		let stale = false;
+		const timer = setTimeout(async () => {
+			const { outsideFiles } = await import("@/lib/pdf/html-pages");
+			if (!stale) setOutside(outsideFiles(html));
+		}, 400);
+		return () => {
+			stale = true;
+			clearTimeout(timer);
+		};
+	}, [html]);
 
-        setIsProcessing(true);
-        try {
-            const html2canvas = (await import("html2canvas")).default;
-            const { PDFDocument } = await import("pdf-lib");
+	const change = (text: string) => {
+		clear();
+		setHtml(text);
+	};
+	const setup = () => ({ width: SIZES[size][0], height: SIZES[size][1], margin: MARGINS[margin] });
+	const run = () =>
+		start(async () => {
+			const [{ htmlToPages }, { fileStem, pagesWord }] = await Promise.all([import("@/lib/pdf/html-pages"), import("@/lib/pdf/open-pdf")]);
+			const title = new DOMParser().parseFromString(html, "text/html").title.trim();
+			setStep("Drawing the page");
+			const done = await htmlToPages(html, setup(), { title, progress: setStep });
+			return {
+				blob: new Blob([done.bytes as BlobPart], { type: "application/pdf" }),
+				name: `${name ? fileStem(name) : "page"}.pdf`,
+				summary: `${pagesWord(done.pages)}. The words can be searched and copied${done.unsearchable ? `, except ${done.unsearchable === 1 ? "one word" : `${done.unsearchable} words`} in scripts such as Hindi or Arabic. "Print from the browser" keeps those as text too` : ""}.`,
+			};
+		}, "The HTML could not be converted.");
+	const print = async () => {
+		clear();
+		try {
+			const { printHtml } = await import("@/lib/pdf/html-pages");
+			await printHtml(html, setup());
+		} catch (cause) {
+			clear(cause instanceof Error ? cause.message : "The print window could not be opened.");
+		}
+	};
 
-            const canvas = await html2canvas(previewRef.current, {
-                scale: 1.8,
-                useCORS: true,
-                logging: false,
-                backgroundColor: "#ffffff"
-            });
-
-            const imgData = canvas.toDataURL("image/jpeg", 0.92);
-            const pdfDoc = await PDFDocument.create();
-            
-            // Convert pixels to points (1 pixel = 0.75 points)
-            const width = (canvas.width * 0.75) / 1.8;
-            const height = (canvas.height * 0.75) / 1.8;
-
-            const page = pdfDoc.addPage([width, height]);
-            const img = await pdfDoc.embedJpg(imgData);
-            
-            page.drawImage(img, {
-                x: 0,
-                y: 0,
-                width: width,
-                height: height,
-            });
-
-            const pdfBytes = await pdfDoc.save();
-            const blob = new Blob([pdfBytes as any], { type: "application/pdf" });
-            const url = URL.createObjectURL(blob);
-            setDownloadUrl(url);
-            
-            toast.success("HTML layout converted to PDF successfully!");
-        } catch (error) {
-            console.error(error);
-            toast.error("Failed to generate PDF from HTML.");
-        } finally {
-            setIsProcessing(false);
-        }
-    };
-
-    return (
-        <div className="space-y-8 max-w-5xl mx-auto">
-            {/* Privacy Badge */}
-            <div className="flex items-center gap-2 p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-sm backdrop-blur-sm">
-                <ShieldCheck className="h-4.5 w-4.5 text-emerald-500 shrink-0" />
-                <span>🔒 Browser-Based Sandbox: HTML compilation runs locally. No data is sent to external servers.</span>
-            </div>
-
-            {/* Header Section */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card/20 p-6 border border-border/40 backdrop-blur-sm rounded-2xl">
-                <div className="flex items-center gap-4">
-                    <div className="p-3 bg-primary/10 text-primary rounded-xl">
-                        <Code className="h-6 w-6" />
-                    </div>
-                    <div>
-                        <h2 className="text-xl font-bold">HTML to PDF Converter</h2>
-                        <p className="text-xs text-muted-foreground">Compile custom HTML code strings or layouts into PDF documents locally</p>
-                    </div>
-                </div>
-                <div className="flex items-center gap-2">
-                    <Button 
-                        disabled={isProcessing || !html.trim()}
-                        onClick={generatePDF}
-                        className="bg-primary hover:bg-primary/90 text-xs font-bold text-white shadow-md shadow-primary/10"
-                    >
-                        {isProcessing ? (
-                            <><Loader2 className="mr-2 h-4 w-4 animate-spin text-white" /> Compiling...</>
-                        ) : (
-                            <><Download className="mr-2 h-4 w-4" /> Convert to PDF</>
-                        )}
-                    </Button>
-                </div>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {/* Editor Area */}
-                <div className="space-y-4">
-                    <Label htmlFor="html-editor" className="text-xs font-bold text-muted-foreground uppercase flex items-center gap-1.5">
-                        <Settings className="w-3.5 h-3.5" /> HTML Code Editor
-                    </Label>
-                    <Textarea 
-                        id="html-editor"
-                        value={html}
-                        onChange={(e) => {
-                            setHtml(e.target.value);
-                            setDownloadUrl(null);
-                        }}
-                        className="font-mono text-xs leading-relaxed border-border/30 bg-background/50 h-[450px] resize-none focus-visible:ring-primary/20 rounded-2xl p-4"
-                        placeholder="Write your HTML here..."
-                    />
-                </div>
-
-                {/* Preview Area */}
-                <div className="space-y-4">
-                    <div className="flex justify-between items-center">
-                        <Label className="text-xs font-bold text-muted-foreground uppercase flex items-center gap-1.5">
-                            <Eye className="w-3.5 h-3.5" /> Interactive Page Preview
-                        </Label>
-                        <Badge variant="outline" className="border-primary/20 text-primary text-[9px] font-bold uppercase">A4 Aspect</Badge>
-                    </div>
-                    
-                    <Card className="border border-border/40 rounded-2xl overflow-hidden shadow-lg h-[450px] flex flex-col bg-white">
-                        <div className="flex-1 overflow-y-auto p-8 select-none bg-white text-black">
-                            <div 
-                                ref={previewRef}
-                                className="prose prose-sm max-w-none text-black html-pdf-preview"
-                                dangerouslySetInnerHTML={{ __html: html }}
-                            />
-                        </div>
-                    </Card>
-                </div>
-            </div>
-
-            {downloadUrl && (
-                <div className="flex justify-center pt-2">
-                    <Card className="p-5 border border-emerald-500/20 bg-emerald-500/5 rounded-2xl space-y-3 text-xs max-w-sm w-full text-center animate-in">
-                        <h4 className="font-bold text-sm text-emerald-600 dark:text-emerald-400">PDF Ready!</h4>
-                        <Button asChild className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold h-10">
-                            <a href={downloadUrl} download={`html_document_${Date.now()}.pdf`}>
-                                <Download className="w-4 h-4 mr-2" /> Download PDF
-                            </a>
-                        </Button>
-                    </Card>
-                </div>
-            )}
-        </div>
-    );
+	return (
+		<ToolShell>
+			<ToolPanel>
+				<ToolSectionTitle title="HTML" />
+				<ToolModeTabs
+					tabs={[
+						{ value: "code", label: "Type or paste" },
+						{ value: "file", label: "Open a file" },
+					]}
+					value={way}
+					ariaLabel="Where the HTML comes from"
+					onChange={setWay}
+				/>
+				{way === "file" ? (
+					<ToolDropzone
+						title={name || "Drop an HTML file here or click to choose"}
+						subtitle="One .html or .htm file with its styles inside"
+						accept=".html,.htm,text/html"
+						onFiles={async ([file]) => {
+							change(await file.text());
+							setName(file.name);
+							setWay("code");
+						}}
+					/>
+				) : (
+					<ToolField label={name ? `HTML code of ${name}` : "HTML code"}>
+						<Textarea rows={12} spellCheck={false} className="font-mono text-sm" value={html} onChange={(event) => change(event.target.value)} />
+					</ToolField>
+				)}
+				{outside > 0 && (
+					<p className="text-sm text-(--color-text-secondary)">
+						{outside === 1 ? "One picture or style sheet is" : `${outside} pictures or style sheets are`} linked from another address and will be missing. Only what is inside the HTML itself is used.
+					</p>
+				)}
+			</ToolPanel>
+			<ToolPanel>
+				<ToolSectionTitle title="Page" />
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+					<Choice
+						id="html-size"
+						label="Page size"
+						value={size}
+						options={Object.keys(SIZES)}
+						onChange={(next) => {
+							clear();
+							setSize(next);
+						}}
+					/>
+					<Choice
+						id="html-margin"
+						label="Margins"
+						value={margin}
+						options={Object.keys(MARGINS)}
+						onChange={(next) => {
+							clear();
+							setMargin(next);
+						}}
+					/>
+				</div>
+			</ToolPanel>
+			<ToolPanel>
+				<ToolSectionTitle title="Preview" />
+				<ToolPreviewFrame className="p-0">
+					<iframe
+						title="Preview of the HTML"
+						sandbox=""
+						className="block h-80 w-full bg-white"
+						srcDoc={`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src data:; style-src 'unsafe-inline'"><style>html{background:#fff;color-scheme:light}body{margin:16px}img{max-width:100%}</style>${html}`}
+					/>
+				</ToolPreviewFrame>
+			</ToolPanel>
+			<div className="flex flex-wrap gap-3">
+				<RunButton busy={busy} busyLabel={`${step}...`} disabled={!html.trim()} icon={<FileCode2 className="h-4 w-4" aria-hidden="true" />} onClick={run}>
+					Make PDF
+				</RunButton>
+				<Button type="button" size="lg" variant="outline" disabled={!html.trim()} onClick={print}>
+					<Printer className="h-4 w-4" aria-hidden="true" /> Print from the browser
+				</Button>
+			</div>
+			<ErrorNote message={error} />
+			<PdfResultPanel title="Your PDF" result={result} />
+		</ToolShell>
+	);
 }

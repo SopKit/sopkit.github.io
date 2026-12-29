@@ -1,298 +1,82 @@
 "use client";
 
-import { Textarea } from "@/components/ui/textarea";
-
-import { useState, useEffect, useCallback } from "react";
-import { 
-    Download, 
-    User as UserIcon,
-    ShieldCheck,
-    Check,
-    Copy,
-    Settings,
-    Grid,
-    Shuffle
-} from "lucide-react";
+import { RefreshCw } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { CopyButton, ErrorNote, NoteList, ResultHeader, SaveButton, SelectField, SwitchRow } from "@/components/tools/developer/dev-ui";
+import { ToolField, ToolPanel, ToolShell } from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { toast } from "sonner";
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import { Input } from "@/components/ui/input";
+import { type MadeName, makeNames, type NameOptions, type NameParts, REGIONS } from "@/lib/text/dev/names";
 
-const NAME_DICTIONARY = {
-    western: {
-        male: ["James", "John", "Robert", "Michael", "William", "David", "Richard", "Joseph", "Thomas", "Charles", "Daniel", "Matthew", "Anthony", "Mark", "Donald"],
-        female: ["Mary", "Patricia", "Jennifer", "Linda", "Elizabeth", "Barbara", "Susan", "Jessica", "Sarah", "Karen", "Lisa", "Nancy", "Betty", "Sandra", "Margaret"],
-        surnames: ["Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller", "Davis", "Rodriguez", "Martinez", "Hernandez", "Lopez", "Gonzalez", "Wilson", "Anderson"],
-        locations: ["New York, NY", "Los Angeles, CA", "Chicago, IL", "Houston, TX", "Phoenix, AZ", "Philadelphia, PA", "San Antonio, TX", "San Diego, CA"]
-    },
-    indian: {
-        male: ["Aarav", "Vihaan", "Vivaan", "Reyansh", "Sai", "Arjun", "Krishna", "Aditya", "Ishaan", "Shaurya", "Atharv", "Pranav", "Aryan", "Kabir", "Rohan"],
-        female: ["Aadhya", "Saanvi", "Ananya", "Diya", "Pari", "Pihu", "Khushi", "Aaradhya", "Kiara", "Ira", "Myra", "Avani", "Riya", "Aanya", "Anvi"],
-        surnames: ["Sharma", "Verma", "Gupta", "Kumar", "Singh", "Patel", "Reddy", "Mehta", "Joshi", "Rao", "Nair", "Iyer", "Sen", "Das", "Choudhury"],
-        locations: ["Mumbai, MH", "Delhi, NCR", "Bangalore, KA", "Hyderabad, TS", "Chennai, TN", "Kolkata, WB", "Pune, MH", "Ahmedabad, GJ"]
-    },
-    eastAsian: {
-        male: ["Hiroshi", "Min-jun", "Wei", "Jian", "Haruto", "Yuki", "Dong-hyun", "Kaito", "Ji-hoon", "Takumi"],
-        female: ["Sakura", "Mei", "Ji-woo", "Seo-yeon", "Yua", "Aoi", "Ying", "Fang", "Haruna", "Min-ji"],
-        surnames: ["Sato", "Suzuki", "Takahashi", "Kim", "Lee", "Park", "Wang", "Li", "Zhang", "Chen"],
-        locations: ["Tokyo, JP", "Seoul, KR", "Beijing, CN", "Shanghai, CN", "Kyoto, JP", "Busan, KR"]
-    },
-    hispanic: {
-        male: ["Alejandro", "Mateo", "Santiago", "Sebastian", "Diego", "Nicolas", "Samuel", "Gabriel", "Tomas", "Lucas"],
-        female: ["Sofia", "Valentina", "Isabella", "Camila", "Valeria", "Gabriela", "Mariana", "Luciana", "Daniela", "Maria"],
-        surnames: ["Rodriguez", "Gomez", "Morales", "Sanchez", "Flores", "Ramirez", "Torres", "Diaz", "Vargas", "Castro"],
-        locations: ["Madrid, ES", "Mexico City, MX", "Bogota, CO", "Buenos Aires, AR", "Santiago, CL", "Lima, PE"]
-    }
-};
-
-const OCCUPATIONS = [
-    "Software Engineer", "Data Scientist", "UI/UX Designer", "Product Manager", "Systems Architect",
-    "Marketing Manager", "Financial Analyst", "Content Writer", "HR Specialist", "Operations Manager",
-    "Business Analyst", "Network Engineer", "Graphic Designer", "Customer Success Lead", "Sales Executive"
-];
-
-interface GeneratedProfile {
-    name: string;
-    gender: string;
-    age?: number;
-    occupation?: string;
-    location?: string;
-}
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const LIMIT = 1000;
 
 export default function RandomNameGeneratorTool() {
-    const [origin, setOrigin] = useState<keyof typeof NAME_DICTIONARY>("western");
-    const [gender, setGender] = useState<"male" | "female" | "random">("random");
-    const [count, setCount] = useState<number>(10);
-    const [includeMeta, setIncludeMeta] = useState(true);
-    const [exportFormat, setExportFormat] = useState<"text" | "json" | "csv">("json");
-    const [profiles, setProfiles] = useState<GeneratedProfile[]>([]);
-    const [copiedFormat, setCopiedFormat] = useState<string | null>(null);
+	const [region, setRegion] = useState("any");
+	const [gender, setGender] = useState<NameOptions["gender"]>("any");
+	const [parts, setParts] = useState<NameParts>("full");
+	const [letter, setLetter] = useState("");
+	const [count, setCount] = useState("10");
+	const [homeOrder, setHomeOrder] = useState(false);
+	const [result, setResult] = useState<{ names: MadeName[]; note: string; error: string }>({ names: [], note: "", error: "" });
 
-    const generateNames = useCallback(() => {
-        const region = NAME_DICTIONARY[origin];
-        const temp: GeneratedProfile[] = [];
+	const run = useCallback(() => {
+		const wanted = Number(count);
+		if (!Number.isInteger(wanted) || wanted < 1 || wanted > LIMIT) {
+			setResult({ names: [], note: "", error: `Choose 1 to ${LIMIT.toLocaleString("en-US")} names.` });
+			return;
+		}
+		try {
+			const { names, possible } = makeNames({ region, gender, parts, letter, homeOrder, count: wanted });
+			setResult({ names, note: names.length < wanted ? `Only ${possible.toLocaleString("en-US")} different names fit these choices.` : "", error: "" });
+		} catch (error) {
+			setResult({ names: [], note: "", error: error instanceof Error ? error.message : String(error) });
+		}
+	}, [region, gender, parts, letter, count, homeOrder]);
 
-        for (let i = 0; i < count; i++) {
-            let selectedGender = gender;
-            if (selectedGender === "random") {
-                selectedGender = Math.random() > 0.5 ? "male" : "female";
-            }
+	// Names are drawn in the browser only, because the page itself is built ahead of time.
+	useEffect(run, [run]);
 
-            const firstNames = region[selectedGender];
-            const lastNames = region.surnames;
-
-            const first = firstNames[Math.floor(Math.random() * firstNames.length)];
-            const last = lastNames[Math.floor(Math.random() * lastNames.length)];
-            const fullName = `${first} ${last}`;
-
-            if (includeMeta) {
-                const age = Math.floor(Math.random() * 45) + 21; // 21 to 65
-                const occupation = OCCUPATIONS[Math.floor(Math.random() * OCCUPATIONS.length)];
-                const location = region.locations[Math.floor(Math.random() * region.locations.length)];
-                temp.push({ name: fullName, gender: selectedGender, age, occupation, location });
-            } else {
-                temp.push({ name: fullName, gender: selectedGender });
-            }
-        }
-        setProfiles(temp);
-    }, [origin, gender, count, includeMeta]);
-
-    useEffect(() => {
-        generateNames();
-    }, [origin, gender, count, includeMeta, generateNames]);
-
-    const getFormattedOutput = (): string => {
-        if (exportFormat === "json") {
-            return JSON.stringify(profiles, null, 2);
-        } else if (exportFormat === "csv") {
-            if (includeMeta) {
-                const csvRows = ["Name,Gender,Age,Occupation,Location"];
-                profiles.forEach(p => {
-                    csvRows.push(`"${p.name}","${p.gender}",${p.age},"${p.occupation}","${p.location}"`);
-                });
-                return csvRows.join("\n");
-            } else {
-                const csvRows = ["Name,Gender"];
-                profiles.forEach(p => {
-                    csvRows.push(`"${p.name}","${p.gender}"`);
-                });
-                return csvRows.join("\n");
-            }
-        } else {
-            return profiles.map(p => {
-                if (includeMeta) {
-                    return `${p.name} (${p.gender}, Age ${p.age}) - ${p.occupation} in ${p.location}`;
-                }
-                return p.name;
-            }).join("\n");
-        }
-    };
-
-    const copyToClipboard = async () => {
-        try {
-            await navigator.clipboard.writeText(getFormattedOutput());
-            setCopiedFormat("copied");
-            setTimeout(() => setCopiedFormat(null), 1500);
-            toast.success("Profiles copied to clipboard.");
-        } catch (err) {
-            console.error(err);
-        }
-    };
-
-    const downloadFile = () => {
-        const text = getFormattedOutput();
-        const mime = exportFormat === "json" ? "application/json" : exportFormat === "csv" ? "text/csv" : "text/plain";
-        const ext = exportFormat;
-        const blob = new Blob([text], { type: `${mime};charset=utf-8` });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = `mock_profiles.${ext}`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-    };
-
-    return (
-        <div className="space-y-8 max-w-5xl mx-auto">
-            {/* Privacy Badge */}
-            <div className="flex items-center gap-2 p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-sm backdrop-blur-sm">
-                <ShieldCheck className="h-4.5 w-4.5 text-emerald-500 shrink-0" />
-                <span>🔒 Browser-Based Sandbox: Name generation algorithms execute locally inside browser RAM. No profiling data leaves your device.</span>
-            </div>
-
-            {/* Header Section */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card/20 p-6 border border-border/40 backdrop-blur-sm rounded-2xl">
-                <div className="flex items-center gap-4">
-                    <div className="p-3 bg-primary/10 text-primary rounded-xl">
-                        <UserIcon className="h-6 w-6" />
-                    </div>
-                    <div>
-                        <h2 className="text-xl font-bold">Mock Profile & Name Generator</h2>
-                        <p className="text-xs text-muted-foreground">Generate mock user profiles, names, occupations, and locations in JSON or CSV format locally</p>
-                    </div>
-                </div>
-                <div className="flex gap-2 flex-wrap">
-                    <Button 
-                        onClick={generateNames}
-                        className="bg-primary hover:bg-primary/95 text-xs font-bold text-white shadow-md shadow-primary/10"
-                    >
-                        <Shuffle className="w-4 h-4 mr-1.5" /> Re-Roll Names
-                    </Button>
-                </div>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                {/* Configuration Options */}
-                <div className="lg:col-span-5 space-y-6">
-                    <Card className="p-5 border border-border/40 bg-card/25 backdrop-blur-sm rounded-2xl space-y-4 shadow-sm text-xs font-semibold">
-                        <h4 className="font-bold text-xs uppercase tracking-widest text-muted-foreground flex items-center gap-1.5 border-b border-border/10 pb-2">
-                            <Settings className="w-3.5 h-3.5" /> Settings
-                        </h4>
-
-                        <div className="space-y-4">
-                            <div className="space-y-1.5">
-                                <Label htmlFor="origin-select" className="text-[10px] text-muted-foreground uppercase">Origin Region</Label>
-                                <select
-                                    id="origin-select"
-                                    value={origin}
-                                    onChange={(e) => setOrigin(e.target.value as any)}
-                                    className="w-full h-9 px-3 rounded-lg border border-border/35 bg-background text-xs"
-                                >
-                                    <option value="western">Western Names</option>
-                                    <option value="indian">Indian Names</option>
-                                    <option value="eastAsian">East Asian (CN/JP/KR)</option>
-                                    <option value="hispanic">Hispanic Names</option>
-                                </select>
-                            </div>
-
-                            <div className="space-y-1.5">
-                                <Label htmlFor="gender-select" className="text-[10px] text-muted-foreground uppercase">Gender Profile</Label>
-                                <select
-                                    id="gender-select"
-                                    value={gender}
-                                    onChange={(e) => setGender(e.target.value as any)}
-                                    className="w-full h-9 px-3 rounded-lg border border-border/35 bg-background text-xs"
-                                >
-                                    <option value="random">Random Mix</option>
-                                    <option value="male">Male Only</option>
-                                    <option value="female">Female Only</option>
-                                </select>
-                            </div>
-
-                            <div className="space-y-1.5">
-                                <Label htmlFor="count-input" className="text-[10px] text-muted-foreground uppercase">Quantity</Label>
-                                <Input 
-                                    id="count-input"
-                                    type="number"
-                                    min="1"
-                                    max="100"
-                                    value={count}
-                                    onChange={(e) => setCount(Math.max(1, Math.min(100, parseInt(e.target.value, 10) || 10)))}
-                                    className="h-9 text-xs border-border/30 bg-background/50 font-bold"
-                                />
-                            </div>
-
-                            <div className="flex items-center justify-between p-3 border border-border/10 rounded-xl bg-background/50">
-                                <Label htmlFor="meta-switch" className="text-xs font-bold text-foreground cursor-pointer">Include Meta Specs (Age, Job, City)</Label>
-                                <Switch 
-                                    id="meta-switch"
-                                    checked={includeMeta} 
-                                    onCheckedChange={setIncludeMeta}
-                                    className="data-[state=checked]:bg-primary"
-                                />
-                            </div>
-                        </div>
-                    </Card>
-                </div>
-
-                {/* Profiles Display & Export Panel */}
-                <div className="lg:col-span-7 space-y-6">
-                    <Card className="p-5 border border-border/40 bg-card/25 backdrop-blur-sm rounded-2xl space-y-4 shadow-sm text-xs font-semibold">
-                        <div className="flex justify-between items-center border-b border-border/10 pb-2">
-                            <h4 className="font-bold text-xs uppercase tracking-widest text-muted-foreground flex items-center gap-1.5">
-                                <Grid className="w-3.5 h-3.5 text-primary" /> Generated Profiles Output
-                            </h4>
-                            <div className="flex gap-2">
-                                <select
-                                    value={exportFormat}
-                                    onChange={(e) => setExportFormat(e.target.value as any)}
-                                    className="h-6 px-2 rounded border border-border/35 bg-background text-[10px] font-bold uppercase"
-                                >
-                                    <option value="json">JSON</option>
-                                    <option value="csv">CSV</option>
-                                    <option value="text">PLAIN TEXT</option>
-                                </select>
-                                <Button aria-label="Copy names"
-                                    variant="ghost" 
-                                    size="sm" 
-                                    onClick={copyToClipboard}
-                                    className="h-6 text-[9px] font-bold px-2 rounded border hover:bg-muted"
-                                >
-                                    {copiedFormat === "copied" ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3 text-primary" />}
-                                </Button>
-                                <Button aria-label="Download names"
-                                    variant="ghost" 
-                                    size="sm" 
-                                    onClick={downloadFile}
-                                    className="h-6 text-[9px] font-bold px-2 rounded border hover:bg-muted"
-                                >
-                                    <Download className="w-3 h-3 text-primary" />
-                                </Button>
-                            </div>
-                        </div>
-
-                        <Textarea 
-                            readOnly 
-                            value={getFormattedOutput()} 
-                            className="font-mono text-xs h-[300px] bg-background/50 border-border/30 resize-none rounded-xl p-4 leading-relaxed"
-                        />
-                    </Card>
-                </div>
-            </div>
-        </div>
-    );
+	const swaps = parts === "full" && (region === "any" || REGIONS[region].familyFirst);
+	const csv = `name,gender\r\n${result.names.map((item) => `${item.name},${item.gender}`).join("\r\n")}\r\n`;
+	return (
+		<ToolShell>
+			<ToolPanel>
+				<div className="grid gap-4 sm:grid-cols-2">
+					<SelectField label="Names from" value={region} onChange={setRegion} options={[{ value: "any", label: "All regions" }, ...Object.entries(REGIONS).map(([value, set]) => ({ value, label: set.label }))]} />
+					<SelectField label="Gender" value={gender} onChange={setGender} options={[{ value: "any", label: "Any" }, { value: "female", label: "Female" }, { value: "male", label: "Male" }]} />
+					<SelectField label="Show" value={parts} onChange={setParts} options={[{ value: "full", label: "First and last name" }, { value: "given", label: "First name only" }, { value: "family", label: "Last name only" }]} />
+					<SelectField label="Begins with" value={letter} onChange={setLetter} options={[{ value: "", label: "Any letter" }, ...LETTERS.map((value) => ({ value, label: value }))]} />
+					<ToolField label="How many" fieldId="names-count" hint={`1 to ${LIMIT.toLocaleString("en-US")}`}>
+						<Input id="names-count" type="number" min={1} max={LIMIT} value={count} onChange={(event) => setCount(event.target.value)} />
+					</ToolField>
+				</div>
+				{swaps && <SwitchRow id="names-order" label="Family name first for Chinese and Korean names" hint="Wang Wei instead of Wei Wang" checked={homeOrder} onChange={setHomeOrder} />}
+				<div>
+					<Button type="button" onClick={run}>
+						<RefreshCw className="h-4 w-4" aria-hidden="true" /> New names
+					</Button>
+				</div>
+			</ToolPanel>
+			<ToolPanel>
+				<ResultHeader title={result.names.length === 1 ? "1 name" : `${result.names.length.toLocaleString("en-US")} names`}>
+					<CopyButton text={result.names.map((item) => item.name).join("\n")} label="Copy list" variant="default" />
+					<SaveButton content={`\ufeff${csv}`} name="names.csv" type="text/csv;charset=utf-8" label="Download .csv" disabled={!result.names.length} />
+				</ResultHeader>
+				{result.error ? (
+					<ErrorNote>{result.error}</ErrorNote>
+				) : (
+					<ul className="grid max-h-96 gap-x-6 overflow-auto sm:grid-cols-2" aria-label="Random names">
+						{result.names.map((item) => (
+							<li key={item.name} className="flex min-h-11 items-center justify-between gap-2 border-b border-(--color-border) text-base text-(--color-text-primary)">
+								{item.name}
+								<CopyButton text={item.name} ariaLabel={`Copy ${item.name}`} variant="ghost" iconOnly />
+							</li>
+						))}
+					</ul>
+				)}
+				{result.note && <NoteList notes={[result.note]} />}
+			</ToolPanel>
+		</ToolShell>
+	);
 }

@@ -1,103 +1,55 @@
 "use client";
 
-import React, { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { toast } from "sonner";
-import { Copy, Sparkles, Check } from "lucide-react";
+import { useState } from "react";
+import { Megaphone } from "lucide-react";
+import { ToolShell, ToolGrid, ToolGridMain, ToolGridSide, ToolPanel, ToolSectionTitle } from "@/components/tools/shared/design-system";
+import { buildSlogans, type SloganInput } from "@/lib/writers/slogans";
+import { CopyButton, ExampleButtons, TextRow } from "./writer-kit";
+
+const EMPTY: SloganInput = { name: "", offer: "", benefit: "", audience: "", enemy: "" };
+const EXAMPLE: SloganInput = { name: "Harbour Coffee", offer: "fresh coffee", benefit: "be awake by eight", audience: "early shifts", enemy: "queue" };
 
 export default function SloganGeneratorTool() {
-  const [topic, setTopic] = useState("");
-  const [results, setResults] = useState([]);
-  const [copiedIndex, setCopiedIndex] = useState(null);
+	const [form, setForm] = useState<SloganInput>(EXAMPLE);
+	const set = (key: keyof SloganInput) => (value: string) => setForm((c) => ({ ...c, [key]: value }));
+	const slogans = buildSlogans(form);
 
-  const generate = () => {
-    try {
-      const getResults = () => {
-        
-      const kw = topic.trim() || "SopKit";
-      return [
-        kw + ": Simply the Best.",
-        "Get More with " + kw + ".",
-        "The Future of Business is " + kw + ".",
-        "Choose Smart, Choose " + kw + ".",
-        kw + ": Built for Success.",
-        "Experience the " + kw + " Difference.",
-        "Your Partner in Growth: " + kw + ".",
-        kw + ": Redefining Excellence."
-      ];
-    
-      };
-      setResults(getResults());
-      toast.success("Content generated!");
-    } catch {
-      toast.error("Generation error");
-    }
-  };
-
-  const copyResult = (text, index) => {
-    navigator.clipboard.writeText(text.replace(/\\n/g, "\n"));
-    setCopiedIndex(index);
-    toast.success("Copied!");
-    setTimeout(() => setCopiedIndex(null), 2000);
-  };
-
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <Card className="border-border/60 shadow-sm bg-card/40 backdrop-blur">
-        <CardHeader>
-          <CardTitle className="text-lg flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-primary" />
-            Slogan Generator Settings
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="topic">Specify Topic or Brand details</Label>
-            <Input
-              id="topic"
-              value={topic}
-              onChange={e => setTopic(e.target.value)}
-              placeholder="Brand name"
-            />
-          </div>
-          <Button onClick={generate} className="w-full gap-2">
-            Generate Ideas
-          </Button>
-        </CardContent>
-      </Card>
-
-      <Card className="border-border/60 shadow-sm bg-card/40 backdrop-blur">
-        <CardHeader>
-          <CardTitle className="text-lg">Generated Options</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {results.length > 0 ? (
-            results.map((res, index) => (
-              <div key={index} className="p-4 rounded-lg bg-muted/40 border flex justify-between items-start group">
-                <div className="whitespace-pre-line text-sm leading-relaxed font-sans">
-                  {res.replace(/\\n/g, "\n")}
-                </div>
-                <Button aria-label="Copy slogan"
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => copyResult(res, index)}
-                  className="h-8 w-8 p-0 opacity-60 group-hover:opacity-100 transition-opacity ml-2"
-                >
-                  {copiedIndex === index ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
-                </Button>
-              </div>
-            ))
-          ) : (
-            <div className="text-center text-muted-foreground py-12">
-              <Sparkles className="h-12 w-12 mx-auto mb-4 opacity-20" />
-              <p>Your generated content concepts will show up here.</p>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-    </div>
-  );
+	return (
+		<ToolShell>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle icon={<Megaphone className="h-4 w-4" aria-hidden="true" />} title="Short answers" subtitle="Two to four words in each box work best. The boxes start with an example." />
+						<ExampleButtons onExample={() => setForm(EXAMPLE)} onClear={() => setForm(EMPTY)} />
+						<TextRow label="Brand name" value={form.name} onChange={set("name")} />
+						<TextRow label="What you sell" value={form.offer} onChange={set("offer")} />
+						<TextRow label="What the customer gets to do" value={form.benefit} onChange={set("benefit")} hint="Start with a verb" />
+						<TextRow label="Who it is for" value={form.audience} onChange={set("audience")} />
+						<TextRow label="The nuisance you remove" value={form.enemy} onChange={set("enemy")} hint="One noun, such as queue, paperwork or guesswork" />
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<ToolPanel aria-live="polite">
+						<ToolSectionTitle title={`Lines (${slogans.length})`} />
+						{slogans.length === 0 ? (
+							<p className="text-sm">Fill in any two boxes to see lines.</p>
+						) : (
+							<ul className="space-y-3">
+								{slogans.map((slogan) => (
+									<li key={slogan.pattern} className="flex flex-wrap items-center justify-between gap-2 border-t border-(--color-border) pt-3 first:border-t-0 first:pt-0">
+										<div className="min-w-0">
+											<p className="text-xs text-(--color-text-secondary)">{slogan.pattern}</p>
+											<p className="text-sm break-words">{slogan.text}</p>
+										</div>
+										<CopyButton text={slogan.text} />
+									</li>
+								))}
+							</ul>
+						)}
+						<p className="text-xs text-(--color-text-secondary)">These are sentence patterns filled with your words, meant as a starting point. Search a trademark register before you print one.</p>
+					</ToolPanel>
+				</ToolGridSide>
+			</ToolGrid>
+		</ToolShell>
+	);
 }

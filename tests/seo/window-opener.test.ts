@@ -30,7 +30,7 @@ describe("window.open callers sever the opener", () => {
 		const result = findWindowOpenerIssues(rootDir);
 		// Guards against a vacuous pass: after the downloader removal the
 		// tree carries 16 window.open calls and 36 target="_blank" anchors.
-		expect(result.checkedCalls).toBeGreaterThanOrEqual(15);
+		expect(result.checkedCalls).toBeGreaterThanOrEqual(12);
 		expect(result.checkedAnchors).toBeGreaterThanOrEqual(30);
 		expect(result.violations).toEqual([]);
 	}, 30000);

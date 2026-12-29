@@ -4,11 +4,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
 	title: "Blog & Guides | SopKit",
 	description:
-		"Practical guides, step-by-step tutorials, and tool comparisons from SopKit. Learn how to compress images, merge PDFs, download videos, and optimize SEO.",
+		"Guides and comparisons from SopKit: photo and PDF limits for forms, grades and percentages, loans and savings, JSON and other everyday file work.",
 	openGraph: {
 		title: "Blog & Guides | SopKit",
 		description:
-			"Practical guides, tutorials, and tool comparisons for free online productivity tools. Compress images, merge PDFs, download videos, and optimize SEO.",
+			"Guides and comparisons from SopKit: photo and PDF limits for forms, grades and percentages, loans and savings, JSON and other everyday file work.",
 		url: buildCanonicalUrl("/blog"),
 		siteName: "SopKit",
 		type: "website",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 		site: "@sopkit",
 		title: "Blog & Guides | SopKit",
 		description:
-			"Practical guides, tutorials, and tool comparisons for free online productivity tools. Compress images, merge PDFs, download videos, and optimize SEO.",
+			"Guides and comparisons from SopKit: photo and PDF limits for forms, grades and percentages, loans and savings, JSON and other everyday file work.",
 	},
 };
 

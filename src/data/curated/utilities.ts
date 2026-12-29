@@ -22,7 +22,7 @@ The Conversion Factor Formula dropdown has three choices, and the result is alwa
 
 ## When a multiplier is the wrong answer
 
-Not every university converts by straight multiplication. VTU, for example, publishes Percentage = (CGPA − 0.75) × 10, which turns an 8.8 into 80.5% rather than 83.6%. Other universities subtract or add a constant, or print an official equivalence table on the transcript. The calculator does not include those university-specific formulas, so if your grade card or ordinance names one, use that and do the arithmetic by hand. When a form asks you to "mention the conversion formula used", quote the one your university certifies, not the one that gives the higher number.
+Not every university converts by straight multiplication. VTU, for example, uses Percentage = (CGPA − 0.75) × 10 for its older schemes, which turns an 8.8 into 80.5% rather than 83.6%, and CGPA × 10 for the 2022 scheme. Other universities subtract or add a constant, or print an official equivalence table on the transcript. The calculator does not include those university-specific formulas, so if your grade card or ordinance names one, use that and do the arithmetic by hand. When a form asks you to "mention the conversion formula used", quote the one your university certifies, not the one that gives the higher number.
 
 ## What the other tabs do
 
@@ -50,7 +50,7 @@ The conversion is plain arithmetic in the page script. Nothing you type is saved
 		},
 		faqs: [
 			{ question: "Why is CGPA multiplied by 9.5?", answer: "CBSE derived 9.5 by comparing the average marks of students in each grade band with their grade points across several years of results. Many colleges adopted the same factor when they moved to a 10-point scale, but it is a convention, not a universal law." },
-			{ question: "My university uses a different formula. Can I still use this?", answer: "Only if the formula is a straight multiplication by 9.5, 10 or 9. Formulas that subtract or add a constant, such as VTU's (CGPA − 0.75) × 10, are not built in; apply them by hand using the figure on your transcript." },
+			{ question: "My university uses a different formula. Can I still use this?", answer: "Only if the formula is a straight multiplication by 9.5, 10 or 9. Formulas that subtract or add a constant, such as VTU's (CGPA − 0.75) × 10 for its older schemes, are not built in; apply them by hand using the figure on your transcript." },
 			{ question: "What CGPA do I need for 60 percent?", answer: "With the 9.5 factor you need 60 ÷ 9.5 ≈ 6.32. With the 10x ratio you need 6.0, and with 9x you need about 6.67." },
 			{ question: "Is 8 CGPA equal to 80 percent?", answer: "Only under the direct 10x ratio. Under the CBSE 9.5 convention, an 8.0 CGPA equals 76%, and under 9x it equals 72%." },
 			{ question: "Does the calculator round my percentage up?", answer: "It rounds to one decimal place in the usual way (8.85 × 9.5 = 84.075, shown as 84.1). If a form wants two decimals or no rounding, work from the raw product." },

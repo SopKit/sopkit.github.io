@@ -1,34 +1,52 @@
 import { constructPageMetadata } from "@/seo/metadata";
 import type { Metadata } from "next";
 import HubPage from "@/components/seo/HubPage";
-import { getAllTools } from "@/lib/tools";
+import { pickTools } from "../pick-tools";
 
 export const metadata: Metadata = constructPageMetadata({
-	title: "Student Calculators — Attendance, SGPA & CGPA | SopKit",
-	description: "Free student calculators for 75% attendance, how many classes you can miss, SGPA, CGPA, CGPA to percentage, and required final marks.",
+	title: "Student Calculators: Attendance, CGPA, Marks | SopKit",
+	description: "Work out how many classes you can miss, your SGPA and CGPA by credits, CGPA to percentage, a US 4.0 GPA and the marks you need in the final paper.",
 	pathname: "/student-calculators",
 });
+
+const groups = [
+	{
+		heading: "Attendance",
+		blurb: "How many classes you can still miss, or must attend.",
+		tools: pickTools(["75-attendance-calculator"]),
+	},
+	{
+		heading: "SGPA, CGPA and conversions",
+		blurb: "Averages are weighted by credits. Conversions follow the rule you choose.",
+		tools: pickTools(["sgpa-calculator", "cgpa-calculator", "cgpa-to-percentage-calculator", "gpa-to-4-scale-converter"]),
+	},
+	{
+		heading: "Marks and grades",
+		blurb: "Where you stand, and what the last paper has to bring.",
+		tools: pickTools(["required-marks-calculator", "final-grade-calculator", "grade-calculator", "marks-to-percentage-calculator", "percentage-calculator"]),
+	},
+];
 
 export default function StudentCalculatorsHub() {
 	return (
 		<HubPage
 			title="Student Calculators"
-			description="Practical calculators for attendance shortage, grade planning, CGPA conversion, and final exam marks. Useful for college and engineering students."
+			description="Attendance, grade points and marks for Indian colleges, with the formula shown so that you can compare it with the one in your own regulations."
 			route="/student-calculators"
-			tools={getAllTools().filter(t => ["gpa-to-4-scale-converter","cgpa-to-percentage-calculator","cgpa-calculator","sgpa-calculator","percentage-calculator","required-marks-calculator","attendance-shortage-calculator","75-attendance-calculator"].includes(t.id))}
-			badge="Student Calculators"
-			guideTitle="How to Plan Your Semester"
+			tools={groups.flatMap((group) => group.tools)}
+			groups={groups}
+			badge="Student calculators"
+			guideTitle="Planning a semester"
 			guidePoints={[
-				"Check your current attendance first — most Indian universities require 75% to sit for end-semester exams.",
-				"Use the shortage calculator to find exactly how many more classes you can miss without falling below the cutoff.",
-				"Convert SGPA to CGPA after each semester to track whether you are on course for your target placement cutoff.",
-				"Before finals, run the marks-needed calculator so every study hour goes to the subject that moves your grade most.",
+				"Count attendance per subject. An average of 80% can hide one subject at 60%.",
+				"Read your college ordinance for the attendance rule. 75% is common, but the limit and the way a shortage is excused differ.",
+				"Enter credits when you work out a CGPA. A plain average of SGPAs is right only if every semester has the same credits.",
+				"Find the marks you need for each paper before the exams start, then give the time to the paper where it changes the result.",
 			]}
 			faqs={[
-				{ question: "How much attendance is required in college?", answer: "Most Indian universities and autonomous colleges require a minimum of 75% attendance in each subject to be eligible for semester exams. Some allow condonation down to 65% on medical grounds with a fee." },
-				{ question: "How do I calculate how many classes I can bunk?", answer: "Enter classes held so far and classes attended into the 75% attendance calculator. It tells you exactly how many more you can miss while staying above the cutoff, assuming different totals for the rest of the semester." },
-				{ question: "How is CGPA calculated from SGPA?", answer: "CGPA is the credit-weighted average of all your semester SGPAs. Multiply each SGPA by that semester's total credits, add them up, and divide by total credits across semesters." },
-				{ question: "How do I convert CGPA to percentage?", answer: "Most universities use CGPA × 9.5 (CBSE-style) or a custom multiplier like × 10. Select your university's formula in the converter — recruiters usually ask for the equivalent percentage on application forms." },
+				{ question: "How many classes can I miss at 75%?", answer: "Divide the classes you attended by 0.75 and take away the classes held so far, then round down. With 60 attended out of 70 held, 60 ÷ 0.75 = 80, so you can miss the next 10." },
+				{ question: "How is CGPA worked out from SGPA?", answer: "Multiply each SGPA by the credits of that semester, add the results and divide by all credits. Semesters of 20 credits at 8.0 and 24 credits at 7.0 give (160 + 168) ÷ 44 = 7.45." },
+				{ question: "Which formula turns CGPA into a percentage?", answer: "The one your university publishes. The calculator offers 9.5, 10 and 9. A rule that subtracts a number, such as (CGPA − 0.75) × 10 for older VTU schemes, has to be worked out by hand." },
 			]}
 		/>
 	);

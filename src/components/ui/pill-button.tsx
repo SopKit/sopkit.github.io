@@ -6,7 +6,7 @@ import {
 	type ButtonVariant,
 } from "@astryxdesign/core/Button";
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/shared/AppLink";
 import * as React from "react";
 
 import { textOf } from "@/components/ui/button";

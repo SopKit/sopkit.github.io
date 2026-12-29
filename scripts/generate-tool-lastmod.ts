@@ -54,7 +54,7 @@ function fail(message: string): never {
 
 function git(args: string[]): string {
   try {
-    return execFileSync("git", args, { cwd: rootDir, encoding: "utf8" }).trim();
+    return execFileSync("git", args, { cwd: rootDir, encoding: "utf8", env: { ...process.env, TZ: "UTC" } }).trim();
   } catch (error) {
     fail(`git ${args.join(" ")} failed: ${(error as Error).message}`);
   }
@@ -131,7 +131,7 @@ for (const tool of tools) {
   const file = resolveRoute(tool.route);
   let date = fileDateCache.get(file);
   if (!date) {
-    date = git(["log", "-1", "--format=%ad", "--date=short", "--", path.relative(rootDir, file)]);
+    date = git(["log", "-1", "--format=%ad", "--date=format-local:%Y-%m-%d", "--", path.relative(rootDir, file)]);
     if (!date) fail(`page file ${file} (tool ${tool.id}) has no commit`);
     if (!isValidDate(date)) fail(`page file ${file} produced invalid date ${date}`);
     if (date > todayUtc) fail(`page file ${file} produced future date ${date}`);

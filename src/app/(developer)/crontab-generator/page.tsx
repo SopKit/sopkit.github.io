@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { getToolByRoute } from "@/lib/tools";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import CrontabGeneratorTool from "@/components/tools/developer/CrontabGeneratorTool";
 import { generateToolMetadata } from "@/lib/seo";
 
 
@@ -21,7 +21,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId={tool.id} />
+			<CrontabGeneratorTool />
 		</ToolLayout>
 	);
 }

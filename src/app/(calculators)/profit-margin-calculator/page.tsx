@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import ProfitMarginCalculatorTool from "@/components/tools/calculators/ProfitMarginCalculatorTool";
 import { getToolByRoute } from "@/lib/tools";
 import { generateToolMetadata } from "@/lib/seo";
 
@@ -21,7 +21,7 @@ export default async function ToolPage() {
 	return (
 		<>
 			<ToolLayout breadcrumbs={[]} tool={tool} showHireMe={true}>
-				<IntentToolDispatcher toolId={tool.id} />
+				<ProfitMarginCalculatorTool />
 			</ToolLayout>
 		</>
 	);

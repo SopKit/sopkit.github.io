@@ -22,7 +22,17 @@
  *   Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
  */
 
-export type LayoutId = "inscript" | "remington";
+import { isPrefixOf } from "./hindi-text";
+
+/**
+ * Remington GAIL comes in two typing orders with the same key chart.
+ * "remington" is the order of the SIL keyboard: ि after its letter, र् before
+ * the letter it sits on. "typewriter" is the order of a typewriter, of Kruti Dev
+ * and of the Remington (GAIL) option in Microsoft's Hindi Indic Input 3, whose
+ * guide (section 4) says that ि "is typed ahead of consonant or conjunct" and
+ * reph "is typed after any consonant or conjunct".
+ */
+export type LayoutId = "inscript" | "remington" | "typewriter";
 
 export interface KeyPress {
 	/** KeyboardEvent.code: the physical key, whatever the system layout is. */
@@ -116,11 +126,13 @@ function buildRows(output: ReadonlyArray<readonly [string[], string[]]>): KeyDef
 export const LAYOUTS: Record<LayoutId, { id: LayoutId; name: string; rows: KeyDef[][] }> = {
 	inscript: { id: "inscript", name: "Inscript", rows: buildRows(INSCRIPT) },
 	remington: { id: "remington", name: "Remington GAIL", rows: buildRows(REMINGTON) },
+	typewriter: { id: "typewriter", name: "Remington GAIL", rows: buildRows(REMINGTON) },
 };
 
 const KEY_INDEX: Record<LayoutId, Map<string, KeyDef>> = {
 	inscript: new Map(LAYOUTS.inscript.rows.flat().map((k) => [k.code, k])),
 	remington: new Map(LAYOUTS.remington.rows.flat().map((k) => [k.code, k])),
+	typewriter: new Map(LAYOUTS.typewriter.rows.flat().map((k) => [k.code, k])),
 };
 
 export function keyDef(layout: LayoutId, code: string): KeyDef | undefined {
@@ -159,6 +171,40 @@ const REMINGTON_JOINS: ReadonlyArray<readonly [before: string, key: string, afte
 	["’", "’", "”"],
 ];
 
+const LETTER = "[\\u0915-\\u0939]\\u093C?";
+const HALVES = new RegExp(`^(?:${LETTER}\\u094D)+$`);
+const CLUSTER = new RegExp(`^(?:${LETTER}\\u094D)*${LETTER}$`);
+const ENDS_IN_HALF = new RegExp(`${LETTER}\\u094D$`);
+const ENDS_IN_LETTER_I = new RegExp(`${LETTER}\\u093F$`);
+/** The last written syllable: letters joined by halants, then matras, then dots. */
+const LAST_SYLLABLE = new RegExp(`(?:${LETTER}\\u094D)*${LETTER}[\\u093E-\\u094C]*[\\u0901-\\u0903]*$`);
+
+/** ि waiting for its letter, shown on a dotted circle. */
+export const WAITING_I = "\u25CCि";
+
+/** The typewriter-order rules. Returns null when the ordinary rules apply. */
+function applyTypewriterKey(before: string, key: string): string | null {
+	if (key === "ि") return before + WAITING_I;
+	if (before.endsWith(WAITING_I)) {
+		const start = before.slice(0, -WAITING_I.length);
+		if (key === "ा" && ENDS_IN_HALF.test(start)) return `${start.slice(0, -1)}ि`;
+		if (key !== "र्" && HALVES.test(key)) return start + key + WAITING_I;
+		if (CLUSTER.test(key)) return `${start}${key}ि`;
+		return null;
+	}
+	if (ENDS_IN_LETTER_I.test(before)) {
+		const start = before.slice(0, -1);
+		// ि ट ् ट: the halant shows that the letter was only the first half.
+		if (key === "्") return start + key + WAITING_I;
+		if (key === "्र" || key === "़") return `${start}${key}ि`;
+	}
+	if (key === "र्") {
+		const at = before.search(LAST_SYLLABLE);
+		if (at !== -1) return before.slice(0, at) + key + before.slice(at);
+	}
+	return null;
+}
+
 /**
  * Applies one key press to the text before the caret and returns the new text.
  * Returns null when the key is not part of the layout.
@@ -167,7 +213,11 @@ export function applyKey(layout: LayoutId, before: string, press: KeyPress): str
 	const def = keyDef(layout, press.code);
 	if (!def) return null;
 	const key = press.shift ? def.shift : def.base;
-	if (layout === "remington") {
+	if (layout === "typewriter") {
+		const moved = applyTypewriterKey(before, key);
+		if (moved !== null) return moved.normalize("NFC");
+	}
+	if (layout !== "inscript") {
 		// The vertical stroke completes a half letter: ख् + ा → ख.
 		if (key === "ा" && /[\u0904-\u0939]\u093C?\u094D$/.test(before)) return before.slice(0, -1);
 		// The same key is a colon after a number, a mark or a space, and visarga after a letter.
@@ -234,12 +284,63 @@ function unitsFor(layout: LayoutId): Map<string, KeyPress[][]> {
 	return units;
 }
 
+/** Private-use marks for the two keys that are typed out of spoken order. */
+const I_KEY = "\uE000";
+const REPH_KEY = "\uE001";
+const SYLLABLES = new RegExp(`(र्(?=[\\u0915-\\u0939]))?((?:${LETTER}\\u094D)*${LETTER})([\\u093E-\\u094C]*)`, "g");
+
+/** The word in the order a typewriter types it: ि before its letters, र् after the letters and matra. */
+function typewriterOrder(word: string): string {
+	return (
+		word
+			.normalize("NFC")
+			// Half letters that still have ि waiting behind them.
+			.replace(new RegExp(`((?:${LETTER}\\u094D)*)${WAITING_I}`, "g"), `${I_KEY}$1`)
+			.replace(SYLLABLES, (_, reph: string | undefined, letters: string, matras: string) => {
+				const early = matras.startsWith("ि");
+				return (early ? I_KEY : "") + letters + (early ? matras.slice(1) : matras) + (reph ? REPH_KEY : "");
+			})
+	);
+}
+
+/** Keys for text already in typewriter order. */
+function planTypewriter(ordered: string): KeyPress[] | null {
+	const keys: KeyPress[] = [];
+	for (const part of ordered.split(new RegExp(`([${I_KEY}${REPH_KEY}])`))) {
+		if (part === "") continue;
+		const plan = part === I_KEY ? planKeys("remington", "ि") : part === REPH_KEY ? planKeys("remington", "र्") : planKeys("remington", part);
+		if (!plan) return null;
+		keys.push(...plan);
+	}
+	return keys;
+}
+
+/** Whether what has been typed of a word so far can still become that word on this layout. */
+export function isOnTheWay(layout: LayoutId | null, partial: string, expected: string): boolean {
+	if (layout === "typewriter" ? isPrefixOf(typewriterOrder(partial), typewriterOrder(expected)) : isPrefixOf(partial, expected)) return true;
+	// Remington builds some letters in steps that are letters themselves: दा on the way to दो.
+	if (layout === null || layout === "inscript") return false;
+	const next = nextPress(layout, partial, expected);
+	return next !== null && next !== "backspace";
+}
+
 /**
  * Easiest key sequence that turns `from` into `word` on this layout, or null
- * when the layout cannot type it. `from` must be the start of `word`.
+ * when the layout cannot type it. `from` must be the start of `word`; on the
+ * typewriter order it may also be a state on the way, such as धम for धर्म.
  */
 export function planKeys(layout: LayoutId, word: string, from = ""): KeyPress[] | null {
 	const target = word.normalize("NFC");
+	if (layout === "typewriter") {
+		const ordered = typewriterOrder(target);
+		const done = typewriterOrder(from);
+		const rests = [ordered.startsWith(done) ? ordered.slice(done.length) : null, target.startsWith(from) ? typewriterOrder(target.slice(from.length)) : null];
+		for (const rest of rests) {
+			const plan = rest === null ? null : planTypewriter(rest);
+			if (plan && typeKeys(layout, plan, from) === target) return plan;
+		}
+		return null;
+	}
 	if (!target.startsWith(from)) return null;
 	const units = unitsFor(layout);
 	let longest = 0;
@@ -266,6 +367,7 @@ export function planKeys(layout: LayoutId, word: string, from = ""): KeyPress[] 
 /** What to press next: a key, the space bar, Backspace (the word has gone wrong) or nothing known. */
 export type NextPress = KeyPress | "space" | "backspace" | null;
 
+/** null means that the layout has no key for the next letter. */
 export function nextPress(layout: LayoutId, partial: string, expected: string): NextPress {
 	const want = expected.normalize("NFC");
 	const got = partial.normalize("NFC");
@@ -279,12 +381,24 @@ export function nextPress(layout: LayoutId, partial: string, expected: string): 
 			text = applyKey(layout, text, key) ?? text;
 		}
 	}
-	if (want.startsWith(got)) return planKeys(layout, want, got)?.[0] ?? null;
+	const rest = planKeys(layout, want, got);
+	if (rest) return rest[0];
+	if (want.startsWith(got) && layout !== "typewriter") return null;
+	// Off the planned path, but one more key can still join up: ं + ॅ → ँ.
+	for (const def of LAYOUTS[layout].rows.flat()) {
+		for (const shift of [false, true]) {
+			const press = { code: def.code, shift };
+			const joined = applyKey(layout, got, press);
+			if (joined && joined !== got + (shift ? def.shift : def.base) && planKeys(layout, want, joined)) return press;
+		}
+	}
 	return "backspace";
 }
 
 /** Characters in the text that this layout has no key for. */
 export function missingCharacters(layout: LayoutId, text: string): string[] {
+	// Both Remington orders have the same keys; in typewriter order ि alone is not a finished text.
+	if (layout === "typewriter") return missingCharacters("remington", text);
 	const missing = new Set<string>();
 	for (const word of new Set(text.normalize("NFC").split(/\s+/))) {
 		if (word === "" || planKeys(layout, word)) continue;

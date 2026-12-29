@@ -1,217 +1,99 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { 
-	HeartPulseIcon, 
-	CopyIcon, 
-	CheckCircleIcon,
-	TrendingUpIcon 
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { GlassCard } from "../shared/WorkspaceComponents";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { toast } from "sonner";
+import { HeartPulse } from "lucide-react";
+import { ToolShell, ToolGrid, ToolGridMain, ToolGridSide, ToolPanel, ToolSectionTitle, DS } from "@/components/tools/shared/design-system";
+import { CopySummaryButton } from "@/components/tools/calculators/CopySummaryButton";
+import { AgeField, HeightField, SexField, UnitTabs, WeightField } from "@/components/tools/calculators/body/BodyFields";
+import { useBodyForm } from "@/components/tools/calculators/body/useBodyForm";
+import { ACTIVITY_LEVELS, harrisBenedictRevised, mifflinStJeor } from "@/lib/health/body-metrics";
 
-interface BmrResult {
-	mifflin: number;
-	harris: number;
-}
+const whole = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 
 export default function BmrCalculatorTool() {
-	const [gender, setGender] = useState("male");
-	const [age, setAge] = useState("25");
-	const [weight, setWeight] = useState("70");
-	const [weightUnit, setWeightUnit] = useState("kg"); // kg, lbs
-	const [height, setHeight] = useState("175");
-	const [heightUnit, setHeightUnit] = useState("cm"); // cm, inches
-
-	const [result, setResult] = useState<BmrResult | null>(null);
-	const [copied, setCopied] = useState(false);
-
-	const calculateBmr = () => {
-		const ageVal = parseInt(age, 10);
-		let weightVal = parseFloat(weight);
-		let heightVal = parseFloat(height);
-
-		if (
-			isNaN(ageVal) || isNaN(weightVal) || isNaN(heightVal) || 
-			ageVal <= 0 || weightVal <= 0 || heightVal <= 0
-		) {
-			setResult(null);
-			return;
-		}
-
-		// Normalize units to metric (kg, cm)
-		if (weightUnit === "lbs") {
-			weightVal = weightVal * 0.45359237;
-		}
-		if (heightUnit === "inches") {
-			heightVal = heightVal * 2.54;
-		}
-
-		// Mifflin-St Jeor Equation:
-		// Men: BMR = 10 * weight (kg) + 6.25 * height (cm) - 5 * age (y) + 5
-		// Women: BMR = 10 * weight (kg) + 6.25 * height (cm) - 5 * age (y) - 161
-		let bmrMifflin = 0;
-		if (gender === "male") {
-			bmrMifflin = (10 * weightVal) + (6.25 * heightVal) - (5 * ageVal) + 5;
-		} else {
-			bmrMifflin = (10 * weightVal) + (6.25 * heightVal) - (5 * ageVal) - 161;
-		}
-
-		// Harris-Benedict Equation (Revised by Roza and Shizgal in 1984):
-		// Men: BMR = 88.362 + (13.397 * weight) + (4.799 * height) - (5.677 * age)
-		// Women: BMR = 447.593 + (9.247 * weight) + (3.098 * height) - (4.330 * age)
-		let bmrHarris = 0;
-		if (gender === "male") {
-			bmrHarris = 88.362 + (13.397 * weightVal) + (4.799 * heightVal) - (5.677 * ageVal);
-		} else {
-			bmrHarris = 447.593 + (9.247 * weightVal) + (3.098 * heightVal) - (4.330 * ageVal);
-		}
-
-		setResult({
-			mifflin: Math.round(bmrMifflin),
-			harris: Math.round(bmrHarris)
-		});
-	};
-
-	useEffect(() => {
-		calculateBmr();
-	}, [gender, age, weight, weightUnit, height, heightUnit]);
-
-	const copySummary = () => {
-		if (!result) return;
-		const summary = `BMR Projections:\n- Mifflin-St Jeor: ${result.mifflin} kcal/day\n- Revised Harris-Benedict: ${result.harris} kcal/day`;
-		navigator.clipboard.writeText(summary);
-		setCopied(true);
-		toast.success("BMR metrics copied!");
-		setTimeout(() => setCopied(false), 2000);
-	};
+	const form = useBodyForm();
+	const { sex, kg, cm, years, errors } = form;
+	const ready = !errors.age && !errors.weight && !errors.height;
+	const mifflin = ready ? mifflinStJeor(sex, kg, cm, years) : null;
+	const harris = ready ? harrisBenedictRevised(sex, kg, cm, years) : null;
 
 	return (
-		<div className="w-full max-w-5xl mx-auto space-y-12 pb-24 animate-in">
-			<div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-				{/* Inputs */}
-				<div className="lg:col-span-7 space-y-6">
-					<GlassCard className="p-8 space-y-6">
-						<h3 className="text-2xl font-bold flex items-center gap-2 mb-4">
-							<HeartPulseIcon className="text-primary w-6 h-6 animate-pulse" />
-							BMR Parameters
-						</h3>
-
-						<div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-							<div className="space-y-2">
-								<label className="text-sm font-bold">Gender</label>
-								<Select value={gender} onValueChange={(v: string) => setGender(v)}>
-									<SelectTrigger className="h-12 rounded-xl bg-muted/20 font-bold border-border/40">
-										<SelectValue />
-									</SelectTrigger>
-									<SelectContent className="rounded-xl border-border/40">
-										<SelectItem value="male" className="rounded-lg">Male</SelectItem>
-										<SelectItem value="female" className="rounded-lg">Female</SelectItem>
-									</SelectContent>
-								</Select>
-							</div>
-
-							<div className="space-y-2">
-								<label className="text-sm font-bold">Age (years)</label>
-								<input
-									type="number"
-									value={age}
-									onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAge(e.target.value)}
-									className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-								/>
-							</div>
-
-							<div className="space-y-2">
-								<label className="text-sm font-bold">Weight</label>
-								<div className="relative">
-									<input
-										type="number"
-										value={weight}
-										onChange={(e: React.ChangeEvent<HTMLInputElement>) => setWeight(e.target.value)}
-										className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 pr-24 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-									/>
-									<select
-										value={weightUnit}
-										onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setWeightUnit(e.target.value)}
-										className="absolute right-3 top-3 h-8 rounded-lg bg-background border border-border/60 px-2 text-xs font-bold focus:outline-none"
-									>
-										<option value="kg">kg</option>
-										<option value="lbs">lbs</option>
-									</select>
-								</div>
-							</div>
-
-							<div className="space-y-2">
-								<label className="text-sm font-bold">Height</label>
-								<div className="relative">
-									<input
-										type="number"
-										value={height}
-										onChange={(e: React.ChangeEvent<HTMLInputElement>) => setHeight(e.target.value)}
-										className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 pr-24 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-									/>
-									<select
-										value={heightUnit}
-										onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setHeightUnit(e.target.value)}
-										className="absolute right-3 top-3 h-8 rounded-lg bg-background border border-border/60 px-2 text-xs font-bold focus:outline-none"
-									>
-										<option value="cm">cm</option>
-										<option value="inches">inches</option>
-									</select>
-								</div>
-							</div>
+		<ToolShell>
+			<UnitTabs form={form} />
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle icon={<HeartPulse className="h-4 w-4" aria-hidden="true" />} title="Your measurements" />
+						<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+							<SexField form={form} id="bmr-sex" />
+							<AgeField form={form} />
+							<WeightField form={form} />
+							<HeightField form={form} />
 						</div>
-					</GlassCard>
-				</div>
-
-				{/* Output Display */}
-				<div className="lg:col-span-5 space-y-8">
-					<GlassCard className="p-8 flex flex-col h-full justify-between">
-						<div className="space-y-6">
-							<div className="flex justify-between items-center">
-								<span className="font-bold text-2xl">BMR Projections</span>
-								<TrendingUpIcon className="text-primary w-6 h-6 animate-pulse" />
-							</div>
-
-							{result && (
-								<div className="space-y-6">
-									<div className="p-6 bg-primary/10 border border-primary/20 rounded-2xl text-center">
-										<div className="text-4xl font-black text-primary font-mono">{result.mifflin} <span className="text-sm font-bold">kcal/day</span></div>
-										<div className="text-sm text-muted-foreground font-bold mt-2">Mifflin-St Jeor BMR</div>
-									</div>
-
-									<div className="p-6 bg-muted/10 border border-border/40 rounded-2xl text-center">
-										<div className="text-4xl font-black text-foreground font-mono">{result.harris} <span className="text-sm font-bold text-muted-foreground">kcal/day</span></div>
-										<div className="text-sm text-muted-foreground font-bold mt-2">Harris-Benedict BMR</div>
-									</div>
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<ToolPanel aria-live="polite">
+						<ToolSectionTitle title="Calories at complete rest" />
+						{mifflin === null || harris === null ? (
+							<p className="text-sm text-(--color-text-secondary)">Correct the marked field to see your BMR.</p>
+						) : (
+							<>
+								<div>
+									<p className="text-4xl font-bold tracking-tight">
+										{whole.format(mifflin)} <span className="text-base font-medium">kcal/day</span>
+									</p>
+									<p className="mt-1 text-sm text-(--color-text-secondary)">Mifflin-St Jeor, 1990. Use this one if you want a single number.</p>
 								</div>
-							)}
-						</div>
-
-						<div className="mt-8">
-							<Button
-								onClick={copySummary}
-								disabled={!result}
-								className="w-full h-16 rounded-[1.5rem] font-bold bg-primary hover:scale-[1.01] active:scale-[0.99] transition-all shadow-xl shadow-primary/20 flex items-center justify-center gap-2"
-							>
-								{copied ? (
-									<>
-										<CheckCircleIcon className="w-5 h-5" />
-										COPIED METRICS!
-									</>
-								) : (
-									<>
-										<CopyIcon className="w-5 h-5" />
-										COPY BMR VALUES
-									</>
-								)}
-							</Button>
-						</div>
-					</GlassCard>
-				</div>
-			</div>
-		</div>
+								<div className={DS.panel.divider}>
+									<p className="text-2xl font-semibold tracking-tight">
+										{whole.format(harris)} <span className="text-sm font-medium">kcal/day</span>
+									</p>
+									<p className="mt-1 text-sm text-(--color-text-secondary)">Harris-Benedict, revised by Roza and Shizgal in 1984.</p>
+								</div>
+							</>
+						)}
+						<CopySummaryButton
+							label="Copy both results"
+							text={
+								mifflin === null || harris === null
+									? null
+									: `BMR (Mifflin-St Jeor): ${Math.round(mifflin)} kcal/day\nBMR (Harris-Benedict, revised 1984): ${Math.round(harris)} kcal/day`
+							}
+						/>
+						<p className="text-xs text-(--color-text-secondary) leading-relaxed">
+							An estimate, not medical advice. It does not apply in pregnancy or to children, and illness can change resting burn.
+						</p>
+					</ToolPanel>
+				</ToolGridSide>
+			</ToolGrid>
+			{mifflin !== null && (
+				<ToolPanel>
+					<ToolSectionTitle title="From resting burn to a whole day" subtitle="Your Mifflin-St Jeor figure times the usual activity multipliers." />
+					<div className="overflow-x-auto">
+						<table className="w-full text-sm">
+							<thead>
+								<tr className="text-left text-(--color-text-secondary)">
+									<th scope="col" className="py-2 pr-3 font-medium">Activity</th>
+									<th scope="col" className="py-2 pr-3 font-medium">Times</th>
+									<th scope="col" className="py-2 font-medium">kcal/day</th>
+								</tr>
+							</thead>
+							<tbody>
+								{ACTIVITY_LEVELS.map((level) => (
+									<tr key={level.factor} className="border-t border-(--color-border)">
+										<th scope="row" className="py-1.5 pr-3 text-left font-normal">
+											<span className="font-medium">{level.name}</span>
+											<span className="block text-xs text-(--color-text-secondary)">{level.detail}</span>
+										</th>
+										<td className="py-1.5 pr-3 font-mono">{level.factor}</td>
+										<td className="py-1.5 font-mono">{whole.format(mifflin * level.factor)}</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+				</ToolPanel>
+			)}
+		</ToolShell>
 	);
 }

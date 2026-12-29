@@ -1,328 +1,185 @@
 "use client";
 
-import { useState } from "react";
-import { Download, FileText, Loader2, Scissors, ShieldCheck, Settings, Layers, List } from "lucide-react";
-import { toast } from "sonner";
+import { useEffect, useRef, useState } from "react";
+import { Download, FolderArchive, Scissors } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { ToolField, ToolModeTabs, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import type { SplitMode } from "@/lib/pdf/split-plan";
+import { Choice, ErrorNote, fileSize, PdfFilePanel, RunButton, usePdfFile } from "./pdf-parts";
 
-export default function PdfSplitter() {
-	const [file, setFile] = useState<File | null>(null);
-	const [splitMode, setSplitMode] = useState<"range" | "separate" | "equal">("range");
-	const [range, setRange] = useState("");
-	const [equalPartSize, setEqualPartSize] = useState(1);
-	const [isProcessing, setIsProcessing] = useState(false);
-	const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
-	const [downloadUrls, setDownloadUrls] = useState<{ name: string; url: string }[]>([]);
-	const [pageCount, setPageCount] = useState(0);
+const MODES = [
+	{ value: "ranges", label: "Page ranges" },
+	{ value: "every", label: "Every few pages" },
+	{ value: "single", label: "Single pages" },
+];
+const TOGETHER = "One file with all these pages";
+const RESULTS = ["One file for each range", TOGETHER];
 
-	const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-		const selectedFile = e.target.files?.[0];
-		if (selectedFile && (selectedFile.type === "application/pdf" || selectedFile.name.toLowerCase().endsWith(".pdf"))) {
-			setFile(selectedFile);
-			setDownloadUrl(null);
-			setDownloadUrls([]);
-			setRange("");
+interface Part {
+	name: string;
+	url: string;
+	size: number;
+	pages: number;
+}
 
-			try {
-				const { PDFDocument } = await import("pdf-lib");
-				const buffer = await selectedFile.arrayBuffer();
-				const doc = await PDFDocument.load(buffer, { ignoreEncryption: true });
-				setPageCount(doc.getPageCount());
-			} catch (err) {
-				console.error("Failed to read PDF page count:", err);
-				setPageCount(0);
-				toast.error("Failed to parse PDF document structure.");
-			}
-		} else {
-			toast.error("Please upload a valid PDF file.");
-		}
+export default function PDFSplitter() {
+	const [mode, setMode] = useState<SplitMode>("ranges");
+	const [ranges, setRanges] = useState("");
+	const [result, setResult] = useState(RESULTS[0]);
+	const [every, setEvery] = useState("2");
+	const [progress, setProgress] = useState("");
+	const [error, setError] = useState("");
+	const [parts, setParts] = useState<Part[]>([]);
+	const [archive, setArchive] = useState<{ url: string; size: number } | null>(null);
+	const run = useRef(0);
+	const urls = useRef<string[]>([]);
+
+	const drop = () => {
+		for (const url of urls.current) URL.revokeObjectURL(url);
+		urls.current = [];
 	};
+	const clear = useRef((message = "") => {
+		run.current++;
+		drop();
+		setParts([]);
+		setArchive(null);
+		setProgress("");
+		setError(message);
+	}).current;
+	useEffect(() => () => {
+		run.current++;
+		for (const url of urls.current) URL.revokeObjectURL(url);
+	}, []);
+	const { file, pageCount, choose, remove } = usePdfFile(clear);
 
-	const executeSplit = async () => {
-		if (!file || pageCount === 0) return;
-
-		setIsProcessing(true);
-		setDownloadUrl(null);
-		setDownloadUrls([]);
-
+	const split = async () => {
+		clear();
+		const id = run.current;
+		setProgress("Reading the PDF...");
 		try {
-			const { PDFDocument } = await import("pdf-lib");
-			const fileBuffer = await file.arrayBuffer();
-			const originalDoc = await PDFDocument.load(fileBuffer);
-
-			if (splitMode === "range") {
-				if (!range.trim()) {
-					toast.error("Please enter a page range.");
-					setIsProcessing(false);
-					return;
+			const [{ openPdf, fileStem }, { keepPages }, { planSplit }] = await Promise.all([import("@/lib/pdf/open-pdf"), import("@/lib/pdf/keep-pages"), import("@/lib/pdf/split-plan")]);
+			const pdf = await openPdf(file ?? undefined);
+			const plan = planSplit({ mode, ranges, together: result === TOGETHER, every }, pdf.getPageCount());
+			const files: { name: string; bytes: Uint8Array; pages: number }[] = [];
+			for (const [index, { label, pages }] of plan.entries()) {
+				if (index % 5 === 0) {
+					setProgress(`Writing file ${index + 1} of ${plan.length}...`);
+					// Lets the page show the progress between files.
+					await new Promise((resolve) => setTimeout(resolve));
 				}
-
-				const newPdf = await PDFDocument.create();
-				const pagesToKeep = new Set<number>();
-
-				// Parse range: "1-5, 8, 11-13"
-				const parts = range.split(",");
-				for (const part of parts) {
-					const trimmed = part.trim();
-					if (trimmed.includes("-")) {
-						const [start, end] = trimmed.split("-").map((num) => parseInt(num, 10));
-						if (!Number.isNaN(start) && !Number.isNaN(end)) {
-							for (let i = start; i <= end; i++) {
-								if (i >= 1 && i <= pageCount) {
-									pagesToKeep.add(i - 1);
-								}
-							}
-						}
-					} else {
-						const pageNum = parseInt(trimmed, 10);
-						if (!Number.isNaN(pageNum) && pageNum >= 1 && pageNum <= pageCount) {
-							pagesToKeep.add(pageNum - 1);
-						}
-					}
-				}
-
-				if (pagesToKeep.size === 0) {
-					throw new Error("No valid pages selected within range limits.");
-				}
-
-				const sortedPages = Array.from(pagesToKeep).sort((a, b) => a - b);
-				const copiedPages = await newPdf.copyPages(originalDoc, sortedPages);
-				copiedPages.forEach((page) => newPdf.addPage(page));
-
-				const pdfBytes = await newPdf.save();
-				const blob = new Blob([pdfBytes as any], { type: "application/pdf" });
-				const url = URL.createObjectURL(blob);
-				setDownloadUrl(url);
-				toast.success("PDF split successfully!");
-
-			} else if (splitMode === "separate") {
-				// Split into individual pages
-				const urlsList: { name: string; url: string }[] = [];
-				for (let i = 0; i < pageCount; i++) {
-					const singlePageDoc = await PDFDocument.create();
-					const [copiedPage] = await singlePageDoc.copyPages(originalDoc, [i]);
-					singlePageDoc.addPage(copiedPage);
-
-					const pdfBytes = await singlePageDoc.save();
-					const blob = new Blob([pdfBytes as any], { type: "application/pdf" });
-					const url = URL.createObjectURL(blob);
-					urlsList.push({
-						name: `Page ${i + 1} - ${file.name}`,
-						url,
-					});
-				}
-				setDownloadUrls(urlsList);
-				toast.success(`Split into ${urlsList.length} separate documents.`);
-
-			} else if (splitMode === "equal") {
-				if (equalPartSize <= 0 || equalPartSize > pageCount) {
-					toast.error(`Please select a chunk size between 1 and ${pageCount}`);
-					setIsProcessing(false);
-					return;
-				}
-
-				const urlsList: { name: string; url: string }[] = [];
-				let startPage = 0;
-
-				while (startPage < pageCount) {
-					const chunkDoc = await PDFDocument.create();
-					const endPage = Math.min(startPage + equalPartSize, pageCount);
-					const pagesIndices = Array.from({ length: endPage - startPage }, (_, index) => startPage + index);
-
-					const copiedPages = await chunkDoc.copyPages(originalDoc, pagesIndices);
-					copiedPages.forEach((page) => chunkDoc.addPage(page));
-
-					const pdfBytes = await chunkDoc.save();
-					const blob = new Blob([pdfBytes as any], { type: "application/pdf" });
-					const url = URL.createObjectURL(blob);
-					urlsList.push({
-						name: `Pages ${startPage + 1} to ${endPage} - ${file.name}`,
-						url,
-					});
-
-					startPage = endPage;
-				}
-
-				setDownloadUrls(urlsList);
-				toast.success(`Split into ${urlsList.length} equal parts.`);
+				const bytes = await (await keepPages(pdf, pages)).save();
+				if (run.current !== id) return;
+				files.push({ name: `${fileStem(file?.name)}-${label}.pdf`, bytes, pages: pages.length });
 			}
-		} catch (error: any) {
-			console.error(error);
-			toast.error(error.message || "Failed to split PDF document.");
+			const link = (bytes: Uint8Array, type: string) => {
+				const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type }));
+				urls.current.push(url);
+				return url;
+			};
+			if (files.length > 1) {
+				const { zipSync } = await import("fflate");
+				const zip = zipSync(Object.fromEntries(files.map((part) => [part.name, part.bytes])), { level: 0 });
+				if (run.current !== id) return;
+				setArchive({ url: link(zip, "application/zip"), size: zip.length });
+			}
+			setParts(files.map(({ name, bytes, pages }) => ({ name, pages, size: bytes.length, url: link(bytes, "application/pdf") })));
+		} catch (cause) {
+			if (run.current === id) setError(cause instanceof Error && cause.message ? cause.message : "The PDF could not be split.");
 		} finally {
-			setIsProcessing(false);
+			if (run.current === id) setProgress("");
 		}
 	};
 
 	return (
-		<div className="max-w-2xl mx-auto space-y-8">
-			{/* Privacy Badge */}
-			<div className="flex items-center gap-2 p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-sm backdrop-blur-sm">
-				<ShieldCheck className="h-4.5 w-4.5 text-emerald-500 shrink-0" />
-				<span>🔒 Browser-Based Sandbox: Your documents are split locally. No bytes are sent to any remote server.</span>
-			</div>
-
-			<Card className="p-8 space-y-6">
-				{/* 1. Upload Section */}
-				<div className="space-y-4">
-					<Label htmlFor="pdf-upload" className="text-base font-bold flex items-center gap-2">
-						<FileText className="h-4.5 w-4.5 text-primary" />
-						1. Upload PDF Document
-					</Label>
-					<div className="border-2 border-dashed border-border/40 hover:border-primary/40 bg-card/25 rounded-2xl p-6 transition-all cursor-pointer relative text-center">
-						<input
-							id="pdf-upload"
-							type="file"
-							accept=".pdf"
-							onChange={handleFileChange}
-							className="absolute inset-0 opacity-0 cursor-pointer"
+		<ToolShell>
+			<PdfFilePanel file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} />
+			<ToolPanel>
+				<ToolSectionTitle title="How to split" />
+				<ToolModeTabs
+					tabs={MODES}
+					value={mode}
+					ariaLabel="How to split"
+					onChange={(value) => {
+						clear();
+						setMode(value as SplitMode);
+					}}
+				/>
+				{mode === "ranges" && (
+					<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+						<ToolField
+							label="Page ranges"
+							placeholder="1-3, 4-10, 11-"
+							hint={`Separate ranges with commas. 11- means page 11 to the end${pageCount ? `, page ${pageCount}` : ""}.`}
+							value={ranges}
+							onChange={(event) => {
+								clear();
+								setRanges(event.target.value);
+							}}
 						/>
-						{file ? (
-							<div className="flex flex-col items-center gap-2 text-primary">
-								<FileText className="w-10 h-10 text-primary" />
-								<span className="font-bold text-foreground text-sm line-clamp-1">{file.name}</span>
-								<span className="text-xs text-muted-foreground">
-									Original PDF ({pageCount > 0 ? `${pageCount} Pages` : "Reading structure..."})
-								</span>
-							</div>
-						) : (
-							<div className="flex flex-col items-center gap-3 text-muted-foreground py-4">
-								<FileText className="w-10 h-10 text-muted-foreground/60" />
-								<span className="text-sm font-semibold">Click to upload or drag & drop PDF file</span>
-								<span className="text-xs text-muted-foreground/50">Supports standard document PDF uploads</span>
-							</div>
+						<Choice
+							id="split-result"
+							label="Result"
+							value={result}
+							options={RESULTS}
+							onChange={(value) => {
+								clear();
+								setResult(value);
+							}}
+						/>
+					</div>
+				)}
+				{mode === "every" && (
+					<ToolField
+						label="Pages per file"
+						type="number"
+						min="1"
+						inputMode="numeric"
+						hint={pageCount > 0 && Number(every) > 0 && Number(every) < pageCount ? `Gives ${Math.ceil(pageCount / Number(every))} files.` : "The last file holds the pages that are left over."}
+						value={every}
+						onChange={(event) => {
+							clear();
+							setEvery(event.target.value);
+						}}
+					/>
+				)}
+				{mode === "single" && <p className="text-sm text-(--color-text-secondary)">Every page becomes a PDF of its own{pageCount > 1 ? `: ${pageCount} files` : ""}.</p>}
+			</ToolPanel>
+			<RunButton busy={progress !== ""} busyLabel={progress} disabled={!file} icon={<Scissors className="h-4 w-4" aria-hidden="true" />} onClick={split}>
+				Split PDF
+			</RunButton>
+			<ErrorNote message={error} />
+			<div aria-live="polite">
+				{parts.length > 0 && (
+					<ToolPanel>
+						<ToolSectionTitle title={parts.length === 1 ? "New PDF" : `${parts.length} new PDFs`} />
+						{archive && (
+							<Button asChild size="lg">
+								<a href={archive.url} download={`${file?.name.replace(/\.pdf$/i, "") ?? "document"}-split.zip`}>
+									<FolderArchive className="h-4 w-4" aria-hidden="true" /> Download all as ZIP ({fileSize(archive.size)})
+								</a>
+							</Button>
 						)}
-					</div>
-				</div>
-
-				{/* 2. Custom Split Mode Selector */}
-				{file && pageCount > 0 && (
-					<div className="space-y-5 p-4 border border-border/30 bg-background/30 rounded-xl">
-						<h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-1.5">
-							<Settings className="h-3.5 w-3.5" />
-							Split Settings
-						</h4>
-
-						<div className="space-y-4">
-							<div className="flex rounded-lg border border-border bg-background p-1 gap-1">
-								{[
-									{ id: "range", label: "Page Range", icon: Scissors },
-									{ id: "separate", label: "Extract All Pages", icon: Layers },
-									{ id: "equal", label: "Split Equal Parts", icon: List },
-								].map((mode) => (
-									<button
-										key={mode.id}
-										type="button"
-										onClick={() => {
-											setSplitMode(mode.id as any);
-											setDownloadUrl(null);
-											setDownloadUrls([]);
-										}}
-										className={`flex-1 flex items-center justify-center gap-1.5 text-[10px] font-bold py-1.5 px-2 rounded-xl transition-colors ${splitMode === mode.id ? "bg-primary text-primary-foreground shadow" : "text-muted-foreground hover:text-foreground"}`}
-									>
-										<mode.icon className="w-3.5 h-3.5" />
-										{mode.label}
-									</button>
-								))}
-							</div>
-
-							{/* Conditional details */}
-							{splitMode === "range" && (
-								<div className="space-y-2 animate-in">
-									<div className="flex justify-between items-center">
-										<Label htmlFor="range-input" className="text-xs font-bold text-muted-foreground uppercase">
-											Page Range to Extract
-										</Label>
-										<span className="text-[10px] text-muted-foreground font-mono">e.g. 1-3, 5 (Max {pageCount})</span>
-									</div>
-									<Input
-										id="range-input"
-										placeholder={`Enter range, e.g. 1-3, 5, 7-${pageCount}`}
-										value={range}
-										onChange={(e) => setRange(e.target.value)}
-										className="bg-muted/10 border-border/30"
-									/>
-								</div>
-							)}
-
-							{splitMode === "equal" && (
-								<div className="space-y-2 animate-in flex items-center gap-4">
-									<div className="flex-1 space-y-1">
-										<Label htmlFor="equal-input" className="text-xs font-bold text-muted-foreground uppercase">
-											Pages per Document Part
-										</Label>
-										<p className="text-[10px] text-muted-foreground">Every part will contain at most this number of pages.</p>
-									</div>
-									<Input
-										id="equal-input"
-										type="number"
-										min="1"
-										max={pageCount}
-										value={equalPartSize}
-										onChange={(e) => setEqualPartSize(Math.max(1, parseInt(e.target.value, 10) || 1))}
-										className="bg-muted/10 border-border/30 max-w-[100px] text-center"
-									/>
-								</div>
-							)}
-						</div>
-					</div>
-				)}
-
-				<Button
-					onClick={executeSplit}
-					disabled={!file || pageCount === 0 || isProcessing}
-					className="w-full h-12 text-base font-bold bg-primary hover:bg-primary/95 text-white"
-				>
-					{isProcessing ? (
-						<>
-							<Loader2 className="w-5 h-5 mr-2 animate-spin text-white" />
-							Splitting PDF Document...
-						</>
-					) : (
-						<>
-							<Scissors className="w-5 h-5 mr-2" /> Split PDF
-						</>
-					)}
-				</Button>
-
-				{/* 3. Single Download Area */}
-				{downloadUrl && (
-					<div className="pt-6 border-t border-border/30 space-y-4 animate-in">
-						<Label className="text-base font-bold block">3. Download Split PDF</Label>
-						<Button
-							asChild
-							variant="outline"
-							className="w-full h-12 text-base font-bold border-primary text-primary hover:bg-primary/10"
-						>
-							<a href={downloadUrl} download={`split-${file?.name || "document.pdf"}`}>
-								<Download className="w-5 h-5 mr-2" /> Download Split PDF
-							</a>
-						</Button>
-					</div>
-				)}
-
-				{/* 4. Multi-Download Area (For Separate or Equal split modes) */}
-				{downloadUrls.length > 0 && (
-					<div className="pt-6 border-t border-border/30 space-y-4 animate-in">
-						<Label className="text-base font-bold block">3. Download Extracted Files ({downloadUrls.length})</Label>
-						<div className="space-y-2 max-h-[250px] overflow-y-auto pr-1">
-							{downloadUrls.map((item, index) => (
-								<div key={index} className="flex items-center justify-between p-3 border border-border/30 bg-muted/10 rounded-xl text-xs">
-									<span className="font-semibold text-foreground line-clamp-1 max-w-[320px]">{item.name}</span>
-									<Button asChild size="sm" variant="link" className="text-primary font-bold gap-1 text-[11px]">
-										<a href={item.url} download={item.name}>
-											<Download className="w-3.5 h-3.5" /> Download
+						<ul className="max-h-96 divide-y divide-(--color-border) overflow-y-auto">
+							{parts.map((part) => (
+								<li key={part.name} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+									<span className="min-w-0 break-all">
+										{part.name}
+										<span className="text-(--color-text-secondary)">
+											{" "}
+											· {part.pages} {part.pages === 1 ? "page" : "pages"} · {fileSize(part.size)}
+										</span>
+									</span>
+									<Button asChild variant="outline" size="sm">
+										<a href={part.url} download={part.name} aria-label={`Download ${part.name}`}>
+											<Download className="h-4 w-4" aria-hidden="true" /> Download
 										</a>
 									</Button>
-								</div>
+								</li>
 							))}
-						</div>
-					</div>
+						</ul>
+					</ToolPanel>
 				)}
-			</Card>
-		</div>
+			</div>
+		</ToolShell>
 	);
 }

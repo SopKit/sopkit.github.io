@@ -1,32 +1,52 @@
 import { constructPageMetadata } from "@/seo/metadata";
 import type { Metadata } from "next";
 import HubPage from "@/components/seo/HubPage";
-import { getAllTools } from "@/lib/tools";
+import { pickTools } from "../pick-tools";
 
 export const metadata: Metadata = constructPageMetadata({
-	title: "QR Tools — Menu, Form, WiFi and UPI QR Codes | SopKit",
-	description: "Create QR codes for restaurant menus, Google Forms, WiFi passwords, UPI payments, business cards, and small business workflows.",
+	title: "QR Code Tools: Create, Scan, WiFi and UPI | SopKit",
+	description: "Make a QR code for a link, a WiFi login, a UPI payment or a contact card, read one from a screenshot, and create EAN, UPC and Code 128 barcodes.",
 	pathname: "/qr-tools",
 });
+
+const groups = [
+	{
+		heading: "Make a QR code",
+		blurb: "The type decides what the phone offers to do: open a page, join a network or start a payment.",
+		tools: pickTools(["qr-code-generator", "qr-code-for-wifi", "qr-code-for-upi-payment", "vcard-qr"]),
+	},
+	{
+		heading: "Read and check",
+		blurb: "Look before you tap.",
+		tools: pickTools(["qr-code-reader", "upi-id-validator"]),
+	},
+	{
+		heading: "Barcodes",
+		blurb: "For products, stock and labels.",
+		tools: pickTools(["barcode-generator"]),
+	},
+];
 
 export default function QrToolsHub() {
 	return (
 		<HubPage
 			title="QR Tools"
-			description="QR pages grouped by actual use case: menus, forms, WiFi, UPI payments, and business cards. Clean tools for small businesses and everyday sharing."
+			description="Make a code for a link, a WiFi network, a UPI payment or a contact, and read a code you were sent before you open what is in it."
 			route="/qr-tools"
-			tools={getAllTools().filter(t => ["qr-code-generator","qr-code-generator-business","qr-code-reader","barcode-generator","barcode-reader","whatsapp-link-generator"].includes(t.id))}
-			guideTitle="QR Code Quality Checklist"
+			tools={groups.flatMap((group) => group.tools)}
+			groups={groups}
+			badge="QR codes and barcodes"
+			guideTitle="Before you print a code"
 			guidePoints={[
-				"Use a mobile-friendly destination page before printing any QR code.",
-				"Keep high contrast between foreground and background colors.",
-				"Print large enough for the scan distance and test from multiple phones.",
-				"Use a guest network or public landing page for sensitive QR placements.",
+				"Test the printed code, not the one on your screen, with two different phones.",
+				"Keep the code darker than its background and leave the white margin around it. Phones look for that margin.",
+				"Size it for the distance. A common rule of thumb is one tenth: a code read from one meter away should be about 10 cm wide.",
+				"A WiFi code holds the password as readable text. Put a guest network on it, not the one your own devices use.",
 			]}
 			faqs={[
-				{ question: "Can I use QR tools for a restaurant?", answer: "Yes. The restaurant menu page is built for menu URLs, table tents, and cafe counter displays." },
-				{ question: "Do QR codes expire?", answer: "The code itself does not expire, but the destination URL can change or stop working." },
-				{ question: "Can I get a branded QR menu site?", answer: "Yes. The services page covers restaurant QR menu websites and small business landing pages." },
+				{ question: "Do the codes expire?", answer: "No. A code made here holds the link or text itself and does not run through our server. It stops being useful only if the page behind the link goes away." },
+				{ question: "Can I change the link later?", answer: "Not in a printed code. Point it to an address you control, such as a page on your own site, and change what that page shows." },
+				{ question: "Can I use one for a restaurant menu?", answer: "Yes. Put the menu online as a web page or PDF, then turn its address into a code with the QR Code Generator. A page that fits a phone reads better than a PDF made for paper." },
 			]}
 		/>
 	);

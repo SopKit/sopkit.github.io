@@ -1,4 +1,4 @@
-import { getAllTools, getAllCategories } from "./tools";
+import { getAllTools, getAllCategories, isIndexableTool } from "./tools";
 
 /**
  * Centralized SEO utility for SopKit.
@@ -200,7 +200,8 @@ const CATEGORY_HUB_URLS: Record<string, string> = {
 
 /**
  * Generate a dynamic CollectionPage JSON-LD schema for a category.
- * Includes all tools in the category as ItemList entries.
+ * The ItemList names only tools that are offered to search engines, in registry
+ * order; the page itself still shows every tool.
  */
 export function generateCollectionPageSchema(
 	groupKey: string,
@@ -229,12 +230,16 @@ export function generateCollectionPageSchema(
 
 	const hubUrl = CATEGORY_HUB_URLS[groupKey] || `${SITE_URL}/${groupKey}`;
 
-	const categoryTools = tools.filter(
-		(t) =>
-			t.category === groupKey ||
-			t.category === `${groupKey}-tools` ||
-			t.category === category?.slug,
-	);
+	const categoryTools = tools
+		.filter(
+			(t) =>
+				(t.category === groupKey ||
+					t.category === `${groupKey}-tools` ||
+					t.category === category?.slug) &&
+				isIndexableTool(t) &&
+				buildCanonicalUrl(t.route) !== buildCanonicalUrl(hubUrl),
+		)
+		.slice(0, 50);
 
 	return {
 		"@context": "https://schema.org",
@@ -242,15 +247,19 @@ export function generateCollectionPageSchema(
 		name: categoryName,
 		description: categoryDescription,
 		url: buildCanonicalUrl(hubUrl),
-		mainEntity: {
-			"@type": "ItemList",
-			numberOfItems: categoryTools.length,
-			itemListElement: categoryTools.slice(0, 50).map((tool, index) => ({
-				"@type": "ListItem",
-				position: index + 1,
-				url: buildCanonicalUrl(tool.route),
-				name: tool.name,
-			})),
-		},
+		...(categoryTools.length > 0
+			? {
+					mainEntity: {
+						"@type": "ItemList",
+						numberOfItems: categoryTools.length,
+						itemListElement: categoryTools.map((tool, index) => ({
+							"@type": "ListItem",
+							position: index + 1,
+							url: buildCanonicalUrl(tool.route),
+							name: tool.name,
+						})),
+					},
+				}
+			: {}),
 	};
 }

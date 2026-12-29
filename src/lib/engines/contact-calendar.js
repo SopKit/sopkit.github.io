@@ -1,4 +1,5 @@
 import { area, files, output, pick } from './common.js';
+import { readContacts, readEvents } from '../text/contact-columns';
 
 const csvContacts = 'full_name,given_name,family_name,email,phone,organization,note\nAda Lovelace,Ada,Lovelace,ada@example.com,+12025550123,Workshop,Example contact';
 const csvEvents = 'summary,start,end,description,location,rrule\nWorkshop,2027-01-08T10:00:00Z,2027-01-08T11:00:00Z,Local event,Studio,';
@@ -96,7 +97,9 @@ function fromText(file, sample, run, extra = [], multiple = false) {
 async function parseCsv(input) {
   const { default: Papa } = await import('papaparse');
   const result = Papa.parse(input, { header: true, skipEmptyLines: true, transformHeader: name => name.trim().toLowerCase() });
-  if (result.errors.length) throw new Error(result.errors[0].message);
+  // A single column has no separator to find, and a short row only lacks its last cells.
+  const fault = result.errors.find(error => error.type === 'Quotes' || error.code === 'TooManyFields');
+  if (fault) throw new Error('Row ' + ((fault.row ?? 0) + 2) + ': ' + (fault.code === 'TooManyFields' ? 'more cells than column names. A cell with a comma needs quotation marks.' : fault.message + '.'));
   if (Object.keys(result.meta.renamedHeaders ?? {}).length) throw new Error('Use unique CSV column headers.');
   if (!result.data.length) throw new Error('Enter CSV with at least one data row.');
   return result.data;
@@ -132,10 +135,11 @@ function makeCard(ICAL, row) {
   const card = new ICAL.Component('vcard');
   card.addPropertyWithValue('version', '3.0');
   card.addPropertyWithValue('fn', name);
-  card.addPropertyWithValue('n', [family, given, '', '', '']);
+  card.addPropertyWithValue('n', [family, given, row.middle_name ?? '', '', '']);
   for (const item of contactList(row.email)) card.addPropertyWithValue('email', item);
   for (const item of contactList(row.phone)) card.addPropertyWithValue('tel', item);
   if (row.organization) card.addPropertyWithValue('org', [row.organization]);
+  if (row.title) card.addPropertyWithValue('title', row.title);
   if (row.note) card.addPropertyWithValue('note', row.note);
   return card;
 }
@@ -233,10 +237,15 @@ function makeEvent(ICAL, row) {
   return event;
 }
 
+const summary = (total, word, unused, skipped) => ({ name: 'Summary', text: [total + ' ' + word + (total === 1 ? '' : 's') + ' written',
+  ...(skipped ? [skipped + (skipped === 1 ? ' row' : ' rows') + ' without a name or number left out'] : []),
+  ...(unused.length ? ['Columns that were not used: ' + unused.join(', ')] : [])].join('\n') });
+
 export const contactCalendar = {
   'csv-to-vcard': fromText(csvFile, csvContacts, async ([input]) => {
     const [ICAL, rows] = await Promise.all([getIcal(), parseCsv(input)]);
-    return cardOutput(rows.map(row => makeCard(ICAL, row)));
+    const { contacts, unused, skipped } = readContacts(rows);
+    return [...cardOutput(contacts.map(row => makeCard(ICAL, row))), summary(contacts.length, 'contact', unused, skipped)];
   }),
   'vcard-to-csv': fromText(vcardFile, vcardSample, async inputs => {
     const ICAL = await getIcal();
@@ -269,14 +278,15 @@ export const contactCalendar = {
       return output((index + 1) + '-' + label + '.vcf', ending(card.toString()), 'text/vcard');
     });
   }, [], true),
-  'csv-to-ics': fromText(csvFile, csvEvents, async ([input]) => {
+  'csv-to-ics': fromText(csvFile, csvEvents, async ([input], { dates }) => {
     const [ICAL, rows] = await Promise.all([getIcal(), parseCsv(input)]);
     const calendar = new ICAL.Component('vcalendar');
     calendar.addPropertyWithValue('version', '2.0');
     calendar.addPropertyWithValue('prodid', '-//SopKit//Calendar//EN');
-    rows.forEach(row => calendar.addSubcomponent(makeEvent(ICAL, row)));
-    return output('events.ics', ending(calendar.toString()), 'text/calendar');
-  }),
+    const { events, unused } = readEvents(rows, dates !== 'Month first: 12/31/2026');
+    events.forEach(row => calendar.addSubcomponent(makeEvent(ICAL, row)));
+    return [...output('events.ics', ending(calendar.toString()), 'text/calendar'), summary(events.length, 'event', unused, 0)];
+  }, [pick('dates', 'Dates with slashes', ['Day first: 31/12/2026', 'Month first: 12/31/2026'])]),
   'ics-to-csv': fromText(icsFile, icsSample, async inputs => {
     const ICAL = await getIcal();
     const events = components(ICAL, inputs, 'vcalendar').flatMap(calendar => calendar.getAllSubcomponents('vevent'));

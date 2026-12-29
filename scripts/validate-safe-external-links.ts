@@ -84,14 +84,14 @@ export function checkSafeExternalLinkSources(
 
 	// --- QrReaderPremium: the scanned-QR link gate must be the explicit
 	// --- helper, not the loose startsWith("http") test.
-	if (!/isSafeExternalUrl\(scannedResult\)/.test(qrSource)) {
+	if (!/const href = safeExternalHref\(text\);/.test(qrSource) || !/href && \(/.test(qrSource)) {
 		violations.push(
-			`${QR_REL} does not gate the scanned link on isSafeExternalUrl`,
+			`${QR_REL} does not gate the scanned link on safeExternalHref`,
 		);
 	}
-	if (/scannedResult\.startsWith\("http"\)/.test(qrSource)) {
+	if (/\.startsWith\("http"\)/.test(qrSource) || /href=\{text\}/.test(qrSource)) {
 		violations.push(
-			`${QR_REL} still uses the loose startsWith("http") link gate`,
+			`${QR_REL} still links a scanned text without the helper`,
 		);
 	}
 

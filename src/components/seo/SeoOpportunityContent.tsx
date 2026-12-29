@@ -1,12 +1,7 @@
-import Link from "next/link";
+import Link from "@/components/shared/AppLink";
 import { ArrowRight, BriefcaseBusiness, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import {
-	affiliateRecommendations,
-	getMonetizationDecision,
-} from "@/data/monetization";
 import {
 	getRelatedSeoOpportunities,
 	type SeoOpportunity,
@@ -26,40 +21,12 @@ function getPrivacyNote(opportunity: SeoOpportunity) {
 	return "Inputs are used only for the current tool session. Avoid pasting private data into public or shared devices.";
 }
 
-function AffiliateBlock({ opportunity }: { opportunity: SeoOpportunity }) {
-	const slot = opportunity.monetization.affiliateSlot;
-	if (!slot || !opportunity.monetization.affiliateAllowed) return null;
-
-	const recommendation = affiliateRecommendations[slot];
-
-	return (
-		<Card className="border-border/60 bg-muted/20">
-			<CardHeader className="pb-3">
-				<div className="flex items-center gap-2">
-					<Badge variant="secondary" className="rounded-full">{recommendation.label}</Badge>
-				</div>
-				<CardTitle className="text-xl">{recommendation.title}</CardTitle>
-			</CardHeader>
-			<CardContent>
-				<p className="text-sm leading-relaxed text-muted-foreground">
-					{recommendation.description}
-				</p>
-			</CardContent>
-		</Card>
-	);
-}
-
 export default function SeoOpportunityContent({
 	opportunity,
 }: {
 	opportunity: SeoOpportunity;
 }) {
 	const related = getRelatedSeoOpportunities(opportunity, 8);
-	const monetization = getMonetizationDecision({
-		slug: opportunity.slug,
-		category: opportunity.category,
-		overrideSafety: opportunity.monetizationSafety,
-	});
 
 	return (
 		<section className="space-y-10">
@@ -162,18 +129,6 @@ export default function SeoOpportunityContent({
 							</CardContent>
 						</Card>
 					)}
-
-					<AffiliateBlock opportunity={opportunity} />
-
-					<Card className="border-border/60 bg-card/40">
-						<CardHeader className="pb-3">
-							<CardTitle className="text-xl">Monetization Safety</CardTitle>
-						</CardHeader>
-						<CardContent className="space-y-2 text-sm text-muted-foreground">
-							<p>{monetization.reason}</p>
-							<p>Ads on this page: {opportunity.monetization.adsAllowed && monetization.adsAllowed ? "enabled" : "disabled"}.</p>
-						</CardContent>
-					</Card>
 				</div>
 			</div>
 

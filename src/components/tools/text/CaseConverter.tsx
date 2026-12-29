@@ -1,34 +1,45 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
-import {
-  ArrowDownUp,
-  CaseLower,
-  CaseSensitive,
-  CaseUpper,
-  Check,
-  Copy,
-  Trash2,
-  Type,
-  Sparkles,
-} from "lucide-react";
+import React, { useMemo } from "react";
+import { Check, Copy, Trash2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { useToolStorage, useCopyFeedback } from "@/hooks/useToolStorage";
 import { ToolAutoSaveIndicator } from "@/components/tools/shared/ToolAutoSaveIndicator";
+import { convertNames, convertProse, type NameStyle, type ProseStyle } from "@/lib/text/case";
 
-type Mode =
-  | "upper"
-  | "lower"
-  | "title"
-  | "sentence"
-  | "alternating"
-  | "inverse";
+type Mode = ProseStyle | NameStyle;
+
+const PROSE_MODES: { id: ProseStyle; label: string }[] = [
+  { id: "upper", label: "UPPER CASE" },
+  { id: "lower", label: "lower case" },
+  { id: "title", label: "Title Case" },
+  { id: "sentence", label: "Sentence case" },
+  { id: "alternating", label: "aLtErNaTiNg" },
+  { id: "inverse", label: "InVeRsE cAsE" },
+];
+
+const NAME_MODES: { id: NameStyle; label: string }[] = [
+  { id: "camel", label: "camelCase" },
+  { id: "pascal", label: "PascalCase" },
+  { id: "snake", label: "snake_case" },
+  { id: "kebab", label: "kebab-case" },
+  { id: "constant", label: "CONSTANT_CASE" },
+  { id: "dot", label: "dot.case" },
+  { id: "path", label: "path/case" },
+];
+
+const isNameMode = (mode: Mode): mode is NameStyle => NAME_MODES.some((m) => m.id === mode);
+
+function transform(text: string, mode: Mode | null): string {
+  if (!text || !mode) return text;
+  return isNameMode(mode) ? convertNames(text, mode) : convertProse(text, mode);
+}
 
 const SAMPLE_TEXT =
-  "the quick brown fox jumps over the lazy dog. modern web development with SopKit is fast, secure, and privacy-first.";
+  "the quick brown fox jumps over the lazy dog. it did not wait for NASA.";
 
 export default function CaseConverter() {
   const [inputText, setInputText, { isSaved, hasStoredValue, clearStorage }] =
@@ -40,52 +51,8 @@ export default function CaseConverter() {
     "title"
   );
 
-  const [outputText, setOutputText] = useState("");
+  const outputText = useMemo(() => transform(inputText, mode), [inputText, mode]);
   const { copied, copy } = useCopyFeedback();
-
-  const transform = useCallback((text: string, type: Mode | null) => {
-    if (!text || !type) return text;
-    switch (type) {
-      case "upper":
-        return text.toUpperCase();
-      case "lower":
-        return text.toLowerCase();
-      case "title":
-        return text
-          .toLowerCase()
-          .split(/(\s+)/)
-          .map((word) =>
-            word.length > 0
-              ? word.charAt(0).toUpperCase() + word.slice(1)
-              : word
-          )
-          .join("");
-      case "sentence":
-        return text
-          .toLowerCase()
-          .replace(/(^\s*[a-z]|[.!?]\s+[a-z])/g, (match) =>
-            match.toUpperCase()
-          );
-      case "alternating":
-        return text
-          .split("")
-          .map((c, i) => (i % 2 === 0 ? c.toLowerCase() : c.toUpperCase()))
-          .join("");
-      case "inverse":
-        return text
-          .split("")
-          .map((c) =>
-            c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()
-          )
-          .join("");
-      default:
-        return text;
-    }
-  }, []);
-
-  useEffect(() => {
-    setOutputText(transform(inputText, mode));
-  }, [inputText, mode, transform]);
 
   const copyToClipboard = async () => {
     if (!outputText) return;
@@ -96,42 +63,44 @@ export default function CaseConverter() {
   const clearText = () => {
     clearStorage();
     setInputText("");
-    setMode(null);
     toast.info("Cleared text");
   };
 
-  const handleModeClick = (newMode: Mode) => {
-    setMode(newMode);
-    toast.info(`Converted to ${newMode.replace("-", " ")}`);
-  };
+  const activeLabel = [...PROSE_MODES, ...NAME_MODES].find((m) => m.id === mode)?.label;
 
-  const modes = [
-    { id: "upper", label: "UPPER CASE", icon: CaseUpper },
-    { id: "lower", label: "lower case", icon: CaseLower },
-    { id: "title", label: "Title Case", icon: CaseSensitive },
-    { id: "sentence", label: "Sentence case", icon: Type },
-    { id: "alternating", label: "aLtErNaTiNg", icon: ArrowDownUp },
-    { id: "inverse", label: "InVeRsE cAsE", icon: ArrowDownUp },
-  ];
+  const renderModes = (modes: { id: Mode; label: string }[], columns: string) => (
+    <div className={cn("grid grid-cols-2 sm:grid-cols-3 gap-2", columns)}>
+      {modes.map((m) => (
+        <Button
+          key={m.id}
+          type="button"
+          variant={mode === m.id ? "default" : "outline"}
+          size="sm"
+          aria-pressed={mode === m.id}
+          onClick={() => setMode(m.id)}
+          className={cn(
+            "h-10 text-xs font-semibold rounded-xl transition-all duration-200 gap-1.5",
+            mode === m.id ? "shadow-sm" : "hover:border-primary/50"
+          )}
+        >
+          <span className="truncate">{m.label}</span>
+        </Button>
+      ))}
+    </div>
+  );
 
   return (
     <div className="space-y-6">
-      {/* Mode Buttons Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-        {modes.map((m) => (
-          <Button
-            key={m.id}
-            variant={mode === m.id ? "default" : "outline"}
-            size="sm"
-            onClick={() => handleModeClick(m.id as Mode)}
-            className={cn(
-              "h-10 text-xs font-semibold rounded-xl transition-all duration-200 gap-1.5",
-              mode === m.id ? "shadow-sm scale-[1.02]" : "hover:border-primary/50"
-            )}
-          >
-            <span className="truncate">{m.label}</span>
-          </Button>
-        ))}
+      {/* Mode Buttons */}
+      <div role="group" aria-labelledby="case-converter-prose" className="space-y-2">
+        <p id="case-converter-prose" className="text-sm font-medium">Text</p>
+        {renderModes(PROSE_MODES, "lg:grid-cols-6")}
+      </div>
+      <div role="group" aria-labelledby="case-converter-names" className="space-y-2">
+        <p id="case-converter-names" className="text-sm font-medium">
+          Names in code <span className="font-normal text-muted-foreground">(one name per line)</span>
+        </p>
+        {renderModes(NAME_MODES, "lg:grid-cols-7")}
       </div>
 
       {/* Editor & Action Bar */}
@@ -146,14 +115,14 @@ export default function CaseConverter() {
             >
               <Sparkles className="mr-1.5 h-3.5 w-3.5" /> Sample
             </Button>
-            {mode && (
-              <span className="text-[11px] font-mono text-muted-foreground hidden sm:inline">
-                Active: <strong className="text-foreground capitalize">{mode}</strong>
+            {activeLabel && (
+              <span role="status" className="text-xs text-muted-foreground">
+                Result in <strong className="text-foreground">{activeLabel}</strong>
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <ToolAutoSaveIndicator
               isSaved={isSaved}
               hasStoredValue={hasStoredValue}

@@ -180,7 +180,176 @@ export function getArchetypeWorkspaceClass(archetype: ToolArchetype): string {
 }
 
 /**
- * Factual data-processing model resolution based on genuine tool behavior.
+ * Tools that contact another computer. This is a privacy statement: each text names the host, what is
+ * sent to it and when. tests/unit/data-processing-badge.test.ts compares it with the network calls in the
+ * code, so a new fetch() without an entry here fails the test. Button names in "quotes" are checked too.
+ */
+const NETWORK_TOOLS: Record<string, DataProcessingInfo> = {
+  "currency-converter": {
+    type: "NO_FILE_UPLOAD",
+    label: "Downloads a public rate list",
+    badgeText: "Gets Rates When You Ask",
+    description:
+      "\"Get the latest rates\" downloads one public list from api.frankfurter.dev. Your amount and currencies are not sent. The conversion runs in your browser.",
+  },
+  "ip-address-lookup": {
+    type: "NO_FILE_UPLOAD",
+    label: "Asks a lookup service",
+    badgeText: "Asks ipapi.co",
+    description:
+      "When you press a lookup button, the address goes to ipapi.co, which also sees your own IP address. Private addresses such as 192.168.1.1 are not sent.",
+  },
+  "what-is-my-ip-address": {
+    type: "NO_FILE_UPLOAD",
+    label: "Asks a lookup service",
+    badgeText: "Asks api.ipify.org",
+    description:
+      "This page asks api.ipify.org for your public IP address as soon as it opens. A website can only learn that address from a server that you contact.",
+  },
+  "internet-speed-test": {
+    type: "NO_FILE_UPLOAD",
+    label: "Transfers test data",
+    badgeText: "Tests With Cloudflare",
+    description:
+      "\"Start test\" downloads and uploads random test data through speed.cloudflare.com, which sees your IP address. None of your files are sent.",
+  },
+  "dns-records-checker": {
+    type: "NO_FILE_UPLOAD",
+    label: "Asks a public DNS resolver",
+    badgeText: "Sends the Domain to DNS",
+    description:
+      "\"Look up\" sends the domain name to the resolver you choose: Google (dns.google) or Cloudflare (cloudflare-dns.com).",
+  },
+  "email-validator": {
+    type: "NO_FILE_UPLOAD",
+    label: "Asks a public DNS resolver",
+    badgeText: "Sends the Domain to DNS",
+    description:
+      "\"Validate\" asks Google (dns.google) for the mail servers of the domain. Only the part after the @ is sent, not the full address.",
+  },
+  "email-deliverability-checker": {
+    type: "NO_FILE_UPLOAD",
+    label: "Asks a public DNS resolver",
+    badgeText: "Sends the Domain to DNS",
+    description:
+      "\"Check Deliverability\" sends the domain name to Google (dns.google) to read its SPF, DKIM and DMARC records.",
+  },
+  "meta-tag-checker": {
+    type: "NO_FILE_UPLOAD",
+    label: "Our server opens the page",
+    badgeText: "Sends the Page Address",
+    description:
+      "With \"Live address\", the address goes to SopKit's server (sopkit-api.campusloop.space), which opens the page and returns its tags. HTML that you paste stays in your browser.",
+  },
+  "security-headers-checker": {
+    type: "NO_FILE_UPLOAD",
+    label: "Our server opens the page",
+    badgeText: "Sends the Page Address",
+    description:
+      "\"Check Headers\" sends the address to SopKit's server (sopkit-api.campusloop.space), which opens the page and returns its response headers.",
+  },
+  "ssl-certificate-checker": {
+    type: "NO_FILE_UPLOAD",
+    label: "Our server contacts the site",
+    badgeText: "Sends the Domain Name",
+    description:
+      "\"Check SSL\" sends the domain name to SopKit's server (sopkit-api.campusloop.space), which connects to the site and reads its certificate.",
+  },
+  "domain-reputation-checker": {
+    type: "NO_FILE_UPLOAD",
+    label: "Our server looks up the domain",
+    badgeText: "Sends the Domain Name",
+    description:
+      "\"Check Domain\" sends the domain name to SopKit's server (sopkit-api.campusloop.space), which looks it up.",
+  },
+  "youtube-thumbnail-downloader": {
+    type: "NO_FILE_UPLOAD",
+    label: "Loads pictures from YouTube",
+    badgeText: "Loads From YouTube",
+    description:
+      "\"Get Thumbnails\" loads the pictures from YouTube's image server (img.youtube.com). Nothing goes to SopKit.",
+  },
+  "youtube-embed-code-generator": {
+    type: "NO_FILE_UPLOAD",
+    label: "Shows a YouTube player",
+    badgeText: "Preview From YouTube",
+    description:
+      "The code is written in your browser. The preview player loads from www.youtube-nocookie.com when the page opens, or from www.youtube.com if you turn privacy mode off.",
+  },
+  "text-to-handwriting": {
+    type: "NO_FILE_UPLOAD",
+    label: "Loads fonts from Google",
+    badgeText: "Local, Fonts From Google",
+    description:
+      "Your text stays in your browser. The handwriting fonts load from Google (fonts.googleapis.com and fonts.gstatic.com) when the page opens.",
+  },
+  "data-breach-checker": {
+    type: "MIXED",
+    label: "Asks two breach lists",
+    badgeText: "Sends Email or Hash Part",
+    description:
+      "\"Check Password\" sends only the first 5 characters of the password's SHA-1 hash to api.pwnedpasswords.com, never the password. \"Check Email\" sends the email address to api.xposedornot.com.",
+  },
+  "text-to-speech": {
+    type: "MIXED",
+    label: "Local, or OpenAI if you choose it",
+    badgeText: "Local or OpenAI",
+    description:
+      "\"Download and prepare\" gets a voice model from huggingface.co and cdn.jsdelivr.net. It then runs on your device. In OpenAI mode, your text and key go to api.openai.com. Some system voices are online services of your browser.",
+  },
+  "speech-to-text": {
+    type: "MIXED",
+    label: "Local after a model download",
+    badgeText: "Local, Downloads a Model",
+    description:
+      "\"Download and prepare\" gets the speech model from huggingface.co and cdn.jsdelivr.net. The model then runs on your device, and your recording is not sent.",
+  },
+  "ai-image-generator": {
+    type: "REMOTE",
+    label: "Made by an outside service",
+    badgeText: "Sends Your Prompt",
+    description:
+      "\"Generate image\" sends your prompt to Pollinations (image.pollinations.ai), which makes the picture. Do not enter private information.",
+  },
+  "terabox-downloader": {
+    type: "REMOTE",
+    label: "Played by an outside service",
+    badgeText: "Sends the Link ID",
+    description:
+      "\"Watch\" opens a player from terabox.beer, an outside service that receives the ID in your link. SopKit does not receive the link or the video.",
+  },
+  "http-client": {
+    type: "REMOTE",
+    label: "Sends the request you write",
+    badgeText: "Sends to Your Address",
+    description:
+      "With \"Send this request to the URL above\" on, your browser sends the request straight to the address you typed, not through SopKit. With it off, nothing is sent.",
+  },
+};
+
+const API_KEY_TEST: DataProcessingInfo = {
+  type: "REMOTE",
+  label: "Sends your key to the provider",
+  badgeText: "Sends Key to Provider",
+  description:
+    "\"Run Connection Diagnostics\" sends the key from your browser straight to the provider's API address shown on the page, not to SopKit. Nothing is sent for providers that cannot be tested with one key.",
+};
+
+/** Tools that run in the browser but whose general description would leave something out. */
+const LOCAL_NOTES: Record<string, string> = {
+  "nato-phonetic-alphabet":
+    "This tool processes your text in your browser. \"Read aloud\" uses your browser's own voices, and some of those are online services of the browser maker.",
+  "javascript-notebook":
+    "Your code runs in your browser and is not sent to SopKit. It contacts other servers only if the code itself does, for example with fetch().",
+};
+
+/** Reads a table by tool id. An id such as "constructor" must not find something else. */
+const own = <T>(table: Record<string, T>, id: string): T | undefined =>
+  Object.prototype.hasOwnProperty.call(table, id) ? table[id] : undefined;
+
+/**
+ * Says where a tool's input goes. The category says nothing about that (most SEO, AI and YouTube tools
+ * never use the network), so only the tools listed above get another badge than "Runs in Your Browser".
  */
 export function resolveDataProcessing(tool: {
   id?: string;
@@ -188,68 +357,31 @@ export function resolveDataProcessing(tool: {
   executionType?: string;
 }): DataProcessingInfo {
   const id = (tool.id || "").toLowerCase();
-  const category = (tool.category || "").toLowerCase();
   const execType = (tool.executionType || "").toLowerCase();
 
-  // External / Remote API tools
-  if (
-    execType === "external" ||
-    execType === "server" ||
-    category.includes("ai") ||
-    category.includes("youtube") ||
-    category.includes("downloader") ||
-    id.includes("youtube") ||
-    id.includes("downloader") ||
-    id.includes("terabox") ||
-    id.includes("pollinations") ||
-    id === "ai-image-generator" ||
-    id.includes("transcrib") ||
-    id.includes("speech-to-text") ||
-    id.includes("ai-art")
-  ) {
+  const network = own(NETWORK_TOOLS, id);
+  if (network) return network;
+  if (id.endsWith("api-key-tester")) return API_KEY_TEST;
+
+  // The registry says that the tool needs a server, but nobody has described which one yet.
+  if (execType === "external" || execType === "server" || execType === "hybrid") {
     return {
       type: "REMOTE",
-      label: "Cloud API Processing",
-      badgeText: "Secure Cloud API",
-      description: "Your input is sent to an external service to produce the result. See the tool description for which service is used.",
+      label: "Uses an outside service",
+      badgeText: "Sends Your Input",
+      description: "Your input is sent to an outside service to produce the result. See the tool description for which service is used.",
     };
   }
 
-  // SEO, DNS, HTTP inspection tools (network metadata, local-first processing for most tools)
-  if (
-    category.includes("seo") ||
-    id.includes("whois") ||
-    id.includes("dns") ||
-    id.includes("http-header") ||
-    id.includes("security-header") ||
-    id.includes("domain-reputation") ||
-    id.includes("website-ranking") ||
-    id.includes("redirect-checker") ||
-    id.includes("ssl")
-  ) {
-    return {
-      type: "NO_FILE_UPLOAD",
-      label: "No File Upload",
-      badgeText: "Network Metadata Only",
-      description: "Queries public network endpoints and inspects headers. Zero files uploaded.",
-    };
-  }
-
-  // Hybrid tools
-  if (execType === "hybrid" || id.includes("hybrid")) {
-    return {
-      type: "MIXED",
-      label: "Hybrid Execution",
-      badgeText: "Client + Cloud",
-      description: "Performs local client-side pre-processing with optional cloud computation.",
-    };
-  }
-
-  // Pure Client-Side Local Execution (Default for 90%+ of SopKit tools)
   return {
     type: "LOCAL",
-    label: "Local Browser Sandbox",
+    label: "Runs on your device",
     badgeText: "Runs in Your Browser",
-    description: "This tool processes your input in the browser. It does not upload your files to a SopKit server.",
+    description:
+      own(LOCAL_NOTES, id) ??
+      "This tool processes your input in your browser. It does not send your text or files to SopKit or to any other server.",
   };
 }
+
+/** Ids with their own network statement, for the test that compares them with the code. */
+export const NETWORK_TOOL_IDS: readonly string[] = Object.keys(NETWORK_TOOLS);

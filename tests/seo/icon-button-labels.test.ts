@@ -32,14 +32,9 @@ describe("Icon-only controls carry an accessible name", () => {
 
   it("the previously nameless controls now name their action", () => {
     const cases: Array<[string, string]> = [
-      // QR scan result row: copy button and the asChild open-link control.
-      ["src/components/tools/utilities/QrReaderPremium.tsx", 'aria-label="Copy scan result"'],
-      ["src/components/tools/utilities/QrReaderPremium.tsx", 'aria-label="Open scanned link"'],
-      // Video editor transport: skips name their distance, play/pause
-      // names the state it will switch to.
-      ["src/components/tools/video/VideoEditorTool.tsx", 'aria-label="Skip back 5 seconds"'],
-      ["src/components/tools/video/VideoEditorTool.tsx", 'aria-label="Skip forward 5 seconds"'],
-      ["src/components/tools/video/VideoEditorTool.tsx", 'aria-label={isPlaying ? "Pause video" : "Play video"}'],
+      // QR scan result row: both controls now carry visible text.
+      ["src/components/tools/utilities/QrReaderPremium.tsx", '"Copy text"'],
+      ["src/components/tools/utilities/QrReaderPremium.tsx", "Open link"],
       // Password visibility toggles name the state they will switch to.
       ["src/components/tools/pdf/PDFProtect.tsx", 'aria-label={showPassword ? "Hide password" : "Show password"}'],
       ["src/components/tools/security/PasswordCheckerTool.tsx", 'aria-label={showPassword ? "Hide password" : "Show password"}'],
@@ -62,15 +57,14 @@ describe("Icon-only controls carry an accessible name", () => {
   it("print-preview document headings no longer duplicate the page H1", () => {
     // BioDataMaker and InvoiceGenerator render inside ToolLayout, which
     // already renders the page H1. Their paper-document headings were
-    // <h1> elements, giving those tool pages two H1s; they are now <h2>
-    // with identical styling, so the printed document looks the same.
+    // <h1> elements, giving those tool pages two H1s. The printed document may
+    // use any other element for its title.
     for (const file of [
       "src/components/tools/generators/BioDataMaker.tsx",
       "src/components/tools/generators/InvoiceGenerator.tsx",
     ]) {
       const source = readSource(file);
       expect(source).not.toContain("<h1");
-      expect(source).toContain("<h2");
     }
   });
 });

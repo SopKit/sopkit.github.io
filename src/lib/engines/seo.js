@@ -1,4 +1,4 @@
-import { area, escapeHtml, number, output, pick, pretty, text, transform } from './common.js';
+import { area, escapeHtml, output, pick, pretty, text, transform } from './common.js';
 import { robots } from './robots.js';
 
 const htmlNamespace = 'http://www.w3.org/1999/xhtml';
@@ -23,12 +23,20 @@ function parseLocalXml(input) {
 
 const sitemapNamespace = 'http://www.sitemaps.org/schemas/sitemap/0.9';
 const exampleUrl = 'https://example.com/guides';
-const sampleHtml = '<h1>Guides</h1>\n<h2>Getting started</h2>\n<h3>Installation</h3>';
+const sampleHtml =
+  '<h1>Sourdough bread for beginners</h1>\n<h2>What you need</h2>\n<h4>Choosing a flour</h4>\n<h2>Method</h2>\n<h3>Mix and rest</h3>\n<h3>Shape and bake</h3>';
 const sampleMeta =
   '<meta property="og:title" content="Guides">\n<meta property="og:description" content="Documentation for the app.">\n<meta property="og:image" content="https://example.com/cover.png">';
 const siteXml = `<urlset xmlns="${sitemapNamespace}"><url><loc>${exampleUrl}</loc></url></urlset>`;
-const breadcrumbSample =
-  '{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guides","item":"https://example.com/guides"}]}';
+const breadcrumbSample = pretty({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Recipes', item: 'https://example.com/recipes/' },
+    { '@type': 'ListItem', position: 2, name: 'Bread', item: '/recipes/bread/' },
+    { '@type': 'ListItem', position: 3, name: 'Sourdough for beginners' },
+  ],
+});
 const jsonLdSample = '{"@type":"Article","headline":"A local browser toolbox","author":{"@type":"Person","name":"Ada Example"}}';
 const jsonLdTypes = {
   Article: ['headline', 'author'],
@@ -169,79 +177,187 @@ function parseHtml(html) {
   return template.content;
 }
 
-function headings(html) {
-  let previous = 0;
-  let top = 0;
-  const outline = [];
-  const warnings = [];
-  for (const heading of parseHtml(html).querySelectorAll('h1,h2,h3,h4,h5,h6')) {
-    const level = Number(heading.localName[1]);
-    const title = heading.textContent.replace(/\s+/g, ' ').trim();
-    outline.push(`${'  '.repeat(level - 1)}H${level} ${title}`);
-    if (level > previous + 1) warnings.push(`Skipped heading level before H${level} ${title}`);
-    if (level === 1) top++;
-    previous = level;
-  }
-  if (!outline.length) return 'No headings found.';
-  if (top !== 1) warnings.push(`Found ${top} H1 headings.`);
-  return [...outline, ...(warnings.length ? ['', ...warnings] : [])].join('\n');
+function headingText(heading) {
+  const label = heading.getAttribute('aria-label');
+  if (label?.trim()) return label.trim();
+  const copy = heading.cloneNode(true);
+  for (const hidden of copy.querySelectorAll('script,style,template')) hidden.remove();
+  for (const image of copy.querySelectorAll('img')) image.replaceWith(` ${image.getAttribute('alt') ?? ''} `);
+  return copy.textContent.replace(/\s+/g, ' ').trim();
 }
+
+function headings(html) {
+  const outline = [];
+  const fix = [];
+  const check = [];
+  const counts = [0, 0, 0, 0, 0, 0];
+  let previous = null;
+  for (const heading of parseHtml(html).querySelectorAll('h1,h2,h3,h4,h5,h6,[role]')) {
+    const role = heading.getAttribute('role')?.trim().toLowerCase();
+    const native = /^h[1-6]$/.test(heading.localName);
+    // role="presentation" and the like take an <h2> out of the outline; role="heading" puts a <div> in.
+    if (role ? role !== 'heading' : !native) continue;
+    const ariaLevel = Number(heading.getAttribute('aria-level'));
+    const level = ariaLevel >= 1 && ariaLevel <= 6 ? Math.trunc(ariaLevel) : native ? Number(heading.localName[1]) : 2;
+    const title = headingText(heading);
+    const name = `H${level} ${title ? `"${title}"` : `number ${outline.length + 1} in the list`}`;
+    const skipped = previous && level > previous.level + 1;
+    outline.push(`${'  '.repeat(level - 1)}H${level} ${title || '(empty)'}${skipped ? '   <-- skips a level' : ''}`);
+    counts[level - 1]++;
+    if (!title) fix.push(`${name} is empty. Screen readers may announce a heading with nothing in it.`);
+    if (skipped) {
+      fix.push(`${name} follows ${previous.name} directly. Make it H${previous.level + 1}, or add the missing level above it.`);
+    }
+    if (!previous && level > 1) check.push(`The first heading is ${name}, not an H1. That is normal only if a menu or banner comes before the main heading.`);
+    previous = { level, name };
+  }
+  if (!outline.length) return 'No headings found. Paste the page source (the HTML with its tags), not the text you see on the page.';
+  if (counts[0] === 0) check.push('There is no H1, so nothing names the page as a whole.');
+  if (counts[0] > 1) check.push(`There are ${counts[0]} H1 headings. That is allowed, but check that each one really is a main title.`);
+  const total = counts.map((count, index) => (count ? `${count} H${index + 1}` : '')).filter(Boolean).join(', ');
+  return [
+    ...outline,
+    '',
+    `${outline.length} ${outline.length === 1 ? 'heading' : 'headings'}: ${total}`,
+    ...(fix.length ? ['', 'To fix', ...fix.map((line) => `- ${line}`)] : ['', 'No skipped levels and no empty headings.']),
+    ...(check.length ? ['', 'Worth checking', ...check.map((line) => `- ${line}`)] : []),
+  ].join('\n');
+}
+
+const cardTypes = ['summary', 'summary_large_image', 'app', 'player'];
 
 function socialMeta(html) {
   const tags = {};
+  const wrongAttribute = [];
   for (const meta of parseHtml(html).querySelectorAll('meta[property],meta[name]')) {
-    const name = (meta.getAttribute('property') || meta.getAttribute('name')).toLowerCase();
-    if (!/^(og|twitter):/.test(name)) continue;
+    const name = (meta.getAttribute('property') || meta.getAttribute('name')).trim().toLowerCase();
+    if (!/^(og|twitter|article|fb):/.test(name)) continue;
+    if (name.startsWith('og:') && !meta.hasAttribute('property')) wrongAttribute.push(name);
     (tags[name] ??= []).push((meta.getAttribute('content') ?? '').trim());
   }
-  const missing = ['title', 'description', 'image'].filter((name) => !(tags[`og:${name}`] ?? []).some(Boolean));
-  const missingTwitter = ['title', 'description', 'image'].filter(
-    (name) => !(tags[`twitter:${name}`] ?? []).some(Boolean) && missing.includes(name),
-  );
-  const invalidImages = [...(tags['og:image'] ?? []), ...(tags['twitter:image'] ?? [])].filter((value) => {
-    try {
-      httpUrl(value);
-      return false;
-    } catch {
-      return true;
+  if (!Object.keys(tags).length) {
+    return 'No Open Graph or Twitter tags found. Paste the page source, including the part between <head> and </head>.';
+  }
+  const first = (name) => (tags[name] ?? []).find(Boolean);
+  const fix = [];
+  const check = [];
+  if (!first('og:title')) fix.push('og:title is missing. Facebook then guesses a title from the page.');
+  if (!first('og:image')) fix.push('og:image is missing, so the link may be shared without a picture or with one picked by guesswork.');
+  if (!first('og:description')) check.push('og:description is missing. The preview may show text picked from the page.');
+  if (!first('og:url')) check.push('og:url is missing. The Open Graph protocol asks for it, and Facebook adds up likes and shares under that address.');
+  if (!first('og:type')) check.push('og:type is missing. The protocol asks for it; Facebook assumes "website".');
+  if (!first('twitter:card')) check.push('twitter:card is missing. X lists it as a required tag. Use summary or summary_large_image.');
+  else if (!cardTypes.includes(first('twitter:card'))) fix.push(`twitter:card is "${first('twitter:card')}". X accepts only ${cardTypes.join(', ')}.`);
+  for (const name of ['og:image', 'og:url', 'twitter:image']) {
+    for (const value of (tags[name] ?? []).filter(Boolean)) {
+      try {
+        if (httpUrl(value).protocol === 'http:') check.push(`${name} uses http. Use the https address if the file has one.`);
+      } catch {
+        fix.push(`${name} is "${value}". It must be a full address that starts with https://.`);
+      }
     }
+  }
+  if (first('og:image') && !first('og:image:alt')) check.push('og:image:alt is missing. The protocol says to describe the picture for people who cannot see it.');
+  for (const [name, values] of Object.entries(tags)) {
+    if (values.some((value) => !value)) fix.push(`${name} is present but empty.`);
+    if (values.length > 1 && !/^(og:image|og:video|og:audio|og:locale:alternate|article:)/.test(name)) {
+      check.push(`${name} appears ${values.length} times. Keep one, or you cannot tell which will be used.`);
+    }
+  }
+  if (wrongAttribute.length) check.push(`${[...new Set(wrongAttribute)].join(', ')}: written with name=. The Open Graph protocol uses property=.`);
+  const main = ['og:title', 'og:description', 'og:image', 'og:url', 'og:type', 'twitter:card', 'twitter:title', 'twitter:description', 'twitter:image'];
+  const others = Object.keys(tags).filter((name) => !main.includes(name));
+  const from = { 'twitter:title': 'og:title', 'twitter:description': 'og:description', 'twitter:image': 'og:image' };
+  const rows = [...main, ...others].flatMap((name) => {
+    if (tags[name]) return tags[name].map((value) => `${name}: ${value || '(empty)'}`);
+    return [`${name}: ${first(from[name]) ? `(missing, X can use ${from[name]})` : '(missing)'}`];
   });
-  return pretty({
-    tags,
-    missingOpenGraph: missing,
-    missingTwitterIncludingOpenGraphFallback: missingTwitter,
-    invalidImageUrls: invalidImages,
+  return [
+    ...rows,
+    '',
+    ...(fix.length ? ['To fix', ...fix.map((line) => `- ${line}`)] : ['Nothing that would break the preview was found.']),
+    ...(check.length ? ['', 'Worth checking', ...check.map((line) => `- ${line}`)] : []),
+  ].join('\n');
+}
+
+function jsonLdBlocks(input) {
+  if (!input.trim()) throw new Error('Paste JSON-LD, or the HTML of a page that contains it.');
+  if (!input.trimStart().startsWith('<')) {
+    try {
+      return [JSON.parse(input)];
+    } catch (error) {
+      throw new Error(`This is not valid JSON. ${error.message}`);
+    }
+  }
+  const scripts = [...parseHtml(input).querySelectorAll('script[type="application/ld+json" i]')];
+  if (!scripts.length) throw new Error('No <script type="application/ld+json"> block in this HTML. Breadcrumbs written as microdata or RDFa are not checked here.');
+  return scripts.map((script, index) => {
+    try {
+      return JSON.parse(script.textContent);
+    } catch (error) {
+      throw new Error(`JSON-LD block ${index + 1} on this page is not valid JSON. ${error.message}`);
+    }
   });
 }
 
+const isBreadcrumbType = (entity) =>
+  [entity['@type']].flat().some((type) => typeof type === 'string' && /^(?:https?:\/\/schema\.org\/|schema:)?BreadcrumbList$/.test(type));
+
+function findBreadcrumbs(value, context, found) {
+  if (Array.isArray(value)) for (const item of value) findBreadcrumbs(item, context, found);
+  else if (value && typeof value === 'object') {
+    const here = value['@context'] ?? context;
+    if (isBreadcrumbType(value)) found.push({ list: value, context: here });
+    for (const [key, child] of Object.entries(value)) if (key !== '@context') findBreadcrumbs(child, here, found);
+  }
+  return found;
+}
+
 function breadcrumbAudit(input) {
-  const data = JSON.parse(input);
-  const entities = Array.isArray(data) ? data : data?.['@graph'] ?? [data];
-  if (!Array.isArray(entities)) throw new Error('Enter JSON-LD with an array of graph entities.');
-  const lists = entities.filter((entity) => [entity?.['@type']].flat().includes('BreadcrumbList'));
-  if (!lists.length) throw new Error('No BreadcrumbList entity found.');
-  return pretty(
-    lists.map(({ itemListElement: items }) => {
-      if (!Array.isArray(items) || !items.length) return { entries: 0, issues: ['Add at least one ListItem.'] };
-      const issues = [];
+  const lists = jsonLdBlocks(input).flatMap((block) => findBreadcrumbs(block, undefined, []));
+  if (!lists.length) throw new Error('The JSON is valid, but it has no BreadcrumbList.');
+  return lists
+    .map(({ list, context }, listIndex) => {
+      const items = Array.isArray(list.itemListElement) ? list.itemListElement : [];
+      const fix = [];
+      const check = [];
+      const rows = [];
+      if (!JSON.stringify(context ?? '').includes('schema.org')) fix.push('@context is missing or does not name https://schema.org.');
+      if (items.length < 2) fix.push(`The list has ${items.length} ${items.length === 1 ? 'item' : 'items'}. Google asks for at least two.`);
+      const seen = new Set();
       for (const [index, entry] of items.entries()) {
         const position = index + 1;
-        if (entry?.['@type'] !== 'ListItem') issues.push(`Entry ${position} should have @type ListItem.`);
-        if (entry?.position !== position) issues.push(`Entry ${position} should use position ${position}.`);
         const name = entry?.name ?? entry?.item?.name;
-        if (typeof name !== 'string' || !name.trim()) issues.push(`Entry ${position} needs a name.`);
-        const link = typeof entry?.item === 'string' ? entry.item : entry?.item?.['@id'];
-        if (link != null || position < items.length) {
-          try {
-            httpUrl(link);
-          } catch {
-            issues.push(`Entry ${position} needs an absolute HTTP(S) item URL.`);
-          }
+        const link = typeof entry?.item === 'string' ? entry.item : (entry?.item?.['@id'] ?? entry?.item?.url);
+        const label = `Item ${position}`;
+        if (entry?.item?.url && !entry.item['@id']) check.push(`${label} gives its address as "url". Google documents "@id" for this.`);
+        rows.push(`  ${position}. ${typeof name === 'string' && name.trim() ? name.trim() : '(no name)'}  ${link ?? '(no URL)'}`);
+        if (![entry?.['@type']].flat().some((type) => /ListItem$/.test(type ?? ''))) fix.push(`${label} needs "@type": "ListItem".`);
+        if (entry?.position === undefined) fix.push(`${label} has no position. It should be ${position}.`);
+        else if (Number(entry.position) !== position) fix.push(`${label} has position ${JSON.stringify(entry.position)}. Positions count up from 1, so it should be ${position}.`);
+        else if (typeof entry.position !== 'number') check.push(`${label}: position is text ("${entry.position}"). Google documents it as a whole number, so remove the quotes.`);
+        if (typeof name !== 'string' || !name.trim()) fix.push(`${label} needs a name.`);
+        if (link == null) {
+          if (position < items.length) fix.push(`${label} needs an item URL. Only the last item may leave it out.`);
+          continue;
+        }
+        try {
+          const href = httpUrl(link).href;
+          if (seen.has(href)) check.push(`${label} repeats the URL of an earlier item.`);
+          seen.add(href);
+        } catch {
+          fix.push(`${label} has the URL ${JSON.stringify(link)}. Write the full address, starting with https://.`);
         }
       }
-      return { entries: items.length, issues };
-    }),
-  );
+      return [
+        `Breadcrumb ${listIndex + 1} of ${lists.length}: ${items.length} ${items.length === 1 ? 'item' : 'items'}`,
+        ...rows,
+        '',
+        ...(fix.length ? ['To fix', ...fix.map((line) => `- ${line}`)] : ['No errors found in this breadcrumb.']),
+        ...(check.length ? ['', 'Worth checking', ...check.map((line) => `- ${line}`)] : []),
+      ].join('\n');
+    })
+    .join('\n\n');
 }
 
 function validateJsonLdTypes(data) {
@@ -282,20 +398,101 @@ function validateJsonLdTypes(data) {
   return { entries: entries.length, checked: [...new Set(checked)], issues };
 }
 
-function fitSnippet(ctx, value, limit) {
-  const segments =
-    typeof Intl.Segmenter === 'function'
-      ? [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(value)].map((item) => item.segment)
-      : Array.from(value);
-  if (!ctx || ctx.measureText(value).width <= limit) return value;
-  let low = 0;
-  let high = segments.length;
-  while (low < high) {
-    const middle = Math.ceil((low + high) / 2);
-    if (ctx.measureText(`${segments.slice(0, middle).join('')}…`).width <= limit) low = middle;
-    else high = middle - 1;
+const fontTypes = { woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf', otf: 'font/otf' };
+
+function resourceHints(input, { relation, purpose, crossOrigin }) {
+  const originOnly = relation === 'preconnect' || relation === 'dns-prefetch';
+  const entries = [
+    ...new Set(
+      input
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((raw) => {
+          // Files on your own site may be written from the root; connection hints need another host.
+          if (!originOnly && /^\/(?!\/)/.test(raw)) return new URL(raw, 'https://own-site.invalid').href.replace('https://own-site.invalid', '');
+          try {
+            const url = httpUrl(/^\/\//.test(raw) ? `https:${raw}` : raw);
+            return originOnly ? url.origin : url.href;
+          } catch {
+            throw new Error(
+              originOnly
+                ? `"${raw}" is not a full address. Use the other site's address, such as https://cdn.example.com.`
+                : `"${raw}" is not an address. Use a full https:// address, or a path from the root such as /fonts/body.woff2.`,
+            );
+          }
+        }),
+    ),
+  ];
+  if (entries.length === 0) throw new Error('Enter at least one address.');
+  const tags = [];
+  const headers = [];
+  for (const href of entries) {
+    const attributes = [];
+    if (relation === 'preload') {
+      attributes.push(['as', purpose]);
+      const type = purpose === 'font' && fontTypes[href.split(/[?#]/)[0].split('.').pop().toLowerCase()];
+      if (type) attributes.push(['type', type]);
+    }
+    // Fonts and fetch() are requested in CORS mode, so without this the browser downloads the file twice.
+    const automatic =
+      (relation === 'preload' && (purpose === 'font' || purpose === 'fetch')) || (relation === 'preconnect' && href === 'https://fonts.gstatic.com')
+        ? 'anonymous'
+        : '';
+    const cors = crossOrigin === 'Automatic' ? automatic : crossOrigin === 'Leave out' ? '' : crossOrigin;
+    if (cors && relation !== 'dns-prefetch') attributes.push(['crossorigin', cors === 'anonymous' ? '' : cors]);
+    tags.push(`<link rel="${relation}" href="${escapeHtml(href)}"${attributes.map(([name, value]) => (value ? ` ${name}="${value}"` : ` ${name}`)).join('')}>`);
+    headers.push(`<${href}>; rel=${relation}${attributes.map(([name, value]) => (value ? `; ${name}="${value}"` : `; ${name}`)).join('')}`);
   }
-  return `${segments.slice(0, low).join('').trimEnd()}…`;
+  return [
+    { name: 'HTML for the <head>', text: `${tags.join('\n')}\n` },
+    { name: 'The same as an HTTP header', text: `Link: ${headers.join(', ')}\n` },
+  ];
+}
+
+const llmsSample = [
+  '## Ordering',
+  'Delivery areas and times | https://example.com/delivery | Cities, cut-off times and charges',
+  'Bulk and wedding orders | https://example.com/bulk',
+  '',
+  '## Recipes',
+  'Sourdough for beginners | https://example.com/recipes/sourdough | Times and weights for one loaf',
+].join('\n');
+
+function llmsTxt(input, { name, summary }) {
+  const title = name.replace(/\s+/g, ' ').trim();
+  if (!title) throw new Error('Enter the site or project name. It is the one part the format requires.');
+  const sections = [];
+  for (const [index, raw] of input.split(/\r?\n/).entries()) {
+    const line = raw.trim();
+    if (!line) continue;
+    const heading = line.match(/^#{1,6}\s*(.+)$/);
+    if (heading) {
+      sections.push({ title: heading[1].trim(), links: [] });
+      continue;
+    }
+    const [label, address, ...rest] = (line.includes('|') ? line.split('|') : line.split('\t')).map((part) => part.trim());
+    if (!label || !address) throw new Error(`Line ${index + 1}: write the page name, then |, then its address. For example: Delivery | https://example.com/delivery`);
+    let url;
+    try {
+      // Plain (url) form: simple parsers of the format stop at the first closing bracket.
+      url = httpUrl(address).href.replace(/\(/g, '%28').replace(/\)/g, '%29');
+    } catch {
+      throw new Error(`Line ${index + 1}: "${address}" is not a full address. Start it with https://.`);
+    }
+    if (!sections.length) sections.push({ title: 'Pages', links: [] });
+    const note = rest.filter(Boolean).join(' | ');
+    sections[sections.length - 1].links.push(`- [${label.replace(/[\\[\]]/g, '\\$&')}](${url})${note ? `: ${note}` : ''}`);
+  }
+  const quote = summary
+    .trim()
+    .split(/\r?\n/)
+    .map((line) => `> ${line.trim()}`.trimEnd())
+    .join('\n');
+  const parts = [`# ${title}`];
+  if (summary.trim()) parts.push(quote);
+  for (const section of sections) if (section.links.length) parts.push(`## ${section.title}\n\n${section.links.join('\n')}`);
+  return output('llms.txt', `${parts.join('\n\n')}\n`);
 }
 
 export const seo = {
@@ -339,155 +536,47 @@ export const seo = {
     }
     return pretty({ syntax: 'Valid JSON', ...check });
   }, jsonLdSample.replace('{"@type"', '{"@context":"https://schema.org","@type"')),
-  'serp-snippet-preview': transform(
-    (input, { title, url, width }) => {
-      const name = title.replace(/\s+/g, ' ').trim();
-      const description = input.replace(/\s+/g, ' ').trim();
-      const parsed = httpUrl(url.trim());
-      const pixels = Number(width);
-      if (!name || !Number.isInteger(pixels) || pixels < 240 || pixels > 800) {
-        throw new Error('Enter a title and a preview width from 240 to 800 pixels.');
-      }
-      const ctx = document.createElement('canvas').getContext('2d');
-      if (ctx) ctx.font = '20px Arial';
-      const shownTitle = fitSnippet(ctx, name, pixels);
-      if (ctx) ctx.font = '14px Arial';
-      const shownDescription = fitSnippet(ctx, description, pixels * 1.9);
-      const html =
-        `<div style="font:14px Arial,sans-serif;max-width:${pixels}px;padding:12px">` +
-        `<div style="color:#3c4043;overflow-wrap:anywhere">${escapeHtml(parsed.href)}</div>` +
-        `<div style="color:#1a0dab;font-size:20px;margin-top:8px;overflow-wrap:anywhere">${escapeHtml(shownTitle)}</div>` +
-        `<div style="color:#4d5156;margin-top:6px;line-height:1.45;overflow-wrap:anywhere">${escapeHtml(shownDescription)}</div></div>`;
-      return [
-        {
-          name: 'Search snippet preview',
-          html,
-          text:
-            `${shownTitle === name ? 'Title fits' : 'Title is truncated'} · ` +
-            `${shownDescription === description ? 'Description fits' : 'Description is truncated'} in this approximate preview`,
-        },
-      ];
-    },
-    'Work with images, audio, data, and documents right in your browser.',
-    [text('title', 'Page title', 'Web toolbox'), text('url', 'Page URL', exampleUrl), number('width', 'Preview width (px)', 580, 240, 800, 1)],
-  ),
-  'seo-meta-tag-generator': transform(
-    (input, { title, canonical, image, card, indexing }) => {
-      if (!title.trim()) throw new Error('Enter a page title.');
-      const escape = (value) => escapeHtml(value.trim());
-      const tags = [
-        `<title>${escape(title)}</title>`,
-        `<meta property="og:title" content="${escape(title)}">`,
-        `<meta name="twitter:card" content="${card}">`,
-        `<meta name="robots" content="${indexing}">`,
-      ];
-      if (input.trim()) {
-        tags.push(
-          `<meta name="description" content="${escape(input)}">`,
-          `<meta property="og:description" content="${escape(input)}">`,
-        );
-      }
-      if (canonical.trim()) {
-        const url = escape(httpUrl(canonical.trim()).href);
-        tags.push(`<link rel="canonical" href="${url}">`, `<meta property="og:url" content="${url}">`);
-      }
-      if (image.trim()) tags.push(`<meta property="og:image" content="${escape(httpUrl(image.trim()).href)}">`);
-      return output('metadata.html', `${tags.join('\n')}\n`, 'text/html');
-    },
-    'Browser tools for images, documents and data.',
-    [
-      text('title', 'Page title', 'Local browser tools'),
-      text('canonical', 'Canonical URL (optional)', exampleUrl),
-      text('image', 'Social preview image URL (optional)', ''),
-      pick('card', 'Twitter card', ['summary', 'summary_large_image']),
-      pick('indexing', 'Robots meta directive', ['index, follow', 'noindex, follow', 'index, nofollow', 'noindex, nofollow']),
-    ],
-  ),
   'sitemap-generator': transform(sitemap, `${exampleUrl}\nhttps://example.com/about`, [
     text('lastmod', 'Last modified date for all pages (optional)', ''),
     pick('changefreq', 'Change frequency', ['Omit', ...frequencies]),
     text('priority', 'Priority from 0 to 1 (optional)', ''),
   ]),
   'xml-sitemap-validator': transform(validateSitemap, siteXml),
-  'heading-hierarchy': transform(headings, sampleHtml),
-  'social-meta-validator': transform(socialMeta, sampleMeta),
-  'breadcrumb-schema-auditor': transform(breadcrumbAudit, breadcrumbSample),
-  'resource-hints-generator': transform(
-    (input, { relation, purpose, crossOrigin }) => {
-      const entries = [
-        ...new Set(
-          input
-            .split(/\r?\n/)
-            .map((line) => line.trim())
-            .filter(Boolean)
-            .map((raw) => {
-              const url = httpUrl(raw);
-              return relation === 'preconnect' || relation === 'dns-prefetch' ? url.origin : url.href;
-            }),
-        ),
-      ];
-      if (entries.length === 0) throw new Error('Enter at least one URL.');
-      const attributes =
-        (relation === 'preload' ? ` as="${purpose}"` : '') +
-        (crossOrigin !== 'Omit' && relation !== 'dns-prefetch' ? ` crossorigin="${crossOrigin}"` : '');
-      const result = entries.map((url) => `<link rel="${relation}" href="${escapeHtml(url)}"${attributes}>`).join('\n');
-      return output('resource-hints.html', `${result}\n`, 'text/html');
-    },
-    exampleUrl,
-    [
-      pick('relation', 'Resource hint', ['preconnect', 'dns-prefetch', 'preload', 'prefetch']),
-      pick('purpose', 'Preload resource type', [
-        'script',
-        'style',
-        'font',
-        'image',
-        'fetch',
-        'audio',
-        'video',
-        'track',
-        'document',
-        'worker',
-      ]),
-      pick('crossOrigin', 'Cross-origin mode', ['Omit', 'anonymous', 'use-credentials']),
+  'heading-hierarchy': { ...transform(headings, sampleHtml), action: 'Check headings' },
+  'social-meta-validator': { ...transform(socialMeta, sampleMeta), action: 'Check tags' },
+  'breadcrumb-schema-auditor': { ...transform(breadcrumbAudit, breadcrumbSample), action: 'Check breadcrumbs' },
+  'resource-hints-generator': {
+    ...transform(resourceHints, 'https://cdn.example.com', [
+      pick('relation', 'Resource hint', ['preconnect', 'dns-prefetch', 'preload', 'prefetch', 'modulepreload']),
+      pick('purpose', 'What the file is (preload only)', ['font', 'style', 'script', 'image', 'fetch', 'track']),
+      pick('crossOrigin', 'crossorigin attribute', ['Automatic', 'Leave out', 'anonymous', 'use-credentials']),
+    ]),
+    action: 'Generate tags',
+  },
+  'llms-txt-generator': {
+    ...transform(llmsTxt, llmsSample, [
+      text('name', 'Site or project name', 'Example Bakery'),
+      area('summary', 'One-paragraph summary', 'A bakery in Pune that ships sourdough across India. Prices are in rupees and include GST.'),
+    ]),
+    fields: [
+      text('name', 'Site or project name', 'Example Bakery'),
+      area('summary', 'One-paragraph summary', 'A bakery in Pune that ships sourdough across India. Prices are in rupees and include GST.'),
+      area('input', 'Pages, one per line: name | address | note', llmsSample),
     ],
-  ),
-  'llms-txt-generator': transform(
-    (input, { name, summary }) => {
-      const title = name.replace(/\s+/g, ' ').trim();
-      if (!title) throw new Error('Enter the site title.');
-      const links = input
-        .split(/\r?\n/)
-        .filter((line) => line.trim())
-        .map((line, index) => {
-          const [label, raw, extra] = line.split('\t');
-          if (!raw?.trim() || !label.trim() || extra !== undefined) {
-            throw new Error(`Use a label, a tab, and an absolute URL on line ${index + 1}.`);
-          }
-          const markdownLabel = label.trim().replace(/[\\[\]<>]/g, '\\$&');
-          const url = httpUrl(raw.trim()).href.replace(/</g, '%3C').replace(/>/g, '%3E');
-          return `- [${markdownLabel}](<${url}>)`;
-        });
-      const description = summary
-        .trim()
-        .split(/\r?\n/)
-        .map((line) => `> ${line}`)
-        .join('\n');
-      const result = [
-        `# ${title}`,
-        ...(summary.trim() ? [description] : []),
-        ...(links.length ? [`## Pages\n\n${links.join('\n')}`] : []),
-      ];
-      return output('llms.txt', `${result.join('\n\n')}\n`);
-    },
-    `Guides\t${exampleUrl}`,
-    [text('name', 'Site title', 'Example Site'), area('summary', 'Site summary', 'A collection of guides.')],
-  ),
+    action: 'Build llms.txt',
+    note: 'Google Search ignores llms.txt. The file is for AI agents and coding assistants that choose to read it.',
+  },
   'url-normalizer': transform((input) => {
     const urls = input
       .split(/\r?\n/)
       .map((line) => line.trim())
       .filter(Boolean);
     if (!urls.length) throw new Error('Enter at least one URL.');
-    return urls.map((url) => httpUrl(url).href).join('\n');
+    // RFC 3986: %7E is ~ and %c3 is %C3, so both spellings of an address come out alike.
+    const tidyCode = (code) => {
+      const sign = String.fromCharCode(parseInt(code.slice(1), 16));
+      return /[\w.~-]/.test(sign) ? sign : code.toUpperCase();
+    };
+    return urls.map((url) => httpUrl(url).href.replace(/%[\da-f]{2}/gi, tidyCode)).join('\n');
   }, 'HTTPS://EXAMPLE.COM:443/docs/../guides?topic=css#start'),
 };

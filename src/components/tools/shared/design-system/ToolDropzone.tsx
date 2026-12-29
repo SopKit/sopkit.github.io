@@ -1,9 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { Upload, ClipboardPaste } from "lucide-react";
+import { Upload, ClipboardPaste, FolderOpen } from "lucide-react";
 import { VisuallyHidden } from "@astryxdesign/core/VisuallyHidden";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { droppedFolders, readFolders, usableFolderFiles } from "./folder-files";
 import { DS } from "./tokens";
 
 interface ToolDropzoneProps {
@@ -15,6 +17,12 @@ interface ToolDropzoneProps {
 	accept?: string;
 	/** Allow selecting multiple files. */
 	multiple?: boolean;
+	/**
+	 * Also take whole folders: a "Choose a folder" button under the zone, and
+	 * dropped folders. `onFiles` gets the files inside that match `accept`,
+	 * subfolders included, in name order. Implies `multiple`.
+	 */
+	directory?: boolean;
 	/** Called with the chosen or dropped files. */
 	onFiles: (files: File[]) => void;
 	/** Optional leading icon (defaults to Upload). */
@@ -25,6 +33,10 @@ interface ToolDropzoneProps {
 	/** Enable global paste listener for files/images */
 	enablePaste?: boolean;
 }
+
+const neverChanges = () => () => {};
+const hasFolderPicker = () =>
+	"webkitdirectory" in HTMLInputElement.prototype && window.matchMedia("(any-pointer: fine)").matches;
 
 /**
  * The one canonical file-upload zone for all tools. Keyboard accessible
@@ -41,19 +53,26 @@ export function ToolDropzone({
 	title,
 	subtitle,
 	accept,
-	multiple = false,
+	multiple: multipleProp = false,
+	directory = false,
 	onFiles,
 	icon,
 	disabled = false,
 	className,
 	enablePaste = true,
 }: ToolDropzoneProps) {
+	const multiple = multipleProp || directory;
 	const inputRef = React.useRef<HTMLInputElement>(null);
+	const folderRef = React.useRef<HTMLInputElement>(null);
+	const [folderProblem, setFolderProblem] = React.useState("");
+	// Phones and tablets pick files, not folders, so the button needs a mouse or trackpad.
+	const canPickFolder = React.useSyncExternalStore(neverChanges, hasFolderPicker, () => false);
 	const [dragging, setDragging] = React.useState(false);
 	const [announcement, setAnnouncement] = React.useState("");
 
 	const emit = React.useCallback(
 		(files: File[]) => {
+			setFolderProblem("");
 			onFiles(files);
 			setAnnouncement(
 				files.length === 1
@@ -62,6 +81,15 @@ export function ToolDropzone({
 			);
 		},
 		[onFiles],
+	);
+
+	const emitFolder = React.useCallback(
+		(files: File[]) => {
+			const usable = usableFolderFiles(files, accept);
+			if (usable.length > 0) emit(usable);
+			else setFolderProblem("That folder has no files of the right type.");
+		},
+		[accept, emit],
 	);
 
 	const openPicker = React.useCallback(() => {
@@ -120,6 +148,17 @@ export function ToolDropzone({
 				setDragging(false);
 				if (disabled) return;
 				const files = Array.from(event.dataTransfer.files);
+				const folders = directory ? droppedFolders(event.dataTransfer) : [];
+				if (folders.length > 0) {
+					// A dropped folder also shows up in `files` as an unreadable entry with its name.
+					const names = new Set(folders.map((folder) => folder.name));
+					const loose = files.filter((file) => !names.has(file.name));
+					void readFolders(folders).then(
+						(inside) => emitFolder([...loose, ...inside]),
+						() => setFolderProblem("The browser could not read that folder. Choose the files instead."),
+					);
+					return;
+				}
 				if (files.length > 0) emit(multiple ? files : files.slice(0, 1));
 			}}
 			className={cn(
@@ -148,7 +187,7 @@ export function ToolDropzone({
 			<div className={DS.dropzone.iconChip}>
 				{icon ?? <Upload aria-hidden="true" className="h-7 w-7 text-(--color-text-primary)" />}
 			</div>
-			<div className="space-y-1.5">
+			<div className="min-w-0 space-y-1.5 [overflow-wrap:anywhere]">
 				<p className={DS.dropzone.title}>{title}</p>
 				{subtitle ? (
 					<p className={DS.dropzone.subtitle}>{subtitle}</p>
@@ -161,6 +200,33 @@ export function ToolDropzone({
 				)}
 			</div>
 		</div>
+		{directory && canPickFolder ? (
+			<div className="mt-3 flex justify-center">
+				<input
+					type="file"
+					ref={folderRef}
+					aria-label="Choose a folder"
+					onChange={(event) => {
+						const files = Array.from(event.target.files ?? []);
+						if (files.length > 0) emitFolder(files);
+						event.target.value = "";
+					}}
+					multiple
+					{...{ webkitdirectory: "" }}
+					className="hidden"
+					tabIndex={-1}
+				/>
+				<Button type="button" variant="outline" disabled={disabled} onClick={() => folderRef.current?.click()}>
+					<FolderOpen aria-hidden="true" className="h-4 w-4" />
+					Choose a folder
+				</Button>
+			</div>
+		) : null}
+		{folderProblem ? (
+			<p role="alert" className="mt-2 text-center text-sm font-medium text-(--color-text-error)">
+				{folderProblem}
+			</p>
+		) : null}
 		{/* Outside the role="button" box, whose aria-label would mask it. */}
 		<VisuallyHidden role="status" aria-live="polite">
 			{announcement}

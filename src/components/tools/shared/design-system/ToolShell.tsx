@@ -13,7 +13,7 @@ interface ToolShellProps extends React.HTMLAttributes<HTMLDivElement> {
  */
 export function ToolShell({ children, className, ...rest }: ToolShellProps) {
 	return (
-		<div className={cn(DS.shell, className)} {...rest}>
+		<div data-slot="tool-shell" className={cn(DS.shell, className)} {...rest}>
 			{children}
 		</div>
 	);

@@ -1,97 +1,73 @@
 "use client";
 
-import React, { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { toast } from "sonner";
-import { Copy, Sparkles, Check } from "lucide-react";
+import { useCallback, useState } from "react";
+import { Tag } from "lucide-react";
+import { ToolShell, ToolGrid, ToolGridMain, ToolGridSide, ToolModeTabs, ToolPanel, ToolSectionTitle } from "@/components/tools/shared/design-system";
+import { buildListing, checkListing, type ListingInput, type Shop } from "@/lib/writers/product-listing";
+import { AreaRow, DraftPanel, ExampleButtons, TextRow } from "./writer-kit";
+
+const EMPTY: ListingInput = { name: "", brand: "", product: "", features: "", material: "", size: "", colour: "", inBox: "", care: "", buyer: "", notFor: "", shop: "own" };
+
+const EXAMPLE: Omit<ListingInput, "shop"> = {
+	name: "Fold 6",
+	brand: "Hidewright",
+	product: "Card wallet",
+	features: "Six card slots | room for the cards you use in a week\nVegetable-tanned leather | it darkens and softens with use\n8 mm thick when full | it sits flat in a front pocket",
+	material: "Vegetable-tanned cow leather",
+	size: "10 x 7 cm",
+	colour: "Tan",
+	inBox: "wallet, cotton pouch",
+	care: "Wipe with a dry cloth; keep away from water",
+	buyer: "people who pay by card",
+	notFor: "you carry coins, as there is no zip pocket",
+};
 
 export default function ProductDescriptionGeneratorTool() {
-  const [topic, setTopic] = useState("");
-  const [results, setResults] = useState([]);
-  const [copiedIndex, setCopiedIndex] = useState(null);
+	const [form, setForm] = useState<ListingInput>({ ...EXAMPLE, shop: "own" });
+	const set = (key: Exclude<keyof ListingInput, "shop">) => (value: string) => setForm((c) => ({ ...c, [key]: value }));
+	const check = useCallback((text: string) => checkListing(text, form.shop), [form.shop]);
 
-  const generate = () => {
-    try {
-      const getResults = () => {
-        
-      const kw = topic.trim() || "Classic Leather Wallet";
-      return [
-        "🔥 Elevate your collection with the all-new " + kw + "! Crafted with premium materials, this stylish piece combines durability with modern aesthetics. Perfect for daily use or gifting.",
-        "✨ Experience quality and functionality with " + kw + ". Built with robust materials and featuring smart space layouts, it is designed to last and simplify your routine."
-      ];
-    
-      };
-      setResults(getResults());
-      toast.success("Content generated!");
-    } catch {
-      toast.error("Generation error");
-    }
-  };
-
-  const copyResult = (text, index) => {
-    navigator.clipboard.writeText(text.replace(/\\n/g, "\n"));
-    setCopiedIndex(index);
-    toast.success("Copied!");
-    setTimeout(() => setCopiedIndex(null), 2000);
-  };
-
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <Card className="border-border/60 shadow-sm bg-card/40 backdrop-blur">
-        <CardHeader>
-          <CardTitle className="text-lg flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-primary" />
-            Product Description Generator Settings
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="topic">Specify Topic or Brand details</Label>
-            <Input
-              id="topic"
-              value={topic}
-              onChange={e => setTopic(e.target.value)}
-              placeholder="Product name & details"
-            />
-          </div>
-          <Button onClick={generate} className="w-full gap-2">
-            Generate Ideas
-          </Button>
-        </CardContent>
-      </Card>
-
-      <Card className="border-border/60 shadow-sm bg-card/40 backdrop-blur">
-        <CardHeader>
-          <CardTitle className="text-lg">Generated Options</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {results.length > 0 ? (
-            results.map((res, index) => (
-              <div key={index} className="p-4 rounded-lg bg-muted/40 border flex justify-between items-start group">
-                <div className="whitespace-pre-line text-sm leading-relaxed font-sans">
-                  {res.replace(/\\n/g, "\n")}
-                </div>
-                <Button aria-label="Copy product description"
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => copyResult(res, index)}
-                  className="h-8 w-8 p-0 opacity-60 group-hover:opacity-100 transition-opacity ml-2"
-                >
-                  {copiedIndex === index ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
-                </Button>
-              </div>
-            ))
-          ) : (
-            <div className="text-center text-muted-foreground py-12">
-              <Sparkles className="h-12 w-12 mx-auto mb-4 opacity-20" />
-              <p>Your generated content concepts will show up here.</p>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-    </div>
-  );
+	return (
+		<ToolShell>
+			<ToolModeTabs
+				ariaLabel="Where you sell"
+				tabs={[
+					{ value: "own", label: "My own shop" },
+					{ value: "amazon", label: "Amazon" },
+					{ value: "etsy", label: "Etsy" },
+				]}
+				value={form.shop}
+				onChange={(value) => setForm((c) => ({ ...c, shop: value as Shop }))}
+			/>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle icon={<Tag className="h-4 w-4" aria-hidden="true" />} title="The product" subtitle="The boxes start with a made-up wallet. Clear them and type your own." />
+						<ExampleButtons onExample={() => setForm((c) => ({ ...EXAMPLE, shop: c.shop }))} onClear={() => setForm((c) => ({ ...EMPTY, shop: c.shop }))} />
+						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+							<TextRow label="What it is" value={form.product} onChange={set("product")} placeholder="ceramic mug" />
+							<TextRow label="Product name (optional)" value={form.name} onChange={set("name")} />
+							<TextRow label="Brand (optional)" value={form.brand} onChange={set("brand")} />
+							<TextRow label="Who buys it" value={form.buyer} onChange={set("buyer")} />
+						</div>
+						<AreaRow label="Facts, one per line, then | and why it matters" value={form.features} onChange={set("features")} hint="Put the strongest one first; it opens the description." />
+					</ToolPanel>
+					<ToolPanel>
+						<ToolSectionTitle title="Details buyers look for" />
+						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+							<TextRow label="Material" value={form.material} onChange={set("material")} />
+							<TextRow label="Size" value={form.size} onChange={set("size")} />
+							<TextRow label="Colour" value={form.colour} onChange={set("colour")} />
+							<TextRow label="In the box" value={form.inBox} onChange={set("inBox")} />
+						</div>
+						<TextRow label="Care" value={form.care} onChange={set("care")} />
+						<TextRow label="Not the right choice if..." value={form.notFor} onChange={set("notFor")} hint="Saying it here saves you a return" />
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<DraftPanel title="Listing text" draft={buildListing(form)} filename="product-description.txt" tall check={check} note="The first line is the title. Nothing is added to your facts, so check that each one is true for every unit you sell." />
+				</ToolGridSide>
+			</ToolGrid>
+		</ToolShell>
+	);
 }

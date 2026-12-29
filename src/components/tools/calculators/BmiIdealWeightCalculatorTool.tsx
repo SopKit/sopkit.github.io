@@ -1,82 +1,122 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Calculator } from "lucide-react";
+import { Scale } from "lucide-react";
+import { ToolShell, ToolGrid, ToolGridMain, ToolGridSide, ToolPanel, ToolSectionTitle, DS } from "@/components/tools/shared/design-system";
+import { CopySummaryButton } from "@/components/tools/calculators/CopySummaryButton";
+import { HeightField, SexField, UnitTabs, WeightField } from "@/components/tools/calculators/body/BodyFields";
+import { useBodyForm } from "@/components/tools/calculators/body/useBodyForm";
+import { IDEAL_WEIGHT_FORMULAS, bmi, bmiCategory, idealWeight, kgToLb, weightAtBmi } from "@/lib/health/body-metrics";
 
 export default function BmiIdealWeightCalculatorTool() {
-  const [weight, setWeight] = useState("70");
-  const [height, setHeight] = useState("175");
+	const form = useBodyForm();
+	const { sex, kg, cm, units, errors } = form;
+	const heightOk = !errors.height;
+	const show = (value: number) => (units === "metric" ? `${value.toFixed(1)} kg` : `${kgToLb(value).toFixed(1)} lb`);
 
-  interface BmiResult {
-    bmi: string;
-    cat: string;
-    ideal: string;
-  }
+	const rows = heightOk ? IDEAL_WEIGHT_FORMULAS.map((f) => ({ ...f, value: idealWeight(f, sex, cm) })) : [];
+	const values = rows.flatMap((r) => (r.value === null ? [] : [r.value]));
+	const short = heightOk && values.length === 0;
+	const low = heightOk ? weightAtBmi(18.5, cm) : 0;
+	const high = heightOk ? weightAtBmi(24.9, cm) : 0;
+	const now = heightOk && !errors.weight ? bmi(kg, cm) : null;
+	const spread = values.length > 0 ? `${show(Math.min(...values))} to ${show(Math.max(...values))}` : null;
 
-  const results = useMemo<BmiResult>(() => {
-    try {
-      
-      const w = Number(weight);
-      const h = Number(height);
-      if (!w || !h) return { bmi: "0.0", cat: "N/A", ideal: "0.0 kg" };
-      const bmiVal = w / Math.pow(h / 100, 2);
-      let cat = "Normal";
-      if (bmiVal < 18.5) cat = "Underweight";
-      else if (bmiVal >= 25 && bmiVal < 30) cat = "Overweight";
-      else if (bmiVal >= 30) cat = "Obese";
-
-      // Devine ideal weight formula
-      const htIn = h / 2.54;
-      const over5Ft = Math.max(0, htIn - 60);
-      const ideal = 50 + over5Ft * 2.3;
-      return {
-        bmi: bmiVal.toFixed(1),
-        cat,
-        ideal: ideal.toFixed(1) + " kg"
-      };
-    
-    } catch {
-      return { bmi: "", cat: "", ideal: "" };
-    }
-  }, [weight, height]);
-
-  return (
-    <Card className="border-border/60 shadow-sm bg-card/40 backdrop-blur">
-      <CardHeader>
-        <CardTitle className="text-lg flex items-center gap-2">
-          <Calculator className="h-5 w-5 text-primary" />
-          BMI + Ideal Weight Calculator
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="grid gap-4 md:grid-cols-2">
-        <div className="space-y-1.5">
-          <Label htmlFor="weight">Weight (kg)</Label>
-          <Input id="weight" type="number" value={weight} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setWeight(e.target.value)} />
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="height">Height (cm)</Label>
-          <Input id="height" type="number" value={height} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setHeight(e.target.value)} />
-        </div>
-        </div>
-        <div className="space-y-3 pt-3 border-t">
-        <div className="space-y-1">
-          <Label>Body Mass Index (BMI)</Label>
-          <Input readOnly className="font-mono bg-muted/40 font-bold" value={results.bmi} />
-        </div>
-        <div className="space-y-1">
-          <Label>Weight Category</Label>
-          <Input readOnly className="font-mono bg-muted/40 font-bold" value={results.cat} />
-        </div>
-        <div className="space-y-1">
-          <Label>Estimated Ideal Body Weight</Label>
-          <Input readOnly className="font-mono bg-muted/40 font-bold" value={results.ideal} />
-        </div>
-        </div>
-      </CardContent>
-    </Card>
-  );
+	return (
+		<ToolShell>
+			<UnitTabs form={form} />
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle
+							icon={<Scale className="h-4 w-4" aria-hidden="true" />}
+							title="Your details"
+							subtitle="The formulas need sex and height only. Weight is used for the BMI line."
+						/>
+						<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+							<SexField form={form} id="ideal-sex" />
+							<HeightField form={form} />
+							<WeightField form={form} optional />
+						</div>
+					</ToolPanel>
+					{!short && heightOk && (
+						<ToolPanel>
+							<ToolSectionTitle title="Formula by formula" />
+							<div className="overflow-x-auto">
+								<table className="w-full text-sm">
+									<thead>
+										<tr className="text-left text-(--color-text-secondary)">
+											<th scope="col" className="py-2 pr-3 font-medium">Formula</th>
+											<th scope="col" className="py-2 pr-3 font-medium">At 5 ft, plus per inch</th>
+											<th scope="col" className="py-2 text-right font-medium">Result</th>
+										</tr>
+									</thead>
+									<tbody>
+										{rows.map((r) => (
+											<tr key={r.name} className="border-t border-(--color-border)">
+												<th scope="row" className="py-1.5 pr-3 text-left font-medium">
+													{r.name} <span className="font-normal text-(--color-text-secondary)">{r.year}</span>
+												</th>
+												<td className="py-1.5 pr-3 font-mono text-xs">
+													{r[sex].base} + {r[sex].perInch} kg
+												</td>
+												<td className="py-1.5 text-right font-mono whitespace-nowrap">{r.value === null ? "" : show(r.value)}</td>
+											</tr>
+										))}
+									</tbody>
+								</table>
+							</div>
+						</ToolPanel>
+					)}
+				</ToolGridMain>
+				<ToolGridSide>
+					<ToolPanel aria-live="polite">
+						<ToolSectionTitle title="Weight for your height" />
+						{!heightOk && <p className="text-sm text-(--color-text-secondary)">Correct the height to see the result.</p>}
+						{heightOk && (
+							<>
+								<div>
+									<p className="text-sm font-medium">Healthy BMI range, 18.5 to 24.9</p>
+									<p className="text-2xl font-bold tracking-tight">
+										{show(low)} to {show(high)}
+									</p>
+								</div>
+								<div className={DS.panel.divider}>
+									<p className="text-sm font-medium">Ideal weight formulas</p>
+									{spread ? (
+										<>
+											<p className="text-2xl font-bold tracking-tight">{spread}</p>
+											<p className="mt-1 text-sm text-(--color-text-secondary)">Devine, published for working out medicine doses, gives {show(rows[0].value ?? 0)}.</p>
+										</>
+									) : (
+										<p className="mt-1 text-sm text-(--color-text-secondary)">
+											These formulas start at 5 ft (152.4 cm) and give no answer for shorter adults. Use the BMI range above.
+										</p>
+									)}
+								</div>
+								{now !== null && (
+									<p className="text-sm">
+										At your current weight your BMI is <strong>{now.toFixed(1)}</strong>: {bmiCategory(now).toLowerCase()}.
+									</p>
+								)}
+							</>
+						)}
+						<CopySummaryButton
+							label="Copy the result"
+							text={
+								heightOk
+									? [
+											`Healthy BMI range for my height: ${show(low)} to ${show(high)}`,
+											...rows.flatMap((r) => (r.value === null ? [] : [`${r.name} (${r.year}): ${show(r.value)}`])),
+										].join("\n")
+									: null
+							}
+						/>
+						<p className="text-xs text-(--color-text-secondary) leading-relaxed">
+							For adults. Not medical advice: no formula here knows your muscle, frame, age or health.
+						</p>
+					</ToolPanel>
+				</ToolGridSide>
+			</ToolGrid>
+		</ToolShell>
+	);
 }

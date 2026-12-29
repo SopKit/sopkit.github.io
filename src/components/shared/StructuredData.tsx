@@ -2,6 +2,7 @@ import { getAllCategories, type Tool } from "@/lib/tools";
 import { LAST_UPDATED, SITE_URL } from "@/constants/config";
 import toolLastmod from "@/data/tool-lastmod.json";
 import { buildCanonicalUrl } from "@/seo/canonical";
+import { SEO_CONFIG } from "@/seo/config";
 import { isCuratedContent } from "@/data/content-curation";
 
 const allCategories = getAllCategories();
@@ -155,7 +156,7 @@ export default function StructuredData({
 				"@type": "Organization",
 				name: "SopKit",
 				url: `${SITE_URL}/`,
-				logo: `${SITE_URL}/favicon.ico`,
+				logo: SEO_CONFIG.organization.logo,
 			},
 			provider: {
 				"@type": "Organization",

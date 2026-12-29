@@ -11,7 +11,6 @@ import {
     Trash2, 
     Settings,
     Sparkles,
-    ShieldCheck,
     Code
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -37,7 +36,7 @@ export default function CSSGradientTool() {
     const [copiedFormat, setCopiedFormat] = useState<string | null>(null);
 
     const gradient = useMemo(() => {
-        const stopsStr = stops
+        const stopsStr = [...stops]
             .sort((a, b) => a.position - b.position)
             .map((s) => `${s.color} ${s.position}%`)
             .join(", ");
@@ -47,7 +46,8 @@ export default function CSSGradientTool() {
     }, [type, angle, stops]);
 
     const cssCode = `background: ${gradient};`;
-    const tailwindSnippet = `bg-gradient-to-r from-[${stops[0]?.color}] to-[${stops[stops.length - 1]?.color}]`;
+    // The named Tailwind classes only know eight directions and three colours, so the whole gradient goes into the brackets.
+    const tailwindSnippet = `bg-[${gradient.replace(/, /g, ",").replace(/ /g, "_")}]`;
 
     const addStop = () => {
         if (stops.length >= 8) return;
@@ -86,11 +86,6 @@ export default function CSSGradientTool() {
 
     return (
         <div className="space-y-8 max-w-5xl mx-auto">
-            {/* Privacy Badge */}
-            <div className="flex items-center gap-2 p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-sm backdrop-blur-sm">
-                <ShieldCheck className="h-4.5 w-4.5 text-emerald-500 shrink-0" />
-                <span>🔒 Browser-Based Sandbox: Gradient generation runs locally inside browser RAM. No telemetry or data is shared.</span>
-            </div>
 
             {/* Header Section */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card/20 p-6 border border-border/40 backdrop-blur-sm rounded-2xl">

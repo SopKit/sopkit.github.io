@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
-import BuiltInCalculators from "@/components/tools/built-ins/BuiltInCalculators";
+import TipCalculator from "@/components/tools/calculators/TipCalculator";
 import { getToolByRoute } from "@/lib/tools";
 import { generateToolMetadata } from "@/lib/seo";
 
@@ -20,7 +20,7 @@ export default async function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<BuiltInCalculators kind="tip-calculator" />
+			<TipCalculator />
 		</ToolLayout>
 	);
 }

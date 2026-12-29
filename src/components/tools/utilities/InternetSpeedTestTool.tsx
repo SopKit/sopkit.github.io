@@ -1,387 +1,198 @@
 "use client";
 
-import { Clock, Download, Play, RefreshCw, Upload } from "lucide-react";
-import { useRef, useState } from "react";
-import { toast } from "sonner";
+import { useEffect, useRef, useState } from "react";
+import { Check, Gauge, X } from "lucide-react";
+import { DS, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { CopyButton, ErrorText, SwitchRow } from "@/components/tools/shared/small-tool-kit";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { fileTime, FULL_PLAN, LIGHT_PLAN, maxBytes, MB, measureDownload, measurePing, measureUpload, NEEDS } from "@/lib/network/speed";
+import { cn } from "@/lib/utils";
 
-// Real measurement against Cloudflare's public speed-test endpoints
-// (CORS-enabled): GET /__down?bytes=N returns N bytes, POST /__up accepts
-// an upload body. If Cloudflare is unreachable/blocked, download falls
-// back to repeatedly fetching a same-origin asset of known size and the
-// result is labelled as a fallback measurement. Nothing here is simulated:
-// every number is bytes actually transferred divided by elapsed time, or a
-// timed round trip.
-const CF_DOWN = "https://speed.cloudflare.com/__down";
-const CF_UP = "https://speed.cloudflare.com/__up";
-const FALLBACK_ASSET = "/search-index.json";
-
-interface SpeedResults {
-	downloadMbps: number | null;
-	uploadMbps: number | null;
-	pingMs: number | null;
-	jitterMs: number | null;
-	downloadSource: string;
-	uploadError: string | null;
-	timestamp: string;
+type Step = "ping" | "download" | "upload";
+interface Result {
+	ping?: number;
+	jitter?: number;
+	place?: string;
+	down?: number;
+	up?: number;
+	upError?: string;
+	bytes: number;
+	at?: string;
 }
 
-function median(values: number[]): number {
-	const sorted = [...values].sort((a, b) => a - b);
-	const mid = Math.floor(sorted.length / 2);
-	return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-}
-
-function mbps(bytes: number, seconds: number): number {
-	return seconds > 0 ? (bytes * 8) / seconds / 1_000_000 : 0;
-}
-
-async function timedFetch(url: string, init?: RequestInit): Promise<Response> {
-	const controller = new AbortController();
-	const timer = setTimeout(() => controller.abort(), 30_000);
-	try {
-		return await fetch(url, { ...init, signal: controller.signal, cache: "no-store" });
-	} finally {
-		clearTimeout(timer);
-	}
-}
-
-/** Download `bytes` from Cloudflare, reporting transferred bytes. Returns bytes actually received. */
-async function downloadChunk(
-	bytes: number,
-	onBytes: (received: number) => void,
-): Promise<number> {
-	const res = await timedFetch(`${CF_DOWN}?bytes=${bytes}&r=${Date.now()}`);
-	if (!res.ok || !res.body) throw new Error(`Download endpoint returned HTTP ${res.status}`);
-	const reader = res.body.getReader();
-	let received = 0;
-	for (;;) {
-		const { done, value } = await reader.read();
-		if (done) break;
-		received += value.byteLength;
-		onBytes(received);
-	}
-	return received;
-}
+const STEP_TEXT: Record<Step, string> = { ping: "Timing round trips", download: "Downloading test data", upload: "Uploading test data" };
+const show = (n: number) => (n >= 100 ? n.toFixed(0) : n >= 10 ? n.toFixed(1) : n.toFixed(2));
 
 export default function InternetSpeedTestTool() {
-	const [isTestRunning, setIsTestRunning] = useState(false);
-	const [currentTest, setCurrentTest] = useState("");
-	const [results, setResults] = useState<SpeedResults | null>(null);
+	const [light, setLight] = useState(false);
+	const [step, setStep] = useState<Step | null>(null);
 	const [progress, setProgress] = useState(0);
+	const [live, setLive] = useState<number | null>(null);
+	const [result, setResult] = useState<Result | null>(null);
 	const [error, setError] = useState<string | null>(null);
-	const runningRef = useRef(false);
+	const runRef = useRef<AbortController | null>(null);
 
-	const runSpeedTest = async () => {
-		if (runningRef.current) return;
-		runningRef.current = true;
-		setIsTestRunning(true);
-		setProgress(0);
-		setResults(null);
-		setError(null);
+	useEffect(() => () => runRef.current?.abort(), []);
 
-		let pingMs: number | null = null;
-		let jitterMs: number | null = null;
-		let downloadMbps: number | null = null;
-		let uploadMbps: number | null = null;
-		let downloadSource = "Cloudflare speed endpoint (speed.cloudflare.com)";
-		let uploadError: string | null = null;
-
-		try {
-			// --- Ping: 5 timed tiny downloads, median + mean consecutive delta.
-			setCurrentTest("ping");
-			const pings: number[] = [];
-			for (let i = 0; i < 5; i++) {
-				const start = performance.now();
-				const res = await timedFetch(`${CF_DOWN}?bytes=0&r=${Date.now()}-${i}`);
-				await res.arrayBuffer();
-				if (!res.ok) throw new Error(`Ping endpoint returned HTTP ${res.status}`);
-				pings.push(performance.now() - start);
-				setProgress(Math.round(((i + 1) / 5) * 15));
-			}
-			pingMs = median(pings);
-			jitterMs =
-				pings.length > 1
-					? pings.slice(1).reduce((sum, p, i) => sum + Math.abs(p - pings[i]), 0) /
-						(pings.length - 1)
-					: 0;
-
-			// --- Download: escalating payloads so fast links get a long enough
-			// sample and slow links are not stuck on one huge transfer.
-			setCurrentTest("download");
-			try {
-				let totalBytes = 0;
-				const start = performance.now();
-				const stages = [1_000_000, 10_000_000, 25_000_000];
-				for (const stageBytes of stages) {
-					const stageStartBytes = totalBytes;
-					const received = await downloadChunk(stageBytes, (r) => {
-						const planned = 36_000_000;
-						setProgress(
-							15 + Math.min(45, Math.round(((stageStartBytes + r) / planned) * 45)),
-						);
-					});
-					totalBytes += received;
-					const elapsed = (performance.now() - start) / 1000;
-					// Enough sample: >4s elapsed, or >10MB in >1.5s.
-					if (elapsed > 4 || (totalBytes >= 10_000_000 && elapsed > 1.5)) break;
-				}
-				downloadMbps = mbps(totalBytes, (performance.now() - start) / 1000);
-			} catch {
-				// Fallback: time repeated fetches of a same-origin asset and
-				// count the bytes that actually arrived.
-				downloadSource = `fallback: same-origin asset (${FALLBACK_ASSET}) — Cloudflare endpoint unreachable`;
-				let totalBytes = 0;
-				const start = performance.now();
-				for (let i = 0; i < 8; i++) {
-					const res = await timedFetch(`${FALLBACK_ASSET}?r=${Date.now()}-${i}`);
-					if (!res.ok) throw new Error(`Fallback asset returned HTTP ${res.status}`);
-					const buf = await res.arrayBuffer();
-					totalBytes += buf.byteLength;
-					setProgress(15 + Math.round(((i + 1) / 8) * 45));
-					if ((performance.now() - start) / 1000 > 4) break;
-				}
-				if (totalBytes === 0) throw new Error("No bytes received during download test");
-				downloadMbps = mbps(totalBytes, (performance.now() - start) / 1000);
-			}
-			setProgress(60);
-
-			// --- Upload: POST real payloads to Cloudflare's __up endpoint.
-			// fetch() exposes no upload progress, so the bar advances per stage.
-			setCurrentTest("upload");
-			try {
-				let totalBytes = 0;
-				const start = performance.now();
-				const stages = [1_000_000, 5_000_000, 10_000_000];
-				for (let s = 0; s < stages.length; s++) {
-					const payload = new Uint8Array(stages[s]).fill(120);
-					const res = await timedFetch(CF_UP, {
-						method: "POST",
-						body: payload,
-						headers: { "Content-Type": "application/octet-stream" },
-					});
-					await res.arrayBuffer().catch(() => undefined);
-					if (!res.ok) throw new Error(`Upload endpoint returned HTTP ${res.status}`);
-					totalBytes += stages[s];
-					setProgress(60 + Math.round(((s + 1) / stages.length) * 40));
-					const elapsed = (performance.now() - start) / 1000;
-					if (elapsed > 4 || (totalBytes >= 5_000_000 && elapsed > 1.5)) break;
-				}
-				uploadMbps = mbps(totalBytes, (performance.now() - start) / 1000);
-			} catch (e) {
-				uploadError =
-					e instanceof Error
-						? `Upload could not be measured (${e.message}). Your network or a blocker may be preventing the upload request.`
-						: "Upload could not be measured.";
-			}
-
-			setResults({
-				downloadMbps,
-				uploadMbps,
-				pingMs,
-				jitterMs,
-				downloadSource,
-				uploadError,
-				timestamp: new Date().toLocaleString(),
-			});
-			toast.success("Speed test completed");
-		} catch (e) {
-			setError(
-				e instanceof Error
-					? `Speed test failed: ${e.message}. The measurement endpoints may be blocked by your network, VPN, or an ad/privacy blocker — no result was estimated.`
-					: "Speed test failed. No result was estimated.",
-			);
-			toast.error("Speed test failed");
-		} finally {
-			runningRef.current = false;
-			setIsTestRunning(false);
-			setCurrentTest("");
+	const run = async () => {
+		runRef.current?.abort();
+		const controller = new AbortController();
+		runRef.current = controller;
+		const { signal } = controller;
+		const plan = light ? LIGHT_PLAN : FULL_PLAN;
+		const next: Result = { bytes: 0 };
+		let painted = 0;
+		// Data arrives in hundreds of pieces a second; four updates a second are readable.
+		const report = (done: number, speed?: number) => {
+			const now = performance.now();
+			if (signal.aborted || (done < 1 && now - painted < 250)) return;
+			painted = now;
+			setProgress(Math.round(done * 100));
+			if (speed !== undefined) setLive(speed);
+		};
+		const begin = (s: Step) => {
+			setStep(s);
 			setProgress(0);
+			setLive(null);
+			painted = 0;
+		};
+		setResult(null);
+		setError(null);
+		try {
+			begin("ping");
+			const ping = await measurePing(signal, report);
+			Object.assign(next, { ping: ping.ping, jitter: ping.jitter, place: ping.place });
+			setResult({ ...next });
+			begin("download");
+			const down = await measureDownload(plan, signal, report);
+			next.down = down.speed;
+			next.bytes += down.bytes;
+			setResult({ ...next });
+			begin("upload");
+			try {
+				const up = await measureUpload(plan, ping.ping, signal, report);
+				next.up = up.speed;
+				next.bytes += up.bytes;
+			} catch (e) {
+				if (signal.aborted) throw e;
+				next.upError = (e as Error).message;
+			}
+			next.at = new Date().toLocaleString();
+			setResult({ ...next });
+		} catch (e) {
+			if (!signal.aborted) setError(`${(e as Error).message} No speed was guessed.`);
+		} finally {
+			if (runRef.current === controller) {
+				setStep(null);
+				setLive(null);
+			}
 		}
 	};
-
-	const getSpeedCategory = (speed: number) => {
-		if (speed < 25) return { label: "Slow", color: "text-destructive" };
-		if (speed < 50) return { label: "Fair", color: "text-primary" };
-		if (speed < 100) return { label: "Good", color: "text-primary" };
-		return { label: "Excellent", color: "text-primary" };
+	const stop = () => {
+		runRef.current?.abort();
+		setStep(null);
+		setLive(null);
+		setResult((r) => (r?.at ? r : null));
 	};
 
+	const finished = Boolean(result?.at);
+	const cards: { label: string; unit: string; value?: number; step: Step; note?: string }[] = [
+		{ label: "Download", unit: "Mbps", value: step === "download" ? (live ?? undefined) : result?.down, step: "download" },
+		{ label: "Upload", unit: "Mbps", value: step === "upload" ? (live ?? undefined) : result?.up, step: "upload", note: result?.upError ? "Not measured" : undefined },
+		{ label: "Ping", unit: "ms", value: result?.ping, step: "ping", note: result?.jitter !== undefined ? `Jitter ${result.jitter.toFixed(1)} ms` : undefined },
+	];
+	const summary = finished && result ? `Download ${show(result.down ?? 0)} Mbps, upload ${result.up !== undefined ? `${show(result.up)} Mbps` : "not measured"}, ping ${result.ping?.toFixed(0)} ms, jitter ${result.jitter?.toFixed(1)} ms (${result.at})` : "";
+
 	return (
-		<div className="max-w-4xl mx-auto space-y-6">
-			<Card className="border-border/60 shadow-sm overflow-hidden">
-				<CardContent className="p-6 sm:p-10 flex flex-col items-center justify-center text-center">
-					{!isTestRunning && !results && (
-						<div className="space-y-6 py-6 max-w-sm mx-auto">
-							<button
-								type="button"
-								onClick={runSpeedTest}
-								className="w-36 h-36 rounded-full bg-gradient-to-tr from-primary/90 to-primary text-primary-foreground font-bold text-lg shadow-xl hover:scale-105 active:scale-95 transition-all flex flex-col items-center justify-center mx-auto ring-8 ring-primary/10 hover:ring-primary/20 group"
-							>
-								<Play className="h-8 w-8 mb-1 fill-current group-hover:translate-x-0.5 transition-transform" />
-								<span>START</span>
-							</button>
-							<div>
-								<div className="text-base font-semibold text-foreground">
-									Ready to Measure Connection
-								</div>
-								<p className="text-xs text-muted-foreground mt-1">
-									Transfers real test data to and from Cloudflare&apos;s speed
-									endpoints (speed.cloudflare.com) and times it — typically a
-									few MB to a few tens of MB depending on your connection.
-								</p>
-								{error && (
-									<p className="text-xs text-destructive mt-3" role="alert">
-										{error}
-									</p>
-								)}
-							</div>
+		<ToolShell>
+			<ToolPanel>
+				<ToolSectionTitle icon={<Gauge className="h-4 w-4" aria-hidden="true" />} title="Connection speed" subtitle="Test data goes to and from Cloudflare (speed.cloudflare.com), which sees your IP address." />
+				<div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+					{cards.map((c) => (
+						<div key={c.label} className={cn("rounded-(--radius-container) border bg-(--color-background-muted) p-4 text-center", step === c.step ? "border-(--color-accent)" : "border-(--color-border)")}>
+							<p className="text-sm text-(--color-text-secondary)">{c.label}</p>
+							<p className="text-4xl font-bold tabular-nums">{c.value === undefined ? "–" : c.unit === "ms" ? c.value.toFixed(0) : show(c.value)}</p>
+							<p className="text-sm text-(--color-text-secondary)">{c.unit}</p>
+							<p className="min-h-4 text-xs text-(--color-text-secondary)">{c.note}</p>
 						</div>
-					)}
-
-					{isTestRunning && (
-						<div className="space-y-6 py-4 w-full max-w-md mx-auto">
-							<div className="w-36 h-36 rounded-full border-4 border-primary/20 border-t-primary animate-spin flex items-center justify-center mx-auto">
-								<div className="text-2xl font-mono font-bold text-foreground">
-									{progress}%
-								</div>
-							</div>
-							<div className="space-y-2">
-								<div className="text-sm font-semibold uppercase tracking-wider text-primary">
-									{currentTest === "download"
-										? "Testing Download Throughput..."
-										: currentTest === "upload"
-											? "Testing Upload Capability..."
-											: "Measuring Latency & Jitter..."}
-								</div>
-								<Progress value={progress} className="h-2 w-full max-w-xs mx-auto" />
-							</div>
-						</div>
-					)}
-
-					{results && (
-						<div className="space-y-8 w-full">
-							<div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-4 border-b border-border/40">
-								<div className="text-left">
-									<span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-										Connection Test Summary
-									</span>
-									<div className="text-xs text-muted-foreground">
-										Completed on {results.timestamp} · Measured via{" "}
-										{results.downloadSource}
-									</div>
-								</div>
-								<Button
-									onClick={runSpeedTest}
-									variant="outline"
-									size="sm"
-									className="h-8 text-xs font-semibold"
-								>
-									<RefreshCw className="h-3.5 w-3.5 mr-1.5" />
-									Retest Speed
-								</Button>
-							</div>
-
-							<div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-								<div className="p-5 rounded-2xl border border-border/60 bg-muted/20 text-center space-y-1">
-									<div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-muted-foreground uppercase">
-										<Download className="h-3.5 w-3.5 text-primary" />
-										Download
-									</div>
-									<div className="text-3xl sm:text-4xl font-mono font-bold tracking-tight text-foreground">
-										{results.downloadMbps !== null
-											? results.downloadMbps.toFixed(2)
-											: "—"}
-									</div>
-									<div className="text-xs text-muted-foreground">Mbps</div>
-									{results.downloadMbps !== null && (
-										<div className="pt-1">
-											<span className="inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary">
-												{getSpeedCategory(results.downloadMbps).label}
-											</span>
-										</div>
-									)}
-								</div>
-
-								<div className="p-5 rounded-2xl border border-border/60 bg-muted/20 text-center space-y-1">
-									<div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-muted-foreground uppercase">
-										<Upload className="h-3.5 w-3.5 text-primary" />
-										Upload
-									</div>
-									<div className="text-3xl sm:text-4xl font-mono font-bold tracking-tight text-foreground">
-										{results.uploadMbps !== null
-											? results.uploadMbps.toFixed(2)
-											: "—"}
-									</div>
-									<div className="text-xs text-muted-foreground">Mbps</div>
-									{results.uploadMbps !== null ? (
-										<div className="pt-1">
-											<span className="inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary">
-												{getSpeedCategory(results.uploadMbps).label}
-											</span>
-										</div>
-									) : (
-										results.uploadError && (
-											<p className="text-[11px] text-destructive pt-1">
-												{results.uploadError}
-											</p>
-										)
-									)}
-								</div>
-
-								<div className="p-5 rounded-2xl border border-border/60 bg-muted/20 text-center space-y-1">
-									<div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-muted-foreground uppercase">
-										<Clock className="h-3.5 w-3.5 text-primary" />
-										Latency (Ping)
-									</div>
-									<div className="text-3xl sm:text-4xl font-mono font-bold tracking-tight text-foreground">
-										{results.pingMs !== null ? results.pingMs.toFixed(0) : "—"}
-									</div>
-									<div className="text-xs text-muted-foreground">
-										ms
-										{results.jitterMs !== null &&
-											` (${results.jitterMs.toFixed(1)} ms jitter)`}
-									</div>
-									{results.pingMs !== null && (
-										<div className="pt-1">
-											<span className="inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-												{results.pingMs < 30 ? "Optimal" : "Acceptable"}
-											</span>
-										</div>
-									)}
-								</div>
-							</div>
-						</div>
-					)}
-				</CardContent>
-			</Card>
-
-			<div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-				<div className="p-3.5 rounded-xl border border-border/60 bg-card/60 text-center">
-					<div className="text-xs font-semibold text-foreground">Web Browsing</div>
-					<div className="text-lg font-bold text-primary mt-1">1–5 Mbps</div>
-					<div className="text-[11px] text-muted-foreground mt-0.5">Email &amp; Socials</div>
+					))}
 				</div>
-				<div className="p-3.5 rounded-xl border border-border/60 bg-card/60 text-center">
-					<div className="text-xs font-semibold text-foreground">HD Streaming</div>
-					<div className="text-lg font-bold text-primary mt-1">5–25 Mbps</div>
-					<div className="text-[11px] text-muted-foreground mt-0.5">1080p Video</div>
+				<div className="min-h-10 space-y-2">
+					{step ? (
+						<>
+							<p role="status" className="text-sm font-medium">
+								{STEP_TEXT[step]}
+							</p>
+							<Progress value={progress} className="h-2 w-full" aria-label={STEP_TEXT[step]} />
+						</>
+					) : (
+						<p role="status" className="text-sm">
+							{finished && result ? `Done. ${(result.bytes / MB).toFixed(0)} MB of data was used${result.place ? `, to the Cloudflare site ${result.place}` : ""}.` : error ? "" : "Press Start test. Close downloads and video first, so they do not take part of the speed."}
+						</p>
+					)}
 				</div>
-				<div className="p-3.5 rounded-xl border border-border/60 bg-card/60 text-center">
-					<div className="text-xs font-semibold text-foreground">4K UHD Video</div>
-					<div className="text-lg font-bold text-primary mt-1">25+ Mbps</div>
-					<div className="text-[11px] text-muted-foreground mt-0.5">Ultra HD &amp; HDR</div>
+				{error && <ErrorText>{error}</ErrorText>}
+				{result?.upError && <ErrorText>Upload was not measured. {result.upError}</ErrorText>}
+				<div className="flex flex-wrap items-center gap-3">
+					{step ? (
+						<Button type="button" size="lg" variant="outline" className="min-h-12 min-w-40" onClick={stop}>
+							Stop
+						</Button>
+					) : (
+						<Button type="button" size="lg" className="min-h-12 min-w-40" onClick={() => void run()}>
+							{finished || error ? "Test again" : "Start test"}
+						</Button>
+					)}
+					{finished && <CopyButton text={summary} label="Copy result" />}
 				</div>
-				<div className="p-3.5 rounded-xl border border-border/60 bg-card/60 text-center">
-					<div className="text-xs font-semibold text-foreground">Cloud Gaming</div>
-					<div className="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-1">
-						&lt;35 ms
+				<div className={DS.panel.divider}>
+					<SwitchRow id="speed-light" label="Use less data" hint={`A test uses up to ${Math.round(maxBytes(light ? LIGHT_PLAN : FULL_PLAN) / MB)} MB now. Less data is less exact on fast connections.`} checked={light} onChange={setLight} />
+				</div>
+			</ToolPanel>
+			{finished && result?.down !== undefined && (
+				<ToolPanel>
+					<ToolSectionTitle title="What this is enough for" subtitle="Speeds published by Netflix and Zoom, for one device at a time." />
+					<div className="overflow-x-auto">
+						<table className="w-full text-sm">
+							<thead>
+								<tr className="text-left text-(--color-text-secondary)">
+									<th scope="col" className="py-2 pr-3 font-medium">Use</th>
+									<th scope="col" className="py-2 pr-3 font-medium">Needs</th>
+									<th scope="col" className="py-2 font-medium">Yours</th>
+								</tr>
+							</thead>
+							<tbody>
+								{NEEDS.map((need) => {
+									const unknown = need.up > 0 && result.up === undefined;
+									const ok = (result.down ?? 0) >= need.down && (need.up === 0 || (result.up ?? 0) >= need.up);
+									return (
+										<tr key={need.label} className="border-t border-(--color-border)">
+											<th scope="row" className="py-2 pr-3 text-left font-normal">{need.label}</th>
+											<td className="py-2 pr-3">
+												{need.down} Mbps down{need.up ? `, ${need.up} up` : ""}
+											</td>
+											<td className="py-2">
+												{unknown ? (
+													"Upload unknown"
+												) : (
+													<span className="inline-flex items-center gap-1.5 font-medium">
+														{ok ? <Check className="h-4 w-4 text-(--color-text-success)" aria-hidden="true" /> : <X className="h-4 w-4 text-(--color-text-error)" aria-hidden="true" />}
+														{ok ? "Enough" : "Too slow"}
+													</span>
+												)}
+											</td>
+										</tr>
+									);
+								})}
+							</tbody>
+						</table>
 					</div>
-					<div className="text-[11px] text-muted-foreground mt-0.5">Low Latency</div>
-				</div>
-			</div>
-		</div>
+					<p className="text-sm">
+						A 1 GB file would take about {fileTime(1e9, result.down)} to download{result.up ? ` and ${fileTime(1e9, result.up)} to upload` : ""}.
+					</p>
+				</ToolPanel>
+			)}
+		</ToolShell>
 	);
 }

@@ -1,173 +1,100 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { 
-	CoinsIcon, 
-	CopyIcon, 
-	CheckCircleIcon,
-	TrendingUpIcon 
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { GlassCard } from "../shared/WorkspaceComponents";
-import { toast } from "sonner";
+import { useState } from "react";
+import { Coins } from "lucide-react";
+import { ToolGrid, ToolGridMain, ToolGridSide, ToolModeTabs, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { monthsInWords, readAmount, readNumber } from "@/lib/calculators/finance-input";
+import { formatMoney, moneyInWords } from "@/lib/calculators/lumpsum";
+import { calculateRd, rdDepositForTarget } from "@/lib/calculators/recurring-deposit";
+import { CopyResult, DataTable, MoneyField, ResultPanel, ResultRows, SmallNote } from "./finance-ui";
 
-interface RDResult {
-	totalInvested: number;
-	interestEarned: number;
-	maturityValue: number;
-}
+const money = (v: number) => formatMoney(v, "INR");
+/** Rounds a deposit up, so the target is met. Ignores floating-point dust. */
+const wholeRupees = (v: number) => Math.ceil(v - 1e-6);
 
 export default function RdCalculatorTool() {
-	const [monthlyInstallment, setMonthlyInstallment] = useState("5000");
-	const [rateOfInterest, setRateOfInterest] = useState("6.5");
-	const [tenureMonths, setTenureMonths] = useState("24");
+	const [mode, setMode] = useState("maturity");
+	const [deposit, setDeposit] = useState("5,000");
+	const [target, setTarget] = useState("5,00,000");
+	const [rate, setRate] = useState("6.7");
+	const [tenure, setTenure] = useState("60");
 
-	const [result, setResult] = useState<RDResult | null>(null);
-	const [copied, setCopied] = useState(false);
+	const forTarget = mode === "target";
+	const depositIn = readAmount(deposit, { what: "a monthly deposit" });
+	const targetIn = readAmount(target, { what: "a target amount" });
+	const rateIn = readNumber(rate, { min: 0, max: 20, unit: "percent" });
+	const tenureIn = readNumber(tenure, { min: 1, max: 360, whole: true, unit: "months" });
+	const ready = [forTarget ? targetIn : depositIn, rateIn, tenureIn].every((r) => r.error === null);
 
-	const calculateMaturity = () => {
-		const P = parseFloat(monthlyInstallment);
-		const R = parseFloat(rateOfInterest);
-		const months = parseInt(tenureMonths, 10);
-
-		if (isNaN(P) || isNaN(R) || isNaN(months) || P <= 0 || R <= 0 || months <= 0) {
-			setResult(null);
-			return;
-		}
-
-		// Indian Bank RD compounding formula (compounded quarterly)
-		// M = P * ((1 + r/4)^n - 1) / (1 - (1 + r/4)^(-1/3))
-		// where r = R/100, n = quarters = months / 3
-		const r = R / 100;
-		const n = months / 3; // number of quarters
-
-		const compoundFactor = Math.pow(1 + r / 4, n);
-		const discountFactor = Math.pow(1 + r / 4, -1 / 3);
-
-		const maturityValue = P * (compoundFactor - 1) / (1 - discountFactor);
-		const totalInvested = P * months;
-		const interestEarned = Math.max(0, maturityValue - totalInvested);
-
-		setResult({
-			totalInvested: Math.round(totalInvested),
-			interestEarned: Math.round(interestEarned),
-			maturityValue: Math.round(maturityValue)
-		});
-	};
-
-	useEffect(() => {
-		calculateMaturity();
-	}, [monthlyInstallment, rateOfInterest, tenureMonths]);
-
-	const copySummary = () => {
-		if (!result) return;
-		const summary = `Recurring Deposit (RD) Summary:\n- Monthly Deposit: ₹${monthlyInstallment}\n- Total Invested: ₹${result.totalInvested.toLocaleString()}\n- Interest Earned: ₹${result.interestEarned.toLocaleString()}\n- Maturity Value: ₹${result.maturityValue.toLocaleString()}`;
-		navigator.clipboard.writeText(summary);
-		setCopied(true);
-		toast.success("RD details copied!");
-		setTimeout(() => setCopied(false), 2000);
-	};
+	const monthly = !ready ? 0 : forTarget ? wholeRupees(rdDepositForTarget(targetIn.value, rateIn.value, tenureIn.value)) : depositIn.value;
+	const result = ready ? calculateRd(monthly, rateIn.value, tenureIn.value) : null;
 
 	return (
-		<div className="w-full max-w-5xl mx-auto space-y-12 pb-24 animate-in">
-			<div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-				{/* Inputs */}
-				<div className="lg:col-span-7 space-y-6">
-					<GlassCard className="p-8 space-y-6">
-						<h3 className="text-2xl font-bold flex items-center gap-2 mb-4">
-							<CoinsIcon className="text-primary w-6 h-6" />
-							Investment Plan
-						</h3>
-
-						<div className="space-y-6">
-							<div className="space-y-2">
-								<label className="text-sm font-bold">Monthly Deposit (₹)</label>
-								<input
-									type="number"
-									value={monthlyInstallment}
-									onChange={(e: React.ChangeEvent<HTMLInputElement>) => setMonthlyInstallment(e.target.value)}
-									className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-								/>
-							</div>
-
-							<div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-								<div className="space-y-2">
-									<label className="text-sm font-bold">Annual Interest Rate (%)</label>
-									<input
-										type="number"
-										step="0.05"
-										value={rateOfInterest}
-										onChange={(e: React.ChangeEvent<HTMLInputElement>) => setRateOfInterest(e.target.value)}
-										className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-									/>
-								</div>
-
-								<div className="space-y-2">
-									<label className="text-sm font-bold">Tenure (Months)</label>
-									<input
-										type="number"
-										value={tenureMonths}
-										onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTenureMonths(e.target.value)}
-										className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-									/>
-								</div>
-							</div>
-						</div>
-					</GlassCard>
-				</div>
-
-				{/* Output Display */}
-				<div className="lg:col-span-5 space-y-8">
-					<GlassCard className="p-8 flex flex-col h-full justify-between">
-						<div className="space-y-6">
-							<div className="flex justify-between items-center">
-								<span className="font-bold text-2xl">Maturity Summary</span>
-								<TrendingUpIcon className="text-primary w-6 h-6 animate-pulse" />
-							</div>
-
-							{result && (
-								<div className="space-y-6">
-									<div className="p-6 bg-primary/10 border border-primary/20 rounded-2xl text-center">
-										<div className="text-4xl font-black text-primary font-mono">₹{result.maturityValue.toLocaleString()}</div>
-										<div className="text-sm text-muted-foreground font-bold mt-2">Expected Maturity Value</div>
-									</div>
-
-									<div className="border-t border-border/40 pt-6 space-y-4">
-										<div className="flex justify-between text-sm">
-											<span className="text-muted-foreground font-medium">Total Investment:</span>
-											<span className="font-bold text-foreground font-mono">₹{result.totalInvested.toLocaleString()}</span>
-										</div>
-										<div className="flex justify-between text-sm">
-											<span className="text-muted-foreground font-medium">Interest Earned:</span>
-											<span className="font-bold text-emerald-500 font-mono">+₹{result.interestEarned.toLocaleString()}</span>
-										</div>
-									</div>
-								</div>
+		<ToolShell>
+			<ToolModeTabs
+				ariaLabel="What to work out"
+				value={mode}
+				onValueChange={setMode}
+				tabs={[
+					{ value: "maturity", label: "Maturity amount" },
+					{ value: "target", label: "Deposit needed" },
+				]}
+			/>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle icon={<Coins className="h-4 w-4" aria-hidden="true" />} title="Recurring deposit" />
+						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+							{forTarget ? (
+								<MoneyField key="target" label="Amount you want at the end (₹)" value={target} onChange={setTarget} reading={targetIn} className="sm:col-span-2" />
+							) : (
+								<MoneyField key="deposit" label="Monthly deposit (₹)" value={deposit} onChange={setDeposit} reading={depositIn} className="sm:col-span-2" />
 							)}
+							<MoneyField label="Interest rate (% a year)" value={rate} onChange={setRate} reading={rateIn} hint="Post office 5-year RD: 6.7% for October to December 2026." />
+							<MoneyField label="Tenure (months)" value={tenure} onChange={setTenure} reading={tenureIn} hint={tenureIn.error ? undefined : monthsInWords(tenureIn.value)} />
 						</div>
-
-						<div className="mt-8">
-							<Button
-								onClick={copySummary}
-								disabled={!result}
-								className="w-full h-16 rounded-[1.5rem] font-bold bg-primary hover:scale-[1.01] active:scale-[0.99] transition-all shadow-xl shadow-primary/20 flex items-center justify-center gap-2"
-							>
-								{copied ? (
-									<>
-										<CheckCircleIcon className="w-5 h-5" />
-										COPIED RD DETAILS!
-									</>
-								) : (
-									<>
-										<CopyIcon className="w-5 h-5" />
-										COPY RD DETAILS
-									</>
-								)}
-							</Button>
-						</div>
-					</GlassCard>
-				</div>
-			</div>
-		</div>
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<ResultPanel
+						ready={result !== null}
+						label={forTarget ? "Deposit every month" : "Maturity amount"}
+						value={result && money(forTarget ? monthly : result.maturity)}
+						note={result && !forTarget && result.maturity >= 100_000 ? moneyInWords(result.maturity, "INR") : undefined}
+					>
+						{result && (
+							<>
+								<ResultRows
+									rows={[
+										{ label: "You deposit", value: money(result.deposited) },
+										{ label: "Interest", value: money(result.interest) },
+										...(forTarget ? [{ label: "Maturity amount", value: money(result.maturity) }] : []),
+									]}
+								/>
+								<CopyResult
+									text={[
+										`Monthly deposit: ${money(monthly)} for ${tenureIn.value} months at ${rateIn.value}%`,
+										`Deposited: ${money(result.deposited)}`,
+										`Interest: ${money(result.interest)}`,
+										`Maturity amount: ${money(result.maturity)}`,
+									].join("\n")}
+								/>
+							</>
+						)}
+						<SmallNote>Interest compounds every quarter. Before tax, with every instalment paid on time.</SmallNote>
+					</ResultPanel>
+				</ToolGridSide>
+			</ToolGrid>
+			{result && result.years.length > 1 && (
+				<ToolPanel>
+					<ToolSectionTitle title="Growth year by year" />
+					<DataTable
+						label="Deposits and value at the end of each year"
+						head={["After", "Deposited", "Interest so far", "Value"]}
+						rows={result.years.map((y) => [monthsInWords(y.months), money(y.deposited), money(y.value - y.deposited), money(y.value)])}
+					/>
+				</ToolPanel>
+			)}
+		</ToolShell>
 	);
 }

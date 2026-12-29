@@ -61,11 +61,15 @@ interface PdfPageCanvasProps {
 	pageNumber: number;
 	scale: number;
 	rotation?: number;
+	/** Slides: scale the page to fit this box (CSS pixels) instead of using `scale`. */
+	fit?: { width: number; height: number };
 }
 
-function PdfPageCanvas({ doc, pageNumber, scale, rotation = 0 }: PdfPageCanvasProps) {
+function PdfPageCanvas({ doc, pageNumber, scale, rotation = 0, fit }: PdfPageCanvasProps) {
 	const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
-	const renderKey = `${pageNumber}:${scale}:${rotation}`;
+	const fitWidth = fit?.width ?? 0;
+	const fitHeight = fit?.height ?? 0;
+	const renderKey = `${pageNumber}:${scale}:${rotation}:${fitWidth}x${fitHeight}`;
 	const [errorState, setErrorState] = React.useState<{ key: string; message: string } | null>(null);
 	const renderError = errorState?.key === renderKey ? errorState.message : "";
 
@@ -78,10 +82,17 @@ function PdfPageCanvas({ doc, pageNumber, scale, rotation = 0 }: PdfPageCanvasPr
 			try {
 				const page = await doc.getPage(pageNumber);
 				if (!mounted) return;
-				const viewport = page.getViewport({
-					scale,
-					rotation: (page.rotate + rotation) % 360,
-				});
+				const pageRotation = (page.rotate + rotation) % 360;
+				let viewport = page.getViewport({ scale, rotation: pageRotation });
+				let shownWidth = 0;
+				if (fitWidth > 0 && fitHeight > 0) {
+					const natural = page.getViewport({ scale: 1, rotation: pageRotation });
+					const fitScale = Math.min(fitWidth / natural.width, fitHeight / natural.height);
+					shownWidth = Math.floor(natural.width * fitScale);
+					// Extra pixels keep slides sharp on high-density screens.
+					const density = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
+					viewport = page.getViewport({ scale: fitScale * density, rotation: pageRotation });
+				}
 				surface.width = Math.max(1, Math.ceil(viewport.width));
 				surface.height = Math.max(1, Math.ceil(viewport.height));
 				if (
@@ -101,6 +112,7 @@ function PdfPageCanvas({ doc, pageNumber, scale, rotation = 0 }: PdfPageCanvasPr
 				if (!target || !targetCtx) return;
 				target.width = surface.width;
 				target.height = surface.height;
+				target.style.width = shownWidth ? `${shownWidth}px` : "";
 				targetCtx.drawImage(surface, 0, 0);
 				setErrorState(null);
 			} catch (err: unknown) {
@@ -121,7 +133,7 @@ function PdfPageCanvas({ doc, pageNumber, scale, rotation = 0 }: PdfPageCanvasPr
 			mounted = false;
 			renderTask?.cancel();
 		};
-	}, [doc, pageNumber, scale, rotation, renderKey]);
+	}, [doc, pageNumber, scale, rotation, fitWidth, fitHeight, renderKey]);
 
 	if (renderError) {
 		return (
@@ -152,7 +164,9 @@ export function PdfReaderWorkspace({ mode }: PdfWorkspaceToolProps) {
 	const [locked, setLocked] = React.useState(false);
 
 	const [pageNumber, setPageNumber] = React.useState(1);
-	const [zoom, setZoom] = React.useState<number>(isPresentation ? 150 : 100);
+	// Zoom 0 means "fit": slides fill the frame, or the screen when presenting.
+	const [zoom, setZoom] = React.useState<number>(isPresentation ? 0 : 100);
+	const [stageSize, setStageSize] = React.useState({ width: 0, height: 0, full: false });
 	const [showControls, setShowControls] = React.useState(!isPresentation);
 	const [rotation, setRotation] = React.useState(0);
 	const [query, setQuery] = React.useState("");
@@ -207,7 +221,13 @@ export function PdfReaderWorkspace({ mode }: PdfWorkspaceToolProps) {
 				const isLocked = err instanceof Error && err.name === "PasswordException";
 				setDoc(null);
 				setLocked(isLocked);
-				setLoadError(err instanceof Error ? err.message : "Could not open this PDF.");
+				setLoadError(
+					isLocked
+						? password
+							? "That password does not open this PDF. Check capital letters and try again."
+							: "This PDF needs a password to open. Type it below."
+						: "This file could not be opened as a PDF. It may be damaged, incomplete or a different kind of file.",
+				);
 				setLoading(false);
 			}
 		})();
@@ -219,6 +239,30 @@ export function PdfReaderWorkspace({ mode }: PdfWorkspaceToolProps) {
 			}
 		};
 	}, [file, password]);
+
+	// Presentation only: measure the frame or the full screen, and take the
+	// keyboard as soon as the slides open so a clicker works without a click.
+	React.useEffect(() => {
+		if (!isPresentation || !doc) return;
+		const measure = () => {
+			const stage = stageRef.current;
+			if (!stage) return;
+			const full = document.fullscreenElement === stage;
+			setStageSize({
+				width: Math.max(1, (full ? window.innerWidth : stage.clientWidth)),
+				height: Math.max(1, full ? window.innerHeight : Math.round(window.innerHeight * 0.75)),
+				full,
+			});
+		};
+		measure();
+		stageRef.current?.focus({ preventScroll: true });
+		window.addEventListener("resize", measure);
+		document.addEventListener("fullscreenchange", measure);
+		return () => {
+			window.removeEventListener("resize", measure);
+			document.removeEventListener("fullscreenchange", measure);
+		};
+	}, [isPresentation, doc]);
 
 	const selectFile = React.useCallback((picked: File) => {
 		searchVersionRef.current += 1;
@@ -403,18 +447,27 @@ export function PdfReaderWorkspace({ mode }: PdfWorkspaceToolProps) {
 					{doc && (
 						<>
 							{isPresentation && (
-								<div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-(--color-text-primary) px-4 py-3 text-(--color-background)">
-									<div className="flex items-center gap-2">
+								<div
+									onKeyDown={(event) => {
+										// Keep slide keys working after a click on Prev or Next.
+										const back = event.key === "ArrowLeft" || event.key === "PageUp";
+										if (!back && event.key !== "ArrowRight" && event.key !== "PageDown") return;
+										event.preventDefault();
+										goRelative(back ? -1 : 1);
+									}}
+									className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-muted/40 px-3 py-3 text-(--color-text-primary)"
+								>
+									<div className="flex flex-wrap items-center gap-2">
 										<Button type="button" variant="outline" size="sm" disabled={currentPage <= 1} onClick={() => goRelative(-1)} className="rounded-xl">
 											<ArrowLeft className="h-4 w-4" /> Prev slide
 										</Button>
-										<span className="text-sm font-mono">Slide {currentPage} / {totalPages}</span>
+										<span aria-live="polite" className="whitespace-nowrap text-sm font-mono">Slide {currentPage} / {totalPages}</span>
 										<Button type="button" variant="outline" size="sm" disabled={currentPage >= totalPages} onClick={() => goRelative(1)} className="rounded-xl">
 											Next slide <ArrowRight className="h-4 w-4" />
 										</Button>
 									</div>
-									<div className="flex items-center gap-2">
-										<span className="hidden text-xs opacity-80 sm:inline">Arrow keys / Space / click slide to advance</span>
+									<div className="flex flex-wrap items-center gap-2">
+										<span className="hidden text-xs text-(--color-text-secondary) sm:inline">Arrow keys, Space, Page Down or click for next slide</span>
 										<Button type="button" variant="outline" size="sm" onClick={() => setShowControls((v) => !v)} className="rounded-xl">
 											{showControls ? "Hide controls" : "Show controls"}
 										</Button>
@@ -500,6 +553,7 @@ export function PdfReaderWorkspace({ mode }: PdfWorkspaceToolProps) {
 											<SelectValue />
 										</SelectTrigger>
 										<SelectContent>
+											{isPresentation && <SelectItem value="0">Fit</SelectItem>}
 											{PDF_ZOOMS.map((value) => (
 												<SelectItem key={value} value={String(value)}>
 													{value}%
@@ -587,15 +641,22 @@ export function PdfReaderWorkspace({ mode }: PdfWorkspaceToolProps) {
 										if (["ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown", " "].includes(event.key)) {
 											event.preventDefault();
 											goRelative(["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 1);
+										} else if (isPresentation && ["PageDown", "PageUp", "Home", "End"].includes(event.key)) {
+											// Presenter remotes send Page Up and Page Down.
+											event.preventDefault();
+											if (event.key === "Home") setPageNumber(1);
+											else if (event.key === "End") setPageNumber(totalPages);
+											else goRelative(event.key === "PageUp" ? -1 : 1);
 										}
 									}}
-									className={`flex justify-center items-start overflow-auto p-4 sm:p-6 outline-none focus-visible:ring-2 focus-visible:ring-(--color-accent) ${isPresentation ? "max-h-[85vh] cursor-pointer bg-black/90" : "max-h-[75vh]"}`}
+									className={`flex overflow-auto outline-none focus-visible:ring-2 focus-visible:ring-(--color-accent) ${isPresentation ? `cursor-pointer bg-black ${stageSize.full ? "h-screen w-screen items-center" : "max-h-[85vh] items-start"} ${zoom === 0 || stageSize.full ? "justify-center" : "justify-start"}` : "justify-center items-start p-4 sm:p-6 max-h-[75vh]"}`}
 								>
 									<PdfPageCanvas
 										doc={doc}
 										pageNumber={currentPage}
-										scale={zoom / 100}
+										scale={(zoom || 100) / 100}
 										rotation={rotation}
+										fit={isPresentation && (zoom === 0 || stageSize.full) && stageSize.width > 0 ? stageSize : undefined}
 									/>
 								</div>
 							</ToolPreviewFrame>

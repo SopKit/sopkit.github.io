@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/AppLink";
 import { getToolByRoute } from "@/lib/tools";
 import type { CuratedContentPage as CuratedContentPageType } from "@/constants/content-pages";
 

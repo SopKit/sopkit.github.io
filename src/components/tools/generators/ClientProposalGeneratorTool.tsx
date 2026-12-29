@@ -1,96 +1,105 @@
 "use client";
 
-import React, { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { toast } from "sonner";
-import { Copy, Sparkles, Check } from "lucide-react";
+import { useState } from "react";
+import { Handshake } from "lucide-react";
+import { ToolShell, ToolGrid, ToolGridMain, ToolGridSide, ToolPanel, ToolSectionTitle } from "@/components/tools/shared/design-system";
+import { buildProposal, proposalWarnings, type ProposalInput } from "@/lib/writers/proposal";
+import { AreaRow, DraftPanel, ExampleButtons, TextRow, useToday } from "./writer-kit";
+
+const EMPTY: Omit<ProposalInput, "dateStyle"> = {
+	business: "",
+	contact: "",
+	client: "",
+	project: "",
+	problem: "",
+	items: "",
+	currency: "$",
+	taxName: "",
+	taxRate: "",
+	deposit: "50",
+	start: "",
+	weeks: "",
+	revisions: "2",
+	excluded: "",
+	validDays: "14",
+	date: "",
+};
+
+const EXAMPLE: Partial<ProposalInput> = {
+	business: "Lena Park Design",
+	contact: "lena@example.com",
+	client: "Corner Bakery",
+	project: "Online ordering for Corner Bakery",
+	problem: "Cake orders come in by phone and on paper, and about one a week goes missing.\nYou want customers to order and pay online, and the kitchen to see tomorrow's list by 6 pm.",
+	items: "Page design for 5 screens | 1200\nOrdering form with card payment | 2400\nDaily order list for the kitchen | 600\nOne hour of staff training | 150",
+	taxName: "Sales tax",
+	taxRate: "8",
+	deposit: "40",
+	weeks: "4",
+	excluded: "Product photography\nPayment company fees\nHosting after the first month",
+};
 
 export default function ClientProposalGeneratorTool() {
-  const [topic, setTopic] = useState("");
-  const [results, setResults] = useState<string[]>([]);
-  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+	const { today, dateStyle } = useToday();
+	const [form, setForm] = useState(EMPTY);
+	const set = (key: keyof typeof EMPTY) => (value: string) => setForm((c) => ({ ...c, [key]: value }));
+	const input: ProposalInput = { ...form, date: form.date || today, dateStyle };
+	const warnings = proposalWarnings(input);
 
-  const generate = () => {
-    try {
-      const getResults = () => {
-        
-      const kw = topic.trim() || "Website Redesign";
-      return [
-        "# PROJECT PROPOSAL: " + kw.toUpperCase() + "\n\n## 1. Scope of Work\nWe will provide comprehensive design, coding, and launch services for " + kw + ".\n\n## 2. Deliverables\n• Responsive layout\n• Analytics setup\n• 3 Months support\n\n## 3. Pricing\nFlat rate based on agreed milestones.\n\n## 4. Next Steps\nSign below and return to begin execution."
-      ];
-    
-      };
-      setResults(getResults());
-      toast.success("Content generated!");
-    } catch {
-      toast.error("Generation error");
-    }
-  };
-
-  const copyResult = (text: string, index: number) => {
-    navigator.clipboard.writeText(text.replace(/\\n/g, "\n"));
-    setCopiedIndex(index);
-    toast.success("Copied!");
-    setTimeout(() => setCopiedIndex(null), 2000);
-  };
-
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <Card className="border-border/60 shadow-sm bg-card/40 backdrop-blur">
-        <CardHeader>
-          <CardTitle className="text-lg flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-primary" />
-            Client Proposal Generator Settings
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="topic">Specify Topic or Brand details</Label>
-            <Input
-              id="topic"
-              value={topic}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTopic(e.target.value)}
-              placeholder="Project name / client name"
-            />
-          </div>
-          <Button onClick={generate} className="w-full gap-2">
-            Generate Ideas
-          </Button>
-        </CardContent>
-      </Card>
-
-      <Card className="border-border/60 shadow-sm bg-card/40 backdrop-blur">
-        <CardHeader>
-          <CardTitle className="text-lg">Generated Options</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {results.length > 0 ? (
-            results.map((res, index) => (
-              <div key={index} className="p-4 rounded-lg bg-muted/40 border flex justify-between items-start group">
-                <div className="whitespace-pre-line text-sm leading-relaxed font-sans">
-                  {res.replace(/\\n/g, "\n")}
-                </div>
-                <Button aria-label="Copy proposal"
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => copyResult(res, index)}
-                  className="h-8 w-8 p-0 opacity-60 group-hover:opacity-100 transition-opacity ml-2"
-                >
-                  {copiedIndex === index ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
-                </Button>
-              </div>
-            ))
-          ) : (
-            <div className="text-center text-muted-foreground py-12">
-              <Sparkles className="h-12 w-12 mx-auto mb-4 opacity-20" />
-              <p>Your generated content concepts will show up here.</p>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-    </div>
-  );
+	return (
+		<ToolShell>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle icon={<Handshake className="h-4 w-4" aria-hidden="true" />} title="The job" />
+						<ExampleButtons onExample={() => setForm((c) => ({ ...c, ...EXAMPLE }))} onClear={() => setForm(EMPTY)} />
+						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+							<TextRow label="Client" value={form.client} onChange={set("client")} />
+							<TextRow label="Project name" value={form.project} onChange={set("project")} />
+							<TextRow label="Your name or business" value={form.business} onChange={set("business")} />
+							<TextRow label="Your email or phone" value={form.contact} onChange={set("contact")} />
+						</div>
+						<AreaRow label="What the client told you" value={form.problem} onChange={set("problem")} hint="Their problem, then what they want to be different. Use their words." />
+					</ToolPanel>
+					<ToolPanel>
+						<ToolSectionTitle title="Work and price" />
+						<AreaRow label="Deliverables, one per line, with the price after |" value={form.items} onChange={set("items")} placeholder={"Homepage design | 800\nContact form | 150"} />
+						{warnings.length > 0 ? (
+							<ul role="alert" className="space-y-1 text-sm text-(--color-text-error)">
+								{warnings.map((warning) => (
+									<li key={warning}>{warning}</li>
+								))}
+							</ul>
+						) : null}
+						<div className="grid grid-cols-2 gap-4">
+							<TextRow label="Currency" value={form.currency} onChange={set("currency")} />
+							<TextRow label="Deposit (%)" value={form.deposit} onChange={set("deposit")} inputMode="decimal" />
+							<TextRow label="Tax name (optional)" value={form.taxName} onChange={set("taxName")} placeholder="VAT, GST" />
+							<TextRow label="Tax rate (%)" value={form.taxRate} onChange={set("taxRate")} inputMode="decimal" />
+						</div>
+					</ToolPanel>
+					<ToolPanel>
+						<ToolSectionTitle title="Time and limits" />
+						<div className="grid grid-cols-2 gap-4">
+							<TextRow label="Start date" type="date" value={form.start} onChange={set("start")} />
+							<TextRow label="Weeks of work" value={form.weeks} onChange={set("weeks")} inputMode="decimal" />
+							<TextRow label="Rounds of changes" value={form.revisions} onChange={set("revisions")} inputMode="numeric" />
+							<TextRow label="Offer open for (days)" value={form.validDays} onChange={set("validDays")} inputMode="numeric" />
+						</div>
+						<AreaRow label="Not included, one per line" value={form.excluded} onChange={set("excluded")} />
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<DraftPanel
+						title="Your proposal"
+						draft={buildProposal(input)}
+						filename="proposal.txt"
+						printable
+						tall
+						note="A signed proposal can be binding. For large jobs, add a contract that covers ownership of the work, cancellation and liability."
+					/>
+				</ToolGridSide>
+			</ToolGrid>
+		</ToolShell>
+	);
 }

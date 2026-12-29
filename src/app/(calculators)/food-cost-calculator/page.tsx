@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import FoodCostCalculatorTool from "@/components/tools/calculators/FoodCostCalculatorTool";
 import { getToolByRoute } from "@/lib/tools";
 import { generateToolMetadata } from "@/lib/seo";
 
@@ -21,7 +21,7 @@ export default async function ToolPage() {
 	return (
 		<>
 			<ToolLayout breadcrumbs={[]} tool={tool} showHireMe={true}>
-				<IntentToolDispatcher toolId={tool.id} />
+				<FoodCostCalculatorTool />
 			</ToolLayout>
 		</>
 	);

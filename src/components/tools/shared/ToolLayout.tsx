@@ -11,6 +11,7 @@ import { ToolExample } from "./ToolExample";
 import { getRelatedTools, type Tool } from "@/lib/tools";
 import AdPlacement from "@/components/ads/AdPlacement";
 import { getSeoOpportunityByRoute } from "@/data/seo-opportunities";
+import { PER_TOOL_CONTENT } from "@/data/curated/per-tool";
 import { ToolToolbar } from "./ToolToolbar";
 import { EmbedWidgetGiver } from "./EmbedWidgetGiver";
 import { ProcessingBadge } from "@/components/shared/ProcessingBadge";
@@ -132,7 +133,9 @@ export default function ToolLayout({
 	archetype: explicitArchetype,
 	showHireMe = false,
 }: ToolLayoutProps) {
-	const opportunity = getSeoOpportunityByRoute(tool.route);
+	// A tool with its own hand-written text shows that text; the older long-tail
+	// "opportunity" copy for the same route would contradict it.
+	const opportunity = PER_TOOL_CONTENT[tool.id] ? undefined : getSeoOpportunityByRoute(tool.route);
 	const routeKey = tool.route.endsWith("/") ? tool.route.slice(0, -1) : tool.route;
 
 	// Prose (article, features, steps, FAQs) is rendered only for pages whose

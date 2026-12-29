@@ -1,23 +1,15 @@
+import { lazy } from 'react';
 import { compareNumber, LosslessNumber, stringify } from 'lossless-json';
 import { area, files, output, pick } from './common.js';
 import { parseLocalXml } from './local-xml.js';
 import { geojson } from './structured-data.js';
 
-const gpxExample = `<gpx version="1.1" creator="SopKit" xmlns="http://www.topografix.com/GPX/1/1">
-  <wpt lat="47.6062" lon="-122.3321"><name>Seattle</name></wpt>
-</gpx>`;
 const kmlExample = `<kml xmlns="http://www.opengis.net/kml/2.2">
   <Placemark><name>Paris</name><Point><coordinates>2.3522,48.8566,35</coordinates></Point></Placemark>
 </kml>`;
 const wktExample = 'SRID=4326;POINT (2.3522 48.8566)\nLINESTRING (2 48, 3 49)';
-const geojsonExample = `{
-  "type": "Feature",
-  "properties": {"name": "Paris"},
-  "geometry": {"type": "Point", "coordinates": [2.3522, 48.8566, 35]}
-}`;
 
 const decimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
-const gpxNamespaces = [null, 'http://www.topografix.com/GPX/1/0', 'http://www.topografix.com/GPX/1/1'];
 const kmlNamespaces = [null, 'http://www.opengis.net/kml/2.2', 'http://earth.google.com/kml/2.0', 'http://earth.google.com/kml/2.1', 'http://earth.google.com/kml/2.2'];
 const gxNamespace = 'http://www.google.com/kml/ext/2.2';
 const collection = features => ({ type: 'FeatureCollection', features });
@@ -70,57 +62,6 @@ function checkGeographic([longitude, latitude]) {
 
 function namedChildren(node, name) {
   return [...node.children].filter(child => child.localName === name && child.namespaceURI === node.namespaceURI);
-}
-
-const childText = (node, name) => namedChildren(node, name)[0]?.textContent.trim();
-
-function gpxProperties(node) {
-  const keys = ['name', 'desc', 'cmt', 'src', 'sym', 'type', 'time', 'number', 'fix', 'sat', 'hdop', 'vdop', 'pdop'];
-  const properties = Object.fromEntries(keys.map(key => [key, childText(node, key)]).filter(([, value]) => value));
-  const links = namedChildren(node, 'link').map(link => ({
-    href: link.getAttribute('href'), text: childText(link, 'text'), type: childText(link, 'type'),
-  }));
-  const legacyUrl = childText(node, 'url');
-  if (legacyUrl) links.push({ href: legacyUrl, text: childText(node, 'urlname') });
-  if (links.length) properties.links = links;
-  return properties;
-}
-
-function gpxPosition(node) {
-  const position = ['lon', 'lat'].map(name => coordinate(node.getAttribute(name)?.trim() ?? ''));
-  checkGeographic(position);
-  const elevation = childText(node, 'ele');
-  if (elevation !== undefined) position.push(coordinate(elevation));
-  return position;
-}
-
-function gpxLine(node, segments, pointName) {
-  const points = segments.map(segment => namedChildren(segment, pointName)).filter(points => points.length);
-  if (!points.length) return null;
-  const positions = points.map(segment => segment.map(gpxPosition));
-  const segmentGeometry = coords => coords.length === 1
-    ? { type: 'Point', coordinates: coords[0] } : { type: 'LineString', coordinates: coords };
-  const geometry = positions.length === 1 ? segmentGeometry(positions[0])
-    : positions.every(segment => segment.length >= 2)
-      ? { type: 'MultiLineString', coordinates: positions } : geometries(positions.map(segmentGeometry));
-  const properties = gpxProperties(node);
-  const times = points.map(segment => segment.map(point => childText(point, 'time') || null));
-  if (times.some(segment => segment.some(Boolean))) {
-    properties.coordinateProperties = { times: times.length === 1 ? times[0] : times };
-  }
-  return feature(geometry, properties);
-}
-
-function gpxToGeojson(source) {
-  const { documentElement: root } = readXml(source, 'gpx', gpxNamespaces);
-  const converted = [];
-  for (const node of root.children) {
-    if (node.namespaceURI !== root.namespaceURI) continue;
-    if (node.localName === 'wpt') converted.push(feature({ type: 'Point', coordinates: gpxPosition(node) }, gpxProperties(node)));
-    if (node.localName === 'rte') converted.push(gpxLine(node, [node], 'rtept'));
-    if (node.localName === 'trk') converted.push(gpxLine(node, namedChildren(node, 'trkseg'), 'trkpt'));
-  }
-  return saveGeojson(collection(converted.filter(Boolean)));
 }
 
 function renameKmlElement(element, name) {
@@ -319,51 +260,11 @@ async function wktToGeojson(source, { format }) {
   return resultFile;
 }
 
-function serializeWkt(value, serialize) {
-  if (value.type !== 'GeometryCollection') return serialize(geometryOnly(value));
-  if (!value.geometries.length) return 'GEOMETRYCOLLECTION EMPTY';
-  const members = value.geometries.map(geometry => serializeWkt(geometry, serialize));
-  return 'GEOMETRYCOLLECTION (' + members.join(', ') + ')';
-}
-
-async function wktCsv(rows, encode) {
-  const { default: Papa } = await import('papaparse');
-  const columns = [...new Set(rows.flatMap(row => Object.keys(row.properties ?? {})))];
-  let geometryColumn = 'wkt';
-  while (columns.includes(geometryColumn)) geometryColumn = '_' + geometryColumn;
-  const header = [geometryColumn, ...columns];
-  const records = rows.map(row => [row.geometry ? encode(row.geometry) : '', ...columns.map(column => {
-    const value = row.properties && Object.hasOwn(row.properties, column) ? row.properties[column] : null;
-    if (value == null) return '';
-    if (value instanceof LosslessNumber) return value.toString();
-    return typeof value === 'object' ? stringify(value) : value;
-  })]);
-  return output('geometries.csv', Papa.unparse([header, ...records]), 'text/csv');
-}
-
-async function geojsonToWkt(source, { format }) {
-  const [value, { geojsonToWKT }] = await Promise.all([geojson(source), import('@terraformer/wkt')]);
-  if (value.crs != null) throw new Error('Use RFC 7946 GeoJSON in EPSG:4326 without a legacy CRS member.');
-  const rows = value.type === 'FeatureCollection' ? value.features : [value.type === 'Feature' ? value : feature(value)];
-  const shapes = rows.flatMap(row => row.geometry ? [row.geometry] : []);
-  shapes.forEach(geometry => {
-    checkDimensions(geometryOnly(geometry));
-    checkExactRings(geometry);
-  });
-  const encode = geometry => serializeWkt(geometry, geojsonToWKT);
-  if (format === 'CSV with properties') return wktCsv(rows, encode);
-  if (format === 'GeometryCollection') return output('geometries.wkt', encode(geometries(shapes)));
-  if (!shapes.length) throw new Error('There are no feature geometries to export.');
-  return output('geometries.wkt', shapes.map(encode).join('\n'));
-}
-
 export const geoConverters = {
-  'gpx-to-geojson': converter('GPX', '.gpx,.xml,application/gpx+xml', gpxExample, gpxToGeojson),
+  'gpx-to-geojson': { Component: lazy(() => import('@/components/tools/workspaces/geo/GpxToGeojson')) },
   'kml-to-geojson': converter('KML', '.kml,.xml,application/vnd.google-earth.kml+xml', kmlExample, kmlToGeojson),
   'wkt-to-geojson': converter('WKT', '.wkt,.txt,text/plain', wktExample, wktToGeojson, [
     pick('format', 'Output shape', ['FeatureCollection', 'GeometryCollection', 'Geometry']),
   ], 'Or paste WKT in EPSG:4326 (longitude then latitude)'),
-  'geojson-to-wkt': converter('GeoJSON', '.geojson,.json,application/geo+json', geojsonExample, geojsonToWkt, [
-    pick('format', 'Output format (CSV keeps feature properties)', ['WKT per line', 'GeometryCollection', 'CSV with properties']),
-  ]),
+  'geojson-to-wkt': { Component: lazy(() => import('@/components/tools/workspaces/geo/GeojsonToWkt')) },
 };

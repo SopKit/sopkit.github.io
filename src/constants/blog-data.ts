@@ -29,7 +29,7 @@ export const blogs: BlogArticle[] = [
 		dateModified: "2026-11-12",
 		readTimeMinutes: 12,
 		featuredToolRoutes: ["/ai-image-generator"],
-		intro: "AI image generation has evolved from a novelty to a everyday design aid for bloggers, marketers, and indie teams. In practice, getting usable images from text prompts requires clear visual direction rather than random buzzwords. This guide breaks down how to write reliable prompts, adjust aspect ratios, and stay transparent about privacy when using cloud-backed image APIs.",
+		intro: "AI image generation has evolved from a novelty to an everyday design aid for bloggers, marketers, and indie teams. In practice, getting usable images from text prompts requires clear visual direction rather than random buzzwords. This guide breaks down how to write reliable prompts, adjust aspect ratios, and stay transparent about privacy when using cloud-backed image APIs.",
 		sections: [
 			{
 				heading: "Structuring Prompts That Produce Consistent Results",
@@ -64,21 +64,21 @@ export const blogs: BlogArticle[] = [
 	},
 	{
 		slug: "2026-seo-audit-checklist-dominate-search",
-		title: "SEO Audit Checklist: How to Dominate Search Results",
-		description: "A comprehensive SEO audit checklist. Learn how to find and fix technical issues, optimize content, and outrank your competitors for free.",
+		title: "SEO Audit Checklist: Crawling, Sitemaps and Content",
+		description: "A short SEO audit checklist: what belongs in a sitemap, how to test robots.txt, canonicals and meta tags, and how to spot pages that say too little.",
 		date: "2026-06-04",
-		dateModified: "2026-11-12",
+		dateModified: "2026-12-30",
 		readTimeMinutes: 18,
-		featuredToolRoutes: ["/seotoolkit"],
+		featuredToolRoutes: ["/meta-tag-checker"],
 		intro: "Technical SEO performance depends on clean crawlability, accurate structured metadata, fast interactive rendering, and genuinely helpful content on every indexed URL. Rather than stuffing keywords or duplicating landing templates, modern search engines reward sites whose pages answer concrete user questions cleanly. This practical checklist helps you spot structural errors before requesting a search or ad review.",
 		sections: [
 			{
-				heading: "Crawlability, Sitemaps & Index Hygenics",
+				heading: "Crawlability, Sitemaps & Index Hygiene",
 				paragraphs: [
-					"Every URL listed in XML sitemaps must return HTTP 200 directly with a self-referencing canonical URL and an indexable robots directive. Listing redirected URLs (301/308), soft-404s, or noindex utility pages creates contradictory crawl signals that waste crawl budget and lower domain quality scores.",
-					"Inspect your robots.txt rules, canonical trailing slashes, and HTTP response headers with the SopKit SEO Toolkit and Robots.txt Tester before submitting updated sitemaps to Search Console."
+					"Every URL in an XML sitemap should return HTTP 200 directly, name itself as canonical and be open to indexing. Redirected URLs, soft 404s and noindex pages send search engines contradictory signals, and crawling them takes time that your real pages could have had.",
+					"Test your rules with the robots.txt Tester, then read a page's title, description, canonical, robots and social tags with the Meta Tag Checker. It does not show response headers, so look for a noindex sent as X-Robots-Tag in your browser's Network panel. Do this before you submit an updated sitemap in Search Console."
 				],
-				toolRoutes: ["/seotoolkit", "/robots-txt-tester"]
+				toolRoutes: ["/meta-tag-checker", "/robots-txt-tester"]
 			},
 			{
 				heading: "Eliminating Thin Content & Aligning Search Intent",
@@ -109,7 +109,7 @@ export const blogs: BlogArticle[] = [
 		title: "Maximizing PDF Productivity: Top Workflows for Professionals",
 		description: "Unlock the full potential of your PDF documents with these professional workflows. Learn how to merge, split, and convert PDFs without expensive software.",
 		date: "2026-06-04",
-		dateModified: "2026-07-03",
+		dateModified: "2026-12-30",
 		readTimeMinutes: 11,
 		featuredToolRoutes: ["/pdf-editor"],
 		intro: "PDF remains the standard format for contracts, receipts, research papers, and application forms—yet everyday tasks like combining scans, extracting pages, redacting private numbers, or unlocking your own protected copy often push people toward desktop subscriptions or risky file uploads. Modern WebAssembly PDF engines run those operations locally inside browser memory.",
@@ -117,10 +117,10 @@ export const blogs: BlogArticle[] = [
 			{
 				heading: "Organizing, Merging & Extracting Pages Without Uploads",
 				paragraphs: [
-					"When assembling receipts, bank statements, or multi-chapter reports, combine files in order with the PDF Merger or drag-and-drop thumbnails inside the PDF Organizer to delete blank pages, rotate landscape scans upright, and split specific page ranges cleanly.",
+					"When assembling receipts, bank statements, or multi-chapter reports, combine files in order with the PDF Merger. In Organize PDF Pages you can drag thumbnails into a new order, turn landscape scans upright and delete blank pages. To save a page range as its own file, use the PDF Splitter.",
 					"Because operations run on client-side pdf-lib and pdf.js workers, confidential HR records, medical invoices, and tax slips stay on your hardware."
 				],
-				toolRoutes: ["/pdf-merger", "/pdf-organizer"]
+				toolRoutes: ["/pdf-merger", "/pdf-organizer", "/pdf-splitter"]
 			},
 			{
 				heading: "Password Protection, Redaction & Format Conversion",
@@ -148,52 +148,73 @@ export const blogs: BlogArticle[] = [
 	},
 	{
 		slug: "how-to-use-ai-voice-generators-professional-voiceovers",
-		title: "How to Use AI Voice Generators for Professional Voiceovers",
-		description: "Create studio-quality voiceovers with AI voice generators. Learn tips for natural-sounding speech, accent selection, and creative applications.",
+		title: "How to Make a Voiceover With Text to Speech",
+		description: "Write a script that sounds natural when a computer reads it, choose between a local voice model and your system voices, and trim the finished clip.",
 		date: "2026-06-04",
-		dateModified: "2026-11-12",
-		readTimeMinutes: 9,
-		featuredToolRoutes: ["/ai-voice-generator"],
-		intro: "Text-to-speech synthesis makes quick narration prototypes, accessibility previews, and tutorial voiceovers faster to test before recording a human studio take. Writing script copy specifically for spoken cadence—controlling punctuation, acronyms, and breathing pauses—makes a much bigger difference than tweaking voice models blindly.",
+		dateModified: "2026-12-30",
+		readTimeMinutes: 3,
+		featuredToolRoutes: ["/text-to-speech", "/remove-silence", "/audio-to-mp3"],
+		intro: "A synthetic voice is good enough for a tutorial draft, a scratch track or an audio version of an article. How it sounds depends more on the script than on the voice: short sentences, written-out numbers and commas where a person would breathe. This guide covers the script, the choice of voice and the finishing steps.",
 		sections: [
 			{
-				heading: "Preparing Scripts for Natural Spoken Cadence",
+				heading: "Write for the ear",
 				paragraphs: [
-					"Written prose packs long clauses that sound breathless when read aloud. Break paragraphs into short 12–18 word sentences, spell out ambiguous abbreviations phonetically when first read, and use commas or em-dashes intentionally where a narrator would pause for emphasis.",
-					"Test short 2–3 sentence paragraphs in the AI Voice Generator or local browser Web Speech API Text to Speech reader first to hear pacing errors before generating longer clips."
+					"Keep one idea in a sentence, and stay under about 20 words. A clause in brackets works on a page and gets lost in a recording.",
+					"Write numbers and symbols the way they should be spoken: \"three point five percent\", \"twenty twenty-six\", \"and\" for &. Voices guess at abbreviations, so write \"for example\" instead of \"e.g.\".",
+					"If a name comes out wrong, spell it by sound, for example \"Sop Kit\" for SopKit. For initials that should be read letter by letter, put a space between them: \"P D F\".",
+					"Punctuation sets the rhythm. A comma gives a short pause and a full stop a longer one. A new paragraph is the place for a change of subject.",
 				],
-				toolRoutes: ["/ai-voice-generator", "/text-to-speech"]
 			},
 			{
-				heading: "Comparing External Neural Voices vs Local Browser Speech",
+				heading: "Choose the voice",
 				paragraphs: [
-					"Cloud neural voice APIs (such as the external Pollinations endpoint behind AI Voice Generator) synthesize smoother prosody across remote servers—so never paste private client notes or confidential material there.",
-					"When privacy and zero network transmission matter more than studio warmth, SopKit's client-side Text to Speech and Audio Trimmer / Audio Converter tools operate strictly inside local browser APIs and Web Audio buffers."
+					"Our Text to Speech page has three tabs. Local model runs Kokoro, a voice model with American and British English voices. It downloads once, then works on your device, and you can save the result as a WAV file.",
+					"System voice uses the voices your phone or computer already has, which may include Hindi and other languages. It starts at once, but a browser cannot save that sound as a file.",
+					"OpenAI API uses your own key and sends the script to OpenAI, which may charge for it. For anything confidential, stay with the first two.",
+					"Try the same three sentences with several voices before you decide. A voice that is pleasant for ten seconds can tire a listener after ten minutes.",
 				],
-				toolRoutes: ["/audio-trimmer", "/audio-converter"]
-			}
+				toolRoutes: ["/text-to-speech"],
+			},
+			{
+				heading: "Make the recording",
+				paragraphs: [
+					"Paste two or three sentences first and listen for names, numbers and pauses. Correct the script, not the audio. When the sample is right, do the whole text, up to 4,096 characters at a time.",
+					"Speaking pace is worth a small change. Instructions are easier to follow a little slower than normal, around 0.9.",
+					"Make long scripts in parts, one per section. If a sentence is wrong later, you replace one part and not the whole recording.",
+				],
+				toolRoutes: ["/text-to-speech"],
+			},
+			{
+				heading: "Finish the clip",
+				paragraphs: [
+					"Join the parts with the Audio Joiner, shorten long pauses with Remove Silence from Audio, or cut a section with the Audio Trimmer. All three work on your device and save WAV.",
+					"WAV is large. For a website, a message or a video editor that wants something smaller, MP4 to MP3 Converter also accepts WAV files.",
+					"Never use a synthetic voice to make a real person appear to say something they did not say. YouTube requires creators to disclose that kind of content, and in most other places it is a bad idea with or without a label.",
+				],
+				toolRoutes: ["/audio-joiner", "/remove-silence", "/audio-trimmer", "/audio-to-mp3"],
+			},
 		],
 		faqs: [
 			{
-				question: "Does the AI Voice Generator process text offline?",
-				answer: "No. AI Voice Generator requests synthesized audio from a third-party remote text-to-speech service, whereas SopKit's browser Text to Speech tool uses your operating system's built-in speech voices locally."
+				question: "Does the voice work without an internet connection?",
+				answer: "The system voices usually do. The Kokoro model needs a connection for its first download, and the speech itself is then made on your device.",
 			},
 			{
-				question: "How can I fix odd pronunciations on brand names or acronyms?",
-				answer: "Try hyphenating syllables phonetically (for example 'Sop-Kit') or spacing out acronyms with periods during script generation."
+				question: "Can I make a Hindi voiceover?",
+				answer: "Only with a system voice that speaks Hindi, and without a file to download. The local Kokoro voices on the page are English.",
 			},
 			{
-				question: "Can I trim silences or convert voiceover clips after downloading?",
-				answer: "Yes. Load exported clips into Audio Trimmer, Silence Remover, or Audio to MP3 Converter locally to tighten gaps and export lightweight MP3 or WAV files."
-			}
-		]
+				question: "Why does the voice stress the wrong word?",
+				answer: "It reads each sentence without knowing what matters to you. Move the important word to the end of the sentence, or split the sentence in two.",
+			},
+		],
 	},
 	{
 		slug: "standardizing-engineering-workflows-precision-unit-converters",
 		title: "Engineering Unit Converters Guide",
 		description: "Ensure accuracy in your engineering and scientific projects with precision unit conversion. A guide on standardizing units across global teams in 2026.",
 		date: "2026-06-04",
-		dateModified: "2026-10-26",
+		dateModified: "2026-12-30",
 		readTimeMinutes: 16,
 		featuredToolRoutes: ["/length-converter"],
 		intro: "Quiet rounding mistakes and US-vs-SI factor mismatches (such as international inches vs survey feet, pounds-mass vs pounds-force, or statutory vs nautical miles) remain one of the easiest bugs to introduce in CAD specs, physics homework, and logistics tables. Understanding exact base conversion definitions avoids costly downstream rework.",
@@ -210,7 +231,7 @@ export const blogs: BlogArticle[] = [
 				heading: "Avoiding Ambiguous Labels in Engineering Documentation",
 				paragraphs: [
 					"Specify whether ounces refer to mass (avoirdupois oz) or fluid volume (US vs UK fl oz), distinguish metric tonnes (1,000 kg) from US short tons (907.185 kg), and separate gauge pressure from absolute pressure in fluid specs.",
-					"For tabular spreadsheets with mixed units, standardize columns cleanly using CSV Studio before exporting normalized reports."
+					"If a spreadsheet mixes units, convert the values first and put the unit in the column name, for example length_mm. CSV Studio does not convert units, but its Profile view helps you find columns where text such as \"12 in\" sits among the numbers."
 				],
 				toolRoutes: ["/csv-studio"]
 			}
@@ -218,7 +239,7 @@ export const blogs: BlogArticle[] = [
 		faqs: [
 			{
 				question: "How accurate are client-side engineering unit conversions?",
-				answer: "All unit factors use IEEE-754 double-precision floating-point constants anchored directly to NIST and SI definitions, accurate to 12+ significant digits for physical engineering scales."
+				answer: "The converter keeps the defined factors as exact fractions and rounds only what it shows. By default you see about 7 significant digits, a rounded result carries the ≈ sign, and the Rounding menu goes up to 15 digits. The survey foot is not among the units."
 			},
 			{
 				question: "Why should intermediate calculations stay unrounded?",
@@ -233,25 +254,25 @@ export const blogs: BlogArticle[] = [
 	{
 		slug: "youtube-channel-growth-tag-title-generators-rank-1",
 		title: "YouTube SEO: Tags & Title Generators",
-		description: "Boost YouTube views and rankings with better metadata. Learn how titles and tags work together so the algorithm shows your video to the right people.",
+		description: "How long a YouTube title should be, what to put in the first lines of a description, how to write chapters, and why tags matter less than most guides say.",
 		date: "2026-06-04",
-		dateModified: "2026-11-12",
+		dateModified: "2026-12-30",
 		readTimeMinutes: 13,
 		featuredToolRoutes: ["/youtube-title-generator"],
 		intro: "Clear titles, accurate descriptions, and readable timestamps help viewers decide whether your tutorial or walkthrough answers their question within seconds. Rather than chasing tag tricks, consistent packaging aligns your title promise with what the opening 30 seconds deliver.",
 		sections: [
 			{
-				heading: "Writing Clear, Unclipped Video Titles Under 60 Characters",
+				heading: "Titles that still make sense when they are cut",
 				paragraphs: [
-					"YouTube truncates long headlines on mobile browse feeds around 55–65 characters. Put the concrete outcome or subject upfront so viewers immediately grasp the topic before deciding to tap.",
-					"Test headline variations and check mobile character cutoff live using the YouTube Title Generator and Title Length Checker."
+					"YouTube accepts up to 100 characters, but a phone or a sidebar shows only part of a long title, and where it is cut depends on the screen. Put the subject or the result first, so that the part which is always visible makes sense.",
+					"The YouTube Title Length Checker counts your characters and warns above 60. It does not show the exact cut on a phone. The YouTube Title Generator fills your topic into six fixed patterns, which can help when you are stuck."
 				],
 				toolRoutes: ["/youtube-title-generator", "/youtube-title-length-checker"]
 			},
 			{
 				heading: "Structuring Descriptions, Timestamps & Chapter Markers",
 				paragraphs: [
-					"Place a concise summary in the first two lines above the fold—what readers will see on search snippets—followed by clean chapter timestamps (`0:00 Intro`, `1:45 Setup`) and links to any referenced documentation.",
+					"Put a short summary in the first two lines, because the rest of the description is folded away. Chapters come from a list of times in the description: start the first line with 0:00, give at least three times in ascending order, and make each chapter 10 seconds or longer.",
 					"Use YouTube Timestamp Link Generator to share exact troubleshooting moments directly without forcing recipients to scrub long recordings."
 				],
 				toolRoutes: ["/youtube-timestamp-link-generator"]
@@ -260,327 +281,397 @@ export const blogs: BlogArticle[] = [
 		faqs: [
 			{
 				question: "Do keyword tags in YouTube Studio drive major search rankings anymore?",
-				answer: "YouTube confirms video tags carry minimal discovery weight compared to the spoken transcript, title clarity, thumbnail contrast, and viewer watch satisfaction. Tags mainly help disambiguate common misspellings."
+				answer: "No. YouTube says tags play a minimal role in helping viewers find your video, and that they are useful mainly when the topic is often misspelled. Title, thumbnail and description matter more."
 			},
 			{
 				question: "What character budget avoids truncation on phones?",
-				answer: "Keeping essential title information inside the first 50–60 characters prevents key nouns from being replaced with ellipses on narrow mobile screens."
+				answer: "No single number is right, because the cut depends on the screen. Keeping the main words in the first 50 to 60 characters is a safe habit."
 			},
 			{
 				question: "Why do timestamps improve search engagement?",
-				answer: "Accurate `MM:SS` chapters surface key-moment links directly in Google search snippets and let returning viewers jump straight to the exact section they need."
+				answer: "Viewers can jump to the part they need, and Google can show chapters of a video as key moments in its results."
 			}
 		]
 	},
-{
-  "slug": "ssc-mts-photo-size-requirements",
-  "title": "SSC MTS Photo & Signature Size Requirements",
-  "description": "Official guide to SSC MTS online form photo size, signature dimensions, file size in KB, and how to resize them.",
-  "date": "2026-07-12",
-  "dateModified": "2026-11-12",
-  "readTimeMinutes": 5,
-  "featuredToolRoutes": [
-    "/ssc-photo-resizer"
-  ],
-  "intro": "Submitting the correct photo and signature dimensions is essential for SSC Multi-Tasking Staff (MTS) online applications because portal validators reject files that miss byte ranges, aspect ratios, or clarity rules automatically. This checklist covers the standard photograph framing, signature scan preparation, and common rejection fixes before you upload.",
-  "sections": [
-    {
-      "heading": "SSC MTS Photo Size Specifications",
-      "paragraphs": [
-        "Standard SSC MTS notices typically call for a recent colour JPEG photograph in a 3.5 cm × 4.5 cm portrait proportion weighing strictly between 20 KB and 50 KB against an uncluttered light wall or studio backdrop.",
-        "Ensure both shoulders sit square to the camera with your face centred and clearly visible from chin to crown without caps, sunglasses, glare on spectacles, or shadows across your ears.",
-        "Always check the live PDF notification for the current recruitment cycle before exporting, as portals occasionally update pixel-width guidance or live webcam capture rules."
-      ],
-      "toolRoutes": [
-        "/ssc-photo-resizer"
-      ]
-    },
-    {
-      "heading": "SSC MTS Signature Scan Preparation",
-      "paragraphs": [
-        "Sign in black or dark blue ink across unruled plain white paper in natural running handwriting—avoid all-caps block printing or smudged gel pens, which blur when scaled down.",
-        "Crop closely around the ink box so white margins do not shrink your signature relative to the 4.0 cm × 2.0 cm frame, and keep the resulting JPEG strictly between 10 KB and 20 KB."
-      ]
-    },
-    {
-      "heading": "How to Resize SSC MTS Photo and Signature Locally",
-      "paragraphs": [
-        "Open the browser-based SSC Photo & Signature Resizer on SopKit, select the photo or signature preset, adjust framing, and download the compressed JPEG without uploading personal ID scans to external servers."
-      ],
-      "toolRoutes": [
-        "/ssc-photo-resizer",
-        "/signature-resizer-under-20kb"
-      ]
-    }
-  ],
-  "faqs": [
-    {
-      "question": "What is the photo and signature KB limit for SSC MTS?",
-      "answer": "Recent SSC MTS notices require photographs between 20 KB and 50 KB (3.5 × 4.5 cm) and signatures between 10 KB and 20 KB (4.0 × 2.0 cm) in JPEG format."
-    },
-    {
-      "question": "Why does my signature fail validation even inside 10–20 KB?",
-      "answer": "Wide grey borders, uneven shadow across ruled paper, or vertical orientation mismatches cause automated portal rejections. Use flat daylight, white paper, and tight horizontal crop margins."
-    },
-    {
-      "question": "Can I upload a PNG or HEIC photo to the SSC MTS portal?",
-      "answer": "No. SSC upload forms accept only JPG/JPEG images; iPhone HEIC photos must be converted to JPEG at target dimensions first."
-    }
-  ]
-},
-{
-  "slug": "rrb-group-d-photo-size-guide",
-  "title": "RRB Group D Photo & Signature Guide",
-  "description": "Learn the official RRB Group D Railway Recruitment application form photo size, signature KB specifications, and how to format them.",
-  "date": "2026-07-12",
-  "dateModified": "2026-11-12",
-  "readTimeMinutes": 4,
-  "featuredToolRoutes": [
-    "/rrb-group-d-photo-resizer"
-  ],
-  "intro": "Preparing Indian Railway Recruitment Board (RRB Group D) forms requires uploading colour passport photos and ink signatures that satisfy strict portal aspect ratios and kilobyte ceilings. Oversized camera roll images, low-contrast scans, or non-JPEG extensions trigger instant validation errors. This practical breakdown covers framing, KB targets, and local resizing steps.",
-  "sections": [
-    {
-      "heading": "RRB Group D Photo Size Specifications",
-      "paragraphs": [
-        "Official RRB CEN notices specify a recent colour passport photograph measuring 3.5 cm × 4.5 cm against a plain light or white background, saved as a JPG/JPEG file within the required KB range (commonly 20 KB to 50 KB or up to notification ceiling).",
-        "Face forward with neutral expression, both ears visible, and roughly 70% facial coverage without heavy beauty filters, tinted spectacles, or harsh overhead shadows.",
-        "Always cross-verify exact pixel and KB thresholds inside the current Railway Recruitment Board PDF notice before final submission."
-      ],
-      "toolRoutes": [
-        "/rrb-group-d-photo-resizer"
-      ]
-    },
-    {
-      "heading": "RRB Group D Signature Scan Tips",
-      "paragraphs": [
-        "Draw a rectangular 4.0 cm × 2.0 cm crop box around your running-hand signature written in black or blue ink on clean white paper—never block uppercase letters.",
-        "Photograph directly overhead in bright diffused light so paper stays crisp white before compressing inside the 10 KB to 20 KB signature band locally via SopKit."
-      ],
-      "toolRoutes": [
-        "/signature-resizer-under-20kb"
-      ]
-    }
-  ],
-  "faqs": [
-    {
-      "question": "What are the file size limits for RRB Group D photo and signature?",
-      "answer": "Typically the portrait photo must weigh between 20 KB and 50 KB (3.5 × 4.5 cm) and the horizontal signature between 10 KB and 20 KB (4.0 × 2.0 cm) as standard JPEG files."
-    },
-    {
-      "question": "What happens if my phone camera produces a 4 MB JPG or HEIC image?",
-      "answer": "Open the local RRB Group D Photo Resizer in your browser to crop to 3.5:4.5 proportions and compress down to the target kilobyte window automatically without leaving your device."
-    }
-  ]
-},
-{
-  slug: "how-to-resize-photo-for-ssc-exam",
-  title: "How to Resize Photo for SSC Exam Form",
-  description: "SSC form photo rejected? Here are the sizes SSC usually asks for, why uploads fail, and how to resize your photo and signature to fit in minutes.",
-  date: "2026-09-09",
-  dateModified: "2026-09-18",
-  readTimeMinutes: 7,
-  featuredToolRoutes: ["/ssc-photo-resizer", "/image-compressor"],
-  intro: "Every year, thousands of SSC applications bounce back at the last minute because of one small file: the photograph. Either it weighs too many kilobytes, it is in the wrong format, or the scan is too blurry to pass verification. This guide walks through what SSC forms typically ask for, why uploads get rejected, and how to fix your photo and signature in a few minutes without installing anything.",
-  sections: [
-    {
-      heading: "What Size Photo Does SSC Ask For?",
-      paragraphs: [
-        "Across recent SSC notifications — CGL, CHSL, MTS, GD Constable and others — the photograph requirement has stayed fairly consistent: a recent colour passport-style photo in JPEG format. The physical proportion most forms reference is 3.5 cm x 4.5 cm, the standard Indian passport-size ratio you would recognise from any ID card.",
-        "File size is where people slip up. Depending on the exam, portals commonly specify anything from around 20 KB up to 200 KB per photo, and the form will not accept a file outside that window. Because exact numbers shift between cycles, open the latest notification and read the photograph specification box yourself rather than trusting an old blog post — including this one.",
-        "One more detail worth checking: many SSC portals now flag photos where the face is too small or off-centre. A plain white or light background with your face filling roughly two-thirds of the frame, no caps or sunglasses — these are not just formalities, the automated checks genuinely look for them."
-      ]
-    },
-    {
-      heading: "How to Resize Your Photo Step by Step",
-      paragraphs: [
-        "Upload the picture straight from your phone gallery or desktop folder into the SopKit SSC Photo Resizer. Everything runs inside your browser, so the image never leaves your device.",
-        "Pick the preset matched to your exam. The tool crops to the passport proportion, keeps the JPEG format the portals expect, and squeezes the file into the size band SSC accepts. Check the preview, adjust if your face sits too low in the frame, then download.",
-        "If your original photo is already framed well and you only need to bring the file weight down, the Image Compressor does exactly that — same resolution, smaller kilobytes — which helps when a notification sets a maximum rather than an exact size."
-      ],
-      toolRoutes: ["/ssc-photo-resizer", "/image-compressor"]
-    },
-    {
-      heading: "Common Rejection Reasons (and Quick Fixes)",
-      paragraphs: [
-        "\u2018File size exceeds limit\u2019 is the classic failure. A photo taken on a modern phone can easily weigh 3 to 5 MB, while the portal wants under 200 KB. Compression fixes this in seconds; cropping alone does not, so do not skip the resize step.",
-        "Wrong format comes next. SSC forms want JPEG — not PNG, not HEIC. iPhones default to HEIC these days, so if your upload fails quietly, check the file extension first. Converting to JPEG during resizing solves it in one pass.",
-        "Blurry scans cause quieter failures: the form may accept the file today, but verification rejects it later. If you photographed a printed photo instead of scanning it, watch for glare, shadows and tilted edges. Flat lighting from directly above and the print held parallel to the camera matter more than an expensive camera."
-      ]
-    },
-    {
-      heading: "Do Not Forget the Signature",
-      paragraphs: [
-        "Signatures trip up even more applicants than photos, mostly because the limit is much tighter — recent SSC cycles have commonly asked for a signature file between 10 and 20 KB. Write your signature in black ink on plain white paper, photograph or scan it, then trim the empty margins around it before uploading.",
-        "The SSC Photo & Signature Resizer handles both files in one place, and if you are fighting a strict 10 KB cap, the Signature Resizer Under 20KB brings ink-on-white scans down without turning them illegible."
-      ],
-      toolRoutes: ["/ssc-photo-resizer", "/signature-resizer-under-20kb"]
-    }
-  ],
-  faqs: [
-    {
-      question: "What photo size does SSC require?",
-      answer: "It varies slightly by exam and cycle, but recent notifications commonly specify a colour JPEG between roughly 20 KB and 200 KB in a 3.5 x 4.5 cm passport proportion. Treat the current year\u2019s official notification as the final word — specifications do change."
-    },
-    {
-      question: "Can I take the photo on my phone?",
-      answer: "Yes, plenty of applicants do. Stand against a plain light wall, face the daylight rather than having it behind you, keep your head level, and crop from the chest up. A modern phone camera is more than sharp enough once the file is resized to spec."
-    },
-    {
-      question: "How do I compress the photo without losing clarity?",
-      answer: "Always compress from the original file, not from a screenshot or a WhatsApp forward — every re-save costs quality. A proper resizer reduces kilobytes by trimming hidden metadata and adjusting compression, so at 100–200 KB a well-sourced photo still looks crisp at the size portals display it."
-    },
-    {
-      question: "Is it safe to upload ID photos to online tools?",
-      answer: "Fair concern — ID images deserve caution. SopKit resizers process everything locally in your browser with JavaScript; the photo is never sent to or stored on a server. You can even load the page, disconnect from the internet, and the tool will still work."
-    }
-  ]
-},
-{
-  slug: "upsc-photo-signature-size-guide",
-  title: "UPSC Photo & Signature Resize Guide",
-  description: "UPSC photo and signature size explained: the KB limits commonly seen in notifications, scan tips that avoid blur, and a fast way to resize both files.",
-  date: "2026-09-09",
-  dateModified: "2026-11-12",
-  readTimeMinutes: 8,
-  featuredToolRoutes: ["/upsc-photo-resizer", "/upsc-photo-resizer-350x350"],
-  intro: "The UPSC application form is unforgiving by design — and the photo and signature upload stage is where otherwise careful candidates lose hours. Between pixel dimensions, kilobyte windows and the white-paper rule for signatures, there is a lot to get right in one sitting. Here is what UPSC applications typically expect, plus the quickest way to prepare both files correctly.",
-  sections: [
-    {
-      heading: "What UPSC Usually Specifies",
-      paragraphs: [
-        "For the Civil Services examination and most other UPSC recruitment, the photograph has long been described in pixels rather than centimetres — 350 x 350 pixels is the figure most often quoted, which is why so many dedicated resizers are built around it. On file weight, a range of roughly 20 KB to 300 KB is commonly cited across recent cycles.",
-        "On format, JPG is the safe assumption. The photo itself should be recent, in colour, against a light background, with your full face visible — the same portrait rules you would follow for any government ID, enforced here by automated quality checks that can reject dark, grainy or over-cropped images.",
-        "The usual caveat, stated honestly: specifications get revised. Before uploading, open the current year\u2019s notification on the official UPSC website and confirm the numbers yourself. It takes two minutes and saves a failed submission at 11 pm on deadline day."
-      ]
-    },
-    {
-      heading: "Resizing the Photo Correctly",
-      paragraphs: [
-        "Upload your picture to the UPSC Photo Resizer and it handles the fiddly parts — cropping to the expected proportion while holding the file inside the accepted weight range — with all processing done locally in your browser.",
-        "If your notification spells out the 350 x 350 pixel requirement explicitly, the UPSC 350x350 resizer produces exactly that output with no guesswork. Look at the preview before downloading: your eyes should sit around the upper third of the frame and nothing important should touch the edges."
-      ],
-      toolRoutes: ["/upsc-photo-resizer", "/upsc-photo-resizer-350x350"]
-    },
-    {
-      heading: "Scanning Your Signature So It Passes",
-      paragraphs: [
-        "UPSC wants your signature the way you put it on paper — black or blue ink on plain white paper — uploaded as an image. Sign once, boldly, in the middle of an unruled sheet. Thin, faint signatures turn grey and patchy after compression, which is a common silent-rejection trigger.",
-        "Scan or photograph the sheet under even light, crop tightly around the signature, then run it through the Signature Resizer Under 20KB to land inside the tight file-size window these forms usually set. The paper should stay genuinely white; if it looks grey in the scan, raise the exposure slightly before resizing."
-      ],
-      toolRoutes: ["/signature-resizer-under-20kb"]
-    },
-    {
-      heading: "Filling Multiple Exam Forms This Season?",
-      paragraphs: [
-        "If you are applying to NEET, JEE or CUET alongside UPSC, note that each body sets its own specifications — they overlap but rarely match exactly. Rather than hunting for one universal file, keep your master photo handy and run it through the NEET Photo Resizer, JEE Photo Resizer or CUET Photo Resizer to generate a correctly sized copy for each portal. Two minutes each, and every application gets a file built to its own rules."
-      ],
-      toolRoutes: ["/neet-photo-resizer", "/jee-photo-resizer", "/cuet-photo-resizer"]
-    }
-  ],
-  faqs: [
-    {
-      question: "What size photo is required for the UPSC form?",
-      answer: "A colour JPG of roughly 350 x 350 pixels weighing somewhere between about 20 KB and 300 KB is the specification most often referenced. Confirm against the live notification for your specific exam before uploading, since details are revised occasionally."
-    },
-    {
-      question: "Can I reuse the photo from last year\u2019s application?",
-      answer: "Technically you can reuse any clear image, but UPSC asks for a current photograph, and invigilators compare the printed copy against your face at the exam hall. A photo more than a few months old risks a mismatch — take a fresh one; it costs nothing."
-    },
-    {
-      question: "My signature looks faded after resizing. What went wrong?",
-      answer: "Almost always a thin pen stroke or weak lighting during the scan. Redo it with a bolder pen, photograph under bright, even light, and increase contrast slightly before compressing. A heavier original survives the file-size squeeze far better."
-    },
-    {
-      question: "Does UPSC verify the photo against how I look on exam day?",
-      answer: "Yes — you carry a printed copy of the same photograph to the venue, and invigilators check it against your face. Heavy filters, sunglasses or group-photo crops can cause trouble at the gate even when the file uploaded without complaints."
-    }
-  ]
-},
-{
-  slug: "passport-photo-size-guide-countries",
-  title: "Passport Photo Size Guide by Country",
-  description: "Passport photo sizes for India, the US, and the UK side by side — millimetres, pixel counts, digital upload limits, and how to get it right at home.",
-  date: "2026-09-09",
-  dateModified: "2026-11-11",
-  readTimeMinutes: 8,
-  featuredToolRoutes: ["/passport-photo-maker", "/image-resizer", "/image-compressor"],
-  intro: "Passport photo rules look similar everywhere until you actually apply — then the millimetres stop matching. India wants 35 x 45 mm, the United States insists on 2 x 2 inches, the UK runs everything through a digital checker, and online visa portals add file-size caps on top of it all. This guide lines the main standards up side by side and shows how to produce a compliant photo at home with just a phone.",
-  sections: [
-    {
-      heading: "India: 35 x 45 mm",
-      paragraphs: [
-        "Indian passports and most government forms follow the 35 x 45 mm standard — the same proportion you have stuck on a dozen application forms. Your face, chin to crown, should span roughly three-quarters of the photo height, on a plain white or very light background, printed in colour on glossy paper.",
-        "For online applications the practical trick is thinking in pixels: at typical print resolution, 35 x 45 mm translates to approximately 413 x 531 pixels. Keep the master file larger than that and scale down when needed — enlarging a small image is what makes photos look soft.",
-        "When you need a print-ready result quickly, the Passport Photo Maker India crops your picture to this size and lays it out ready to submit or print."
-      ],
-      toolRoutes: ["/passport-photo-maker"]
-    },
-    {
-      heading: "The United States: 2 x 2 Inches",
-      paragraphs: [
-        "US passport photos measure exactly 2 x 2 inches (51 x 51 mm), with the head between 1 and 1⅜ inches from chin to crown. The background must be plain white or off-white, and glasses are not allowed anymore — even prescription ones.",
-        "The square proportion catches out anyone who has only ever shot 35 x 45 mm photos; the American version is noticeably wider. Crop from a fresh photo rather than trimming down an Indian-format print, because forcing a rectangle into a square cuts off either the head or the shoulders."
-      ]
-    },
-    {
-      heading: "The United Kingdom: 35 x 45 mm With Strict Digital Checks",
-      paragraphs: [
-        "UK passport photos share India\u2019s 35 x 45 mm dimensions, but the process leans heavily on an automated digital photo checker that measures head height and eye position. Photos failing that check are rejected before a human ever sees them, so precision matters more than aesthetics here.",
-        "Plain light-grey or white background, neutral expression, mouth closed, nothing covering the face. If your photo keeps failing the online checker, the culprit is almost always head height sitting a few millimetres outside the accepted range — recrop rather than retake."
-      ]
-    },
-    {
-      heading: "Digital Upload Limits for Online Visa Applications",
-      paragraphs: [
-        "Paper photos matter less every year; most visa applications now want a digital file, and those come with byte-level ceilings. The US diversity visa programme famously caps uploads at 240 KB, and several other portals set limits in the same ballpark — anywhere from 100 KB to a few hundred KB depending on the system.",
-        "Two moves cover nearly every case: resize to the pixel dimensions listed in the application guide using the Image Resizer, then run the result through the Image Compressor if the file still exceeds the cap. Work from the original photo each time, not from an already-compressed copy, or compression artifacts start piling up."
-      ],
-      toolRoutes: ["/image-resizer", "/image-compressor"]
-    },
-    {
-      heading: "Taking and Cropping a Compliant Photo at Home",
-      paragraphs: [
-        "Stand about half a metre in front of a plain wall with daylight falling on your face — window light beats ceiling bulbs, which cast nose shadows. Hold the phone at eye level, arm\u2019s length or propped against something steady, no smiling, hair off the forehead. Take several shots; even studio photographers rarely nail it first try.",
-        "Upload the best one to the Passport Photo Maker, crop to your country\u2019s proportions, and check that your eyes land roughly two-thirds up the frame. Processing happens locally in your browser, so the photo stays on your device throughout."
-      ],
-      toolRoutes: ["/passport-photo-maker"]
-    },
-    {
-      heading: "Printing Tips That Save a Second Trip",
-      paragraphs: [
-        "Print at 300 DPI or better on glossy photo paper — ordinary office paper absorbs ink unevenly and dulls skin tones. Lay out multiple copies on one 4 x 6 inch sheet; most photo shops charge the same regardless of how many copies fit on it.",
-        "One quiet warning: home-printed photos fade faster than lab prints. If the document will be checked years from now, paying a photo studio for the final print is cheap insurance after you have already done the hard part yourself.",
-        "Before printing, confirm the output dimensions with the Image Resizer so the millimetres on paper match what the form demands — printers silently shrink or stretch images more often than people expect."
-      ],
-      toolRoutes: ["/image-resizer"]
-    }
-  ],
-  faqs: [
-    {
-      question: "Is the Indian passport photo size the same as the UK\u2019s?",
-      answer: "Yes — both use 35 x 45 mm, so one printed photo physically fits either application. The difference is procedural: the UK runs submissions through an automated digital checker with strict head-height measurements, so crop accuracy matters more there than for most Indian paper applications."
-    },
-    {
-      question: "How large can a digital passport photo file be?",
-      answer: "It depends entirely on the portal. Some accept files up to a few megabytes; stricter systems — the US diversity visa being the best-known example — cap uploads around 240 KB. Check the technical requirements page of your specific application before resizing."
-    },
-    {
-      question: "Can I really take an acceptable passport photo with my phone?",
-      answer: "Modern phones are easily sharp enough. What decides acceptance is the setup: plain background, even daylight, neutral expression and a correct crop. Official services increasingly care about measurements, not whether a studio pressed the shutter."
-    },
-    {
-      question: "Why does my photo look blurry after shrinking it for upload?",
-      answer: "Usually because a small source image was enlarged first and compressed afterwards, multiplying artifacts. Start from the sharpest original you have, resize downward to the required pixels in one step, and compress once — repeatedly re-saving the same file is what ruins detail."
-    }
-  ]
-},
+	{
+		slug: "ssc-mts-photo-size-requirements",
+		title: "SSC MTS Photo and Signature Size: What to Upload",
+		description: "SSC MTS takes your photo live in the form. The only image you upload is a signature of 10 to 20 KB, about 6 x 2 cm. The rule, with notice and paragraph.",
+		date: "2026-07-12",
+		dateModified: "2026-12-30",
+		readTimeMinutes: 4,
+		featuredToolRoutes: ["/ssc-photo-resizer"],
+		intro: "There is no photo size for the SSC MTS form, because the form does not take a photo file. It opens your camera and captures a live picture while you apply. The one image you prepare yourself is your signature: JPEG or JPG, 10 KB to 20 KB, about 6.0 cm wide and 2.0 cm high. An earlier version of this article told you to upload a 3.5 x 4.5 cm photo of 20 KB to 50 KB. That was the old process, and following it now only costs you time.",
+		sections: [
+			{
+				heading: "Where this rule is written",
+				paragraphs: [
+					"The rules below come from the Notice of the Multi-Tasking (Non-Technical) Staff and Havaldar (CBIC & CBN) Examination, 2025, which SSC put on ssc.gov.in on 26 June 2025. Paragraph 10.4 says a candidate \"is not required to have a pre-existing photograph\". Paragraph 10.6 sets the signature. We read the notice on 30 December 2026 and could not find a newer MTS notice on that day.",
+					"SSC notices from 2026 say the same about the photo and the KB range, among them Combined Graduate Level (21 May 2026), Junior Engineer (2 September 2026) and Combined Higher Secondary Level (7 September 2026). So the next MTS notice will probably keep the rule, but open it and search for the word \"signature\" before you apply.",
+				],
+				toolRoutes: ["/ssc-photo-resizer"],
+			},
+			{
+				heading: "The live photo: what the notice asks",
+				paragraphs: [
+					"Good light and a plain background. Camera at eye level. You sit straight in front of it and look into it. Your whole face stays inside the frame that the form draws, neither too close nor too far away. Cap, mask, glasses, earphones and headphones come off.",
+					"Do not hold a printed photo or another phone in front of the camera. Paragraph 10.5 says forms with a picture of a \"pre-existing photograph\" will be rejected. It also says that you should look the same in the examination as in this photo, so do not take it on the day before you shave off a beard.",
+					"If the computer has no working camera, the annexure on filling in the form points to a QR code in the section for uploading documents. It leads to an Android app that takes the picture with your phone.",
+				],
+			},
+			{
+				heading: "The signature file",
+				paragraphs: [
+					"Sign on white paper with a dark pen, photograph the page from straight above, and open the picture in the SSC page of this site. It starts on the signature with 6.0 x 2.0 cm, which is 709 x 236 pixels at 300 DPI. Blank paper is cut away, gray paper is turned white, and the JPG is saved between 10 KB and 20 KB.",
+					"The notice rejects signatures that are blurred or \"miniature\". Miniature is what happens when somebody photographs a full sheet and shrinks it: the file has the right KB, but the writing is a small mark in the middle of a white box. Trimming the paper first solves that. Blur can only be solved by taking the picture again.",
+				],
+				toolRoutes: ["/ssc-photo-resizer"],
+			},
+			{
+				heading: "Aadhaar authentication changes the risk",
+				paragraphs: [
+					"Paragraph 10.3 says that applications made with Aadhaar based authentication will not be rejected because the photo or signature misses the standard. These candidates also do not have to bring photographs to the examination. SSC recommends it for the One Time Registration, and for this reason alone it is worth doing.",
+					"Without it, you must carry at least two recent passport size color photographs and an original photo ID to the exam center. These are prints, not uploads, and a passport photo sheet of 35 x 45 mm pictures covers them.",
+				],
+				toolRoutes: ["/passport-photo-maker"],
+			},
+			{
+				heading: "If you already submitted a bad signature",
+				paragraphs: [
+					"The 2025 notice had a correction window of three days shortly after the closing date. In that window a form could be corrected and sent again twice, for 200 rupees the first time and 500 rupees the second time. After it closed, no change was possible. Look for \"Window for Application Form Correction\" on the first page of your own notice and put the dates in your calendar.",
+				],
+			},
+		],
+		faqs: [
+			{
+				question: "What is the SSC MTS photo size in KB?",
+				answer: "None is given. The form takes a live photo through your webcam or phone, so there is no file to resize. Pages that say 20 KB to 50 KB describe the process before the live photo.",
+			},
+			{
+				question: "What is the SSC MTS signature size?",
+				answer: "JPEG or JPG from 10 KB to 20 KB, about 6.0 cm wide and 2.0 cm high. The notice does not name pixels; 709 x 236 is the same size at 300 DPI.",
+			},
+			{
+				question: "Can I sign on my phone screen instead of paper?",
+				answer: "The notice asks for a scanned signature. Sign on paper with a pen, so that it looks like the signature you will give at the exam and at document verification.",
+			},
+			{
+				question: "Do I need passport photos for the MTS exam at all?",
+				answer: "Yes, if you did not use Aadhaar authentication. The 2025 notice asks for at least two recent passport size color photographs together with the admission certificate and an original photo ID.",
+			},
+		],
+	},
+	{
+		slug: "rrb-group-d-photo-size-guide",
+		title: "RRB Group D Photo and Signature Rules",
+		description: "The RRB Group D form takes a live photo and accepts a signature of 30 to 49 KB. Rules from CEN 09/2025, reasons for rejection, and how to reach 30 KB.",
+		date: "2026-07-12",
+		dateModified: "2026-12-30",
+		readTimeMinutes: 4,
+		featuredToolRoutes: ["/rrb-group-d-photo-resizer"],
+		intro: "For RRB Group D you upload one image, and it is not a photo. The current notification, CEN 09/2025 for Level 1 posts, dated 30 January 2026, takes your picture live through the webcam or the front camera of a phone (paragraph 16.4). What you upload is a signature in JPG or JPEG, between 30 KB and 49 KB, at least 140 x 60 pixels (paragraph 16.5.1). This article used to describe a photo upload with its own KB range. No such upload exists in this notification.",
+		sections: [
+			{
+				heading: "How to pass the live photo",
+				paragraphs: [
+					"Clothes matter here more than in other forms. The notification asks for clothing that is not white, preferably dark, so that you stand out from the background. A white shirt in front of a white wall is the classic mistake.",
+					"Take off cap, mask and glasses. Keep the camera at eye level, look straight ahead with a neutral expression, and keep the whole head inside the frame. You can look at the picture and take it again as often as you like until the application is submitted.",
+					"A photo of a printed picture or of a screen leads to rejection. Your appearance has to match this photo during the whole recruitment, which can take many months.",
+				],
+			},
+			{
+				heading: "Signature: the numbers",
+				paragraphs: [
+					"File type: JPG or JPEG. File size: between 30 KB and 49 KB. Dimensions: at least 140 pixels wide and 60 pixels high. Scan resolution: 100 DPI or more. The box on the form is 35 mm wide and 20 mm high, and the signature should sit in the middle of it.",
+					"Our RRB page opens with 413 x 236 pixels, which is that box at 300 DPI, and with the 30 KB to 49 KB range already filled in.",
+				],
+				toolRoutes: ["/rrb-group-d-photo-resizer"],
+			},
+			{
+				heading: "Why 30 KB is harder than 49 KB",
+				paragraphs: [
+					"Most forms only complain about files that are too heavy. This one refuses light files too, and a neat signature on white paper is light by nature. One of our test signatures, saved at 413 x 236 pixels, needed no more than 13.6 KB.",
+					"Making the picture larger is one way to add weight. The other is to put unused data into the file, which picture viewers skip. The RRB page does the second and tells you how much it added, so the signature looks exactly as before and the file passes the lower limit.",
+				],
+				toolRoutes: ["/rrb-group-d-photo-resizer", "/form-image-size-checker"],
+			},
+			{
+				heading: "Mistakes the notification lists as grounds for rejection",
+				paragraphs: [
+					"Block letters, capitals or separate letters. The railways want running, joined handwriting. If your usual signature is in capitals, practice a joined one and keep it for the examination, document verification, the medical and the appointment, because all of them are compared.",
+					"Ink that is not black, or paper that is not white. A signature that is cut off at the edge, unclear or blank. A thumb impression instead of a signature. A signature written by someone else.",
+					"Candidates who cannot sign because of a disability may upload one fingerprint. The order given is left thumb, right thumb, any other finger, then a toe.",
+				],
+			},
+			{
+				heading: "Travel pass certificate and other railway posts",
+				paragraphs: [
+					"SC and ST candidates who want the free travel pass also upload their certificate, as a PDF of less than 400 KB. A color scan from a phone app is often several megabytes, so shrink it and then read it once at full size before you upload it.",
+					"NTPC, ALP, Technician and Junior Engineer have their own notifications. Look for the heading \"Mandatory scanned documents\" in yours. If the numbers differ, type them into the size boxes on the same page.",
+				],
+				toolRoutes: ["/pdf-compressor-under-200kb"],
+			},
+		],
+		faqs: [
+			{
+				question: "What is the photo size for RRB Group D in KB?",
+				answer: "There is none in CEN 09/2025. The photo is captured live while you fill in the form, and the notification says that a pre-existing photograph is not required.",
+			},
+			{
+				question: "What is the signature size for RRB Group D?",
+				answer: "30 KB to 49 KB in JPG or JPEG, at least 140 x 60 pixels, for a box of 35 x 20 mm.",
+			},
+			{
+				question: "Can I use a blue pen?",
+				answer: "No. The notification lists ink that is not black as a ground for rejection.",
+			},
+			{
+				question: "My signature is 12 KB. What can I do?",
+				answer: "Open it on the RRB page of this site. It keeps the picture and fills the file up to 30 KB with data that viewers ignore.",
+			},
+		],
+	},
+	{
+		slug: "how-to-resize-photo-for-ssc-exam",
+		title: "SSC Exam Form: Live Photo and Signature Guide",
+		description: "SSC forms no longer take a resized photo. What to do for the live photo, how to make the 10 to 20 KB signature, and which width your notice asks for.",
+		date: "2026-09-09",
+		dateModified: "2026-12-30",
+		readTimeMinutes: 4,
+		featuredToolRoutes: ["/ssc-photo-resizer", "/form-image-size-checker"],
+		intro: "If you came here to resize a photo for an SSC form, you can stop: SSC does not take the file. CGL, CHSL, Junior Engineer, Stenographer, Constable (GD) and MTS notices of the past two years all capture the photo live, through the camera of your computer or phone. The signature is still uploaded, and the notices reject forms where it is blurred or tiny. This guide covers both.",
+		sections: [
+			{
+				heading: "Which notices we read",
+				paragraphs: [
+					"Combined Graduate Level Examination 2026, dated 21 May 2026. Junior Engineer Examination 2026, dated 2 September 2026. Combined Higher Secondary Level Examination 2026, dated 7 September 2026. Multi-Tasking Staff and Havaldar Examination 2025, dated 26 June 2025. All are on ssc.gov.in under notices, and all four say that a pre-existing photograph is not required.",
+					"The numbers are the same in each: a scanned signature in JPEG, 10 KB to 20 KB. The paragraph has a different number in every notice, so search the PDF for \"scanned signature\" rather than for a paragraph.",
+				],
+			},
+			{
+				heading: "Before you press the camera button",
+				paragraphs: [
+					"Fill in the form on a device with a decent camera. A phone usually beats an old laptop. If your computer has none, the form offers a QR code for an Android app that takes the picture on the phone.",
+					"Sit facing a window during the day, with a plain wall behind you. Put the phone against some books at eye level, so that it does not look up at your chin. Take off cap, mask and glasses. Keep the whole face inside the frame on the screen.",
+					"Look at the result before you go on. If one half of the face is in shadow or the eyes are closed, capture it again. The person at the exam center compares you with this picture.",
+				],
+			},
+			{
+				heading: "Making the signature file in four steps",
+				paragraphs: [
+					"1. Sign once on unlined white paper with a black or dark blue pen, at your normal size.",
+					"2. Photograph it from above in daylight. Hold the phone parallel to the paper, tap on the ink to focus, and keep your shadow out of the picture.",
+					"3. Open the SSC page on this site and choose the picture. Trimming and whitening are already on. You see the finished file beside the original.",
+					"4. Check that \"File size\" shows OK, press the download button, and upload that file without editing it again. Apps that send pictures often recompress them, so do not pass the finished file through a chat.",
+				],
+				toolRoutes: ["/ssc-photo-resizer"],
+			},
+			{
+				heading: "6 cm or 4 cm wide?",
+				paragraphs: [
+					"SSC is not consistent here. The CHSL 2026 notice says about 6.0 x 2.0 cm in paragraph 9.6, and about 4.0 x 2.0 cm in the annexure on filling in the form. CGL 2026 has the same contradiction. The Junior Engineer and MTS notices say 6.0 x 2.0 cm everywhere.",
+					"We start with 6.0 x 2.0 cm, because the rule on rejection stands next to that figure. The other size is one button away. The word \"about\" is in every version, so the shape does not have to match to the millimetre. A signature that is sharp and fills the box is worth more than the exact width.",
+				],
+				toolRoutes: ["/ssc-photo-resizer"],
+			},
+			{
+				heading: "When you still need a photo as a file or a print",
+				paragraphs: [
+					"State commissions, universities and employers have their own forms, and many still ask for a photo file with a KB limit. For those, use the second tab on the SSC page or the compressor for the limit your form names, and check the file against the numbers in that notice.",
+					"For the SSC examination itself, candidates who did not use Aadhaar authentication must bring at least two recent passport size color prints.",
+				],
+				toolRoutes: ["/photo-compressor-under-50kb", "/passport-photo-maker"],
+			},
+		],
+		faqs: [
+			{
+				question: "What photo size does SSC require?",
+				answer: "No size at all. The application takes a live photo, and a picture of an older photo leads to rejection.",
+			},
+			{
+				question: "What is the SSC signature size in pixels?",
+				answer: "The notices give centimeters, not pixels. At 300 DPI, 6.0 x 2.0 cm is 709 x 236 pixels and 4.0 x 2.0 cm is 472 x 236 pixels.",
+			},
+			{
+				question: "Which pen should I use for the SSC signature?",
+				answer: "The notices we read do not name an ink. Black or dark blue on white paper photographs well; pencil and gel pens in light colors do not.",
+			},
+			{
+				question: "Is the signature sent to SopKit?",
+				answer: "No. The page changes the picture inside your browser, and the only place you upload the result is the SSC form.",
+			},
+		],
+	},
+	{
+		slug: "upsc-photo-signature-size-guide",
+		title: "UPSC Photo and Signature Size Guide",
+		description: "UPSC wants photo.jpg of 20 to 200 KB with the face filling 75%, and three signatures in one JPG of 20 to 100 KB. The current rules and how to meet them.",
+		date: "2026-09-09",
+		dateModified: "2026-12-30",
+		readTimeMinutes: 4,
+		featuredToolRoutes: ["/upsc-photo-resizer", "/form-image-size-checker"],
+		intro: "UPSC changed its photo and signature rules with the new application portal, and most guides, including the earlier version of this one, still repeat the old numbers. The current sheet is called \"Instructions for Uploading the Photo & Signature\", dated 4 February 2026, on upsconline.nic.in. It asks for a photo of 20 KB to 200 KB, not 300 KB, and for a signature file that shows your signature three times.",
+		sections: [
+			{
+				heading: "The photo: close, bright and unsigned",
+				paragraphs: [
+					"Format JPG, 20 KB to 200 KB, saved with the file name photo. The face must cover at least 75% of the picture. The background is plain white, both ear lobes are visible, the eyes are open and look into the camera.",
+					"The 75% rule catches people who use a studio portrait. The sheet shows sample pictures, and those with collar, tie and shoulders in view are marked as rejected because the face covers less than three quarters. Crop until hair and chin almost reach the edge, and stop before the ears are cut.",
+					"Also refused: a face turned aside, a tilted or blurred picture, shadows, uniforms, dark or colored glasses, and anything signed on the photo.",
+				],
+				toolRoutes: ["/upsc-photo-resizer"],
+			},
+			{
+				heading: "The signature: three times, one below the other",
+				paragraphs: [
+					"Take plain white paper without lines and a black pen. Sign three times, one below the other, with a clear space between them. Photograph or scan all three together as one picture.",
+					"The file is a JPG of 20 KB to 100 KB, 350 to 500 pixels a side, saved with the file name signature. Our UPSC page makes it 450 x 500 pixels, a shape that suits three lines.",
+				],
+				toolRoutes: ["/upsc-photo-resizer"],
+			},
+			{
+				heading: "File names decide whether the upload works",
+				paragraphs: [
+					"The portal takes photo.jpg and signature.jpg. A file called IMG_2043.jpg or photo (1).jpg is turned down, even if everything inside is right. Browsers add the number in brackets when an older download has the same name, so look at the name before you upload.",
+					"Certificates follow the same idea. The instructions for documents list names such as board_certificate for Class 10, caste_certificate and disability_certificate, each as a PDF of 50 KB to 300 KB, and id_card as a JPG of 20 KB to 200 KB.",
+				],
+				toolRoutes: ["/jpg-to-pdf-exam-forms", "/form-image-size-checker"],
+			},
+			{
+				heading: "What about 350 x 350 pixels and 300 KB?",
+				paragraphs: [
+					"Both figures come from older pages of the portal. One UPSC question and answer list allowed 350 to 1,000 pixels a side, another one 550 to 1,000. The current sheet names no pixel size for the photo. A picture of 600 x 600 pixels fits both old lists, and that is why our page starts with it.",
+					"The Engineering Services 2027 notice still prints 20 KB to 300 KB. A photo below 200 KB meets that as well, so there is no reason to go higher.",
+				],
+			},
+			{
+				heading: "The live photo comes afterwards",
+				paragraphs: [
+					"After the upload, the form takes a picture of you with the webcam or through a QR code on your phone and compares it with the file. If they do not match, the form does not let you continue.",
+					"So use a photo from the last few weeks, with the same hair, beard and glasses you have today. A better looking picture from two years ago can stop the application at this point.",
+				],
+			},
+			{
+				heading: "Other forms in the same season",
+				paragraphs: [
+					"Do not send your UPSC files to another portal. The NTA exams want the signature once, not three times, and accept 10 KB to 100 KB for NEET (UG) and JEE (Main) but only up to 50 KB for CUET (UG). A tight 75% crop may also look odd in forms that show the shoulders.",
+				],
+				toolRoutes: ["/neet-photo-resizer", "/jee-photo-resizer", "/cuet-photo-resizer"],
+			},
+		],
+		faqs: [
+			{
+				question: "What is the UPSC photo size in KB?",
+				answer: "20 KB to 200 KB in JPG, according to the portal instructions of 4 February 2026.",
+			},
+			{
+				question: "How many signatures does UPSC want?",
+				answer: "Three, one below the other, in one JPG of 20 KB to 100 KB that measures 350 to 500 pixels a side.",
+			},
+			{
+				question: "Can I reuse last year's photo?",
+				answer: "It is risky. The form compares the uploaded photo with a live one, and a mismatch stops the application.",
+			},
+			{
+				question: "Should name and date be printed on the UPSC photo?",
+				answer: "The current instructions do not ask for them. They do say that the photo must not carry a signature.",
+			},
+			{
+				question: "My signature looks gray after resizing. Why?",
+				answer: "The paper was photographed in weak light. Keep \"Make the paper white\" switched on, and if the ink is still pale, sign again with a thicker black pen in daylight.",
+			},
+		],
+	},
+	{
+		slug: "passport-photo-size-guide-countries",
+		title: "Passport Photo Size Guide: India, US and UK",
+		description: "Photo sizes for Indian, US and UK passports, OCI cards and US visas: print size, pixels, KB limit, face height and background, each from the official page.",
+		date: "2026-09-09",
+		dateModified: "2026-12-30",
+		readTimeMinutes: 6,
+		featuredToolRoutes: ["/passport-photo-maker", "/image-resizer", "/image-compressor"],
+		intro: "The size depends on the country and on whether the office wants a print or a file. India uses 35 x 45 mm on paper and 630 x 810 pixels for applications through its missions abroad. The US uses 2 x 2 inches. The UK uses 35 x 45 mm on paper, but for an online application it wants your photo uncropped. The figures below come from the official pages named in each section, checked on 30 December 2026.",
+		sections: [
+			{
+				heading: "Indian passport, applying in India",
+				paragraphs: [
+					"Most adults need no photo at all. The instruction booklet for the passport application form says a photograph is not required at a Passport Seva Kendra or Post Office Passport Seva Kendra, because your picture is taken at the counter.",
+					"Children below 4 years are the exception. The Passport Seva guidelines for minors ask for a color photo of 45 mm x 35 mm on a white background, with the face filling 80 to 85 percent of the picture. Take a print with you.",
+					"Forms handed in at a District Passport Cell, Speed Post Centre or Citizen Service Centre need one color photo, 4.5 cm high and 3.5 cm wide, with a plain white background and dark clothes. The booklet also says a photograph in computer print is not accepted, so have it printed on photo paper by a studio or lab.",
+				],
+				toolRoutes: ["/passport-photo-maker"],
+			},
+			{
+				heading: "Indian passport through an embassy or consulate",
+				paragraphs: [
+					"Since 1 December 2025 Indian missions ask for a file that follows the ICAO rules. The notice of the High Commission in Gaborone gives 630 x 810 pixels, color, a white background and a face that fills 80 to 85 percent of the picture. Keep your eyes open and your mouth closed, take glasses off to avoid reflections, and avoid shadows and red eye.",
+					"The photo must not be altered with software. Cropping to the asked size is what the form needs, but smoothing skin or swapping the background is a change to the picture itself. If the wall behind you is not white, take the photo again in front of one that is.",
+				],
+				toolRoutes: ["/passport-photo-maker"],
+			},
+			{
+				heading: "OCI card: square, and not on white",
+				paragraphs: [
+					"An OCI photo follows different rules from an Indian passport photo, and mixing them up is easy. The FAQ of the OCI portal asks for a square picture of at least 51 x 51 mm, a face that covers about 80 percent of it, and a plain light background that is not white. The upload is a JPEG between 200 x 200 and 900 x 900 pixels and at most 200 KB.",
+				],
+			},
+			{
+				heading: "United States: passport and visa",
+				paragraphs: [
+					"Passport: the State Department asks for a print of 2 x 2 inches (51 x 51 mm). The head measures 1 to 1 3/8 inches (25 to 35 mm) from the chin to the top. The background is white or off-white, the photo is less than 6 months old, and glasses come off unless you have a signed medical statement.",
+					"Visa: the online form takes a square JPEG of 600 x 600 to 1200 x 1200 pixels and no more than 240 KB. The head fills 50 to 69 percent of the height. The Diversity Visa entry asks for 600 x 600 pixels and the same 240 KB.",
+					"Both pages say not to change the photo digitally. Start from a new photo with space around the head, because a 35 x 45 mm portrait is too narrow to become a square without cutting something off. We could read the State Department pages only through the copy in a search engine, so open travel.state.gov before you pay for prints.",
+				],
+				toolRoutes: ["/passport-photo-maker"],
+			},
+			{
+				heading: "United Kingdom: do not crop the online photo",
+				paragraphs: [
+					"For an online application, GOV.UK asks for a photo taken in the last month, at least 600 pixels wide and 750 pixels tall, between 50 KB and 10 MB, on a plain light-colored background. It tells you not to crop it: include your head, shoulders and upper body, and the service cuts the picture itself. So leave our crop tool out of this one and upload the photo as it is.",
+					"A paper form needs two identical prints of 35 x 45 mm. The head measures 29 to 34 mm from the crown to the chin, and the background is plain cream or light grey, not white.",
+				],
+			},
+			{
+				heading: "Taking the photo at home",
+				paragraphs: [
+					"Stand a little way in front of a plain wall, so that your shadow does not fall on it, and face a window. Hold the camera at eye level. Ask somebody else to take the picture from about 1.5 meters away, because a selfie at arm's length makes the nose larger and the ears smaller.",
+					"Look straight into the lens with a neutral face, eyes open and hair away from them. Take several, and leave space on every side of the head. You can always crop later, but you cannot add what is missing.",
+				],
+			},
+			{
+				heading: "Making the file or a sheet to print",
+				paragraphs: [
+					"Open Passport Size Photo Maker and choose your document under Photo for: Indian passport, OCI card, US visa or 35 x 45 mm print. Place your face inside the guide. File to upload gives a JPG with the right pixels and KB limit and lists what it checked, such as sharpness and background. The tool does not replace the background or retouch the face.",
+					"Sheet to print arranges copies on 4 x 6 inch paper, 5 x 7 inch paper or A4. Eight photos of 35 x 45 mm fit on a 4 x 6 inch sheet and 30 on A4. Print at 100 percent size. An option such as Fit to page shrinks every photo, so measure one with a ruler before you cut.",
+				],
+				toolRoutes: ["/passport-photo-maker"],
+			},
+		],
+		faqs: [
+			{
+				question: "Is the Indian passport photo the same size as the UK one?",
+				answer: "The print is: both are 35 x 45 mm. The background is not. India asks for white, and the UK asks for cream or light grey, so one photo rarely suits both.",
+			},
+			{
+				question: "What is 35 x 45 mm in pixels?",
+				answer: "413 x 531 pixels at 300 DPI, the usual resolution for photo prints. That is a figure for printing. An upload has the pixel size its form states, such as 630 x 810 for Indian missions abroad.",
+			},
+			{
+				question: "Can I take the photo with a phone?",
+				answer: "Yes, if the result meets the rules. Use the rear camera, ask someone to press the button, and do not use a beauty or portrait mode, because these change the picture.",
+			},
+			{
+				question: "Can I remove the background with an app?",
+				answer: "Better not. India's missions, the UK and the US all ask for a photo that has not been altered by software. A new photo in front of a plain wall is safer than an edited one.",
+			},
+		],
+	},
 {
   "slug": "compress-pdf-under-1mb",
   "title": "How to Compress a PDF Below 1MB Without Losing Readability",
   "description": "Learn how to compress a PDF under 1MB for email, forms, portals, and uploads while keeping text and important images readable.",
   "date": "2026-09-20",
-  "dateModified": "2026-09-20",
+  "dateModified": "2026-12-30",
   "readTimeMinutes": 7,
   "featuredToolRoutes": ["/pdf-compressor"],
   "intro": "Many scholarship forms, university portals, HR onboarding systems, and email clients block attachments larger than 1 MB. Simply running aggressive compression can turn small stamped signatures or scanned spreadsheets illegible, so knowing what makes a PDF heavy lets you cut file weight while preserving sharp text and readable pages.",
@@ -589,14 +680,14 @@ export const blogs: BlogArticle[] = [
       "heading": "Diagnosing Why a PDF Exceeds 1 MB",
       "paragraphs": [
         "Vector PDFs exported cleanly from word processors rarely exceed 200–400 KB unless they bundle unsubsetted fonts or uncompressed high-resolution photos. By contrast, scanner apps that store full-page 300–600 DPI RGB bitmaps routinely balloon past 5–15 MB for just five pages.",
-        "Check your document inside PDF Size Analyzer or Image Extractor first to spot whether one oversized cover photo or high-DPI scan pages account for the bulk."
+        "Check your document inside PDF Size Analyzer or Extract Images from PDF first to spot whether one oversized cover photo or high-DPI scan pages account for the bulk."
       ],
-      "toolRoutes": ["/pdf-compressor", "/pdf-size-analyzer"]
+      "toolRoutes": ["/pdf-size-analyzer", "/pdf-images"]
     },
     {
       "heading": "How to Compress Under 1 MB Cleanly",
       "paragraphs": [
-        "Start from the cleanest source PDF and run local compression in PDF Compressor. If balanced re-encoding still sits above 950 KB, trim unnecessary cover pages or convert multi-page scanned JPEGs into grayscale PDFs before compressing—greyscale removes two colour channels and slashes scanned document weight dramatically while keeping dark ink readable.",
+        "Start from the original PDF. Open the PDF Compressor, choose the tab Under a size and type 900 under Largest size (KB). It makes the pictures inside smaller until the file fits and says what it did; typed text stays selectable. If it cannot reach the limit, delete pages nobody asked for, or turn on Turn pages into pictures if nothing else helps. That last step suits scans, because typed text can no longer be selected afterwards. Convert PDF to Grayscale can also help with color scans, but only in its Pages as pictures mode, where you choose the DPI. The mode that keeps the text hardly changes the size.",
         "Always aim for roughly 850–900 KB rather than 999 KB because portals count binary MiB (`1,024 × 1,024` bytes) vs decimal MB (`1,000,000` bytes) inconsistently."
       ],
       "toolRoutes": ["/pdf-compressor", "/pdf-grayscale"]
@@ -604,7 +695,7 @@ export const blogs: BlogArticle[] = [
   ],
   "faqs": [
     {"question":"Why do portals reject my 980 KB PDF when the limit says 1 MB?","answer":"Some upload validators measure 1,000,000 bytes rather than 1,048,576 bytes, or reject files with long filenames or multipart encoding overhead. Leave 10% headroom under 900 KB."},
-    {"question":"How can I reduce a scanned PDF without blurring small text?","answer":"Converting colour paper scans to high-contrast grayscale preserves sharp ink strokes while cutting embedded image bytes cleanly."},
+    {"question":"How can I reduce a scanned PDF without blurring small text?","answer":"Scan again in gray at 150 to 200 DPI if you can, because a clean small scan beats a heavily compressed large one. If you cannot, compress once from the original and zoom in on the smallest print before you send it."},
     {"question":"Does local PDF compression upload tax forms or contracts?","answer":"No. SopKit runs PDF optimization locally inside browser memory without transmitting document bytes to servers."}
   ]
 },
@@ -613,7 +704,7 @@ export const blogs: BlogArticle[] = [
   "title": "How to Format and Clean JSON Online: A Developer Guide",
   "description": "Fix unreadable JSON, find structural errors, and format API responses for debugging, documentation, and development workflows.",
   "date": "2026-09-20",
-  "dateModified": "2026-09-20",
+  "dateModified": "2026-12-30",
   "readTimeMinutes": 8,
   "featuredToolRoutes": ["/json-formatter"],
   "intro": "APIs and webhook logs regularly return single-line minified JSON strings stretching tens of thousands of characters, making nested objects, missing arrays, or malformed syntax hard to spot. Formatting payloads cleanly into indented JSON—or repairing JSON5/trailing-comma variants—turns opaque logs into readable structures inside seconds.",
@@ -622,23 +713,23 @@ export const blogs: BlogArticle[] = [
       "heading": "Strict RFC 8259 JSON Rules vs Config Variants",
       "paragraphs": [
         "Standard JSON (`application/json`) permits only double-quoted property names, double-quoted strings, booleans, numbers, arrays, objects, and `null`. Trailing commas after the last item, `//` inline comments, single-quoted keys, or `undefined` values cause strict parsers to reject the entire payload cleanly.",
-        "When reading developer configs or slightly broken LLM outputs, JSON Studio, JSON Repair, JSON5 to JSON, and JSONC to JSON let you strip comments, fix trailing commas, and validate exact syntax before deploying config changes."
+        "For developer configs or slightly broken LLM output, JSON Repair fixes common syntax errors, and JSON5 to JSON and JSONC to JSON remove comments and trailing commas. Open the result in the JSON Formatter, which shows where a syntax error remains."
       ],
       "toolRoutes": ["/json-formatter", "/json-repair", "/json5-to-json"]
     },
     {
       "heading": "Practical Debugging & Schema Workflows",
       "paragraphs": [
-        "After prettifying an API response in JSON Formatter, sort object keys alphabetically to compare two payloads cleanly with JSON Diff, extract nested arrays with JSONPath, or convert JSON payloads directly into typed TypeScript interfaces or Go structs locally without leaking API tokens or customer data.",
-        "Keep a compressed minified copy (`2-space` vs `minify`) ready when inspecting wire payloads vs human documentation."
+        "After formatting an API response, you can compare two versions in the JSON Diff Checker, pull out a nested list with the JSONPath Tester, or turn a sample into TypeScript interfaces. All of this happens on your device, but remove live tokens before you paste a payload into a ticket or a chat.",
+        "Use an indented copy for reading and a minified copy for sending. The data is the same, and only the spaces differ."
       ],
-      "toolRoutes": ["/json-diff-checker", "/json-to-typescript"]
+      "toolRoutes": ["/json-diff-checker", "/json-path-extractor", "/json-to-typescript"]
     }
   ],
   "faqs": [
-    {"question":"Does formatting JSON alter key order or numeric precision?","answer":"Whitespace formatting never changes underlying values, though standard `JSON.parse` normalizes duplicate keys and standardizes numeric representation cleanly. Use JSON Sort Keys intentionally when ordering fields."},
+    {"question":"Does formatting JSON alter key order or numeric precision?","answer":"Not if the tool only changes spaces. Many formatters read the text with JSON.parse and print it again, though. That rounds whole numbers above 9,007,199,254,740,991 and keeps only the last value when a key appears twice in one object. If your data has long IDs, compare one of them before and after."},
     {"question":"Why did a config file fail in JSON.parse when my code editor accepted it?","answer":"Many editors support JSONC or JSON5 (comments and trailing commas), which standard JSON parsers reject until comments and trailing commas are stripped."},
-    {"question":"Can I format sensitive webhook payloads or API tokens safely?","answer":"Yes. SopKit's JSON Studio formats, repairs, diffs, and transforms data completely inside local browser memory without sending payloads to remote servers."}
+    {"question":"Can I format sensitive webhook payloads or API tokens safely?","answer":"The JSON Formatter works inside your browser and does not send what you paste to a server. A token is still best replaced with a dummy value, because it can stay in your clipboard or in a file you share later."}
   ]
 },
 	{
@@ -646,7 +737,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How to Compress a PDF Under 100KB for Online Forms",
 	  "description": "A practical guide to reducing a PDF below 100KB for application portals without destroying small text, signatures, or scanned details.",
 	  "date": "2026-09-20",
-	  "dateModified": "2026-09-20",
+	  "dateModified": "2026-12-30",
 	  "readTimeMinutes": 9,
 	  "featuredToolRoutes": [
 	    "/pdf-compressor",
@@ -667,17 +758,15 @@ export const blogs: BlogArticle[] = [
 	    {
 	      "heading": "How to Get Closer to 100KB",
 	      "paragraphs": [
-	        "Use the strongest compression that still preserves the information required by the form. After each export, check the actual file size and open the result. If the PDF contains a signature, tiny legal text, or a table, inspect those areas at normal viewing size rather than only zooming in on a desktop preview.",
-	        "If the file is still too large, the source may simply contain too much image data. Re-scan the original paper at a sensible resolution or recreate the page from the original text instead of repeatedly compressing an already compressed copy."
+	        "Open Compress PDF to 200 KB and press 100 KB, or type the limit from the form under Maximum (KB). The tool compresses the pictures first and keeps typed text selectable where it can. If that is not enough, the switch Turn pages into pictures if needed allows it to redraw whole pages, and it tells you which way it used.",
+	        "In our test a one-page color scan of 1.76 MB came down to 95.9 KB. Expect about 45 KB for each scanned page at the smallest setting that is still readable, so three scanned pages will not fit well under 100 KB. In that case send fewer pages, scan again in gray, or export the text from the program it was written in."
 	      ],
-	      "toolRoutes": [
-	        "/pdf-compressor"
-	      ]
+	      "toolRoutes": ["/pdf-compressor-under-200kb"]
 	    },
 	    {
 	      "heading": "When a Portal Wants a Very Specific Range",
 	      "paragraphs": [
-	        "Some portals specify a minimum and maximum file size instead of only a maximum. In that situation, an extremely small file is not automatically better. Aim for the accepted range while keeping enough quality for the person or system that will review the document.",
+	        "Some portals state a minimum as well as a maximum. Enter both, under Minimum (KB) and Maximum (KB). An extremely small file is not automatically better, so aim for the upper part of the range.",
 	        "Always read the current form instructions before choosing settings. Upload requirements can change between application cycles, and an old blog post or screenshot is not a substitute for the live instructions shown by the organization."
 	      ],
 	      "toolRoutes": [
@@ -1928,11 +2017,9 @@ export const blogs: BlogArticle[] = [
 	  "title": "Robots.txt and XML Sitemaps: A Practical SEO Guide",
 	  "description": "Understand how robots.txt and XML sitemaps differ, what each file is for, and how to avoid common crawling mistakes.",
 	  "date": "2026-09-20",
-	  "dateModified": "2026-11-12",
+	  "dateModified": "2026-12-30",
 	  "readTimeMinutes": 10,
-	  "featuredToolRoutes": [
-	    "/meta-tag-generator"
-	  ],
+	  "featuredToolRoutes": ["/robots-txt-generator", "/robots-txt-tester", "/sitemap-generator", "/xml-sitemap-validator"],
 	  "intro": "Robots.txt and XML sitemaps are often discussed together, but they solve different problems. A sitemap helps crawlers discover URLs you want to expose, while robots.txt communicates crawl rules. Neither file is a magic indexing switch. A healthy technical SEO setup uses both files consistently with the site's actual architecture.",
 	  "sections": [
 	    {
@@ -1941,9 +2028,7 @@ export const blogs: BlogArticle[] = [
 	        "A robots.txt file contains directives for crawlers about which paths they should or should not request. It can be useful for reducing unnecessary crawl activity on sections that are not valuable to search engines.",
 	        "Do not assume that a robots.txt rule is the same as a secure access-control mechanism. Sensitive information should be protected by authentication or server-side access controls, not merely by asking crawlers not to visit it."
 	      ],
-	      "toolRoutes": [
-	        "/meta-tag-generator"
-	      ]
+	      "toolRoutes": ["/robots-txt-generator", "/robots-txt-tester"]
 	    },
 	    {
 	      "heading": "A Sitemap Lists URLs You Want Discovered",
@@ -1962,7 +2047,7 @@ export const blogs: BlogArticle[] = [
 	    {
 	      "heading": "Review the Files After Site Changes",
 	      "paragraphs": [
-	        "Whenever your route structure changes, review both files. Pagination, migration work, archive routes, and generated landing pages can all introduce new URLs that need deliberate inclusion or exclusion.",
+	        "Whenever your route structure changes, review both files. Pagination, migration work, archive routes, and generated landing pages can all introduce new URLs that need deliberate inclusion or exclusion. The robots.txt Tester shows whether a rule blocks one address, and the XML Sitemap Validator checks the structure, scope and size of the sitemap.",
 	        "Use a search console or crawl-testing workflow to catch unexpected indexing and discovery problems. A generated file is only useful when it matches the site's real architecture."
 	      ]
 	    }
@@ -2132,7 +2217,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How to Remove Duplicate Lines From Text and Data",
 	  "description": "Clean lists, exports, tags, email addresses, and copied datasets by removing duplicate lines while preserving useful ordering.",
 	  "date": "2026-09-20",
-	  "dateModified": "2026-09-20",
+	  "dateModified": "2026-12-30",
 	  "readTimeMinutes": 8,
 	  "featuredToolRoutes": [
 	    "/remove-duplicate-lines"
@@ -2152,8 +2237,8 @@ export const blogs: BlogArticle[] = [
 	    {
 	      "heading": "Exact Duplicate Versus Meaningfully Duplicate",
 	      "paragraphs": [
-	        "Line-based tools normally compare the actual text. That means `Example.com` and `example.com` may be considered different strings even if your application treats them as equivalent.",
-	        "Whitespace creates a similar issue. A line with an accidental trailing space can look identical to a human while remaining technically different. Clean obvious formatting noise before interpreting the deduplicated result."
+	        "Line-based tools compare the actual text. In Remove Duplicate Lines the Case sensitive switch is on at first, so `Example.com` and `example.com` count as two different lines. Turn it off if your list should treat them as one.",
+	        "Whitespace creates a similar issue. A line with an accidental trailing space can look identical to a human while remaining technically different. The tool therefore trims spaces at both ends unless you switch that off. Spaces inside a line still count."
 	      ]
 	    },
 	    {
@@ -2177,7 +2262,7 @@ export const blogs: BlogArticle[] = [
 	  "faqs": [
 	    {
 	      "question": "Does removing duplicate lines keep the first copy?",
-	      "answer": "Many line-based deduplication workflows preserve the first occurrence and remove later repeats, but the exact behaviour depends on the tool. Verify the output if ordering matters."
+	      "answer": "Remove Duplicate Lines does: the first copy stays where it is and later copies go. You can also list only the lines that repeat, or only those that appear once. Other tools may behave differently, so check the result when order matters."
 	    },
 	    {
 	      "question": "Why are two visually identical lines not considered duplicates?",
@@ -2476,7 +2561,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How to Compress a PDF for Email Without Losing Quality",
 	  "description": "Why PDFs grow too big for email, how attachment limits really work, and how to shrink scans and image-heavy files while keeping every page readable.",
 	  "date": "2026-09-20",
-	  "dateModified": "2026-11-15",
+	  "dateModified": "2026-12-30",
 	  "readTimeMinutes": 8,
 	  "featuredToolRoutes": [
 	    "/pdf-compressor",
@@ -2488,8 +2573,8 @@ export const blogs: BlogArticle[] = [
 	    {
 	      "heading": "Know the limit you are aiming for",
 	      "paragraphs": [
-	        "Gmail and Yahoo Mail accept up to 25 MB of attachments per message, and Outlook.com allows 20 MB. Gmail offers to turn anything larger into a Google Drive link instead of attaching it. Company mail servers set their own caps, and some are well below those consumer figures, so if you are writing to a business, a university or a government office, assume a smaller limit unless you know otherwise.",
-	        "There is also a hidden overhead. Email carries attachments as base64 text, which makes them roughly a third larger in transit than they are on disk. A 19 MB PDF can therefore arrive as a message of about 25 MB. In practice, aim for a file comfortably under the stated limit: 15 MB for a 20 to 25 MB cap, and under 7 MB if you suspect a 10 MB corporate limit.",
+	        "Gmail, Yahoo Mail and Outlook.com each accept up to 25 MB of attachments per message. Gmail turns anything larger into a Google Drive link instead of attaching it. Company mail servers set their own caps, and some are well below those consumer figures, so if you are writing to a business, a university or a government office, assume a smaller limit unless you know otherwise.",
+	        "There is also a hidden overhead. Email carries attachments as base64 text, which makes them roughly a third larger in transit than they are on disk. A 19 MB PDF can therefore arrive as a message of about 25 MB. In practice, aim for a file comfortably under the stated limit: 15 MB for a 25 MB cap, and under 7 MB if you suspect a 10 MB corporate limit.",
 	        "If the recipient will open the file on a phone over mobile data, smaller is kinder even when the limit allows more. A 2 MB report downloads in seconds; a 20 MB one may not finish on a weak connection."
 	      ]
 	    },
@@ -2504,12 +2589,12 @@ export const blogs: BlogArticle[] = [
 	    {
 	      "heading": "How the SopKit PDF Compressor shrinks a file",
 	      "paragraphs": [
-	        "The compressor works by redrawing each page. PDF.js renders the page onto a canvas, the canvas is saved as a JPEG at the quality you choose, and pdf-lib assembles those JPEGs into a new PDF. Everything happens in your browser tab; the document is not uploaded. The PDF.js library itself is downloaded from a public CDN the first time you run it.",
-	        "Low (High Quality): JPEG quality 85% with the page rendered at 100% of its size in points, which for an A4 page means an image 595 x 842 pixels, about 72 pixels per inch.",
-	        "Recommended: JPEG quality 70% at 75% scale, so an A4 page becomes an image of roughly 446 x 631 pixels.",
-	        "Extreme (Lower Quality): JPEG quality 40% at 50% scale, about 298 x 421 pixels for an A4 page.",
-	        "Custom Settings: two sliders, one for JPEG quality from 10% to 100% and one for resolution from 20% to 100%.",
-	        "Those pixel figures explain both the strength and the limit of this method. A scanned page that was 2480 pixels wide becomes 595 pixels wide or less, which removes most of its weight. But 72 pixels per inch is screen resolution, not print resolution. The output is designed to be read on a screen, and very small print such as footnotes or the fine text on a stamp can soften, especially at 75% and 50% scale."
+	        "The PDF Compressor looks for the pictures stored in the file, gives them fewer pixels and saves them again as JPEG. Typed text, links and form fields are left alone, so the words can still be selected and searched. Everything happens in your browser tab, and the document is not uploaded.",
+	        "Light (200 DPI): for printing. A scanned A4 page keeps about 1650 x 2340 pixels.",
+	        "Medium (150 DPI): for e-mail and reading on a screen. A scanned A4 page keeps 1240 x 1754 pixels.",
+	        "Strong (100 DPI): for tight upload limits. About 830 x 1170 pixels are left, and small print in a scan can become hard to read.",
+	        "Under a size: the second tab. You type the largest size in KB, and the tool lowers the pictures step by step until the file fits. If that is not enough, the switch Turn pages into pictures if nothing else helps allows it to redraw whole pages.",
+	        "To see what the levels do, we ran a color scan of four A4 pages at 300 DPI through all three. It went from 6.23 MB to 2.05 MB with Light, 1.08 MB with Medium and 0.5 MB with Strong. Your numbers will differ with the paper, the colors and the scanner. A file that was already compressed hardly shrinks a second time."
 	      ],
 	      "toolRoutes": [
 	        "/pdf-compressor"
@@ -2520,8 +2605,8 @@ export const blogs: BlogArticle[] = [
 	      "paragraphs": [
 	        "Step 1: finish the document first. Merge the pages you need, put them in order and delete blank or duplicate scans. Compressing a draft and then editing it again wastes effort and can recompress already-compressed images.",
 	        "Step 2: remove what the recipient does not need. Cutting a 30-page bundle down to the 8 pages that were requested is the only reduction that loses nothing. The Remove Pages tool or the PDF Splitter does this without re-encoding the remaining pages.",
-	        "Step 3: run the compressor with Low (High Quality) first. For a pile of phone-camera scans this alone often brings the file well under an email limit, while keeping the most detail.",
-	        "Step 4: only if the result is still too large, try Recommended, and then Extreme. Read the New Size figure each time; the tool shows the percentage saved, or 'Already Optimized' if the new file is not smaller.",
+	        "Step 3: run the compressor with Light (200 DPI) first if the recipient may print the file, or with Medium (150 DPI) if it will be read on a screen.",
+	        "Step 4: only if the result is still too large, choose a stronger level, and always start from the original, not from the compressed copy. The tool shows the size before and after and how many pictures it made smaller.",
 	        "Step 5: open the compressed copy and zoom to 200% on the hardest page: the one with the smallest text, a signature, a table of figures or a photo ID. If you can read it comfortably, so can the recipient."
 	      ],
 	      "toolRoutes": [
@@ -2531,11 +2616,11 @@ export const blogs: BlogArticle[] = [
 	      ]
 	    },
 	    {
-	      "heading": "What you give up when pages become images",
+	      "heading": "When whole pages become pictures",
 	      "paragraphs": [
-	        "Because every page is replaced by a picture of itself, the compressed file loses its text layer. You cannot select, search or copy the words, and screen readers cannot read them. Clickable links, bookmarks, fillable form fields and comments are also dropped.",
-	        "That trade-off is fine for a scanned marksheet, a signed form or a set of receipts, which were images to begin with. It is a poor fit for a contract the recipient needs to search, a form they must fill in, or an accessible document. For those, keep the original and reduce size by removing pages or splitting the file instead.",
-	        "Text-heavy PDFs can even grow when rasterised, because a page of font instructions is smaller than a picture of the same page. If the compressor reports 'Already Optimized', believe it and send the original."
+	        "The three levels never touch your text. Only the switch under Under a size can turn pages into pictures. The words can then no longer be selected, searched or read aloud by a screen reader, and links and form fields stop working. The tool tells you when it had to go that far.",
+	        "That is fine for a scanned marksheet, a signed form or a set of receipts, which were pictures to begin with. It is a poor fit for a contract the recipient needs to search or a form they must fill in. For those, leave the switch off and remove pages or split the file instead.",
+	        "A digital signature is the one thing no compression survives. The new copy looks the same, but a signature check on it fails, so send the signed original if the signature matters."
 	      ]
 	    },
 	    {
@@ -2552,7 +2637,7 @@ export const blogs: BlogArticle[] = [
 	      "heading": "A worked example",
 	      "paragraphs": [
 	        "Suppose you need to email a 14-page scanned application bundle, 31 MB in total, to an office whose limit you do not know. That is over 2 MB per page, which points straight at scan resolution.",
-	        "First remove the two blank backs of single-sided pages, leaving 12 pages. Then run the compressor at Low (High Quality). Each page is now a JPEG roughly 595 pixels wide instead of a 2480-pixel scan, so the size falls dramatically; the exact figure depends on how much detail and colour the scans contain. If the result is under about 7 MB, stop there, check the signature page at 200% zoom and send it. If it is still too large, repeat with Recommended.",
+	        "First remove the two blank backs of single-sided pages, which leaves 12 pages and roughly 27 MB. If your scan shrinks like our test file, Light brings it to about 9 MB and Medium to between 4 and 5 MB. For an unknown limit, under 7 MB is the safer aim, so Medium is the level to try. Check the signature page at 200% zoom and send it.",
 	        "Keep the 31 MB original. If the office later asks for a print-quality copy, you can send it through a shared link without having lost anything."
 	      ]
 	    }
@@ -2560,23 +2645,23 @@ export const blogs: BlogArticle[] = [
 	  "faqs": [
 	    {
 	      "question": "What size should a PDF be for email?",
-	      "answer": "Stay comfortably below the provider's attachment limit because encoding adds about a third in transit. For Gmail's 25 MB or Outlook.com's 20 MB, aim for 15 MB or less; for unknown business servers, under 7 MB is safer."
+	      "answer": "Stay comfortably below the provider's attachment limit because encoding adds about a third in transit. For the 25 MB of Gmail, Yahoo Mail or Outlook.com, aim for 15 MB or less; for unknown business servers, under 7 MB is safer."
 	    },
 	    {
 	      "question": "Will compressing a PDF make the text blurry?",
-	      "answer": "With this compressor each page becomes a JPEG image, so very small text can soften at lower settings. Start with Low (High Quality), and zoom to 200% on the page with the smallest print before sending."
+	      "answer": "Typed text stays sharp at every level, because only pictures are made smaller. In a scan the text is part of the picture, so small print gets softer at each stronger level. Zoom to 200% on the page with the smallest print before sending."
 	    },
 	    {
 	      "question": "Can I still search the PDF after compression?",
-	      "answer": "No. The text layer, links and form fields are not kept because every page is redrawn as an image. Keep the original if the recipient needs searchable or fillable pages."
+	      "answer": "Yes, as long as the original could be searched. The text layer stays unless you allowed the tool to turn pages into pictures. A scan has no text to search in the first place; an OCR tool can add it."
 	    },
 	    {
 	      "question": "Why did my PDF not get smaller?",
-	      "answer": "Typed documents store text very efficiently, and a picture of a page can be larger than the page itself. If the tool reports Already Optimized, the file is not image-heavy; remove pages or split it instead."
+	      "answer": "Typed documents hold little that can be made smaller, and pictures that were compressed before do not shrink much again. The tool tells you which of the two it found. Remove pages or split the file instead."
 	    },
 	    {
 	      "question": "Is my document uploaded when I compress it?",
-	      "answer": "No. The PDF is opened and rebuilt inside your browser. Only the PDF.js rendering library is downloaded from a CDN, and none of your document is sent with that request."
+	      "answer": "No. The PDF is opened and rebuilt inside your browser, and the finished file is saved straight to your device."
 	    }
 	  ]
 	},
@@ -3186,7 +3271,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "GST Calculation Explained With Examples",
 	  "description": "Add GST to a price, remove it from an inclusive total, split it into CGST, SGST or IGST, and avoid the common invoice mistakes, with worked examples.",
 	  "date": "2026-11-15",
-	  "dateModified": "2026-11-15",
+	  "dateModified": "2026-12-30",
 	  "readTimeMinutes": 7,
 	  "featuredToolRoutes": [
 	    "/gst-calculator",
@@ -3200,7 +3285,7 @@ export const blogs: BlogArticle[] = [
 	        "When you know the taxable value, the price before GST, the calculation has two steps. GST amount = taxable value x rate / 100. Invoice total = taxable value + GST amount.",
 	        "Example 1: a service billed at Rs 2,500 at 18% GST. The tax is 2,500 x 18 / 100 = Rs 450, so the total is Rs 2,950.",
 	        "Example 2: goods worth Rs 12,000 taxed at 5%. The tax is Rs 600, and the total is Rs 12,600.",
-	        "This is exactly what the SopKit GST calculator does. Type the exclusive base amount and the rate, and it shows the base, the tax and the total to two decimal places. It opens with Rs 100 at 18%, which reads Base 100.00, Tax 18.00, Total 118.00."
+	        "The SopKit GST calculator does this under Mode, with Add GST to base amount (exclusive). Type the amount and the rate, and it shows the base, the tax and the total to two decimal places."
 	      ],
 	      "toolRoutes": [
 	        "/gst-calculator"
@@ -3213,7 +3298,7 @@ export const blogs: BlogArticle[] = [
 	        "Formula: taxable value = inclusive price / (1 + rate / 100), and GST = inclusive price - taxable value.",
 	        "Example 3: a receipt for Rs 1,180 at 18%. The taxable value is 1,180 / 1.18 = Rs 1,000, and the GST inside it is Rs 180.",
 	        "Example 4: a Rs 5,900 laptop bag at 18% has a taxable value of Rs 5,000 and GST of Rs 900. A Rs 1,050 item at 5% has a taxable value of Rs 1,000 and GST of Rs 50.",
-	        "The calculator works forward only, so for inclusive prices do the division first and then type the taxable value in to confirm the split."
+	        "The calculator does this too. Choose Remove GST from total (inclusive) under Mode. It opens that way with Rs 118 at 18%, which gives a base of 100.00 and GST of 18.00."
 	      ]
 	    },
 	    {
@@ -3230,7 +3315,7 @@ export const blogs: BlogArticle[] = [
 	        "Within one state: the tax is split equally between Central GST and State GST. An 18% supply shows CGST at 9% and SGST at 9%. On the Rs 2,500 service from Example 1, that is Rs 225 CGST plus Rs 225 SGST.",
 	        "Union territories: in a union territory without its own legislature, UTGST replaces SGST, with the same half-and-half split.",
 	        "Between two states: the whole tax is charged as Integrated GST. The same Rs 2,500 service sold to a client in another state carries Rs 450 IGST at 18%.",
-	        "The total tax is the same in every case. Only the split, and which government receives it, changes. Getting the label wrong does not change what the buyer pays, but it does create filing problems, so check where the supply is made before preparing the invoice."
+	        "The total tax is the same in every case. Only the split, and which government receives it, changes. Getting the label wrong does not change what the buyer pays, but it does create filing problems, so check where the supply is made before preparing the invoice. In the calculator, Supply type switches between Intra-state (CGST + SGST) and Inter-state (IGST)."
 	      ]
 	    },
 	    {
@@ -3401,130 +3486,97 @@ export const blogs: BlogArticle[] = [
 	  ]
 	},
 	{
-	  "slug": "resize-photo-and-signature-for-exam-forms",
-	  "title": "Resize Photo and Signature for Exam Forms",
-	  "description": "Why exam portals reject photos and signatures, how pixel size, KB limits and centimetres relate, and how to prepare files that pass SSC, NEET and UPSC checks.",
-	  "date": "2026-11-15",
-	  "dateModified": "2026-11-15",
-	  "readTimeMinutes": 7,
-	  "featuredToolRoutes": [
-	    "/ssc-photo-resizer",
-	    "/neet-photo-resizer",
-	    "/upsc-photo-resizer",
-	    "/signature-resizer-under-20kb"
-	  ],
-	  "intro": "Online application forms for recruitment and entrance exams check two things about every image you upload: its dimensions and its file size. A good photo that misses either check is rejected, often with an unhelpful error. This guide explains what those checks measure, how the SopKit exam resizers meet them, and how to prepare a photo and signature so the first upload succeeds. Specifications change between notifications, so always compare with the current official bulletin before submitting.",
-	  "sections": [
-	    {
-	      "heading": "Pixels, kilobytes and centimetres are three different things",
-	      "paragraphs": [
-	        "Dimensions are measured in pixels, such as 350 x 450. File size is measured in kilobytes, such as 20 to 50 KB. A notification may also give a print size in centimetres, such as 3.5 x 4.5 cm. They are linked but not interchangeable.",
-	        "Centimetres only become pixels once you choose a resolution. A width of 3.5 cm is 1.378 inches, so at 254 pixels per inch it is 350 pixels. That is why 350 x 450 pixels and 3.5 x 4.5 cm describe the same photo for most portals.",
-	        "File size depends on the pixels and on how hard the JPEG is compressed. The same 350 x 450 photo can be 15 KB or 80 KB depending on the JPEG quality and how much fine detail the picture contains. That is why resizing alone does not guarantee a file inside the KB window; the compression has to be tuned as well."
-	      ]
-	    },
-	    {
-	      "heading": "Presets built into the SopKit exam resizers",
-	      "paragraphs": [
-	        "Each exam page loads a preset for the photo and for the signature. You can edit any value before processing if your notification says something different.",
-	        "SSC: photo 350 x 450 pixels between 20 and 50 KB; signature 350 x 200 pixels between 10 and 20 KB.",
-	        "NEET: photo 480 x 640 pixels between 10 and 200 KB; signature 350 x 150 pixels between 4 and 30 KB.",
-	        "UPSC: photo and signature 350 x 350 pixels, each between 20 and 300 KB.",
-	        "JEE and CUET: photo 350 x 450 pixels between 10 and 200 KB; signature 350 x 150 pixels between 4 and 30 KB.",
-	        "Railway (RRB): photo 350 x 450 pixels between 20 and 50 KB; signature 350 x 150 pixels between 10 and 20 KB.",
-	        "The KB windows follow the ranges these exams have published in recent cycles. The pixel sizes are sensible defaults inside each exam's accepted range; where a notification allows a range of dimensions, as UPSC does, any size within it is valid."
-	      ],
-	      "toolRoutes": [
-	        "/ssc-photo-resizer",
-	        "/neet-photo-resizer",
-	        "/upsc-photo-resizer",
-	        "/jee-photo-resizer"
-	      ]
-	    },
-	    {
-	      "heading": "How the resizer meets both checks",
-	      "paragraphs": [
-	        "When you upload a JPG or PNG, the tool crops the picture to the target shape and scales it to the exact pixel size. The crop is centred, so a photo that is wider than the target loses equal amounts from the left and right, and a taller one loses equal amounts from the top and bottom. If your face is not in the middle of the original, crop it roughly first so the centre crop does not cut off your chin or hair.",
-	        "Next it compresses the result as a JPEG. It starts at quality 0.9 and runs up to twelve rounds of a binary search: if the file is above the maximum KB it lowers the quality, and if it is below the minimum it raises it, stopping as soon as the size lands inside the window.",
-	        "The output panel shows the final dimensions and file size and marks the result either Compliant with target rules or Size mismatch. Download JPEG saves the file, and the whole process runs in your browser without uploading the image."
-	      ]
-	    },
-	    {
-	      "heading": "Signatures need a different treatment",
-	      "paragraphs": [
-	        "A signature is dark ink on paper, and phone photos of paper usually come out grey, shadowed or slightly blue. That background wastes kilobytes and can make a portal's preview look smudged.",
-	        "The Signature Resizer cleans the scan before compressing it. It paints a pure white background, raises contrast to 1.4x and brightness to 1.1x by default to push grey paper towards white, and offers an optional black-and-white mode with an adjustable ink threshold (128 by default). It then resizes to 350 x 150 pixels and searches for the highest JPEG quality that stays under the KB limit, 20 KB unless you change it. If the result is far below the limit it tries a higher quality, so the strokes stay as clean as the cap allows.",
-	        "For a tidy signature, sign in black or dark blue ink on plain white paper, leave space around it, and photograph it in daylight without your phone's shadow falling across the page."
-	      ],
-	      "toolRoutes": [
-	        "/signature-resizer-under-20kb"
-	      ]
-	    },
-	    {
-	      "heading": "Taking a photo that will be accepted",
-	      "paragraphs": [
-	        "Most rejections that are not about size are about content. Use a recent photo against a plain light background, facing the camera, with the face filling most of the frame and both ears visible where the notice asks for it. Avoid caps, dark glasses and heavy shadows.",
-	        "Natural window light from the front gives even skin tones without harsh shadows. Hold the phone at eye level, at arm's length or a little further, and take several shots so you can choose the sharpest.",
-	        "If you need a passport-style portrait on a white or blue background, the Passport Photo Maker can frame and straighten it before you run it through the exam resizer."
-	      ],
-	      "toolRoutes": [
-	        "/passport-photo-maker"
-	      ]
-	    },
-	    {
-	      "heading": "Step by step",
-	      "paragraphs": [
-	        "Step 1: open the page for your exam and read the preset values against your current notification. Edit width, height, minimum and maximum KB if anything differs.",
-	        "Step 2: choose Passport Photo mode and upload the photo. The tool processes it automatically.",
-	        "Step 3: check the preview. Make sure the crop has not cut off part of the head, and that the status reads Compliant with target rules.",
-	        "Step 4: download the JPEG and give it a clear name, such as photo-ssc.jpg.",
-	        "Step 5: switch to Signature mode on the same page, or use the dedicated Signature Resizer for a scanned signature that needs cleaning, and repeat.",
-	        "Step 6: upload both files to the portal and check its preview before final submission."
-	      ]
-	    },
-	    {
-	      "heading": "Fixing the usual errors",
-	      "paragraphs": [
-	        "File too large: lower the maximum KB slightly below the limit, for example 48 instead of 50, and reprocess. Portals sometimes count a kilobyte as 1,000 bytes rather than 1,024, so a file shown as 49.5 KB on your device can be slightly over a 50 KB limit on theirs.",
-	        "File too small: very plain pictures, like a signature on bright white paper, can stay below the minimum even at high quality. Reprocess with a higher-detail scan, or for signatures switch off the black-and-white mode, which produces very small files.",
-	        "Wrong dimensions: some portals check the exact pixel size. Confirm the numbers in the settings panel before processing, and do not edit the downloaded file in another app, which can change it.",
-	        "Blurry result: start from a sharper original. Compression cannot add detail that the original photo does not have.",
-	        "Only a fixed cap such as 20 KB: the Compress Image to 20KB page uses the same engine with a 350 x 350 frame and a 5 to 20 KB window for forms that state only a maximum size."
-	      ],
-	      "toolRoutes": [
-	        "/compress-image-to-20kb"
-	      ]
-	    }
-	  ],
-	  "faqs": [
-	    {
-	      "question": "What is the photo size for SSC exams?",
-	      "answer": "The SopKit SSC preset produces a 350 x 450 pixel JPEG between 20 and 50 KB, and a 350 x 200 pixel signature between 10 and 20 KB. Check the current SSC notice for any change before uploading."
-	    },
-	    {
-	      "question": "What photo and signature sizes does NEET accept?",
-	      "answer": "Recent NTA bulletins have asked for a photo of 10 to 200 KB and a signature of 4 to 30 KB. The NEET preset produces a 480 x 640 photo and a 350 x 150 signature within those ranges."
-	    },
-	    {
-	      "question": "How do I convert 3.5 x 4.5 cm to pixels?",
-	      "answer": "Pixels depend on resolution. At 254 pixels per inch, 3.5 x 4.5 cm is 350 x 450 pixels, which is the size most Indian exam portals expect."
-	    },
-	    {
-	      "question": "Why does the portal say my photo is too large when it shows 49 KB on my phone?",
-	      "answer": "Some portals count 1 KB as 1,000 bytes. Set the maximum a few KB below the limit, such as 47 or 48 KB, and reprocess."
-	    },
-	    {
-	      "question": "Are my photo and signature uploaded to SopKit?",
-	      "answer": "No. Cropping, resizing and compression all run in your browser, and the result is saved straight to your device."
-	    }
-	  ]
+		slug: "resize-photo-and-signature-for-exam-forms",
+		title: "Resize Photo and Signature for Exam Forms",
+		description: "Current photo and signature limits for UPSC, NEET, JEE, CUET, IBPS, SSC, RRB and PAN in one place, and how pixels, KB and centimeters fit together.",
+		date: "2026-11-15",
+		dateModified: "2026-12-30",
+		readTimeMinutes: 5,
+		featuredToolRoutes: ["/form-image-size-checker", "/neet-photo-resizer", "/ibps-photo-resizer", "/upsc-photo-resizer"],
+		intro: "Every exam body has its own upload rules, and several of them have changed recently. SSC and the railways stopped taking photo files. UPSC now wants three signatures. This page collects the current numbers with the document each one comes from, then explains how to hit them without ruining the picture. We read all the documents on 29 December 2026.",
+		sections: [
+			{
+				heading: "Limits by form, with the source",
+				paragraphs: [
+					"UPSC (instructions on the portal, 4 February 2026): photo 20 to 200 KB with the face covering 75%, three signatures in one file of 20 to 100 KB and 350 to 500 pixels.",
+					"NEET (UG) (information bulletin of 8 February 2026, pages 15 to 17): passport photo 10 to 200 KB, signature 10 to 100 KB, finger and thumb impressions of both hands 10 to 200 KB, and a live photo. The 4 x 6 inch postcard photo is a print that you paste on a sheet for the exam day. It is not uploaded.",
+					"JEE (Main) (information bulletin of 24 October 2026, pages 8 and 9): color photo 10 to 200 KB, signature 10 to 100 KB, and a live photo.",
+					"CUET (UG) (information bulletin of 3 January 2026, pages 9 and 10): color photo 10 to 200 KB, signature 10 to 50 KB, a live photo, and an ID proof picture for those who register without Aadhaar or DigiLocker.",
+					"IBPS (CRP PO/MT-XVI, 30 June 2026, Annexure III): photo 20 to 50 KB, 200 x 230 pixels preferred; signature 10 to 20 KB, 140 x 60; left thumb 20 to 50 KB, 240 x 240; handwritten declaration 50 to 100 KB, 800 x 400.",
+					"SSC (Junior Engineer notice, 2 September 2026): live photo, no file; signature 10 to 20 KB, about 6.0 x 2.0 cm. RRB Group D (CEN 09/2025, 30 January 2026): live photo, no file; signature 30 to 49 KB, at least 140 x 60 pixels.",
+					"PAN: Protean takes photo and signature up to 50 KB each at 200 DPI. UTIITSL wants a photo of 213 x 213 pixels under 30 KB and a black and white signature under 60 KB.",
+				],
+				toolRoutes: ["/upsc-photo-resizer", "/neet-photo-resizer", "/jee-photo-resizer", "/cuet-photo-resizer", "/ibps-photo-resizer", "/pan-card-photo-resizer"],
+			},
+			{
+				heading: "Pixels, kilobytes and centimeters are three different things",
+				paragraphs: [
+					"Pixels are the number of dots in the picture. Kilobytes are the weight of the file. Two photos of 413 x 531 pixels can weigh 25 KB and 250 KB, because JPEG quality and detail decide the weight.",
+					"Centimeters only exist on paper. A file has no centimeters until somebody assumes a resolution in dots per inch. 3.5 x 4.5 cm is 413 x 531 pixels at 300 DPI, 276 x 354 at 200 DPI and 138 x 177 at 100 DPI. If a notice gives centimeters without DPI, 300 is a sensible choice for a photo.",
+					"That is also why changing the DPI number alone does not make a file lighter. It changes a label inside the file, not the dots.",
+				],
+				toolRoutes: ["/resize-image-in-cm"],
+			},
+			{
+				heading: "The lower limit is where people fail",
+				paragraphs: [
+					"Everybody knows a file can be too big. Fewer people notice that nearly every range above also has a lower end. A signature of 6 KB is refused by UPSC, all the NTA exams, IBPS, SSC and the railways.",
+					"The resizers on this site aim for the whole range. They keep the pixels, raise the JPEG quality as far as the upper limit allows, and if a clean signature is still too light, they add unused data that picture viewers skip. The page tells you when it does so.",
+				],
+			},
+			{
+				heading: "Photo and signature need opposite treatment",
+				paragraphs: [
+					"A photo is cropped. You choose the part of the picture that fills the frame, with the head at the size the form wants. The resizers show a dashed oval for the head, and you drag and zoom until hair and chin meet it.",
+					"A signature is trimmed and then fitted whole. Cropping it to a fixed shape would cut the first or the last letter. Turning gray paper into white helps twice: the ink stands out, and a white area costs almost no kilobytes.",
+				],
+				toolRoutes: ["/signature-resizer-under-20kb"],
+			},
+			{
+				heading: "Check the finished file, not the original",
+				paragraphs: [
+					"Kilobytes are counted in two ways. Some systems use 1,000 bytes, others 1,024. A file of 50,600 bytes is 49.4 KB on one screen and 50.6 KB on another, and a portal with a limit of 50 KB may refuse it. Stay a little below the limit.",
+					"The size checker reads the type, KB, pixels and file name of your finished file and compares them with the rules listed here. It also notices a PNG that was only renamed to .jpg, which portals refuse with an error message that explains nothing.",
+				],
+				toolRoutes: ["/form-image-size-checker"],
+			},
+			{
+				heading: "What software cannot judge for you",
+				paragraphs: [
+					"A file can meet every number and still be rejected, because people look at the pictures too. A shadow behind the head, closed eyes, a cropped ear or a signature that does not match the one on the exam sheet are all common reasons in the documents above.",
+					"And rules change between notices. If yours says something else than this page, follow your notice: every resizer here has boxes for width, height, minimum and maximum KB that you can overwrite.",
+				],
+			},
+		],
+		faqs: [
+			{
+				question: "Which exam forms still take a photo file?",
+				answer: "Of the ones we read: UPSC, NEET (UG), JEE (Main), CUET (UG), IBPS and PAN. SSC and RRB Group D take only a live photo. All of these except PAN want a live photo in addition to the file.",
+			},
+			{
+				question: "Is the NEET postcard photo uploaded?",
+				answer: "No. The 2026 bulletin asks for the 4 x 6 inch print on the sheet that comes with the admit card. The upload is the passport size photo.",
+			},
+			{
+				question: "How do I convert 3.5 x 4.5 cm to pixels?",
+				answer: "Divide by 2.54 and multiply by the DPI. At 300 DPI that gives 413 x 531 pixels, at 200 DPI 276 x 354.",
+			},
+			{
+				question: "Can I use one photo for all forms?",
+				answer: "One good original, yes. One finished file, no. UPSC wants a very tight crop and the name photo.jpg, IBPS prefers 200 x 230 pixels, and PAN at UTIITSL wants a square.",
+			},
+			{
+				question: "Are my photos uploaded to SopKit?",
+				answer: "No. The pictures are opened, changed and saved inside your browser.",
+			},
+		],
 	},
 	{
 	  "slug": "cgpa-to-percentage-conversion-guide",
 	  "title": "CGPA to Percentage: CBSE 9.5 Rule and Other Formulas",
 	  "description": "Where the CBSE 9.5 multiplier comes from, how university formulas differ, worked conversions, and how to state the right percentage on job and admission forms.",
 	  "date": "2026-11-15",
-	  "dateModified": "2026-11-15",
+	  "dateModified": "2026-12-30",
 	  "readTimeMinutes": 6,
 	  "featuredToolRoutes": [
 	    "/cgpa-to-percentage-calculator",
@@ -3537,7 +3589,7 @@ export const blogs: BlogArticle[] = [
 	      "heading": "SGPA and CGPA in one paragraph",
 	      "paragraphs": [
 	        "Under a 10-point grading system each course result is turned into grade points, for example 10 for O or A+, 9 for A and so on down the scale your university uses. The SGPA for a semester is the credit-weighted average of those points: multiply each course's grade points by its credits, add them up and divide by the total credits. The CGPA is the cumulative figure over all semesters so far, normally weighted by credits as well. When every semester carries the same credits, it equals the simple average of the SGPAs.",
-	        "If you have semester SGPAs but no cumulative figure yet, the CGPA calculator averages them for you. Check whether your university weights by credits, since semesters with different credit loads change the answer."
+	        "If you have semester SGPAs but no cumulative figure yet, the CGPA calculator works it out. Enter the credits of each semester to weight them, or leave the credits empty to get a plain average. The two differ when semesters carry different credits."
 	      ],
 	      "toolRoutes": [
 	        "/cgpa-calculator"
@@ -3556,9 +3608,9 @@ export const blogs: BlogArticle[] = [
 	      "paragraphs": [
 	        "Universities generally use one of three shapes of rule.",
 	        "Straight multiplication: percentage = CGPA x a factor. The factor may be 9.5, 10 or another number set by the university.",
-	        "Offset formulas: a constant is subtracted or added. VTU, for example, publishes percentage = (CGPA - 0.75) x 10, so a CGPA of 8.4 becomes 76.5 percent rather than the 79.8 percent the CBSE rule would give.",
+	        "Offset formulas: a constant is subtracted or added. VTU's website, for example, gives percentage = (CGPA - 0.75) x 10 for its 2015, 2017 and 2018 schemes only, so a CGPA of 8.4 becomes 76.5 percent rather than the 79.8 percent the CBSE rule would give.",
 	        "Equivalence tables: some universities print a table of CGPA bands and equivalent percentages, or a class or division for each band, on the transcript or in the ordinance.",
-	        "The same CGPA can therefore produce noticeably different percentages. A 7.2 is 68.4 percent at 9.5x, 72.0 percent at 10x and 64.5 percent under the VTU formula. If a job requires 65 percent, the formula decides whether you qualify."
+	        "The rule can also depend on the scheme you studied under. VTU's 2022 regulations (clause 22OB 6.7) use percentage = CGPA x 10, so an 8.4 is 84 percent there and 76.5 percent under VTU's older formula. The effect can decide an application: a 7.2 is 72.0 percent at 10x, 68.4 percent at 9.5x and 64.5 percent under the older VTU formula, and a job that asks for 65 percent accepts only two of the three."
 	      ]
 	    },
 	    {
@@ -3572,8 +3624,8 @@ export const blogs: BlogArticle[] = [
 	      "heading": "Using the SopKit calculator",
 	      "paragraphs": [
 	        "The CGPA to Percentage calculator multiplies your CGPA by the factor you pick and shows the result to one decimal place, with the formula printed underneath so you can quote it. It offers three factors: CBSE / Standard (9.5x), Direct Ratio (10.0x) and Custom University (9.0x).",
-	        "If your university uses one of those multipliers, the calculator gives the answer directly. If it uses an offset formula such as VTU's, or a table, do the calculation by hand from the published rule; the multiplier options will not match it.",
-	        "The page also has SGPA, CGPA and Required Marks tabs, so you can compute a semester figure, the cumulative CGPA and the convert step in one place. Nothing you type is stored."
+	        "If your university uses one of those multipliers, the calculator gives the answer directly. VTU's 2022 scheme is the 10.0x option. If your rule subtracts a number, such as the one for VTU's older schemes, or uses a table, do the calculation by hand from the published rule; the multiplier options will not match it.",
+	        "The page also has tabs named SGPA, CGPA and Marks needed, so you can compute a semester figure, the cumulative CGPA and the percentage in one place. Nothing you type is stored."
 	      ],
 	      "toolRoutes": [
 	        "/cgpa-to-percentage-calculator"
@@ -3585,7 +3637,7 @@ export const blogs: BlogArticle[] = [
 	        "Eligibility rules are often written as a minimum percentage. To find the CGPA you need, reverse the formula.",
 	        "With the 9.5 rule: CGPA needed = percentage / 9.5. A 60 percent cut-off needs a CGPA of about 6.32, and 75 percent needs about 7.89.",
 	        "With the 10x rule: divide by 10. 60 percent needs 6.0.",
-	        "With the VTU formula: CGPA needed = percentage / 10 + 0.75. 60 percent needs 6.75.",
+	        "With VTU's formula for the 2015 to 2018 schemes: CGPA needed = percentage / 10 + 0.75. 60 percent needs 6.75.",
 	        "When a requirement says '60 percent or equivalent CGPA', the equivalent is defined by your university's conversion, so use that rather than guessing."
 	      ]
 	    },
@@ -3610,11 +3662,11 @@ export const blogs: BlogArticle[] = [
 	    },
 	    {
 	      "question": "Is 8 CGPA equal to 80 percent?",
-	      "answer": "Only under a direct 10x ratio. With the 9.5 rule it is 76 percent, and under VTU's (CGPA - 0.75) x 10 formula it is 72.5 percent."
+	      "answer": "Only under a direct 10x ratio, which VTU's 2022 scheme uses, for example. With the 9.5 rule it is 76 percent, and under VTU's older (CGPA - 0.75) x 10 formula it is 72.5 percent."
 	    },
 	    {
 	      "question": "What CGPA do I need for 60 percent?",
-	      "answer": "About 6.32 under the 9.5 rule, 6.0 under a 10x ratio and 6.75 under the VTU formula. Your university's rule decides which applies."
+	      "answer": "About 6.32 under the 9.5 rule, 6.0 under a 10x ratio and 6.75 under VTU's formula for its 2015 to 2018 schemes. Your university's rule decides which applies."
 	    },
 	    {
 	      "question": "Which formula should I write on a job application?",
@@ -3931,6 +3983,7 @@ export const blogs: BlogArticle[] = [
 		"title": "Excel to PDF: Fit All Columns on One Page",
 		"description": "Stop Excel columns spilling onto extra PDF pages. Exact settings for Excel, Excel for the web, Google Sheets, LibreOffice and phones, without tiny text.",
 		"date": "2026-12-29",
+		"dateModified": "2026-12-30",
 		"readTimeMinutes": 7,
 		"featuredToolRoutes": [
 			"/xlsx-to-pdf",
@@ -4000,11 +4053,11 @@ export const blogs: BlogArticle[] = [
 				]
 			},
 			{
-				"heading": "When a plain-text PDF is enough",
+				"heading": "Without Excel: convert the sheet in your browser",
 				"paragraphs": [
-					"SopKit's Excel Sheet to Text PDF tool does a different job from the exports above. It reads the values from one sheet of an XLSX file in your browser and writes each row as a line of text, with a vertical bar between cells. Long rows wrap to the next line, so nothing is lost at the side of the page.",
-					"The layout does not survive. Columns do not line up, and fonts, colours, borders, charts and pictures are left out. Number formats go too, so 18% appears as 0.18, a currency symbol added by formatting disappears, and a date appears as a long timestamp such as 2026-12-29T00:00:00.000Z. Pages are always portrait. Hindi and other text outside the basic Latin set is drawn as a picture, so you cannot select or search it.",
-					"Use it when you have no spreadsheet program and only need to read or keep the values. For an invoice, a quotation, a marksheet or anything else where layout matters, use the export in Excel, Google Sheets or LibreOffice."
+					"SopKit's Excel to PDF tool does the same job without a spreadsheet program. It reads an XLSX file in your browser, fits all columns to one page width, switches to landscape when the sheet is wide, and shows the scale and the resulting text size. You can choose A4, A3, Letter, Legal or Tabloid and put several sheets into one PDF.",
+					"Column widths, merged cells, fills, borders, dates, percentages and currency formats are kept, and the heading row is repeated on every page. Charts, pictures, conditional formatting, print areas and Excel's own headers and footers are left out, and the text is set in one typeface. Hindi and other text the font does not cover is drawn as a picture, so you cannot select or search it.",
+					"Use it for lists, tables and reports made of cells. If the sheet has charts or a logo, or has to look exactly as designed, use the export in Excel, Google Sheets or LibreOffice."
 				],
 				"toolRoutes": [
 					"/xlsx-to-pdf"
@@ -4581,7 +4634,201 @@ export const blogs: BlogArticle[] = [
 				"answer": "Only for a rough answer. A B can cover ten points on some scales, and with a 20% final a 10-point spread in the current grade moves the score you need by 40 points."
 			}
 		]
-	}
+	},
+	{
+		slug: "cgpa-to-gpa-conversion-guide-india-to-us",
+		title: "CGPA to GPA Conversion: Indian 10-Point to US 4.0 Scale",
+		description: "Turn an Indian CGPA into a US 4.0 GPA: why ÷ 10 × 4 often reads low, how WES and ECE work course by course, and when universities say not to convert.",
+		date: "2026-12-30",
+		readTimeMinutes: 8,
+		featuredToolRoutes: ["/gpa-to-4-scale-converter", "/cgpa-calculator", "/sgpa-calculator"],
+		intro: "There is no official formula for turning an Indian 10-point CGPA into a US 4.0 GPA, so wherever a form allows it, enter the CGPA exactly as printed and set the scale to 10. If you need a rough figure, an 8.0 CGPA is 3.2 by simple scaling (8 ÷ 10 × 4) and 3.5 on a chart that Educational Credential Evaluators (ECE), a US evaluation agency, presented at a 2016 conference. This guide explains that gap, works one marksheet three ways and sets out what named US universities ask for.",
+		sections: [
+			{
+				heading: "The same CGPA on two conversions",
+				paragraphs: [
+					"In each line below, the first figure is CGPA ÷ 10 × 4. The second is from ECE's 2016 chart, which gives 4.00 for a CGPA of 9.0 or more and takes off 0.05 for every 0.1 below that.",
+					"9.0 CGPA: 3.60 by scaling, 4.00 on the ECE chart.",
+					"8.5 CGPA: 3.40 by scaling, 3.75 on the ECE chart.",
+					"8.0 CGPA: 3.20 by scaling, 3.50 on the ECE chart.",
+					"7.8 CGPA: 3.12 by scaling, 3.40 on the ECE chart.",
+					"7.5 CGPA: 3.00 by scaling, 3.25 by the ECE pattern. The chart skips 7.5 but lists 7.6 as 3.30 and 7.4 as 3.20.",
+					"7.0 CGPA: 2.80 by scaling, 3.00 on the ECE chart.",
+					"6.0 CGPA: 2.40 by scaling, 2.50 on the ECE chart.",
+					"Both give 2.00 at 5.0. For a bare pass the order flips. ECE reads a course grade of 4 as a US D, worth 1.0, while scaling turns it into 1.6.",
+				],
+			},
+			{
+				heading: "Why no single formula exists",
+				paragraphs: [
+					"Grade points stand for described levels of work. The University Grants Commission's 10-point guidelines call 10 Outstanding, 9 Excellent, 8 Very Good, 7 Good, 6 Above Average, 5 Average and 4 Pass. The US scale also attaches points to letters, but its usual top value, 4.0, is given for a plain A.",
+					"Dividing by 10 assumes the two ladders line up at every rung. It reserves a 4.0 for someone with a perfect 10 in every course, and it turns a Very Good 8 into 3.2, which sits between a US B (3.0) and B+ (3.33). That is why simple scaling often reads low for students with strong grades.",
+					"US organisations that publish conversions do not agree either. Take a mark of 65 out of 100 from an Indian university. World Education Services (WES) training slides from November 2018 put 60 to 69 at a B. The University of Washington Graduate School's conversion chart puts everything from 60 to 100 at an A. Each is that organisation's own policy.",
+				],
+			},
+			{
+				heading: "What WES and ECE do with your marksheets",
+				paragraphs: [
+					"A WES Course-by-Course report lists every post-secondary subject you completed with a US semester credit and grade equivalent, then calculates a GPA on the 4.0 scale. WES's training slides show the sum: multiply each course's credits by its US grade points, add the results and divide by total credits. The CGPA printed on your transcript plays no part in that sum.",
+					"The India scale in those 2018 slides is for marks. 70 to 100 is an A, 50 to 69 is a B, 35 to 49 is a C and anything lower is an F. The public WES pages checked for this guide in December 2026 did not show a current India table or one for 10-point grades. If a website prints an official WES CGPA table, look for its source.",
+					"WES also has a free iGPA calculator. It asks for your name and contact details first, and WES says it is for informational purposes only.",
+					"ECE's 2016 slides are more specific about 10-point grades. Grades of 10 and 9 become an A, 8 becomes an A or AB, 7 a B, 6 a B or BC, 5 a C and 4 a D. ECE calls its CGPA chart a shortcut and says it always recommends converting each course first. Its current policy may differ from a 2016 presentation.",
+				],
+			},
+			{
+				heading: "Worked example: one marksheet, three GPAs",
+				paragraphs: [
+					"The semester below, 16 credits in all, is made up for the sum.",
+					"Mathematics: 4 credits, grade point 8.",
+					"Data Structures: 4 credits, grade point 9.",
+					"Digital Electronics: 3 credits, grade point 7.",
+					"Physics: 3 credits, grade point 6.",
+					"Communication Skills: 2 credits, grade point 10.",
+					"The 10-point average is (32 + 36 + 21 + 18 + 20) ÷ 16 = 127 ÷ 16 = 7.94.",
+					"Method 1, simple scaling: 7.94 ÷ 10 × 4 = 3.18.",
+					"Method 2, by course with half grades: count an 8 as AB (3.5) and a 6 as BC (2.5). The US points are 14 + 16 + 9 + 7.5 + 8 = 54.5, and 54.5 ÷ 16 = 3.41.",
+					"Method 3, by course with whole letters: count an 8 as A (4.0) and a 6 as B (3.0). The US points are 16 + 16 + 9 + 9 + 8 = 58, and 58 ÷ 16 = 3.63.",
+					"The spread from 3.18 to 3.63 comes entirely from the conversion policy. For your own marksheet, open the Course by course tab of the CGPA to GPA Converter and enter the credits and grade point of each course. It opens with this example filled in and shows all three results.",
+				],
+				toolRoutes: ["/gpa-to-4-scale-converter"],
+			},
+			{
+				heading: "What US universities ask you to enter",
+				paragraphs: [
+					"Stanford: the Graduate Admissions FAQ says to enter the GPA as it appears on your transcript, along with its scale, and not to convert it to 4.0. A WES evaluation is not required during the application, though admitted students may be asked for one.",
+					"Ohio State: enter the cumulative average from your academic record and give the scale used, for example 9/10. If you have to work the average out yourself, do not convert the result to 4.0.",
+					"Arizona State: use the scale on your transcripts and do not convert it. On a 10-point transcript, its junior/senior GPA is the average of semesters 5 to 8.",
+					"UC Riverside: grades on submitted records must stay in their original format and must not be converted to a US scale.",
+					"The University of Washington Graduate School is an exception. It asks for the GPA of your last two years and says it is best to convert it to the US system. All five pages were read on 30 December 2026. Departments can set their own rules, so check the programme page as well.",
+				],
+			},
+			{
+				heading: "How to state it on a CV and on forms",
+				paragraphs: [
+					"On a CV, always show the scale, as in CGPA 8.42/10. Add the degree class if your degree certificate prints one. A bare \"GPA 3.7\" suggests your university issued that number.",
+					"If a US employer wants a 4.0 figure, label it as yours: CGPA 8.42/10 (about 3.7/4.0, self-calculated from ECE's 2016 chart).",
+					"On a form with a scale menu, choose 10. If the field only accepts numbers up to 4.0, look for the programme's own instruction, then ask the admissions office. Failing that, use one method and name it in the additional information box.",
+					"Check which attempts your CGPA counts. ECE's slides set a GPA of 2.03, worked from individual marksheets that included failed attempts, beside 3.17 from a consolidated statement showing best results. If you cleared backlogs, an evaluator who works from individual marksheets may reach a lower figure than you did.",
+				],
+			},
+			{
+				heading: "What the SopKit converter calculates",
+				paragraphs: [
+					"The CGPA to GPA Converter shows each method under its own name instead of one unexplained number. For a CGPA out of 10 it gives the linear figure (CGPA ÷ 10 × 4) and the figure from ECE's 2016 chart. A 7.94 gives 3.18 and 3.47, and a 6.5 gives 2.60 and 2.75. The chart ends at 5.0, so below that only the linear figure appears.",
+					"The percentage mode is arithmetic as well: 80 percent gives 3.20. Beside it you see the US letter that ECE's 2016 slides and the WES slides from 2018 give to a single mark. Those letters are meant for one course at a time, not for a whole degree. Enter whichever figure your transcript prints.",
+					"The Course by course tab is the closest to what an evaluator does, because it uses your credits and grade points. It is still an estimate. Only the evaluator or the university can tell you the GPA it will use.",
+				],
+				toolRoutes: ["/gpa-to-4-scale-converter"],
+			},
+		],
+		faqs: [
+			{
+				question: "Is an 8 CGPA a 3.2 or a 3.5 GPA?",
+				answer: "Both figures are in use. 8 ÷ 10 × 4 gives 3.2, and ECE's 2016 chart gives 3.5. A course-by-course evaluation could land on either side of 3.5, depending on your individual grades and credits.",
+			},
+			{
+				question: "Does WES divide the CGPA by 10 and multiply by 4?",
+				answer: "None of the WES pages checked for this guide describes that formula. They describe converting each course to a US grade and credit value, then averaging those by credits.",
+			},
+			{
+				question: "Do I need a WES evaluation before I apply?",
+				answer: "Only if the programme asks for one. Stanford, for example, says it is not required during the application but may be requested after admission. Programmes may also name a different evaluator.",
+			},
+			{
+				question: "Should I turn my CGPA into a percentage first?",
+				answer: "Not unless the form asks for a percentage. It adds a second approximation, because the CGPA to percentage rule also differs between Indian universities.",
+			},
+		],
+	},
+	{
+		slug: "hindi-typing-inscript-vs-remington-vs-phonetic",
+		title: "Hindi Typing: Inscript vs Remington vs Phonetic",
+		description: "Which Hindi keyboard to learn for a typing test, how Mangal differs from Kruti Dev, how net speed is worked out, and what SSC, CPCT and railway notices say.",
+		date: "2026-12-30",
+		readTimeMinutes: 7,
+		featuredToolRoutes: ["/hindi-typing-test", "/hindi-typing-tool", "/kruti-dev-to-unicode", "/unicode-to-kruti-dev"],
+		intro: "Learn the layout your exam notification allows: Inscript or Remington GAIL for tests typed in Mangal, and the Remington typewriter layout for tests in Kruti Dev. If you may choose and have never typed Hindi, start with Inscript, because it is built into Windows. Phonetic typing suits messages, but it is missing from both official layout lists quoted below, from CPCT and SSC.",
+		sections: [
+			{
+				heading: "What each layout does",
+				paragraphs: [
+					"A layout decides which character a key types. On the key charts published by CPCT, the D key types क in Remington and the halant (्) in Inscript.",
+					"Inscript: The government standard, set by the Department of Electronics in 1986 and included in Indian Standard IS 13194. You type letters in the order they are spoken, so the vowel sign follows its consonant. किताब is K F L E Y.",
+					"Remington GAIL: The Hindi typewriter arrangement. In Hindi Indic Input 3 you type the shapes from left to right as they look on paper, so the ि sign comes before its consonant and किताब is F D R K C. SIL's Remington GAIL keyboard has the same keys but wants ि after the consonant: D F R K C. Find out which software your exam uses.",
+					"Remington CBI: The key chart in the Hindi Indic Input 3 guide is the same as for GAIL. The rule that changes is the order: in CBI you type ि after the consonant. If you pick CBI by mistake after practising GAIL there, that sign lands in the wrong place.",
+					"Phonetic: You type Hindi words in English letters and software converts them. With Microsoft's Hindi Phonetic keyboard, bagicha becomes बगीचा. Some spellings fit two words: kam can be कम or काम, so you pick the one you mean from a list.",
+				],
+				toolRoutes: ["/hindi-typing-tool"],
+			},
+			{
+				heading: "Mangal and Kruti Dev are fonts, not layouts",
+				paragraphs: [
+					"Mangal is a Unicode font. The file stores real Hindi characters, so the text stays Hindi in any font, email or web form. Inscript and Remington GAIL can both produce it, so a notice that only says Mangal has not told you which keys to learn.",
+					"Kruti Dev is an older kind of font. The file stores ordinary English letters, and the font draws Hindi shapes in their place. Type किताब in Kruti Dev and the computer saves fdrkc, the keys you pressed.",
+					"That is why copied Kruti Dev text turns into Latin letters. The new place does not have the font, so it shows what was stored all along. Changing the font to Mangal does not help, because the letters underneath are still English.",
+					"To reuse such text you need a converter that swaps each code for a Unicode character and moves the ि sign and the र् mark to their new places. Convert the Hindi parts only, because English words in the same paragraph turn into meaningless Hindi. Then proofread the result against the original, above all quotation marks, colons and words that contain श or ष, where one code can stand for two things.",
+				],
+				toolRoutes: ["/kruti-dev-to-unicode", "/unicode-to-kruti-dev"],
+			},
+			{
+				heading: "Add a Hindi keyboard to your device",
+				paragraphs: [
+					"Windows 11: Open Settings > Time & language > Language & region, choose Add a language and install Hindi. You get the Hindi Traditional keyboard, which is Inscript. For phonetic typing, open the three dots next to Hindi, then Language options > Add a keyboard > Hindi Phonetic. Windows key + Space switches keyboards.",
+					"Remington on a computer: Microsoft's list of Windows keyboards has no Remington layout. SIL's free Remington GAIL keyboard, which runs in the Keyman app, adds it on Windows, macOS and Linux. SIL says Hindi Indic Input 3, which some older guides recommend, is no longer supported on Windows.",
+					"macOS: Open System Settings > Keyboard, go to Text Input, click Edit, then the add button. Search for Hindi, select an input source and click Add. Switch from the Input menu in the menu bar, or press Control + Space.",
+					"Android: In Gboard, tap the settings icon above the keys, then Languages > Add keyboard > Hindi, and pick a layout. Hold the space bar to switch. Practise for an exam on a physical keyboard, because a touch screen does not teach the same finger positions.",
+					"To check which layout is active, press H. Inscript types प and Remington types ी. If Mangal is missing from your font list in Windows 11, add the optional feature called Devanagari Supplemental Fonts, which contains it.",
+				],
+			},
+			{
+				heading: "How gross and net speed are worked out",
+				paragraphs: [
+					"Gross speed counts everything you typed. Net speed takes your mistakes into account, and each exam body does that in its own way. Take one attempt: 300 Hindi words in 10 minutes, 30 of them wrong. Gross speed is 30 words per minute.",
+					"CPCT and CBSE: Net speed is correct words divided by minutes. 270 ÷ 10 = 27 words per minute.",
+					"Railway NTPC: The notice for CEN 05/2024 ignores mistakes up to 5% of the words typed, then removes ten words for every mistake left. Here 5% is 15, so 15 mistakes count: (300 − 150) ÷ 10 = 15 words per minute. The Hindi minimum was 25.",
+					"SSC: The result depends on the percentage of mistakes. In the CHSL 2025 typing test for LDC and JSA posts, SSC allowed 7% for unreserved candidates and 10% for the other categories. A missing, extra or misspelt word is a full mistake. A spacing or punctuation error is a half mistake.",
+					"The same typing scores 27 under one rule and 15 under another. So practise with your exam's rule in mind: where mistakes cost ten words each, slowing down a little can raise your score.",
+				],
+				toolRoutes: ["/hindi-typing-test"],
+			},
+			{
+				heading: "Which layout does your exam allow?",
+				paragraphs: [
+					"These rules come from official documents as they stood in December 2026. They can change with each notification, so read the one for your own exam before you choose.",
+					"CPCT (Madhya Pradesh): Remington GAIL or Inscript, both in Unicode, chosen in the application form. The rule book (2021, still linked on the CPCT site) sets 20 net words per minute as the Hindi pass mark in a 15-minute test.",
+					"SSC CHSL: For LDC and JSA posts, the 2026 notice asks for 30 words per minute over 10 minutes and says that using any font except Mangal means failing the test. It does not name a layout. SSC's instructions for the CHSL 2021 skill test, held in January 2023, listed Inscript, Krutidev, Remington GAIL and Remington CBI.",
+					"SSC CGL: The 2026 notice sets a data entry test of about 2,000 key depressions in 15 minutes. It mentions no Hindi font or layout.",
+					"Railway NTPC: The CEN 05/2024 notice, dated 22 December 2025, says Hindi candidates must be familiar with Krutidev or Mangal, and must type at least 250 words in 10 minutes.",
+					"Himachal Pradesh High Court: The August 2026 advertisement for district court clerks asks for 25 words per minute in Hindi using the Kruti Dev-10 font.",
+				],
+			},
+			{
+				heading: "If you are free to choose",
+				paragraphs: [
+					"Pick Inscript if you are starting from zero. It needs no extra software on Windows, and IS 13194 uses the same key arrangement for the other Indian scripts it covers.",
+					"Pick Remington GAIL if you already type in Kruti Dev. The letters are on the same keys, and in Hindi Indic Input 3 the order is the same too: F D R K C gives किताब in both. In our Hindi typing test, choose Remington and leave Typewriter order on to practise that way, or switch it off for the order of the SIL keyboard. It also keeps you ready for posts that still ask for Kruti Dev.",
+				],
+			},
+		],
+		faqs: [
+			{
+				question: "Can I use phonetic typing in CPCT?",
+				answer: "No. The CPCT site says the Hindi typing test offers Remington GAIL and Inscript in Unicode. A phonetic keyboard is not on the list.",
+			},
+			{
+				question: "Is backspace allowed in Hindi typing tests?",
+				answer: "It depends on the exam. CPCT lets you change what you typed, and SSC's CHSL 2021 skill test instructions allowed backspace and arrow keys. The railway notice for CEN 05/2024 says editing tools may not be used to correct mistakes.",
+			},
+			{
+				question: "How many key depressions is 30 words per minute?",
+				answer: "SSC's CHSL 2026 notice equates 30 words per minute in Hindi with about 9,000 key depressions an hour. That is five per word, or about 1,500 in a 10-minute test.",
+			},
+			{
+				question: "Can I learn Remington by practising in Kruti Dev?",
+				answer: "Mostly, yes. The letters are on the same keys. Digits, symbols and some joined letters differ, and a few Remington keyboards want ि after its letter instead of before it. So finish your practice in the font and keyboard your exam names.",
+			},
+		],
+	},
 ];
 
 export const getBlogArticleBySlug = (slug: string) => {

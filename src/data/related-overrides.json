@@ -1,0 +1,3554 @@
+{
+	"add-days": [
+		"date-difference-calculator",
+		"working-days-calculator",
+		"week-number",
+		"countdown-timer",
+		"duration-calculator"
+	],
+	"angle-converter": [
+		"frequency-converter",
+		"length-converter",
+		"number-base-converter",
+		"unit-converter"
+	],
+	"ascii-table": [
+		"text-to-binary-converter",
+		"text-to-ascii-converter",
+		"code-point-converter",
+		"binary-to-text-converter",
+		"hex-to-text-converter"
+	],
+	"aspect-ratio": [
+		"image-resizer",
+		"image-crop",
+		"video-resize",
+		"resolution-calculator",
+		"dpi-calculator"
+	],
+	"audio-bpm-detector": [
+		"metronome",
+		"audio-tempo",
+		"audio-spectrogram",
+		"audio-speed",
+		"audio-trimmer"
+	],
+	"audio-converter": [
+		"audio-to-mp3",
+		"extract-audio",
+		"stereo-to-mono",
+		"audio-inspector",
+		"audio-trimmer"
+	],
+	"audio-equalizer": [
+		"audio-volume",
+		"normalize-audio",
+		"audio-noise-gate",
+		"audio-pitch",
+		"audio-spectrogram"
+	],
+	"audio-fade": [
+		"audio-trimmer",
+		"audio-joiner",
+		"normalize-audio",
+		"audio-volume",
+		"extract-audio"
+	],
+	"audio-inspector": [
+		"normalize-audio",
+		"audio-spectrogram",
+		"audio-waveform",
+		"video-inspector",
+		"audio-converter"
+	],
+	"audio-joiner": [
+		"audio-trimmer",
+		"audio-fade",
+		"normalize-audio",
+		"audio-converter",
+		"video-joiner",
+		"extract-audio"
+	],
+	"audio-noise-gate": [
+		"remove-silence",
+		"normalize-audio",
+		"audio-equalizer",
+		"audio-inspector",
+		"voice-recorder"
+	],
+	"audio-pitch": [
+		"audio-tempo",
+		"audio-speed",
+		"guitar-tuner",
+		"tone-generator",
+		"audio-spectrogram"
+	],
+	"audio-spectrogram": [
+		"audio-waveform",
+		"audio-inspector",
+		"frequency-sweep",
+		"tone-generator",
+		"audio-bpm-detector"
+	],
+	"audio-speed": [
+		"audio-tempo",
+		"audio-pitch",
+		"reverse-audio",
+		"audio-trimmer",
+		"audio-bpm-detector"
+	],
+	"audio-tempo": [
+		"audio-speed",
+		"audio-pitch",
+		"audio-bpm-detector",
+		"remove-silence",
+		"audio-trimmer"
+	],
+	"audio-to-mp3": [
+		"extract-audio",
+		"audio-converter",
+		"audio-trimmer",
+		"audio-joiner",
+		"voice-recorder"
+	],
+	"audio-trimmer": [
+		"audio-joiner",
+		"audio-fade",
+		"remove-silence",
+		"audio-volume",
+		"audio-converter",
+		"extract-audio"
+	],
+	"audio-volume": [
+		"normalize-audio",
+		"audio-equalizer",
+		"audio-trimmer",
+		"audio-noise-gate",
+		"audio-fade"
+	],
+	"audio-waveform": [
+		"audio-spectrogram",
+		"audio-inspector",
+		"audio-trimmer",
+		"audio-bpm-detector",
+		"normalize-audio"
+	],
+	"average-calculator": [
+		"weighted-average",
+		"standard-deviation",
+		"statistics-calculator",
+		"percentile-calculator",
+		"percentage-calculator"
+	],
+	"axios-generator": [
+		"fetch-generator",
+		"curl-converter",
+		"http-client",
+		"httpie-generator",
+		"http-status"
+	],
+	"barcode-generator": [
+		"qr-code-generator",
+		"upc-barcode",
+		"qr-code-reader",
+		"vcard-qr",
+		"wifi-qr"
+	],
+	"base32-encoder": [
+		"base64-tool",
+		"hex-viewer",
+		"hash-generator",
+		"random-hex"
+	],
+	"base64-tool": [
+		"base32-encoder",
+		"jwt-decoder",
+		"url-encoder-decoder",
+		"hex-viewer",
+		"file-hash"
+	],
+	"batch-crop": [
+		"image-crop",
+		"batch-resize",
+		"image-resizer",
+		"image-pad-square",
+		"image-converter"
+	],
+	"batch-images": [
+		"batch-resize",
+		"batch-convert",
+		"batch-compress",
+		"batch-crop",
+		"batch-rotate",
+		"batch-rename"
+	],
+	"benchmark-comparison": [
+		"percentile-calculator",
+		"statistics-calculator",
+		"standard-deviation",
+		"average-calculator",
+		"percentage-calculator"
+	],
+	"binaural-beats": [
+		"noise-generator",
+		"tone-generator",
+		"speaker-test",
+		"frequency-sweep",
+		"metronome"
+	],
+	"bmr-calculator": [
+		"tdee-calculator",
+		"calorie-deficit-calculator",
+		"body-fat-calculator",
+		"macro-calculator",
+		"bmi-calculator"
+	],
+	"body-fat-calculator": [
+		"ideal-body-weight-calculator",
+		"bmi-calculator",
+		"bmr-calculator",
+		"protein-intake-calculator",
+		"tdee-calculator"
+	],
+	"bold-text-generator": [
+		"italic-text-generator",
+		"cursive-text-generator",
+		"small-caps-text",
+		"fancy-text-generator",
+		"fancy-to-plain-text"
+	],
+	"breadcrumb-schema-auditor": [
+		"json-ld-checker",
+		"json-ld-builder",
+		"meta-tag-checker",
+		"faq-schema-generator",
+		"sitemap-generator"
+	],
+	"break-even-calculator": [
+		"profit-margin-calculator",
+		"markup-calculator",
+		"roi-calculator",
+		"food-cost-calculator"
+	],
+	"brick-calculator": [
+		"concrete-calculator",
+		"tile-calculator",
+		"paint-calculator",
+		"area-converter",
+		"volume-converter"
+	],
+	"browser-mockup": [
+		"macos-window-frame",
+		"windows-window-frame",
+		"laptop-mockup",
+		"phone-mockup",
+		"screenshot-studio"
+	],
+	"bubble-text": [
+		"small-caps-text",
+		"bold-text-generator",
+		"cursive-text-generator",
+		"fancy-text-generator",
+		"fancy-to-plain-text"
+	],
+	"calorie-deficit-calculator": [
+		"tdee-calculator",
+		"bmr-calculator",
+		"macro-calculator",
+		"protein-intake-calculator",
+		"ideal-body-weight-calculator"
+	],
+	"camel-case": [
+		"case-converter",
+		"snake-case",
+		"kebab-case",
+		"title-case",
+		"slug-generator"
+	],
+	"car-loan-calculator": [
+		"emi-calculator",
+		"mortgage-calculator",
+		"fuel-cost-calculator",
+		"simple-interest",
+		"discount-calculator"
+	],
+	"case-converter": [
+		"title-case",
+		"sentence-case",
+		"camel-case",
+		"kebab-case",
+		"snake-case",
+		"slug-generator"
+	],
+	"cgpa-calculator": [
+		"sgpa-calculator",
+		"cgpa-to-percentage-calculator",
+		"gpa-to-4-scale-converter",
+		"required-marks-calculator",
+		"75-attendance-calculator"
+	],
+	"character-counter": [
+		"word-counter",
+		"social-character-counter",
+		"youtube-title-length-checker",
+		"serp-snippet-preview",
+		"slug-generator"
+	],
+	"chmod-calculator": [
+		"crontab-generator",
+		"git-commands",
+		"hash-generator",
+		"env-file-converter"
+	],
+	"cidr-splitter": [
+		"ip-subnet-calculator",
+		"ip-range-to-cidr",
+		"ipv6-calculator",
+		"ip-converter"
+	],
+	"circular-image-crop": [
+		"image-crop",
+		"rounded-corners",
+		"background-remover",
+		"image-resizer",
+		"passport-photo-maker"
+	],
+	"client-proposal-generator": [
+		"quotation-generator",
+		"proforma-invoice",
+		"invoice-hours",
+		"payment-reminder-generator",
+		"number-to-words-converter"
+	],
+	"code-formatter": [
+		"json-formatter",
+		"sql-formatter",
+		"xml-formatter",
+		"html-beautifier",
+		"javascript-beautifier",
+		"css-beautifier"
+	],
+	"code-point-converter": [
+		"unicode-inspector",
+		"unicode-converter",
+		"ascii-table",
+		"html-encoder",
+		"text-to-hex-converter"
+	],
+	"code-to-image": [
+		"code-formatter",
+		"javascript-beautifier",
+		"json-formatter",
+		"html-beautifier",
+		"text-to-handwriting"
+	],
+	"comma-separator": [
+		"csv-delimiter-converter",
+		"remove-duplicate-lines",
+		"csv-column-extractor",
+		"line-sorter",
+		"csv-to-sql"
+	],
+	"commission-calculator": [
+		"revenue-calculator",
+		"markup-calculator",
+		"profit-margin-calculator",
+		"salary-hike-calculator",
+		"sales-tax-calculator"
+	],
+	"compress-image-to-20kb": [
+		"photo-compressor-under-50kb",
+		"compress-image-to-10kb",
+		"compress-image-to-30kb",
+		"signature-resizer-under-20kb",
+		"image-compressor"
+	],
+	"confidence-interval-calculator": [
+		"standard-deviation",
+		"average-calculator",
+		"statistics-calculator",
+		"percentile-calculator",
+		"probability-calculator"
+	],
+	"contact-sheet": [
+		"image-combine",
+		"image-to-pdf",
+		"batch-resize",
+		"sprite-sheet-generator",
+		"batch-crop"
+	],
+	"conventional-commit": [
+		"git-commands",
+		"git-branch-name",
+		"semver-calculator",
+		"gitignore-generator"
+	],
+	"conversion-rate": [
+		"ctr-calculator",
+		"cpc-calculator",
+		"roas-calculator",
+		"confidence-interval-calculator",
+		"percentage-change"
+	],
+	"convert-srt-to-vtt": [
+		"convert-vtt-to-srt",
+		"subtitle-time-shifter",
+		"subtitle-to-text",
+		"subtitle-fps-retime"
+	],
+	"convert-vtt-to-srt": [
+		"convert-srt-to-vtt",
+		"subtitle-time-shifter",
+		"subtitle-to-text",
+		"subtitle-fps-retime"
+	],
+	"countdown-timer": [
+		"timer",
+		"stopwatch",
+		"date-difference-calculator",
+		"world-clock",
+		"add-days"
+	],
+	"cover-letter-generator": [
+		"resume-ats-score-checker",
+		"linkedin-headline-generator",
+		"internship-message-generator",
+		"word-counter",
+		"resignation-letter-generator"
+	],
+	"cpc-calculator": [
+		"cpm-calculator",
+		"ctr-calculator",
+		"roas-calculator",
+		"conversion-rate",
+		"roi-calculator"
+	],
+	"cpm-calculator": [
+		"cpc-calculator",
+		"ctr-calculator",
+		"roas-calculator",
+		"adsense-calculator",
+		"youtube-money-calculator"
+	],
+	"credit-note": [
+		"invoice-generator-india",
+		"receipt-generator",
+		"quotation-generator",
+		"payment-reminder-generator",
+		"vat-calculator"
+	],
+	"cron-next-run-calculator": [
+		"crontab-generator",
+		"time-zone-converter",
+		"timestamp-converter"
+	],
+	"crontab-generator": [
+		"cron-next-run-calculator",
+		"chmod-calculator",
+		"time-zone-converter",
+		"git-commands"
+	],
+	"css-beautifier": [
+		"css-minifier",
+		"html-beautifier",
+		"javascript-beautifier",
+		"css-gradient-generator",
+		"code-formatter"
+	],
+	"css-border-radius-generator": [
+		"css-clip-path-generator",
+		"css-shadow-generator",
+		"css-blob-generator",
+		"css-button-generator",
+		"css-glassmorphism-generator"
+	],
+	"css-clip-path-generator": [
+		"css-border-radius-generator",
+		"css-blob-generator",
+		"css-shadow-generator",
+		"css-gradient-generator",
+		"css-playground"
+	],
+	"css-gradient-generator": [
+		"css-shadow-generator",
+		"css-glassmorphism-generator",
+		"css-border-radius-generator",
+		"css-clip-path-generator",
+		"css-playground"
+	],
+	"css-minifier": [
+		"css-beautifier",
+		"html-minifier",
+		"javascript-minifier",
+		"css-gradient-generator",
+		"svg-optimizer"
+	],
+	"css-playground": [
+		"html-playground",
+		"css-gradient-generator",
+		"css-shadow-generator",
+		"css-border-radius-generator",
+		"css-clip-path-generator",
+		"css-beautifier"
+	],
+	"css-shadow-generator": [
+		"css-gradient-generator",
+		"css-glassmorphism-generator",
+		"css-border-radius-generator",
+		"css-playground",
+		"css-clip-path-generator"
+	],
+	"csv-analyzer": [
+		"csv-chart",
+		"csv-cleaner",
+		"csv-pivot",
+		"statistics-calculator",
+		"csv-studio"
+	],
+	"csv-append-by-header": [
+		"csv-join",
+		"csv-dedupe-by-column",
+		"csv-split-by-value",
+		"csv-compare-by-key"
+	],
+	"csv-chart": [
+		"csv-analyzer",
+		"csv-pivot",
+		"statistics-calculator",
+		"csv-studio",
+		"csv-cleaner"
+	],
+	"csv-cleaner": [
+		"csv-dedupe-by-column",
+		"csv-missing",
+		"csv-validator",
+		"csv-formatter",
+		"csv-analyzer"
+	],
+	"csv-column-extractor": [
+		"csv-column-redactor",
+		"csv-split-column",
+		"csv-dedupe-by-column",
+		"csv-join",
+		"csv-to-json-converter"
+	],
+	"csv-column-redactor": [
+		"csv-column-extractor",
+		"json-redactor",
+		"csv-cleaner",
+		"csv-studio"
+	],
+	"csv-compare-by-key": [
+		"csv-dedupe-by-column",
+		"csv-join",
+		"csv-append-by-header",
+		"csv-sort-filter"
+	],
+	"csv-dedupe-by-column": [
+		"csv-sort-filter",
+		"csv-compare-by-key",
+		"csv-append-by-header",
+		"csv-cleaner"
+	],
+	"csv-delimiter-converter": [
+		"csv-formatter",
+		"csv-to-tsv",
+		"tsv-to-csv",
+		"csv-to-xlsx",
+		"csv-validator"
+	],
+	"csv-formatter": [
+		"csv-validator",
+		"csv-cleaner",
+		"csv-delimiter-converter",
+		"csv-to-tsv"
+	],
+	"csv-join": [
+		"csv-dedupe-by-column",
+		"csv-merge-columns",
+		"csv-cleaner",
+		"csv-studio"
+	],
+	"csv-merge-columns": [
+		"csv-split-column",
+		"csv-join",
+		"csv-column-extractor",
+		"csv-cleaner",
+		"csv-studio"
+	],
+	"csv-missing": [
+		"csv-analyzer",
+		"csv-cleaner",
+		"csv-sort-filter",
+		"csv-dedupe-by-column"
+	],
+	"csv-pivot": [
+		"csv-unpivot",
+		"csv-analyzer",
+		"csv-chart",
+		"csv-merge-columns",
+		"csv-cleaner"
+	],
+	"csv-sort-filter": [
+		"csv-dedupe-by-column",
+		"csv-column-extractor",
+		"csv-split-by-value",
+		"csv-missing",
+		"csv-studio"
+	],
+	"csv-split-by-value": [
+		"csv-append-by-header",
+		"csv-sort-filter",
+		"csv-column-extractor",
+		"xlsx-split-sheets"
+	],
+	"csv-split-column": [
+		"csv-merge-columns",
+		"csv-unpivot",
+		"csv-column-extractor",
+		"csv-cleaner",
+		"csv-studio"
+	],
+	"csv-to-geojson": [
+		"geojson-to-csv",
+		"geojson-validator",
+		"kml-to-geojson",
+		"wkt-to-geojson",
+		"csv-cleaner"
+	],
+	"csv-to-html": [
+		"csv-to-markdown",
+		"csv-to-xml",
+		"html-beautifier",
+		"json-to-csv-converter",
+		"csv-to-xlsx"
+	],
+	"csv-to-ics": [
+		"ics-to-csv",
+		"csv-cleaner",
+		"xlsx-to-csv",
+		"timestamp-converter",
+		"csv-to-vcard"
+	],
+	"csv-to-json-converter": [
+		"json-to-csv-converter",
+		"tsv-to-json-converter",
+		"csv-to-jsonl",
+		"csv-validator",
+		"json-formatter",
+		"csv-to-yaml"
+	],
+	"csv-to-jsonl": [
+		"jsonl-to-csv",
+		"csv-to-json-converter",
+		"json-to-jsonl",
+		"csv-to-yaml",
+		"csv-cleaner"
+	],
+	"csv-to-markdown": [
+		"markdown-table-generator",
+		"markdown-formatter",
+		"csv-to-html",
+		"csv-to-json-converter",
+		"tsv-to-csv"
+	],
+	"csv-to-sql": [
+		"json-to-sql",
+		"csv-cleaner",
+		"sql-formatter",
+		"csv-to-json-converter",
+		"sqlite-playground"
+	],
+	"csv-to-tsv": [
+		"tsv-to-csv",
+		"csv-delimiter-converter",
+		"csv-to-xlsx",
+		"csv-to-markdown",
+		"csv-formatter"
+	],
+	"csv-to-vcard": [
+		"vcard-to-csv",
+		"vcard-merge",
+		"vcard-split",
+		"xlsx-to-csv",
+		"csv-cleaner"
+	],
+	"csv-to-xlsx": [
+		"xlsx-to-csv",
+		"csv-cleaner",
+		"csv-delimiter-converter",
+		"csv-to-json-converter",
+		"csv-chart"
+	],
+	"csv-to-xml": [
+		"xml-formatter",
+		"xml-validator",
+		"csv-to-json-converter",
+		"xml-to-json-converter",
+		"csv-to-html"
+	],
+	"csv-to-yaml": [
+		"yaml-to-csv",
+		"json-to-yaml-converter",
+		"yaml-formatter",
+		"csv-to-json-converter",
+		"csv-to-jsonl"
+	],
+	"csv-transpose": [
+		"csv-unpivot",
+		"csv-pivot",
+		"csv-studio",
+		"csv-formatter",
+		"csv-chart"
+	],
+	"csv-unpivot": [
+		"csv-pivot",
+		"csv-transpose",
+		"csv-split-column",
+		"csv-studio",
+		"csv-chart"
+	],
+	"csv-validator": [
+		"csv-formatter",
+		"csv-cleaner",
+		"csv-analyzer",
+		"csv-studio",
+		"json-schema-validator"
+	],
+	"ctr-calculator": [
+		"cpc-calculator",
+		"cpm-calculator",
+		"conversion-rate",
+		"roas-calculator",
+		"percentage-change"
+	],
+	"cuet-photo-resizer": [
+		"neet-photo-resizer",
+		"jee-photo-resizer",
+		"jpg-to-pdf-exam-forms",
+		"form-image-size-checker"
+	],
+	"curl-converter": [
+		"curl-generator",
+		"fetch-generator",
+		"axios-generator",
+		"httpie-generator",
+		"http-headers-reference",
+		"url-cleaner"
+	],
+	"curl-generator": [
+		"curl-converter",
+		"httpie-generator",
+		"fetch-generator",
+		"axios-generator",
+		"http-headers-reference"
+	],
+	"currency-converter": [
+		"unit-converter",
+		"paypal-fee-calculator",
+		"percentage-calculator",
+		"time-zone-converter",
+		"discount-calculator",
+		"indian-number-formatter"
+	],
+	"current-converter": [
+		"voltage-converter",
+		"power-converter",
+		"electricity-cost-calculator",
+		"frequency-converter"
+	],
+	"cursive-text-generator": [
+		"bold-text-generator",
+		"italic-text-generator",
+		"fancy-text-generator",
+		"font-generator",
+		"fancy-to-plain-text"
+	],
+	"data-size-converter": [
+		"internet-speed-test",
+		"number-base-converter",
+		"time-unit-converter"
+	],
+	"dice-roller": [
+		"coin-flip",
+		"random-number",
+		"probability-calculator",
+		"random-picker",
+		"random-team-maker"
+	],
+	"disclaimer-generator": [
+		"privacy-policy-generator",
+		"terms-and-conditions-generator",
+		"refund-policy-generator",
+		"cookie-consent-generator"
+	],
+	"discount-calculator": [
+		"sales-tax-calculator",
+		"percentage-change",
+		"percentage-calculator",
+		"profit-margin-calculator",
+		"unit-price",
+		"tip-calculator"
+	],
+	"dns-records-checker": [
+		"ip-address-lookup",
+		"what-is-my-ip-address",
+		"http-status",
+		"ip-subnet-calculator",
+		"internet-speed-test"
+	],
+	"document-scanner": [
+		"image-to-pdf",
+		"pdf-ocr-searchable",
+		"image-perspective-crop",
+		"heic-to-pdf",
+		"pdf-compressor",
+		"signature-extractor"
+	],
+	"dpi-calculator": [
+		"image-dpi-converter",
+		"resize-image-in-cm",
+		"image-resizer",
+		"paper-size-converter",
+		"aspect-ratio",
+		"resolution-calculator"
+	],
+	"dtmf-generator": [
+		"tone-generator",
+		"audio-spectrogram",
+		"noise-generator",
+		"frequency-sweep"
+	],
+	"duplicate-word-finder": [
+		"repeated-phrase-finder",
+		"word-frequency-counter",
+		"word-counter",
+		"keyword-density-checker",
+		"text-analyzer"
+	],
+	"duration-calculator": [
+		"time-calculator",
+		"working-days-calculator",
+		"date-difference-calculator",
+		"time-unit-converter",
+		"add-days"
+	],
+	"edge-detection": [
+		"photo-to-sketch",
+		"image-vectorizer",
+		"invert-image",
+		"sharpen-image",
+		"blur-image",
+		"gamma-correction"
+	],
+	"electricity-cost-calculator": [
+		"power-converter",
+		"energy-converter",
+		"percentage-calculator",
+		"fuel-cost-calculator",
+		"unit-price"
+	],
+	"energy-converter": [
+		"power-converter",
+		"electricity-cost-calculator",
+		"torque-converter",
+		"temperature-converter",
+		"pressure-converter"
+	],
+	"epf-calculator": [
+		"ppf-calculator",
+		"nps-calculator",
+		"gratuity-calculator",
+		"salary-calculator-india",
+		"sip-calculator"
+	],
+	"exif-reader": [
+		"image-metadata-remover",
+		"image-dimensions",
+		"heic-converter",
+		"image-histogram",
+		"photo-name-date-editor"
+	],
+	"expense-report": [
+		"receipt-generator",
+		"invoice-hours",
+		"fuel-cost-calculator",
+		"meeting-cost-calculator"
+	],
+	"exponent-calculator": [
+		"logarithm-calculator",
+		"scientific-calculator",
+		"factorial-calculator",
+		"compound-interest-calculator"
+	],
+	"extract-audio": [
+		"audio-to-mp3",
+		"audio-trimmer",
+		"audio-converter",
+		"remove-silence",
+		"audio-noise-gate"
+	],
+	"extract-hashtags": [
+		"hashtag-formatter",
+		"hashtag-generator",
+		"extract-mentions",
+		"url-extractor",
+		"remove-duplicate-lines"
+	],
+	"extract-mentions": [
+		"extract-hashtags",
+		"email-extractor",
+		"url-extractor",
+		"remove-duplicate-lines",
+		"random-picker"
+	],
+	"extract-numbers": [
+		"regex-extractor",
+		"phone-number-extractor",
+		"word-to-number-converter",
+		"average-calculator",
+		"comma-separator"
+	],
+	"factorial-calculator": [
+		"scientific-calculator",
+		"probability-calculator",
+		"exponent-calculator",
+		"prime-checker"
+	],
+	"fancy-text-generator": [
+		"cursive-text-generator",
+		"bold-text-generator",
+		"italic-text-generator",
+		"bubble-text",
+		"small-caps-text",
+		"fancy-to-plain-text"
+	],
+	"fancy-to-plain-text": [
+		"fancy-text-generator",
+		"bold-text-generator",
+		"unicode-inspector",
+		"text-cleaner",
+		"upside-down-text"
+	],
+	"faq-schema-generator": [
+		"json-ld-checker",
+		"json-ld-builder",
+		"breadcrumb-schema-auditor",
+		"meta-tag-generator",
+		"llms-txt-generator"
+	],
+	"fd-calculator-india": [
+		"rd-calculator",
+		"ppf-calculator",
+		"compound-interest-calculator",
+		"simple-interest",
+		"lumpsum-calculator",
+		"cagr-calculator"
+	],
+	"fetch-generator": [
+		"axios-generator",
+		"curl-converter",
+		"http-client",
+		"curl-generator",
+		"http-headers-reference",
+		"http-status"
+	],
+	"film-grain": [
+		"noise-texture-generator",
+		"vignette-effect",
+		"image-filters",
+		"sharpen-image",
+		"blur-image",
+		"gamma-correction"
+	],
+	"find-replace": [
+		"regex-tester",
+		"text-cleaner",
+		"remove-extra-spaces",
+		"text-compare",
+		"case-converter"
+	],
+	"folder-inspector": [
+		"duplicate-files",
+		"file-size-analyzer",
+		"batch-rename",
+		"file-inspector",
+		"zip-studio"
+	],
+	"food-cost-calculator": [
+		"unit-price",
+		"profit-margin-calculator",
+		"break-even-calculator",
+		"percentage-calculator",
+		"markup-calculator"
+	],
+	"form-image-size-checker": [
+		"ssc-photo-resizer",
+		"upsc-photo-resizer",
+		"jpg-to-pdf-exam-forms",
+		"pdf-compressor-under-200kb",
+		"photo-compressor-under-50kb"
+	],
+	"fraction-calculator": [
+		"gcd-lcm",
+		"ratio-calculator",
+		"percentage-calculator",
+		"scientific-calculator",
+		"exponent-calculator"
+	],
+	"frequency-converter": [
+		"refresh-rate-test",
+		"angle-converter",
+		"power-converter",
+		"voltage-converter"
+	],
+	"frequency-sweep": [
+		"tone-generator",
+		"speaker-test",
+		"noise-generator",
+		"audio-spectrogram",
+		"binaural-beats"
+	],
+	"fuel-economy-converter": [
+		"fuel-cost-calculator",
+		"speed-converter",
+		"length-converter",
+		"volume-converter",
+		"unit-converter"
+	],
+	"gamma-correction": [
+		"hue-shift",
+		"image-filters",
+		"sharpen-image",
+		"invert-image",
+		"film-grain"
+	],
+	"gcd-lcm": [
+		"fraction-calculator",
+		"prime-checker",
+		"ratio-calculator",
+		"modulo-calculator"
+	],
+	"geojson-bounds": [
+		"geojson-validator",
+		"geojson-precision",
+		"geojson-to-csv",
+		"csv-to-geojson",
+		"geojson-to-wkt"
+	],
+	"geojson-precision": [
+		"geojson-validator",
+		"geojson-bounds",
+		"geojson-to-csv",
+		"json-minify",
+		"geojson-to-wkt"
+	],
+	"geojson-to-csv": [
+		"csv-to-geojson",
+		"geojson-to-wkt",
+		"geojson-precision",
+		"geojson-validator",
+		"csv-to-xlsx"
+	],
+	"geojson-to-wkt": [
+		"wkt-to-geojson",
+		"geojson-validator",
+		"geojson-to-csv",
+		"geojson-precision",
+		"gpx-to-geojson"
+	],
+	"geojson-validator": [
+		"geojson-bounds",
+		"geojson-precision",
+		"csv-to-geojson",
+		"geojson-to-wkt",
+		"json-validator"
+	],
+	"git-branch-name": [
+		"conventional-commit",
+		"slug-generator",
+		"git-commands",
+		"semver-calculator",
+		"github-url-parser"
+	],
+	"git-commands": [
+		"gitignore-generator",
+		"conventional-commit",
+		"git-branch-name",
+		"github-url-parser",
+		"semver-calculator"
+	],
+	"github-url-parser": [
+		"git-commands",
+		"url-parser",
+		"gitignore-generator",
+		"curl-converter"
+	],
+	"gitignore-generator": [
+		"git-commands",
+		"conventional-commit",
+		"github-url-parser",
+		"env-file-converter"
+	],
+	"google-business-profile-description-generator": [
+		"review-reply-generator",
+		"character-counter",
+		"qr-code-generator",
+		"serp-snippet-preview",
+		"business-name-generator"
+	],
+	"gpa-to-4-scale-converter": [
+		"cgpa-calculator",
+		"sgpa-calculator",
+		"cgpa-to-percentage-calculator",
+		"weighted-average",
+		"grade-calculator"
+	],
+	"gpx-to-geojson": [
+		"kml-to-geojson",
+		"geojson-validator",
+		"geojson-to-wkt",
+		"geojson-to-csv",
+		"geojson-bounds"
+	],
+	"grade-calculator": [
+		"final-grade-calculator",
+		"weighted-average",
+		"required-marks-calculator",
+		"percentage-calculator",
+		"gpa-to-4-scale-converter"
+	],
+	"gratuity-calculator": [
+		"epf-calculator",
+		"salary-calculator-india",
+		"notice-period-calculator",
+		"income-tax-calculator",
+		"nps-calculator"
+	],
+	"green-screen-remover": [
+		"background-remover",
+		"image-color-background-remover",
+		"remove-white-background",
+		"photo-editor",
+		"image-combine"
+	],
+	"grid-calculator": [
+		"spacing-calculator",
+		"px-to-rem",
+		"css-grid-generator",
+		"type-scale"
+	],
+	"guitar-tuner": [
+		"metronome",
+		"tone-generator",
+		"mic-test",
+		"audio-bpm-detector",
+		"voice-recorder"
+	],
+	"hash-generator": [
+		"uuid-generator",
+		"base64-tool",
+		"text-to-hex-converter",
+		"jwt-decoder",
+		"jwt-generator"
+	],
+	"hashtag-generator": [
+		"hashtag-formatter",
+		"extract-hashtags",
+		"instagram-caption-generator",
+		"caption-formatter",
+		"social-character-counter"
+	],
+	"heading-hierarchy": [
+		"meta-tag-checker",
+		"html-meta-extractor",
+		"html-link-extractor",
+		"serp-snippet-preview",
+		"keyword-density-checker"
+	],
+	"hex-viewer": [
+		"file-inspector",
+		"file-type-detector",
+		"text-to-binary-converter",
+		"hex-to-text-converter"
+	],
+	"hindi-typing-test": [
+		"hindi-typing-tool",
+		"kruti-dev-to-unicode",
+		"unicode-to-kruti-dev",
+		"typing-speed-test",
+		"keyboard-tester"
+	],
+	"hindi-typing-tool": [
+		"hindi-typing-test",
+		"kruti-dev-to-unicode",
+		"unicode-to-kruti-dev",
+		"word-counter",
+		"typing-speed-test"
+	],
+	"home-loan-eligibility-calculator": [
+		"emi-calculator",
+		"mortgage-calculator",
+		"income-tax-calculator",
+		"salary-calculator-india",
+		"property-roi-calculator"
+	],
+	"htaccess-redirect-generator": [
+		"url-parser",
+		"url-normalizer",
+		"robots-txt-generator",
+		"sitemap-generator",
+		"slug-generator"
+	],
+	"html-beautifier": [
+		"html-minifier",
+		"css-beautifier",
+		"javascript-beautifier",
+		"html-playground",
+		"code-formatter",
+		"html-to-markdown"
+	],
+	"html-decoder": [
+		"html-encoder",
+		"strip-html-tags",
+		"url-encoder-decoder",
+		"json-unescape",
+		"unicode-inspector"
+	],
+	"html-encoder": [
+		"html-decoder",
+		"url-encoder-decoder",
+		"json-escape",
+		"code-point-converter",
+		"strip-html-tags"
+	],
+	"html-link-extractor": [
+		"html-image-extractor",
+		"html-meta-extractor",
+		"url-extractor",
+		"url-cleaner",
+		"html-minifier"
+	],
+	"html-minifier": [
+		"css-minifier",
+		"javascript-minifier",
+		"html-beautifier",
+		"html-link-extractor",
+		"strip-html-tags"
+	],
+	"html-playground": [
+		"css-playground",
+		"javascript-playground",
+		"html-beautifier",
+		"css-gradient-generator",
+		"html-minifier"
+	],
+	"html-to-markdown": [
+		"markdown-to-html",
+		"markdown-formatter",
+		"markdown-editor",
+		"strip-html-tags",
+		"html-beautifier"
+	],
+	"html-to-pdf": [
+		"markdown-to-pdf",
+		"word-to-pdf",
+		"text-to-pdf",
+		"pdf-merger",
+		"pdf-to-html"
+	],
+	"html-to-xml-entities": [
+		"html-encoder",
+		"html-decoder",
+		"xml-validator",
+		"xml-formatter",
+		"unicode-converter"
+	],
+	"http-headers-reference": [
+		"http-status",
+		"mime-lookup",
+		"curl-converter",
+		"fetch-generator",
+		"cookie-consent-generator"
+	],
+	"http-status": [
+		"http-headers-reference",
+		"mime-lookup",
+		"htaccess-redirect-generator",
+		"curl-converter",
+		"url-cleaner"
+	],
+	"httpie-generator": [
+		"curl-generator",
+		"curl-converter",
+		"fetch-generator",
+		"axios-generator",
+		"http-headers-reference"
+	],
+	"hue-shift": [
+		"gamma-correction",
+		"colorize-image",
+		"invert-image",
+		"css-filter-generator",
+		"color-converter",
+		"image-color-picker-pro"
+	],
+	"iban-validator": [
+		"phone-number-parser",
+		"mac-address-parser",
+		"csv-validator",
+		"comma-separator",
+		"hash-generator"
+	],
+	"ibps-photo-resizer": [
+		"signature-resizer-under-20kb",
+		"ssc-photo-resizer",
+		"form-image-size-checker",
+		"photo-compressor-under-50kb"
+	],
+	"ico-to-png-converter": [
+		"favicon-generator",
+		"image-converter",
+		"image-resizer",
+		"png-alpha-channel",
+		"image-viewer"
+	],
+	"ics-to-csv": [
+		"csv-to-ics",
+		"csv-to-xlsx",
+		"csv-cleaner",
+		"timestamp-converter",
+		"csv-pivot"
+	],
+	"ideal-body-weight-calculator": [
+		"bmi-calculator",
+		"body-fat-calculator",
+		"calorie-deficit-calculator",
+		"bmr-calculator",
+		"tdee-calculator"
+	],
+	"image-auto-trim": [
+		"image-crop",
+		"remove-white-background",
+		"background-remover",
+		"png-alpha-channel",
+		"image-pad-square"
+	],
+	"image-border": [
+		"image-pad-square",
+		"rounded-corners",
+		"image-combine",
+		"batch-crop",
+		"photo-editor"
+	],
+	"image-color-blindness": [
+		"contrast-checker",
+		"image-color-picker-pro",
+		"color-palette-generator",
+		"color-converter",
+		"hue-shift"
+	],
+	"image-color-picker-pro": [
+		"color-converter",
+		"color-palette-generator",
+		"contrast-checker",
+		"image-color-blindness",
+		"image-palette-reducer",
+		"random-color"
+	],
+	"image-dpi-converter": [
+		"dpi-calculator",
+		"resize-image-in-cm",
+		"image-resizer",
+		"image-dimensions"
+	],
+	"image-to-pdf": [
+		"heic-to-pdf",
+		"jpg-to-pdf-exam-forms",
+		"pdf-to-jpg-converter",
+		"pdf-merger",
+		"pdf-compressor",
+		"pdf-ocr-searchable"
+	],
+	"inflation-calculator": [
+		"compound-interest-calculator",
+		"cagr-calculator",
+		"rule-of-72",
+		"savings-goal-calculator",
+		"salary-hike-calculator"
+	],
+	"internet-speed-test": [
+		"what-is-my-ip-address",
+		"ip-address-lookup",
+		"dns-records-checker",
+		"data-size-converter"
+	],
+	"internship-message-generator": [
+		"cover-letter-generator",
+		"resume-ats-score-checker",
+		"linkedin-headline-generator",
+		"email-subject-line-tester",
+		"character-counter"
+	],
+	"invoice-generator-india": [
+		"gst-calculator",
+		"number-to-words-converter",
+		"quotation-generator",
+		"credit-note",
+		"proforma-invoice",
+		"payment-reminder-generator"
+	],
+	"invoice-hours": [
+		"freelance-hourly-rate-calculator",
+		"duration-calculator",
+		"invoice-generator-india",
+		"expense-report",
+		"payment-reminder-generator"
+	],
+	"ip-address-lookup": [
+		"what-is-my-ip-address",
+		"dns-records-checker",
+		"ip-subnet-calculator",
+		"ip-converter",
+		"ip-address-extractor"
+	],
+	"ip-converter": [
+		"ip-subnet-calculator",
+		"ip-range-to-cidr",
+		"ipv6-calculator",
+		"cidr-splitter",
+		"number-base-converter"
+	],
+	"ip-range-to-cidr": [
+		"ip-subnet-calculator",
+		"cidr-splitter",
+		"ip-converter",
+		"ipv6-calculator",
+		"ip-address-lookup"
+	],
+	"ip-subnet-calculator": [
+		"cidr-splitter",
+		"ip-range-to-cidr",
+		"ipv6-calculator",
+		"ip-converter",
+		"ip-address-extractor"
+	],
+	"ipv6-calculator": [
+		"ip-subnet-calculator",
+		"cidr-splitter",
+		"ip-converter",
+		"ip-range-to-cidr",
+		"ip-address-extractor"
+	],
+	"iso-8601-formatter": [
+		"timestamp-converter",
+		"time-zone-converter",
+		"relative-time",
+		"week-number",
+		"world-clock"
+	],
+	"italic-text-generator": [
+		"bold-text-generator",
+		"cursive-text-generator",
+		"bubble-text",
+		"fancy-text-generator",
+		"fancy-to-plain-text"
+	],
+	"javascript-beautifier": [
+		"code-formatter",
+		"javascript-minifier",
+		"javascript-deobfuscator",
+		"html-beautifier",
+		"css-beautifier",
+		"json-formatter"
+	],
+	"javascript-deobfuscator": [
+		"javascript-obfuscator",
+		"javascript-beautifier",
+		"javascript-minifier",
+		"javascript-playground",
+		"url-extractor"
+	],
+	"javascript-minifier": [
+		"javascript-beautifier",
+		"javascript-obfuscator",
+		"css-minifier",
+		"html-minifier",
+		"javascript-playground"
+	],
+	"javascript-obfuscator": [
+		"javascript-deobfuscator",
+		"javascript-minifier",
+		"javascript-beautifier",
+		"javascript-playground"
+	],
+	"javascript-playground": [
+		"html-playground",
+		"javascript-notebook",
+		"javascript-beautifier",
+		"javascript-minifier",
+		"regex-tester"
+	],
+	"jee-photo-resizer": [
+		"neet-photo-resizer",
+		"cuet-photo-resizer",
+		"jpg-to-pdf-exam-forms",
+		"form-image-size-checker"
+	],
+	"jpg-to-pdf-exam-forms": [
+		"pdf-compressor-under-200kb",
+		"pdf-merger",
+		"neet-photo-resizer",
+		"upsc-photo-resizer",
+		"heic-to-pdf"
+	],
+	"json-canonicalize": [
+		"hash-generator",
+		"json-sort-keys",
+		"json-minify",
+		"json-validator",
+		"jwt-generator"
+	],
+	"json-code-generator": [
+		"json-to-typescript",
+		"json-to-json-schema",
+		"json-formatter",
+		"json-viewer",
+		"mock-data-generator"
+	],
+	"json-diff-checker": [
+		"json-structural-diff",
+		"json-formatter",
+		"text-compare",
+		"json-validator",
+		"json-canonicalize"
+	],
+	"json-escape": [
+		"json-unescape",
+		"json-formatter",
+		"url-encoder-decoder",
+		"html-encoder",
+		"regex-escape"
+	],
+	"json-flatten": [
+		"json-unflatten",
+		"json-to-csv-converter",
+		"json-path-extractor",
+		"json-pointer",
+		"json-sort-keys"
+	],
+	"json-formatter": [
+		"json-validator",
+		"json-viewer",
+		"json-minify",
+		"json-diff-checker",
+		"json-to-csv-converter"
+	],
+	"json-merge-patch": [
+		"json-patch",
+		"json-structural-diff",
+		"json-diff-checker",
+		"json-pointer",
+		"json-formatter"
+	],
+	"json-minify": [
+		"json-formatter",
+		"json-validator",
+		"jsonc-to-json",
+		"javascript-minifier",
+		"css-minifier"
+	],
+	"json-patch": [
+		"json-structural-diff",
+		"json-merge-patch",
+		"json-pointer",
+		"json-diff-checker",
+		"json-validator"
+	],
+	"json-path-extractor": [
+		"json-pointer",
+		"json-viewer",
+		"json-formatter",
+		"json-flatten",
+		"json-repair",
+		"json-to-csv-converter"
+	],
+	"json-pointer": [
+		"json-path-extractor",
+		"json-patch",
+		"json-schema-validator",
+		"json-flatten",
+		"json-viewer"
+	],
+	"json-redactor": [
+		"csv-column-redactor",
+		"json-formatter",
+		"json-pointer",
+		"find-replace",
+		"json-stats"
+	],
+	"json-repair": [
+		"json-validator",
+		"json-formatter",
+		"json5-to-json",
+		"jsonc-to-json",
+		"json-minify"
+	],
+	"json-schema-validator": [
+		"json-to-json-schema",
+		"json-validator",
+		"json-pointer",
+		"json-to-typescript",
+		"geojson-validator"
+	],
+	"json-sort-keys": [
+		"json-diff-checker",
+		"json-canonicalize",
+		"json-formatter",
+		"json-minify",
+		"json-flatten"
+	],
+	"json-stats": [
+		"json-viewer",
+		"json-minify",
+		"json-validator",
+		"json-to-json-schema",
+		"json-formatter"
+	],
+	"json-structural-diff": [
+		"json-patch",
+		"json-diff-checker",
+		"json-merge-patch",
+		"json-pointer",
+		"json-sort-keys"
+	],
+	"json-to-csv-converter": [
+		"csv-to-json-converter",
+		"json-to-tsv-converter",
+		"json-formatter",
+		"csv-to-xlsx",
+		"jsonl-to-csv"
+	],
+	"json-to-json-schema": [
+		"json-schema-validator",
+		"json-to-typescript",
+		"json-code-generator",
+		"json-validator",
+		"json-formatter"
+	],
+	"json-to-jsonl": [
+		"jsonl-to-json",
+		"jsonl-to-csv",
+		"csv-to-jsonl",
+		"json-minify",
+		"json-formatter"
+	],
+	"json-to-markdown-table": [
+		"csv-to-markdown",
+		"markdown-table-generator",
+		"json-to-csv-converter",
+		"markdown-formatter",
+		"json-path-extractor"
+	],
+	"json-to-sql": [
+		"csv-to-sql",
+		"sql-formatter",
+		"json-flatten",
+		"sql-in-clause",
+		"json-to-csv-converter"
+	],
+	"json-to-toml": [
+		"toml-to-json",
+		"toml-formatter",
+		"toml-validator",
+		"json-to-yaml-converter",
+		"json-formatter"
+	],
+	"json-to-typescript": [
+		"json-to-json-schema",
+		"json-code-generator",
+		"json-formatter",
+		"json-validator",
+		"javascript-playground"
+	],
+	"json-to-yaml-converter": [
+		"yaml-to-json-converter",
+		"yaml-formatter",
+		"json-formatter",
+		"json-to-toml",
+		"csv-to-yaml"
+	],
+	"json-unescape": [
+		"json-escape",
+		"json-formatter",
+		"unicode-converter",
+		"url-encoder-decoder",
+		"json-viewer"
+	],
+	"json-unflatten": [
+		"json-flatten",
+		"json-formatter",
+		"json-pointer",
+		"json-merge-patch",
+		"csv-to-json-converter"
+	],
+	"json-validator": [
+		"json-formatter",
+		"json-schema-validator",
+		"json-repair",
+		"json-viewer",
+		"jsonc-to-json"
+	],
+	"json-viewer": [
+		"json-formatter",
+		"json-validator",
+		"json-pointer",
+		"json-stats",
+		"json-to-csv-converter"
+	],
+	"json5-to-json": [
+		"jsonc-to-json",
+		"json-repair",
+		"json-formatter",
+		"json-minify",
+		"yaml-to-json-converter"
+	],
+	"jsonc-to-json": [
+		"json5-to-json",
+		"json-repair",
+		"json-validator",
+		"json-formatter",
+		"json-minify"
+	],
+	"jsonl-to-csv": [
+		"csv-to-jsonl",
+		"json-to-csv-converter",
+		"jsonl-to-json",
+		"csv-column-extractor",
+		"csv-to-xlsx"
+	],
+	"jsonl-to-json": [
+		"json-to-jsonl",
+		"jsonl-to-csv",
+		"json-viewer",
+		"json-formatter",
+		"json-repair"
+	],
+	"jwt-decoder": [
+		"jwt-generator",
+		"base64-tool",
+		"timestamp-converter",
+		"hash-generator",
+		"json-formatter"
+	],
+	"jwt-generator": [
+		"jwt-decoder",
+		"timestamp-converter",
+		"password-generator",
+		"hash-generator",
+		"base64-tool"
+	],
+	"kebab-case": [
+		"case-converter",
+		"slug-generator",
+		"snake-case",
+		"camel-case",
+		"title-case"
+	],
+	"keyboard-tester": [
+		"mouse-test",
+		"mic-test",
+		"speaker-test",
+		"webcam-test"
+	],
+	"keyword-density-checker": [
+		"word-counter",
+		"character-counter",
+		"seo-title-meta-description-generator",
+		"heading-hierarchy",
+		"meta-tag-checker"
+	],
+	"kml-to-geojson": [
+		"gpx-to-geojson",
+		"geojson-validator",
+		"geojson-precision",
+		"geojson-to-csv",
+		"wkt-to-geojson"
+	],
+	"kruti-dev-to-unicode": [
+		"unicode-to-kruti-dev",
+		"hindi-typing-test",
+		"hindi-typing-tool",
+		"remove-line-breaks",
+		"word-counter"
+	],
+	"length-converter": [
+		"weight-converter",
+		"area-converter",
+		"volume-converter",
+		"speed-converter",
+		"pace-converter",
+		"paper-size-converter"
+	],
+	"line-counter": [
+		"line-numbers",
+		"remove-duplicate-lines",
+		"remove-empty-lines",
+		"word-counter",
+		"sentence-counter"
+	],
+	"line-numbers": [
+		"line-counter",
+		"reverse-lines",
+		"line-sorter",
+		"remove-empty-lines",
+		"find-replace"
+	],
+	"line-sorter": [
+		"remove-duplicate-lines",
+		"shuffle-lines",
+		"reverse-lines",
+		"csv-sort-filter",
+		"line-numbers"
+	],
+	"linkedin-headline-generator": [
+		"linkedin-banner-image",
+		"linkedin-post-image",
+		"bio-generator",
+		"social-character-counter",
+		"resume-ats-score-checker"
+	],
+	"llms-txt-generator": [
+		"robots-txt-generator",
+		"sitemap-generator",
+		"xml-sitemap-validator",
+		"robots-txt-tester",
+		"meta-tag-checker"
+	],
+	"logarithm-calculator": [
+		"exponent-calculator",
+		"scientific-calculator",
+		"compound-interest-calculator",
+		"cagr-calculator"
+	],
+	"lorem-ipsum-generator": [
+		"random-word-generator",
+		"placeholder-image",
+		"character-counter",
+		"word-counter",
+		"markdown-editor"
+	],
+	"mac-address-parser": [
+		"ipv6-calculator",
+		"ip-converter",
+		"ip-subnet-calculator",
+		"number-base-converter",
+		"hash-generator"
+	],
+	"macro-calculator": [
+		"tdee-calculator",
+		"calorie-deficit-calculator",
+		"protein-intake-calculator",
+		"bmr-calculator",
+		"water-intake-calculator"
+	],
+	"markdown-diff": [
+		"text-compare",
+		"markdown-formatter",
+		"markdown-editor",
+		"file-compare",
+		"json-diff-checker"
+	],
+	"markdown-editor": [
+		"markdown-to-html",
+		"markdown-to-pdf",
+		"markdown-to-text",
+		"markdown-table-generator",
+		"markdown-toc",
+		"markdown-formatter"
+	],
+	"markdown-formatter": [
+		"markdown-editor",
+		"markdown-table-generator",
+		"markdown-toc",
+		"markdown-diff",
+		"html-to-markdown"
+	],
+	"markdown-link-extractor": [
+		"html-link-extractor",
+		"markdown-toc",
+		"markdown-to-html",
+		"url-extractor",
+		"markdown-formatter"
+	],
+	"markdown-table-generator": [
+		"csv-to-markdown",
+		"markdown-formatter",
+		"markdown-to-html",
+		"json-to-markdown-table",
+		"markdown-editor"
+	],
+	"markdown-to-pdf": [
+		"markdown-to-html",
+		"html-to-pdf",
+		"markdown-toc",
+		"text-to-pdf",
+		"pdf-to-markdown"
+	],
+	"markdown-to-text": [
+		"markdown-to-html",
+		"markdown-editor",
+		"strip-html-tags",
+		"html-to-markdown",
+		"markdown-formatter",
+		"text-cleaner"
+	],
+	"markdown-toc": [
+		"markdown-editor",
+		"markdown-formatter",
+		"markdown-link-extractor",
+		"markdown-to-html",
+		"markdown-table-generator"
+	],
+	"markup-calculator": [
+		"profit-margin-calculator",
+		"break-even-calculator",
+		"discount-calculator",
+		"revenue-calculator"
+	],
+	"meeting-cost-calculator": [
+		"freelance-hourly-rate-calculator",
+		"working-days-calculator",
+		"time-zone-converter",
+		"duration-calculator",
+		"salary-calculator-india"
+	],
+	"meta-tag-checker": [
+		"serp-snippet-preview",
+		"meta-tag-generator",
+		"social-meta-validator",
+		"heading-hierarchy",
+		"robots-txt-tester",
+		"json-ld-checker"
+	],
+	"meta-tag-generator": [
+		"meta-tag-checker",
+		"serp-snippet-preview",
+		"open-graph-generator",
+		"twitter-card-generator",
+		"robots-txt-generator",
+		"favicon-generator"
+	],
+	"metronome": [
+		"guitar-tuner",
+		"audio-bpm-detector",
+		"audio-tempo",
+		"tone-generator",
+		"noise-generator"
+	],
+	"mime-lookup": [
+		"http-headers-reference",
+		"http-status",
+		"htaccess-redirect-generator",
+		"hex-viewer"
+	],
+	"mock-data-generator": [
+		"json-to-sql",
+		"csv-to-sql",
+		"random-name-generator",
+		"uuid-generator",
+		"csv-to-json-converter",
+		"json-to-csv-converter"
+	],
+	"modulo-calculator": [
+		"gcd-lcm",
+		"prime-checker",
+		"scientific-calculator",
+		"number-base-converter"
+	],
+	"morse-code": [
+		"nato-phonetic-alphabet",
+		"text-to-binary-converter",
+		"caesar-cipher",
+		"rot13",
+		"tone-generator"
+	],
+	"mortgage-calculator": [
+		"home-loan-eligibility-calculator",
+		"rent-affordability-calculator",
+		"property-roi-calculator",
+		"emi-calculator",
+		"car-loan-calculator"
+	],
+	"mute-video": [
+		"video-replace-audio",
+		"extract-audio",
+		"video-trim",
+		"video-compress",
+		"audio-to-mp3"
+	],
+	"nanoid-generator": [
+		"uuid-generator",
+		"ulid-generator",
+		"password-generator",
+		"mock-data-generator",
+		"hash-generator"
+	],
+	"neet-photo-resizer": [
+		"jee-photo-resizer",
+		"cuet-photo-resizer",
+		"jpg-to-pdf-exam-forms",
+		"form-image-size-checker",
+		"pdf-compressor-under-200kb"
+	],
+	"noise-generator": [
+		"binaural-beats",
+		"tone-generator",
+		"frequency-sweep",
+		"speaker-test",
+		"metronome"
+	],
+	"noise-texture-generator": [
+		"css-noise-generator",
+		"film-grain",
+		"css-pattern-generator",
+		"mesh-gradient-generator",
+		"css-gradient-generator"
+	],
+	"normalize-audio": [
+		"audio-volume",
+		"audio-inspector",
+		"audio-noise-gate",
+		"audio-equalizer",
+		"remove-silence"
+	],
+	"number-base-converter": [
+		"hex-to-binary-converter",
+		"binary-to-decimal-converter",
+		"decimal-to-binary-converter",
+		"text-to-binary-converter",
+		"data-size-converter"
+	],
+	"number-to-words-converter": [
+		"invoice-generator-india",
+		"gst-calculator",
+		"roman-numerals-converter",
+		"currency-converter"
+	],
+	"open-graph-generator": [
+		"og-image-maker",
+		"twitter-card-generator",
+		"social-meta-validator",
+		"meta-tag-checker",
+		"meta-tag-generator"
+	],
+	"pace-calculator": [
+		"speed-converter",
+		"stopwatch",
+		"time-calculator",
+		"length-converter",
+		"calorie-deficit-calculator"
+	],
+	"pace-converter": [
+		"pace-calculator",
+		"speed-converter",
+		"time-unit-converter",
+		"length-converter"
+	],
+	"packing-slip": [
+		"purchase-order",
+		"proforma-invoice",
+		"invoice-generator-india",
+		"receipt-generator"
+	],
+	"paint-calculator": [
+		"tile-calculator",
+		"concrete-calculator",
+		"brick-calculator",
+		"area-converter",
+		"volume-converter"
+	],
+	"pan-card-photo-resizer": [
+		"passport-photo-maker",
+		"form-image-size-checker",
+		"signature-resizer-under-20kb",
+		"photo-compressor-under-50kb"
+	],
+	"parts-per-converter": [
+		"percentage-calculator",
+		"volume-converter",
+		"weight-converter",
+		"number-base-converter"
+	],
+	"passport-photo-maker": [
+		"pan-card-photo-resizer",
+		"photo-name-date-editor",
+		"resize-image-in-cm",
+		"image-dpi-converter",
+		"form-image-size-checker"
+	],
+	"payment-reminder-generator": [
+		"invoice-generator-india",
+		"proforma-invoice",
+		"client-proposal-generator",
+		"quotation-generator",
+		"invoice-hours"
+	],
+	"paypal-fee-calculator": [
+		"invoice-generator-india",
+		"freelance-hourly-rate-calculator",
+		"profit-margin-calculator",
+		"currency-converter",
+		"sales-tax-calculator",
+		"commission-calculator"
+	],
+	"pdf-add-date": [
+		"pdf-header-footer",
+		"pdf-page-numbers",
+		"pdf-bates",
+		"pdf-watermark",
+		"pdf-sign"
+	],
+	"pdf-bates": [
+		"pdf-page-numbers",
+		"pdf-redact",
+		"pdf-merger",
+		"pdf-header-footer",
+		"pdf-unlocker"
+	],
+	"pdf-booklet": [
+		"pdf-n-up",
+		"pdf-add-blank-page",
+		"pdf-extract",
+		"pdf-resize",
+		"pdf-page-numbers"
+	],
+	"pdf-change-password": [
+		"pdf-unlocker",
+		"pdf-protect",
+		"pdf-restrict",
+		"pdf-metadata-editor"
+	],
+	"pdf-color-adjust": [
+		"pdf-grayscale",
+		"pdf-ocr-searchable",
+		"pdf-compressor",
+		"pdf-to-png",
+		"pdf-viewer"
+	],
+	"pdf-compare": [
+		"text-compare",
+		"pdf-ocr-searchable",
+		"pdf-to-text",
+		"file-compare",
+		"pdf-unlocker"
+	],
+	"pdf-compressor": [
+		"pdf-compressor-under-200kb",
+		"pdf-size-analyzer",
+		"pdf-grayscale",
+		"pdf-splitter",
+		"pdf-merger",
+		"compress-image-to-20kb"
+	],
+	"pdf-compressor-under-200kb": [
+		"jpg-to-pdf-exam-forms",
+		"pdf-compressor",
+		"form-image-size-checker",
+		"pdf-merger",
+		"pdf-unlocker"
+	],
+	"pdf-crop": [
+		"pdf-margins",
+		"pdf-resize",
+		"pdf-rotation",
+		"pdf-page-dimensions",
+		"pdf-redact"
+	],
+	"pdf-extract": [
+		"pdf-splitter",
+		"remove-pages-from-pdf",
+		"pdf-merger",
+		"pdf-organizer",
+		"pdf-extract-odd-even"
+	],
+	"pdf-extract-odd-even": [
+		"pdf-interleave",
+		"pdf-extract",
+		"pdf-reverse",
+		"remove-pages-from-pdf"
+	],
+	"pdf-flatten": [
+		"pdf-form-filler",
+		"pdf-protect",
+		"pdf-redact",
+		"pdf-remove-annotations",
+		"pdf-merger"
+	],
+	"pdf-form-filler": [
+		"pdf-flatten",
+		"pdf-sign",
+		"pdf-form-creator",
+		"pdf-editor",
+		"pdf-protect"
+	],
+	"pdf-grayscale": [
+		"pdf-color-adjust",
+		"pdf-compressor",
+		"grayscale-image",
+		"pdf-booklet",
+		"pdf-n-up"
+	],
+	"pdf-header-footer": [
+		"pdf-page-numbers",
+		"pdf-margins",
+		"pdf-add-date",
+		"pdf-watermark",
+		"pdf-bates"
+	],
+	"pdf-images": [
+		"pdf-to-png",
+		"pdf-to-jpg-converter",
+		"pdf-size-analyzer",
+		"image-compressor",
+		"pdf-attachments"
+	],
+	"pdf-interleave": [
+		"pdf-merger",
+		"pdf-extract-odd-even",
+		"pdf-reverse",
+		"pdf-ocr-searchable",
+		"pdf-organizer"
+	],
+	"pdf-linearize": [
+		"pdf-compressor",
+		"pdf-size-analyzer",
+		"pdf-version",
+		"pdf-structure",
+		"pdf-repair"
+	],
+	"pdf-merger": [
+		"pdf-splitter",
+		"pdf-organizer",
+		"pdf-interleave",
+		"pdf-compressor",
+		"image-to-pdf",
+		"pdf-page-numbers"
+	],
+	"pdf-metadata-editor": [
+		"pdf-redact",
+		"pdf-version",
+		"pdf-fonts",
+		"pdf-page-dimensions",
+		"pdf-remove-annotations"
+	],
+	"pdf-n-up": [
+		"pdf-booklet",
+		"pdf-margins",
+		"pdf-resize",
+		"pdf-crop",
+		"pdf-flatten"
+	],
+	"pdf-ocr-searchable": [
+		"pdf-ocr-to-text",
+		"pdf-to-text",
+		"pdf-interleave",
+		"pdf-rotation",
+		"pdf-compressor"
+	],
+	"pdf-organizer": [
+		"remove-pages-from-pdf",
+		"pdf-rotation",
+		"pdf-extract",
+		"pdf-merger",
+		"pdf-duplicate"
+	],
+	"pdf-page-dimensions": [
+		"pdf-resize",
+		"pdf-crop",
+		"pdf-margins",
+		"pdf-page-counter",
+		"pdf-rotation"
+	],
+	"pdf-page-numbers": [
+		"pdf-bates",
+		"pdf-header-footer",
+		"pdf-page-labels",
+		"pdf-merger",
+		"pdf-booklet"
+	],
+	"pdf-presentation": [
+		"pdf-viewer",
+		"teleprompter",
+		"pdf-to-pptx",
+		"pptx-to-pdf",
+		"pdf-organizer"
+	],
+	"pdf-protect": [
+		"pdf-unlocker",
+		"pdf-change-password",
+		"pdf-restrict",
+		"pdf-redact",
+		"pdf-sign"
+	],
+	"pdf-redact": [
+		"pdf-metadata-editor",
+		"pdf-flatten",
+		"pdf-protect",
+		"pdf-remove-annotations",
+		"pdf-ocr-searchable"
+	],
+	"pdf-restrict": [
+		"pdf-protect",
+		"pdf-unlocker",
+		"pdf-sign",
+		"pdf-watermark",
+		"pdf-flatten"
+	],
+	"pdf-reverse": [
+		"pdf-interleave",
+		"pdf-organizer",
+		"pdf-rotation",
+		"pdf-page-numbers",
+		"pdf-merger"
+	],
+	"pdf-rotation": [
+		"pdf-organizer",
+		"pdf-crop",
+		"remove-pages-from-pdf",
+		"pdf-reverse",
+		"pdf-merger"
+	],
+	"pdf-sign": [
+		"pdf-form-filler",
+		"pdf-verify-signatures",
+		"pdf-flatten",
+		"pdf-protect",
+		"pdf-annotate"
+	],
+	"pdf-splitter": [
+		"pdf-extract",
+		"pdf-split-by-bookmark",
+		"remove-pages-from-pdf",
+		"pdf-merger",
+		"pdf-compressor"
+	],
+	"pdf-to-jpg-converter": [
+		"image-to-pdf",
+		"pdf-to-png",
+		"pdf-to-webp",
+		"pdf-images",
+		"pdf-to-tiff",
+		"compress-image-to-20kb"
+	],
+	"pdf-to-text": [
+		"pdf-ocr-to-text",
+		"pdf-to-word",
+		"pdf-to-markdown",
+		"pdf-word-counter",
+		"pdf-to-csv"
+	],
+	"pdf-to-word": [
+		"word-to-pdf",
+		"pdf-to-text",
+		"pdf-ocr-searchable",
+		"pdf-to-xlsx",
+		"pdf-to-markdown"
+	],
+	"pdf-unlocker": [
+		"pdf-protect",
+		"pdf-change-password",
+		"pdf-restrict",
+		"pdf-merger",
+		"pdf-repair"
+	],
+	"pdf-viewer": [
+		"pdf-to-text",
+		"pdf-presentation",
+		"pdf-page-dimensions",
+		"pdf-compare",
+		"pdf-ocr-searchable"
+	],
+	"pdf-watermark": [
+		"pdf-sign",
+		"pdf-protect",
+		"pdf-page-numbers",
+		"pdf-header-footer",
+		"pdf-flatten"
+	],
+	"percentage-change": [
+		"percentage-calculator",
+		"discount-calculator",
+		"cagr-calculator",
+		"profit-margin-calculator",
+		"ratio-calculator"
+	],
+	"percentile-calculator": [
+		"statistics-calculator",
+		"standard-deviation",
+		"average-calculator",
+		"csv-analyzer",
+		"benchmark-comparison"
+	],
+	"phone-number-parser": [
+		"phone-number-extractor",
+		"whatsapp-link-generator",
+		"iban-validator",
+		"csv-cleaner",
+		"regex-library"
+	],
+	"photo-compressor-under-50kb": [
+		"compress-image-to-20kb",
+		"compress-image-to-100kb",
+		"image-compressor",
+		"form-image-size-checker",
+		"ibps-photo-resizer"
+	],
+	"photo-name-date-editor": [
+		"passport-photo-maker",
+		"photo-compressor-under-50kb",
+		"form-image-size-checker",
+		"image-crop"
+	],
+	"pressure-converter": [
+		"torque-converter",
+		"volumetric-flow-rate-converter",
+		"temperature-converter",
+		"energy-converter",
+		"volume-converter"
+	],
+	"prime-checker": [
+		"gcd-lcm",
+		"modulo-calculator",
+		"factorial-calculator",
+		"random-number"
+	],
+	"privacy-policy-generator": [
+		"cookie-consent-generator",
+		"privacy-policy-auditor",
+		"terms-and-conditions-generator",
+		"data-retention-policy-generator",
+		"disclaimer-generator"
+	],
+	"probability-calculator": [
+		"dice-roller",
+		"coin-flip",
+		"statistics-calculator",
+		"confidence-interval-calculator",
+		"scientific-calculator"
+	],
+	"product-description-generator": [
+		"character-counter",
+		"serp-snippet-preview",
+		"readability-score",
+		"profit-margin-calculator"
+	],
+	"profit-margin-calculator": [
+		"break-even-calculator",
+		"markup-calculator",
+		"discount-calculator",
+		"food-cost-calculator",
+		"roi-calculator",
+		"commission-calculator"
+	],
+	"proforma-invoice": [
+		"invoice-generator-india",
+		"quotation-generator",
+		"packing-slip",
+		"purchase-order",
+		"credit-note"
+	],
+	"property-roi-calculator": [
+		"roi-calculator",
+		"mortgage-calculator",
+		"rent-affordability-calculator",
+		"cagr-calculator",
+		"emi-calculator"
+	],
+	"protein-intake-calculator": [
+		"macro-calculator",
+		"calorie-deficit-calculator",
+		"tdee-calculator",
+		"body-fat-calculator",
+		"water-intake-calculator"
+	],
+	"purchase-order": [
+		"quotation-generator",
+		"packing-slip",
+		"proforma-invoice",
+		"invoice-generator-india",
+		"expense-report"
+	],
+	"px-to-rem": [
+		"css-minifier",
+		"css-beautifier",
+		"resolution-calculator",
+		"css-playground"
+	],
+	"qr-code-reader": [
+		"qr-code-generator",
+		"wifi-qr",
+		"vcard-qr",
+		"barcode-generator",
+		"phishing-url-checker",
+		"url-cleaner"
+	],
+	"quadratic-solver": [
+		"scientific-calculator",
+		"fraction-calculator",
+		"exponent-calculator",
+		"gcd-lcm"
+	],
+	"query-string-builder": [
+		"query-string-parser",
+		"url-encoder-decoder",
+		"url-cleaner",
+		"curl-generator",
+		"slug-generator"
+	],
+	"query-string-parser": [
+		"query-string-builder",
+		"url-cleaner",
+		"url-encoder-decoder",
+		"url-normalizer",
+		"json-formatter"
+	],
+	"quotation-generator": [
+		"invoice-generator-india",
+		"proforma-invoice",
+		"client-proposal-generator",
+		"purchase-order",
+		"freelance-hourly-rate-calculator"
+	],
+	"random-color": [
+		"color-palette-generator",
+		"color-converter",
+		"image-color-blindness",
+		"random-number",
+		"random-hex"
+	],
+	"random-name-generator": [
+		"mock-data-generator",
+		"random-word-generator",
+		"random-team-maker",
+		"random-number",
+		"uuid-generator"
+	],
+	"random-number": [
+		"random-picker",
+		"dice-roller",
+		"coin-flip",
+		"random-team-maker",
+		"random-string",
+		"password-generator"
+	],
+	"random-team-maker": [
+		"random-picker",
+		"random-number",
+		"coin-flip",
+		"dice-roller",
+		"random-name-generator"
+	],
+	"random-word-generator": [
+		"random-name-generator",
+		"random-picker",
+		"random-number",
+		"word-counter",
+		"password-generator"
+	],
+	"rd-calculator": [
+		"fd-calculator-india",
+		"sip-calculator",
+		"ppf-calculator",
+		"savings-goal-calculator",
+		"lumpsum-calculator"
+	],
+	"readability-score": [
+		"word-counter",
+		"keyword-density-checker",
+		"word-frequency-counter",
+		"sentence-case",
+		"character-counter"
+	],
+	"receipt-generator": [
+		"rent-receipt-generator",
+		"invoice-generator-india",
+		"quotation-generator",
+		"expense-report",
+		"payment-reminder-generator"
+	],
+	"refund-policy-generator": [
+		"privacy-policy-generator",
+		"terms-and-conditions-generator",
+		"disclaimer-generator",
+		"receipt-generator",
+		"invoice-generator-india"
+	],
+	"regex-escape": [
+		"regex-tester",
+		"regex-library",
+		"regex-splitter",
+		"find-replace",
+		"json-escape"
+	],
+	"regex-library": [
+		"regex-tester",
+		"regex-escape",
+		"regex-extractor",
+		"regex-splitter",
+		"iban-validator"
+	],
+	"regex-splitter": [
+		"regex-tester",
+		"regex-library",
+		"regex-escape",
+		"comma-separator",
+		"find-replace"
+	],
+	"regex-tester": [
+		"regex-library",
+		"regex-extractor",
+		"regex-escape",
+		"regex-splitter",
+		"find-replace"
+	],
+	"relative-time": [
+		"date-difference-calculator",
+		"age-calculator",
+		"timestamp-converter",
+		"iso-8601-formatter",
+		"countdown-timer"
+	],
+	"remove-duplicate-lines": [
+		"line-sorter",
+		"remove-empty-lines",
+		"csv-dedupe-by-column",
+		"comma-separator",
+		"text-compare"
+	],
+	"remove-empty-lines": [
+		"remove-line-breaks",
+		"remove-extra-spaces",
+		"remove-duplicate-lines",
+		"line-counter",
+		"text-cleaner"
+	],
+	"remove-extra-spaces": [
+		"remove-line-breaks",
+		"remove-empty-lines",
+		"whitespace-visualizer",
+		"text-cleaner",
+		"find-replace"
+	],
+	"remove-line-breaks": [
+		"remove-extra-spaces",
+		"remove-empty-lines",
+		"line-break-formatter",
+		"text-cleaner",
+		"word-counter"
+	],
+	"remove-pages-from-pdf": [
+		"pdf-extract",
+		"pdf-organizer",
+		"pdf-splitter",
+		"pdf-add-blank-page",
+		"pdf-compressor"
+	],
+	"remove-silence": [
+		"audio-noise-gate",
+		"audio-tempo",
+		"audio-trimmer",
+		"voice-recorder",
+		"speech-to-text"
+	],
+	"rent-affordability-calculator": [
+		"mortgage-calculator",
+		"salary-calculator-india",
+		"tip-calculator",
+		"property-roi-calculator",
+		"savings-goal-calculator"
+	],
+	"repeated-phrase-finder": [
+		"duplicate-word-finder",
+		"word-frequency-counter",
+		"readability-score",
+		"keyword-density-checker",
+		"text-compare"
+	],
+	"required-marks-calculator": [
+		"final-grade-calculator",
+		"grade-calculator",
+		"cgpa-calculator",
+		"75-attendance-calculator",
+		"percentage-calculator"
+	],
+	"resignation-letter-generator": [
+		"notice-period-calculator",
+		"gratuity-calculator",
+		"working-days-calculator",
+		"cover-letter-generator",
+		"leave-application-generator"
+	],
+	"resize-image-in-cm": [
+		"passport-photo-maker",
+		"image-dpi-converter",
+		"image-resizer",
+		"image-crop",
+		"dpi-calculator"
+	],
+	"resolution-calculator": [
+		"what-is-my-screen-resolution",
+		"aspect-ratio",
+		"dpi-calculator",
+		"dead-pixel-test",
+		"refresh-rate-test"
+	],
+	"resource-hints-generator": [
+		"html-link-extractor",
+		"meta-tag-generator",
+		"url-parser",
+		"favicon-generator",
+		"meta-tag-checker"
+	],
+	"responsive-font-calculator": [
+		"clamp-generator",
+		"type-scale",
+		"px-to-rem",
+		"viewport-calculator",
+		"font-pairing"
+	],
+	"restaurant-menu-description-generator": [
+		"qr-code-generator",
+		"character-counter"
+	],
+	"resume-ats-score-checker": [
+		"pdf-to-word",
+		"pdf-word-counter",
+		"cover-letter-generator",
+		"linkedin-headline-generator",
+		"readability-score"
+	],
+	"revenue-calculator": [
+		"break-even-calculator",
+		"profit-margin-calculator",
+		"cagr-calculator",
+		"commission-calculator",
+		"markup-calculator"
+	],
+	"reverse-audio": [
+		"audio-speed",
+		"audio-fade",
+		"audio-trimmer",
+		"audio-pitch",
+		"audio-joiner"
+	],
+	"reverse-lines": [
+		"line-sorter",
+		"shuffle-lines",
+		"text-reverser",
+		"line-numbers",
+		"remove-empty-lines"
+	],
+	"review-reply-generator": [
+		"google-business-profile-description-generator",
+		"qr-code-generator",
+		"payment-reminder-generator",
+		"readability-score"
+	],
+	"roas-calculator": [
+		"roi-calculator",
+		"cpc-calculator",
+		"conversion-rate",
+		"break-even-calculator",
+		"profit-margin-calculator"
+	],
+	"roman-numerals-converter": [
+		"number-to-words-converter",
+		"number-base-converter",
+		"date-difference-calculator",
+		"scientific-calculator"
+	],
+	"rot13": [
+		"caesar-cipher",
+		"base64-tool",
+		"morse-code",
+		"text-reverser",
+		"hash-generator"
+	],
+	"rrb-group-d-photo-resizer": [
+		"ssc-photo-resizer",
+		"signature-resizer-under-20kb",
+		"form-image-size-checker",
+		"pdf-compressor-under-200kb"
+	],
+	"rule-of-72": [
+		"compound-interest-calculator",
+		"cagr-calculator",
+		"simple-interest",
+		"inflation-calculator",
+		"lumpsum-calculator"
+	],
+	"salary-calculator-india": [
+		"income-tax-calculator",
+		"hra-exemption-calculator",
+		"epf-calculator",
+		"gratuity-calculator",
+		"salary-hike-calculator",
+		"notice-period-calculator"
+	],
+	"savings-goal-calculator": [
+		"compound-interest-calculator",
+		"sip-calculator",
+		"rd-calculator",
+		"rule-of-72",
+		"inflation-calculator"
+	],
+	"scientific-calculator": [
+		"exponent-calculator",
+		"logarithm-calculator",
+		"fraction-calculator",
+		"quadratic-solver",
+		"probability-calculator",
+		"number-base-converter"
+	],
+	"screen-recorder": [
+		"webcam-recorder",
+		"voice-recorder",
+		"video-trim",
+		"video-to-gif",
+		"video-converter"
+	],
+	"semver-calculator": [
+		"semver-parser",
+		"conventional-commit",
+		"git-branch-name",
+		"git-commands",
+		"gitignore-generator"
+	],
+	"semver-parser": [
+		"semver-calculator",
+		"conventional-commit",
+		"git-commands",
+		"regex-library"
+	],
+	"sentence-case": [
+		"case-converter",
+		"title-case",
+		"text-cleaner",
+		"word-counter",
+		"readability-score"
+	],
+	"sentence-counter": [
+		"text-analyzer",
+		"readability-score",
+		"word-counter",
+		"character-counter",
+		"line-counter"
+	],
+	"seo-title-meta-description-generator": [
+		"serp-snippet-preview",
+		"meta-tag-generator",
+		"meta-tag-checker",
+		"slug-generator",
+		"character-counter"
+	],
+	"sequence-diagram-generator": [
+		"mermaid-diagram-editor",
+		"svg-viewer",
+		"svg-to-png-converter",
+		"svg-optimizer"
+	],
+	"serp-snippet-preview": [
+		"meta-tag-checker",
+		"seo-title-meta-description-generator",
+		"meta-tag-generator",
+		"slug-generator",
+		"character-counter"
+	],
+	"sgpa-calculator": [
+		"cgpa-calculator",
+		"cgpa-to-percentage-calculator",
+		"gpa-to-4-scale-converter",
+		"required-marks-calculator",
+		"75-attendance-calculator"
+	],
+	"shuffle-lines": [
+		"random-picker",
+		"random-team-maker",
+		"line-sorter",
+		"line-numbers",
+		"reverse-lines"
+	],
+	"simple-interest": [
+		"compound-interest-calculator",
+		"emi-calculator",
+		"rule-of-72",
+		"fd-calculator-india",
+		"rd-calculator"
+	],
+	"slogan-generator": [
+		"business-name-generator",
+		"domain-name-generator",
+		"bio-generator"
+	],
+	"slug-generator": [
+		"slug-to-text-converter",
+		"kebab-case",
+		"url-encoder-decoder",
+		"git-branch-name",
+		"seo-title-meta-description-generator"
+	],
+	"slug-to-text-converter": [
+		"slug-generator",
+		"title-case",
+		"url-decode",
+		"url-parser",
+		"case-converter"
+	],
+	"small-caps-text": [
+		"bold-text-generator",
+		"bubble-text",
+		"cursive-text-generator",
+		"case-converter",
+		"fancy-to-plain-text"
+	],
+	"smart-quotes": [
+		"text-cleaner",
+		"find-replace",
+		"json-repair",
+		"whitespace-visualizer",
+		"unicode-inspector"
+	],
+	"snake-case": [
+		"camel-case",
+		"kebab-case",
+		"title-case",
+		"case-converter",
+		"slug-generator",
+		"csv-cleaner"
+	],
+	"social-meta-validator": [
+		"open-graph-generator",
+		"twitter-card-generator",
+		"meta-tag-checker",
+		"og-image-maker",
+		"html-meta-extractor"
+	],
+	"sql-formatter": [
+		"sql-minifier",
+		"csv-to-sql",
+		"json-to-sql",
+		"sql-in-clause",
+		"json-formatter"
+	],
+	"sql-in-clause": [
+		"comma-separator",
+		"sql-formatter",
+		"csv-to-sql",
+		"json-to-sql",
+		"remove-duplicate-lines"
+	],
+	"sql-minifier": [
+		"sql-formatter",
+		"sql-in-clause",
+		"json-to-sql",
+		"javascript-minifier",
+		"css-minifier"
+	],
+	"ssc-photo-resizer": [
+		"signature-resizer-under-20kb",
+		"form-image-size-checker",
+		"upsc-photo-resizer",
+		"ibps-photo-resizer",
+		"rrb-group-d-photo-resizer"
+	],
+	"standard-deviation": [
+		"average-calculator",
+		"confidence-interval-calculator",
+		"statistics-calculator",
+		"percentile-calculator",
+		"weighted-average"
+	],
+	"statistics-calculator": [
+		"standard-deviation",
+		"average-calculator",
+		"percentile-calculator",
+		"csv-analyzer"
+	],
+	"stereo-to-mono": [
+		"audio-converter",
+		"audio-volume",
+		"audio-inspector",
+		"normalize-audio",
+		"audio-to-mp3"
+	],
+	"strikethrough-text": [
+		"fancy-text-generator",
+		"upside-down-text",
+		"unicode-inspector",
+		"text-cleaner",
+		"character-counter"
+	],
+	"string-length-calculator": [
+		"word-counter",
+		"text-analyzer",
+		"line-counter",
+		"unicode-inspector",
+		"text-to-hex-converter"
+	],
+	"strip-html-tags": [
+		"html-to-markdown",
+		"html-decoder",
+		"text-cleaner",
+		"html-link-extractor",
+		"markdown-to-text"
+	],
+	"subtitle-fps-retime": [
+		"subtitle-time-shifter",
+		"subtitle-to-text",
+		"convert-srt-to-vtt",
+		"convert-vtt-to-srt",
+		"video-burn-subtitles"
+	],
+	"subtitle-time-shifter": [
+		"subtitle-fps-retime",
+		"subtitle-to-text",
+		"convert-srt-to-vtt",
+		"convert-vtt-to-srt",
+		"video-burn-subtitles"
+	],
+	"subtitle-to-text": [
+		"subtitle-time-shifter",
+		"convert-vtt-to-srt",
+		"remove-line-breaks",
+		"remove-duplicate-lines",
+		"word-counter"
+	],
+	"svg-optimizer": [
+		"svg-inspector",
+		"svg-viewer",
+		"svg-to-png-converter",
+		"image-vectorizer",
+		"css-minifier"
+	],
+	"tdee-calculator": [
+		"calorie-deficit-calculator",
+		"bmr-calculator",
+		"macro-calculator",
+		"protein-intake-calculator",
+		"water-intake-calculator"
+	],
+	"terms-and-conditions-generator": [
+		"privacy-policy-generator",
+		"refund-policy-generator",
+		"disclaimer-generator",
+		"cookie-consent-generator",
+		"privacy-policy-auditor"
+	],
+	"text-analyzer": [
+		"word-counter",
+		"readability-score",
+		"sentence-counter",
+		"word-frequency-counter",
+		"character-counter",
+		"repeated-phrase-finder"
+	],
+	"text-cleaner": [
+		"remove-line-breaks",
+		"remove-extra-spaces",
+		"remove-duplicate-lines",
+		"smart-quotes",
+		"whitespace-visualizer",
+		"strip-html-tags"
+	],
+	"text-compare": [
+		"json-diff-checker",
+		"markdown-diff",
+		"remove-duplicate-lines",
+		"word-counter",
+		"text-reverser"
+	],
+	"text-repeater": [
+		"text-reverser",
+		"line-numbers",
+		"fancy-text-generator",
+		"random-name-generator",
+		"word-counter"
+	],
+	"text-reverser": [
+		"upside-down-text",
+		"reverse-lines",
+		"fancy-text-generator",
+		"text-compare",
+		"text-repeater"
+	],
+	"text-to-binary-converter": [
+		"binary-to-text-converter",
+		"text-to-hex-converter",
+		"text-to-octal-converter",
+		"ascii-table",
+		"decimal-to-binary-converter"
+	],
+	"text-to-handwriting": [
+		"fancy-text-generator",
+		"cursive-text-generator",
+		"markdown-to-pdf",
+		"signature-generator",
+		"online-notepad"
+	],
+	"text-to-hex-converter": [
+		"hex-to-text-converter",
+		"text-to-decimal-converter",
+		"unicode-inspector",
+		"base64-tool",
+		"text-to-ascii-converter"
+	],
+	"text-to-tags-converter": [
+		"hashtag-generator",
+		"word-frequency-counter",
+		"slug-generator",
+		"text-analyzer",
+		"hashtag-formatter"
+	],
+	"tile-calculator": [
+		"paint-calculator",
+		"concrete-calculator",
+		"brick-calculator",
+		"area-converter",
+		"length-converter"
+	],
+	"time-calculator": [
+		"duration-calculator",
+		"time-unit-converter",
+		"invoice-hours",
+		"average-calculator",
+		"stopwatch"
+	],
+	"timestamp-converter": [
+		"iso-8601-formatter",
+		"relative-time",
+		"cron-next-run-calculator",
+		"duration-calculator",
+		"add-days"
+	],
+	"tip-calculator": [
+		"discount-calculator",
+		"percentage-calculator",
+		"sales-tax-calculator",
+		"unit-price",
+		"currency-converter"
+	],
+	"title-case": [
+		"sentence-case",
+		"case-converter",
+		"snake-case",
+		"camel-case",
+		"slug-generator"
+	],
+	"toml-formatter": [
+		"toml-validator",
+		"toml-to-json",
+		"json-to-toml",
+		"yaml-formatter",
+		"code-formatter"
+	],
+	"toml-to-json": [
+		"json-to-toml",
+		"toml-validator",
+		"toml-formatter",
+		"yaml-to-json-converter",
+		"json-viewer"
+	],
+	"toml-validator": [
+		"toml-formatter",
+		"toml-to-json",
+		"json-to-toml",
+		"yaml-formatter",
+		"json-validator"
+	],
+	"tone-generator": [
+		"frequency-sweep",
+		"speaker-test",
+		"noise-generator",
+		"binaural-beats",
+		"guitar-tuner",
+		"audio-spectrogram"
+	],
+	"tsv-to-csv": [
+		"csv-to-tsv",
+		"csv-delimiter-converter",
+		"tsv-to-json-converter",
+		"csv-to-xlsx",
+		"csv-formatter"
+	],
+	"tsv-to-json-converter": [
+		"json-to-tsv-converter",
+		"csv-to-json-converter",
+		"tsv-to-csv",
+		"csv-to-jsonl",
+		"json-formatter"
+	],
+	"twitter-card-generator": [
+		"open-graph-generator",
+		"social-meta-validator",
+		"og-image-maker",
+		"meta-tag-checker",
+		"social-character-counter"
+	],
+	"type-scale": [
+		"responsive-font-calculator",
+		"px-to-rem",
+		"clamp-generator",
+		"font-pairing",
+		"golden-ratio"
+	],
+	"ulid-generator": [
+		"uuid-generator",
+		"nanoid-generator",
+		"timestamp-converter",
+		"mock-data-generator",
+		"hash-generator"
+	],
+	"unicode-converter": [
+		"code-point-converter",
+		"unicode-inspector",
+		"html-encoder",
+		"json-escape",
+		"text-to-hex-converter"
+	],
+	"unicode-inspector": [
+		"whitespace-visualizer",
+		"unicode-converter",
+		"code-point-converter",
+		"text-cleaner",
+		"character-counter"
+	],
+	"unicode-to-kruti-dev": [
+		"kruti-dev-to-unicode",
+		"hindi-typing-test",
+		"hindi-typing-tool",
+		"remove-line-breaks",
+		"word-counter"
+	],
+	"unit-price": [
+		"discount-calculator",
+		"percentage-calculator",
+		"weight-converter",
+		"volume-converter",
+		"food-cost-calculator",
+		"tip-calculator"
+	],
+	"upsc-photo-resizer": [
+		"form-image-size-checker",
+		"jpg-to-pdf-exam-forms",
+		"ssc-photo-resizer",
+		"passport-photo-maker",
+		"pdf-compressor-under-200kb"
+	],
+	"upside-down-text": [
+		"strikethrough-text",
+		"fancy-text-generator",
+		"text-reverser",
+		"emoji-text-generator",
+		"unicode-inspector"
+	],
+	"url-cleaner": [
+		"query-string-parser",
+		"query-string-builder",
+		"url-normalizer",
+		"url-encoder-decoder",
+		"url-extractor"
+	],
+	"url-encoder-decoder": [
+		"url-cleaner",
+		"query-string-parser",
+		"query-string-builder",
+		"url-normalizer",
+		"html-encoder"
+	],
+	"url-normalizer": [
+		"url-cleaner",
+		"url-encoder-decoder",
+		"query-string-parser",
+		"remove-duplicate-lines",
+		"url-extractor"
+	],
+	"user-agent-parser": [
+		"what-is-my-user-agent",
+		"what-is-my-browser",
+		"http-headers-reference",
+		"ip-address-lookup",
+		"robots-txt-tester"
+	],
+	"uuid-generator": [
+		"ulid-generator",
+		"nanoid-generator",
+		"hash-generator",
+		"random-base64",
+		"mock-data-generator"
+	],
+	"vat-calculator": [
+		"gst-calculator",
+		"sales-tax-calculator",
+		"discount-calculator",
+		"profit-margin-calculator",
+		"percentage-calculator"
+	],
+	"vcard-merge": [
+		"vcard-split",
+		"vcard-to-csv",
+		"csv-to-vcard",
+		"csv-dedupe-by-column",
+		"csv-cleaner"
+	],
+	"vcard-split": [
+		"vcard-merge",
+		"vcard-to-csv",
+		"csv-to-vcard",
+		"qr-code-generator",
+		"zip-create"
+	],
+	"vcard-to-csv": [
+		"csv-to-vcard",
+		"vcard-merge",
+		"vcard-split",
+		"csv-to-xlsx",
+		"csv-cleaner"
+	],
+	"video-burn-subtitles": [
+		"convert-srt-to-vtt",
+		"subtitle-time-shifter",
+		"subtitle-fps-retime",
+		"video-editor",
+		"video-replace-audio"
+	],
+	"video-compress": [
+		"video-trim",
+		"video-resize",
+		"mute-video",
+		"video-to-gif",
+		"video-joiner"
+	],
+	"video-converter": [
+		"video-compress",
+		"video-resize",
+		"extract-audio",
+		"video-inspector",
+		"video-to-gif",
+		"video-editor"
+	],
+	"video-crop": [
+		"video-resize",
+		"video-rotate",
+		"video-editor",
+		"video-trim",
+		"video-to-gif"
+	],
+	"video-editor": [
+		"video-trim",
+		"video-crop",
+		"video-rotate",
+		"video-joiner",
+		"video-burn-subtitles",
+		"video-replace-audio"
+	],
+	"video-frames": [
+		"video-thumbnails",
+		"video-to-gif",
+		"gif-frames",
+		"video-trim",
+		"video-inspector"
+	],
+	"video-inspector": [
+		"audio-inspector",
+		"video-converter",
+		"video-compress",
+		"video-frames",
+		"video-thumbnails"
+	],
+	"video-joiner": [
+		"video-trim",
+		"video-editor",
+		"audio-joiner",
+		"video-replace-audio",
+		"video-converter"
+	],
+	"video-replace-audio": [
+		"extract-audio",
+		"mute-video",
+		"audio-trimmer",
+		"audio-fade",
+		"video-editor",
+		"audio-joiner"
+	],
+	"video-resize": [
+		"video-compress",
+		"video-crop",
+		"video-converter",
+		"video-inspector",
+		"video-editor"
+	],
+	"video-rotate": [
+		"video-crop",
+		"video-editor",
+		"video-resize",
+		"video-trim",
+		"video-joiner"
+	],
+	"video-speed": [
+		"video-trim",
+		"audio-tempo",
+		"video-editor",
+		"subtitle-fps-retime",
+		"video-to-gif"
+	],
+	"video-thumbnails": [
+		"video-frames",
+		"video-inspector",
+		"contact-sheet",
+		"video-to-gif",
+		"video-trim"
+	],
+	"video-to-gif": [
+		"video-trim",
+		"video-compress",
+		"gif-frames",
+		"video-frames",
+		"gif-to-png"
+	],
+	"video-trim": [
+		"video-joiner",
+		"video-compress",
+		"video-to-gif",
+		"mute-video",
+		"video-crop"
+	],
+	"viewport-calculator": [
+		"px-to-rem",
+		"clamp-generator",
+		"responsive-font-calculator",
+		"type-scale",
+		"css-playground"
+	],
+	"voice-recorder": [
+		"audio-trimmer",
+		"remove-silence",
+		"audio-noise-gate",
+		"mic-test",
+		"speech-to-text"
+	],
+	"webcam-recorder": [
+		"screen-recorder",
+		"webcam-test",
+		"voice-recorder",
+		"video-trim",
+		"video-rotate"
+	],
+	"whitespace-visualizer": [
+		"text-cleaner",
+		"unicode-inspector",
+		"remove-extra-spaces",
+		"smart-quotes",
+		"find-replace"
+	],
+	"wkt-to-geojson": [
+		"geojson-to-wkt",
+		"geojson-validator",
+		"csv-to-geojson",
+		"kml-to-geojson",
+		"geojson-bounds"
+	],
+	"word-counter": [
+		"character-counter",
+		"readability-score",
+		"pdf-word-counter",
+		"word-frequency-counter",
+		"keyword-density-checker"
+	],
+	"word-frequency-counter": [
+		"word-counter",
+		"text-analyzer",
+		"text-to-tags-converter",
+		"sentence-counter",
+		"string-length-calculator"
+	],
+	"word-to-number-converter": [
+		"number-to-words-converter",
+		"extract-numbers",
+		"number-base-converter",
+		"text-cleaner",
+		"percentile-calculator"
+	],
+	"word-to-pdf": [
+		"pdf-to-word",
+		"pdf-compressor",
+		"pdf-page-numbers",
+		"pdf-merger",
+		"xlsx-to-pdf"
+	],
+	"xlsx-split-sheets": [
+		"xlsx-to-csv",
+		"csv-to-xlsx",
+		"xlsx-to-pdf",
+		"csv-split-by-value",
+		"csv-studio"
+	],
+	"xlsx-to-csv": [
+		"csv-to-xlsx",
+		"xlsx-split-sheets",
+		"csv-cleaner",
+		"csv-delimiter-converter",
+		"xlsx-to-pdf"
+	],
+	"xlsx-to-pdf": [
+		"xlsx-to-csv",
+		"xlsx-split-sheets",
+		"pdf-page-dimensions",
+		"csv-to-xlsx",
+		"pdf-to-xlsx"
+	],
+	"xml-formatter": [
+		"xml-validator",
+		"xml-to-json-converter",
+		"html-to-xml-entities",
+		"xpath-tester",
+		"json-to-xml-converter",
+		"code-formatter"
+	],
+	"xml-to-json-converter": [
+		"json-to-xml-converter",
+		"xml-formatter",
+		"xml-validator",
+		"json-to-csv-converter",
+		"xpath-tester",
+		"json-formatter"
+	],
+	"xml-validator": [
+		"xml-formatter",
+		"xpath-tester",
+		"html-to-xml-entities",
+		"xml-to-json-converter",
+		"json-validator"
+	],
+	"xpath-tester": [
+		"xml-formatter",
+		"xml-validator",
+		"xml-to-json-converter",
+		"json-path-extractor",
+		"regex-tester"
+	],
+	"yaml-formatter": [
+		"yaml-to-json-converter",
+		"json-to-yaml-converter",
+		"toml-formatter",
+		"json-formatter",
+		"code-formatter"
+	],
+	"yaml-to-csv": [
+		"csv-to-yaml",
+		"yaml-to-json-converter",
+		"yaml-formatter",
+		"csv-to-xlsx",
+		"json-to-csv-converter"
+	]
+}

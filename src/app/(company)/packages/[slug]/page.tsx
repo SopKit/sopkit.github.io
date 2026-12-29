@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/AppLink";
 import { notFound } from "next/navigation";
 import { Package, Terminal, ArrowRight, ExternalLink, Code2, BookOpen, ChevronRight, Cpu } from "lucide-react";
 import BreadcrumbsEnhanced from "@/components/seo/BreadcrumbsEnhanced";
@@ -12,7 +12,7 @@ const PACKAGES_MAP: Record<string, any> = {
 		name: "@sopkit/cli",
 		badge: "CLI Tool",
 		version: "1.2.1",
-		description: "Interactive command-line interface dashboard for running all SopKit utilities directly inside your terminal.",
+		description: "Twenty SopKit utilities in one terminal menu: inspect and merge PDFs, format JSON, hash text, decode JWTs, create UUIDs and convert colors.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/cli",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/cli`,
 		installCmd: "npx @sopkit/cli",
@@ -185,11 +185,11 @@ const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);`
 		name: "@sopkit/validator",
 		badge: "Validation",
 		version: "1.0.2",
-		description: "Fast, zero-dependency validation suite for email, URLs, domains, IP addresses, credit cards, and MAC addresses.",
+		description: "Check email addresses, URLs, domains, IP and MAC addresses, and card numbers (Luhn checksum) in TypeScript. Each check returns true or false.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/validator",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/validator`,
 		installCmd: "npm install @sopkit/validator",
-		toolLink: "/seotoolkit/",
+		toolLink: "/meta-tag-checker/",
 		detailedDesc: "Legitimate email, credit card, and URL validators are often bloated. @sopkit/validator consolidates top-tier regex patterns and Luhn checkers into an extremely small package.",
 		rivals: {
 			title: "Rivals Comparison",
@@ -244,7 +244,7 @@ const res = analyze(pass);`
 		name: "@sopkit/xml",
 		badge: "Developer Tools",
 		version: "1.0.1",
-		description: "Premium XML formatter, validator, and minifier supporting nested tag validation and custom indent sizes.",
+		description: "Format, validate and minify XML in TypeScript. Validation reports mismatched or unclosed tags, and the formatter takes any indent size.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/xml",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/xml`,
 		installCmd: "npm install @sopkit/xml",
@@ -303,7 +303,7 @@ if (verifyFormat(myToken)) {
 		name: "@sopkit/hash",
 		badge: "Crypto & Hash",
 		version: "1.0.1",
-		description: "High-performance cryptographic hashing suite supporting SHA-256, SHA-512, SHA-1, MD5, and HMAC-SHA256.",
+		description: "SHA-256, SHA-512, SHA-1, MD5 and HMAC-SHA256 in TypeScript. The SHA functions use Web Crypto and fall back to Node's crypto module.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/hash",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/hash`,
 		installCmd: "npm install @sopkit/hash",
@@ -528,7 +528,7 @@ setQueryParam("/search?q=a#top", "page", 2); // "/search?q=a&page=2#top"`
 		name: "@sopkit/sopkit",
 		badge: "Toolkit CLI",
 		version: "1.0.3",
-		description: "Official SopKit developer toolkit and interactive CLI with offline developer tools in your terminal.",
+		description: "Offline developer commands for the terminal: UUIDs, epoch timestamps, text case, Base64, URL parsing, byte sizes and HTTP status codes.",
 		npmLink: "https://www.npmjs.com/package/@sopkit/sopkit",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/sopkit`,
 		installCmd: "npx @sopkit/sopkit",

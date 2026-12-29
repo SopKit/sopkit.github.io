@@ -21,6 +21,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { APP_NAME, APP_SLUG } from "@/lib/engines/brand";
 import { bytes } from "@/lib/engines/common.js";
 import { inferSchema, sortJson } from "@/lib/engines/json-formats.js";
+import { cellText, isBranch, isLosslessNumber, plainNumbers, readJson, reprint, writeJson } from "@/lib/text/json-doc";
 
 export { inferSchema, sortJson };
 
@@ -60,49 +61,45 @@ const INDENT_TABS: Array<{ value: IndentOption; label: string }> = [
 function asRows(value: unknown): Array<Record<string, unknown>> {
 	if (Array.isArray(value)) {
 		return value.map((entry) =>
-			entry && typeof entry === "object" && !Array.isArray(entry)
+			isBranch(entry) && !Array.isArray(entry)
 				? (entry as Record<string, unknown>)
 				: { value: entry },
 		);
 	}
-	if (value && typeof value === "object") {
+	if (isBranch(value)) {
 		return Object.entries(value as Record<string, unknown>).map(([key, entry]) => ({ key, value: entry }));
 	}
 	return [{ value }];
 }
 
-function asCell(value: unknown): string {
-	if (value == null) return "";
-	return typeof value === "object" ? JSON.stringify(value) : String(value);
-}
 
 function parseJsonInput(raw: string, jsonl: boolean): unknown {
 	if (!raw.trim()) throw new Error("Enter JSON.");
-	if (!jsonl) return JSON.parse(raw);
+	if (!jsonl) return readJson(raw);
 	return raw.split(/\r?\n/).flatMap((line, index) => {
 		if (!line.trim()) return [];
 		try {
-			return [JSON.parse(line)];
+			return [readJson(line)];
 		} catch (error) {
-			throw new Error(`Line ${index + 1}: ${error instanceof Error ? error.message : String(error)}`);
+			throw new Error(`Row ${index + 1} of the file. ${error instanceof Error ? error.message : String(error)}`);
 		}
 	});
 }
 
-function formatJsonValue(value: unknown, indentation: number | string, ordered: boolean, jsonl: boolean): string {
-	const doc = ordered ? sortJson(value) : value;
-	if (jsonl && Array.isArray(doc)) {
-		return doc.map((item) => JSON.stringify(item)).join("\n");
+/** Without sorting only the spacing changes, so every number and escape stays as it was typed. */
+function formatJson(raw: string, value: unknown, indentation: string, ordered: boolean, jsonl: boolean): string {
+	if (jsonl && Array.isArray(value)) {
+		return ordered ? value.map((item) => writeJson(sortJson(item))).join("\n") : raw.split(/\r?\n/).filter((line) => line.trim()).map((line) => reprint(line, "")).join("\n");
 	}
-	return JSON.stringify(doc, null, indentation);
+	return ordered ? writeJson(sortJson(value), indentation) : reprint(raw, indentation);
 }
 
 function TreeNode({ item, label, depth }: { item: unknown; label: string; depth: number }) {
-	if (item === null || typeof item !== "object") {
+	if (!isBranch(item)) {
 		return (
 			<div className="py-0.5 pl-3 font-mono text-xs text-(--color-text-primary)">
 				<span className="text-(--color-text-secondary)">{label}:</span>{" "}
-				<span className="break-all">{JSON.stringify(item)}</span>
+				<span className="break-all">{writeJson(item)}</span>
 			</div>
 		);
 	}
@@ -156,7 +153,7 @@ export function JsonStudioWorkspace({ initialRaw = "" }: JsonStudioWorkspaceProp
 	const parsedValue = ready ? parsed.value : undefined;
 	const rows = React.useMemo(() => (ready ? asRows(parsedValue) : []), [ready, parsedValue]);
 	const headers = React.useMemo(() => [...new Set(rows.flatMap((row) => Object.keys(row)))], [rows]);
-	const spaces: string | number = indent === "tab" ? "\t" : Number(indent);
+	const spaces = indent === "tab" ? "\t" : " ".repeat(Number(indent));
 
 	React.useEffect(() => {
 		let active = true;
@@ -164,7 +161,7 @@ export function JsonStudioWorkspace({ initialRaw = "" }: JsonStudioWorkspaceProp
 		if (ready && tab === "YAML") {
 			import("yaml")
 				.then(({ stringify }) => {
-					if (active) setConverted(stringify(parsedValue));
+					if (active) setConverted(stringify(plainNumbers(parsedValue)));
 				})
 				.catch((error) => {
 					if (active) setFileError(error instanceof Error ? error.message : String(error));
@@ -177,7 +174,7 @@ export function JsonStudioWorkspace({ initialRaw = "" }: JsonStudioWorkspaceProp
 						setConverted(
 							Papa.unparse({
 								fields: headers,
-								data: rows.map((row) => headers.map((key) => asCell(row[key]))),
+								data: rows.map((row) => headers.map((key) => cellText(row[key]))),
 							}),
 						);
 					}
@@ -220,13 +217,13 @@ export function JsonStudioWorkspace({ initialRaw = "" }: JsonStudioWorkspaceProp
 
 	const handleBeautify = () => {
 		if (!ready) return;
-		setRaw(formatJsonValue(parsedValue, spaces, ordered, jsonl));
+		setRaw(formatJson(raw, parsedValue, spaces, ordered, jsonl));
 		setTab("Raw");
 	};
 
 	const handleMinify = () => {
 		if (!ready) return;
-		setRaw(formatJsonValue(parsedValue, 0, ordered, jsonl));
+		setRaw(formatJson(raw, parsedValue, "", ordered, jsonl));
 		setTab("Raw");
 	};
 
@@ -260,7 +257,9 @@ export function JsonStudioWorkspace({ initialRaw = "" }: JsonStudioWorkspaceProp
 			? "array"
 			: parsedValue === null
 				? "null"
-				: typeof parsedValue
+				: isLosslessNumber(parsedValue)
+					? "number"
+					: typeof parsedValue
 		: "—";
 
 	return (
@@ -368,7 +367,7 @@ export function JsonStudioWorkspace({ initialRaw = "" }: JsonStudioWorkspaceProp
 												<tr key={index} className="border-b border-(--color-border) last:border-b-0">
 													{headers.map((key) => (
 														<td key={key} className="px-3 py-2 font-mono text-(--color-text-primary)">
-															{asCell(row[key])}
+															{cellText(row[key])}
 														</td>
 													))}
 												</tr>

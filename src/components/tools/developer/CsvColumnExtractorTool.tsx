@@ -1,29 +1,111 @@
-
 "use client";
-import { Copy, Download, FileText, Filter, ListFilter, X } from "lucide-react";
-import { useMemo, useState } from "react";
-import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Textarea } from "@/components/ui/textarea";
 
-function parseCsv(text:string){
-  const rows:string[][]=[]; let row:string[]=[], cell="", quoted=false;
-  for(let i=0;i<text.length;i++){const ch=text[i],next=text[i+1]; if(ch==="\""&&quoted&&next==="\""){cell+="\"";i++;} else if(ch==="\"") quoted=!quoted; else if(ch===","&&!quoted){row.push(cell);cell="";} else if((ch==="\\n"||ch==="\\r")&&!quoted){if(ch==="\\r"&&next==="\\n")i++;row.push(cell);cell="";if(row.some(v=>v.trim()))rows.push(row);row=[];} else cell+=ch;}
-  row.push(cell);if(row.some(v=>v.trim()))rows.push(row);return rows;
-}
-export default function CsvColumnExtractorTool(){
-  const [input,setInput]=useState(""),[selected,setSelected]=useState<string[]>([]),[sort,setSort]=useState(false),[dedupe,setDedupe]=useState(true),[rows,setRows]=useState<Record<string,string>[]>([]);
-  const table=useMemo(()=>parseCsv(input),[input]),headers=table[0]||[];
-  const active=selected.length?selected:headers;
-  const sample=()=>setInput("name,email,role,team\\nAda,ada@example.com,Engineer,Core\\nLinus,linus@example.com,Developer,Kernel\\nGrace,grace@example.com,Engineer,Research");
-  const extract=()=>{if(table.length<2){toast.error("Add a header row and at least one data row.");return;}let out=table.slice(1).map((cells)=>Object.fromEntries(active.map((name)=>[name,cells[headers.indexOf(name)]??""])));if(dedupe){const seen=new Set<string>();out=out.filter((row)=>{const key=JSON.stringify(row);if(seen.has(key))return false;seen.add(key);return true;});}if(sort)out.sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),undefined,{numeric:true}));setRows(out);toast.success(out.length+" rows extracted");};
-  const copy=async()=>{await navigator.clipboard.writeText(rows.map(r=>JSON.stringify(r)).join("\n"));toast.success("Copied");};
-  const exportCsv=()=>{const esc=(v:string)=>"\""+v.replace(/"/g,"\"\"")+"\"";const content=[active.map(esc).join(","),...rows.map(r=>active.map(k=>esc(r[k]||"")).join(","))].join("\n");const href=URL.createObjectURL(new Blob([content],{type:"text/csv"}));const a=document.createElement("a");a.href=href;a.download="extracted-columns.csv";a.click();URL.revokeObjectURL(href);};
-  return <div className="space-y-5">
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between"><div className="flex gap-3"><div className="rounded-xl border border-border/70 bg-muted/40 p-2.5"><ListFilter className="h-5 w-5"/></div><div><CardTitle className="text-lg">CSV Column Extractor</CardTitle><CardDescription className="mt-1 max-w-2xl">Select only the columns you need from CSV data, remove duplicates, sort records, and export a clean CSV.</CardDescription></div></div><div className="flex gap-2"><Button size="sm" variant="outline" onClick={sample}><FileText className="mr-1.5 h-3.5 w-3.5"/>Sample</Button><Button size="sm" variant="ghost" onClick={()=>{setInput("");setRows([]);setSelected([])}} disabled={!input&&!rows.length}><X className="mr-1.5 h-3.5 w-3.5"/>Clear</Button></div></div>
-    {headers.length>0&&<Card className="border-border/60 bg-muted/10"><CardHeader className="pb-2"><CardTitle className="text-sm">Columns</CardTitle><CardDescription className="text-xs">By default all columns are included.</CardDescription></CardHeader><CardContent className="flex flex-wrap gap-2">{headers.map((name)=><button key={name} type="button" onClick={()=>setSelected((current)=>{const base=current.length?current:headers;return base.includes(name)?base.filter(x=>x!==name):[...base,name];})} className={"rounded-md border px-2.5 py-1.5 text-xs "+(active.includes(name)?"border-primary/40 bg-primary/10":"border-border/60 text-muted-foreground")}>{name}</button>)}</CardContent></Card>}
-    <Card className="border-border/60 shadow-none"><CardHeader className="pb-3"><CardTitle className="text-sm">CSV input</CardTitle><CardDescription className="text-xs">Parsing happens locally in the browser.</CardDescription></CardHeader><CardContent className="space-y-3"><Textarea value={input} onChange={(e)=>setInput(e.target.value)} rows={12} className="min-h-[250px] resize-y font-mono text-xs sm:text-sm" placeholder="name,email,role…" spellCheck={false}/><div className="flex flex-wrap gap-4 text-xs text-muted-foreground"><label className="inline-flex items-center gap-2"><input type="checkbox" checked={dedupe} onChange={(e)=>setDedupe(e.target.checked)}/>Deduplicate rows</label><label className="inline-flex items-center gap-2"><input type="checkbox" checked={sort} onChange={(e)=>setSort(e.target.checked)}/>Sort rows</label></div><div className="flex justify-end"><Button onClick={extract} disabled={!input.trim()}><Filter className="mr-2 h-4 w-4"/>Extract columns</Button></div></CardContent></Card>
-    {rows.length>0&&<Card className="overflow-hidden border-border/60"><CardHeader className="border-b border-border/50 py-3.5"><div className="flex flex-wrap items-center justify-between gap-2"><div><CardTitle className="text-sm">{rows.length} rows</CardTitle><CardDescription className="text-xs">Only the selected fields are included.</CardDescription></div><div className="flex gap-1.5"><Button size="sm" variant="outline" onClick={copy}><Copy className="mr-1.5 h-3.5 w-3.5"/>Copy</Button><Button size="sm" variant="outline" onClick={exportCsv}><Download className="mr-1.5 h-3.5 w-3.5"/>CSV</Button></div></div></CardHeader><CardContent className="p-0"><div className="max-h-[560px] overflow-auto divide-y divide-border/40">{rows.slice(0,1000).map((row,i)=><pre key={String(i)} className="m-0 whitespace-pre-wrap px-4 py-3 font-mono text-xs">{JSON.stringify(row,null,2)}</pre>)}</div></CardContent></Card>}
-  </div>;
+import { ArrowDown, ArrowUp } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ToolModeTabs, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { ColumnChecks, count, CsvInputPanel, SaveTable, TablePreview, Toggle, useCsvInput } from "@/components/tools/workspaces/csv/parts";
+import { Button } from "@/components/ui/button";
+import { columnLabels } from "@/lib/csv/table";
+
+const EXAMPLE = `name,email,phone,zip,team
+"Lovelace, Ada",ada@example.com,0207 946 0958,00501,Core
+Linus Berg,linus@example.com,0207 946 0111,10001,Kernel
+Grace Kim,grace@example.com,0207 946 0222,02139,Research
+Linus Berg,linus@example.com,0207 946 0333,10001,Kernel`;
+
+const EXAMPLE_SHAPE = ["name", "email", "phone", "zip", "team"].join("\u0000");
+
+const range = (length: number) => Array.from({ length }, (_, i) => i);
+
+export default function CsvColumnExtractorTool() {
+	const input = useCsvInput(EXAMPLE, "contacts");
+	const { table } = input;
+	const [columns, setColumns] = useState<number[]>([1, 0, 3]);
+	const [mode, setMode] = useState("keep");
+	const [unique, setUnique] = useState(true);
+	const [names, setNames] = useState(true);
+	// A different table has different columns, so the choice starts over.
+	useEffect(() => setColumns(input.shape === EXAMPLE_SHAPE ? [1, 0, 3] : []), [input.shape]);
+
+	const labels = useMemo(() => (table ? columnLabels(table) : []), [table]);
+	const chosen = useMemo(() => columns.filter((column) => column < labels.length), [columns, labels]);
+	const picked = useMemo(() => (mode === "keep" ? chosen : range(labels.length).filter((column) => !chosen.includes(column))), [mode, chosen, labels]);
+
+	const rows = useMemo(() => {
+		if (!table || !picked.length) return [];
+		const cut = table.rows.map((row) => picked.map((column) => row[column]));
+		if (!unique) return cut;
+		const seen = new Set<string>();
+		return cut.filter((row) => {
+			const key = JSON.stringify(row);
+			if (seen.has(key)) return false;
+			seen.add(key);
+			return true;
+		});
+	}, [table, picked, unique]);
+
+	// The boxes return the columns in file order; keep the order the visitor made and add new ones at the end.
+	const choose = (next: number[]) => {
+		setColumns((current) => [...current.filter((column) => next.includes(column)), ...next.filter((column) => !current.includes(column))]);
+	};
+	const move = (at: number, by: number) =>
+		setColumns(() => {
+			const next = [...chosen];
+			[next[at], next[at + by]] = [next[at + by], next[at]];
+			return next;
+		});
+	const repeated = table ? table.rows.length - rows.length : 0;
+
+	return (
+		<ToolShell>
+			<CsvInputPanel input={input} title="Table" id="columns-input" />
+			{table && (
+				<ToolPanel>
+					<ToolSectionTitle title="Columns" />
+					<ToolModeTabs ariaLabel="What to do with the ticked columns" value={mode} onChange={setMode} tabs={[{ value: "keep", label: "Keep ticked columns" }, { value: "drop", label: "Remove ticked columns" }]} />
+					<ColumnChecks id="columns-pick" legend={mode === "keep" ? "Columns to keep" : "Columns to remove"} labels={labels} chosen={chosen} onChange={choose} />
+					<div className="flex flex-wrap gap-2">
+						<Button type="button" size="sm" variant="outline" onClick={() => choose(range(labels.length))}>Tick all</Button>
+						<Button type="button" size="sm" variant="outline" onClick={() => choose([])} disabled={!chosen.length}>Clear ticks</Button>
+					</div>
+					{mode === "keep" && chosen.length > 1 && (
+						<div className="space-y-2">
+							<p className="text-sm text-(--color-text-secondary)">Order in the new file</p>
+							<ol className="divide-y divide-(--color-border)">
+								{chosen.map((column, at) => (
+									<li key={column} className="flex items-center justify-between gap-2 py-1">
+										<span className="min-w-0 break-words text-sm text-(--color-text-primary)">{at + 1}. {labels[column]}</span>
+										<span className="flex shrink-0 gap-1">
+											<Button type="button" variant="ghost" size="icon" aria-label={`Move ${labels[column]} up`} disabled={at === 0} onClick={() => move(at, -1)}><ArrowUp aria-hidden="true" className="h-4 w-4" /></Button>
+											<Button type="button" variant="ghost" size="icon" aria-label={`Move ${labels[column]} down`} disabled={at === chosen.length - 1} onClick={() => move(at, 1)}><ArrowDown aria-hidden="true" className="h-4 w-4" /></Button>
+										</span>
+									</li>
+								))}
+							</ol>
+						</div>
+					)}
+					<div className="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+						<Toggle id="columns-unique" label="Remove repeated rows" checked={unique} onChange={setUnique} />
+						{table.hasHeader && <Toggle id="columns-names" label="Write the column names" checked={names} onChange={setNames} />}
+					</div>
+				</ToolPanel>
+			)}
+			{table && (
+				<ToolPanel>
+					<ToolSectionTitle title="Result" />
+					{picked.length ? (
+						<>
+							<p aria-live="polite" className="text-sm text-(--color-text-primary)">
+								<strong>{count(rows.length, "row")}</strong> with {count(picked.length, "column")}.{repeated > 0 && ` ${count(repeated, "repeated row")} removed.`}
+							</p>
+							<TablePreview caption="Chosen columns" labels={picked.map((column) => labels[column])} rows={rows} />
+							<SaveTable rows={() => (table.hasHeader && names ? [picked.map((column) => table.header[column]), ...rows] : rows)} style={table} name={`${input.name}-columns`} disabled={!rows.length} />
+						</>
+					) : (
+						<p className="text-sm text-(--color-text-primary)">{mode === "keep" ? "Tick at least one column to keep." : "Every column is ticked, so nothing is left."}</p>
+					)}
+				</ToolPanel>
+			)}
+		</ToolShell>
+	);
 }

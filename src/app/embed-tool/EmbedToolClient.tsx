@@ -3,20 +3,22 @@
 import { useTheme } from "next-themes";
 import { Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import IntentToolDispatcher, { INTENT_TOOL_REGISTRY } from "@/components/tools/shared/IntentToolDispatcher";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import { SITE_URL } from "@/constants/config";
+import { findEmbedTool, type EmbedToolRecord } from "./embed-ids";
 
-// Slim registry handed over by the server page (src/app/embed-tool/page.tsx)
-// so this client module never imports tools.json.
-export interface EmbedToolRecord {
-	id: string;
-	route: string;
+// Handed over by the server page (src/app/embed-tool/page.tsx) so this client
+// module never imports tools.json.
+interface EmbedToolClientProps {
+	tools: EmbedToolRecord[];
+	/** Ids of merged tools, each with the id of the tool that took over. */
+	retiredIds: Record<string, string>;
 }
 
-function EmbedToolContent({ tools }: { tools: EmbedToolRecord[] }) {
+function EmbedToolContent({ tools, retiredIds }: EmbedToolClientProps) {
 	const searchParams = useSearchParams();
 	const toolId = searchParams.get("id") || "";
 	const themeParam = searchParams.get("theme") || "dark";
@@ -51,7 +53,7 @@ function EmbedToolContent({ tools }: { tools: EmbedToolRecord[] }) {
 		);
 	}
 
-	const tool = tools.find((t) => t.id === toolId || t.route === `/${toolId}`);
+	const tool = findEmbedTool(toolId, tools, retiredIds);
 
 	if (!tool) {
 		return (
@@ -65,6 +67,23 @@ function EmbedToolContent({ tools }: { tools: EmbedToolRecord[] }) {
 	}
 
 	const toolUrl = `${SITE_URL}${tool.route.startsWith("/") ? tool.route : "/" + tool.route}`;
+
+	// List and company pages have nothing to embed, nor do retired tools that lead to a list.
+	if (!INTENT_TOOL_REGISTRY[tool.id]) {
+		return (
+			<div className="flex items-center justify-center min-h-screen bg-background text-foreground p-6 text-center">
+				<div className="space-y-2">
+					<p className="text-lg font-bold">This page cannot be embedded</p>
+					<p className="text-sm text-muted-foreground">
+						There is no single tool to show for "{toolId}".{" "}
+						<a href={toolUrl} target="_blank" rel="noopener noreferrer" className="text-primary underline">
+							Open the page on SopKit
+						</a>
+					</p>
+				</div>
+			</div>
+		);
+	}
 
 	return (
 		<div className="min-h-screen bg-background text-foreground flex flex-col justify-between p-4 sm:p-6 select-none font-sans">
@@ -96,7 +115,7 @@ function EmbedToolContent({ tools }: { tools: EmbedToolRecord[] }) {
 	);
 }
 
-export default function EmbedToolClient({ tools }: { tools: EmbedToolRecord[] }) {
+export default function EmbedToolClient({ tools, retiredIds }: EmbedToolClientProps) {
 	return (
 		<Suspense fallback={
 			<div className="flex items-center justify-center min-h-screen bg-background text-foreground">
@@ -104,7 +123,7 @@ export default function EmbedToolClient({ tools }: { tools: EmbedToolRecord[] })
 			</div>
 		}>
 			<meta name="robots" content="noindex, nofollow" />
-			<EmbedToolContent tools={tools} />
+			<EmbedToolContent tools={tools} retiredIds={retiredIds} />
 		</Suspense>
 	);
 }

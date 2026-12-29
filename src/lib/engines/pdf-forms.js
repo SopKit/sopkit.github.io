@@ -1,4 +1,60 @@
-import { PDFCheckBox, PDFDropdown, PDFName, PDFOptionList, PDFRadioGroup, PDFTextField } from 'pdf-lib';
+import { PDFCheckBox, PDFDropdown, PDFHexString, PDFName, PDFOptionList, PDFRadioGroup, PDFString, PDFTextField, StandardFonts, StandardFontEmbedder } from 'pdf-lib';
+
+const helvetica = StandardFontEmbedder.for(StandardFonts.Helvetica);
+
+/** The letters the built-in form font lacks, or an empty list. */
+function missingLetters(text) {
+  const known = new Set(helvetica.encoding.supportedCodePoints);
+  const letters = typeof Intl !== 'undefined' && Intl.Segmenter ? Array.from(new Intl.Segmenter().segment(text), part => part.segment) : Array.from(text);
+  return [...new Set(letters.filter(letter => Array.from(letter).some(char => !/[\n\r\t]/.test(char) && !known.has(char.codePointAt(0)))))];
+}
+
+/** What the form calls a field for its readers, or else its internal name. */
+export function fieldTitle(field) {
+  const tip = field.acroField.dict.lookup(PDFName.of('TU'));
+  const text = tip instanceof PDFString || tip instanceof PDFHexString ? tip.decodeText().trim() : '';
+  return text || field.getName();
+}
+
+function assertWritable(field, value) {
+  const missing = missingLetters([value].flat().join(''));
+  if (missing.length) throw new Error('The field "' + fieldTitle(field) + '" has ' + (missing.length === 1 ? 'a letter' : 'letters') +
+    ' the built-in PDF form font cannot write: ' + missing.slice(0, 6).join(' ') + '. Use Latin letters, digits and common punctuation.');
+}
+
+/**
+ * Many forms leave the letter size open. For a box with several lines pdf-lib
+ * then picks one that is far too large, cuts the text off and stores that size.
+ * So the size is chosen here: the one the form asks for if it is a usual one,
+ * else 12 points, and smaller where the whole text needs it.
+ */
+function sizeLongText(field, text) {
+  if (!field.isMultiline()) return;
+  const look = field.acroField.getDefaultAppearance() ?? '';
+  const open = /\/\S+\s+(-?[\d.]+)\s+Tf/.exec(look);
+  if (!open) return;
+  const boxes = field.acroField.getWidgets().map(widget => widget.getRectangle());
+  if (!boxes.length) return;
+  const width = Math.min(...boxes.map(box => box.width)) - 6;
+  const height = Math.min(...boxes.map(box => box.height)) - 6;
+  const fits = size => {
+    let lines = 0;
+    for (const paragraph of text.split(/\r\n|\r|\n/)) {
+      let line = '';
+      lines++;
+      for (const word of paragraph.split(' ')) {
+        const longer = line ? line + ' ' + word : word;
+        if (line && helvetica.widthOfTextAtSize(longer, size) > width) { lines++; line = word; }
+        else line = longer;
+      }
+    }
+    return lines * helvetica.heightOfFontAtSize(size) * 1.2 <= height;
+  };
+  const asked = Number(open[1]);
+  let size = asked > 0 && asked <= 18 ? asked : 12;
+  while (size > 4 && !fits(size)) size -= .5;
+  field.setFontSize(size);
+}
 
 export function getAcroForm(pdf) {
   if (pdf.catalog.getAcroForm()?.dict.has(PDFName.of('XFA'))) {
@@ -46,7 +102,11 @@ export function setFieldValues(form, values) {
     const type = kind(field);
     if (type === 'Text') {
       if (typeof value !== 'string') throw new Error(name + ' requires text.');
+      assertWritable(field, value);
+      const limit = field.getMaxLength();
+      if (limit !== undefined && value.length > limit) throw new Error('The field "' + fieldTitle(field) + '" takes at most ' + limit + ' characters.');
       field.setText(value);
+      sizeLongText(field, value);
     } else if (type === 'Checkbox') {
       if (typeof value !== 'boolean') throw new Error(name + ' requires true or false.');
       if (value) field.check();
@@ -61,6 +121,7 @@ export function setFieldValues(form, values) {
         choices.some(choice => typeof choice !== 'string' || (!editable && !field.getOptions().includes(choice)))) {
         throw new Error('Choose a listed option for ' + name + (multiple ? ' or provide an array of listed options.' : '.'));
       }
+      if (type !== 'Radio group') assertWritable(field, choices);
       field.select(multiple ? choices : choices[0]);
     } else {
       throw new Error('Editing this field type is unavailable for ' + name + '.');

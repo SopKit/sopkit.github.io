@@ -1,35 +1,15 @@
-import { SITE_URL } from "@/constants/config";
-import Link from "next/link";
+import type { Metadata } from "next";
+import Link from "@/components/shared/AppLink";
 import CollectionLinks from "@/components/seo/CollectionLinks";
 import { GUIDE_PAGES, TOOL_COLLECTIONS } from "@/data/collections";
 import { getAllCategories } from "@/lib/tools";
+import { constructPageMetadata } from "@/seo/metadata";
 
-export const metadata = {
-		title: "Free Tool Guides by Category | SopKit",
-		description:
-			"Browse free tool guides for every category on SopKit. Find the best image, PDF, SEO, developer, downloader, and utility tools online.",
-		keywords:
-			"free tool guides, online tool categories, SopKit guide, best online tools, tool category pages",
-		alternates: {
-			canonical: `${SITE_URL}/tool-guides`,
-		},
-		openGraph: {
-			title: "Free Tool Guides by Category | SopKit",
-			description:
-				"Browse free tool guides for every category on SopKit. Find the best image, PDF, SEO, developer, downloader, and utility tools online.",
-			url: `${SITE_URL}/tool-guides`,
-			type: "website",
-			images: [{ url: "/og-image.jpg" }],
-		},
-		twitter: {
-			card: "summary_large_image",
-			title: "Free Tool Guides by Category | SopKit",
-			description:
-				"Browse free tool guides for every category on SopKit. Find the best image, PDF, SEO, developer, downloader, and utility tools online.",
-			images: ["/og-image.jpg"],
-		},
-		robots: { index: true, follow: true },
-	};
+export const metadata: Metadata = constructPageMetadata({
+	title: "Tool Guides by Category",
+	description: "Every tool category on SopKit with a short guide, plus our comparisons and collections for PDF files, pictures, exam forms, grades, money and code.",
+	pathname: "/tool-guides",
+});
 
 export default function ToolGuidesIndexPage() {
 	const categories = getAllCategories();
@@ -43,10 +23,10 @@ export default function ToolGuidesIndexPage() {
 							Tool Guides
 						</p>
 						<h1 className="text-3xl md:text-5xl font-bold tracking-tight max-w-4xl">
-							Free Tool Guides by Category
+							Tool Guides by Category
 						</h1>
 						<p className="mt-6 text-base md:text-lg text-muted-foreground max-w-3xl leading-relaxed">
-							Explore every category of tools on SopKit with quick category guides and direct links to the best free online workflows.
+							Pick a category to see what each of its tools does, or start with one of the longer guides and comparisons.
 						</p>
 					</div>
 				</section>

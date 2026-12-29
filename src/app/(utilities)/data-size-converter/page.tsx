@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { getToolByRoute } from "@/lib/tools";
-import { DataSizeConverter } from "@/components/tools/calculators/NewHeroTools";
+import { DataSizeConverter } from "@/components/tools/units/DataSizeConverter";
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({

@@ -14,25 +14,28 @@ export const metadata = generateToolMetadata({
 export default async function ToolPage() {
 	const tool = {
         "id": "pdf-tools",
-        "name": "Professional PDF Suite",
-        "description": "20+ enterprise-grade PDF utilities for merging, splitting, compressing, and converting documents with total privacy.",
+        "name": "PDF Tools",
+        "description": "Merge, split, compress, convert, sign and protect PDF files in your browser, without uploading them.",
         "route": "/pdf-tools",
         "category": "pdf",
         "article": `
-## The Most Comprehensive Free PDF Suite Online
-Stop paying for monthly subscriptions to simple PDF utilities. SopKit provides a professional-grade alternative to desktop software, allowing you to manipulate documents with surgical precision. 
+## Pick the tool by the problem
+**Too large to send:** the PDF compressor shrinks the pictures inside the file and keeps the text selectable. A file that is mostly text has little to lose, and the tool says so.
 
-### Privacy-First Browser Processing
-We believe your documents belong to you. Our PDF suite is built using local-first technologies (PDF.js and PDF-Lib), meaning your files are never uploaded to a server. All merging, splitting, and conversion happens in your browser's secure sandbox.
+**Wrong pages or wrong order:** merge files, split them, or use the organizer to move, rotate and remove pages. Removed pages are really gone from the saved file, not only hidden.
 
-### No Signup. No Limits. No Watermarks.
-Unlike competitors who gate productivity behind paywalls and account creation, SopKit is committed to a frictionless experience. Download as many files as you need, whenever you need them.
+**It has to stay private:** protect a file with a password (AES-256), or redact names and numbers so that the text itself is removed. A black box drawn over text in a normal editor does not do that.
+
+**It has to be edited or searched:** turn a PDF into a Word file, or add a text layer to a scan with OCR.
+
+### Limits worth knowing
+Files are processed on your own device, so very large ones depend on its memory. A PDF that needs a password to open has to be unlocked with that password first. There is no account, no watermark and no daily limit.
         `
 };
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<CollectionPageJsonLd groupKey="pdf" name="Free Online PDF Tools Collection" description="A complete suite of free online PDF tools to merge, split, compress, and convert PDF files securely." />
+			<CollectionPageJsonLd groupKey="pdf" name="Free Online PDF Tools Collection" description="Free tools to merge, split, compress, convert, sign and protect PDF files." />
 			<PDFPillar />
 			<CategoryToolGrid
 				categorySlug="pdf"

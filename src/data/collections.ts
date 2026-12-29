@@ -13,13 +13,15 @@ export interface CollectionLink {
 
 export const TOOL_COLLECTIONS: readonly CollectionLink[] = [
 	{ title: "Device tests", href: "/device-tests", blurb: "Mic, webcam, speaker, controller, mouse and screen checks.", categories: ["utilities"] },
+	{ title: "Unit converters", href: "/unit-converters", blurb: "Length, pressure, energy, data size and more, sorted by what you measure.", categories: ["utilities", "calculators"] },
+	{ title: "Date and time tools", href: "/date-time-tools", blurb: "Date maths, durations, countdowns, time zones and timestamps.", categories: ["utilities", "calculators"] },
 	{ title: "Student tools", href: "/student-tools", blurb: "Notes, citations, grades and assignment helpers.", categories: ["exam-tools"] },
 	{ title: "Student calculators", href: "/student-calculators", blurb: "CGPA, percentage, attendance and marks.", categories: ["calculators", "exam-tools"] },
 	{ title: "Exam image tools", href: "/exam-image-tools", blurb: "Photos and signatures sized for application forms.", categories: ["exam-tools", "image"] },
 	{ title: "Finance tools", href: "/finance-tools", blurb: "Loans, tax, interest and margins.", categories: ["calculators", "business"] },
 	{ title: "QR tools", href: "/qr-tools", blurb: "Create and read QR codes for links, WiFi and payments.", categories: ["utilities", "generators"] },
-	{ title: "Converter tools", href: "/converter-tools", blurb: "File, data and unit converters in one place.", categories: ["utilities", "data", "audio"] },
-	{ title: "AI writing tools", href: "/ai-writing-tools", blurb: "Prompts, rewrites and drafts.", categories: ["ai-tools", "generators", "text"] },
+	{ title: "Converter tools", href: "/converter-tools", blurb: "Image formats, Base64 and URL encoding.", categories: ["utilities", "data", "audio"] },
+	{ title: "AI writing tools", href: "/ai-writing-tools", blurb: "Prompt builders, token counts and text clean-up.", categories: ["ai-tools", "generators", "text"] },
 ];
 
 export const GUIDE_PAGES: readonly CollectionLink[] = [

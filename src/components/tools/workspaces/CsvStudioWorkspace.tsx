@@ -212,9 +212,9 @@ export function CsvStudioWorkspace({ initialRaw = "" }: CsvStudioWorkspaceProps)
 			const valueCol = columns[Number(valueIndex)] ?? columns[columns.length - 1] ?? "";
 			const csv = Papa.unparse([columns, ...visible]);
 			const { data } = await import("@/lib/engines/data.js");
-			const result = await data["csv-chart"].run({ files: [], input: csv, label: labelCol, value: valueCol });
+			const result = await data["csv-chart"].run({ files: [], input: csv, kind: "Bar", label: labelCol, value: valueCol });
 			if (chartVersion.current !== version) return;
-			const blob = result[0]?.blob;
+			const blob = result.find((item: { name: string; blob?: Blob }) => item.name === "chart.png")?.blob;
 			if (!blob) throw new Error("Chart could not be generated.");
 			setChart((prev) => {
 				if (prev?.url) URL.revokeObjectURL(prev.url);

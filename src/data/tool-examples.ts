@@ -15,30 +15,30 @@ export const TOOL_EXAMPLES: Record<string, ToolExample> = {
 	"image-compressor": {
 		input: "Drop in a 2.4 MB JPG photo from your phone.",
 		output:
-			"You get the same photo back at a much smaller file size, ready to upload or email, with the compression done locally in your browser.",
+			"The old and new size next to each other, a preview to compare them, and a smaller file to download. It is a WebP file unless you select JPEG, PNG or Original.",
 	},
 	"pdf-merger": {
-		input: "Add invoice-1.pdf, invoice-2.pdf and invoice-3.pdf, then drag them into order.",
-		output: "One combined PDF containing all three invoices in the order you chose.",
+		input: "Add invoice-1.pdf, invoice-2.pdf and invoice-3.pdf, then put them in order with the arrow buttons.",
+		output: "One PDF with all the pages of the three invoices, in the order of the list.",
 	},
 	"pdf-compressor": {
 		input: "Drop in a scanned 8 MB PDF that is too large to attach to an email.",
 		output:
-			"A compressed copy of the same document at a smaller file size, with the pages still readable for printing.",
+			"A smaller copy, with the size before and after. Only the pictures are reduced, so text can still be selected. Choose Strong (100 DPI) for tight limits.",
 	},
 	"case-converter": {
 		input: "Paste: hello sopkit tools",
 		output:
-			"Title Case gives “Hello Sopkit Tools”, UPPERCASE gives “HELLO SOPKIT TOOLS”, and Sentence case gives “Hello sopkit tools”.",
+			"Title Case gives “Hello Sopkit Tools”, UPPER CASE gives “HELLO SOPKIT TOOLS”, and Sentence case gives “Hello sopkit tools”.",
 	},
 	"url-encoder-decoder": {
-		input: "Encode the query value: John Doe & sons",
+		input: "Paste John Doe & sons and select URL Encode.",
 		output:
-			"John%20Doe%20%26%20sons — spaces and the ampersand are percent-encoded so the value survives inside a URL.",
+			"John%20Doe%20%26%20sons. The spaces and the ampersand are percent-encoded, so the value stays in one piece inside a URL.",
 	},
 	"word-frequency-counter": {
 		input: "Paste: cat dog cat",
-		output: "“cat” ranks first with 2 occurrences (66.7% of the words), then “dog” with 1 (33.3%).",
+		output: "“cat” is first with a count of 2 (66.67% of the words), then “dog” with 1 (33.33%).",
 	},
 	"string-length-calculator": {
 		input: "Type: Hello world",
@@ -46,17 +46,17 @@ export const TOOL_EXAMPLES: Record<string, ToolExample> = {
 	},
 	"slug-to-text-converter": {
 		input: "Paste the slug: best-free-tools",
-		output: "“Best Free Tools” in the default Title Case, or “best free tools” with Lower Case selected.",
+		output: "“Best Free Tools” with Title Case, the first setting, or “best free tools” with lower case selected.",
 	},
 	"markdown-to-html": {
 		input: "Write Markdown: # Hello, then a line with **Bold** text.",
 		output:
-			"Clean HTML with an <h1>Hello</h1> heading and a paragraph containing <strong>Bold</strong> text.",
+			"HTML code with an <h1>Hello</h1> heading and a paragraph that contains <strong>Bold</strong>, plus a preview.",
 	},
-	"text-to-binary-hex-octal": {
+	"text-to-binary-converter": {
 		input: "Type: Hi",
 		output:
-			"Binary 01001000 01101001, hex 48 69 and octal 110 151, shown side by side.",
+			"Binary 01001000 01101001, hexadecimal 48 69, octal 110 151 and decimal 72 105, each with its own Copy button.",
 	},
 };
 

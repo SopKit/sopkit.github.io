@@ -1,164 +1,95 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Textarea } from "@/components/ui/textarea";
-import { toast } from "sonner";
+import { useCallback, useState } from "react";
+import { SelectField, SwitchRow } from "@/components/tools/developer/dev-ui";
+import LiveText from "@/components/tools/text/LiveText";
+import { makeReadable, obfuscate } from "@/lib/text/js-code";
 
-function minJsCss(s: string): string {
-	return s
-		.replace(/\/\*[\s\S]*?\*\//g, "")
-		.replace(/\/\/.*$/gm, "")
-		.replace(/\s+/g, " ")
-		.trim();
+const FILE = { title: "Open a JavaScript file", subtitle: "JS or MJS, up to 20 MB", accept: ".js,.mjs,.cjs,text/javascript,application/javascript" };
+const bytes = (text: string) => new TextEncoder().encode(text).length.toLocaleString("en-US");
+
+const PLAIN = `const rate = 0.18;
+
+// Adds the tax and shows the bill
+function showBill(items) {
+  const net = items.reduce((sum, item) => sum + item.price * item.count, 0);
+  const total = net * (1 + rate);
+  console.log("Total with tax: " + total.toFixed(2));
+  return total;
 }
 
-function basicBeautifyHtml(s: string): string {
-	return s.replace(/>\s+</g, ">\n<").replace(/(<[^/][^>]*>)/g, "\n$1");
+showBill([{ price: 120, count: 2 }, { price: 60, count: 1 }]);`;
+
+const HIDDEN = String.raw`var _0x3f=['\x6c\x6f\x67','\x54\x6f\x74\x61\x6c\x3a\x20','\x74\x6f\x46\x69\x78\x65\x64'];(function(_0xa1){var _0xb2=_0xa1*(0x1+0.18);console[_0x3f[0x0]](_0x3f[0x1]+_0xb2[_0x3f[0x2]](0x2));if(!0){return void 0}})(0x12c);`;
+
+function Obfuscator() {
+	const [strings, setStrings] = useState(true);
+	const [properties, setProperties] = useState(true);
+	const [topLevel, setTopLevel] = useState(false);
+	const convert = useCallback(
+		async (text: string) => {
+			const result = await obfuscate(text, { strings, properties, topLevel });
+			return { text: result, notes: [`${bytes(text)} bytes before, ${bytes(result)} bytes after.`] };
+		},
+		[strings, properties, topLevel],
+	);
+	return (
+		<LiveText
+			sample={PLAIN}
+			inputLabel="JavaScript"
+			outputLabel="Obfuscated JavaScript"
+			placeholder="Paste your script"
+			convert={convert}
+			copyLabel="Copy code"
+			saveAs="obfuscated.js"
+			saveType="text/javascript;charset=utf-8"
+			mono
+			start="Obfuscate"
+			file={FILE}
+			options={
+				<div className="grid gap-4 sm:grid-cols-2">
+					<SwitchRow id="hide-texts" label="Hide texts" hint="Moves strings into an encoded list" checked={strings} onChange={setStrings} />
+					<SwitchRow id="hide-names" label="Hide property and method names" hint="item.price becomes item[…]" checked={properties} onChange={setProperties} />
+					<SwitchRow id="hide-top" label="Rename functions of the outer level" hint="Leave this off when HTML or another script calls them" checked={topLevel} onChange={setTopLevel} />
+				</div>
+			}
+		/>
+	);
 }
 
-function escapeHtml(s: string): string {
-	return s
-		.replace(/&/g, "&amp;")
-		.replace(/</g, "&lt;")
-		.replace(/>/g, "&gt;")
-		.replace(/"/g, "&quot;");
-}
-
-function unescapeHtml(s: string): string {
-	const ta = document.createElement("textarea");
-	ta.innerHTML = s;
-	return ta.value;
+function Deobfuscator() {
+	const [simplify, setSimplify] = useState(true);
+	const [indent, setIndent] = useState<"2" | "4">("2");
+	const convert = useCallback(
+		async (text: string) => {
+			const { code, notes } = await makeReadable(text, { simplify, indent: Number(indent) });
+			return { text: code, notes };
+		},
+		[simplify, indent],
+	);
+	return (
+		<LiveText
+			sample={HIDDEN}
+			inputLabel="Obfuscated JavaScript"
+			outputLabel="Readable JavaScript"
+			placeholder="Paste the script"
+			convert={convert}
+			copyLabel="Copy code"
+			saveAs="readable.js"
+			saveType="text/javascript;charset=utf-8"
+			mono
+			start="Make readable"
+			file={FILE}
+			options={
+				<div className="grid gap-4 sm:grid-cols-2">
+					<SwitchRow id="readable-simplify" label="Work out constants" hint="Puts word lists back in place and joins split texts" checked={simplify} onChange={setSimplify} />
+					<SelectField label="Indentation" value={indent} onChange={setIndent} options={[{ value: "2", label: "2 spaces" }, { value: "4", label: "4 spaces" }]} />
+				</div>
+			}
+		/>
+	);
 }
 
 export default function BuiltInMarkup({ toolId }: { toolId: string }) {
-	const [input, setInput] = useState("");
-	const [output, setOutput] = useState("");
-
-	const run = (mode: string) => {
-		try {
-			let out = input;
-			switch (mode) {
-				case "html-min":
-					out = minJsCss(input.replace(/\n/g, " "));
-					break;
-				case "html-beauty":
-					out = basicBeautifyHtml(input);
-					break;
-				case "css-min":
-					out = minJsCss(input);
-					break;
-				case "css-beauty":
-					out = input.replace(/\{/g, " {\n  ").replace(/;/g, ";\n  ").replace(/\}/g, "\n}\n");
-					break;
-				case "js-min":
-					out = minJsCss(input);
-					break;
-				case "js-beauty":
-					out = input.replace(/;/g, ";\n").replace(/\{/g, " {\n").replace(/\}/g, "\n}\n");
-					break;
-				case "js-ob":
-					out = minJsCss(input)
-						.split("")
-						.map((c) => `\\u${`000${c.charCodeAt(0).toString(16)}`.slice(-4)}`)
-						.join("");
-					break;
-				case "js-de":
-					out = input;
-					break;
-				case "enc":
-					out = escapeHtml(input);
-					break;
-				case "dec":
-					out = unescapeHtml(input);
-					break;
-				default:
-					out = input;
-			}
-			setOutput(out);
-			toast.success("Done");
-		} catch {
-			toast.error("Failed");
-		}
-	};
-
-	const modeFor = (): { title: string; primary: string; actions: { label: string; m: string }[] } => {
-		switch (toolId) {
-			case "html-minifier":
-				return { title: "HTML minify", primary: "html-min", actions: [{ label: "Minify", m: "html-min" }] };
-			case "html-beautifier":
-				return {
-					title: "HTML format",
-					primary: "html-beauty",
-					actions: [{ label: "Format", m: "html-beauty" }],
-				};
-			case "css-minifier":
-				return { title: "CSS minify", primary: "css-min", actions: [{ label: "Minify", m: "css-min" }] };
-			case "css-beautifier":
-				return {
-					title: "CSS format",
-					primary: "css-beauty",
-					actions: [{ label: "Format", m: "css-beauty" }],
-				};
-			case "javascript-minifier":
-				return { title: "JS minify", primary: "js-min", actions: [{ label: "Minify", m: "js-min" }] };
-			case "javascript-beautifier":
-				return {
-					title: "JS format",
-					primary: "js-beauty",
-					actions: [{ label: "Format", m: "js-beauty" }],
-				};
-			case "javascript-obfuscator":
-				return {
-					title: "JS obfuscate (light)",
-					primary: "js-ob",
-					actions: [{ label: "Obfuscate", m: "js-ob" }],
-				};
-			case "javascript-deobfuscator":
-				return {
-					title: "JS expand",
-					primary: "js-de",
-					actions: [{ label: "Expand lines", m: "js-beauty" }],
-				};
-			case "html-encoder":
-				return { title: "HTML encode", primary: "enc", actions: [{ label: "Encode", m: "enc" }] };
-			case "html-decoder":
-				return { title: "HTML decode", primary: "dec", actions: [{ label: "Decode", m: "dec" }] };
-			default:
-				return { title: "Markup", primary: "html-min", actions: [] };
-		}
-	};
-
-	const cfg = modeFor();
-
-	return (
-		<Card className="">
-			<CardHeader className="">
-				<CardTitle className="text-lg">{cfg.title}</CardTitle>
-			</CardHeader>
-			<CardContent className="space-y-3">
-				<Textarea
-					className="min-h-[200px] font-mono text-sm"
-					value={input}
-					onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setInput(e.target.value)}
-				/>
-				<div className="flex flex-wrap gap-2">
-					{cfg.actions.map((a) => (
-						<Button key={a.m} type="button" variant="secondary" onClick={() => run(a.m)}>
-							{a.label}
-						</Button>
-					))}
-				</div>
-				<Textarea
-					className="min-h-[200px] font-mono text-sm bg-muted/30"
-					readOnly
-					value={output}
-				/>
-				<p className="text-xs text-muted-foreground">
-					Heuristic minifiers — always keep originals and test output before shipping to production.
-				</p>
-			</CardContent>
-		</Card>
-	);
+	return toolId === "javascript-obfuscator" ? <Obfuscator /> : <Deobfuscator />;
 }

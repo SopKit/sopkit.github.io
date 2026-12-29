@@ -24,7 +24,6 @@ export const monetizationRules = {
 		"poetry-generator",
 		"story-idea-generator",
 		"ai-image-generator",
-		"ai-voice-generator",
 		"ai-music-generator",
 		"ai-poem-generator",
 		"terabox-downloader",
@@ -43,8 +42,10 @@ export const monetizationRules = {
 	],
 	noAdsOnRiskyPages: true,
 	// Exact slugs that match a risky pattern but generate output locally from
-	// crypto.getRandomValues without taking a secret as input.
-	indexableAdFreeSlugs: ["password-generator"] as string[],
+	// crypto.getRandomValues without taking a secret as input, and video
+	// editors, converters and recorders
+	// that only read a file the visitor picks (never a downloader).
+	indexableAdFreeSlugs: ["password-generator", "video-to-gif", "video-compress", "video-trim", "mute-video", "video-converter", "video-editor", "video-crop", "video-rotate", "video-speed", "video-resize", "video-joiner", "video-burn-subtitles", "video-replace-audio", "video-frames", "video-thumbnails", "video-inspector", "screen-recorder", "webcam-recorder"] as string[],
 };
 
 export type MonetizationDecision = {

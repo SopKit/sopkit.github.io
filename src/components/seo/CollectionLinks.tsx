@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/AppLink";
 import type { CollectionLink } from "@/data/collections";
 import { pageHref } from "@/seo/canonical";
 

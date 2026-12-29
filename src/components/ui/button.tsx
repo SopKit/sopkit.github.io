@@ -38,15 +38,40 @@ const VARIANT_CLASSES: Partial<Record<LegacyVariant, string>> = {
 	link: "h-auto px-0 text-[var(--color-text-accent)] underline-offset-4 hover:underline",
 };
 
-/** Flattens the visible text of a node tree (used as the Astryx accessible label). */
-export function textOf(node: React.ReactNode): string {
-	if (node == null || typeof node === "boolean") return "";
-	if (typeof node === "string" || typeof node === "number") return String(node);
-	if (Array.isArray(node)) return node.map(textOf).join(" ");
-	if (React.isValidElement(node)) {
-		return textOf((node.props as { children?: React.ReactNode }).children);
+function collectText(node: React.ReactNode, out: string[]): void {
+	if (node == null || typeof node === "boolean") return;
+	if (typeof node === "string" || typeof node === "number") {
+		out.push(String(node));
+	} else if (Array.isArray(node)) {
+		for (const child of node) collectText(child, out);
+	} else if (React.isValidElement(node)) {
+		const { children } = node.props as { children?: React.ReactNode };
+		if (node.type === React.Fragment) {
+			collectText(children, out);
+			return;
+		}
+		// An element is its own box inside the button, so its text is a separate word.
+		out.push(" ");
+		collectText(children, out);
+		out.push(" ");
 	}
-	return "";
+}
+
+/**
+ * Flattens the visible text of a node tree (used as the Astryx accessible label).
+ * Neighbouring text pieces join without a space, as they do on screen: `{n}%` is "20%".
+ */
+export function textOf(node: React.ReactNode): string {
+	const out: string[] = [];
+	collectText(node, out);
+	return out.join("");
+}
+
+/** True when the content is only text pieces, however many expressions made it. */
+function isTextOnly(node: React.ReactNode): boolean {
+	if (node == null || typeof node === "boolean") return true;
+	if (typeof node === "string" || typeof node === "number") return true;
+	return Array.isArray(node) && node.every(isTextOnly);
 }
 
 function Button({
@@ -89,7 +114,8 @@ function Button({
 		textOf(content).replace(/\s+/g, " ").trim();
 
 	const isIconOnly = legacySize === "icon";
-	const isPlainText = typeof content === "string" || typeof content === "number";
+	const isPlainText = content != null && typeof content !== "boolean" && isTextOnly(content);
+	const plainText = isPlainText ? textOf(content) : "";
 
 	const astryxProps = {
 		...props,
@@ -107,9 +133,9 @@ function Button({
 		children: isIconOnly
 			? undefined
 			: isPlainText
-				? String(content) === label
+				? plainText.replace(/\s+/g, " ").trim() === label
 					? undefined
-					: String(content)
+					: plainText
 				: <span className="inline-flex items-center justify-center gap-1.5">{content}</span>,
 	} as unknown as AstryxButtonProps;
 

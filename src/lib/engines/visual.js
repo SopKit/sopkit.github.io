@@ -1,3 +1,4 @@
+import { lazy } from 'react';
 import { pngInspection } from './png-inspection.js';
 import { pngAlphaTool } from './png-alpha.js';
 import { apngTools } from './apng.js';
@@ -7,6 +8,13 @@ import { tryDecodeHeic } from './heic.js';
 import { advancedEncode, decodeTiff, tryDecodeAdvancedRaster } from './raster-codecs.js';
 import { perspectiveCrop, removeBorderColor } from './image-workflows.js';
 import { getAvifEncoder, getOxipngOptimiser } from '@/lib/engines/jsquash-init';
+import {
+  batchCropFields, borderFields, borderImage, browserFields, browserFrame, contactSheetFields, contactSheets,
+  cropToShape, greenScreenFields, keepFormat, removeScreen, trimEdges, trimFields,
+} from './photo-frames.js';
+import { createToneTools } from './tone-tools.js';
+import { createSoundTools } from './sound-tools.js';
+import { formatsNote, videoExtension, writableFormats } from '@/lib/video/formats';
 
 const formats = {
   PNG: ['image/png', 'png'],
@@ -311,25 +319,6 @@ function eachImage(fields, transform = drawSource, settings = {}) {
   };
 }
 
-function trimTransparent(image, values) {
-  const source = drawSource(image);
-  const { width, height, data } = imageData(source);
-  const threshold = Number(values.threshold);
-  if (!Number.isInteger(threshold) || threshold < 0 || threshold > 254) throw new Error('Use an alpha threshold from 0 to 254.');
-  let left = width, top = height, right = -1, bottom = -1;
-  for (let y = 0, index = 3; y < height; y++) {
-    for (let x = 0; x < width; x++, index += 4) {
-      if (data[index] <= threshold) continue;
-      left = Math.min(left, x); right = Math.max(right, x);
-      top = Math.min(top, y); bottom = y;
-    }
-  }
-  if (right < 0) throw new Error('No pixels exceed this alpha threshold.');
-  const result = canvas(right - left + 1, bottom - top + 1);
-  context(result).drawImage(source, -left, -top);
-  return result;
-}
-
 async function compressToSize(values) {
   const file = filesOrThrow(values.files)[0];
   const target = Math.floor(Number(values.target) * 1024);
@@ -447,7 +436,7 @@ export const visual = {
   ...apngTools,
   ...personSegmentation,
   ...pngInspection,
-  'image-auto-trim': eachImage([number('threshold', 'Trim alpha at or below', 0, 0, 254)], trimTransparent, { suffix: '-trimmed' }),
+  'image-auto-trim': { action: 'Trim edges', ...keepFormat(eachImage(trimFields, trimEdges, { suffix: '-trimmed', outputFields: false })) },
   'image-compress-to-size': {
     fields: [imageFiles(), number('target', 'Maximum file size (KiB)', 100, 1, 204800),
       choice('format', 'Output format', ['JPEG', 'WebP']), flag('resize', 'Allow smaller dimensions')],
@@ -679,7 +668,7 @@ export const visual = {
   'image-watermark': eachImage(annotationFields, (image, values) => annotate(drawSource(image), values), { multi: true, suffix: '-watermarked' }),
   'image-optimizer': eachImage([quality(80)], drawSource, { multi: true, output: 'WebP', suffix: '-optimized', outputFields: false }),
   'batch-resize': eachImage(resizeFields, sizeTo, { multi: true, suffix: '-resized' }),
-  'batch-crop': eachImage(cropFields, cropTo, { multi: true, suffix: '-cropped' }),
+  'batch-crop': { action: 'Crop all', ...keepFormat(eachImage(batchCropFields, cropToShape, { multi: true, suffix: '-cropped', outputFields: false })) },
   'batch-rotate': eachImage(rotateFields, rotateImage, { multi: true, suffix: '-rotated' }),
   'image-flip': eachImage([flag('horizontal', 'Flip horizontally', true), flag('vertical', 'Flip vertically')], rotateImage, { suffix: '-flipped' }),
   'image-metadata': {
@@ -701,25 +690,9 @@ export const visual = {
 visual['batch-convert'] = visual['image-convert'];
 visual['batch-compress'] = visual['image-compress'];
 visual['exif-viewer'] = visual['image-metadata'];
-const batchImageEditor = eachImage(resizeFields, sizeTo, { multi: true, suffix: '-processed' });
-visual['batch-images'] = {
-  fields: batchImageEditor.fields,
-  async run(values) {
-    const results = await batchImageEditor.run(values);
-    const { zipSync } = await import('fflate');
-    const entries = Object.create(null);
-    for (const result of results) {
-      const base = filename(result.name);
-      const extension = result.name.slice(base.length);
-      const data = new Uint8Array(await result.blob.arrayBuffer());
-      let candidate = result.name;
-      for (let index = 2; entries[candidate]; index++) candidate = base + '-' + index + extension;
-      entries[candidate] = data;
-    }
-    return [{ name: 'processed-images.zip', blob: new Blob([zipSync(entries, { level: 0 })], { type: 'application/zip' }),
-      text: results.length + ' processed images' }, ...results];
-  },
-};
+// Hue shift, gamma, edges, grain, noise textures, colour blindness, SVG optimizer and the batch processor.
+Object.assign(visual, createToneTools({ imageFiles, filesOrThrow, decodeImage, canvas, drawSource, imageData, context, imageResult,
+  filename, sizeTo, number, choice, color, flag, field, quality }));
 
 for (const [names, output] of [
   [['jpg-to-png', 'webp-to-png', 'avif-to-png', 'bmp-to-png', 'gif-to-png'], 'PNG'],
@@ -859,9 +832,9 @@ const effectFields = {
 for (const [slug, effect] of Object.entries({
   'grayscale-image': 'Grayscale', 'sepia-filter': 'Sepia', 'invert-image': 'Invert',
   'duotone-generator': 'Duotone', 'posterize-image': 'Posterize', 'threshold-image': 'Threshold',
-  'emboss-image': 'Emboss', 'edge-detection': 'Edges', 'photo-to-sketch': 'Sketch',
-  'colorize-image': 'Tint', 'vignette-effect': 'Vignette', 'film-grain': 'Grain', 'sharpen-image': 'Sharpen',
-  'gamma-correction': 'Gamma', 'solarize-image': 'Solarize',
+  'emboss-image': 'Emboss', 'photo-to-sketch': 'Sketch',
+  'colorize-image': 'Tint', 'vignette-effect': 'Vignette', 'sharpen-image': 'Sharpen',
+  'solarize-image': 'Solarize',
 })) {
   visual[slug] = eachImage(effectFields[effect], (image, values) => pixelEffect(image, values, effect),
     { suffix: '-' + effect.toLowerCase(), outputFields: false });
@@ -882,15 +855,13 @@ Object.assign(visual, {
     }
   }, { suffix: '-effect', outputFields: false }),
   'blur-image': eachImage([number('blur', 'Radius (px)', 6, 0, 100)], applyFilter, { suffix: '-blurred', outputFields: false }),
-  'hue-shift': eachImage([number('angle', 'Hue shift (degrees)', 75, -360, 360)],
-    (image, values) => filtered(image, 'hue-rotate(' + numeric(values.angle) + 'deg)'), { suffix: '-hue', outputFields: false }),
   'image-pixelate': eachImage([...cropFields.slice(0, 4), block], pixelate, { suffix: '-pixelated', outputFields: false }),
   'pixel-art-maker': eachImage([block], pixelate, { suffix: '-pixel-art', outputFields: false }),
   'image-redact': eachImage([...cropFields.slice(0, 4), choice('method', 'Redaction', ['Solid fill', 'Pixelate']),
     color('fill', 'Solid color', '#000000'), block], pixelate, { suffix: '-redacted', outputFields: false }),
   'halftone-generator': eachImage([block, color('fill', 'Dot color', '#101010'), color('background', 'Background', '#ffffff')],
     halftone, { suffix: '-halftone', outputFields: false }),
-  'image-border': eachImage(paddingFields, (image, values) => padImage(image, values, true), { suffix: '-border' }),
+  'image-border': { action: 'Add border', ...eachImage(borderFields, borderImage, { multi: true, suffix: '-border', output: 'JPEG' }) },
   'image-transform': eachImage([...cropFields, ...rotateFields, ...paddingFields], (image, values) =>
     padImage(rotateImage(cropTo(image, values), values), values), { multi: true, suffix: '-transformed' }),
 });
@@ -928,11 +899,15 @@ for (const [slug, fields, key, signature] of [
   ['remove-background', [color('key', 'Background color', '#ffffff'), tolerance, softness], '#ffffff', false],
   ['remove-white-background', [tolerance, softness], '#ffffff', false],
   ['signature-extractor', [tolerance, softness], '#ffffff', true],
-  ['green-screen-remover', [color('key', 'Chroma color', '#00ff00'), tolerance, softness, flag('spill', 'Suppress green spill', true)], '#00ff00', false],
 ]) {
   visual[slug] = eachImage(fields, (image, values) => removeColor(image, values, values.key || key, signature),
     { suffix: '-transparent', outputFields: false });
 }
+
+visual['green-screen-remover'] = {
+  action: 'Remove the screen',
+  ...eachImage(greenScreenFields, (image, values) => removeScreen(image, values, decodeImage), { multi: true, suffix: '-transparent', outputFields: false }),
+};
 
 Object.assign(visual, {
   'rounded-corners': eachImage([number('radius', 'Corner radius (px)', 24, 0, 500)], (image, values) => roundImage(image, values), { suffix: '-rounded', outputFields: false }),
@@ -1056,11 +1031,9 @@ const sheetFields = [imageFiles(true), number('columns', 'Columns', 4, 1, 20),
   number('side', 'Cell size (px)', 160, 12, 512), number('gap', 'Gap (px)', 10, 0, 100)];
 
 visual['contact-sheet'] = {
-  fields: [...sheetFields, color('background', 'Background', '#ffffff'), flag('labels', 'Show filenames', true)],
-  run: values => withImages(values.files, async (images, files) => {
-    const { sheet } = drawSheet(images.map((image, index) => ({ image, label: files[index].name })), values);
-    return [await imageResult(sheet, 'contact-sheet', 'PNG')];
-  }),
+  action: 'Make contact sheet',
+  fields: [imageFiles(true), ...contactSheetFields],
+  run: (values, { signal } = {}) => contactSheets(filesOrThrow(values.files), values, decodeImage, signal),
 };
 
 visual['sprite-sheet-generator'] = {
@@ -1263,14 +1236,19 @@ function mockup(image, values, kind) {
 }
 
 for (const [slug, kind] of [
-  ['browser-mockup', 'browser'], ['macos-window-frame', 'macos'], ['windows-window-frame', 'windows'],
+  ['macos-window-frame', 'macos'], ['windows-window-frame', 'windows'],
   ['phone-mockup', 'phone'], ['laptop-mockup', 'laptop'],
 ]) {
-  const title = kind === 'browser' ? [inputText('label', 'Address bar', 'example.com')] : kind === 'windows' || kind === 'macos' ?
+  const title = kind === 'windows' || kind === 'macos' ?
     [inputText('label', 'Window title', 'Screenshot')] : [];
   visual[slug] = eachImage([...paddingFields, ...title], (image, values) => mockup(image, values, kind),
     { suffix: '-mockup', outputFields: false });
 }
+
+visual['browser-mockup'] = {
+  action: 'Make mockup',
+  ...eachImage(browserFields, browserFrame, { suffix: '-mockup', outputFields: false }),
+};
 
 const colorMatrices = {
   Protanopia: [[.152, 1.053, -.205], [.115, .786, .099], [-.004, -.048, 1.052]],
@@ -1293,7 +1271,6 @@ const colorBlindness = eachImage([choice('vision', 'Color vision', Object.keys(c
     }
   });
 }, { suffix: '-simulated', outputFields: false });
-visual['image-color-blindness'] = colorBlindness;
 visual['color-blindness-simulator'] = colorBlindness;
 
 function escapeMarkup(text) {
@@ -1465,84 +1442,16 @@ visual['gif-frames'] = {
   },
 };
 
-const audioFiles = (multiple = false) => pick('audio/*,video/*,.flac,.m4a,.mp3,.ogg,.wav', multiple, multiple ? 'Audio files' : 'Audio or video file');
+const audioFiles = () => pick('audio/*,video/*,.flac,.m4a,.mp3,.ogg,.opus,.wav', false, 'Audio or video file');
 const videoFiles = pick('video/*,.m4v,.mkv,.webm', false, 'Video');
 const seconds = (name, label, initial = 0, max = 86400) => number(name, label + ' (seconds)', initial, 0, max, .01);
 const timeFields = [seconds('start', 'Start'), seconds('end', 'End (0 = end of file)')];
-const fadeFields = [seconds('fadeIn', 'Fade in'), seconds('fadeOut', 'Fade out')];
 const speed = number('speed', 'Speed multiplier', 1.25, .25, 4, .01);
-const sampleRateField = number('sampleRate', 'Output sample rate (0 = source)', 0, 0, 192000);
 
-function audioContext(options) {
-  const AudioContext = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContext) throw new Error('This browser does not support Web Audio.');
-  return new AudioContext(options);
-}
-
-function sourceAudioRate(buffer) {
-  const bytes = new Uint8Array(buffer);
-  const view = new DataView(buffer);
-  if (ascii(bytes, 0, 4) === 'RIFF' && ascii(bytes, 8, 4) === 'WAVE') {
-    for (let offset = 12; offset + 8 <= bytes.length;) {
-      const length = view.getUint32(offset + 4, true);
-      if (offset + 8 + length > bytes.length) break;
-      if (ascii(bytes, offset, 4) === 'fmt ' && length >= 16) return view.getUint32(offset + 12, true);
-      offset += 8 + length + (length % 2);
-    }
-  }
-  if (bytes.length >= 42 && ascii(bytes, 0, 4) === 'fLaC' && (bytes[4] & 127) === 0) {
-    return bytes[18] << 12 | bytes[19] << 4 | bytes[20] >> 4;
-  }
-}
-
-async function unpackAudio(file, requestedRate) {
-  const bytes = await file.arrayBuffer();
-  const rate = requestedRate ?? sourceAudioRate(bytes);
-  let ctx;
-  try { ctx = audioContext(rate >= 8000 && rate <= 192000 ? { sampleRate: rate } : undefined); }
-  catch { ctx = audioContext(); }
-  try {
-    let source;
-    try {
-      source = await ctx.decodeAudioData(bytes);
-    } catch {
-      throw new Error('The browser could not decode the audio in ' + file.name + '.');
-    }
-    return { rate: source.sampleRate, channels: Array.from({ length: source.numberOfChannels }, (_, i) => source.getChannelData(i)) };
-  } finally {
-    await ctx.close();
-  }
-}
-
-function audioClip(audio, values) {
-  const length = audio.channels[0].length;
-  const start = clamp(Math.round(numeric(values.start) * audio.rate), 0, length);
-  const end = clamp(Math.round(numeric(values.end) * audio.rate) || length, start, length);
-  if (end === start) throw new Error('The end time should be later than the start time.');
-  return { rate: audio.rate, channels: audio.channels.map(channel => channel.slice(start, end)) };
-}
-
-function withGain(audio, values, gain = 1) {
-  const length = audio.channels[0].length;
-  const fadeIn = numeric(values.fadeIn) * audio.rate;
-  const fadeOut = numeric(values.fadeOut) * audio.rate;
-  return { rate: audio.rate, channels: audio.channels.map(channel => Float32Array.from(channel, (value, index) =>
-    value * gain * Math.min(fadeIn ? index / fadeIn : 1, fadeOut ? (length - index - 1) / fadeOut : 1, 1))) };
-}
-
-function resampleChannel(channel, length) {
-  const ratio = channel.length / length;
-  return Float32Array.from({ length }, (_, i) => {
-    const from = Math.floor(i * ratio);
-    const proportion = i * ratio - from;
-    return channel[from] * (1 - proportion) + (channel[from + 1] ?? channel[from]) * proportion;
-  });
-}
-
-function resampleAudio(audio, rate) {
-  if (!rate || rate === audio.rate) return audio;
-  const resultLength = Math.max(1, Math.round(audio.channels[0].length * rate / audio.rate));
-  return { rate, channels: audio.channels.map(channel => resampleChannel(channel, resultLength)) };
+/** Decodes with the helpers in src/lib/audio, which keep the sample rate of the file and explain what went wrong. */
+async function unpackAudio(file, signal) {
+  const { openSound } = await import('@/lib/audio/decode');
+  return openSound(file, { signal });
 }
 
 function encodeWav({ rate, channels }, format = '16-bit PCM') {
@@ -1582,130 +1491,61 @@ function encodeWav({ rate, channels }, format = '16-bit PCM') {
   return new Blob([bytes], { type: 'audio/wav' });
 }
 
-function audioResult(name, audio, values = {}) {
-  const time = audio.channels[0].length / audio.rate;
-  return [{ name: name + '.wav', blob: encodeWav(audio, values.depth), preview: true,
-    text: time.toFixed(2) + ' s · ' + audio.rate.toLocaleString() + ' Hz · ' + audio.channels.length + ' channel(s)' }];
+function describeAudio({ rate, channels }) {
+  return (channels[0].length / rate).toFixed(2) + ' s · ' + rate.toLocaleString('en-US') + ' Hz · ' +
+    (channels.length === 1 ? 'mono' : channels.length === 2 ? 'stereo' : channels.length + ' channels');
 }
 
-function editAudio(fields, transform, suffix) {
+function audioResult(name, audio, notes = []) {
+  return [{ name: name + '.wav', blob: encodeWav(audio), text: [describeAudio(audio), ...notes].join('\n') }];
+}
+
+/** `transform` returns the new sound, or { sound, notes } when there is something to say about it. */
+function editAudio(fields, action, transform, suffix) {
   return {
-    fields: [audioFiles(), ...fields],
-    async run(values) {
+    fields: [audioFiles(), ...fields, choice('save', 'Save as', ['WAV, 16-bit', 'MP3, 192 kbps'])],
+    action,
+    async run(values, { signal } = {}) {
       const [file] = filesOrThrow(values.files);
-      const output = await transform(await unpackAudio(file), values);
-      return audioResult(filename(file.name) + '-' + suffix, output, values);
+      const dsp = await import('@/lib/audio/dsp');
+      const changed = await transform(await unpackAudio(file, signal), values, dsp, signal);
+      signal?.throwIfAborted();
+      const { sound, notes } = changed.sound ? changed : { sound: changed, notes: [] };
+      const name = filename(file.name) + '-' + suffix;
+      if (!values.save?.startsWith('MP3')) return audioResult(name, sound, notes);
+      const { encodeSound, mp3Rate } = await import('@/lib/audio/mp3');
+      const ready = await dsp.changeRate(dsp.toStereo(sound), mp3Rate(sound.rate), signal);
+      return [{ name: name + '.mp3', blob: await encodeSound(ready, 192, signal), text: [describeAudio(ready), ...notes].join('\n') }];
     },
   };
 }
-async function encodeMp3(channels, rate, bitrate, signal) {
-  signal?.throwIfAborted();
-  const worker = new Worker(new URL('./mp3-worker.js', import.meta.url), { type: 'module' });
-  let onAbort;
-  try {
-    return await new Promise((resolve, reject) => {
-      onAbort = () => reject(signal.reason);
-      signal?.addEventListener('abort', onAbort, { once: true });
-      worker.onmessage = ({ data }) => data.error ? reject(new Error(data.error)) : resolve(new Blob(data.chunks, { type: 'audio/mpeg' }));
-      worker.onerror = event => reject(new Error(event.message || 'The MP3 worker could not start.'));
-      const payload = channels.map(channel => channel.slice());
-      worker.postMessage({ channels: payload, rate, bitrate }, payload.map(channel => channel.buffer));
-    });
-  } finally {
-    if (onAbort) signal?.removeEventListener('abort', onAbort);
-    worker.terminate();
-  }
-}
 
-visual['audio-to-mp3'] = {
-  fields: [audioFiles(true), choice('rate', 'Sample rate (Hz)', ['44100', '48000']),
-    choice('bitrate', 'Bitrate (kbps)', ['96', '128', '192', '256', '320'], '192'),
-    choice('channels', 'Output channels', ['Original mono or stereo', 'Mono mix', 'First two channels'])],
-  async run(values, { signal } = {}) {
-    const rate = Number(values.rate), bitrate = Number(values.bitrate);
-    const result = [];
-    for (const file of filesOrThrow(values.files)) {
-      signal?.throwIfAborted();
-      const audio = resampleAudio(await unpackAudio(file, rate), rate);
-      if (audio.channels.length > 2 && values.channels === 'Original mono or stereo') {
-        throw new Error('Choose a mono mix or first two channels for multichannel audio.');
-      }
-      const channels = values.channels === 'Mono mix' && audio.channels.length > 1
-        ? [Float32Array.from(audio.channels[0], (_, index) => audio.channels.reduce((sum, channel) => sum + channel[index], 0) / audio.channels.length)]
-        : audio.channels.slice(0, 2);
-      const duration = channels[0].length / rate;
-      const blob = await encodeMp3(channels, rate, bitrate, signal);
-      result.push({ name: filename(file.name) + '-converted.mp3', blob, preview: true,
-        text: duration.toFixed(2) + ' s · ' + rate.toLocaleString() + ' Hz · ' + bitrate + ' kbps · ' + channels.length + ' channel(s)' });
-    }
-    return result;
-  },
-};
+visual['audio-to-mp3'] = { Component: lazy(() => import('@/components/tools/audio/AudioToMp3Tool')) };
 
 visual['audio-bpm-detector'] = {
-  fields: [audioFiles(), number('minimum', 'Minimum BPM', 70, 30, 300), number('maximum', 'Maximum BPM', 180, 30, 300),
-    number('duration', 'Analyze first number of seconds', 30, 4, 120)],
-  async run({ files, minimum, maximum, duration }) {
-    const file = filesOrThrow(files)[0], minTempo = Number(minimum), maxTempo = Number(maximum);
-    if (!(minTempo >= 30 && minTempo < maxTempo && maxTempo <= 300)) throw new Error('Use an increasing tempo range between 30 and 300 BPM.');
-    const limit = Number(duration);
-    if (!(limit >= 4 && limit <= 120)) throw new Error('Choose an analysis window from 4 to 120 seconds.');
-    const { rate, channels } = await unpackAudio(file);
-    const length = Math.min(channels[0].length, Math.round(rate * limit));
-    if (length < rate * 4) throw new Error('Use audio with at least four seconds of a clear beat.');
-    const audio = new AudioBuffer({ sampleRate: rate, length, numberOfChannels: 1 });
-    const strength = channel => channel.subarray(0, length).reduce((sum, value) => sum + value * value, 0);
-    const channel = channels.map(samples => ({ samples, power: strength(samples) })).sort((a, b) => b.power - a.power)[0];
-    if (channel.power / length < 1e-8) throw new Error('No clear audio signal was found.');
-    const window = Math.max(1, Math.round(rate * .05));
-    const rms = Math.sqrt(channel.power / length);
-    let previous = 0, onsets = 0, lastOnset = -Infinity;
-    for (let start = 0; start + window <= length; start += window) {
-      let sum = 0;
-      for (let offset = 0; offset < window; offset++) sum += channel.samples[start + offset] ** 2;
-      const level = Math.sqrt(sum / window);
-      if (level > previous * 1.25 && level > rms * .15 && start - lastOnset >= rate * .12) {
-        onsets++;
-        lastOnset = start;
-      }
-      previous = level;
-    }
-    if (onsets < 3) throw new Error('No steady beat could be detected in this audio.');
-    const source = channel.samples.subarray(0, length);
-    const peak = source.reduce((maximum, value) => Math.max(maximum, Math.abs(value)), 0);
-    const analysis = audio.getChannelData(0);
-    for (let index = 0; index < length; index++) analysis[index] = source[index] * .95 / peak;
-    const { guess } = await import('web-audio-beat-detector');
-    let tempo;
-    try { tempo = await guess(audio, { minTempo, maxTempo }); }
-    catch { throw new Error('No steady beat could be detected in this audio.'); }
-    return 'Estimated BPM: ' + tempo.bpm + '\nFirst beat: ' + tempo.offset.toFixed(3) + ' s\nAnalyzed: ' + (length / rate).toFixed(2) + ' s';
+  fields: [audioFiles(), number('minimum', 'Slowest tempo (BPM)', 70, 30, 300), number('maximum', 'Fastest tempo (BPM)', 180, 30, 300),
+    seconds('start', 'Start listening at', 0), number('duration', 'Listen for (seconds)', 60, 6, 180)],
+  action: 'Find the BPM',
+  async run(values, { signal } = {}) {
+    const [file] = filesOrThrow(values.files);
+    const [{ findTempo }, { numberInRange, toMono, trimSound, peakLevel }] = await Promise.all([import('@/lib/audio/tempo'), import('@/lib/audio/dsp')]);
+    const minimum = numberInRange(values.minimum, 'Slowest tempo', 30, 300, 'BPM'), maximum = numberInRange(values.maximum, 'Fastest tempo', 30, 300, 'BPM');
+    if (minimum >= maximum) throw new Error('The slowest tempo must be lower than the fastest.');
+    const start = numberInRange(values.start || 0, 'Start listening at', 0, 86400, 'seconds'), length = numberInRange(values.duration, 'Listen for', 6, 180, 'seconds');
+    const part = trimSound(toMono(await unpackAudio(file, signal)), start, start + length);
+    const heard = part.channels[0].length / part.rate;
+    if (heard < 6) throw new Error('There are only ' + heard.toFixed(1) + ' seconds of sound here. The tempo needs at least 6.');
+    if (peakLevel(part.channels) < .001) throw new Error('This part of the file is silent. Start listening later in the track.');
+    const tempo = await findTempo(part.channels[0], part.rate, minimum, maximum, signal);
+    if (!tempo || tempo.steadiness < .18) throw new Error('No steady beat was found in this part. Try a part with drums, or a wider tempo range.');
+    const beats = Math.abs(tempo.bpm - Math.round(tempo.bpm)) < .06 ? Math.round(tempo.bpm).toFixed(0) : tempo.bpm.toFixed(1);
+    const others = [tempo.bpm / 2, tempo.bpm * 2].filter(value => value >= 40 && value <= 240).map(value => value.toFixed(1).replace('.0', ''));
+    return beats + ' BPM\nCount it at ' + others.join(' or ') + ' BPM if that feels more natural: half and double time have the same beats.\n' +
+      'First beat: ' + (start + tempo.firstBeat).toFixed(2) + ' s\nOne beat: ' + Math.round(60000 / tempo.bpm) + ' ms\n' +
+      'Steadiness: ' + (tempo.steadiness > .5 ? 'high' : tempo.steadiness > .3 ? 'medium, so check it by tapping along' : 'low, so treat this as a guess') +
+      '\nListened to ' + start + '–' + (start + heard).toFixed(0) + ' s';
   },
 };
-
-visual['audio-noise-gate'] = editAudio([
-  number('threshold', 'Open threshold (dBFS)', -42, -100, 0), number('reduction', 'Closed reduction (dB)', 60, 0, 100),
-  number('attack', 'Attack (ms)', 4, .1, 1000, .1), number('release', 'Release (ms)', 90, .1, 2000, .1),
-], (audio, values) => {
-  const { rate, channels } = audio;
-  const threshold = 10 ** (Number(values.threshold) / 20);
-  const floor = 10 ** (-Number(values.reduction) / 20);
-  const attack = Math.exp(-1 / (Number(values.attack) / 1000 * rate));
-  const release = Math.exp(-1 / (Number(values.release) / 1000 * rate));
-  if ([threshold, floor, attack, release].some(value => !(value > 0 && value <= 1))) throw new Error('Enter valid gate settings.');
-  const output = channels.map(channel => new Float32Array(channel.length));
-  let envelope = 0, gain = floor;
-  for (let index = 0; index < channels[0].length; index++) {
-    let peak = 0;
-    for (const channel of channels) peak = Math.max(peak, Math.abs(channel[index]));
-    envelope = Math.max(peak, envelope * release);
-    const target = envelope >= threshold ? 1 : floor;
-    const coefficient = target > gain ? attack : release;
-    gain = target + coefficient * (gain - target);
-    channels.forEach((channel, position) => { output[position][index] = channel[index] * gain; });
-  }
-  return { rate, channels: output };
-}, 'gated');
 
 function stats(channels) {
   let peak = 0;
@@ -1752,251 +1592,195 @@ function drawWaveform(audio, values) {
   return result;
 }
 
-const waveformFields = [number('width', 'Width (px)', 1000, 160, 4000), number('height', 'Height (px)', 240, 64, 2000),
-  color('foreground', 'Waveform', '#a98bff'), color('background', 'Background', '#191822')];
-
 visual['audio-inspector'] = {
   fields: [audioFiles()],
-  async run(values) {
+  action: 'Inspect audio',
+  async run(values, { signal } = {}) {
     const [file] = filesOrThrow(values.files);
-    const audio = await unpackAudio(file);
+    const { info, ...audio } = await unpackAudio(file, signal);
+    const { integratedLoudness } = await import('@/lib/audio/loudness');
     const { peak, rms } = stats(audio.channels);
-    const text = [file.name, file.type || 'Unknown container', file.size.toLocaleString() + ' bytes',
-      (audio.channels[0].length / audio.rate).toFixed(3) + ' seconds', audio.rate + ' Hz', audio.channels.length + ' channel(s)',
-      'Peak: ' + db(peak), 'RMS: ' + db(rms)].join('\n');
+    const time = audio.channels[0].length / audio.rate, loudness = integratedLoudness(audio);
+    const full = audio.channels.reduce((sum, channel) => sum + channel.reduce((count, value) => count + (Math.abs(value) >= .9999 ? 1 : 0), 0), 0);
+    const text = [
+      'File: ' + file.name + ', ' + file.size.toLocaleString('en-US') + ' bytes',
+      'Container: ' + (info.container || 'not recognised'),
+      'Codec: ' + (info.sound?.codec || 'not listed in the file'),
+      'Length: ' + time.toFixed(3) + ' s',
+      'Sample rate: ' + (info.sound?.rate ?? audio.rate).toLocaleString('en-US') + ' Hz',
+      'Channels: ' + audio.channels.length + (audio.channels.length === 1 ? ' (mono)' : audio.channels.length === 2 ? ' (stereo)' : ''),
+      (info.hasVideo ? 'Bit rate of the whole video file: ' : 'Average bit rate: ') + Math.round(file.size * 8 / time / 1000).toLocaleString('en-US') + ' kbps',
+      'Loudness: ' + (loudness === undefined ? 'too short or too quiet to measure' : loudness.toFixed(1) + ' LUFS'),
+      'Peak: ' + db(peak),
+      'Average level (RMS): ' + db(rms),
+      'Samples at full scale: ' + full.toLocaleString('en-US') + (full > 100 ? ' (loud parts may be cut off)' : ''),
+    ].join('\n');
     return [{ ...await imageResult(drawWaveform(audio, {}), filename(file.name) + '-waveform', 'PNG'), text }];
   },
 };
-visual['audio-waveform'] = {
-  fields: [audioFiles(), ...waveformFields],
-  async run(values) {
-    const [file] = filesOrThrow(values.files);
-    return [await imageResult(drawWaveform(await unpackAudio(file), values), filename(file.name) + '-waveform', 'PNG')];
-  },
-};
 
-function mixChannels(audio, mode) {
-  const [left, right = left] = audio.channels;
-  const mono = Float32Array.from(left, (value, i) => (value + right[i]) / 2);
-  const outputs = { 'Mix to mono': [mono], 'Duplicate mono': [mono, mono], 'Swap left and right': [right, left],
-    'Left channel': [left], 'Right channel': [right] };
-  return { rate: audio.rate, channels: outputs[mode] || [mono] };
-}
+// Extract audio, WAV conversion, tempo, pitch, fades, noise gate, silence removal, channels and waveform images.
+Object.assign(visual, createSoundTools({ number, choice, color, flag, pick, seconds, encodeWav, drawWaveform, context, imageResult }));
 
-function changeTempo(audio, multiplier) {
-  if (multiplier === 1) return audio;
-  const sourceLength = audio.channels[0].length;
-  const grain = Math.min(sourceLength, Math.max(24, Math.round(audio.rate * .05)));
-  const hop = Math.round(grain / 2);
-  const size = Math.max(1, Math.round(sourceLength / multiplier));
-  if (grain < 32 || size < grain * 2) {
-    return { rate: audio.rate, channels: audio.channels.map(channel => resampleChannel(channel, size)) };
-  }
-  const weights = new Float32Array(size);
-  const result = audio.channels.map(() => new Float32Array(size));
-  const window = Float32Array.from({ length: grain }, (_, i) => .04 + .96 * Math.sin(Math.PI * i / grain) ** 2);
-  const reference = audio.channels[0];
-  const search = Math.round(audio.rate * .008);
-  for (let outputIndex = 0; outputIndex < size; outputIndex += hop) {
-    const ideal = Math.round(outputIndex * multiplier);
-    const end = Math.max(0, sourceLength - grain);
-    let at = Math.min(end, ideal);
-    if (outputIndex > 0 && at < end) {
-      let score = -Infinity;
-      for (let shift = -search; shift <= search; shift += 4) {
-        const candidate = clamp(ideal + shift, 0, end);
-        let cross = 0;
-        let signalPower = 1e-10;
-        let referencePower = 1e-10;
-        for (let i = 0; i < hop && outputIndex + i < size; i += 4) {
-          const prior = result[0][outputIndex + i] / (weights[outputIndex + i] || 1);
-          const sample = reference[candidate + i];
-          cross += sample * prior;
-          signalPower += sample * sample;
-          referencePower += prior * prior;
-        }
-        const similarity = cross / Math.sqrt(signalPower * referencePower) - .02 * Math.abs(shift / search);
-        if (similarity > score) {
-          score = similarity;
-          at = candidate;
-        }
-      }
-    }
-    for (let i = 0; i < grain && outputIndex + i < size; i++) {
-      weights[outputIndex + i] += window[i];
-      result.forEach((channel, index) => { channel[outputIndex + i] += window[i] * audio.channels[index][at + i]; });
-    }
-  }
-  result.forEach(channel => channel.forEach((value, i) => { channel[i] = value / (weights[i] || 1); }));
-  return { rate: audio.rate, channels: result };
-}
-
-function removeSilence(audio, values) {
-  const threshold = 10 ** (numeric(values.threshold, -45) / 20);
-  const cutoff = Math.max(1, Math.round(numeric(values.minimum, .25) * audio.rate));
-  const length = audio.channels[0].length;
-  const keep = [];
-  let from = 0;
-  let quiet = 0;
-  for (let i = 0; i <= length; i++) {
-    const silent = i < length && audio.channels.every(channel => Math.abs(channel[i]) <= threshold);
-    if (silent) quiet++;
-    else {
-      if (quiet >= cutoff) {
-        if (i - quiet > from) keep.push([from, i - quiet]);
-        from = i;
-      }
-      quiet = 0;
-    }
-  }
-  if (from < length) keep.push([from, length]);
-  const count = keep.reduce((sum, [a, b]) => sum + b - a, 0);
-  if (!count) throw new Error('All audio is below the silence threshold.');
-  return { rate: audio.rate, channels: audio.channels.map(channel => {
-    const result = new Float32Array(count);
-    let offset = 0;
-    for (const [a, b] of keep) {
-      result.set(channel.subarray(a, b), offset);
-      offset += b - a;
-    }
-    return result;
-  }) };
-}
+const levels = ['Turn down until it is clean', 'Allow distortion'];
 
 Object.assign(visual, {
-  'audio-trimmer': editAudio(timeFields, audioClip, 'trimmed'),
-  'extract-audio': editAudio([...timeFields, ...fadeFields], (audio, values) => withGain(audioClip(audio, values), values), 'audio'),
-  'audio-fade': editAudio([seconds('fadeIn', 'Fade in', 1), seconds('fadeOut', 'Fade out', 1)], withGain, 'faded'),
-  'audio-volume': editAudio([number('gain', 'Gain (dB)', 3, -60, 30, .1), ...fadeFields],
-    (audio, values) => withGain(audio, values, 10 ** (numeric(values.gain, 3) / 20)), 'volume'),
-  'audio-speed': editAudio([speed], (audio, values) => ({ rate: audio.rate, channels: audio.channels.map(channel =>
-    resampleChannel(channel, Math.max(1, Math.round(channel.length / numeric(values.speed, 1.25))))) }), 'speed'),
-  'audio-tempo': editAudio([speed], (audio, values) => changeTempo(audio, numeric(values.speed, 1.25)), 'tempo'),
-  'audio-pitch': editAudio([number('semitones', 'Shift (semitones)', 3, -24, 24, .1)], (audio, values) => {
-    const shifted = changeTempo(audio, 2 ** (-numeric(values.semitones, 3) / 12));
-    return { rate: audio.rate, channels: shifted.channels.map((channel, i) => resampleChannel(channel, audio.channels[i].length)) };
-  }, 'pitch'),
-  'reverse-audio': editAudio([], audio => ({ ...audio, channels: audio.channels.map(channel => Float32Array.from(channel).reverse()) }), 'reversed'),
-  'normalize-audio': editAudio([number('target', 'Peak target (dBFS)', -1, -60, 0, .1)], (audio, values) => {
-    const { peak } = stats(audio.channels);
-    return withGain(audio, {}, peak ? 10 ** (numeric(values.target, -1) / 20) / peak : 1);
-  }, 'normalized'),
-  'remove-silence': editAudio([number('threshold', 'Silence threshold (dBFS)', -45, -90, 0, .1),
-    seconds('minimum', 'Minimum pause', .25)], removeSilence, 'no-silence'),
-  'stereo-to-mono': editAudio([choice('mode', 'Channels', ['Mix to mono', 'Duplicate mono', 'Swap left and right', 'Left channel', 'Right channel'])],
-    (audio, values) => mixChannels(audio, values.mode), 'channels'),
-  'audio-converter': editAudio([sampleRateField, choice('depth', 'WAV format', ['16-bit PCM', '24-bit PCM', '32-bit float'])],
-    (audio, values) => resampleAudio(audio, numeric(values.sampleRate)), 'converted'),
-});
-
-visual['audio-joiner'] = {
-  fields: [audioFiles(true), seconds('gap', 'Gap'), seconds('crossfade', 'Crossfade')],
-  async run(values) {
-    const files = filesOrThrow(values.files);
-    const tracks = [];
-    for (const file of files) tracks.push(await unpackAudio(file));
-    const rate = tracks[0].rate;
-    const count = Math.max(...tracks.map(track => track.channels.length));
-    const gap = Math.round(numeric(values.gap) * rate);
-    const fade = gap > 0 ? 0 : Math.round(numeric(values.crossfade) * rate);
-    let length = 0;
-    const layers = tracks.map(audio => {
-      const { channels } = resampleAudio(audio, rate);
-      const samples = channels[0].length;
-      const from = length === 0 ? 0 : length + gap - Math.min(fade, length, samples);
-      const overlap = Math.max(0, length - from);
-      length = from + samples;
-      return { from, overlap, channels, samples };
-    });
-    const combined = Array.from({ length: count }, () => new Float32Array(length));
-    for (const { from, overlap, channels, samples } of layers) {
-      combined.forEach((output, channel) => {
-        const source = channels[channel] || channels[0];
-        for (let i = 0; i < samples; i++) {
-          const fraction = i < overlap ? i / overlap : 1;
-          output[from + i] = output[from + i] * (1 - fraction) + source[i] * fraction;
-        }
-      });
-    }
-    return audioResult('joined-audio', { rate, channels: combined });
-  },
-};
-
-function spectrum(real, imaginary) {
-  const size = real.length;
-  for (let i = 1, reversed = 0; i < size; i++) {
-    let bit = size >> 1;
-    while (reversed & bit) { reversed ^= bit; bit >>= 1; }
-    reversed ^= bit;
-    if (i < reversed) [real[i], real[reversed]] = [real[reversed], real[i]];
-  }
-  for (let span = 2; span <= size; span *= 2) {
-    for (let k = 0; k < span / 2; k++) {
-      const phase = -2 * Math.PI * k / span;
-      const cos = Math.cos(phase);
-      const sin = Math.sin(phase);
-      for (let index = k; index < size; index += span) {
-        const to = index + span / 2;
-        const r = real[to] * cos - imaginary[to] * sin;
-        const j = real[to] * sin + imaginary[to] * cos;
-        real[to] = real[index] - r;
-        imaginary[to] = imaginary[index] - j;
-        real[index] += r;
-        imaginary[index] += j;
+  'audio-trimmer': { Component: lazy(() => import('@/components/tools/audio/AudioTrimmerTool')) },
+  'tone-generator': { Component: lazy(() => import('@/components/tools/audio/ToneGeneratorTool')) },
+  'audio-volume': editAudio([number('gain', 'Change (dB, minus = quieter)', 6, -60, 40, .1), choice('limit', 'If it gets too loud', levels)], 'Change volume', (audio, values, dsp) => {
+    const wanted = dsp.numberInRange(values.gain, 'Change', -60, 40, 'dB');
+    const peak = dsp.peakLevel(audio.channels), room = peak ? -20 * Math.log10(peak) : Infinity;
+    const gain = values.limit === levels[1] ? wanted : Math.min(wanted, Math.max(room, 0));
+    const factor = 10 ** (gain / 20);
+    const sound = { rate: audio.rate, channels: audio.channels.map(channel => channel.map(value => value * factor)) };
+    const cut = sound.channels.reduce((sum, channel) => sum + channel.reduce((count, value) => count + (Math.abs(value) > 1 ? 1 : 0), 0), 0);
+    const notes = ['Changed by ' + (gain > 0 ? '+' : '') + gain.toFixed(1) + ' dB. The loudest point went from ' + db(peak) + ' to ' + db(Math.min(1, peak * factor)) + '.'];
+    if (gain < wanted) notes.push(gain < .05 ? 'This file already uses the full range, so it cannot get louder without distortion. Allow distortion if you want it anyway.'
+      : 'You asked for +' + wanted + ' dB. More than +' + gain.toFixed(1) + ' dB would distort the loudest parts.');
+    if (cut) notes.push((cut / sound.channels.length / sound.channels[0].length * 100).toFixed(1) + '% of the sound is cut off at the top, which you hear as distortion.');
+    return { sound, notes };
+  }, 'volume'),
+  'audio-speed': editAudio([speed], 'Change speed', async (audio, values, dsp, signal) => {
+    const rate = dsp.numberInRange(values.speed, 'Speed multiplier', .25, 4);
+    const length = Math.max(1, Math.round(audio.channels[0].length / rate));
+    const channels = [];
+    for (const channel of audio.channels) channels.push(await dsp.resampleTo(channel, length, signal));
+    const semitones = 12 * Math.log2(rate);
+    return { sound: dsp.keepBelowFullScale({ rate: audio.rate, channels }), notes: ['Was ' + dsp.soundSeconds(audio).toFixed(2) + ' s. The pitch moved by ' +
+      (semitones > 0 ? '+' : '') + semitones.toFixed(2) + ' semitones.'] };
+  }, 'speed'),
+  'reverse-audio': editAudio([], 'Reverse audio', audio => ({ rate: audio.rate, channels: audio.channels.map(channel => channel.slice().reverse()) }), 'reversed'),
+  'normalize-audio': editAudio([choice('method', 'Measure', ['Loudness (LUFS)', 'Peak (dBFS)']), number('target', 'Target (LUFS or dBFS)', -14, -60, 0, .1)], 'Normalize', async (audio, values, dsp) => {
+    const target = dsp.numberInRange(values.target, 'Target', -60, 0);
+    const peak = dsp.peakLevel(audio.channels);
+    if (!peak) throw new Error('This file is silent, so there is nothing to make louder.');
+    let gain = target - 20 * Math.log10(peak);
+    const notes = [];
+    const { integratedLoudness } = await import('@/lib/audio/loudness');
+    const loudness = integratedLoudness(audio);
+    if (values.method?.startsWith('Loudness')) {
+      if (loudness === undefined) throw new Error('This sound is too short or too quiet to measure its loudness. Choose Peak.');
+      // Peaks stay 1 dB under full scale, so that a later MP3 or AAC conversion does not clip.
+      const room = -1 - 20 * Math.log10(peak);
+      gain = target - loudness;
+      if (gain > room && gain > 0) {
+        gain = Math.max(0, room);
+        notes.push('The target needs +' + (target - loudness).toFixed(1) + ' dB, but the peaks leave room for only +' + gain.toFixed(1) + ' dB. The result has ' + (loudness + gain).toFixed(1) + ' LUFS and no distortion.');
       }
     }
-  }
+    const factor = 10 ** (gain / 20);
+    notes.unshift('Changed by ' + (gain > 0 ? '+' : '') + gain.toFixed(1) + ' dB.', 'Loudest point: ' + db(peak) + ' before, ' + db(peak * factor) + ' after.',
+      ...loudness === undefined ? [] : ['Loudness: ' + loudness.toFixed(1) + ' LUFS before, ' + (loudness + gain).toFixed(1) + ' LUFS after.']);
+    return { sound: { rate: audio.rate, channels: audio.channels.map(channel => channel.map(value => value * factor)) }, notes };
+  }, 'normalized'),
+});
+
+const spectrogramColors = [[9, 8, 20], [58, 18, 110], [150, 40, 120], [226, 90, 72], [250, 176, 60], [255, 250, 200]];
+
+function spectrogramColor(level) {
+  const position = clamp(level, 0, 1) * (spectrogramColors.length - 1), index = Math.min(spectrogramColors.length - 2, Math.floor(position));
+  return spectrogramColors[index].map((value, channel) => Math.round(value + (spectrogramColors[index + 1][channel] - value) * (position - index)));
 }
 
-function spectrogram(audio, values) {
-  const width = 500;
-  const bins = numeric(values.bins, 256);
-  const height = bins;
-  const result = canvas(width, height);
-  const ctx = context(result);
-  const png = ctx.createImageData(width, height);
-  const input = mixChannels(audio).channels[0];
-  const sums = new Float64Array(bins);
-  const size = bins * 2;
-  const win = Float64Array.from({ length: size }, (_, i) => .5 - .5 * Math.cos(i * 2 * Math.PI / (size - 1)));
-  const real = new Float64Array(size);
-  const imaginary = new Float64Array(size);
-  const maxInput = Math.max(input.length - size, 1);
-  for (let x = 0; x < width; x++) {
-    const start = Math.floor(x * maxInput / width);
-    imaginary.fill(0);
-    for (let i = 0; i < size; i++) real[i] = (input[start + i] || 0) * win[i];
-    spectrum(real, imaginary);
-    for (let i = 0; i < bins; i++) {
-      const magnitude = Math.hypot(real[i], imaginary[i]) / bins;
-      sums[i] += magnitude;
-      const exposure = clamp((20 * Math.log10(Math.max(1e-8, magnitude)) + 80) / 80, 0, 1);
-      const index = ((height - i - 1) * width + x) * 4;
-      png.data.set([16 + 239 * exposure ** 2, 14 + 150 * exposure ** 2.8, 24 + 211 * Math.sin(exposure * Math.PI / 2), 255], index);
+/** Columns of levels in dB, 0 to `bins` from low to high, and the strongest frequency over the whole sound. */
+async function measureSpectrogram({ rate, channels: [input] }, size, columns, signal) {
+  const [{ hann, transform }, { pacer }] = await Promise.all([import('@/lib/audio/fft'), import('@/lib/audio/dsp')]);
+  const bins = size / 2, window = hann(size), pace = pacer(signal);
+  const power = new Float64Array(bins), pictures = [];
+  const step = Math.max(1, (input.length - size) / Math.max(1, columns - 1));
+  // Several windows per column when the sound is long, so that short sounds between two columns are not missed.
+  const looks = clamp(Math.ceil(step / size), 1, 8);
+  for (let x = 0; x < columns; x++) {
+    const column = new Float64Array(bins);
+    for (let look = 0; look < looks; look++) {
+      const start = Math.floor(x * step + look * step / looks);
+      const real = new Float64Array(size), imaginary = new Float64Array(size);
+      for (let i = 0; i < size; i++) real[i] = (input[start + i] || 0) * window[i];
+      transform(real, imaginary);
+      for (let i = 0; i < bins; i++) {
+        const value = real[i] ** 2 + imaginary[i] ** 2;
+        power[i] += value;
+        column[i] = Math.max(column[i], value);
+      }
     }
+    // A full-scale sine reads 0 dB.
+    pictures.push(column.map(value => 10 * Math.log10(Math.max(1e-20, value)) - 20 * Math.log10(size / 4)));
+    await pace();
   }
-  ctx.putImageData(png, 0, 0);
-  let dominant = 1;
-  for (let i = 2; i < bins; i++) if (sums[i] > sums[dominant]) dominant = i;
-  const estimate = (dominant + .5 * (sums[dominant - 1] - (sums[dominant + 1] || 0)) /
-    (sums[dominant - 1] - 2 * sums[dominant] + (sums[dominant + 1] || 0) || -1)) * audio.rate / size;
-  return { result, estimate };
+  let top = 1;
+  for (let i = 2; i < bins - 1; i++) if (power[i] > power[top]) top = i;
+  const [a, b, c] = [power[top - 1], power[top], power[top + 1]].map(value => Math.log(value + 1e-30));
+  const shift = a - 2 * b + c ? .5 * (a - c) / (a - 2 * b + c) : 0;
+  return { pictures, strongest: (top + shift) * rate / size, silent: !(power[top] > 0) };
 }
+
+const niceStep = (span, count) => {
+  const raw = span / count, unit = 10 ** Math.floor(Math.log10(raw));
+  return [1, 2, 5, 10].map(value => value * unit).find(value => value >= raw);
+};
 
 visual['audio-spectrogram'] = {
-  fields: [audioFiles(), choice('bins', 'Frequency bins', ['256', '128', '512', '1024'])],
-  async run(values) {
+  fields: [audioFiles(), seconds('start', 'Start'), seconds('end', 'End (0 = end of file)'), number('top', 'Highest frequency shown (Hz, 0 = all)', 0, 0, 96000, 1),
+    choice('scale', 'Frequency scale', ['Linear', 'Logarithmic']), choice('detail', 'Detail', ['Balanced', 'Finer pitch', 'Finer time']), number('range', 'Quietest level shown (dB)', -90, -140, -30, 1)],
+  action: 'Draw spectrogram',
+  async run(values, { signal } = {}) {
     const [file] = filesOrThrow(values.files);
-    const audio = await unpackAudio(file);
-    const { result, estimate } = spectrogram(audio, values);
-    return [{ ...await imageResult(result, filename(file.name) + '-spectrum', 'PNG'),
-      text: 'Dominant frequency: ' + estimate.toFixed(1) + ' Hz · vertical axis 0–' + audio.rate / 2 + ' Hz' }];
+    const { numberInRange, toMono, trimSound } = await import('@/lib/audio/dsp');
+    const start = numberInRange(values.start || 0, 'Start', 0, 86400, 'seconds'), end = numberInRange(values.end || 0, 'End', 0, 86400, 'seconds');
+    const floor = numberInRange(values.range, 'Quietest level shown', -140, -30, 'dB');
+    const sound = trimSound(toMono(await unpackAudio(file, signal)), start, end);
+    const size = { 'Finer pitch': 8192, 'Finer time': 512 }[values.detail] || 2048;
+    const limit = sound.rate / 2, top = Math.min(limit, numberInRange(values.top || 0, 'Highest frequency shown', 0, 96000, 'Hz') || limit);
+    if (top < 100) throw new Error('Highest frequency shown: enter 100 Hz or more, or 0 for all.');
+    const width = 1000, height = 480, left = 74, bottom = 44, right = 16, above = 14;
+    const { pictures, strongest, silent } = await measureSpectrogram(sound, size, width, signal);
+    if (silent) throw new Error('This part of the file is silent, so there is nothing to draw.');
+    const picture = canvas(left + width + right, above + height + bottom), ctx = context(picture);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, picture.width, picture.height);
+    const image = ctx.createImageData(width, height), lowest = values.scale === 'Logarithmic' ? 20 : 0;
+    const hertz = share => lowest ? lowest * (top / lowest) ** share : top * share;
+    for (let y = 0; y < height; y++) {
+      const from = hertz(1 - (y + 1) / height) * size / sound.rate, to = hertz(1 - y / height) * size / sound.rate;
+      for (let x = 0; x < width; x++) {
+        const column = pictures[x];
+        let level = -Infinity;
+        // A row that covers several bins shows the loudest. A row between two bins blends them.
+        if (to - from > 1) for (let bin = Math.floor(from); bin < to && bin < column.length; bin++) level = Math.max(level, column[bin]);
+        else {
+          const at = Math.min(column.length - 1.001, (from + to) / 2), bin = Math.floor(at);
+          level = column[bin] + (column[bin + 1] - column[bin]) * (at - bin);
+        }
+        image.data.set([...spectrogramColor((level - floor) / -floor), 255], (y * width + x) * 4);
+      }
+    }
+    ctx.putImageData(image, left, above);
+    ctx.fillStyle = '#1b1b24';
+    ctx.font = '15px sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'right';
+    const marks = lowest ? [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000].filter(value => value <= top)
+      : Array.from({ length: 12 }, (_, index) => index * niceStep(top, 8)).filter(value => value <= top);
+    for (const value of marks) {
+      const share = lowest ? Math.log(value / lowest) / Math.log(top / lowest) : value / top, y = above + height * (1 - share);
+      ctx.fillRect(left - 5, Math.round(y), 5, 1);
+      ctx.fillText(value >= 1000 ? value / 1000 + ' kHz' : value + ' Hz', left - 9, clamp(y, above + 8, above + height - 8));
+    }
+    ctx.textAlign = 'center';
+    const time = sound.channels[0].length / sound.rate, step = niceStep(time, 8);
+    for (let value = Math.ceil(start / step) * step; value <= start + time + 1e-6; value += step) {
+      const x = left + width * (value - start) / time;
+      ctx.fillRect(Math.round(x), above + height, 1, 5);
+      ctx.fillText(Number(value.toFixed(3)) + ' s', clamp(x, left + 14, left + width - 14), above + height + 20);
+    }
+    return [{ ...await imageResult(picture, filename(file.name) + '-spectrogram', 'PNG'),
+      text: 'Strongest frequency: ' + strongest.toFixed(1) + ' Hz\nShown: ' + start.toFixed(2) + '–' + (start + time).toFixed(2) + ' s, ' + (lowest || 0) + '–' + top.toLocaleString('en-US') + ' Hz\n' +
+        'One window: ' + (size / sound.rate * 1000).toFixed(0) + ' ms, ' + (sound.rate / size).toFixed(1) + ' Hz between frequency steps\nSample rate ' + sound.rate.toLocaleString('en-US') + ' Hz' }];
   },
 };
 
-const durationField = seconds('duration', 'Duration', 2, 120);
 const volumeField = number('volume', 'Volume (%)', 50, 0, 100);
-const frequencyField = (name = 'frequency', label = 'Frequency (Hz)', value = 440) => number(name, label, value, 1, 20000, .1);
+const frequencyField = (name, label, value) => number(name, label, value, 1, 20000, .1);
 
 function wave(shape, phase) {
   const fraction = phase / (Math.PI * 2);
@@ -2021,59 +1805,26 @@ function synthesize(values, shape, sampler, channels = 1) {
   return { rate, channels: data };
 }
 
-const toneShape = choice('shape', 'Waveform', ['Sine', 'Square', 'Triangle', 'Sawtooth']);
-visual['tone-generator'] = {
-  fields: [frequencyField(), toneShape, durationField, volumeField],
-  run: values => audioResult('tone', synthesize(values, values.shape, (time, _, shape) =>
-    wave(shape, time * numeric(values.frequency, 440) * Math.PI * 2))),
-};
-
 visual['frequency-sweep'] = {
-  fields: [frequencyField('start', 'Start frequency (Hz)', 100), frequencyField('end', 'End frequency (Hz)', 4000),
-    choice('mode', 'Sweep', ['Logarithmic', 'Linear']), durationField, volumeField],
-  run: values => audioResult('sweep', synthesize(values, 'Sine', (time, _, shape, duration) => {
-    const start = numeric(values.start, 100);
-    const end = numeric(values.end, 4000);
-    const ratio = Math.log(end / start);
-    const cycles = values.mode === 'Linear' || Math.abs(ratio) < 1e-7 ? start * time + (end - start) * time * time / (2 * duration)
-      : start * duration * Math.expm1(ratio * time / duration) / ratio;
-    return wave(shape, cycles * Math.PI * 2);
-  })),
-};
-
-visual['binaural-beats'] = {
-  fields: [frequencyField('frequency', 'Left frequency (Hz)', 220), number('beat', 'Beat offset (Hz)', 8, 1, 60, .1), durationField, volumeField],
-  run: values => audioResult('binaural-beats', synthesize(values, 'Sine', (time, channel, shape) =>
-    wave(shape, time * (numeric(values.frequency, 220) + channel * numeric(values.beat, 8)) * Math.PI * 2), 2)),
-};
-
-visual['noise-generator'] = {
-  fields: [choice('shape', 'Noise color', ['White', 'Pink', 'Brown']), durationField, volumeField],
-  run(values) {
-    let last = 0;
-    const filters = [0, 0, 0, 0, 0, 0, 0];
-    const coefficients = [.99886, .99332, .969, .8665, .55, -.7616];
-    const gain = [.0555179, .0750759, .153852, .3104856, .5329522, -.016898];
-    return audioResult('noise', synthesize(values, values.shape, (_time, _channel, shape) => {
-      const white = Math.random() * 2 - 1;
-      if (shape === 'Brown') {
-        last = clamp((last + .025 * white) / 1.025, -1, 1);
-        return clamp(last * 4, -1, 1);
-      }
-      if (shape === 'Pink') {
-        for (let i = 0; i < coefficients.length; i++) filters[i] = filters[i] * coefficients[i] + white * gain[i];
-        const sum = filters.reduce((total, value) => total + value, 0) + white * .5362;
-        filters[6] = white * .115926;
-        return clamp(sum * .18, -1, 1);
-      }
-      return white;
-    }));
+  warning: 'Turn the volume down before you press play, above all with headphones. High tones can be loud and hard to notice, and loud low tones can strain small speakers.',
+  fields: [frequencyField('start', 'Start frequency (Hz)', 20), frequencyField('end', 'End frequency (Hz)', 20000),
+    choice('mode', 'Sweep', ['Logarithmic', 'Linear']), seconds('duration', 'Duration', 20, 120), number('volume', 'Volume (%)', 20, 0, 100)],
+  action: 'Make the sweep',
+  async run(values) {
+    const { checkSweep, sweepCycles, sweepTable } = await import('@/lib/audio/sweep');
+    const sweep = { start: Number(values.start), end: Number(values.end), duration: Number(values.duration), linear: values.mode === 'Linear' };
+    const problem = checkSweep(sweep);
+    if (problem) throw new Error(problem);
+    const [file] = audioResult('sweep-' + sweep.start + '-' + sweep.end + 'hz', synthesize({ ...values, volume: clamp(numeric(values.volume, 20), 0, 100) }, 'Sine',
+      (time, _, shape) => wave(shape, (sweepCycles(sweep, time) % 1) * Math.PI * 2)));
+    return [{ ...file, text: 'Frequency at each moment\n' + sweepTable(sweep) }];
   },
 };
 
 visual['dtmf-generator'] = {
   fields: [inputText('digits', 'Keypad digits', '123#'), seconds('length', 'Tone length', .15, 2),
     seconds('gap', 'Gap', .08, 2), volumeField],
+  action: 'Make the tones',
   run(values) {
     const keypad = ['123A', '456B', '789C', '*0#D'];
     const digits = (values.digits || '').toUpperCase().replace(/\s/g, '');
@@ -2092,69 +1843,23 @@ visual['dtmf-generator'] = {
       const [low, high] = periods[index];
       return .5 * (Math.sin(low * elapsed * 2 * Math.PI) + Math.sin(high * elapsed * 2 * Math.PI)) *
         Math.min(elapsed * 200, 1, (on - elapsed) * 200);
-    }));
-  },
-};
-
-visual['metronome'] = {
-  fields: [number('bpm', 'Tempo (BPM)', 120, 30, 260), number('meter', 'Beats per measure', 4, 1, 12), durationField, volumeField],
-  run(values) {
-    const beat = 60 / numeric(values.bpm, 120);
-    const meter = numeric(values.meter, 4);
-    return audioResult('metronome', synthesize(values, 'Sine', time => {
-      const index = Math.floor(time / beat);
-      const offset = time - beat * index;
-      const hz = index % meter === 0 ? 1400 : 880;
-      return offset > .06 ? 0 : Math.sin(hz * offset * 2 * Math.PI) * Math.exp(-offset * 75);
+    }), [...new Set(digits)].map(key => {
+      const [low, high] = periods[digits.indexOf(key)];
+      return key + ' = ' + low + ' Hz + ' + high + ' Hz';
     }));
   },
 };
 
 async function withVideo(file, process) {
-  const url = URL.createObjectURL(file);
-  const video = document.createElement('video');
-  video.preload = 'auto';
-  video.playsInline = true;
-  let firstFrameCallback, frameTimeout;
-  const firstFrame = video.requestVideoFrameCallback && new Promise(resolve => {
-    firstFrameCallback = video.requestVideoFrameCallback(resolve);
-  });
+  const { openVideo, seekVideo } = await import('@/lib/gif/video-source');
+  const source = await openVideo(file);
   try {
-    await new Promise((resolve, reject) => {
-      video.addEventListener('loadeddata', resolve, { once: true });
-      video.addEventListener('error', () => reject(new Error('The browser could not decode ' + file.name + '.')), { once: true });
-      video.src = url;
-    });
-    if (!video.videoWidth || !Number.isFinite(video.duration)) throw new Error('This file has no video frames or finite duration.');
-    if (firstFrame) {
-      // Some browsers decode the data before submitting the first frame for drawing.
-      await Promise.race([firstFrame, new Promise(resolve => { frameTimeout = setTimeout(resolve, 350); })]);
-      clearTimeout(frameTimeout);
-    }
-    return await process(video);
+    // Makes sure that the first picture is there to draw.
+    await seekVideo(source.video, 0);
+    return await process(source.video, seekVideo);
   } finally {
-    if (firstFrameCallback != null) video.cancelVideoFrameCallback(firstFrameCallback);
-    clearTimeout(frameTimeout);
-    video.pause();
-    video.removeAttribute('src');
-    video.load();
-    URL.revokeObjectURL(url);
+    source.close();
   }
-}
-
-function videoSeek(video, seconds) {
-  const next = clamp(seconds, 0, Math.max(0, video.duration - .001));
-  if (Math.abs(video.currentTime - next) < .001) return Promise.resolve();
-  return new Promise((resolve, reject) => {
-    const clear = () => {
-      clearTimeout(timer);
-      video.removeEventListener('seeked', done);
-    };
-    const done = () => { clear(); resolve(); };
-    const timer = setTimeout(() => { clear(); reject(new Error('The browser could not seek to this frame.')); }, 10000);
-    video.addEventListener('seeked', done, { once: true });
-    video.currentTime = next;
-  });
 }
 
 function videoCanvas(video, maxSide = 0) {
@@ -2164,236 +1869,109 @@ function videoCanvas(video, maxSide = 0) {
   return result;
 }
 
-function videoTool(fields, process) {
+function videoTool(fields, action, process) {
   return {
     fields: [videoFiles, ...fields],
-    run(values) {
+    action,
+    run(values, { signal } = {}) {
       const [file] = filesOrThrow(values.files);
-      return withVideo(file, video => process(video, values, file));
+      return withVideo(file, (video, seek) => process(video, values, file, time => seek(video, time, signal)));
     },
   };
 }
 
-visual['video-inspector'] = videoTool([], async (video, _values, file) => {
-  const text = [file.name, file.type || 'Unknown container', file.size.toLocaleString() + ' bytes',
-    video.duration.toFixed(3) + ' seconds', video.videoWidth + ' × ' + video.videoHeight + ' px'].join('\n');
-  return [{ ...await imageResult(videoCanvas(video, 1200), filename(file.name) + '-poster', 'PNG'), text }];
+const countFrom = (values, name, label, low, high) => {
+  const value = Number(values[name]);
+  if (!Number.isInteger(value) || value < low || value > high) throw new Error(label + ': enter a whole number from ' + low + ' to ' + high + '.');
+  return value;
+};
+
+/** Shape in small whole numbers, such as 16:9. Odd sizes give a decimal, such as 1.85:1. */
+function shapeOf(width, height) {
+  const known = [[16, 9], [9, 16], [4, 3], [3, 4], [1, 1], [4, 5], [21, 9], [3, 2], [2, 3]].find(([a, b]) => Math.abs(width / height - a / b) < .008);
+  return known ? known.join(':') : width > height ? (width / height).toFixed(2) + ':1' : '1:' + (height / width).toFixed(2);
+}
+
+visual['video-inspector'] = videoTool([], 'Show details', async (video, _values, file) => {
+  const { inspectMedia } = await import('@/lib/audio/containers');
+  const { container, picture, sound, tracksKnown } = await inspectMedia(file).catch(() => ({}));
+  const { videoWidth: width, videoHeight: height, duration } = video;
+  const text = [
+    'File: ' + file.name + ', ' + file.size.toLocaleString('en-US') + ' bytes',
+    'Container: ' + (container || 'not recognised'),
+    'Length: ' + duration.toFixed(2) + ' s',
+    'Picture: ' + width + ' × ' + height + ' px (' + shapeOf(width, height) + ')',
+    ...picture ? ['Video codec: ' + picture.codec, 'Frame rate: ' + (picture.fps ? Number(picture.fps.toFixed(3)) + ' per second' : 'not listed in the file')] : ['Video codec: not listed in a way this page can read'],
+    ...picture?.turn ? ['Turned by the player: ' + picture.turn + '° (stored as ' + picture.width + ' × ' + picture.height + ' px)'] : [],
+    'Sound: ' + (sound ? [sound.codec, sound.rate && sound.rate.toLocaleString('en-US') + ' Hz', sound.channels === 1 ? 'mono' : sound.channels === 2 ? 'stereo' : sound.channels && sound.channels + ' channels'].filter(Boolean).join(', ')
+      : tracksKnown ? 'none' : 'not listed in a way this page can read'),
+    'Bit rate, picture and sound together: ' + Math.round(file.size * 8 / duration / 1000).toLocaleString('en-US') + ' kbps',
+  ].join('\n');
+  return [{ ...await imageResult(videoCanvas(video, 1200), filename(file.name) + '-first-frame', 'PNG'), text }];
 });
 
 visual['video-frames'] = videoTool([
-  seconds('start', 'Start'), seconds('interval', 'Interval (0 = one frame)'), number('count', 'Maximum files', 10, 1, 100),
+  seconds('start', 'Start'), number('interval', 'One picture every (seconds, 0 = only one)', 1, 0, 86400, .1), number('count', 'Most pictures', 10, 1, 100),
   choice('format', 'Output format', ['PNG', 'JPEG', 'WebP']),
-], async (video, values, file) => {
+], 'Save frames', async (video, values, file, seek) => {
   const result = [];
-  const start = numeric(values.start);
-  const interval = numeric(values.interval);
-  if (start >= video.duration) throw new Error('Choose a time within the video.');
-  for (let i = 0; i < numeric(values.count, 10); i++) {
+  const start = numeric(values.start), interval = numeric(values.interval), count = countFrom(values, 'count', 'Most pictures', 1, 100);
+  if (start < 0 || interval < 0) throw new Error('Enter times of 0 seconds or more.');
+  if (start >= video.duration) throw new Error('The video is ' + video.duration.toFixed(2) + ' seconds long, so the start has to be earlier.');
+  for (let i = 0; i < count; i++) {
     const time = start + i * interval;
     if (time >= video.duration) break;
-    await videoSeek(video, time);
-    result.push(await imageResult(videoCanvas(video), filename(file.name) + '-' + time.toFixed(3) + 's', values.format || 'PNG'));
+    await seek(time);
+    result.push(await imageResult(videoCanvas(video), filename(file.name) + '-' + time.toFixed(2) + 's', values.format || 'PNG', { quality: 92 }));
     if (!interval) break;
   }
   return result;
 });
 
 visual['video-thumbnails'] = videoTool([
-  number('count', 'Frames', 12, 1, 80), ...sheetFields.slice(1), flag('labels', 'Show timestamps', true), color('background', 'Background', '#ffffff'),
-], async (video, values, file) => {
-  const count = numeric(values.count, 12);
+  number('count', 'Pictures', 12, 1, 80), ...sheetFields.slice(1), flag('labels', 'Show times', true), color('background', 'Background', '#ffffff'),
+], 'Make the sheet', async (video, values, file, seek) => {
+  const count = countFrom(values, 'count', 'Pictures', 1, 80);
   const items = [];
   for (let i = 0; i < count; i++) {
     const time = video.duration * (i + .5) / count;
-    await videoSeek(video, time);
-    items.push({ image: videoCanvas(video, numeric(values.side, 160)), label: time.toFixed(2) + ' s' });
+    await seek(time);
+    const minutes = Math.floor(time / 60), rest = time - minutes * 60;
+    items.push({ image: videoCanvas(video, numeric(values.side, 160)), label: video.duration < 60 ? time.toFixed(2) + ' s' : minutes + ':' + String(Math.floor(rest)).padStart(2, '0') });
   }
   const { sheet } = drawSheet(items, values);
   return [await imageResult(sheet, filename(file.name) + '-thumbnails', 'PNG')];
 });
 
-visual['video-to-gif'] = videoTool([...timeFields, number('fps', 'Frames per second', 8, 1, 25), number('side', 'Maximum frame size (px)', 480, 12, 1024)],
-  async (video, values, file) => {
-    const start = numeric(values.start);
-    const end = Math.min(video.duration, numeric(values.end) || video.duration);
-    const fps = numeric(values.fps, 8);
-    if (end <= start || (end - start) * fps > 240) throw new Error('Choose a valid time range containing 240 frames or fewer.');
-    async function* frames() {
-      for (let time = start; time < end; time += 1 / fps) {
-        await videoSeek(video, time);
-        yield { element: videoCanvas(video, numeric(values.side, 480)), delay: 1000 / fps };
-      }
-    }
-    return [{ name: filename(file.name) + '.gif', blob: await encodeGif(frames()), preview: true }];
-  });
-
-const videoFormat = choice('container', 'Container', ['Auto', 'WebM', 'MP4']);
-const videoBitrate = number('bitrate', 'Video bit rate (kbps)', 1800, 40, 25000);
-const videoFps = number('fps', 'Frame rate', 25, 1, 60);
+// Only what this browser can write. Outside a browser, such as in a test, both are listed.
+const videoFormats = writableFormats();
+const videoFormat = choice('container', 'Container', ['Auto', ...videoFormats.length ? videoFormats.map(item => item.container) : ['WebM', 'MP4']]);
+const recordingWarning = 'This runs at playing speed: a video of one minute takes about a minute. If you switch to another tab, the work waits until you come back. ' + formatsNote(videoFormats);
+const videoBitrate = number('bitrate', 'Video bit rate (kbps, 0 = like the original)', 0, 0, 25000);
+const videoFps = number('fps', 'Frame rate', 30, 1, 60);
 const videoSizeFields = [number('width', 'Maximum width (px)', 720, 16, 4096), number('height', 'Maximum height (px)', 720, 16, 4096)];
 
-function mediaRecorder(stream, settings) {
-  if (!globalThis.MediaRecorder) throw new Error('This browser does not support media recording.');
-  const sound = stream.getAudioTracks().length > 0;
-  const picture = stream.getVideoTracks().length > 0;
-  const candidates = picture ? {
-    WebM: ['video/webm;codecs=vp9' + (sound ? ',opus' : ''), 'video/webm;codecs=vp8' + (sound ? ',opus' : ''), 'video/webm'],
-    MP4: ['video/mp4', 'video/mp4;codecs=avc1.42001E' + (sound ? ',mp4a.40.2' : '')],
-  } : {
-    WebM: ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'],
-    MP4: ['audio/mp4', 'audio/mp4;codecs=mp4a.40.2'],
-  };
-  const supported = (settings.container === 'Auto' || !settings.container ? [...candidates.WebM, ...candidates.MP4] : candidates[settings.container])
-    .filter(type => MediaRecorder.isTypeSupported(type));
-  for (const mimeType of supported) {
-    try {
-      return new MediaRecorder(stream, picture ? { mimeType, videoBitsPerSecond: numeric(settings.bitrate, 1800) * 1000 } : { mimeType });
-    } catch { /* Try the next available browser codec. */ }
-  }
-  throw new Error('This browser cannot record the selected format. Try Auto or WebM.');
-}
+/** Turns the share of the video that is done into the workspace's progress bar. */
+const showShare = onProgress => share => onProgress?.(Math.round(share * 100), 'Recording the new video at playing speed');
 
-function streamRecording(recorder) {
-  const chunks = [];
-  return new Promise((resolve, reject) => {
-    recorder.addEventListener('dataavailable', event => { if (event.data.size) chunks.push(event.data); });
-    recorder.addEventListener('error', event => reject(event.error || new Error('Recording failed.')), { once: true });
-    const started = performance.now();
-    recorder.addEventListener('stop', async () => {
-      const type = (chunks[0]?.type || recorder.mimeType).split(';')[0];
-      if (!chunks.length) return reject(new Error('The browser returned an empty recording.'));
-      const blob = new Blob(chunks, { type });
-      if (type.endsWith('/webm')) {
-        try {
-          const milliseconds = performance.now() - started;
-          const { fillWebmDuration } = await import('./webm-duration.js');
-          resolve(await fillWebmDuration(blob, milliseconds));
-        } catch { resolve(blob); }
-      } else resolve(blob);
-    }, { once: true });
-    recorder.start(250);
-  });
-}
-
-function recordingFile(name, blob, text) {
-  const extension = { 'audio/ogg': 'ogg', 'audio/mp4': 'm4a', 'video/mp4': 'mp4' }[blob.type] || 'webm';
-  return [{ name: name + '.' + extension, blob, preview: true, text }];
-}
-
-async function editVideo(video, values, file, operation, { overlay, soundtrack, signal } = {}) {
-  signal?.throwIfAborted();
-  const start = numeric(values.start);
-  const end = Math.min(video.duration, numeric(values.end) || video.duration);
-  if (end <= start) throw new Error('The end time should be later than the start time.');
-  const output = canvas(video.videoWidth, video.videoHeight);
-  let region = { x: 0, y: 0, width: video.videoWidth, height: video.videoHeight };
-  if (operation === 'cropped') {
-    const [numerator, denominator] = (values.ratio || '1:1').split(':').map(Number);
-    const aspect = numerator / denominator;
-    const width = Math.min(region.width, region.height * aspect);
-    const height = width / aspect;
-    region = { x: (region.width - width) / 2, y: (region.height - height) / 2, width, height };
-  }
-  const angle = numeric(values.angle) * Math.PI / 180;
-  const cos = Math.abs(Math.cos(angle));
-  const sin = Math.abs(Math.sin(angle));
-  const rotatedWidth = region.width * cos + region.height * sin;
-  const rotatedHeight = region.width * sin + region.height * cos;
-  const maxWidth = numeric(values.width, rotatedWidth);
-  const maxHeight = numeric(values.height, rotatedHeight);
-  const scale = Math.min(1, maxWidth / rotatedWidth, maxHeight / rotatedHeight);
-  output.width = Math.max(2, Math.floor(rotatedWidth * scale / 2) * 2);
-  output.height = Math.max(2, Math.floor(rotatedHeight * scale / 2) * 2);
-  const ctx = output.getContext('2d');
-  ctx.translate(output.width / 2, output.height / 2);
-  ctx.rotate(angle);
-  ctx.scale(values.horizontal ? -1 : 1, values.vertical ? -1 : 1);
-  const frameWidth = region.width * scale;
-  const frameHeight = region.height * scale;
-  const draw = () => {
-    ctx.drawImage(video, region.x, region.y, region.width, region.height,
-      -frameWidth / 2, -frameHeight / 2, frameWidth, frameHeight);
-    if (overlay) {
-      ctx.save();
-      ctx.resetTransform();
-      overlay(ctx, output.width, output.height, video.currentTime);
-      ctx.restore();
-    }
-  };
-  const fps = numeric(values.fps, 25);
-  if (!output.captureStream) throw new Error('This browser does not support canvas video capture.');
-  await videoSeek(video, start);
-  draw();
-  const stream = output.captureStream(fps);
-  let audio;
-  let recorder;
-  let interval;
-  let recording;
-  let timeout;
-  let ended;
-  let replacement;
-  let closed = false;
+/** Records the picture and sound of a file again. `adjust` gets the open video and returns what to change. */
+async function recordVideo(values, operation, { signal, onProgress } = {}, adjust = () => ({})) {
+  const [file] = filesOrThrow(values.files);
+  const [{ openVideo }, { matchingKbps, reencodeVideo }] = await Promise.all([import('@/lib/gif/video-source'), import('@/lib/video/reencode')]);
+  const source = await openVideo(file);
   try {
-    video.playbackRate = numeric(values.speed, 1);
-    video.preservesPitch = true;
-    if (soundtrack || operation !== 'muted' && values.keepAudio !== false) {
-      audio = audioContext();
-      const destination = audio.createMediaStreamDestination();
-      if (soundtrack) {
-        const { channels, rate } = soundtrack;
-        if (![1, 2, 4, 6].includes(channels.length)) throw new Error('Use a mono, stereo, quadraphonic or 5.1 soundtrack.');
-        destination.channelInterpretation = 'speakers';
-        const frames = channels[0].length;
-        const pad = values.loopAudio ? 0 : Math.max(0, Math.min(Math.round(rate * .12), Math.ceil((end - start) * rate) - frames));
-        const buffer = audio.createBuffer(channels.length, frames + pad, rate);
-        channels.forEach((channel, index) => buffer.copyToChannel(channel, index));
-        replacement = audio.createBufferSource();
-        replacement.buffer = buffer;
-        replacement.loop = values.loopAudio;
-        replacement.connect(destination);
-        video.muted = true;
-      } else {
-        audio.createMediaElementSource(video).connect(destination);
-      }
-      destination.stream.getAudioTracks().forEach(track => stream.addTrack(track));
-      await audio.resume();
-    } else video.muted = true;
-    recorder = mediaRecorder(stream, values);
-    recording = streamRecording(recorder);
-    const stop = () => {
-      if (closed) return;
-      closed = true;
-      video.pause();
-      if (recorder.state === 'recording') recorder.stop();
-    };
-    ended = stop;
-    video.addEventListener('ended', ended, { once: true });
-    signal?.addEventListener('abort', stop, { once: true });
-    interval = setInterval(() => {
-      draw();
-      if (video.currentTime >= end) stop();
-    }, 1000 / fps);
-    timeout = setTimeout(stop, (end - start) / video.playbackRate * 1000 + 500);
-    signal?.throwIfAborted();
-    await video.play();
-    if (!closed) replacement?.start();
-    const blob = await recording;
-    signal?.throwIfAborted();
-    return recordingFile(filename(file.name) + '-' + operation, blob, output.width + ' × ' + output.height + ' px · ' +
-      ((end - start) / video.playbackRate).toFixed(2) + ' s · ' + blob.size.toLocaleString() + ' bytes');
+    const shape = { maxWidth: numeric(values.width, 4096), maxHeight: numeric(values.height, 4096), ...await adjust(source.video) };
+    const { blob, width, height, seconds: length } = await reencodeVideo(source.video, {
+      ...shape, start: numeric(values.start), end: numeric(values.end), signal, onProgress: showShare(onProgress),
+      fps: clamp(numeric(values.fps, 30), 1, 60),
+      kbps: numeric(values.bitrate) || matchingKbps(source.video, file.size, source.duration, shape),
+      container: values.container, sound: operation !== 'muted' && values.keepAudio !== false,
+    });
+    return [{ name: filename(file.name) + '-' + operation + '.' + videoExtension(blob.type), blob, text: width + ' × ' + height + ' px · ' + length.toFixed(2) + ' s · ' +
+      file.size.toLocaleString('en-US') + ' bytes before, ' + blob.size.toLocaleString('en-US') + ' bytes after' +
+      (operation === 'compressed' && blob.size >= file.size ? '\nThis copy is not smaller, because the original was already compressed that much. Keep the original, or choose a lower bit rate or a smaller picture.' : '') }];
   } finally {
-    clearInterval(interval);
-    clearTimeout(timeout);
-    if (ended) {
-      video.removeEventListener('ended', ended);
-      signal?.removeEventListener('abort', ended);
-    }
-    if (recorder?.state === 'recording') {
-      recorder.stop();
-      await recording.catch(() => {});
-    }
-    stream.getTracks().forEach(track => track.stop());
-    if (audio) await audio.close();
+    source.close();
   }
 }
 
@@ -2401,233 +1979,160 @@ const optionalSubtitles = field('subtitles', 'SRT or WebVTT subtitles', 'file', 
 visual['video-burn-subtitles'] = {
   fields: [videoFiles, optionalSubtitles, field('subtitleText', 'Or paste SRT or WebVTT', 'textarea', ''),
     number('captionSize', 'Caption size (% of frame height)', 6, 2, 20, 1), videoFormat, videoBitrate, videoFps, flag('keepAudio', 'Include original audio', true)],
-  async run(values, { signal } = {}) {
+  action: 'Burn in subtitles',
+  warning: recordingWarning,
+  async run(values, context) {
     const { readPlainSubtitleCues } = await import('./subtitles.js');
     const text = values.subtitles?.[0] ? await values.subtitles[0].text() : values.subtitleText;
     const cues = (await readPlainSubtitleCues(text)).sort((a, b) => a.start - b.start);
     const size = numeric(values.captionSize, 6);
     if (size < 2 || size > 20) throw new Error('Use a caption size from 2% to 20%.');
-    const file = filesOrThrow(values.files)[0];
-    return withVideo(file, video => {
-      if (!cues.some(cue => cue.start < video.duration * 1000)) throw new Error('No subtitle cues overlap the video.');
-      let next = 0, active = [];
-      function overlay(ctx, width, height, time) {
-        const ms = time * 1000;
-        active = active.filter(cue => cue.end > ms);
-        while (next < cues.length && cues[next].start <= ms) {
-          if (cues[next].end > ms) active.push(cues[next]);
-          next++;
-        }
-        const font = Math.max(10, Math.round(height * size / 100));
-        ctx.font = '600 ' + font + 'px sans-serif';
-        const lines = active.flatMap(cue => cue.lines.flatMap(line => {
-          const output = [];
-          let current = '';
-          for (const word of line.split(/\s+/).filter(Boolean)) {
-            const joined = current ? current + ' ' + word : word;
-            if (current && ctx.measureText(joined).width > width * .86) {
-              output.push(current);
-              current = word;
-            } else current = joined;
-          }
-          if (current) output.push(current);
-          return output;
-        }));
-        const step = font * 1.25;
-        const bottom = height - Math.max(height * .055, font / 2);
-        lines.slice(-Math.max(1, Math.floor(bottom / step))).reverse().forEach((line, index) => {
-          const y = bottom - index * step;
-          ctx.fillStyle = '#000000bd';
-          const span = Math.min(width * .92, ctx.measureText(line).width + font);
-          ctx.fillRect((width - span) / 2, y - step, span, step);
-          ctx.fillStyle = '#ffffff';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(line, width / 2, y - step / 2, width * .86);
-        });
-      }
-      return editVideo(video, values, file, 'subtitled', { overlay, signal });
+    return recordVideo(values, 'subtitled', context, video => {
+      if (!cues.some(cue => cue.start < video.duration * 1000)) throw new Error('No subtitle falls inside this video, which is ' + video.duration.toFixed(1) + ' seconds long. Check that the subtitles belong to it.');
+      return { overlay: subtitlePainter(cues, size) };
     });
   },
 };
 
+/** Draws the lines that belong to a moment at the bottom of the picture. The recorder asks for moments in order. */
+function subtitlePainter(cues, size) {
+  let next = 0, active = [];
+  return (ctx, width, height, time) => {
+    const ms = time * 1000;
+    active = active.filter(cue => cue.end > ms);
+    while (next < cues.length && cues[next].start <= ms) {
+      if (cues[next].end > ms) active.push(cues[next]);
+      next++;
+    }
+    const font = Math.max(10, Math.round(height * size / 100));
+    ctx.font = '600 ' + font + 'px sans-serif';
+    const lines = active.flatMap(cue => cue.lines.flatMap(line => {
+      const output = [];
+      let current = '';
+      for (const word of line.split(/\s+/).filter(Boolean)) {
+        const joined = current ? current + ' ' + word : word;
+        if (current && ctx.measureText(joined).width > width * .86) {
+          output.push(current);
+          current = word;
+        } else current = joined;
+      }
+      if (current) output.push(current);
+      return output;
+    }));
+    const step = font * 1.25;
+    const bottom = height - Math.max(height * .055, font / 2);
+    lines.slice(-Math.max(1, Math.floor(bottom / step))).reverse().forEach((line, index) => {
+      const y = bottom - index * step;
+      ctx.fillStyle = '#000000bd';
+      const span = Math.min(width * .92, ctx.measureText(line).width + font);
+      ctx.fillRect((width - span) / 2, y - step, span, step);
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(line, width / 2, y - step / 2, width * .86);
+    });
+  };
+}
+
 visual['video-replace-audio'] = {
-  fields: [videoFiles, field('soundtrack', 'Replacement audio', 'file', [], { accept: 'audio/*,.wav,.mp3,.ogg,.flac,.m4a' }),
-    flag('loopAudio', 'Loop replacement audio when shorter'), videoFormat, videoBitrate, videoFps],
-  async run(values, { signal } = {}) {
-    const file = filesOrThrow(values.files)[0];
-    const track = filesOrThrow(values.soundtrack)[0];
-    const soundtrack = await unpackAudio(track);
-    return withVideo(file, video => editVideo(video, values, file, 'new-audio', { soundtrack, signal }));
+  fields: [videoFiles, field('soundtrack', 'New audio', 'file', [], { accept: 'audio/*,video/*,.wav,.mp3,.ogg,.opus,.flac,.m4a' }),
+    flag('loopAudio', 'Repeat the audio until the video ends'), number('level', 'Volume of the new audio (%)', 100, 0, 200), videoFormat, videoBitrate, videoFps],
+  action: 'Replace audio',
+  warning: recordingWarning,
+  async run(values, context = {}) {
+    filesOrThrow(values.files);
+    if (!values.soundtrack?.length) throw new Error('Choose the audio file that should replace the sound.');
+    const [{ openSound }, { toStereo, numberInRange }, { RECORDING_RATE }] = await Promise.all([import('@/lib/audio/decode'), import('@/lib/audio/dsp'), import('@/lib/video/reencode')]);
+    const level = numberInRange(values.level, 'Volume of the new audio', 0, 200, '%') / 100;
+    const { rate, channels } = toStereo(await openSound(values.soundtrack[0], { rate: RECORDING_RATE, signal: context.signal }));
+    const soundtrack = { rate, channels: level === 1 ? channels : channels.map(channel => channel.map(value => value * level)), loop: Boolean(values.loopAudio) };
+    const length = channels[0].length / rate;
+    let picture = 0;
+    const [result] = await recordVideo(values, 'new-audio', context, video => { picture = video.duration; return { soundtrack }; });
+    const note = length >= picture - .05 ? length > picture + .05 ? 'The audio has ' + length.toFixed(2) + ' s, so its end is not used.' : ''
+      : soundtrack.loop ? 'The audio has ' + length.toFixed(2) + ' s and was repeated.' : 'The audio ends after ' + length.toFixed(2) + ' s. The rest is silent.';
+    return [{ ...result, text: [result.text, note].filter(Boolean).join('\n') }];
   },
 };
-
-function playClip(video, draw, fps, signal) {
-  return new Promise((resolve, reject) => {
-    const cleanup = () => {
-      clearInterval(interval);
-      clearTimeout(timeout);
-      video.removeEventListener('ended', finish);
-      video.removeEventListener('error', failed);
-      signal?.removeEventListener('abort', cancel);
-    };
-    const finish = () => { cleanup(); resolve(); };
-    const failed = () => { cleanup(); reject(new Error('A video stopped before it could finish.')); };
-    const cancel = () => { cleanup(); reject(signal.reason); };
-    const timeout = setTimeout(failed, video.duration * 1000 + 3000);
-    const interval = setInterval(draw, 1000 / fps);
-    video.addEventListener('ended', finish, { once: true });
-    video.addEventListener('error', failed, { once: true });
-    signal?.addEventListener('abort', cancel, { once: true });
-    draw();
-    video.play().catch(error => { cleanup(); reject(error); });
-  });
-}
 
 visual['video-joiner'] = {
-  fields: [pick('video/*,.m4v,.mkv,.webm', true, 'Video clips'), videoFormat, videoBitrate, videoFps,
-    ...videoSizeFields.map(item => ({ ...item, default: item.name === 'width' ? 1280 : 720 })),
+  fields: [pick('video/*,.m4v,.mkv,.webm', true, 'Video clips, in the order they should play'), videoFormat, { ...videoBitrate, label: 'Video bit rate (kbps, 0 = like the clips)' }, videoFps,
+    ...videoSizeFields.map(item => ({ ...item, default: item.name === 'width' ? 1920 : 1080 })),
     flag('keepAudio', 'Include clip audio', true)],
-  async run(values, { signal } = {}) {
+  action: 'Join videos',
+  warning: recordingWarning,
+  async run(values, { signal, onProgress } = {}) {
     const files = filesOrThrow(values.files);
     if (files.length < 2) throw new Error('Choose at least two video clips.');
-    if (files.length > 10) throw new Error('Join up to 10 clips at once.');
-    const clips = [];
-    async function record(index) {
-      signal?.throwIfAborted();
-      if (index < files.length) return withVideo(files[index], video => { clips.push(video); return record(index + 1); });
-      const duration = clips.reduce((total, video) => total + video.duration, 0);
-      const fps = Number(values.fps), maximumWidth = Number(values.width), maximumHeight = Number(values.height);
-      if (![fps, maximumWidth, maximumHeight].every(Number.isInteger) || fps < 1 || fps > 60 ||
-        maximumWidth < 16 || maximumWidth > 4096 || maximumHeight < 16 || maximumHeight > 4096) {
-        throw new Error('Choose a frame rate from 1 to 60 and dimensions from 16 to 4096 pixels.');
-      }
-      const first = clips[0];
-      const scale = Math.min(1, maximumWidth / first.videoWidth, maximumHeight / first.videoHeight);
-      const surface = canvas(Math.max(2, Math.floor(first.videoWidth * scale / 2) * 2), Math.max(2, Math.floor(first.videoHeight * scale / 2) * 2));
-      if (!surface.captureStream) throw new Error('This browser does not support canvas video capture.');
-      const ctx = surface.getContext('2d', { alpha: false });
-      const draw = video => {
-        const ratio = Math.min(surface.width / video.videoWidth, surface.height / video.videoHeight);
-        const width = video.videoWidth * ratio, height = video.videoHeight * ratio;
-        ctx.fillStyle = '#000000';
-        ctx.fillRect(0, 0, surface.width, surface.height);
-        ctx.drawImage(video, (surface.width - width) / 2, (surface.height - height) / 2, width, height);
-      };
-      draw(first);
-      const stream = surface.captureStream(fps);
-      let audio, recorder, recording;
-      try {
-        if (values.keepAudio) {
-          audio = audioContext();
-          const destination = audio.createMediaStreamDestination();
-          for (const video of clips) audio.createMediaElementSource(video).connect(destination);
-          for (const track of destination.stream.getAudioTracks()) stream.addTrack(track);
-          await audio.resume();
-        } else clips.forEach(video => { video.muted = true; });
+    if (files.length > 20) throw new Error('Join up to 20 clips at once.');
+    const fps = countFrom(values, 'fps', 'Frame rate', 1, 60), maxWidth = countFrom(values, 'width', 'Maximum width', 16, 4096), maxHeight = countFrom(values, 'height', 'Maximum height', 16, 4096);
+    const [{ openVideo }, { originalKbps, joinVideos }] = await Promise.all([import('@/lib/gif/video-source'), import('@/lib/video/reencode')]);
+    const sources = [];
+    try {
+      for (const file of files) {
         signal?.throwIfAborted();
-        recorder = mediaRecorder(stream, values);
-        recording = streamRecording(recorder);
-        for (const video of clips) {
-          signal?.throwIfAborted();
-          await playClip(video, () => draw(video), fps, signal);
-        }
-        recorder.stop();
-        const blob = await recording;
-        signal?.throwIfAborted();
-        return recordingFile('joined-video', blob, clips.length + ' clips · ' + surface.width + ' × ' + surface.height + ' px · ' + duration.toFixed(2) + ' s');
-      } finally {
-        for (const video of clips) video.pause();
-        if (recorder?.state === 'recording') {
-          recorder.stop();
-          await recording.catch(() => {});
-        }
-        stream.getTracks().forEach(track => track.stop());
-        await audio?.close();
+        sources.push(await openVideo(file).catch(error => { throw new Error(file.name + ': ' + error.message); }));
       }
+      const kbps = numeric(values.bitrate) || Math.max(...files.map((file, index) => originalKbps(file.size, sources[index].duration)));
+      const { blob, width, height, seconds: length } = await joinVideos(sources.map(source => source.video), {
+        fps, kbps, maxWidth, maxHeight, container: values.container, sound: Boolean(values.keepAudio), signal, onProgress: showShare(onProgress) });
+      let at = 0;
+      const list = files.map((file, index) => {
+        const line = at.toFixed(2) + ' s  ' + file.name;
+        at += sources[index].duration;
+        return line;
+      });
+      return [{ name: 'joined-video.' + videoExtension(blob.type), blob, text: files.length + ' clips · ' + width + ' × ' + height + ' px · ' + length.toFixed(2) + ' s · ' + blob.size.toLocaleString('en-US') + ' bytes\nClips start at\n' + list.join('\n') }];
+    } finally {
+      for (const source of sources) source.close();
     }
-    return record(0);
   },
 };
 
-for (const [slug, operation, fields] of [
+const share = (values, name, label) => {
+  const value = Number(values[name]);
+  if (values[name] === '' || !(value >= 0 && value <= 100)) throw new Error(label + ': enter a number from 0 to 100.');
+  return value / 100;
+};
+const cropShapes = ['1:1', '9:16', '4:5', '16:9', '4:3', '3:4', '21:9'];
+const keepSound = flag('keepAudio', 'Include audio', true);
+
+for (const [slug, operation, fields, adjust, action] of [
   ['video-trim', 'trimmed', timeFields],
-  ['video-crop', 'cropped', [choice('ratio', 'Aspect ratio', ['1:1', '9:16', '4:5', '16:9'])]],
-  ['video-rotate', 'rotated', rotateFields],
-  ['video-resize', 'resized', videoSizeFields],
-  ['video-compress', 'compressed', [...videoSizeFields]],
-  ['video-speed', 'speed', [speed]],
-  ['video-converter', 'converted', []],
+  ['video-crop', 'cropped', [choice('ratio', 'Shape', cropShapes), number('across', 'Left to right (0 = left edge, 50 = middle, 100 = right edge)', 50, 0, 100), number('down', 'Top to bottom (0 = top edge, 50 = middle, 100 = bottom edge)', 50, 0, 100)],
+    async (values, video) => {
+      const { cropBox } = await import('@/lib/video/reencode');
+      const [across, down] = [share(values, 'across', 'Left to right'), share(values, 'down', 'Top to bottom')];
+      const [wide, high] = values.ratio.split(':').map(Number);
+      return { crop: cropBox(video.videoWidth, video.videoHeight, wide / high, across, down) };
+    }, 'Crop video'],
+  ['video-rotate', 'rotated', [number('angle', 'Turn clockwise (degrees, 90 = quarter turn)', 90, -360, 360), flag('horizontal', 'Mirror left and right'), flag('vertical', 'Flip upside down')],
+    async values => {
+      const { numberInRange } = await import('@/lib/audio/dsp');
+      const angle = numberInRange(values.angle, 'Turn clockwise', -360, 360, 'degrees');
+      if (angle % 360 === 0 && !values.horizontal && !values.vertical) throw new Error('Nothing would change. Enter an angle, or switch on mirror or flip.');
+      return { angle, flipX: values.horizontal, flipY: values.vertical };
+    }, 'Rotate video'],
+  ['video-resize', 'resized', videoSizeFields.map(item => ({ ...item, default: item.name === 'width' ? 1280 : 720 })), undefined, 'Resize video'],
+  ['video-compress', 'compressed', videoSizeFields],
+  ['video-speed', 'speed', [speed], async values => {
+    const { numberInRange } = await import('@/lib/audio/dsp');
+    return { speed: numberInRange(values.speed, 'Speed multiplier', .25, 4) };
+  }, 'Change speed'],
   ['mute-video', 'muted', []],
 ]) {
-  const bitrate = operation === 'compressed' ? { ...videoBitrate, default: 420 } : videoBitrate;
-  visual[slug] = videoTool([...fields, videoFormat, bitrate, videoFps, ...(operation === 'muted' ? [] : [flag('keepAudio', 'Include audio', true)])],
-    (video, values, file) => editVideo(video, values, file, operation));
+  const bitrate = operation === 'compressed' ? { ...videoBitrate, label: 'Video bit rate (kbps)', default: 420, min: 40 } : videoBitrate;
+  visual[slug] = {
+    fields: [videoFiles, ...fields, videoFormat, bitrate, videoFps, ...(operation === 'muted' ? [] : [keepSound])],
+    action, warning: recordingWarning,
+    run: (values, context) => recordVideo(values, operation, context, adjust && (video => adjust(values, video))),
+  };
 }
+visual['video-speed'].warning = 'This runs at the new speed: a video of one minute at 2x takes half a minute, at 0.5x two minutes. If you switch to another tab, the work waits until you come back. ' + formatsNote(videoFormats);
 
-const captureDuration = seconds('duration', 'Recording length', 5, 120);
+for (const slug of ['screen-recorder', 'webcam-recorder']) visual[slug] = { Component: lazy(() => import('@/components/tools/video/CaptureRecorderTool')) };
 
-async function recordCapture(mode, values, signal) {
-  signal?.throwIfAborted();
-  if (!navigator.mediaDevices) throw new Error('Camera and screen capture require HTTPS or localhost.');
-  const display = mode === 'screen';
-  const audio = mode === 'voice';
-  const select = display ? navigator.mediaDevices.getDisplayMedia : navigator.mediaDevices.getUserMedia;
-  if (!select) throw new Error('This browser does not provide this recording source.');
-  const stream = await select.call(navigator.mediaDevices, {
-    video: !audio,
-    audio: audio || values.audio,
-  });
-  let mic;
-  let audioCtx;
-  let originalTracks = [];
-  let recorder;
-  let timer;
-  const stop = () => { if (recorder?.state === 'recording') recorder.stop(); };
-  try {
-    signal?.throwIfAborted();
-    if (display && values.mic) {
-      mic = await navigator.mediaDevices.getUserMedia({ audio: true });
-      signal?.throwIfAborted();
-      originalTracks = [...stream.getAudioTracks(), ...mic.getAudioTracks()];
-      audioCtx = audioContext();
-      const destination = audioCtx.createMediaStreamDestination();
-      for (const track of originalTracks) audioCtx.createMediaStreamSource(new MediaStream([track])).connect(destination);
-      await audioCtx.resume();
-      stream.getAudioTracks().forEach(track => stream.removeTrack(track));
-      destination.stream.getAudioTracks().forEach(track => stream.addTrack(track));
-    }
-    signal?.throwIfAborted();
-    recorder = mediaRecorder(stream, values);
-    const finished = streamRecording(recorder);
-    signal?.addEventListener('abort', stop, { once: true });
-    timer = setTimeout(stop, clamp(numeric(values.duration, 5), .1, 120) * 1000);
-    stream.getTracks().forEach(track => track.addEventListener('ended', stop, { once: true }));
-    const blob = await finished;
-    signal?.throwIfAborted();
-    if (audio && values.wav) {
-      const file = new File([blob], 'voice-recording', { type: blob.type });
-      return audioResult('voice-recording', await unpackAudio(file));
-    }
-    return recordingFile(mode + '-recording', blob);
-  } finally {
-    clearTimeout(timer);
-    signal?.removeEventListener('abort', stop);
-    stop();
-    stream.getTracks().forEach(track => track.stop());
-    mic?.getTracks().forEach(track => track.stop());
-    originalTracks.forEach(track => track.stop());
-    if (audioCtx) await audioCtx.close();
-  }
-}
-
-for (const [slug, mode, fields] of [
-  ['screen-recorder', 'screen', [flag('audio', 'Include system audio', true), flag('mic', 'Include microphone')]],
-  ['webcam-recorder', 'camera', [flag('audio', 'Include microphone', true)]],
-  ['voice-recorder', 'voice', [flag('wav', 'Export WAV instead of the recorded container')]],
-]) {
-  visual[slug] = { fields: [captureDuration, ...fields, videoFormat], action: 'Start recording', run: (values, { signal } = {}) => recordCapture(mode, values, signal) };
-}
+visual['voice-recorder'] = { Component: lazy(() => import('@/components/tools/audio/VoiceRecorderTool')) };
 
 visual['webcam-photo'] = {
   fields: [seconds('delay', 'Countdown', 3, 10), choice('format', 'Output format', ['PNG', 'JPEG', 'WebP'])],
@@ -2809,7 +2314,7 @@ const svgExample = '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="
   + '</svg>';
 const svgFields = [{ ...pick('image/svg+xml,.svg', false, 'SVG file (optional)'), required: false }, field('source', 'SVG markup', 'textarea', svgExample, { rows: 9 })];
 
-async function cleanSvg(values, optimize = false) {
+async function cleanSvg(values) {
   const { default: purifier } = await import('dompurify');
   const source = values.files?.[0] ? await values.files[0].text() : values.source || svgExample;
   const parser = new DOMParser();
@@ -2831,33 +2336,22 @@ async function cleanSvg(values, optimize = false) {
         (/url\(/i.test(value) && !/^url\(\s*['"]?#[\w.-]+['"]?\s*\)$/i.test(value))) element.removeAttributeNode(attribute);
     }
   }
-  if (optimize) {
-    svg.querySelectorAll('metadata, desc').forEach(element => element.remove());
-    const walker = doc.createTreeWalker(svg, NodeFilter.SHOW_COMMENT | NodeFilter.SHOW_TEXT);
-    const whitespace = [];
-    while (walker.nextNode()) {
-      if (walker.currentNode.nodeType === 8 || (!walker.currentNode.textContent.trim() &&
-        !walker.currentNode.parentElement?.closest('text,tspan,style'))) whitespace.push(walker.currentNode);
-    }
-    whitespace.forEach(node => node.remove());
-  }
   const markup = new XMLSerializer().serializeToString(svg);
   return { svg, source, markup, blob: new Blob([markup], { type: 'image/svg+xml' }) };
 }
 
-async function svgReport(values, optimize = false) {
-  const { svg, source, markup, blob } = await cleanSvg(values, optimize);
+async function svgReport(values) {
+  const { svg, source, blob } = await cleanSvg(values);
   const counts = {};
   for (const element of svg.querySelectorAll('*')) counts[element.localName] = (counts[element.localName] || 0) + 1;
   const text = JSON.stringify({ width: svg.getAttribute('width'), height: svg.getAttribute('height'),
     viewBox: svg.getAttribute('viewBox'), elements: counts, sourceBytes: new Blob([source]).size,
     safeExportBytes: blob.size, exportContainsOnlyLocalReferences: true }, null, 2);
-  return [{ name: optimize ? 'optimized.svg' : 'safe-preview.svg', blob, preview: true, text: optimize ? markup : text }];
+  return [{ name: 'safe-preview.svg', blob, preview: true, text }];
 }
 
 visual['svg-tools'] = { fields: svgFields, run: values => svgReport(values) };
 visual['svg-inspector'] = visual['svg-tools'];
-visual['svg-optimizer'] = { fields: svgFields, run: values => svgReport(values, true) };
 visual['svg-to-png'] = {
   fields: [...svgFields, number('width', 'Width (0 = SVG size)', 0, 0, 8192), number('height', 'Height (0 = SVG size)', 0, 0, 8192)],
   async run(values) {
@@ -3045,11 +2539,11 @@ const patternFields = [choice('pattern', 'Pattern', patterns), number('spacing',
 
 for (const [slug, forced] of [
   ['background-generator', undefined], ['mesh-gradient-generator', 'Mesh'],
-  ['pattern-generator', 'Pattern'], ['noise-texture-generator', 'Noise'], ['css-pattern-generator', 'Pattern'],
+  ['pattern-generator', 'Pattern'], ['css-pattern-generator', 'Pattern'],
 ]) {
   const pattern = !forced || forced === 'Pattern' ? patternFields : [];
   const mode = forced ? [] : [choice('mode', 'Style', ['Mesh', 'Linear', 'Pattern', 'Noise'])];
-  const colors = forced === 'Pattern' ? backgroundColors.slice(0, 2) : forced === 'Noise' ? backgroundColors.slice(0, 1) : backgroundColors;
+  const colors = forced === 'Pattern' ? backgroundColors.slice(0, 2) : backgroundColors;
   const texture = forced !== 'Pattern' ? textureFields : [];
   visual[slug] = {
     fields: [...backgroundSize, ...mode, ...pattern, ...colors, ...texture],

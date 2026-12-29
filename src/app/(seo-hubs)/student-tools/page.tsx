@@ -1,31 +1,57 @@
 import { constructPageMetadata } from "@/seo/metadata";
 import type { Metadata } from "next";
 import HubPage from "@/components/seo/HubPage";
-import { getAllTools } from "@/lib/tools";
+import { pickTools } from "../pick-tools";
 
 export const metadata: Metadata = constructPageMetadata({
-	title: "Student Tools — Attendance, Grades & Study Tools | SopKit",
-	description: "Free student tools for attendance planning, SGPA, CGPA, CGPA to percentage, required marks, and exam image uploads.",
+	title: "Student Tools: Grades, Forms, Writing, Study | SopKit",
+	description: "Calculators for attendance and CGPA, photo and PDF tools for admission forms, a word counter, a focus timer, typing tests and a resume checker.",
 	pathname: "/student-tools",
 });
+
+const groups = [
+	{
+		heading: "Attendance and grades",
+		blurb: "Plan with these. Your college has the final figure.",
+		tools: pickTools(["75-attendance-calculator", "sgpa-calculator", "cgpa-calculator", "cgpa-to-percentage-calculator", "required-marks-calculator", "final-grade-calculator"]),
+	},
+	{
+		heading: "Forms and documents",
+		blurb: "For admission, scholarship and exam portals.",
+		tools: pickTools(["form-image-size-checker", "passport-photo-maker", "compress-image-to-20kb", "jpg-to-pdf-exam-forms", "pdf-compressor-under-200kb", "document-scanner", "pdf-merger"]),
+	},
+	{
+		heading: "Writing and studying",
+		blurb: "From the first note to the finished assignment.",
+		tools: pickTools(["online-notepad", "word-counter", "readability-score", "pomodoro-timer", "speech-to-text", "scientific-calculator"]),
+	},
+	{
+		heading: "Typing tests and first jobs",
+		blurb: "Practice for skill tests, and papers for an application.",
+		tools: pickTools(["typing-speed-test", "hindi-typing-test", "resume-ats-score-checker", "cover-letter-generator", "internship-message-generator"]),
+	},
+];
 
 export default function StudentToolsHub() {
 	return (
 		<HubPage
 			title="Student Tools"
-			description="A focused student utility hub for attendance planning, grade calculations, and form-upload tasks that students repeatedly search for during semesters and admissions."
+			description="What a semester usually needs: attendance and grade sums, files that fit an admission form, help with writing, and practice for typing tests."
 			route="/student-tools"
-		tools={getAllTools().filter(t => ["json-formatter","json-to-typescript","json-to-csv-converter","markdown-to-html","text-compare","case-converter","word-counter","slug-generator"].includes(t.id))}			guideTitle="Student Tool Roadmap"
+			tools={groups.flatMap((group) => group.tools)}
+			groups={groups}
+			badge="Student tools"
+			guideTitle="Use them at the right time"
 			guidePoints={[
-				"Use attendance calculators before shortage notices become urgent.",
-				"Use SGPA and CGPA calculators for planning, not official transcript replacement.",
-				"Use exam image tools when admission or exam portals reject photos by KB size.",
-				"Link from broad student pages into exact-use pages such as 75 Attendance Calculator and Compress Image to 20KB.",
+				"Check attendance after the first month, while a shortage can still be made up.",
+				"Scan certificates once in good light and keep the originals. Make a small copy for each form from them, not from the last small copy.",
+				"Look up the photo rule before you go to a studio. Some exam forms now take the photo live.",
+				"Ask your department which word count applies. Many leave out the bibliography and the tables.",
 			]}
 			faqs={[
-				{ question: "Which student tools should I use first?", answer: "Start with the 75 Attendance Calculator, SGPA Calculator, CGPA Calculator, and exact exam image tools for form uploads." },
-				{ question: "Are the calculators official?", answer: "No. They are planning tools. Use your college or exam body's official formula for final submissions." },
-				{ question: "Why include exam image tools in student tools?", answer: "Students often need both academic calculators and upload-ready photos/signatures during exam and admission windows." },
+				{ question: "Are the grade calculators official?", answer: "No. They follow common formulas and show them. For a form or a transcript, use the figure your college certifies." },
+				{ question: "Do my notes and documents stay private?", answer: "The tools on this page work in your browser. The notepad saves your notes on this device only, so they are gone if you clear the browser data." },
+				{ question: "Do they work on a phone?", answer: "Yes. Practise for a typing test on a real keyboard, though, because the exam uses one." },
 			]}
 		/>
 	);

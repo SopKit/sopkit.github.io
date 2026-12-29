@@ -4,7 +4,7 @@
  * Words are aligned, not matched by position: if you skip one word, only that
  * word is marked missed and the rest of the line still counts.
  */
-import { countKeystrokes, normalizeHindi, splitWords } from "./hindi-text";
+import { countKeystrokes, isPrefixOf, normalizeHindi, splitWords } from "./hindi-text";
 
 export const KEYSTROKES_PER_WORD = 5;
 
@@ -150,6 +150,8 @@ export interface ScoreInput {
 	typed: string;
 	/** Time used, in seconds. */
 	seconds: number;
+	/** Whether a word cut off by the clock was right so far. Layouts that type ि first need their own rule. */
+	onTheWay?: (partial: string, expected: string) => boolean;
 }
 
 export interface Score {
@@ -178,17 +180,15 @@ export interface Score {
 	unfinished: string;
 }
 
-export function scoreAttempt({ referenceWords, typed, seconds }: ScoreInput, aligner = new WordAligner(referenceWords)): Score {
+export function scoreAttempt({ referenceWords, typed, seconds, onTheWay = isPrefixOf }: ScoreInput, aligner = new WordAligner(referenceWords)): Score {
 	const words = splitWords(typed);
 	const steps = aligner.align(words);
 
 	let unfinished = "";
 	const lastStep = steps[steps.length - 1];
 	if (lastStep && lastStep.kind === "wrong" && !/\s$/.test(typed)) {
-		const got = normalizeHindi(words[lastStep.typed]);
-		const want = normalizeHindi(referenceWords[lastStep.ref]);
 		// Cut off mid-word: neither right nor wrong.
-		if (want.startsWith(got) || (got.endsWith("\u094D") && want.startsWith(got.slice(0, -1)))) {
+		if (onTheWay(words[lastStep.typed], referenceWords[lastStep.ref])) {
 			unfinished = words[lastStep.typed];
 			steps.pop();
 		}

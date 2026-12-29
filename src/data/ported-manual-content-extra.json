@@ -246,7 +246,7 @@
 		"seoDescription": "CSS Beautifier (/css-beautifier): Format and prettify your CSS code instantly with our free online CSS Beautifier. Improve code readability, fix..."
 	},
 	"amount-in-words": {
-		"whatItIs": "Amount in Words (Cheque Writer) on SopKit (/amount-in-words) lets you money amounts written out for cheques and invoices interactively using Amount in Words (Cheque Writer) client formulas.\n\n## How Amount in Words (Cheque Writer) handles browser state evaluation\n\nBuilt around Amount in Words (Cheque Writer) client formulas, Amount in Words (Cheque Writer) works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Amount in Words (Cheque Writer)—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Amount in Words (Cheque Writer) output\n\nInside Amount in Words (Cheque Writer), adjust workspace options and preview Amount in Words (Cheque Writer) output prior to saving.\nVery large binaries or deeply nested payloads in Amount in Words (Cheque Writer) depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Amount in Words (Cheque Writer) on SopKit (/number-to-words-converter) lets you money amounts written out for cheques and invoices interactively using Amount in Words (Cheque Writer) client formulas.\n\n## How Amount in Words (Cheque Writer) handles browser state evaluation\n\nBuilt around Amount in Words (Cheque Writer) client formulas, Amount in Words (Cheque Writer) works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Amount in Words (Cheque Writer)—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Amount in Words (Cheque Writer) output\n\nInside Amount in Words (Cheque Writer), adjust workspace options and preview Amount in Words (Cheque Writer) output prior to saving.\nVery large binaries or deeply nested payloads in Amount in Words (Cheque Writer) depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Amount in Words (Cheque Writer) evaluates pasted content locally at /amount-in-words",
 			"Powered by Amount in Words (Cheque Writer) client formulas for Amount in Words (Cheque Writer) workflows",
@@ -284,7 +284,7 @@
 				"answer": "No. Amount in Words (Cheque Writer) reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Amount in Words (Cheque Writer) (/amount-in-words): Money amounts written out for cheques and invoices with Amount in Words (Cheque Writer) client formulas...."
+		"seoDescription": "Amount in Words (Cheque Writer) (/number-to-words-converter): Money amounts written out for cheques and invoices with Amount in Words (Cheque Writer) client formulas...."
 	},
 	"breadcrumb-schema-auditor": {
 		"whatItIs": "Breadcrumb Schema Auditor on SopKit (/breadcrumb-schema-auditor) lets you check BreadcrumbList positions, names and URLs interactively using Breadcrumb Schema Auditor client formulas.\n\n## How Breadcrumb Schema Auditor handles browser state evaluation\n\nBuilt around Breadcrumb Schema Auditor client formulas, Breadcrumb Schema Auditor works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Breadcrumb Schema Auditor—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Breadcrumb Schema Auditor output\n\nInside Breadcrumb Schema Auditor, adjust workspace options and preview Breadcrumb Schema Auditor output prior to saving.\nVery large binaries or deeply nested payloads in Breadcrumb Schema Auditor depend on tab memory, so verify downloaded copies first.",
@@ -615,7 +615,7 @@
 		"seoDescription": "Batch Image Processor (/batch-images): Resize, convert and compress many images to a ZIP with ArrayBuffer byte readers. Runs offline cleanly."
 	},
 	"bill-generator": {
-		"whatItIs": "Simple Bill Generator on SopKit (/bill-generator) lets you a quick bill for a customer interactively using Simple Bill Generator client formulas.\n\n## How Simple Bill Generator handles browser state evaluation\n\nBuilt around Simple Bill Generator client formulas, Simple Bill Generator works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Simple Bill Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Simple Bill Generator output\n\nInside Simple Bill Generator, adjust workspace options and preview Simple Bill Generator output prior to saving.\nVery large binaries or deeply nested payloads in Simple Bill Generator depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Simple Bill Generator on SopKit (/receipt-generator) lets you a quick bill for a customer interactively using Simple Bill Generator client formulas.\n\n## How Simple Bill Generator handles browser state evaluation\n\nBuilt around Simple Bill Generator client formulas, Simple Bill Generator works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Simple Bill Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Simple Bill Generator output\n\nInside Simple Bill Generator, adjust workspace options and preview Simple Bill Generator output prior to saving.\nVery large binaries or deeply nested payloads in Simple Bill Generator depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Simple Bill Generator evaluates pasted content locally at /bill-generator",
 			"Powered by Simple Bill Generator client formulas for Simple Bill Generator workflows",
@@ -653,7 +653,7 @@
 				"answer": "No. Simple Bill Generator reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Simple Bill Generator (/bill-generator): A quick bill for a customer with Simple Bill Generator client formulas. Runs offline cleanly."
+		"seoDescription": "Simple Bill Generator (/receipt-generator): A quick bill for a customer with Simple Bill Generator client formulas. Runs offline cleanly."
 	},
 	"google-business-profile-description-generator": {
 		"whatItIs": "GBP Description Generator on SopKit (/google-business-profile-description-generator) lets you wraps a business name and service keywords into a single plain paragraph covering experience, reliability and a call to get in touch interactively using GBP Description Generator client formulas.\n\n## How GBP Description Generator handles browser state evaluation\n\nBuilt around GBP Description Generator client formulas, GBP Description Generator works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in GBP Description Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking GBP Description Generator output\n\nInside GBP Description Generator, adjust workspace options and preview GBP Description Generator output prior to saving.\nVery large binaries or deeply nested payloads in GBP Description Generator depend on tab memory, so verify downloaded copies first.",
@@ -1804,7 +1804,7 @@
 		"seoDescription": "Append CSV by Header (/csv-append-by-header): Append two tables with columns aligned by their header names with PapaParse RFC 4180 parser. Runs offline cleanly."
 	},
 	"color-blindness-simulator": {
-		"whatItIs": "Color Blindness Simulator on SopKit (/color-blindness-simulator) lets you see images and palettes as people with color vision deficiencies do interactively using live DOM style evaluation.\n\n## How Color Blindness Simulator handles WCAG contrast & geometry math\n\nBuilt around live DOM style evaluation, Color Blindness Simulator works over WCAG contrast & geometry math to deliver copy-ready CSS/SVG output strictly in browser RAM.\nInputs in Color Blindness Simulator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Color Blindness Simulator output\n\nInside Color Blindness Simulator, adjust workspace options and preview Color Blindness Simulator output prior to saving.\nVery large binaries or deeply nested payloads in Color Blindness Simulator depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Color Blindness Simulator on SopKit (/image-color-blindness) lets you see images and palettes as people with color vision deficiencies do interactively using live DOM style evaluation.\n\n## How Color Blindness Simulator handles WCAG contrast & geometry math\n\nBuilt around live DOM style evaluation, Color Blindness Simulator works over WCAG contrast & geometry math to deliver copy-ready CSS/SVG output strictly in browser RAM.\nInputs in Color Blindness Simulator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Color Blindness Simulator output\n\nInside Color Blindness Simulator, adjust workspace options and preview Color Blindness Simulator output prior to saving.\nVery large binaries or deeply nested payloads in Color Blindness Simulator depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Color Blindness Simulator evaluates pasted content locally at /color-blindness-simulator",
 			"Powered by live DOM style evaluation for Color Blindness Simulator workflows",
@@ -1842,7 +1842,7 @@
 				"answer": "No. Color Blindness Simulator reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Color Blindness Simulator (/color-blindness-simulator): See images and palettes as people with color vision deficiencies do with live DOM style evaluation...."
+		"seoDescription": "Color Blindness Simulator (/image-color-blindness): See images and palettes as people with color vision deficiencies do with live DOM style evaluation...."
 	},
 	"encrypt-file": {
 		"whatItIs": "Encrypt File on SopKit (/encrypt-file) lets you lock any file with a password (AES-256-GCM) interactively using WebCrypto SubtleCrypto API.\n\n## How Encrypt File handles digest and key routines\n\nBuilt around WebCrypto SubtleCrypto API, Encrypt File works over digest and key routines to deliver client memory isolation strictly in browser RAM.\nInputs in Encrypt File—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Encrypt File output\n\nInside Encrypt File, adjust workspace options and preview Encrypt File output prior to saving.\nVery large binaries or deeply nested payloads in Encrypt File depend on tab memory, so verify downloaded copies first.",
@@ -3362,7 +3362,7 @@
 		"seoDescription": "AVIF to PNG (/avif-to-png): Convert AVIF images to PNG, one or many with libaom/jSquash AVIF WASM. Runs offline cleanly."
 	},
 	"constant-case": {
-		"whatItIs": "CONSTANT_CASE on SopKit (/constant-case) lets you convert text to CONSTANT_CASE interactively using CONSTANT_CASE client formulas.\n\n## How CONSTANT_CASE handles browser state evaluation\n\nBuilt around CONSTANT_CASE client formulas, CONSTANT_CASE works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in CONSTANT_CASE—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking CONSTANT_CASE output\n\nInside CONSTANT_CASE, adjust workspace options and preview CONSTANT_CASE output prior to saving.\nVery large binaries or deeply nested payloads in CONSTANT_CASE depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "CONSTANT_CASE on SopKit (/case-converter) lets you convert text to CONSTANT_CASE interactively using CONSTANT_CASE client formulas.\n\n## How CONSTANT_CASE handles browser state evaluation\n\nBuilt around CONSTANT_CASE client formulas, CONSTANT_CASE works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in CONSTANT_CASE—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking CONSTANT_CASE output\n\nInside CONSTANT_CASE, adjust workspace options and preview CONSTANT_CASE output prior to saving.\nVery large binaries or deeply nested payloads in CONSTANT_CASE depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"CONSTANT_CASE evaluates pasted content locally at /constant-case",
 			"Powered by CONSTANT_CASE client formulas for CONSTANT_CASE workflows",
@@ -3400,7 +3400,7 @@
 				"answer": "No. CONSTANT_CASE reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "CONSTANT_CASE (/constant-case): Convert text to CONSTANT_CASE with CONSTANT_CASE client formulas. Runs offline cleanly."
+		"seoDescription": "CONSTANT_CASE (/case-converter): Convert text to CONSTANT_CASE with CONSTANT_CASE client formulas. Runs offline cleanly."
 	},
 	"html-to-pdf": {
 		"whatItIs": "HTML to PDF Converter on SopKit (/html-to-pdf) lets you convert HTML code or files to print-ready PDF documents client-side instantly interactively using pdf-lib & pdf.js workers.\n\n## How HTML to PDF Converter handles page trees and streams\n\nBuilt around pdf-lib & pdf.js workers, HTML to PDF Converter works over page trees and streams to deliver document ArrayBuffers strictly in browser RAM.\nInputs in HTML to PDF Converter—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking HTML to PDF Converter output\n\nInside HTML to PDF Converter, adjust workspace options and preview HTML to PDF Converter output prior to saving.\nVery large binaries or deeply nested payloads in HTML to PDF Converter depend on tab memory, so verify downloaded copies first.",
@@ -4141,7 +4141,7 @@
 		"seoDescription": "Anthropic Claude API Key Tester (/api-key-tester/anthropic): Safely validate your Anthropic Claude API credentials and test endpoint connectivity in..."
 	},
 	"base64-decode": {
-		"whatItIs": "Base64 Decode on SopKit (/base64-decode) lets you paste a Base64 string and watch it turn back into readable text as you type, including accented and non-Latin characters, then copy or save the result interactively using Base64 Decode client formulas.\n\n## How Base64 Decode handles browser state evaluation\n\nBuilt around Base64 Decode client formulas, Base64 Decode works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Base64 Decode—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Base64 Decode output\n\nInside Base64 Decode, adjust workspace options and preview Base64 Decode output prior to saving.\nVery large binaries or deeply nested payloads in Base64 Decode depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Base64 Decode on SopKit (/base64-tool) lets you paste a Base64 string and watch it turn back into readable text as you type, including accented and non-Latin characters, then copy or save the result interactively using Base64 Decode client formulas.\n\n## How Base64 Decode handles browser state evaluation\n\nBuilt around Base64 Decode client formulas, Base64 Decode works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Base64 Decode—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Base64 Decode output\n\nInside Base64 Decode, adjust workspace options and preview Base64 Decode output prior to saving.\nVery large binaries or deeply nested payloads in Base64 Decode depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Base64 Decode evaluates pasted content locally at /base64-decode",
 			"Powered by Base64 Decode client formulas for Base64 Decode workflows",
@@ -4179,7 +4179,7 @@
 				"answer": "No. Base64 Decode reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Base64 Decode (/base64-decode): Paste a Base64 string and watch it turn back into readable text as you type, including accented and non-Latin characters,..."
+		"seoDescription": "Base64 Decode (/base64-tool): Paste a Base64 string and watch it turn back into readable text as you type, including accented and non-Latin characters,..."
 	},
 	"llms-txt-generator": {
 		"whatItIs": "llms.txt Generator on SopKit (/llms-txt-generator) lets you build an llms.txt file with a site summary and page links interactively using llms.txt Generator client formulas.\n\n## How llms.txt Generator handles browser state evaluation\n\nBuilt around llms.txt Generator client formulas, llms.txt Generator works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in llms.txt Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking llms.txt Generator output\n\nInside llms.txt Generator, adjust workspace options and preview llms.txt Generator output prior to saving.\nVery large binaries or deeply nested payloads in llms.txt Generator depend on tab memory, so verify downloaded copies first.",
@@ -5207,7 +5207,7 @@
 		"seoDescription": "Batch Converter (/batch-convert): Convert many images to one format with offscreen Canvas 2D buffers. Runs offline cleanly."
 	},
 	"dot-case": {
-		"whatItIs": "dot.case on SopKit (/dot-case) lets you convert text to dot.case interactively using dot.case client formulas.\n\n## How dot.case handles browser state evaluation\n\nBuilt around dot.case client formulas, dot.case works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in dot.case—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking dot.case output\n\nInside dot.case, adjust workspace options and preview dot.case output prior to saving.\nVery large binaries or deeply nested payloads in dot.case depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "dot.case on SopKit (/case-converter) lets you convert text to dot.case interactively using dot.case client formulas.\n\n## How dot.case handles browser state evaluation\n\nBuilt around dot.case client formulas, dot.case works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in dot.case—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking dot.case output\n\nInside dot.case, adjust workspace options and preview dot.case output prior to saving.\nVery large binaries or deeply nested payloads in dot.case depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"dot.case evaluates pasted content locally at /dot-case",
 			"Powered by dot.case client formulas for dot.case workflows",
@@ -5245,7 +5245,7 @@
 				"answer": "No. dot.case reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "dot.case (/dot-case): Convert text to dot.case with dot.case client formulas. Runs offline cleanly."
+		"seoDescription": "dot.case (/case-converter): Convert text to dot.case with dot.case client formulas. Runs offline cleanly."
 	},
 	"pdf-annotate": {
 		"whatItIs": "PDF Annotator on SopKit (/pdf-annotate) lets you highlight, underline, draw and comment interactively using pdf-lib & pdf.js workers.\n\n## How PDF Annotator handles page trees and streams\n\nBuilt around pdf-lib & pdf.js workers, PDF Annotator works over page trees and streams to deliver document ArrayBuffers strictly in browser RAM.\nInputs in PDF Annotator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking PDF Annotator output\n\nInside PDF Annotator, adjust workspace options and preview PDF Annotator output prior to saving.\nVery large binaries or deeply nested payloads in PDF Annotator depend on tab memory, so verify downloaded copies first.",
@@ -6150,7 +6150,7 @@
 		"seoDescription": "Photo Compressor Under 50KB (/photo-compressor-under-50kb): Compress application photos under 50KB for online exam portals, job applications, and official..."
 	},
 	"csv-duplicates": {
-		"whatItIs": "Duplicate Row Finder on SopKit (/csv-duplicates) lets you count and remove exact duplicate rows interactively using PapaParse RFC 4180 parser.\n\n## How Duplicate Row Finder handles quoted delimiters and rows\n\nBuilt around PapaParse RFC 4180 parser, Duplicate Row Finder works over quoted delimiters and rows to deliver spreadsheet-safe cells strictly in browser RAM.\nInputs in Duplicate Row Finder—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Duplicate Row Finder output\n\nInside Duplicate Row Finder, adjust workspace options and preview Duplicate Row Finder output prior to saving.\nVery large binaries or deeply nested payloads in Duplicate Row Finder depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Duplicate Row Finder on SopKit (/csv-dedupe-by-column) lets you count and remove exact duplicate rows interactively using PapaParse RFC 4180 parser.\n\n## How Duplicate Row Finder handles quoted delimiters and rows\n\nBuilt around PapaParse RFC 4180 parser, Duplicate Row Finder works over quoted delimiters and rows to deliver spreadsheet-safe cells strictly in browser RAM.\nInputs in Duplicate Row Finder—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Duplicate Row Finder output\n\nInside Duplicate Row Finder, adjust workspace options and preview Duplicate Row Finder output prior to saving.\nVery large binaries or deeply nested payloads in Duplicate Row Finder depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Duplicate Row Finder evaluates pasted content locally at /csv-duplicates",
 			"Powered by PapaParse RFC 4180 parser for Duplicate Row Finder workflows",
@@ -6188,7 +6188,7 @@
 				"answer": "No. Duplicate Row Finder reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Duplicate Row Finder (/csv-duplicates): Count and remove exact duplicate rows with PapaParse RFC 4180 parser. Runs offline cleanly."
+		"seoDescription": "Duplicate Row Finder (/csv-dedupe-by-column): Count and remove exact duplicate rows with PapaParse RFC 4180 parser. Runs offline cleanly."
 	},
 	"css-gradient-text-generator": {
 		"whatItIs": "CSS Gradient Text Generator on SopKit (/css-gradient-text-generator) lets you preview gradient text and export CSS with a solid-color fallback interactively using Prettier/Terser browser AST.\n\n## How CSS Gradient Text Generator handles token formatting rules\n\nBuilt around Prettier/Terser browser AST, CSS Gradient Text Generator works over token formatting rules to deliver clean syntax trees strictly in browser RAM.\nInputs in CSS Gradient Text Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking CSS Gradient Text Generator output\n\nInside CSS Gradient Text Generator, adjust workspace options and preview CSS Gradient Text Generator output prior to saving.\nVery large binaries or deeply nested payloads in CSS Gradient Text Generator depend on tab memory, so verify downloaded copies first.",
@@ -8200,7 +8200,7 @@
 		"seoDescription": "Currency Converter (/currency-converter): Convert currencies with real-time exchange rates instantly. Our free online tool supports all major global..."
 	},
 	"seotoolkit": {
-		"whatItIs": "SEO Toolkit on SopKit (/seotoolkit) lets you comprehensive all-in-one technical SEO audit and website analysis tool covering meta tags, performance headers, mobile viewports, and links interactively using SEO Toolkit client formulas.\n\n## How SEO Toolkit handles browser state evaluation\n\nBuilt around SEO Toolkit client formulas, SEO Toolkit works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in SEO Toolkit—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking SEO Toolkit output\n\nInside SEO Toolkit, adjust workspace options and preview SEO Toolkit output prior to saving.\nVery large binaries or deeply nested payloads in SEO Toolkit depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "SEO Toolkit on SopKit (/meta-tag-checker) lets you comprehensive all-in-one technical SEO audit and website analysis tool covering meta tags, performance headers, mobile viewports, and links interactively using SEO Toolkit client formulas.\n\n## How SEO Toolkit handles browser state evaluation\n\nBuilt around SEO Toolkit client formulas, SEO Toolkit works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in SEO Toolkit—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking SEO Toolkit output\n\nInside SEO Toolkit, adjust workspace options and preview SEO Toolkit output prior to saving.\nVery large binaries or deeply nested payloads in SEO Toolkit depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"SEO Toolkit evaluates pasted content locally at /seotoolkit",
 			"Powered by SEO Toolkit client formulas for SEO Toolkit workflows",
@@ -8238,7 +8238,7 @@
 				"answer": "No. SEO Toolkit reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "SEO Toolkit (/seotoolkit): Comprehensive all-in-one technical SEO audit and website analysis tool covering meta tags, performance headers, mobile viewports,..."
+		"seoDescription": "SEO Toolkit (/meta-tag-checker): Comprehensive all-in-one technical SEO audit and website analysis tool covering meta tags, performance headers, mobile viewports,..."
 	},
 	"fraction-calculator": {
 		"whatItIs": "Fraction Calculator on SopKit (/fraction-calculator) lets you add, subtract, multiply and divide fractions interactively using Fraction Calculator client formulas.\n\n## How Fraction Calculator handles browser state evaluation\n\nBuilt around Fraction Calculator client formulas, Fraction Calculator works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Fraction Calculator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Fraction Calculator output\n\nInside Fraction Calculator, adjust workspace options and preview Fraction Calculator output prior to saving.\nVery large binaries or deeply nested payloads in Fraction Calculator depend on tab memory, so verify downloaded copies first.",
@@ -8282,7 +8282,7 @@
 		"seoDescription": "Fraction Calculator (/fraction-calculator): Add, subtract, multiply and divide fractions with Fraction Calculator client formulas. Runs offline cleanly."
 	},
 	"upsc-photo-resizer-350x350": {
-		"whatItIs": "UPSC Photo Resizer 350x350 on SopKit (/upsc-photo-resizer-350x350) lets you resize UPSC photo to 350x350 pixels and compress it for IAS, IFS, and other UPSC application forms interactively using UPSC Photo Resizer 350x350 client formulas.\n\n## How UPSC Photo Resizer 350x350 handles browser state evaluation\n\nBuilt around UPSC Photo Resizer 350x350 client formulas, UPSC Photo Resizer 350x350 works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in UPSC Photo Resizer 350x350—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking UPSC Photo Resizer 350x350 output\n\nInside UPSC Photo Resizer 350x350, adjust workspace options and preview UPSC Photo Resizer 350x350 output prior to saving.\nVery large binaries or deeply nested payloads in UPSC Photo Resizer 350x350 depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "UPSC Photo Resizer 350x350 on SopKit (/upsc-photo-resizer) lets you resize UPSC photo to 350x350 pixels and compress it for IAS, IFS, and other UPSC application forms interactively using UPSC Photo Resizer 350x350 client formulas.\n\n## How UPSC Photo Resizer 350x350 handles browser state evaluation\n\nBuilt around UPSC Photo Resizer 350x350 client formulas, UPSC Photo Resizer 350x350 works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in UPSC Photo Resizer 350x350—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking UPSC Photo Resizer 350x350 output\n\nInside UPSC Photo Resizer 350x350, adjust workspace options and preview UPSC Photo Resizer 350x350 output prior to saving.\nVery large binaries or deeply nested payloads in UPSC Photo Resizer 350x350 depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"UPSC Photo Resizer 350x350 evaluates pasted content locally at /upsc-photo-resizer-350x350",
 			"Powered by UPSC Photo Resizer 350x350 client formulas for UPSC Photo Resizer 350x350 workflows",
@@ -8320,7 +8320,7 @@
 				"answer": "No. UPSC Photo Resizer 350x350 reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "UPSC Photo Resizer 350x350 (/upsc-photo-resizer-350x350): Resize UPSC photo to 350x350 pixels and compress it for IAS, IFS, and other UPSC application forms..."
+		"seoDescription": "UPSC Photo Resizer 350x350 (/upsc-photo-resizer): Resize UPSC photo to 350x350 pixels and compress it for IAS, IFS, and other UPSC application forms..."
 	},
 	"csv-missing": {
 		"whatItIs": "Missing Value Analyzer on SopKit (/csv-missing) lets you find empty cells per column at a glance interactively using PapaParse RFC 4180 parser.\n\n## How Missing Value Analyzer handles quoted delimiters and rows\n\nBuilt around PapaParse RFC 4180 parser, Missing Value Analyzer works over quoted delimiters and rows to deliver spreadsheet-safe cells strictly in browser RAM.\nInputs in Missing Value Analyzer—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Missing Value Analyzer output\n\nInside Missing Value Analyzer, adjust workspace options and preview Missing Value Analyzer output prior to saving.\nVery large binaries or deeply nested payloads in Missing Value Analyzer depend on tab memory, so verify downloaded copies first.",
@@ -8446,7 +8446,7 @@
 		"seoDescription": "SSH Key Generator (/ssh-key-generator): id_ed25519 / id_rsa key pairs ready for ~/.ssh and GitHub with WebCrypto SubtleCrypto API. Runs offline cleanly."
 	},
 	"quote-generator": {
-		"whatItIs": "Quote / Estimate Generator on SopKit (/quote-generator) lets you price quotes with validity dates interactively using Quote / Estimate Generator client formulas.\n\n## How Quote / Estimate Generator handles browser state evaluation\n\nBuilt around Quote / Estimate Generator client formulas, Quote / Estimate Generator works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Quote / Estimate Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Quote / Estimate Generator output\n\nInside Quote / Estimate Generator, adjust workspace options and preview Quote / Estimate Generator output prior to saving.\nVery large binaries or deeply nested payloads in Quote / Estimate Generator depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Quote / Estimate Generator on SopKit (/quotation-generator) lets you price quotes with validity dates interactively using Quote / Estimate Generator client formulas.\n\n## How Quote / Estimate Generator handles browser state evaluation\n\nBuilt around Quote / Estimate Generator client formulas, Quote / Estimate Generator works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Quote / Estimate Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Quote / Estimate Generator output\n\nInside Quote / Estimate Generator, adjust workspace options and preview Quote / Estimate Generator output prior to saving.\nVery large binaries or deeply nested payloads in Quote / Estimate Generator depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Quote / Estimate Generator evaluates pasted content locally at /quote-generator",
 			"Powered by Quote / Estimate Generator client formulas for Quote / Estimate Generator workflows",
@@ -8484,7 +8484,7 @@
 				"answer": "No. Quote / Estimate Generator reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Quote / Estimate Generator (/quote-generator): Price quotes with validity dates with Quote / Estimate Generator client formulas. Runs offline cleanly."
+		"seoDescription": "Quote / Estimate Generator (/quotation-generator): Price quotes with validity dates with Quote / Estimate Generator client formulas. Runs offline cleanly."
 	},
 	"browser-mockup": {
 		"whatItIs": "Browser Mockup on SopKit (/browser-mockup) lets you put a screenshot in a browser window interactively using offscreen Canvas 2D buffers.\n\n## How Browser Mockup handles per-pixel RGBA passes\n\nBuilt around offscreen Canvas 2D buffers, Browser Mockup works over per-pixel RGBA passes to deliver local image re-encoding strictly in browser RAM.\nInputs in Browser Mockup—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Browser Mockup output\n\nInside Browser Mockup, adjust workspace options and preview Browser Mockup output prior to saving.\nVery large binaries or deeply nested payloads in Browser Mockup depend on tab memory, so verify downloaded copies first.",
@@ -9635,7 +9635,7 @@
 		"seoDescription": "Clearbit API Key Tester (/api-key-tester/clearbit): Safely validate your Clearbit API credentials and test endpoint connectivity in real-time with 100%..."
 	},
 	"digital-converter": {
-		"whatItIs": "Digital Converter on SopKit (/digital-converter) lets you convert between bytes, kilobytes, megabytes, and gigabytes instantly. Our free online tool helps you understand data storage and file sizes in seconds interactively using Digital Converter client formulas.\n\n## How Digital Converter handles browser state evaluation\n\nBuilt around Digital Converter client formulas, Digital Converter works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Digital Converter—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Digital Converter output\n\nInside Digital Converter, adjust workspace options and preview Digital Converter output prior to saving.\nVery large binaries or deeply nested payloads in Digital Converter depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Digital Converter on SopKit (/data-size-converter) lets you convert between bytes, kilobytes, megabytes, and gigabytes instantly. Our free online tool helps you understand data storage and file sizes in seconds interactively using Digital Converter client formulas.\n\n## How Digital Converter handles browser state evaluation\n\nBuilt around Digital Converter client formulas, Digital Converter works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Digital Converter—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Digital Converter output\n\nInside Digital Converter, adjust workspace options and preview Digital Converter output prior to saving.\nVery large binaries or deeply nested payloads in Digital Converter depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Digital Converter evaluates pasted content locally at /digital-converter",
 			"Powered by Digital Converter client formulas for Digital Converter workflows",
@@ -9673,7 +9673,7 @@
 				"answer": "No. Digital Converter reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Digital Converter (/digital-converter): Convert between bytes, kilobytes, megabytes, and gigabytes instantly. Our free online tool helps you understand data..."
+		"seoDescription": "Digital Converter (/data-size-converter): Convert between bytes, kilobytes, megabytes, and gigabytes instantly. Our free online tool helps you understand data..."
 	},
 	"social-meta-validator": {
 		"whatItIs": "Social Metadata Validator on SopKit (/social-meta-validator) lets you check Open Graph and Twitter metadata in pasted HTML interactively using Social Metadata Validator client formulas.\n\n## How Social Metadata Validator handles browser state evaluation\n\nBuilt around Social Metadata Validator client formulas, Social Metadata Validator works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Social Metadata Validator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Social Metadata Validator output\n\nInside Social Metadata Validator, adjust workspace options and preview Social Metadata Validator output prior to saving.\nVery large binaries or deeply nested payloads in Social Metadata Validator depend on tab memory, so verify downloaded copies first.",
@@ -9922,7 +9922,7 @@
 		"seoDescription": "Compress Image to 100KB (/compress-image-to-100kb): Compress any image file (JPG, PNG, WebP) to fit strictly under 100KB while maintaining the best possible..."
 	},
 	"hinglish-to-hindi": {
-		"whatItIs": "Hinglish to Hindi Converter on SopKit (/hinglish-to-hindi) lets you convert phonetic Hinglish (Roman English) text into standard Unicode Hindi (Devanagari) dynamically interactively using Hinglish to Hindi Converter client formulas.\n\n## How Hinglish to Hindi Converter handles browser state evaluation\n\nBuilt around Hinglish to Hindi Converter client formulas, Hinglish to Hindi Converter works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Hinglish to Hindi Converter—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Hinglish to Hindi Converter output\n\nInside Hinglish to Hindi Converter, adjust workspace options and preview Hinglish to Hindi Converter output prior to saving.\nVery large binaries or deeply nested payloads in Hinglish to Hindi Converter depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Hinglish to Hindi Converter on SopKit (/hindi-typing-tool) lets you convert phonetic Hinglish (Roman English) text into standard Unicode Hindi (Devanagari) dynamically interactively using Hinglish to Hindi Converter client formulas.\n\n## How Hinglish to Hindi Converter handles browser state evaluation\n\nBuilt around Hinglish to Hindi Converter client formulas, Hinglish to Hindi Converter works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Hinglish to Hindi Converter—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Hinglish to Hindi Converter output\n\nInside Hinglish to Hindi Converter, adjust workspace options and preview Hinglish to Hindi Converter output prior to saving.\nVery large binaries or deeply nested payloads in Hinglish to Hindi Converter depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Hinglish to Hindi Converter evaluates pasted content locally at /hinglish-to-hindi",
 			"Powered by Hinglish to Hindi Converter client formulas for Hinglish to Hindi Converter workflows",
@@ -9960,7 +9960,7 @@
 				"answer": "No. Hinglish to Hindi Converter reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Hinglish to Hindi Converter (/hinglish-to-hindi): Convert phonetic Hinglish (Roman English) text into standard Unicode Hindi (Devanagari) dynamically with..."
+		"seoDescription": "Hinglish to Hindi Converter (/hindi-typing-tool): Convert phonetic Hinglish (Roman English) text into standard Unicode Hindi (Devanagari) dynamically with..."
 	},
 	"pdf-color-space": {
 		"whatItIs": "PDF Color Space Inspector on SopKit (/pdf-color-space) lets you image color spaces (RGB, CMYK, gray) and annotation types interactively using pdf-lib & pdf.js workers.\n\n## How PDF Color Space Inspector handles page trees and streams\n\nBuilt around pdf-lib & pdf.js workers, PDF Color Space Inspector works over page trees and streams to deliver document ArrayBuffers strictly in browser RAM.\nInputs in PDF Color Space Inspector—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking PDF Color Space Inspector output\n\nInside PDF Color Space Inspector, adjust workspace options and preview PDF Color Space Inspector output prior to saving.\nVery large binaries or deeply nested payloads in PDF Color Space Inspector depend on tab memory, so verify downloaded copies first.",
@@ -10947,7 +10947,7 @@
 		"seoDescription": "DNS Records Checker (/dns-records-checker): Retrieve all DNS records (A, MX, TXT, CNAME) for any domain instantly. Our free online tool helps you..."
 	},
 	"website-ranking-checker": {
-		"whatItIs": "Website Ranking Checker on SopKit (/website-ranking-checker) lets you run a domain and the panel explains why live Google positions require SERP data feeds, then points to free routes for checking your own rankings interactively using Website Ranking Checker client formulas.\n\n## How Website Ranking Checker handles browser state evaluation\n\nBuilt around Website Ranking Checker client formulas, Website Ranking Checker works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Website Ranking Checker—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Website Ranking Checker output\n\nInside Website Ranking Checker, adjust workspace options and preview Website Ranking Checker output prior to saving.\nVery large binaries or deeply nested payloads in Website Ranking Checker depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Website Ranking Checker on SopKit (/meta-tag-checker) lets you run a domain and the panel explains why live Google positions require SERP data feeds, then points to free routes for checking your own rankings interactively using Website Ranking Checker client formulas.\n\n## How Website Ranking Checker handles browser state evaluation\n\nBuilt around Website Ranking Checker client formulas, Website Ranking Checker works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Website Ranking Checker—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Website Ranking Checker output\n\nInside Website Ranking Checker, adjust workspace options and preview Website Ranking Checker output prior to saving.\nVery large binaries or deeply nested payloads in Website Ranking Checker depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Website Ranking Checker evaluates pasted content locally at /website-ranking-checker",
 			"Powered by Website Ranking Checker client formulas for Website Ranking Checker workflows",
@@ -10985,7 +10985,7 @@
 				"answer": "No. Website Ranking Checker reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Website Ranking Checker (/website-ranking-checker): Run a domain and the panel explains why live Google positions require SERP data feeds, then points to..."
+		"seoDescription": "Website Ranking Checker (/meta-tag-checker): Run a domain and the panel explains why live Google positions require SERP data feeds, then points to..."
 	},
 	"home-loan-eligibility-calculator": {
 		"whatItIs": "Home Loan Eligibility Calculator on SopKit (/home-loan-eligibility-calculator) lets you find the home loan amount a bank might sanction from monthly salary, existing EMIs, tenure and rate, starting from its affordable monthly EMI cap interactively using Home Loan Eligibility Calculator client formulas.\n\n## How Home Loan Eligibility Calculator handles browser state evaluation\n\nBuilt around Home Loan Eligibility Calculator client formulas, Home Loan Eligibility Calculator works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Home Loan Eligibility Calculator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Home Loan Eligibility Calculator output\n\nInside Home Loan Eligibility Calculator, adjust workspace options and preview Home Loan Eligibility Calculator output prior to saving.\nVery large binaries or deeply nested payloads in Home Loan Eligibility Calculator depend on tab memory, so verify downloaded copies first.",
@@ -11193,7 +11193,7 @@
 		"seoDescription": "Italic Text Generator (/italic-text-generator): 𝘐𝘵𝘢𝘭𝘪𝘤 Unicode text that pastes anywhere with Italic Text Generator client formulas. Runs offline cleanly."
 	},
 	"pdf-duplex-collate": {
-		"whatItIs": "Collate Duplex PDF Scans on SopKit (/pdf-duplex-collate) lets you interleave a PDF containing front scans followed by back scans interactively using pdf-lib page imposition.\n\n## How Collate Duplex PDF Scans handles sheet coordinate matrices\n\nBuilt around pdf-lib page imposition, Collate Duplex PDF Scans works over sheet coordinate matrices to deliver native vector streams strictly in browser RAM.\nInputs in Collate Duplex PDF Scans—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Collate Duplex PDF Scans output\n\nInside Collate Duplex PDF Scans, adjust workspace options and preview Collate Duplex PDF Scans output prior to saving.\nVery large binaries or deeply nested payloads in Collate Duplex PDF Scans depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Collate Duplex PDF Scans on SopKit (/pdf-interleave) lets you interleave a PDF containing front scans followed by back scans interactively using pdf-lib page imposition.\n\n## How Collate Duplex PDF Scans handles sheet coordinate matrices\n\nBuilt around pdf-lib page imposition, Collate Duplex PDF Scans works over sheet coordinate matrices to deliver native vector streams strictly in browser RAM.\nInputs in Collate Duplex PDF Scans—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Collate Duplex PDF Scans output\n\nInside Collate Duplex PDF Scans, adjust workspace options and preview Collate Duplex PDF Scans output prior to saving.\nVery large binaries or deeply nested payloads in Collate Duplex PDF Scans depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Collate Duplex PDF Scans evaluates pasted content locally at /pdf-duplex-collate",
 			"Powered by pdf-lib page imposition for Collate Duplex PDF Scans workflows",
@@ -11231,7 +11231,7 @@
 				"answer": "No. Collate Duplex PDF Scans reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Collate Duplex PDF Scans (/pdf-duplex-collate): Interleave a PDF containing front scans followed by back scans with pdf-lib page imposition. Runs offline..."
+		"seoDescription": "Collate Duplex PDF Scans (/pdf-interleave): Interleave a PDF containing front scans followed by back scans with pdf-lib page imposition. Runs offline..."
 	},
 	"noise-generator": {
 		"whatItIs": "White / Pink / Brown Noise on SopKit (/noise-generator) lets you noise for focus, sleep or acoustic testing interactively using Web Audio PCM channels.\n\n## How White / Pink / Brown Noise handles Float32 sample buffers\n\nBuilt around Web Audio PCM channels, White / Pink / Brown Noise works over Float32 sample buffers to deliver local MP3/WAV encoding strictly in browser RAM.\nInputs in White / Pink / Brown Noise—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking White / Pink / Brown Noise output\n\nInside White / Pink / Brown Noise, adjust workspace options and preview White / Pink / Brown Noise output prior to saving.\nVery large binaries or deeply nested payloads in White / Pink / Brown Noise depend on tab memory, so verify downloaded copies first.",
@@ -11316,7 +11316,7 @@
 		"seoDescription": "Cohere API Key Tester (/api-key-tester/cohere): Safely validate your Cohere API credentials and test endpoint connectivity in real-time with 100%..."
 	},
 	"domain-to-ip-converter": {
-		"whatItIs": "Domain to IP Converter on SopKit (/domain-to-ip-converter) lets you find the IP address of any website instantly. Our free online tool helps you identify server locations and troubleshoot network connectivity issues interactively using Domain to IP Converter client formulas.\n\n## How Domain to IP Converter handles browser state evaluation\n\nBuilt around Domain to IP Converter client formulas, Domain to IP Converter works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Domain to IP Converter—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Domain to IP Converter output\n\nInside Domain to IP Converter, adjust workspace options and preview Domain to IP Converter output prior to saving.\nVery large binaries or deeply nested payloads in Domain to IP Converter depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Domain to IP Converter on SopKit (/dns-records-checker) lets you find the IP address of any website instantly. Our free online tool helps you identify server locations and troubleshoot network connectivity issues interactively using Domain to IP Converter client formulas.\n\n## How Domain to IP Converter handles browser state evaluation\n\nBuilt around Domain to IP Converter client formulas, Domain to IP Converter works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Domain to IP Converter—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Domain to IP Converter output\n\nInside Domain to IP Converter, adjust workspace options and preview Domain to IP Converter output prior to saving.\nVery large binaries or deeply nested payloads in Domain to IP Converter depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Domain to IP Converter evaluates pasted content locally at /domain-to-ip-converter",
 			"Powered by Domain to IP Converter client formulas for Domain to IP Converter workflows",
@@ -11354,7 +11354,7 @@
 				"answer": "No. Domain to IP Converter reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Domain to IP Converter (/domain-to-ip-converter): Find the IP address of any website instantly. Our free online tool helps you identify server locations and..."
+		"seoDescription": "Domain to IP Converter (/dns-records-checker): Find the IP address of any website instantly. Our free online tool helps you identify server locations and..."
 	},
 	"xml-sitemap-validator": {
 		"whatItIs": "XML Sitemap Validator on SopKit (/xml-sitemap-validator) lets you check sitemap structure, URL scope and size limits interactively using DOMParser XML nodes.\n\n## How XML Sitemap Validator handles element trees and attributes\n\nBuilt around DOMParser XML nodes, XML Sitemap Validator works over element trees and attributes to deliver valid markup checking strictly in browser RAM.\nInputs in XML Sitemap Validator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking XML Sitemap Validator output\n\nInside XML Sitemap Validator, adjust workspace options and preview XML Sitemap Validator output prior to saving.\nVery large binaries or deeply nested payloads in XML Sitemap Validator depend on tab memory, so verify downloaded copies first.",
@@ -12095,7 +12095,7 @@
 		"seoDescription": "Coresignal API Key Tester (/api-key-tester/coresignal): Safely validate your Coresignal API credentials and test endpoint connectivity in real-time with..."
 	},
 	"ean-barcode": {
-		"whatItIs": "EAN-13 Barcode on SopKit (/ean-barcode) lets you create EAN-13 and EAN-8 retail barcodes with automatic check digit as SVG or PNG interactively using EAN-13 Barcode client formulas.\n\n## How EAN-13 Barcode handles browser state evaluation\n\nBuilt around EAN-13 Barcode client formulas, EAN-13 Barcode works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in EAN-13 Barcode—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking EAN-13 Barcode output\n\nInside EAN-13 Barcode, adjust workspace options and preview EAN-13 Barcode output prior to saving.\nVery large binaries or deeply nested payloads in EAN-13 Barcode depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "EAN-13 Barcode on SopKit (/barcode-generator) lets you create EAN-13 and EAN-8 retail barcodes with automatic check digit as SVG or PNG interactively using EAN-13 Barcode client formulas.\n\n## How EAN-13 Barcode handles browser state evaluation\n\nBuilt around EAN-13 Barcode client formulas, EAN-13 Barcode works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in EAN-13 Barcode—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking EAN-13 Barcode output\n\nInside EAN-13 Barcode, adjust workspace options and preview EAN-13 Barcode output prior to saving.\nVery large binaries or deeply nested payloads in EAN-13 Barcode depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"EAN-13 Barcode evaluates pasted content locally at /ean-barcode",
 			"Powered by EAN-13 Barcode client formulas for EAN-13 Barcode workflows",
@@ -12133,7 +12133,7 @@
 				"answer": "No. EAN-13 Barcode reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "EAN-13 Barcode (/ean-barcode): Create EAN-13 and EAN-8 retail barcodes with automatic check digit as SVG or PNG with EAN-13 Barcode client formulas. Runs..."
+		"seoDescription": "EAN-13 Barcode (/barcode-generator): Create EAN-13 and EAN-8 retail barcodes with automatic check digit as SVG or PNG with EAN-13 Barcode client formulas. Runs..."
 	},
 	"logarithm-calculator": {
 		"whatItIs": "Logarithm Calculator on SopKit (/logarithm-calculator) lets you log in any base, ln and log₂ interactively using Logarithm Calculator client formulas.\n\n## How Logarithm Calculator handles browser state evaluation\n\nBuilt around Logarithm Calculator client formulas, Logarithm Calculator works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Logarithm Calculator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Logarithm Calculator output\n\nInside Logarithm Calculator, adjust workspace options and preview Logarithm Calculator output prior to saving.\nVery large binaries or deeply nested payloads in Logarithm Calculator depend on tab memory, so verify downloaded copies first.",
@@ -15949,7 +15949,7 @@
 		"seoDescription": "cURL Generator (/curl-generator): Build a cURL command from a request form with cURL Generator client formulas. Runs offline cleanly."
 	},
 	"margin-calculator": {
-		"whatItIs": "Margin Calculator on SopKit (/margin-calculator) lets you feed in cost and sell price to see the gross margin percentage, useful when quoting, listing or repricing a product or service interactively using Margin Calculator client formulas.\n\n## How Margin Calculator handles browser state evaluation\n\nBuilt around Margin Calculator client formulas, Margin Calculator works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Margin Calculator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Margin Calculator output\n\nInside Margin Calculator, adjust workspace options and preview Margin Calculator output prior to saving.\nVery large binaries or deeply nested payloads in Margin Calculator depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Margin Calculator on SopKit (/profit-margin-calculator) lets you feed in cost and sell price to see the gross margin percentage, useful when quoting, listing or repricing a product or service interactively using Margin Calculator client formulas.\n\n## How Margin Calculator handles browser state evaluation\n\nBuilt around Margin Calculator client formulas, Margin Calculator works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Margin Calculator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Margin Calculator output\n\nInside Margin Calculator, adjust workspace options and preview Margin Calculator output prior to saving.\nVery large binaries or deeply nested payloads in Margin Calculator depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Margin Calculator evaluates pasted content locally at /margin-calculator",
 			"Powered by Margin Calculator client formulas for Margin Calculator workflows",
@@ -15987,7 +15987,7 @@
 				"answer": "No. Margin Calculator reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Margin Calculator (/margin-calculator): Feed in cost and sell price to see the gross margin percentage, useful when quoting, listing or repricing a product..."
+		"seoDescription": "Margin Calculator (/profit-margin-calculator): Feed in cost and sell price to see the gross margin percentage, useful when quoting, listing or repricing a product..."
 	},
 	"quadratic-solver": {
 		"whatItIs": "Quadratic Equation Solver on SopKit (/quadratic-solver) lets you real and complex roots of ax² + bx + c interactively using Quadratic Equation Solver client formulas.\n\n## How Quadratic Equation Solver handles browser state evaluation\n\nBuilt around Quadratic Equation Solver client formulas, Quadratic Equation Solver works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Quadratic Equation Solver—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Quadratic Equation Solver output\n\nInside Quadratic Equation Solver, adjust workspace options and preview Quadratic Equation Solver output prior to saving.\nVery large binaries or deeply nested payloads in Quadratic Equation Solver depend on tab memory, so verify downloaded copies first.",
@@ -16400,7 +16400,7 @@
 		"seoDescription": "GIF to PNG (/gif-to-png): Convert GIF images to PNG, one or many with gifenc quantizer. Runs offline cleanly."
 	},
 	"paragraph-counter": {
-		"whatItIs": "Paragraph Counter on SopKit (/paragraph-counter) lets you how many paragraphs, words per paragraph interactively using Paragraph Counter client formulas.\n\n## How Paragraph Counter handles browser state evaluation\n\nBuilt around Paragraph Counter client formulas, Paragraph Counter works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Paragraph Counter—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Paragraph Counter output\n\nInside Paragraph Counter, adjust workspace options and preview Paragraph Counter output prior to saving.\nVery large binaries or deeply nested payloads in Paragraph Counter depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Paragraph Counter on SopKit (/word-counter) lets you how many paragraphs, words per paragraph interactively using Paragraph Counter client formulas.\n\n## How Paragraph Counter handles browser state evaluation\n\nBuilt around Paragraph Counter client formulas, Paragraph Counter works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Paragraph Counter—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Paragraph Counter output\n\nInside Paragraph Counter, adjust workspace options and preview Paragraph Counter output prior to saving.\nVery large binaries or deeply nested payloads in Paragraph Counter depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Paragraph Counter evaluates pasted content locally at /paragraph-counter",
 			"Powered by Paragraph Counter client formulas for Paragraph Counter workflows",
@@ -16438,7 +16438,7 @@
 				"answer": "No. Paragraph Counter reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Paragraph Counter (/paragraph-counter): How many paragraphs, words per paragraph with Paragraph Counter client formulas. Runs offline cleanly."
+		"seoDescription": "Paragraph Counter (/word-counter): How many paragraphs, words per paragraph with Paragraph Counter client formulas. Runs offline cleanly."
 	},
 	"pdf-linearize": {
 		"whatItIs": "PDF Fast Web View on SopKit (/pdf-linearize) lets you linearize a PDF for progressive loading on the web interactively using qpdf WebAssembly engine.\n\n## How PDF Fast Web View handles cross-reference streams\n\nBuilt around qpdf WebAssembly engine, PDF Fast Web View works over cross-reference streams to deliver PDF object rewriting strictly in browser RAM.\nInputs in PDF Fast Web View—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking PDF Fast Web View output\n\nInside PDF Fast Web View, adjust workspace options and preview PDF Fast Web View output prior to saving.\nVery large binaries or deeply nested payloads in PDF Fast Web View depend on tab memory, so verify downloaded copies first.",
@@ -16523,7 +16523,7 @@
 		"seoDescription": "Datanyze API Key Tester (/api-key-tester/datanyze): Safely validate your Datanyze API credentials and test endpoint connectivity in real-time with 100%..."
 	},
 	"number-to-roman-numerals": {
-		"whatItIs": "Number to Roman Numerals on SopKit (/number-to-roman-numerals) lets you enter a whole number and get the equivalent in Roman numerals, with a copy button for homework answers, inscriptions or chapter headings interactively using Number to Roman Numerals client formulas.\n\n## How Number to Roman Numerals handles browser state evaluation\n\nBuilt around Number to Roman Numerals client formulas, Number to Roman Numerals works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Number to Roman Numerals—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Number to Roman Numerals output\n\nInside Number to Roman Numerals, adjust workspace options and preview Number to Roman Numerals output prior to saving.\nVery large binaries or deeply nested payloads in Number to Roman Numerals depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Number to Roman Numerals on SopKit (/roman-numerals-converter) lets you enter a whole number and get the equivalent in Roman numerals, with a copy button for homework answers, inscriptions or chapter headings interactively using Number to Roman Numerals client formulas.\n\n## How Number to Roman Numerals handles browser state evaluation\n\nBuilt around Number to Roman Numerals client formulas, Number to Roman Numerals works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Number to Roman Numerals—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Number to Roman Numerals output\n\nInside Number to Roman Numerals, adjust workspace options and preview Number to Roman Numerals output prior to saving.\nVery large binaries or deeply nested payloads in Number to Roman Numerals depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Number to Roman Numerals evaluates pasted content locally at /number-to-roman-numerals",
 			"Powered by Number to Roman Numerals client formulas for Number to Roman Numerals workflows",
@@ -16561,7 +16561,7 @@
 				"answer": "No. Number to Roman Numerals reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Number to Roman Numerals (/number-to-roman-numerals): Enter a whole number and get the equivalent in Roman numerals, with a copy button for homework..."
+		"seoDescription": "Number to Roman Numerals (/roman-numerals-converter): Enter a whole number and get the equivalent in Roman numerals, with a copy button for homework..."
 	},
 	"rd-calculator": {
 		"whatItIs": "Recurring Deposit (RD) Calculator on SopKit (/rd-calculator) lets you calculate the maturity amount and interest earned on your monthly Recurring Deposit (RD) investments interactively using Recurring Deposit (RD) Calculator client formulas.\n\n## How Recurring Deposit (RD) Calculator handles browser state evaluation\n\nBuilt around Recurring Deposit (RD) Calculator client formulas, Recurring Deposit (RD) Calculator works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Recurring Deposit (RD) Calculator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Recurring Deposit (RD) Calculator output\n\nInside Recurring Deposit (RD) Calculator, adjust workspace options and preview Recurring Deposit (RD) Calculator output prior to saving.\nVery large binaries or deeply nested payloads in Recurring Deposit (RD) Calculator depend on tab memory, so verify downloaded copies first.",
@@ -16687,7 +16687,7 @@
 		"seoDescription": "Grayscale Image (/grayscale-image): Convert a photo to black and white with offscreen Canvas 2D buffers. Runs offline cleanly."
 	},
 	"pascal-case": {
-		"whatItIs": "PascalCase on SopKit (/pascal-case) lets you convert text to PascalCase interactively using PascalCase client formulas.\n\n## How PascalCase handles browser state evaluation\n\nBuilt around PascalCase client formulas, PascalCase works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in PascalCase—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking PascalCase output\n\nInside PascalCase, adjust workspace options and preview PascalCase output prior to saving.\nVery large binaries or deeply nested payloads in PascalCase depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "PascalCase on SopKit (/case-converter) lets you convert text to PascalCase interactively using PascalCase client formulas.\n\n## How PascalCase handles browser state evaluation\n\nBuilt around PascalCase client formulas, PascalCase works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in PascalCase—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking PascalCase output\n\nInside PascalCase, adjust workspace options and preview PascalCase output prior to saving.\nVery large binaries or deeply nested payloads in PascalCase depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"PascalCase evaluates pasted content locally at /pascal-case",
 			"Powered by PascalCase client formulas for PascalCase workflows",
@@ -16725,7 +16725,7 @@
 				"answer": "No. PascalCase reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "PascalCase (/pascal-case): Convert text to PascalCase with PascalCase client formulas. Runs offline cleanly."
+		"seoDescription": "PascalCase (/case-converter): Convert text to PascalCase with PascalCase client formulas. Runs offline cleanly."
 	},
 	"pdf-margins": {
 		"whatItIs": "Add Margins to PDF on SopKit (/pdf-margins) lets you add white space around pages for binding or notes interactively using pdf-lib & pdf.js workers.\n\n## How Add Margins to PDF handles page trees and streams\n\nBuilt around pdf-lib & pdf.js workers, Add Margins to PDF works over page trees and streams to deliver document ArrayBuffers strictly in browser RAM.\nInputs in Add Margins to PDF—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Add Margins to PDF output\n\nInside Add Margins to PDF, adjust workspace options and preview Add Margins to PDF output prior to saving.\nVery large binaries or deeply nested payloads in Add Margins to PDF depend on tab memory, so verify downloaded copies first.",
@@ -16974,7 +16974,7 @@
 		"seoDescription": "Green Screen Remover (/green-screen-remover): Chroma-key green or blue backgrounds with spill suppression with offscreen Canvas 2D buffers. Runs offline..."
 	},
 	"path-case": {
-		"whatItIs": "path/case on SopKit (/path-case) lets you convert text to path/case interactively using path/case client formulas.\n\n## How path/case handles browser state evaluation\n\nBuilt around path/case client formulas, path/case works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in path/case—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking path/case output\n\nInside path/case, adjust workspace options and preview path/case output prior to saving.\nVery large binaries or deeply nested payloads in path/case depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "path/case on SopKit (/case-converter) lets you convert text to path/case interactively using path/case client formulas.\n\n## How path/case handles browser state evaluation\n\nBuilt around path/case client formulas, path/case works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in path/case—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking path/case output\n\nInside path/case, adjust workspace options and preview path/case output prior to saving.\nVery large binaries or deeply nested payloads in path/case depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"path/case evaluates pasted content locally at /path-case",
 			"Powered by path/case client formulas for path/case workflows",
@@ -17012,7 +17012,7 @@
 				"answer": "No. path/case reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "path/case (/path-case): Convert text to path/case with path/case client formulas. Runs offline cleanly."
+		"seoDescription": "path/case (/case-converter): Convert text to path/case with path/case client formulas. Runs offline cleanly."
 	},
 	"pdf-metadata-editor": {
 		"whatItIs": "PDF Metadata Editor on SopKit (/pdf-metadata-editor) lets you inspect and rewrite a PDF's title, author, subject and keyword properties so the document presents correctly in readers and results interactively using pdf-lib & pdf.js workers.\n\n## How PDF Metadata Editor handles page trees and streams\n\nBuilt around pdf-lib & pdf.js workers, PDF Metadata Editor works over page trees and streams to deliver document ArrayBuffers strictly in browser RAM.\nInputs in PDF Metadata Editor—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking PDF Metadata Editor output\n\nInside PDF Metadata Editor, adjust workspace options and preview PDF Metadata Editor output prior to saving.\nVery large binaries or deeply nested payloads in PDF Metadata Editor depend on tab memory, so verify downloaded copies first.",
@@ -17835,7 +17835,7 @@
 		"seoDescription": "ICO to PNG Converter (/ico-to-png): Unpacks an ICO favicon or app icon into its individual sizes and saves the frame you choose as a PNG with transparency..."
 	},
 	"reading-time": {
-		"whatItIs": "Reading Time on SopKit (/reading-time) lets you estimate reading and speaking time interactively using Reading Time client formulas.\n\n## How Reading Time handles browser state evaluation\n\nBuilt around Reading Time client formulas, Reading Time works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Reading Time—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Reading Time output\n\nInside Reading Time, adjust workspace options and preview Reading Time output prior to saving.\nVery large binaries or deeply nested payloads in Reading Time depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Reading Time on SopKit (/word-counter) lets you estimate reading and speaking time interactively using Reading Time client formulas.\n\n## How Reading Time handles browser state evaluation\n\nBuilt around Reading Time client formulas, Reading Time works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Reading Time—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Reading Time output\n\nInside Reading Time, adjust workspace options and preview Reading Time output prior to saving.\nVery large binaries or deeply nested payloads in Reading Time depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Reading Time evaluates pasted content locally at /reading-time",
 			"Powered by Reading Time client formulas for Reading Time workflows",
@@ -17873,7 +17873,7 @@
 				"answer": "No. Reading Time reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Reading Time (/reading-time): Estimate reading and speaking time with Reading Time client formulas. Runs offline cleanly."
+		"seoDescription": "Reading Time (/word-counter): Estimate reading and speaking time with Reading Time client formulas. Runs offline cleanly."
 	},
 	"pdf-ocr-to-text": {
 		"whatItIs": "PDF OCR to Text on SopKit (/pdf-ocr-to-text) lets you recognize English text on scanned PDF pages locally without uploading your documents interactively using pdf-lib & pdf.js workers.\n\n## How PDF OCR to Text handles page trees and streams\n\nBuilt around pdf-lib & pdf.js workers, PDF OCR to Text works over page trees and streams to deliver document ArrayBuffers strictly in browser RAM.\nInputs in PDF OCR to Text—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking PDF OCR to Text output\n\nInside PDF OCR to Text, adjust workspace options and preview PDF OCR to Text output prior to saving.\nVery large binaries or deeply nested payloads in PDF OCR to Text depend on tab memory, so verify downloaded copies first.",
@@ -18327,7 +18327,7 @@
 		"seoDescription": "Salary Calculator India (CTC to In-Hand) (/salary-calculator-india): Calculate your monthly in-hand salary from annual CTC with PF, professional tax, and..."
 	},
 	"json-paths-list": {
-		"whatItIs": "JSON Path List on SopKit (/json-paths-list) lets you list JSON Pointers and value types in a JSON document interactively using strict ECMAScript JSON parser.\n\n## How JSON Path List handles nested keys and arrays\n\nBuilt around strict ECMAScript JSON parser, JSON Path List works over nested keys and arrays to deliver clean schema transformation strictly in browser RAM.\nInputs in JSON Path List—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking JSON Path List output\n\nInside JSON Path List, adjust workspace options and preview JSON Path List output prior to saving.\nVery large binaries or deeply nested payloads in JSON Path List depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "JSON Path List on SopKit (/json-path-extractor) lets you list JSON Pointers and value types in a JSON document interactively using strict ECMAScript JSON parser.\n\n## How JSON Path List handles nested keys and arrays\n\nBuilt around strict ECMAScript JSON parser, JSON Path List works over nested keys and arrays to deliver clean schema transformation strictly in browser RAM.\nInputs in JSON Path List—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking JSON Path List output\n\nInside JSON Path List, adjust workspace options and preview JSON Path List output prior to saving.\nVery large binaries or deeply nested payloads in JSON Path List depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"JSON Path List evaluates pasted content locally at /json-paths-list",
 			"Powered by strict ECMAScript JSON parser for JSON Path List workflows",
@@ -18365,7 +18365,7 @@
 				"answer": "No. JSON Path List reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "JSON Path List (/json-paths-list): List JSON Pointers and value types in a JSON document with strict ECMAScript JSON parser. Runs offline cleanly."
+		"seoDescription": "JSON Path List (/json-path-extractor): List JSON Pointers and value types in a JSON document with strict ECMAScript JSON parser. Runs offline cleanly."
 	},
 	"image-border": {
 		"whatItIs": "Add Border & Frame on SopKit (/image-border) lets you borders, padding, shadows and a background around photos interactively using offscreen Canvas 2D buffers.\n\n## How Add Border & Frame handles per-pixel RGBA passes\n\nBuilt around offscreen Canvas 2D buffers, Add Border & Frame works over per-pixel RGBA passes to deliver local image re-encoding strictly in browser RAM.\nInputs in Add Border & Frame—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Add Border & Frame output\n\nInside Add Border & Frame, adjust workspace options and preview Add Border & Frame output prior to saving.\nVery large binaries or deeply nested payloads in Add Border & Frame depend on tab memory, so verify downloaded copies first.",
@@ -19106,7 +19106,7 @@
 		"seoDescription": "GitHub URL Parser (/github-url-parser): Owner, repo, branch and path, plus raw, clone and ZIP links with GitHub URL Parser client formulas. Runs offline..."
 	},
 	"qr-code-generator-business": {
-		"whatItIs": "QR Code Generator for Business on SopKit (/qr-code-generator-business) lets you generate optimized qr code generator for business details. Instantly copy or share customized outputs interactively using QR Code Generator for Business client formulas.\n\n## How QR Code Generator for Business handles browser state evaluation\n\nBuilt around QR Code Generator for Business client formulas, QR Code Generator for Business works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in QR Code Generator for Business—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking QR Code Generator for Business output\n\nInside QR Code Generator for Business, adjust workspace options and preview QR Code Generator for Business output prior to saving.\nVery large binaries or deeply nested payloads in QR Code Generator for Business depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "QR Code Generator for Business on SopKit (/qr-code-generator) lets you generate optimized qr code generator for business details. Instantly copy or share customized outputs interactively using QR Code Generator for Business client formulas.\n\n## How QR Code Generator for Business handles browser state evaluation\n\nBuilt around QR Code Generator for Business client formulas, QR Code Generator for Business works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in QR Code Generator for Business—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking QR Code Generator for Business output\n\nInside QR Code Generator for Business, adjust workspace options and preview QR Code Generator for Business output prior to saving.\nVery large binaries or deeply nested payloads in QR Code Generator for Business depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"QR Code Generator for Business evaluates pasted content locally at /qr-code-generator-business",
 			"Powered by QR Code Generator for Business client formulas for QR Code Generator for Business workflows",
@@ -19144,7 +19144,7 @@
 				"answer": "No. QR Code Generator for Business reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "QR Code Generator for Business (/qr-code-generator-business): Generate optimized qr code generator for business details. Instantly copy or share customized..."
+		"seoDescription": "QR Code Generator for Business (/qr-code-generator): Generate optimized qr code generator for business details. Instantly copy or share customized..."
 	},
 	"sgpa-calculator": {
 		"whatItIs": "SGPA Calculator on SopKit (/sgpa-calculator) lets you compute your Semester Grade Point Average (SGPA) based on course credits and grade points earned interactively using SGPA Calculator client formulas.\n\n## How SGPA Calculator handles browser state evaluation\n\nBuilt around SGPA Calculator client formulas, SGPA Calculator works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in SGPA Calculator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking SGPA Calculator output\n\nInside SGPA Calculator, adjust workspace options and preview SGPA Calculator output prior to saving.\nVery large binaries or deeply nested payloads in SGPA Calculator depend on tab memory, so verify downloaded copies first.",
@@ -19721,7 +19721,7 @@
 		"seoDescription": "Random Number Generator (/random-number): Secure random numbers in any range, unique or sorted with Random Number Generator client formulas. Runs offline..."
 	},
 	"split-bill": {
-		"whatItIs": "Split Bill Calculator on SopKit (/split-bill) lets you split a bill and tip between people interactively using Split Bill Calculator client formulas.\n\n## How Split Bill Calculator handles browser state evaluation\n\nBuilt around Split Bill Calculator client formulas, Split Bill Calculator works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Split Bill Calculator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Split Bill Calculator output\n\nInside Split Bill Calculator, adjust workspace options and preview Split Bill Calculator output prior to saving.\nVery large binaries or deeply nested payloads in Split Bill Calculator depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Split Bill Calculator on SopKit (/tip-calculator) lets you split a bill and tip between people interactively using Split Bill Calculator client formulas.\n\n## How Split Bill Calculator handles browser state evaluation\n\nBuilt around Split Bill Calculator client formulas, Split Bill Calculator works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Split Bill Calculator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Split Bill Calculator output\n\nInside Split Bill Calculator, adjust workspace options and preview Split Bill Calculator output prior to saving.\nVery large binaries or deeply nested payloads in Split Bill Calculator depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Split Bill Calculator evaluates pasted content locally at /split-bill",
 			"Powered by Split Bill Calculator client formulas for Split Bill Calculator workflows",
@@ -19759,7 +19759,7 @@
 				"answer": "No. Split Bill Calculator reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Split Bill Calculator (/split-bill): Split a bill and tip between people with Split Bill Calculator client formulas. Runs offline cleanly."
+		"seoDescription": "Split Bill Calculator (/tip-calculator): Split a bill and tip between people with Split Bill Calculator client formulas. Runs offline cleanly."
 	},
 	"json-stats": {
 		"whatItIs": "JSON Statistics on SopKit (/json-stats) lets you count JSON values, types, keys and nesting depth interactively using strict ECMAScript JSON parser.\n\n## How JSON Statistics handles nested keys and arrays\n\nBuilt around strict ECMAScript JSON parser, JSON Statistics works over nested keys and arrays to deliver clean schema transformation strictly in browser RAM.\nInputs in JSON Statistics—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking JSON Statistics output\n\nInside JSON Statistics, adjust workspace options and preview JSON Statistics output prior to saving.\nVery large binaries or deeply nested payloads in JSON Statistics depend on tab memory, so verify downloaded copies first.",

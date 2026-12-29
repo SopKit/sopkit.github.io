@@ -1,29 +1,45 @@
 import { Mp3Encoder } from '@breezystack/lamejs';
 
+// Messages in: { start: { channels, rate, bitrate } }, then any number of { samples: Float32Array[] }, then { end: true }.
+// Messages out: { taken: true } after each block, { chunks } at the end, or { error }.
 const frameLength = 1152;
-function samples(channel, start) {
-  const end = Math.min(channel.length, start + frameLength);
-  const result = new Int16Array(end - start);
-  for (let index = start; index < end; index++) {
-    const sample = Math.max(-1, Math.min(1, channel[index]));
-    result[index - start] = Math.round(sample * (sample < 0 ? 32768 : 32767));
-  }
-  return result;
+let encoder;
+let waiting = [];
+let filled = 0;
+let chunks = [];
+
+function toInt16(sample) {
+  const value = Math.max(-1, Math.min(1, sample));
+  return Math.round(value * (value < 0 ? 32768 : 32767));
 }
 
-self.onmessage = ({ data: { channels, rate, bitrate } }) => {
+function encode(length) {
+  const [left, right] = waiting.map(channel => channel.slice(0, length));
+  const chunk = encoder.encodeBuffer(left, right);
+  if (chunk.length) chunks.push(chunk);
+  filled = 0;
+}
+
+self.onmessage = ({ data }) => {
   try {
-    const encoder = new Mp3Encoder(channels.length, rate, bitrate);
-    const chunks = [];
-    for (let start = 0; start < channels[0].length; start += frameLength) {
-      const left = samples(channels[0], start);
-      const right = channels.length === 2 ? samples(channels[1], start) : undefined;
-      const chunk = encoder.encodeBuffer(left, right);
-      if (chunk.length) chunks.push(chunk);
+    if (data.start) {
+      const { channels, rate, bitrate } = data.start;
+      encoder = new Mp3Encoder(channels, rate, bitrate);
+      waiting = Array.from({ length: channels }, () => new Int16Array(frameLength));
+      filled = 0;
+      chunks = [];
+    } else if (data.samples) {
+      for (let index = 0; index < data.samples[0].length; index++) {
+        waiting.forEach((channel, position) => { channel[filled] = toInt16(data.samples[position][index]); });
+        if (++filled === frameLength) encode(frameLength);
+      }
+      self.postMessage({ taken: true });
+    } else if (data.end) {
+      if (filled) encode(filled);
+      const tail = encoder.flush();
+      if (tail.length) chunks.push(tail);
+      self.postMessage({ chunks }, [...new Set(chunks.map(chunk => chunk.buffer))]);
     }
-    const tail = encoder.flush();
-    if (tail.length) chunks.push(tail);
-    self.postMessage({ chunks }, chunks.map(chunk => chunk.buffer));
   } catch (error) {
     self.postMessage({ error: error.message ?? String(error) });
   }

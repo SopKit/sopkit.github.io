@@ -1,200 +1,79 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import { 
-    Download, 
-    Code as CodeIcon,
-    ShieldCheck,
-    Check,
-    Copy,
-    Trash2,
-    Settings,
-    Sparkles
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { toast } from "sonner";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import { useCallback, useState } from "react";
+import { SwitchRow } from "@/components/tools/developer/dev-ui";
+import { ToolModeTabs } from "@/components/tools/shared/design-system";
+import LiveText from "@/components/tools/text/LiveText";
+import { decodeEntities } from "@/lib/dev/html-entities";
+import { escapeForXml, namesToNumbers, removeForbidden } from "@/lib/text/xml-entities";
+
+type Mode = "names" | "escape" | "read";
+
+const SAMPLES: Record<Mode, string> = {
+	names: "<p>Caf&eacute; &amp; bar&nbsp;&mdash; open 9&ndash;17 &copy; 2026</p>\n<a href=\"/menu?day=1&lang=en\">Fish & chips</a>",
+	escape: `<h1 class="top">Tom & Jerry's</h1>`,
+	read: "&lt;p&gt;Caf&#233; &amp;amp; bar&lt;/p&gt;",
+};
+const HINTS: Record<Mode, string> = {
+	names: "Makes HTML fit for an XML file or feed: names such as &nbsp; become numbers, and a single & becomes &amp;. Tags stay tags.",
+	escape: "Makes every tag visible text. Use it to put HTML into one XML element.",
+	read: "Turns names and numbers back into characters.",
+};
+
+let holder: HTMLTextAreaElement | undefined;
+/** The browser's own parser knows every HTML name. A textarea never runs scripts or loads images. */
+function readName(reference: string): string {
+	holder ??= document.createElement("textarea");
+	holder.innerHTML = reference;
+	return holder.value;
+}
 
 export default function HtmlToXmlEntitiesTool() {
-    const [inputText, setInputText] = useState<string>(`<div class="header">
-  <h1>SopKit XML Converter</h1>
-  <p>Escape & display special tags safely.</p>
-</div>`);
+	const [mode, setMode] = useState<Mode>("names");
+	const [quotes, setQuotes] = useState(true);
+	const [ascii, setAscii] = useState(false);
+	const convert = useCallback(
+		(input: string) => {
+			const notes: string[] = [];
+			if (mode === "read") {
+				const result = decodeEntities(input, { requireSemicolon: true, parseHtml: readName });
+				if (result.unknown.length) notes.push(`Unknown names, left as they are: ${result.unknown.slice(0, 8).join(", ")}.`);
+				if (result.remaining) notes.push("Entities are left in the result, so the text was escaped twice. Press \"Use as input\" to read it once more.");
+				return { text: result.output, notes };
+			}
+			const { text, removed } = removeForbidden(input);
+			if (removed) notes.push(`${removed} control ${removed === 1 ? "character was" : "characters were"} removed, because XML 1.0 does not allow them.`);
+			if (mode === "escape") return { text: escapeForXml(text, { quotes, ascii }), notes };
+			const result = namesToNumbers(text, readName);
+			if (result.replaced.length) notes.push(`Replaced: ${result.replaced.slice(0, 12).map((item) => `${item.name} by ${item.to}${item.count > 1 ? ` (${item.count} times)` : ""}`).join(", ")}${result.replaced.length > 12 ? " and more" : ""}.`);
+			if (result.ampersands) notes.push(`${result.ampersands} plain & ${result.ampersands === 1 ? "sign" : "signs"} became &amp;.`);
+			if (result.unknown.length) notes.push(`No HTML names, now shown as text: ${result.unknown.slice(0, 8).join(", ")}.`);
+			return { text: ascii ? result.text.replace(/[^\u0000-\u007f]/gu, (character) => `&#${character.codePointAt(0)};`) : result.text, notes };
+		},
+		[mode, quotes, ascii],
+	);
 
-    const [outputText, setOutputText] = useState("");
-    const [mode, setMode] = useState<"escape" | "unescape">("escape");
-    const [copiedFormat, setCopiedFormat] = useState<string | null>(null);
-
-    const processCodec = useCallback(() => {
-        const text = inputText.trim();
-        if (!text) {
-            setOutputText("");
-            return;
-        }
-
-        if (mode === "escape") {
-            const escaped = text
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&apos;");
-            setOutputText(escaped);
-        } else {
-            const unescaped = text
-                .replace(/&lt;/g, "<")
-                .replace(/&gt;/g, ">")
-                .replace(/&quot;/g, '"')
-                .replace(/&apos;/g, "'")
-                .replace(/&amp;/g, "&");
-            setOutputText(unescaped);
-        }
-    }, [inputText, mode]);
-
-    useEffect(() => {
-        processCodec();
-    }, [inputText, mode, processCodec]);
-
-    const copyToClipboard = async () => {
-        if (!outputText) return;
-        try {
-            await navigator.clipboard.writeText(outputText);
-            setCopiedFormat("entities");
-            setTimeout(() => setCopiedFormat(null), 1500);
-            toast.success("Result copied to clipboard.");
-        } catch (err) {
-            console.error(err);
-        }
-    };
-
-    const clearAll = () => {
-        setInputText("");
-        setOutputText("");
-    };
-
-    const downloadCode = () => {
-        if (!outputText) return;
-        const blob = new Blob([outputText], { type: "text/plain;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = mode === "escape" ? `escaped_xml.txt` : `unescaped_html.txt`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-    };
-
-    return (
-        <div className="space-y-8 max-w-5xl mx-auto">
-            {/* Privacy Badge */}
-            <div className="flex items-center gap-2 p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-sm backdrop-blur-sm">
-                <ShieldCheck className="h-4.5 w-4.5 text-emerald-500 shrink-0" />
-                <span>🔒 Browser-Based Sandbox: HTML to XML entity conversions are processed locally in your browser memory. No data is stored or logged.</span>
-            </div>
-
-            {/* Header Section */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card/20 p-6 border border-border/40 backdrop-blur-sm rounded-2xl">
-                <div className="flex items-center gap-4">
-                    <div className="p-3 bg-primary/10 text-primary rounded-xl">
-                        <CodeIcon className="h-6 w-6" />
-                    </div>
-                    <div>
-                        <h2 className="text-xl font-bold">XML Entity Escaper & Unescaper</h2>
-                        <p className="text-xs text-muted-foreground">Escape HTML tags to XML safe codes, or unescape XML entity tags back to plain markup locally</p>
-                    </div>
-                </div>
-                <div className="flex items-center gap-2 flex-wrap">
-                    <Button 
-                        variant="outline" 
-                        onClick={clearAll}
-                        className="border-destructive/20 text-destructive hover:bg-destructive/10 text-xs font-bold"
-                    >
-                        <Trash2 className="mr-2 h-4 w-4" /> Clear
-                    </Button>
-                </div>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-                {/* Options Panel */}
-                <div className="space-y-4">
-                    <Card className="p-5 border border-border/40 bg-card/25 backdrop-blur-sm rounded-2xl space-y-4 shadow-sm text-xs font-semibold">
-                        <h4 className="font-bold text-xs uppercase tracking-widest text-muted-foreground flex items-center gap-1.5 border-b border-border/10 pb-2">
-                            <Settings className="w-3.5 h-3.5" /> Options
-                        </h4>
-
-                        <div className="space-y-1.5">
-                            <Label htmlFor="mode-select" className="text-[10px] font-bold text-muted-foreground uppercase">Action</Label>
-                            <select
-                                id="mode-select"
-                                value={mode}
-                                onChange={(e) => setMode(e.target.value as "escape" | "unescape")}
-                                className="w-full h-9 px-3 rounded-lg border border-border/35 bg-background text-xs"
-                            >
-                                <option value="escape">Escape XML/HTML</option>
-                                <option value="unescape">Unescape Entities</option>
-                            </select>
-                        </div>
-                    </Card>
-                </div>
-
-                {/* Editor Workspace Panels */}
-                <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-3.5">
-                        <Label htmlFor="input-text" className="text-xs font-bold text-muted-foreground uppercase flex items-center gap-1.5 px-1">
-                            <Settings className="w-3.5 h-3.5" /> Source Data
-                        </Label>
-                        <Textarea 
-                            id="input-text"
-                            value={inputText}
-                            onChange={(e) => setInputText(e.target.value)}
-                            className="font-mono text-xs leading-relaxed border-border/30 bg-background/50 h-[380px] resize-none focus-visible:ring-primary/20 rounded-2xl p-4"
-                            placeholder={mode === "escape" ? "Type raw HTML/XML to escape (e.g. <div>)..." : "Paste escaped XML tags (e.g. &lt;div&gt;)..."}
-                        />
-                    </div>
-
-                    <div className="space-y-3.5">
-                        <div className="flex justify-between items-center px-1">
-                            <Label className="text-xs font-bold text-muted-foreground uppercase flex items-center gap-1.5">
-                                <Sparkles className="w-3.5 h-3.5 text-primary" /> Entity Output
-                            </Label>
-                            {outputText && (
-                                <div className="flex gap-1.5">
-                                    <Button aria-label="Copy converted text"
-                                        variant="ghost" 
-                                        size="sm" 
-                                        onClick={copyToClipboard}
-                                        className="h-7 text-[10px] font-bold gap-1 px-2.5 rounded-lg border hover:bg-muted"
-                                    >
-                                        {copiedFormat === "entities" ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3 text-primary" />}
-                                    </Button>
-                                    <Button aria-label="Download converted text"
-                                        variant="ghost" 
-                                        size="sm" 
-                                        onClick={downloadCode}
-                                        className="h-7 text-[10px] font-bold gap-1 px-2.5 rounded-lg border hover:bg-muted"
-                                    >
-                                        <Download className="w-3 h-3 text-primary" />
-                                    </Button>
-                                </div>
-                            )}
-                        </div>
-                        <Card className="border border-border/40 rounded-2xl overflow-hidden shadow-lg h-[380px] flex flex-col bg-white">
-                            <div className="flex-1 overflow-auto p-6 font-mono text-xs leading-relaxed text-black bg-white select-text">
-                                {outputText ? (
-                                    <pre className="whitespace-pre-wrap break-all">{outputText}</pre>
-                                ) : (
-                                    <div className="h-full flex items-center justify-center text-center text-xs text-muted-foreground font-medium max-w-xs mx-auto">
-                                        Converted plain text or entity strings will appear here automatically.
-                                    </div>
-                                )}
-                            </div>
-                        </Card>
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
+	return (
+		<LiveText
+			sample={SAMPLES[mode]}
+			inputLabel={mode === "read" ? "Text with entities" : "HTML or text"}
+			outputLabel={mode === "read" ? "Plain characters" : "XML text"}
+			placeholder="Paste HTML here"
+			convert={convert}
+			copyLabel="Copy result"
+			saveAs={mode === "read" ? "text.txt" : "result.xml"}
+			mono
+			reuse={{ label: "Use as input" }}
+			options={
+				<>
+					<ToolModeTabs ariaLabel="What to do" value={mode} onChange={(value) => setMode(value as Mode)} tabs={[{ value: "names", label: "Fix HTML names" }, { value: "escape", label: "Escape everything" }, { value: "read", label: "Read entities" }]} />
+					<p className="text-sm text-(--color-text-secondary)">{HINTS[mode]}</p>
+					<div className="grid gap-4 sm:grid-cols-2">
+						{mode === "escape" && <SwitchRow id="entities-quotes" label={"Escape \" and ' too"} hint="Needed inside attributes" checked={quotes} onChange={setQuotes} />}
+						{mode !== "read" && <SwitchRow id="entities-ascii" label="Write é and other letters as numbers" hint="For systems that only accept ASCII" checked={ascii} onChange={setAscii} />}
+					</div>
+				</>
+			}
+		/>
+	);
 }

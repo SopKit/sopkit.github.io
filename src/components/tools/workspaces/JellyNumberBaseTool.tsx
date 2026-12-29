@@ -1,149 +1,135 @@
 "use client";
 
 import * as React from "react";
-import { AlertTriangle, Check, Copy } from "lucide-react";
-import { ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
-import { Button } from "@/components/ui/button";
+import { Binary } from "lucide-react";
+import { ToolField, ToolGrid, ToolGridMain, ToolGridSide, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { CopyValueButton } from "@/components/tools/units/CopyValueButton";
+import { Readout } from "@/components/tools/units/Readout";
+import { SelectField } from "@/components/tools/units/SelectField";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { bitLength, digitRange, fixedWidth, groupDigits, parseInBase, toBase } from "@/lib/units/number-base";
 
-type Base = 2 | 8 | 10 | 16;
-
-const BASES: Array<{ base: Base; label: string; prefix: string }> = [
-	{ base: 16, label: "Hexadecimal (Base 16)", prefix: "0x" },
-	{ base: 10, label: "Decimal (Base 10)", prefix: "" },
-	{ base: 8, label: "Octal (Base 8)", prefix: "0o" },
-	{ base: 2, label: "Binary (Base 2)", prefix: "0b" },
+const FIXED: { base: number; label: string }[] = [
+	{ base: 10, label: "Decimal (base 10)" },
+	{ base: 16, label: "Hexadecimal (base 16)" },
+	{ base: 8, label: "Octal (base 8)" },
+	{ base: 2, label: "Binary (base 2)" },
 ];
 
-const PREFIX_MAP: Record<Base, string> = { 2: "0b", 8: "0o", 10: "", 16: "0x" };
-const STRIP_MAP: Record<Base, RegExp> = { 2: /^0b/i, 8: /^0o/i, 10: /^/, 16: /^0x/i };
-const VALID_MAP: Record<Base, RegExp> = {
-	2: /^[01]+$/,
-	8: /^[0-7]+$/,
-	10: /^[0-9]+$/,
-	16: /^[0-9a-fA-F]+$/,
-};
+const OTHER_BASES = Array.from({ length: 35 }, (_, i) => i + 2)
+	.filter((base) => ![2, 8, 10, 16].includes(base))
+	.map((base) => ({ value: String(base), label: `Base ${base}` }));
 
-function parseBigIntBase(input: string, base: Base): bigint {
-	const clean = input.trim().replace(/[_\s]/g, "");
-	if (!clean) throw new Error("Empty number");
-	const negative = clean.startsWith("-");
-	const body = negative || clean.startsWith("+") ? clean.slice(1) : clean;
-	if (!body) throw new Error("Invalid number");
-
-	const digits = body.replace(STRIP_MAP[base], "");
-	if (!VALID_MAP[base].test(digits)) {
-		throw new Error(`Invalid base-${base} digit`);
-	}
-	const val = BigInt(PREFIX_MAP[base] + digits);
-	return negative ? -val : val;
-}
+const WIDTHS = [8, 16, 32, 64].map((bits) => ({ value: String(bits), label: `${bits} bits` }));
 
 export default function JellyNumberBaseTool() {
-	const [value, setValue] = React.useState<bigint | null>(BigInt(0xdeadbeef));
-	const [activeBase, setActiveBase] = React.useState<Base>(16);
-	const [rawInput, setRawInput] = React.useState("DEADBEEF");
-	const [error, setError] = React.useState("");
-	const [copiedBase, setCopiedBase] = React.useState<Base | null>(null);
+	const [active, setActive] = React.useState<{ base: number; raw: string }>({ base: 10, raw: "255" });
+	const [otherBase, setOtherBase] = React.useState(36);
+	const [grouped, setGrouped] = React.useState(true);
+	const [bits, setBits] = React.useState(8);
 
-	const handleChange = (base: Base, text: string) => {
-		setActiveBase(base);
-		setRawInput(text);
-		if (!text.trim()) {
-			setValue(null);
-			setError("");
-			return;
-		}
-		try {
-			setValue(parseBigIntBase(text, base));
-			setError("");
-		} catch (e) {
-			setError(e instanceof Error ? e.message : String(e));
-		}
+	const parsed = React.useMemo(() => parseInBase(active.raw, active.base), [active]);
+	const value = parsed.ok ? parsed.value : null;
+
+	const outputFor = (base: number) => {
+		if (!value) return null;
+		return toBase(value, base);
 	};
+	const register = value ? fixedWidth(value, bits) : null;
+	const length = value ? bitLength(value) : null;
 
-	const displayFor = (base: Base): string => {
-		if (activeBase === base) return rawInput;
-		if (value === null) return "";
-		return value.toString(base).toUpperCase();
+	const renderField = (base: number, id: string, label: string) => {
+		const isActive = active.base === base;
+		const output = isActive ? null : outputFor(base);
+		const text = isActive ? active.raw : output ? (grouped ? groupDigits(output.text, base) : output.text) : "";
+		const error = isActive && parsed.ok === false && active.raw.trim() ? parsed.error : undefined;
+		const hint = output && !output.exact ? (output.repeats ? `Does not end. ${output.repeats} repeats forever.` : "Does not end within 64 places. Cut, not rounded.") : undefined;
+		const plain = isActive ? (value ? toBase(value, base).text : "") : (output?.text ?? "");
+		return (
+			<div key={id} className="flex items-end gap-2">
+				<div className="min-w-0 flex-1">
+					<ToolField label={label} fieldId={id} error={error}>
+						<Input
+							id={id}
+							type="text"
+							autoComplete="off"
+							autoCapitalize="off"
+							spellCheck={false}
+							inputMode={base <= 10 ? "decimal" : "text"}
+							value={text}
+							onChange={(e) => setActive({ base, raw: e.target.value })}
+							className="h-11 font-mono text-base"
+						/>
+					</ToolField>
+					{hint && <p className="mt-1 break-words text-xs text-(--color-text-secondary)">{hint}</p>}
+				</div>
+				<CopyValueButton value={plain} label="Copy" className="shrink-0 self-start mt-[1.625rem]" />
+			</div>
+		);
 	};
-
-	const handleCopy = async (base: Base, text: string) => {
-		if (!text) return;
-		try {
-			await navigator.clipboard.writeText(text);
-			setCopiedBase(base);
-			setTimeout(() => setCopiedBase((prev) => (prev === base ? null : prev)), 1800);
-		} catch {
-			setError("Clipboard access was blocked by your browser.");
-		}
-	};
-
-	const bitLength = value !== null ? (value < 0n ? (-value).toString(2).length : value.toString(2).length) : 0;
 
 	return (
 		<ToolShell>
-			<ToolPanel className="space-y-5">
-				<ToolSectionTitle
-					title="Arbitrary-Precision Base Converter"
-					description="Edit any base field to synchronize Hexadecimal, Decimal, Octal, and Binary representations."
-				/>
-
-				{error && (
-					<div
-						role="alert"
-						className="flex items-start gap-2.5 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 font-mono text-xs text-destructive"
-					>
-						<AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
-						<span>{error}</span>
-					</div>
-				)}
-
-				<div className="grid gap-4">
-					{BASES.map(({ base, label, prefix }) => {
-						const text = displayFor(base);
-						const inputId = `jelly-base-${base}`;
-						const isCopied = copiedBase === base;
-						return (
-							<div key={base} className="space-y-1.5">
-								<div className="flex items-center justify-between gap-2">
-									<Label htmlFor={inputId}>{label}</Label>
-									<Button
-										type="button"
-										variant="outline"
-										size="sm"
-										disabled={!text}
-										onClick={() => void handleCopy(base, prefix + text)}
-										className="rounded-xl"
-									>
-										{isCopied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-										<span>{isCopied ? "Copied" : "Copy"}</span>
-									</Button>
-								</div>
-								<Input
-									id={inputId}
-									type="text"
-									value={text}
-									onChange={(e) => handleChange(base, e.target.value)}
-									className="font-mono text-sm font-semibold rounded-xl"
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle icon={<Binary className="h-4 w-4" aria-hidden="true" />} title="Number" subtitle="Type in any box and the others follow. Fractions, minus signs and 0x, 0o or 0b prefixes are fine." />
+						{FIXED.map(({ base, label }) => renderField(base, `base-${base}`, label))}
+						<div className="space-y-4 border-t border-(--color-border) pt-4">
+							<SelectField
+								id="other-base"
+								label="Another base"
+								value={String(otherBase)}
+								options={OTHER_BASES}
+								onChange={(next) => {
+									// Keep the number, not the digits, when the box being typed in changes base.
+									if (active.base === otherBase) setActive({ base: 10, raw: value ? toBase(value, 10).text : "" });
+									setOtherBase(Number(next));
+								}}
+								className="sm:w-44"
+							/>
+							{renderField(otherBase, "base-other", `Base ${otherBase} (digits ${digitRange(otherBase)})`)}
+						</div>
+						<div className="flex items-center justify-between gap-3 border-t border-(--color-border) pt-4">
+							<Label htmlFor="group-digits">Space digits into groups</Label>
+							<Switch id="group-digits" checked={grouped} onCheckedChange={setGrouped} />
+						</div>
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<ToolPanel>
+						<ToolSectionTitle title="In a register" subtitle="How a processor stores the same number in a fixed number of bits." />
+						<SelectField id="register-bits" label="Width" value={String(bits)} options={WIDTHS} onChange={(next) => setBits(Number(next))} />
+						<div aria-live="polite">
+							{!value ? (
+								<p className="text-sm text-(--color-text-secondary)">Enter a number to see its bits.</p>
+							) : !register ? (
+								<p className="text-sm text-(--color-text-secondary)">Whole numbers only. A fraction needs a floating-point format.</p>
+							) : !register.fits ? (
+								<p className="text-sm text-(--color-text-primary)">
+									Does not fit in {bits} bits{length ? `. It needs ${length}` : ""}.
+								</p>
+							) : (
+								<Readout
+									rows={[
+										{ label: "Bits", value: groupDigits(register.binary ?? "", 2) },
+										{ label: "Hex", value: `0x${register.hex}` },
+										{ label: "Read as unsigned", value: register.unsigned },
+										{ label: "Read as signed", value: register.signed, note: "Two's complement" },
+									]}
 								/>
-							</div>
-						);
-					})}
-				</div>
-
-				{value !== null && (
-					<div className="flex flex-wrap gap-2 pt-1">
-						<span className="inline-flex items-center rounded-full border border-border bg-muted px-3 py-1 font-mono text-xs font-medium text-foreground">
-							Bit Length: {bitLength} bit
-						</span>
-						<span className="inline-flex items-center rounded-full border border-border bg-muted px-3 py-1 font-mono text-xs font-medium text-foreground">
-							Bytes: {Math.ceil(bitLength / 8)}
-						</span>
-					</div>
-				)}
-			</ToolPanel>
+							)}
+						</div>
+						{length !== null && value && (
+							<p className="text-xs text-(--color-text-secondary)">
+								The number itself is {length} {length === 1 ? "bit" : "bits"} long, without a sign.
+							</p>
+						)}
+					</ToolPanel>
+				</ToolGridSide>
+			</ToolGrid>
 		</ToolShell>
 	);
 }

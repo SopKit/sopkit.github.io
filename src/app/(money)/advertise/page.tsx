@@ -1,8 +1,9 @@
 import { constructPageMetadata } from "@/seo/metadata";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/AppLink";
 import { Button } from "@/components/ui/button";
 
+// noindex: see VISITOR_ONLY_ROUTES in src/seo/metadata.ts.
 export const metadata: Metadata = constructPageMetadata({
 	title: "Advertise on SopKit - Sponsor Tools and Categories",
 	description: "Sponsor a SopKit category, tool page, newsletter placement, or contextual sponsored slot for software, education, design, and developer audiences.",

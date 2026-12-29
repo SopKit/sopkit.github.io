@@ -1,96 +1,64 @@
 "use client";
 
-import React, { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { toast } from "sonner";
-import { Copy, Sparkles, Check } from "lucide-react";
+import { useState } from "react";
+import { Store } from "lucide-react";
+import { ToolShell, ToolGrid, ToolGridMain, ToolGridSide, ToolPanel, ToolSectionTitle } from "@/components/tools/shared/design-system";
+import { buildProfile, checkProfile, GBP_LIMIT, type ProfileInput } from "@/lib/writers/business-profile";
+import { AreaRow, DraftPanel, ExampleButtons, TextRow } from "./writer-kit";
+
+const EMPTY: ProfileInput = { name: "", kind: "", area: "", since: "", services: "", customers: "", difference: "", history: "", practical: "" };
+
+const EXAMPLE: ProfileInput = {
+	name: "Rana Cycles",
+	kind: "bicycle repair shop",
+	area: "Kothrud",
+	since: "2011",
+	services: "same-day puncture repair, gear tuning, wheel building, second-hand bikes",
+	customers: "commuters, school children, weekend riders",
+	difference: "We lend you a bike while yours is in the shop",
+	history: "Two brothers run the workshop, and the older one still builds every wheel by hand",
+	practical: "Walk in from nine to seven, Monday to Saturday, or message us before you bring in a wheel build",
+};
 
 export default function GoogleBusinessProfileDescriptionGeneratorTool() {
-  const [topic, setTopic] = useState("");
-  const [results, setResults] = useState<string[]>([]);
-  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+	const [form, setForm] = useState<ProfileInput>(EXAMPLE);
+	const set = (key: keyof ProfileInput) => (value: string) => setForm((c) => ({ ...c, [key]: value }));
 
-  const generate = () => {
-    try {
-      const getResults = () => {
-        
-      const kw = topic.trim() || "SopKit agency in California";
-      return [
-        "Welcome to " + kw + ". We specialize in delivering high-quality, professional solutions designed to meet your specific local needs. With years of experience and a team of dedicated specialists, we are committed to excellence, reliable timing, and customer satisfaction. Get in touch with us today to find out how we can help you succeed!"
-      ];
-    
-      };
-      setResults(getResults());
-      toast.success("Content generated!");
-    } catch {
-      toast.error("Generation error");
-    }
-  };
-
-  const copyResult = (text: string, index: number) => {
-    navigator.clipboard.writeText(text.replace(/\\n/g, "\n"));
-    setCopiedIndex(index);
-    toast.success("Copied!");
-    setTimeout(() => setCopiedIndex(null), 2000);
-  };
-
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <Card className="border-border/60 shadow-sm bg-card/40 backdrop-blur">
-        <CardHeader>
-          <CardTitle className="text-lg flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-primary" />
-            GBP Description Generator Settings
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="topic">Specify Topic or Brand details</Label>
-            <Input
-              id="topic"
-              value={topic}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTopic(e.target.value)}
-              placeholder="e.g., SopKit Plumbing, NYC, Plumbing services"
-            />
-          </div>
-          <Button onClick={generate} className="w-full gap-2">
-            Generate Ideas
-          </Button>
-        </CardContent>
-      </Card>
-
-      <Card className="border-border/60 shadow-sm bg-card/40 backdrop-blur">
-        <CardHeader>
-          <CardTitle className="text-lg">Generated Options</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {results.length > 0 ? (
-            results.map((res, index) => (
-              <div key={index} className="p-4 rounded-lg bg-muted/40 border flex justify-between items-start group">
-                <div className="whitespace-pre-line text-sm leading-relaxed font-sans">
-                  {res.replace(/\\n/g, "\n")}
-                </div>
-                <Button aria-label="Copy business description"
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => copyResult(res, index)}
-                  className="h-8 w-8 p-0 opacity-60 group-hover:opacity-100 transition-opacity ml-2"
-                >
-                  {copiedIndex === index ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
-                </Button>
-              </div>
-            ))
-          ) : (
-            <div className="text-center text-muted-foreground py-12">
-              <Sparkles className="h-12 w-12 mx-auto mb-4 opacity-20" />
-              <p>Your generated content concepts will show up here.</p>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-    </div>
-  );
+	return (
+		<ToolShell>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle
+							icon={<Store className="h-4 w-4" aria-hidden="true" />}
+							title="Facts about the business"
+							subtitle="The boxes start with a made-up shop. Clear them and type your own."
+						/>
+						<ExampleButtons onExample={() => setForm(EXAMPLE)} onClear={() => setForm(EMPTY)} />
+						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+							<TextRow label="Business name" value={form.name} onChange={set("name")} />
+							<TextRow label="What it is" value={form.kind} onChange={set("kind")} placeholder="family dental clinic" />
+							<TextRow label="Areas you serve" value={form.area} onChange={set("area")} />
+							<TextRow label="Open since (year)" value={form.since} onChange={set("since")} inputMode="numeric" error={form.since.trim() && !/^\d{4}$/.test(form.since.trim()) ? "Enter a four-digit year." : undefined} />
+						</div>
+						<TextRow label="Main services or products" value={form.services} onChange={set("services")} hint="Separate with commas, most asked-for first" />
+						<TextRow label="Who comes to you" value={form.customers} onChange={set("customers")} />
+						<AreaRow label="One thing you do that others nearby do not" value={form.difference} onChange={set("difference")} />
+						<AreaRow label="A line of history (optional)" value={form.history} onChange={set("history")} />
+						<AreaRow label="How to use you (optional)" value={form.practical} onChange={set("practical")} hint="Walk in, book first, call-outs, languages spoken, parking" />
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<DraftPanel
+						title="Description"
+						draft={buildProfile(form)}
+						filename="business-description.txt"
+						limit={{ max: GBP_LIMIT, what: "the description field" }}
+						check={checkProfile}
+						note="You can also clear this box and paste the description you use now. The same checks run on it."
+					/>
+				</ToolGridSide>
+			</ToolGrid>
+		</ToolShell>
+	);
 }

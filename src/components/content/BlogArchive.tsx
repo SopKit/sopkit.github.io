@@ -1,5 +1,5 @@
 import { SITE_URL } from "@/constants/config";
-import Link from "next/link";
+import Link from "@/components/shared/AppLink";
 import { getSortedBlogs } from "@/lib/blog";
 import BreadcrumbsEnhanced from "@/components/seo/BreadcrumbsEnhanced";
 import { Fragment, Suspense } from "react";

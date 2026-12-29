@@ -116,7 +116,7 @@ const DEDICATED_CANONICAL_ROUTES = new Set([
   "neet-photo-resizer",
   "jee-photo-resizer",
   "resize-image-in-cm",
-  "resize-image-in-mm",
+  "signature-resizer-under-20kb",
   "image-dpi-converter",
   "75-attendance-calculator",
   "sgpa-calculator",

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/AppLink";
 import type { Tool, Category } from "@/lib/tools";
 import { pageHref } from "@/seo/canonical";
 
@@ -11,14 +11,14 @@ function getCategoryDescriptionJSX(slug: string, originalDesc: string) {
 	if (slug === "generators") {
 		return (
 			<>
-				Create viral content with AI-powered fun generators like our popular <Link href="/ai-image-generator/" className="text-primary hover:underline font-semibold">AI Image Generator</Link>, <Link href="/qr-code-generator/" className="text-primary hover:underline font-semibold">QR Code Generator</Link>, and <Link href="/password-generator/" className="text-primary hover:underline font-semibold">Secure Password Generator</Link>.
+				Make codes, passwords, letters and pictures with the <Link href="/ai-image-generator/" className="text-primary hover:underline font-semibold">AI Image Generator</Link>, <Link href="/qr-code-generator/" className="text-primary hover:underline font-semibold">QR Code Generator</Link>, and <Link href="/password-generator/" className="text-primary hover:underline font-semibold">Secure Password Generator</Link>.
 			</>
 		);
 	}
 	if (slug === "image") {
 		return (
 			<>
-				Edit, compress and convert graphics locally with tools like the fast <Link href="/image-compressor/" className="text-primary hover:underline font-semibold">Image Compressor</Link>, <Link href="/resize-image-in-pixels/" className="text-primary hover:underline font-semibold">Image Resizer</Link>, and <Link href="/webp-to-png/" className="text-primary hover:underline font-semibold">WebP to PNG Converter</Link>.
+				Edit, compress and convert graphics locally with tools like the fast <Link href="/image-compressor/" className="text-primary hover:underline font-semibold">Image Compressor</Link>, <Link href="/image-resizer/" className="text-primary hover:underline font-semibold">Image Resizer</Link>, and <Link href="/webp-to-png/" className="text-primary hover:underline font-semibold">WebP to PNG Converter</Link>.
 			</>
 		);
 	}
@@ -70,10 +70,10 @@ export default function ToolCategoryGuidePage({ category, relatedCategories }: T
 							Tool Guides
 						</p>
 						<h1 className="text-3xl md:text-5xl font-bold tracking-tight max-w-4xl">
-							Best Free {category.name} Online
+							{category.name}: Guide and Full List
 						</h1>
 						<p className="mt-6 text-base md:text-lg text-muted-foreground max-w-3xl leading-relaxed">
-							{getCategoryDescriptionJSX(category.slug, category.description)} Explore the most useful free tools in this category, from beginner workflows to pro-level productivity.
+							{getCategoryDescriptionJSX(category.slug, category.description)}
 						</p>
 						<div className="mt-8 flex flex-wrap gap-3">
 							{relatedCategories.slice(0, 4).map((related) => (
@@ -90,29 +90,9 @@ export default function ToolCategoryGuidePage({ category, relatedCategories }: T
 				</section>
 
 				<section className="container mx-auto max-w-6xl px-4 py-12 md:py-16">
-					<div className="rounded-2xl border border-border/60 bg-card/50 p-6 md:p-8">
-						<h2 className="text-2xl font-semibold tracking-tight">Why use {category.name} tools?</h2>
-						<p className="mt-4 text-muted-foreground leading-relaxed">
-							These tools help with the most common tasks in {category.name.toLowerCase()}. Each one is chosen for speed, reliability, and ease of use.
-						</p>
-						<div className="mt-6 grid gap-4 sm:grid-cols-2">
-							{[
-								`Fast access to ${category.name.toLowerCase()} workflows`,
-								"No signup required for quick results",
-								"Browser-first tools with responsive design",
-							].map((item) => (
-								<div key={item} className="rounded-2xl border border-border/70 bg-background p-4">
-									<p className="font-medium">{item}</p>
-								</div>
-							))}
-						</div>
-					</div>
-				</section>
-
-				<section className="container mx-auto max-w-6xl px-4 py-12 md:py-16">
-					<h2 className="text-3xl font-bold tracking-tight">Top {category.name} tools</h2>
+					<h2 className="text-3xl font-bold tracking-tight">All {category.name.toLowerCase().replace(/pdf/g, "PDF").replace(/seo/g, "SEO").replace(/^ai /, "AI ")}</h2>
 					<p className="mt-4 text-muted-foreground leading-relaxed max-w-3xl">
-						Browse the full list of tools in this category with quick access to each workflow.
+						Every tool in this category, with one line on what it does.
 					</p>
 					<div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
 						{category.tools.map((tool: Tool) => (

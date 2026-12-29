@@ -54,7 +54,7 @@ function parseSubtitles(raw) {
 export async function plainSubtitleCues(source) {
   const { decode } = await import('he');
   return source.parsed.flatMap(part => part.captions ? [{
-    start: part.start, end: part.end, lines: part.captions.map(line => decode(line.replace(captionTags, ''))),
+    start: part.start, end: part.end, lines: part.captions.map(line => decode(line.replace(captionTags, '').replace(/\{\\[^}]*\}/g, ''))),
   }] : []);
 }
 

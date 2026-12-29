@@ -63,7 +63,7 @@ export const INTENT_MAP: IntentRule[] = [
 	},
 	{
 		triggers: ["combine pdf", "join pdf", "merge files", "put pdfs together", "pdf merge"],
-		targetSlugs: ["pdf-merger", "pdf-interleave", "pdf-duplex-collate"],
+		targetSlugs: ["pdf-merger", "pdf-interleave"],
 		explanation: "Best match for combining multiple PDF documents",
 	},
 	{
@@ -93,7 +93,7 @@ export const INTENT_MAP: IntentRule[] = [
 	},
 	{
 		triggers: ["word count", "character count", "reading time", "letter counter"],
-		targetSlugs: ["word-counter", "character-counter", "reading-time", "text-analyzer"],
+		targetSlugs: ["word-counter", "character-counter", "text-analyzer"],
 		explanation: "Best match for real-time word and character counting metrics",
 	},
 	{

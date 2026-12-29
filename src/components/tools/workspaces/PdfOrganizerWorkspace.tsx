@@ -12,6 +12,7 @@ import {
 	Lock,
 	RotateCw,
 	Trash2,
+	Undo2,
 	Upload,
 } from "lucide-react";
 import {
@@ -180,7 +181,13 @@ export function PdfOrganizerWorkspace(_props: PdfOrganizerToolProps) {
 				setDoc(null);
 				setTiles([]);
 				setLocked(isLocked);
-				setLoadError(err instanceof Error ? err.message : "Could not open this PDF.");
+				setLoadError(
+					isLocked
+						? password
+							? "That password does not open this PDF. Check capital letters and try again."
+							: "This PDF needs a password to open. Type it below."
+						: "This file could not be opened as a PDF. It may be damaged, incomplete or a different kind of file.",
+				);
 				setLoading(false);
 			}
 		})();
@@ -209,6 +216,10 @@ export function PdfOrganizerWorkspace(_props: PdfOrganizerToolProps) {
 
 	const maxChunk = Math.max(0, Math.ceil(tiles.length / CHUNK_SIZE) - 1);
 	const actualChunk = Math.min(chunk, maxChunk);
+
+	const changed =
+		doc !== null &&
+		(tiles.length !== doc.numPages || tiles.some((tile, position) => tile.index !== position || tile.rotation !== 0));
 
 	const moveTile = (from: number, to: number) => {
 		setTiles((current) => {
@@ -265,6 +276,9 @@ export function PdfOrganizerWorkspace(_props: PdfOrganizerToolProps) {
 				}
 				output.addPage(page);
 			});
+			// A link from a kept page would otherwise carry a deleted page along, unseen.
+			const { dropHiddenPages } = await import("@/lib/pdf/drop-hidden-pages");
+			await dropHiddenPages(output);
 			const saved = await output.save();
 			const outputBytes = new Uint8Array(saved);
 			triggerDownload(
@@ -388,6 +402,19 @@ export function PdfOrganizerWorkspace(_props: PdfOrganizerToolProps) {
 									className="mb-0"
 								/>
 								<div className="flex flex-wrap items-center gap-2">
+									<Button
+										type="button"
+										variant="outline"
+										disabled={busy || !changed}
+										onClick={() => {
+											setTiles(Array.from({ length: doc.numPages }, (_, index) => ({ index, rotation: 0 })));
+											setChunk(0);
+										}}
+										className="gap-1.5 rounded-xl"
+									>
+										<Undo2 className="h-4 w-4" />
+										Restore original
+									</Button>
 									<Button
 										type="button"
 										variant="outline"

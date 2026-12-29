@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { getToolByRoute } from "@/lib/tools";
-import SeoToolsSuite from "@/components/tools/implementations/SeoToolsSuite";
+import KeywordDensityChecker from "@/components/tools/seo/KeywordDensityChecker";
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
@@ -20,7 +20,7 @@ export default async function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<SeoToolsSuite toolId="keyword-density-checker" />
+			<KeywordDensityChecker />
 		</ToolLayout>
 	);
 }

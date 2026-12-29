@@ -1,551 +1,559 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
-import { Upload, Download, ZoomIn, ZoomOut, RotateCw, Check, Grid, FileImage, Trash2, Shield, Settings2, Printer } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+/**
+ * @file src/components/tools/exam/PassportPhotoMaker.tsx
+ * @description Upload file and print sheet for passport, OCI and visa photos.
+ * Sizes come from `src/lib/exam/passport-photos.ts`.
+ */
+
+import { Download, FileText, RotateCw, Trash2 } from "lucide-react";
+import * as React from "react";
+
+import {
+	ToolDropzone,
+	ToolField,
+	ToolFileBar,
+	ToolGrid,
+	ToolGridMain,
+	ToolGridSide,
+	ToolModeTabs,
+	ToolPanel,
+	ToolPreviewFrame,
+	ToolSectionTitle,
+	ToolShell,
+} from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { toast } from "sonner";
+import {
+	backgroundOf,
+	closePhoto,
+	encodeCanvas,
+	hasTransparency,
+	jpegBlob,
+	jpegEncoder,
+	type OpenedPhoto,
+	openPhoto,
+	quarterTurn,
+	renderUpload,
+} from "@/lib/exam/exam-canvas";
+import { RULES_CHECKED_ON } from "@/lib/exam/exam-rules";
+import { formatKb, pixelProblem, rangeProblem } from "@/lib/exam/file-size";
+import { type BackgroundVerdict, CENTRED, cropRect, type Framing, sheetLayout } from "@/lib/exam/frame";
+import { mmToPixels, PAPERS, PASSPORT_PHOTOS, SHEET_GAP } from "@/lib/exam/passport-photos";
+import { makeSurface, saveBlob } from "@/lib/image/print-render";
+import { cn } from "@/lib/utils";
+
+import { Framer } from "./Framer";
+import { type Check, CheckList, Message } from "./parts";
+import { BACKGROUND } from "./UploadFileStudio";
+
+const SHEET_DPI = 300;
+
+const FILLS = [
+	{ value: "#ffffff", label: "White" },
+	{ value: "#dbe9f6", label: "Light blue" },
+	{ value: "#ededed", label: "Light gray" },
+];
+
+interface UploadFile {
+	url: string;
+	bytes: Uint8Array;
+	over: boolean;
+	width: number;
+	height: number;
+	enlarged: number;
+	background: BackgroundVerdict;
+}
+
+interface Sheet {
+	url: string;
+	blob: Blob;
+	bytes: Uint8Array;
+	width: number;
+	height: number;
+}
 
 export default function PassportPhotoMaker() {
-    const [image, setImage] = useState(null);
-    const [previewUrl, setPreviewUrl] = useState("");
-    const [originalInfo, setOriginalInfo] = useState(null);
-    
-    // Passport settings
-    const [preset, setPreset] = useState("3.5x4.5"); // "3.5x4.5" (Standard Passport), "5.1x5.1" (2x2 inches)
-    const [bgPreset, setBgPreset] = useState("original"); // "original", "white", "blue", "light-grey"
-    const [sheetSize, setSheetSize] = useState("single"); // "single", "A4-grid", "4x6-grid"
-    
-    // Zoom/Pan/Rotation state
-    const [zoom, setZoom] = useState(1);
-    const [offsetX, setOffsetX] = useState(0);
-    const [offsetY, setOffsetY] = useState(0);
-    const [rotation, setRotation] = useState(0); // in degrees: 0, 90, 180, 270
-    
-    // Dragging state
-    const [isDragging, setIsDragging] = useState(false);
-    const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
-    
-    // Output state
-    const [processing, setProcessing] = useState(false);
-    const [outputUrl, setOutputUrl] = useState("");
-    const [outputSizeKb, setOutputSizeKb] = useState(0);
-    
-    const fileInputRef = useRef(null);
-    const canvasRef = useRef(null);
-    const containerRef = useRef(null);
+	const id = React.useId();
+	const [presetId, setPresetId] = React.useState(PASSPORT_PHOTOS[0].id);
+	const preset = PASSPORT_PHOTOS.find((entry) => entry.id === presetId) ?? PASSPORT_PHOTOS[0];
+	const [size, setSize] = React.useState({ width: String(preset.width), height: String(preset.height) });
+	const [maxKb, setMaxKb] = React.useState(String(preset.maxKb));
+	const [view, setView] = React.useState<"upload" | "print">("upload");
+	const [paperId, setPaperId] = React.useState(PAPERS[0].id);
+	const [copies, setCopies] = React.useState("");
+	const [photo, setPhoto] = React.useState<OpenedPhoto | null>(null);
+	const [clear, setClear] = React.useState(false);
+	const [backdrop, setBackdrop] = React.useState(FILLS[0].value);
+	const [framing, setFraming] = React.useState<Framing>(CENTRED);
+	const [file, setFile] = React.useState<UploadFile | null>(null);
+	const [sheet, setSheet] = React.useState<Sheet | null>(null);
+	const [opening, setOpening] = React.useState(false);
+	const [working, setWorking] = React.useState(false);
+	const [error, setError] = React.useState<string | null>(null);
 
-    // Load Image
-    const handleFileChange = (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        
-        if (!file.type.startsWith("image/")) {
-            toast.error("Please upload a valid image file.");
-            return;
-        }
-        
-        setOriginalInfo({
-            name: file.name,
-            sizeKb: (file.size / 1024).toFixed(1),
-            type: file.type
-        });
+	const photoRef = React.useRef<OpenedPhoto | null>(null);
+	const urls = React.useRef<{ file?: string; sheet?: string }>({});
+	const openRun = React.useRef(0);
+	React.useEffect(
+		() => () => {
+			openRun.current++;
+			closePhoto(photoRef.current);
+			for (const url of Object.values(urls.current)) if (url) URL.revokeObjectURL(url);
+		},
+		[],
+	);
 
-        const reader = new FileReader();
-        reader.onload = (event) => {
-            const img = new Image();
-            img.onload = () => {
-                setImage(img);
-                setPreviewUrl(event.target.result as string);
-                setZoom(1);
-                setOffsetX(0);
-                setOffsetY(0);
-                setRotation(0);
-            };
-            img.src = event.target.result as string;
-        };
-        reader.readAsDataURL(file);
-    };
+	const width = Number(size.width);
+	const height = Number(size.height);
+	const limit = Number(maxKb);
+	const problem = pixelProblem(width, height) ?? rangeProblem(0, limit);
+	const paper = PAPERS.find((entry) => entry.id === paperId) ?? PAPERS[0];
+	const layout = sheetLayout(paper, { width: preset.widthMm, height: preset.heightMm }, paper.margin, SHEET_GAP);
+	const wanted = copies === "" ? layout.copies : Math.floor(Number(copies));
+	const copiesProblem = Number.isFinite(wanted) && wanted >= 1 && wanted <= layout.copies ? null : `Enter 1 to ${layout.copies}, the most that fits on ${paper.label}.`;
 
-    const triggerFileSelect = () => {
-        fileInputRef.current.click();
-    };
+	const choosePreset = (next: string) => {
+		const found = PASSPORT_PHOTOS.find((entry) => entry.id === next);
+		if (!found) return;
+		setPresetId(next);
+		setSize({ width: String(found.width), height: String(found.height) });
+		setMaxKb(String(found.maxKb));
+		setCopies("");
+	};
 
-    // Re-draw whenever adjustments occur
-    useEffect(() => {
-        if (image) {
-            drawPreview();
-        }
-    }, [image, preset, bgPreset, zoom, offsetX, offsetY, rotation, sheetSize]);
+	const adopt = (next: OpenedPhoto) => {
+		if (photoRef.current?.canvas !== next.canvas) closePhoto(photoRef.current);
+		photoRef.current = next;
+		setPhoto(next);
+		setClear(hasTransparency(next.canvas));
+		setFraming(CENTRED);
+	};
 
-    const getDimensions = () => {
-        // Return target canvas resolution in pixels
-        if (preset === "3.5x4.5") {
-            return { w: 350, h: 450, ratio: 3.5 / 4.5, title: "3.5 x 4.5 cm (Standard Passport/SSC/JEE)" };
-        } else {
-            return { w: 413, h: 413, ratio: 1.0, title: "2 x 2 inches / 5.1 x 5.1 cm (US Visa/OCI)" };
-        }
-    };
+	const open = async (files: File[]) => {
+		if (!files[0]) return;
+		const run = ++openRun.current;
+		setError(null);
+		setOpening(true);
+		try {
+			const next = await openPhoto(files[0]);
+			if (run !== openRun.current) return closePhoto(next);
+			adopt(next);
+		} catch (reason) {
+			if (run === openRun.current) setError(reason instanceof Error ? reason.message : "The photo could not be opened.");
+		} finally {
+			if (run === openRun.current) setOpening(false);
+		}
+	};
 
-    const getBgColor = () => {
-        switch (bgPreset) {
-            case "white": return "#FFFFFF";
-            case "blue": return "#E3F2FD"; // Light blue/sky blue typical passport color
-            case "light-grey": return "#F5F5F5";
-            default: return null;
-        }
-    };
+	const remove = () => {
+		openRun.current++;
+		closePhoto(photoRef.current);
+		photoRef.current = null;
+		setPhoto(null);
+		setFile(null);
+		setSheet(null);
+		setError(null);
+	};
 
-    const drawPreview = () => {
-        const canvas = canvasRef.current;
-        if (!canvas || !image) return;
-        const ctx = canvas.getContext("2d");
-        
-        const dims = getDimensions();
-        const bgColor = getBgColor();
-        
-        // Let's create a single photo canvas
-        const photoCanvas = document.createElement("canvas");
-        photoCanvas.width = dims.w;
-        photoCanvas.height = dims.h;
-        const pCtx = photoCanvas.getContext("2d");
-        
-        // 1. Draw Background
-        if (bgColor) {
-            pCtx.fillStyle = bgColor;
-            pCtx.fillRect(0, 0, dims.w, dims.h);
-        }
-        
-        // 2. Draw Image with user Zoom/Pan/Rotation
-        pCtx.save();
-        
-        // Move origin to center to rotate/scale correctly
-        pCtx.translate(dims.w / 2 + offsetX, dims.h / 2 + offsetY);
-        pCtx.rotate((rotation * Math.PI) / 180);
-        
-        // Scale factor to fill target size
-        const imgRatio = image.width / image.height;
-        const targetRatio = dims.w / dims.h;
-        
-        let baseScale = 1;
-        if (imgRatio > targetRatio) {
-            // Image is wider: fit height
-            baseScale = dims.h / image.height;
-        } else {
-            // Image is taller: fit width
-            baseScale = dims.w / image.width;
-        }
-        
-        const finalScale = baseScale * zoom;
-        pCtx.scale(finalScale, finalScale);
-        
-        pCtx.drawImage(
-            image,
-            -image.width / 2,
-            -image.height / 2,
-            image.width,
-            image.height
-        );
-        
-        // Restore state after scaling and rotation
-        pCtx.restore();
-        
-        // Draw image onto canvas or generate physical-scale print sheets (150 DPI = 5.9055 px/mm)
-        if (sheetSize === "single") {
-            canvas.width = dims.w;
-            canvas.height = dims.h;
-            ctx.drawImage(photoCanvas, 0, 0);
-        } else {
-            const pxPerMm = 150 / 25.4;
-            const photoMmW = preset === "3.5x4.5" ? 35 : 50.8;
-            const photoMmH = preset === "3.5x4.5" ? 45 : 50.8;
-            const photoW = Math.round(photoMmW * pxPerMm);
-            const photoH = Math.round(photoMmH * pxPerMm);
-            let sheetW, sheetH, cols, rows, padding, gap;
-            
-            if (sheetSize === "A4-grid") {
-                // A4 210 x 297 mm at 150 DPI = 1240 x 1754 px
-                sheetW = 1240;
-                sheetH = 1754;
-                gap = 20;
-                padding = 50;
-                cols = Math.max(1, Math.floor((sheetW - padding * 2 + gap) / (photoW + gap)));
-                rows = Math.max(1, Math.floor((sheetH - padding * 2 + gap) / (photoH + gap)));
-            } else {
-                // 4x6 inch landscape print (152.4 x 101.6 mm) at 150 DPI = 900 x 600 px
-                sheetW = 900;
-                sheetH = 600;
-                gap = 18;
-                padding = 24;
-                cols = Math.max(1, Math.floor((sheetW - padding * 2 + gap) / (photoW + gap)));
-                rows = Math.max(1, Math.floor((sheetH - padding * 2 + gap) / (photoH + gap)));
-            }
-            
-            canvas.width = sheetW;
-            canvas.height = sheetH;
-            
-            // Clean sheet background
-            ctx.fillStyle = "#FFFFFF";
-            ctx.fillRect(0, 0, sheetW, sheetH);
-            
-            // Draw grid of photos
-            for (let r = 0; r < rows; r++) {
-                for (let c = 0; c < cols; c++) {
-                    const x = padding + c * (photoW + gap);
-                    const y = padding + r * (photoH + gap);
-                    
-                    if (x + photoW <= sheetW && y + photoH <= sheetH) {
-                        ctx.save();
-                        // Draw thin border/cut line around each passport photo
-                        ctx.strokeStyle = "#CCCCCC";
-                        ctx.lineWidth = 1;
-                        ctx.strokeRect(x, y, photoW, photoH);
-                        ctx.drawImage(photoCanvas, x, y, photoW, photoH);
-                        ctx.restore();
-                    }
-                }
-            }
-        }
-        
-        // Convert to dataUrl for download
-        try {
-            const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
-            setOutputUrl(dataUrl);
-            const sizeBytes = Math.round((dataUrl.split(",")[1].length * 3) / 4);
-            setOutputSizeKb(parseFloat((sizeBytes / 1024).toFixed(1)));
-        } catch (err) {
-            console.error("Canvas export failed: ", err);
-        }
-    };
+	const turn = () => {
+		if (photo) adopt({ ...photo, original: { width: photo.original.height, height: photo.original.width }, canvas: quarterTurn(photo.canvas) });
+	};
 
-    // Drag to Pan Handlers
-    const handleMouseDown = (e) => {
-        if (!image) return;
-        setIsDragging(true);
-        setDragStart({ x: e.clientX, y: e.clientY });
-    };
+	React.useEffect(() => {
+		if (!photo || problem) return;
+		let current = true;
+		const timer = setTimeout(async () => {
+			setWorking(true);
+			try {
+				const box = { width, height };
+				const canvas = renderUpload(photo.canvas, box, { mode: "crop", framing, background: backdrop });
+				const made = await encodeCanvas(canvas, 0, limit, Math.round((width / preset.widthMm) * 25.4));
+				if (!current) return;
+				const crop = cropRect(photo.canvas, box, framing);
+				if (urls.current.file) URL.revokeObjectURL(urls.current.file);
+				const url = (urls.current.file = URL.createObjectURL(jpegBlob(made.bytes)));
+				setFile({
+					url,
+					bytes: made.bytes,
+					over: made.status === "over",
+					width,
+					height,
+					enlarged: (width * photo.canvas.width) / (crop.width * photo.original.width),
+					background: backgroundOf(canvas),
+				});
+				setError(null);
+			} catch (reason) {
+				if (current) setError(reason instanceof Error ? reason.message : "The file could not be made.");
+			} finally {
+				if (current) setWorking(false);
+			}
+		}, 160);
+		return () => {
+			current = false;
+			clearTimeout(timer);
+		};
+	}, [photo, problem, width, height, limit, framing, backdrop, preset.widthMm]);
 
-    const handleMouseMove = (e) => {
-        if (!isDragging || !image) return;
-        const dx = e.clientX - dragStart.x;
-        const dy = e.clientY - dragStart.y;
-        setOffsetX(prev => prev + dx);
-        setOffsetY(prev => prev + dy);
-        setDragStart({ x: e.clientX, y: e.clientY });
-    };
+	const { columns, rows, turned } = layout;
+	React.useEffect(() => {
+		if (!photo || view !== "print" || copiesProblem) return;
+		let current = true;
+		const timer = setTimeout(async () => {
+			setWorking(true);
+			try {
+				const px = (mm: number) => mmToPixels(mm, SHEET_DPI);
+				const upright = { width: px(preset.widthMm), height: px(preset.heightMm) };
+				const one = renderUpload(photo.canvas, upright, { mode: "crop", framing, background: backdrop });
+				const cell = turned ? quarterTurn(one) : one;
+				const step = { x: cell.width + px(SHEET_GAP), y: cell.height + px(SHEET_GAP) };
+				const page = makeSurface({ width: px(paper.width), height: px(paper.height) });
+				page.ctx.fillStyle = "#ffffff";
+				page.ctx.fillRect(0, 0, page.canvas.width, page.canvas.height);
+				const left = Math.round((page.canvas.width - (columns * step.x - px(SHEET_GAP))) / 2);
+				const top = Math.round((page.canvas.height - (rows * step.y - px(SHEET_GAP))) / 2);
+				page.ctx.strokeStyle = "#c4c4c4";
+				page.ctx.lineWidth = 1;
+				for (let i = 0; i < wanted; i++) {
+					const x = left + (i % columns) * step.x;
+					const y = top + Math.floor(i / columns) * step.y;
+					page.ctx.drawImage(cell, x, y);
+					page.ctx.strokeRect(x - 0.5, y - 0.5, cell.width + 1, cell.height + 1);
+				}
+				const bytes = await jpegEncoder(page.canvas, SHEET_DPI)(94);
+				if (!current) return;
+				if (urls.current.sheet) URL.revokeObjectURL(urls.current.sheet);
+				const blob = jpegBlob(bytes);
+				const url = (urls.current.sheet = URL.createObjectURL(blob));
+				setSheet({ url, blob, bytes, width: page.canvas.width, height: page.canvas.height });
+				page.canvas.width = 0;
+				setError(null);
+			} catch (reason) {
+				if (current) setError(reason instanceof Error ? reason.message : "The print sheet could not be made.");
+			} finally {
+				if (current) setWorking(false);
+			}
+		}, 200);
+		return () => {
+			current = false;
+			clearTimeout(timer);
+		};
+	}, [photo, view, framing, backdrop, preset, paper, wanted, copiesProblem, columns, rows, turned]);
 
-    const handleMouseUp = () => {
-        setIsDragging(false);
-    };
+	const savePdf = async () => {
+		if (!sheet) return;
+		try {
+			const { PDFDocument } = await import("pdf-lib");
+			const pdf = await PDFDocument.create();
+			const points = { width: (paper.width / 25.4) * 72, height: (paper.height / 25.4) * 72 };
+			const page = pdf.addPage([points.width, points.height]);
+			page.drawImage(await pdf.embedJpg(sheet.bytes), { x: 0, y: 0, ...points });
+			saveBlob(new Blob([(await pdf.save()) as BlobPart], { type: "application/pdf" }), `passport-photos-${paper.id}-${wanted}.pdf`);
+		} catch {
+			setError("The PDF could not be made. Save the sheet as JPG instead.");
+		}
+	};
 
-    // Touch Support for Mobile Dragging
-    const handleTouchStart = (e) => {
-        if (!image || e.touches.length !== 1) return;
-        setIsDragging(true);
-        setDragStart({ x: e.touches[0].clientX, y: e.touches[0].clientY });
-    };
+	const checks: Check[] = file
+		? [
+				{ label: "File type", value: "JPEG", ok: true },
+				{ label: "Pixels", value: `${file.width} × ${file.height}`, ok: file.width === preset.width && file.height === preset.height ? true : null },
+				{ label: "File size", value: formatKb(file.bytes.length), ok: !file.over },
+				{ label: "Background", ...backgroundCheck(preset.id, file.background) },
+			]
+		: [];
 
-    const handleTouchMove = (e) => {
-        if (!isDragging || !image || e.touches.length !== 1) return;
-        const dx = e.touches[0].clientX - dragStart.x;
-        const dy = e.touches[0].clientY - dragStart.y;
-        setOffsetX(prev => prev + dx);
-        setOffsetY(prev => prev + dy);
-        setDragStart({ x: e.touches[0].clientX, y: e.touches[0].clientY });
-    };
+	return (
+		<ToolShell>
+			<ToolPanel>
+				<div className="grid gap-4 sm:grid-cols-2">
+					<ToolField label="Photo for" fieldId={`${id}-for`}>
+						<Select value={presetId} onValueChange={choosePreset}>
+							<SelectTrigger id={`${id}-for`} aria-label="Photo for">
+								<SelectValue />
+							</SelectTrigger>
+							<SelectContent>
+								{PASSPORT_PHOTOS.map((entry) => (
+									<SelectItem key={entry.id} value={entry.id}>
+										{entry.label}
+									</SelectItem>
+								))}
+							</SelectContent>
+						</Select>
+					</ToolField>
+					<div className="text-sm text-(--color-text-secondary)">
+						<p>
+							<strong className="text-(--color-text-primary)">
+								{preset.widthMm} × {preset.heightMm} mm, {preset.width} × {preset.height} px
+							</strong>
+						</p>
+						<p>Background: {preset.background}</p>
+						<p>Face: {preset.faceText}</p>
+					</div>
+				</div>
+			</ToolPanel>
 
-    const handleRotate = () => {
-        setRotation(prev => (prev + 90) % 360);
-    };
+			<ToolGrid>
+				<ToolGridMain>
+					{photo ? (
+						<ToolPanel>
+							<ToolSectionTitle>Place the face</ToolSectionTitle>
+							<Framer
+								photo={photo}
+								box={problem ? preset : { width, height }}
+								framing={framing}
+								onFraming={setFraming}
+								faceShare={preset.faceShare}
+							/>
+							{clear && (
+								<div className="space-y-2">
+									<p className="text-sm font-medium text-(--color-text-primary)">Color behind the cut-out</p>
+									<div className="flex flex-wrap gap-2">
+										{FILLS.map((option) => (
+											<Button
+												key={option.value}
+												type="button"
+												size="sm"
+												variant={backdrop === option.value ? "default" : "outline"}
+												aria-pressed={backdrop === option.value}
+												onClick={() => setBackdrop(option.value)}
+											>
+												{option.label}
+											</Button>
+										))}
+									</div>
+								</div>
+							)}
+							<ToolFileBar>
+								<span className="min-w-0 [overflow-wrap:anywhere]">
+									{photo.name} · {photo.original.width} × {photo.original.height} px
+								</span>
+								<span className="flex gap-2">
+									<Button type="button" size="sm" variant="outline" onClick={turn}>
+										<RotateCw aria-hidden="true" className="h-3.5 w-3.5" />
+										Turn 90°
+									</Button>
+									<Button type="button" size="sm" variant="outline" onClick={remove}>
+										<Trash2 aria-hidden="true" className="h-3.5 w-3.5" />
+										Remove
+									</Button>
+								</span>
+							</ToolFileBar>
+						</ToolPanel>
+					) : (
+						<ToolDropzone
+							title={opening ? "Opening the photo…" : "Choose or drop a front-facing photo"}
+							subtitle="JPG, PNG, WebP or HEIC. Stand in front of a plain wall, in even light."
+							accept="image/*,.heic,.heif"
+							disabled={opening}
+							onFiles={open}
+						/>
+					)}
+					{error && <Message tone="error">{error}</Message>}
+				</ToolGridMain>
 
-    const handleDownload = () => {
-        if (!outputUrl) return;
-        const link = document.createElement("a");
-        const nameSuffix = sheetSize === "single" ? "photo" : "sheet";
-        link.download = `passport_${nameSuffix}_${preset}.jpg`;
-        link.href = outputUrl;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        toast.success("Passport image downloaded!");
-    };
+				<ToolGridSide>
+					<ToolPanel>
+						<ToolModeTabs
+							ariaLabel="What to make"
+							value={view}
+							onChange={(next) => setView(next as "upload" | "print")}
+							tabs={[
+								{ value: "upload", label: "File to upload" },
+								{ value: "print", label: "Sheet to print" },
+							]}
+						/>
+						{view === "upload" ? (
+							<>
+								<div className="grid grid-cols-3 gap-3">
+									<ToolField
+										label="Width (px)"
+										fieldId={`${id}-w`}
+										type="number"
+										inputMode="numeric"
+										value={size.width}
+										onChange={(event) => setSize({ ...size, width: event.target.value })}
+									/>
+									<ToolField
+										label="Height (px)"
+										fieldId={`${id}-h`}
+										type="number"
+										inputMode="numeric"
+										value={size.height}
+										onChange={(event) => setSize({ ...size, height: event.target.value })}
+									/>
+									<ToolField
+										label="Max KB"
+										fieldId={`${id}-kb`}
+										type="number"
+										inputMode="decimal"
+										value={maxKb}
+										onChange={(event) => setMaxKb(event.target.value)}
+									/>
+								</div>
+								{problem && <Message tone="error">{problem}</Message>}
+								<div aria-live="polite" aria-busy={working} className="space-y-4">
+									{file && photo && !problem && (
+										<>
+											<ToolPreviewFrame className={cn("flex justify-center transition-opacity", working && "opacity-50")}>
+												{/* eslint-disable-next-line @next/next/no-img-element */}
+												<img
+													src={file.url}
+													width={file.width}
+													height={file.height}
+													alt={`Finished photo, ${file.width} × ${file.height} pixels`}
+													className="h-auto max-h-64 w-auto max-w-full border border-(--color-border) object-contain"
+												/>
+											</ToolPreviewFrame>
+											<CheckList items={checks} />
+											{file.over && (
+												<Message tone="error" title={`This cannot get under ${limit} KB`}>
+													Even at the lowest JPEG quality the file is {formatKb(file.bytes.length)}. Raise the maximum or enter fewer pixels.
+												</Message>
+											)}
+											{file.enlarged > 1.3 && (
+												<Message tone="warn">
+													The part you framed is smaller than the size asked for, so it was enlarged {file.enlarged.toFixed(1)} times and looks soft. Zoom out or use a
+													larger photo.
+												</Message>
+											)}
+										</>
+									)}
+									{!photo && <p className="text-sm text-(--color-text-secondary)">Your finished JPG and its checks appear here.</p>}
+								</div>
+								{file && photo && !problem && (
+									<Button
+										type="button"
+										className="w-full"
+										disabled={working || file.over}
+										onClick={() => saveBlob(jpegBlob(file.bytes), `${preset.id}-photo-${file.width}x${file.height}.jpg`)}
+									>
+										<Download aria-hidden="true" className="h-4 w-4" />
+										Download JPG ({formatKb(file.bytes.length)})
+									</Button>
+								)}
+							</>
+						) : (
+							<>
+								<div className="grid grid-cols-2 gap-3">
+									<ToolField label="Paper" fieldId={`${id}-paper`}>
+										<Select
+											value={paperId}
+											onValueChange={(next) => {
+												setPaperId(next);
+												setCopies("");
+											}}
+										>
+											<SelectTrigger id={`${id}-paper`} aria-label="Paper">
+												<SelectValue />
+											</SelectTrigger>
+											<SelectContent>
+												{PAPERS.map((entry) => (
+													<SelectItem key={entry.id} value={entry.id}>
+														{entry.label}
+													</SelectItem>
+												))}
+											</SelectContent>
+										</Select>
+									</ToolField>
+									<ToolField
+										label="Copies"
+										fieldId={`${id}-copies`}
+										type="number"
+										inputMode="numeric"
+										min={1}
+										max={layout.copies}
+										placeholder={String(layout.copies)}
+										value={copies}
+										onChange={(event) => setCopies(event.target.value)}
+									/>
+								</div>
+								{copiesProblem ? (
+									<Message tone="error">{copiesProblem}</Message>
+								) : (
+									<p className="text-xs text-(--color-text-secondary)">
+										{layout.copies} photos of {preset.widthMm} × {preset.heightMm} mm fit: {columns} across, {rows} down, {SHEET_GAP} mm apart
+										{turned ? ", lying on their side" : ""}.
+									</p>
+								)}
+								<div aria-live="polite" aria-busy={working}>
+									{sheet && photo && !copiesProblem ? (
+										<ToolPreviewFrame className={cn("flex justify-center transition-opacity", working && "opacity-50")}>
+											{/* eslint-disable-next-line @next/next/no-img-element */}
+											<img
+												src={sheet.url}
+												width={sheet.width}
+												height={sheet.height}
+												alt={`Print sheet with ${wanted} photos on ${paper.label}`}
+												className="h-auto max-h-80 w-auto max-w-full border border-(--color-border) object-contain"
+											/>
+										</ToolPreviewFrame>
+									) : (
+										!photo && <p className="text-sm text-(--color-text-secondary)">Choose a photo to see the sheet.</p>
+									)}
+								</div>
+								{sheet && photo && !copiesProblem && (
+									<div className="grid gap-2 sm:grid-cols-2">
+										<Button type="button" disabled={working} onClick={savePdf}>
+											<FileText aria-hidden="true" className="h-4 w-4" />
+											Save as PDF
+										</Button>
+										<Button type="button" variant="outline" disabled={working} onClick={() => saveBlob(sheet.blob, `passport-photos-${paper.id}-${wanted}.jpg`)}>
+											<Download aria-hidden="true" className="h-4 w-4" />
+											Save as JPG
+										</Button>
+									</div>
+								)}
+								<p className="text-xs text-(--color-text-secondary)">
+									Print at “Actual size” or 100%. “Fit to page” makes the photos smaller than {preset.widthMm} × {preset.heightMm} mm.
+								</p>
+							</>
+						)}
+					</ToolPanel>
+				</ToolGridSide>
+			</ToolGrid>
 
-    const handleClear = () => {
-        setImage(null);
-        setPreviewUrl("");
-        setOutputUrl("");
-        setOriginalInfo(null);
-        if (fileInputRef.current) {
-            fileInputRef.current.value = "";
-        }
-    };
+			<ToolPanel>
+				<ToolSectionTitle>Rules for the {preset.label} photo</ToolSectionTitle>
+				<ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-(--color-text-primary)">
+					{preset.rules.map((rule) => (
+						<li key={rule}>{rule}</li>
+					))}
+				</ul>
+				<p className="text-xs leading-relaxed text-(--color-text-secondary)">
+					{preset.source ? (
+						<>
+							{preset.source.throughSearch ? `Read through a search engine on ${RULES_CHECKED_ON} from` : `Checked on ${RULES_CHECKED_ON} against`}{" "}
+							<a
+								href={preset.source.url}
+								target="_blank"
+								rel="noopener noreferrer nofollow"
+								className="font-medium text-(--color-text-primary) underline underline-offset-2 [overflow-wrap:anywhere]"
+							>
+								{preset.source.name}
+							</a>
+							. Follow the current notice of the office you apply to.{" "}
+						</>
+					) : (
+						"This is a common print size, not the rule of one office. "
+					)}
+					SopKit is not connected with any government office.
+				</p>
+				{preset.id === "india" && (
+					<Message tone="info" title="Applying in India at a Passport Seva Kendra?">
+						Your photo is taken at the counter, so you do not need to bring or upload one. The 630 × 810 pixel file is for applications through an Indian
+						embassy or consulate abroad.
+					</Message>
+				)}
+			</ToolPanel>
+		</ToolShell>
+	);
+}
 
-    const dims = getDimensions();
-
-    return (
-        <div className="w-full max-w-5xl mx-auto space-y-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                
-                {/* Control Panel */}
-                <div className="lg:col-span-6 space-y-6">
-                    <Card className="border border-border/40 bg-card/20 backdrop-blur-sm shadow-md">
-                        <CardContent className="p-6 space-y-6">
-                            
-                            {/* File Upload Area */}
-                            {!previewUrl ? (
-                                <div
-                                    onClick={triggerFileSelect}
-                                    className="border-2 border-dashed border-border/60 hover:border-primary/50 transition-all p-12 text-center cursor-pointer space-y-4 hover:bg-muted/10 group"
-                                >
-                                    <input
-                                        type="file"
-                                        ref={fileInputRef}
-                                        onChange={handleFileChange}
-                                        accept="image/*"
-                                        className="hidden"
-                                    />
-                                    <div className="p-4 bg-primary/10 text-primary rounded-full w-fit mx-auto group-hover:scale-110 transition-transform">
-                                        <Upload className="h-8 w-8" />
-                                    </div>
-                                    <div className="space-y-2">
-                                        <p className="font-bold text-lg">Upload Your Portrait Photo</p>
-                                        <p className="text-sm text-muted-foreground">Select a high-quality photo with direct face view</p>
-                                    </div>
-                                </div>
-                            ) : (
-                                <div className="space-y-4">
-                                    <div className="relative border border-border/40 bg-muted/10 p-2 rounded-xl overflow-hidden select-none">
-                                        <div
-                                            ref={containerRef}
-                                            onMouseDown={handleMouseDown}
-                                            onMouseMove={handleMouseMove}
-                                            onMouseUp={handleMouseUp}
-                                            onMouseLeave={handleMouseUp}
-                                            onTouchStart={handleTouchStart}
-                                            onTouchMove={handleTouchMove}
-                                            onTouchEnd={handleMouseUp}
-                                            className="h-[300px] w-full flex items-center justify-center cursor-move relative overflow-hidden bg-black/5"
-                                        >
-                                            {/* Guidelines Overlay */}
-                                            <div className="absolute inset-0 pointer-events-none z-10 flex flex-col items-center justify-center">
-                                                {/* Simulated Head Oval Guidelines */}
-                                                <div 
-                                                    className="border-2 border-dashed border-primary/50 rounded-full"
-                                                    style={{
-                                                        width: preset === "3.5x4.5" ? "120px" : "150px",
-                                                        height: preset === "3.5x4.5" ? "170px" : "150px",
-                                                    }}
-                                                />
-                                                <div className="text-[10px] bg-black/60 text-white px-2 py-0.5 mt-2 rounded">
-                                                    Align Head Inside Oval
-                                                </div>
-                                            </div>
-
-                                            <img
-                                                src={previewUrl}
-                                                alt="Cropping view"
-                                                draggable={false}
-                                                className="max-h-full max-w-full pointer-events-none transition-transform duration-75 origin-center"
-                                                style={{
-                                                    transform: `translate(${offsetX}px, ${offsetY}px) rotate(${rotation}deg) scale(${zoom})`,
-                                                }}
-                                            />
-                                        </div>
-                                        <Button
-                                            variant="destructive"
-                                            size="icon"
-                                            onClick={handleClear}
-                                            className="absolute top-4 right-4 rounded-full h-8 w-8 shadow-md z-20"
-                                            title="Clear Image"
-                                        >
-                                            <Trash2 className="h-4 w-4" />
-                                        </Button>
-                                    </div>
-
-                                    {/* Crop Controls */}
-                                    <div className="flex items-center justify-center gap-4 bg-muted/20 p-3 rounded-xl border border-border/10">
-                                        <Button
-                                            variant="outline"
-                                            size="icon"
-                                            onClick={() => setZoom(prev => Math.max(0.2, prev - 0.1))}
-                                            title="Zoom Out"
-                                        >
-                                            <ZoomOut className="h-4 w-4" />
-                                        </Button>
-                                        <span className="text-xs font-semibold select-none w-12 text-center">
-                                            {Math.round(zoom * 100)}%
-                                        </span>
-                                        <Button
-                                            variant="outline"
-                                            size="icon"
-                                            onClick={() => setZoom(prev => Math.min(5, prev + 0.1))}
-                                            title="Zoom In"
-                                        >
-                                            <ZoomIn className="h-4 w-4" />
-                                        </Button>
-                                        <div className="w-[1px] h-6 bg-border mx-2" />
-                                        <Button
-                                            variant="outline"
-                                            size="icon"
-                                            onClick={handleRotate}
-                                            title="Rotate 90°"
-                                        >
-                                            <RotateCw className="h-4 w-4" />
-                                        </Button>
-                                        <Button
-                                            variant="outline"
-                                            size="sm"
-                                            onClick={() => {
-                                                setZoom(1);
-                                                setOffsetX(0);
-                                                setOffsetY(0);
-                                                setRotation(0);
-                                            }}
-                                        >
-                                            Reset
-                                        </Button>
-                                    </div>
-                                </div>
-                            )}
-
-                            {/* Configuration Panel */}
-                            <div className="space-y-4 pt-4 border-t border-border/40">
-                                <div className="flex items-center gap-2 mb-2 text-sm font-semibold text-primary">
-                                    <Settings2 className="h-4 w-4" />
-                                    <span>Passport Settings</span>
-                                </div>
-
-                                <div className="space-y-2">
-                                    <Label>1. Photo Size Preset</Label>
-                                    <Select value={preset} onValueChange={setPreset}>
-                                        <SelectTrigger className="border-primary/15 h-11">
-                                            <SelectValue />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            <SelectItem value="3.5x4.5">3.5 x 4.5 cm (India Passport, Exams)</SelectItem>
-                                            <SelectItem value="5.1x5.1">2 x 2 inches / 5.1 x 5.1 cm (US Visa, OCI)</SelectItem>
-                                        </SelectContent>
-                                    </Select>
-                                </div>
-
-                                <div className="grid grid-cols-2 gap-4">
-                                    <div className="space-y-2">
-                                        <Label>2. Background Color</Label>
-                                        <Select value={bgPreset} onValueChange={setBgPreset}>
-                                            <SelectTrigger className="border-primary/15 h-11">
-                                                <SelectValue />
-                                            </SelectTrigger>
-                                            <SelectContent>
-                                                <SelectItem value="original">Keep Original</SelectItem>
-                                                <SelectItem value="white">Solid White</SelectItem>
-                                                <SelectItem value="blue">Light Sky Blue</SelectItem>
-                                                <SelectItem value="light-grey">Light Grey</SelectItem>
-                                            </SelectContent>
-                                        </Select>
-                                    </div>
-
-                                    <div className="space-y-2">
-                                        <Label>3. Output Sheet Layout</Label>
-                                        <Select value={sheetSize} onValueChange={setSheetSize}>
-                                            <SelectTrigger className="border-primary/15 h-11">
-                                                <SelectValue />
-                                            </SelectTrigger>
-                                            <SelectContent>
-                                                <SelectItem value="single">Single Passport Photo</SelectItem>
-                                                <SelectItem value="A4-grid">A4 Sheet Grid (35 Copies)</SelectItem>
-                                                <SelectItem value="4x6-grid">4 x 6 Inch Grid (8 Copies)</SelectItem>
-                                            </SelectContent>
-                                        </Select>
-                                    </div>
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
-                </div>
-
-                {/* Output Panel */}
-                <div className="lg:col-span-6 space-y-6">
-                    <Card className="border-2 border-primary/10 bg-card/30 backdrop-blur-sm shadow-xl min-h-[300px] flex flex-col justify-between">
-                        <CardContent className="p-6 flex-1 flex flex-col justify-between space-y-6">
-                            <div className="space-y-4 text-center">
-                                <h3 className="text-xl font-bold border-b border-border/20 pb-2 flex items-center justify-center gap-2">
-                                    <Grid className="h-5 w-5 text-primary" />
-                                    <span>Print Ready Output</span>
-                                </h3>
-
-                                {!previewUrl && (
-                                    <div className="h-80 flex flex-col items-center justify-center border border-dashed border-border/40 rounded-xl p-6 bg-muted/5">
-                                        <FileImage className="h-12 w-12 text-muted-foreground/40 mb-3" />
-                                        <p className="text-sm text-muted-foreground max-w-xs mx-auto">
-                                            Upload a portrait picture. You'll be able to crop, rotate, and generate print-ready passport sheets instantly.
-                                        </p>
-                                    </div>
-                                )}
-
-                                {previewUrl && outputUrl && (
-                                    <div className="space-y-4">
-                                        <div className="border border-primary/20 bg-muted/10 p-4 rounded-xl flex justify-center items-center overflow-auto max-h-[360px]">
-                                            <img
-                                                src={outputUrl}
-                                                alt="Output Passport Preview"
-                                                className="border border-border/40 shadow-md max-w-full max-h-[320px] object-contain bg-white"
-                                            />
-                                        </div>
-
-                                        <div className="grid grid-cols-2 gap-2 text-sm bg-primary/5 border border-primary/10 rounded-xl py-2.5 px-3 text-left">
-                                            <div>
-                                                <span className="text-xs text-muted-foreground block">Dimensions</span>
-                                                <span className="font-bold font-mono">
-                                                    {sheetSize === "single" 
-                                                        ? `${dims.w} x ${dims.h} px (${preset === "3.5x4.5" ? "3.5x4.5 cm" : "2x2 in"})`
-                                                        : sheetSize === "A4-grid"
-                                                        ? "1240 x 1754 px (A4 Page)"
-                                                        : "900 x 600 px (4x6 photo sheet)"}
-                                                </span>
-                                            </div>
-                                            <div>
-                                                <span className="text-xs text-muted-foreground block">Estimated File Size</span>
-                                                <span className="font-bold font-mono text-emerald-500">
-                                                    {outputSizeKb} KB
-                                                </span>
-                                            </div>
-                                        </div>
-
-                                        <div className="flex items-center gap-1.5 justify-center text-xs text-emerald-500 font-semibold bg-emerald-500/10 py-2 px-3 border border-emerald-500/20">
-                                            <Check className="h-4 w-4" /> Ready for upload & high resolution printing
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-
-                            <div className="space-y-4 pt-4 border-t border-border/20">
-                                <Button
-                                    type="button"
-                                    onClick={handleDownload}
-                                    disabled={!outputUrl}
-                                    className="w-full h-12 text-base font-bold bg-primary hover:bg-primary/90 text-primary-foreground gap-2"
-                                >
-                                    {sheetSize === "single" ? <Download className="h-5 w-5" /> : <Printer className="h-5 w-5" />}
-                                    Download JPEG File
-                                </Button>
-                                
-                                <div className="flex items-center justify-between text-[10px] text-muted-foreground">
-                                    <span className="flex items-center gap-1">
-                                        <Shield className="h-3 w-3 text-emerald-500" />
-                                        100% Client-side privacy
-                                    </span>
-                                    <span>Verify official size guidelines before print</span>
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
-                </div>
-
-            </div>
-
-            <canvas ref={canvasRef} className="hidden" />
-        </div>
-    );
+/** White is right for most documents, but wrong for an OCI card. */
+function backgroundCheck(presetId: string, found: BackgroundVerdict): Omit<Check, "label"> {
+	if (presetId !== "oci") return BACKGROUND[found];
+	if (found === "white") return { value: "White", ok: false, note: "The OCI portal asks for a light background that is not white. A pale blue or gray wall works." };
+	if (found === "light") return { value: "Light, not white", ok: true };
+	return BACKGROUND[found];
 }

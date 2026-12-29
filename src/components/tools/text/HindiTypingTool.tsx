@@ -1,300 +1,309 @@
 "use client";
 
-import React, { useState, useRef } from "react";
-import { Copy, Trash2, Download, Shield, Sparkles, Check, Type, Info } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Check, Copy, Download, Languages, Trash2 } from "lucide-react";
+import { DS, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { toast } from "sonner";
+import { Switch } from "@/components/ui/switch";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
+import { carryPicks, convertPieces, suggestHindi, tokenize, warmUp, type HindiPiece, type Picks } from "@/lib/hindi/phonetic";
+
+const HINDI_FONT =
+	'Mangal, "Nirmala UI", "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Lohit Devanagari", sans-serif';
+
+const EXAMPLE = "namaste! mera naam Kavita hai. main bharat se hoon.";
+/** Above this many words the result is drawn as plain text, so typing stays quick. */
+const MARKED_WORDS = 600;
+
+const TRAY: ReadonlyArray<readonly [string, string]> = [
+	["Signs", "ा ि ी ु ू ृ े ै ो ौ ॉ ं ँ ः ़ ्"],
+	["Vowels", "अ आ इ ई उ ऊ ऋ ए ऐ ओ औ ऑ"],
+	["Consonants", "क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह"],
+	["Joined and dotted", "क्ष त्र ज्ञ श्र ड़ ढ़ ज़ फ़ ख़ क़ ग़"],
+	["Other", "। ॥ ॐ ऽ ₹ ० १ २ ३ ४ ५ ६ ७ ८ ९"],
+];
+
+const wordsOf = (text: string) => tokenize(text).filter((t) => t.word >= 0).map((t) => t.typed.toLowerCase());
+
+/** The English-letter word that holds the caret or ends just before it, skipping the space after it. */
+function wordAt(pieces: readonly HindiPiece[], caret: number): number {
+	let at = 0;
+	let last = -1;
+	for (const piece of pieces) {
+		if (at >= caret && last >= 0) break;
+		if (piece.word >= 0) last = piece.word;
+		at += piece.typed.length;
+		if (at >= caret) break;
+	}
+	return last;
+}
 
 export default function HindiTypingTool() {
-    const [inputText, setInputText] = useState("");
-    const [convertedText, setConvertedText] = useState("");
-    const [copied, setCopied] = useState(false);
-    const textareaRef = useRef(null);
+	const [text, setText] = useState("");
+	const [picks, setPicks] = useState<Picks>([]);
+	const [everywhere, setEverywhere] = useState<Record<string, string>>({});
+	const [danda, setDanda] = useState(true);
+	const [active, setActive] = useState(-1);
+	const [copied, setCopied] = useState(false);
+	const [error, setError] = useState("");
+	const boxRef = useRef<HTMLTextAreaElement>(null);
+	const caretAfter = useRef<number | null>(null);
 
-    // Phonetic transliteration helper
-    const transliterateWord = (word) => {
-        if (!word) return "";
-        let w = word.toLowerCase().trim();
-        
-        // Direct common word overrides
-        const wordMap = {
-            "namaste": "नमस्ते", "namaskar": "नमस्कार", "mera": "मेरा", "meri": "मेरी", "mere": "मेरे",
-            "bharat": "भारत", "hindi": "हिंदी", "aap": "आप", "tum": "तुम",
-            "hum": "हम", "hai": "है", "hain": "हैं", "ho": "हो", "hun": "हूँ", "hoon": "हूँ",
-            "ko": "को", "se": "से", "me": "में", "mein": "में", "ne": "ने", "ki": "की",
-            "ka": "का", "ke": "के", "jo": "जो", "hi": "ही", "bhi": "भी",
-            "toh": "तो", "to": "तो", "tha": "था", "thi": "थी", "the": "थे", "kya": "क्या",
-            "kyun": "क्यों", "kyon": "क्यों", "haan": "हाँ", "nahi": "नहीं", "nahin": "नहीं",
-            "shree": "श्री", "shri": "श्री", "swagat": "स्वागत", "dhanyawad": "धन्यवाद",
-            "achha": "अच्छा", "achhe": "अच्छे", "achhi": "अच्छी", "aur": "और", "ek": "एक",
-            "karta": "करता", "karti": "करती", "karte": "करते", "hoga": "होगा", "hogi": "होगी",
-            "hoge": "होंगे", "raha": "रहा", "rahi": "रही", "rahe": "रहे", "aaj": "आज",
-            "kal": "कल", "parso": "परसों", "din": "दिन", "raat": "रात", "subah": "सुबह",
-            "shaam": "शाम", "samay": "समय", "saal": "साल", "log": "लोग", "kaam": "काम",
-            "naam": "नाम", "desh": "देश", "duniya": "दुनिया", "bahut": "बहुत", "sabse": "सबसे"
-        };
+	const pieces = useMemo(() => convertPieces(text, { picks, everywhere, danda }), [text, picks, everywhere, danda]);
+	const hindi = useMemo(() => pieces.map((p) => p.hindi).join(""), [pieces]);
+	const wordCount = useMemo(() => pieces.reduce((n, p) => n + (p.word >= 0 ? 1 : 0), 0), [pieces]);
 
-        if (wordMap[w]) return wordMap[w];
+	const current = pieces.find((p) => p.word === active && active >= 0);
+	const typed = current?.typed ?? "";
+	const choices = useMemo(() => {
+		if (!current) return [];
+		const list = suggestHindi(typed);
+		// A spelling picked earlier may not be on the short list for this word.
+		return [...(list.includes(current.hindi) || current.hindi === typed ? list : [current.hindi, ...list]), typed];
+	}, [current, typed]);
+	const sameWord = current ? pieces.filter((p) => p.word >= 0 && p.typed.toLowerCase() === typed.toLowerCase()) : [];
+	const usedEverywhere = current ? sameWord.every((p) => p.hindi === current.hindi) && everywhere[typed.toLowerCase()] === current.hindi : false;
 
-        const vowels = {
-            'aa': 'ा', 'a': '', 'ee': 'ी', 'e': 'े', 'oo': 'ू', 'o': 'ो',
-            'u': 'ु', 'i': 'ि', 'ai': 'ै', 'au': 'ौ', 'ou': 'ौ', 'an': 'ं'
-        };
-        const standaloneVowels = {
-            'aa': 'आ', 'a': 'अ', 'ee': 'ई', 'e': 'ए', 'oo': 'ऊ', 'o': 'ओ',
-            'u': 'उ', 'i': 'इ', 'ai': 'ऐ', 'au': 'औ', 'ou': 'औ'
-        };
-        const consonants = {
-            'kh': 'ख', 'gh': 'घ', 'ch': 'च', 'chh': 'छ', 'jh': 'झ', 'th': 'थ',
-            'dh': 'ध', 'ph': 'फ', 'bh': 'भ', 'sh': 'श', 'shh': 'ष', 'gy': 'ज्ञ',
-            'tr': 'त्र', 'pr': 'प्र', 'kr': 'क्र', 'hr': 'ह्र', 'mr': 'म्र', 'dr': 'द्र',
-            'k': 'क', 'g': 'ग', 'j': 'ज', 't': 'त', 'd': 'द', 'n': 'न',
-            'p': 'प', 'b': 'ब', 'm': 'म', 'y': 'य', 'r': 'र', 'l': 'ल',
-            'v': 'व', 'w': 'व', 's': 'स', 'h': 'ह', 'z': 'ज़', 'f': 'फ़', 'q': 'क़'
-        };
+	useEffect(() => {
+		if (!copied) return;
+		const id = window.setTimeout(() => setCopied(false), 2000);
+		return () => window.clearTimeout(id);
+	}, [copied]);
 
-        let result = "";
-        let i = 0;
-        while (i < w.length) {
-            let matched = false;
+	// A letter from the tray goes in at the caret, and typing goes on from there.
+	useEffect(() => {
+		const at = caretAfter.current;
+		if (at === null || !boxRef.current) return;
+		caretAfter.current = null;
+		boxRef.current.focus();
+		boxRef.current.setSelectionRange(at, at);
+	}, [text]);
 
-            // Check 3-char consonants
-            if (i + 3 <= w.length) {
-                const sub = w.substring(i, i + 3);
-                if (sub === "chh") {
-                    result += "छ";
-                    i += 3;
-                    matched = true;
-                    continue;
-                }
-            }
+	const change = (next: string, caret: number) => {
+		const nextPieces = convertPieces(next, { danda });
+		setPicks(carryPicks(wordsOf(text), wordsOf(next), picks));
+		setText(next);
+		setActive(wordAt(nextPieces, caret));
+		setError("");
+		setCopied(false);
+	};
 
-            // Check 2-char consonants or vowels
-            if (i + 2 <= w.length) {
-                const sub = w.substring(i, i + 2);
-                if (consonants[sub]) {
-                    result += consonants[sub];
-                    i += 2;
-                    matched = true;
-                    // check next char for vowel
-                    if (i < w.length) {
-                        let nextV = "";
-                        if (i + 2 <= w.length && vowels[w.substring(i, i + 2)]) {
-                            nextV = w.substring(i, i + 2);
-                            i += 2;
-                        } else if (vowels[w.charAt(i)]) {
-                            nextV = w.charAt(i);
-                            i += 1;
-                        }
-                        if (nextV) {
-                            result += vowels[nextV];
-                        } else {
-                            if (i < w.length) result += "्";
-                        }
-                    }
-                    continue;
-                } else if (vowels[sub]) {
-                    result += result === "" ? standaloneVowels[sub] : vowels[sub];
-                    i += 2;
-                    matched = true;
-                    continue;
-                }
-            }
+	const pick = (spelling: string) => {
+		const next = Array.from({ length: wordCount }, (_, i) => picks[i]);
+		next[active] = spelling;
+		setPicks(next);
+		setCopied(false);
+	};
 
-            // Check 1-char
-            const char = w.charAt(i);
-            if (consonants[char]) {
-                result += consonants[char];
-                i += 1;
-                matched = true;
-                if (i < w.length) {
-                    let nextV = "";
-                    if (i + 2 <= w.length && vowels[w.substring(i, i + 2)]) {
-                        nextV = w.substring(i, i + 2);
-                        i += 2;
-                    } else if (vowels[w.charAt(i)]) {
-                        nextV = w.charAt(i);
-                        i += 1;
-                    }
-                    if (nextV) {
-                        result += vowels[nextV];
-                    } else {
-                        if (i < w.length && char !== 'r' && char !== 'n') {
-                            result += "्";
-                        }
-                    }
-                }
-                continue;
-            } else if (vowels[char]) {
-                result += result === "" ? standaloneVowels[char] : vowels[char];
-                i += 1;
-                matched = true;
-                continue;
-            }
+	const pickEverywhere = () => {
+		if (!current) return;
+		const key = typed.toLowerCase();
+		setEverywhere({ ...everywhere, [key]: current.hindi });
+		const words = wordsOf(text);
+		setPicks(Array.from({ length: wordCount }, (_, i) => (words[i] === key ? undefined : picks[i])));
+	};
 
-            if (!matched) {
-                result += char;
-                i++;
-            }
-        }
-        return result;
-    };
+	const insert = (char: string) => {
+		const box = boxRef.current;
+		const from = box?.selectionStart ?? text.length;
+		const to = box?.selectionEnd ?? text.length;
+		caretAfter.current = from + char.length;
+		change(text.slice(0, from) + char + text.slice(to), from + char.length);
+	};
 
-    const handleInputChange = (e) => {
-        const val = e.target.value;
-        setInputText(val);
+	const copy = async () => {
+		try {
+			await navigator.clipboard.writeText(hindi);
+			setCopied(true);
+			setError("");
+		} catch {
+			setError("The browser did not allow copying. Select the Hindi text and copy it yourself.");
+		}
+	};
 
-        // Standard dynamic transliteration rule
-        // Split input by space or newline and map english words to hindi
-        const parts = val.split(/(\s+)/);
-        const transliteratedParts = parts.map(part => {
-            if (/^\s+$/.test(part)) return part;
-            // Transliterate only alphanumeric words
-            if (/^[a-zA-Z]+$/.test(part)) {
-                return transliterateWord(part);
-            }
-            return part;
-        });
+	const download = () => {
+		const url = URL.createObjectURL(new Blob([hindi], { type: "text/plain;charset=utf-8" }));
+		const link = document.createElement("a");
+		link.href = url;
+		link.download = "hindi-text.txt";
+		link.click();
+		window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+	};
 
-        setConvertedText(transliteratedParts.join(""));
-    };
+	const clear = () => {
+		setText("");
+		setPicks([]);
+		setActive(-1);
+		setError("");
+		boxRef.current?.focus();
+	};
 
-    const handleCopy = () => {
-        if (!convertedText) return;
-        navigator.clipboard.writeText(convertedText);
-        setCopied(true);
-        toast.success("Text copied to clipboard!");
-        setTimeout(() => setCopied(false), 2000);
-    };
+	return (
+		<ToolShell data-clarity-mask="true">
+			<ToolPanel>
+				<ToolSectionTitle
+					icon={<Languages className="h-4 w-4" aria-hidden="true" />}
+					title="Type Hindi in English letters"
+					subtitle="Write each word as it sounds: kitab, bharat, kshatriya. It is spelled in Hindi as you type. This changes the script, it does not translate English."
+				/>
+				<div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+					<div className={DS.field.wrapper}>
+						<Label htmlFor="hindi-roman">Type here</Label>
+						<Textarea
+							id="hindi-roman"
+							ref={boxRef}
+							value={text}
+							onFocus={warmUp}
+							onChange={(e) => change(e.target.value, e.target.selectionStart ?? e.target.value.length)}
+							onSelect={(e) => setActive(wordAt(pieces, e.currentTarget.selectionStart ?? 0))}
+							placeholder="mera bharat mahan hai"
+							autoCapitalize="off"
+							autoCorrect="off"
+							autoComplete="off"
+							spellCheck={false}
+							className="h-56 text-base leading-relaxed"
+						/>
+					</div>
+					<div className={DS.field.wrapper}>
+						<p id="hindi-result-label" className="text-sm font-medium">
+							Hindi
+						</p>
+						{/* Clicking a word is a shortcut; the keyboard way is to put the caret on the word in the typing box. */}
+						<div
+							role="group"
+							aria-labelledby="hindi-result-label"
+							lang="hi"
+							onClick={(e) => {
+								const at = (e.target as HTMLElement).dataset.word;
+								if (at !== undefined) setActive(Number(at));
+							}}
+							style={{ fontFamily: HINDI_FONT }}
+							className="h-56 overflow-y-auto whitespace-pre-wrap break-words rounded-(--radius-element) border border-(--color-border) bg-(--color-background-muted) p-3 text-xl leading-loose text-(--color-text-primary)"
+						>
+							{text === "" ? (
+								<span className="text-(--color-text-secondary)">मेरा भारत महान है</span>
+							) : wordCount > MARKED_WORDS ? (
+								hindi
+							) : (
+								pieces.map((p, i) =>
+									p.word < 0 ? (
+										p.hindi
+									) : (
+										<span
+											key={`${i}-${p.word}`}
+											data-word={p.word}
+											className={cn("cursor-pointer rounded-(--radius-element)", p.word === active && "underline decoration-2 underline-offset-8")}
+										>
+											{p.hindi}
+										</span>
+									),
+								)
+							)}
+						</div>
+					</div>
+				</div>
 
-    const handleDownload = () => {
-        if (!convertedText) return;
-        const blob = new Blob([convertedText], { type: "text/plain;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = `hindi-typing-${Date.now()}.txt`;
-        link.click();
-        URL.revokeObjectURL(url);
-        toast.success("Text downloaded successfully!");
-    };
+				<div className="min-h-28 space-y-2 rounded-(--radius-container) border border-(--color-border) p-3">
+					{current ? (
+						<>
+							<p className="text-sm" aria-live="polite">
+								<span className="text-(--color-text-secondary)">{typed} is written </span>
+								<span lang="hi" className="text-lg font-semibold" style={{ fontFamily: HINDI_FONT }}>
+									{current.hindi}
+								</span>
+							</p>
+							<div role="group" aria-label={`Spellings for ${typed}`} className="flex flex-wrap gap-2">
+								{choices.map((choice, i) => (
+									<Button
+										key={choice}
+										type="button"
+										size="sm"
+										variant={choice === current.hindi ? "default" : "outline"}
+										aria-pressed={choice === current.hindi}
+										aria-label={i === choices.length - 1 ? `Keep ${choice} in English letters` : choice}
+										onClick={() => pick(choice)}
+										className="min-h-10 text-base"
+									>
+										<span lang={i === choices.length - 1 ? "en" : "hi"} style={{ fontFamily: i === choices.length - 1 ? undefined : HINDI_FONT }}>
+											{choice}
+										</span>
+									</Button>
+								))}
+							</div>
+							{current.hindi !== suggestHindi(typed)[0] && !usedEverywhere && (
+								<Button type="button" size="sm" variant="ghost" className="min-h-9" onClick={pickEverywhere}>
+									Use this for every “{typed}”
+								</Button>
+							)}
+						</>
+					) : (
+						<div className="space-y-2">
+							<p className="text-sm text-(--color-text-secondary)">
+								When a spelling can be read in more than one way, the choices appear here: kam gives कम and काम. To change an earlier word, click it in the Hindi text or put the
+								cursor on it in the typing box.
+							</p>
+							{text === "" && (
+								<Button type="button" size="sm" variant="outline" className="min-h-9" onClick={() => change(EXAMPLE, EXAMPLE.length)}>
+									Try an example
+								</Button>
+							)}
+						</div>
+					)}
+				</div>
 
-    const handleClear = () => {
-        setInputText("");
-        setConvertedText("");
-        toast.success("Text cleared.");
-    };
+				<div className={DS.actionRow}>
+					<div className="flex items-center gap-2">
+						<Switch id="hindi-danda" aria-label="Full stop types the danda" checked={danda} onCheckedChange={setDanda} />
+						<Label htmlFor="hindi-danda">Full stop types ।</Label>
+					</div>
+					<div className="flex flex-wrap gap-2">
+						<Button type="button" size="sm" className="min-h-10" onClick={copy} disabled={hindi === ""}>
+							{copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+							{copied ? "Copied" : "Copy Hindi"}
+						</Button>
+						<Button type="button" size="sm" variant="outline" className="min-h-10" onClick={download} disabled={hindi === ""}>
+							<Download className="h-4 w-4" aria-hidden="true" />
+							Download .txt
+						</Button>
+						<Button type="button" size="sm" variant="outline" className="min-h-10" onClick={clear} disabled={text === ""}>
+							<Trash2 className="h-4 w-4" aria-hidden="true" />
+							Clear
+						</Button>
+					</div>
+				</div>
+				{error && (
+					<p role="alert" className="text-sm text-(--color-text-error)">
+						{error}
+					</p>
+				)}
+			</ToolPanel>
 
-    const insertCharacter = (char) => {
-        setInputText(prev => prev + char);
-        setConvertedText(prev => prev + char);
-        if (textareaRef.current) {
-            textareaRef.current.focus();
-        }
-    };
-
-    const hindiCommonChars = [
-        "अ", "आ", "इ", "ई", "उ", "ऊ", "ए", "ऐ", "ओ", "औ",
-        "क", "ख", "ग", "घ", "च", "छ", "ज", "झ", "ट", "ठ",
-        "ड", "ढ", "त", "थ", "द", "ध", "न", "प", "फ", "ब",
-        "भ", "म", "य", "र", "ल", "व", "श", "ष", "स", "ह",
-        "ा", "ि", "ी", "ु", "ू", "े", "ै", "ो", "ौ", "ं", "ः", "्"
-    ];
-
-    return (
-        <div className="space-y-6 max-w-4xl mx-auto">
-            {/* Header section with styling */}
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-border/20 pb-4">
-                <div>
-                    <h2 className="text-xl font-bold flex items-center gap-2">
-                        <Type className="h-5 w-5 text-indigo-500" />
-                        English to Hindi Typing Tool
-                    </h2>
-                    <p className="text-xs text-muted-foreground mt-1">
-                        Type in Hinglish (Roman English) and press Space or Enter to automatically convert to Devanagari Hindi.
-                    </p>
-                </div>
-                <div className="flex gap-2">
-                    <Button variant="outline" size="sm" onClick={handleClear} disabled={!inputText}>
-                        <Trash2 className="h-4 w-4 mr-2" />
-                        Clear
-                    </Button>
-                    <Button variant="outline" size="sm" onClick={handleDownload} disabled={!convertedText}>
-                        <Download className="h-4 w-4 mr-2" />
-                        Download TXT
-                    </Button>
-                    <Button variant="default" size="sm" onClick={handleCopy} disabled={!convertedText} className="bg-indigo-600 hover:bg-indigo-700 text-white">
-                        {copied ? <Check className="h-4 w-4 mr-2" /> : <Copy className="h-4 w-4 mr-2" />}
-                        Copy Hindi Text
-                    </Button>
-                </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Left pane: Hinglish Input */}
-                <div className="space-y-2">
-                    <Label htmlFor="hinglish-input" className="text-sm font-semibold flex items-center gap-1.5">
-                        <Sparkles className="h-4 w-4 text-indigo-500" />
-                        Type in Roman English (e.g. namaste)
-                    </Label>
-                    <textarea
-                        id="hinglish-input"
-                        ref={textareaRef}
-                        className="w-full h-80 p-4 rounded-xl border border-border/40 bg-card/60 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base leading-relaxed resize-none font-sans"
-                        placeholder="Type here in Hinglish... (e.g., 'mera bharat mahan' will automatically convert to 'मेरा भारत महान')"
-                        value={inputText}
-                        onChange={handleInputChange}
-                    />
-                </div>
-
-                {/* Right pane: Devanagari output */}
-                <div className="space-y-2">
-                    <Label htmlFor="hindi-output" className="text-sm font-semibold flex items-center gap-1.5 text-indigo-400">
-                        <Type className="h-4 w-4" />
-                        Transliterated Hindi Text (Unicode)
-                    </Label>
-                    <div
-                        id="hindi-output"
-                        className="w-full h-80 p-4 rounded-xl border border-border/40 bg-indigo-950/20 backdrop-blur-sm text-base leading-relaxed overflow-y-auto whitespace-pre-wrap select-all font-sans"
-                    >
-                        {convertedText || <span className="text-muted-foreground italic">हिंदी अनुवाद यहाँ दिखाई देगा...</span>}
-                    </div>
-                </div>
-            </div>
-
-            {/* Virtual character tray for custom inserts */}
-            <Card className="border-border/30 bg-card/40 backdrop-blur-md">
-                <CardContent className="p-4 space-y-3">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                        <Info className="h-3.5 w-3.5" />
-                        Quick Insert Hindi Characters
-                    </h3>
-                    <div className="flex flex-wrap gap-1.5">
-                        {hindiCommonChars.map((char) => (
-                            <button
-                                key={char}
-                                onClick={() => insertCharacter(char)}
-                                className="px-2.5 py-1 text-sm bg-secondary/80 hover:bg-indigo-600 hover:text-white rounded-xl transition-colors font-sans border border-border/10"
-                            >
-                                {char}
-                            </button>
-                        ))}
-                    </div>
-                </CardContent>
-            </Card>
-
-            {/* Bottom info banner */}
-            <div className="p-4 rounded-xl bg-indigo-500/5 border border-indigo-500/10 flex items-start gap-3">
-                <Shield className="h-5 w-5 text-indigo-500 mt-0.5 flex-shrink-0" />
-                <div className="space-y-1">
-                    <h4 className="text-sm font-medium">100% Secure &amp; Private</h4>
-                    <p className="text-xs text-muted-foreground">
-                        All typing and transliteration occur locally in your web browser. No text or private details are ever sent to external servers.
-                    </p>
-                </div>
-            </div>
-        </div>
-    );
+			<ToolPanel>
+				<ToolSectionTitle title="Insert a letter or sign" subtitle="It goes in at the cursor in the typing box. Hindi letters there are copied to the result unchanged." />
+				<div className="space-y-3">
+					{TRAY.map(([name, chars]) => (
+						<div key={name} role="group" aria-label={name} className="space-y-1">
+							<p className="text-xs text-(--color-text-secondary)">{name}</p>
+							<div className="flex flex-wrap gap-1.5">
+								{chars.split(" ").map((char) => (
+									<button
+										key={char}
+										type="button"
+										lang="hi"
+										onClick={() => insert(char)}
+										style={{ fontFamily: HINDI_FONT }}
+										className="min-h-10 min-w-10 rounded-(--radius-element) border border-(--color-border) bg-(--color-background-card) px-2 text-lg text-(--color-text-primary) hover:bg-(--color-background-muted) focus-visible:outline-2 focus-visible:outline-(--color-accent)"
+									>
+										{/^[\u0901-\u0903\u093C\u093E-\u094D]/.test(char) ? `◌${char}` : char}
+									</button>
+								))}
+							</div>
+						</div>
+					))}
+				</div>
+			</ToolPanel>
+		</ToolShell>
+	);
 }

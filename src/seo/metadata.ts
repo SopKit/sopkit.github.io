@@ -382,6 +382,13 @@ export function constructCategoryMetadata(input: CategoryMetadataInput): Metadat
 }
 
 /**
+ * Pages that stay online for visitors but answer no search query. /pricing and
+ * /resources build their metadata by hand and set the same robots value there.
+ * None of the three belongs in the sitemap (scripts/generate-sitemap.ts).
+ */
+const VISITOR_ONLY_ROUTES: ReadonlySet<string> = new Set(["/advertise"]);
+
+/**
  * Standard page metadata generator for custom routes (home, search, about, packages, etc.)
  */
 export function constructPageMetadata(input: PageSeoInput): Metadata {
@@ -429,7 +436,7 @@ export function constructPageMetadata(input: PageSeoInput): Metadata {
       site: SEO_CONFIG.twitterHandle,
       images: [ogImageUrl],
     },
-    robots: input.noindex
+    robots: (input.noindex || VISITOR_ONLY_ROUTES.has(input.pathname.replace(/\/$/, "")))
       ? { index: false, follow: true }
       : {
           index: true,

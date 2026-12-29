@@ -1,355 +1,258 @@
 "use client";
 
-import React, { useState, useRef } from "react";
-import { 
-  FileText, 
-  Search, 
-  CheckCircle, 
-  AlertTriangle, 
-  Target, 
-  Briefcase, 
-  ArrowRight,
-  Upload,
-  RefreshCw,
-  Shield,
-  Star,
-  Zap
-} from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { useDeferredValue, useMemo, useRef, useState } from "react";
+import { Check, FileText, Target, X } from "lucide-react";
+import {
+	ToolShell,
+	ToolDropzone,
+	ToolField,
+	ToolFileBar,
+	ToolGrid,
+	ToolGridMain,
+	ToolGridSide,
+	ToolPanel,
+	ToolSectionTitle,
+} from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
-import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
-import AdPlacement from "@/components/ads/AdPlacement";
+import { Textarea } from "@/components/ui/textarea";
+import { matchTerms, readChecks, type FileFacts } from "@/lib/writers/resume-check";
+
+const MAX_BYTES = 15 * 1_048_576;
+
+interface LoadedFile extends FileFacts {
+	name: string;
+}
+
+/** Reads the text layer in the order it is stored, which is what simple parsers do too. */
+async function readPdf(file: File): Promise<{ text: string; pages: number }> {
+	const { loadPdfJs } = await import("@/lib/pdfjs");
+	const pdfjs = await loadPdfJs();
+	const task = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
+	try {
+		const doc = await task.promise;
+		const pages: string[] = [];
+		for (let i = 1; i <= Math.min(doc.numPages, 20); i += 1) {
+			const content = await (await doc.getPage(i)).getTextContent();
+			let line = "";
+			let lastY: number | null = null;
+			for (const item of content.items) {
+				if (!("str" in item)) continue;
+				const y = item.transform[5] as number;
+				if (lastY !== null && Math.abs(y - lastY) > 2 && line && !line.endsWith("\n")) line += "\n";
+				line += item.str;
+				if (item.hasEOL) line += "\n";
+				if (item.str.trim()) lastY = y;
+			}
+			pages.push(line);
+		}
+		return { text: pages.join("\n").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim(), pages: doc.numPages };
+	} finally {
+		await task.destroy();
+	}
+}
+
+async function readFile(file: File): Promise<{ text: string; pages?: number }> {
+	if (/\.pdf$/i.test(file.name) || file.type === "application/pdf") return readPdf(file);
+	if (/\.docx$/i.test(file.name)) {
+		const mammoth = await import("mammoth");
+		const result = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+		return { text: result.value.replace(/\n{3,}/g, "\n\n").trim() };
+	}
+	return { text: (await file.text()).trim() };
+}
+
+function loadError(file: File, error: unknown): string {
+	const name = error instanceof Error ? error.name : "";
+	if (name === "PasswordException") return `${file.name} is password-protected. Remove the password first: employers' systems cannot open it either.`;
+	return `${file.name} could not be read. It may be damaged. Paste the text instead.`;
+}
 
 export default function ResumeATSChecker() {
-  const [resumeText, setResumeText] = useState("");
-  const [jobDescription, setJobDescription] = useState("");
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [results, setResults] = useState(null);
-  const fileInputRef = useRef(null);
+	const [resume, setResume] = useState("");
+	const [job, setJob] = useState("");
+	const [file, setFile] = useState<LoadedFile | null>(null);
+	const [error, setError] = useState<string | null>(null);
+	const [busy, setBusy] = useState(false);
+	const run = useRef(0);
 
-  const triggerFileSelect = () => {
-    fileInputRef.current?.click();
-  };
+	const resumeText = useDeferredValue(resume);
+	const jobText = useDeferredValue(job);
+	const terms = useMemo(() => matchTerms(resumeText, jobText), [resumeText, jobText]);
+	const checks = useMemo(() => (resumeText.trim() ? readChecks(resumeText, file ?? {}) : []), [resumeText, file]);
 
-  const handleFileUpload = (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
+	const found = terms.filter((term) => term.found);
+	const missing = terms.filter((term) => !term.found);
+	const percent = terms.length > 0 ? Math.round((found.length / terms.length) * 100) : 0;
+	const passed = checks.filter((check) => check.ok).length;
 
-    if (file.type !== "text/plain" && !file.name.endsWith(".txt") && !file.name.endsWith(".md")) {
-      toast.error("For now, please upload .txt or .md files. PDF support coming soon!");
-      return;
-    }
+	const load = async (files: File[]) => {
+		const next = files[0];
+		if (!next) return;
+		const id = ++run.current;
+		setError(null);
+		if (!/\.(pdf|docx|txt|md)$/i.test(next.name)) {
+			setError(/\.doc$/i.test(next.name) ? "Old .doc files cannot be read here. Save it as .docx or PDF." : "Choose a PDF, .docx or .txt file.");
+			return;
+		}
+		if (next.size > MAX_BYTES) {
+			setError("That file is over 15 MB, far larger than employers' systems accept. Export a smaller copy.");
+			return;
+		}
+		setBusy(true);
+		try {
+			const result = await readFile(next);
+			if (id !== run.current) return;
+			if (result.text.length < 40) {
+				setError(`${next.name} has almost no text in it. It is probably a scan or an image, and an employer's system would see the same: nothing. Export it from the program you wrote it in.`);
+				return;
+			}
+			setResume(result.text);
+			setFile({ name: next.name, pages: result.pages, bytes: next.size });
+		} catch (cause) {
+			if (id === run.current) setError(loadError(next, cause));
+		} finally {
+			if (id === run.current) setBusy(false);
+		}
+	};
 
-    const reader = new FileReader();
-    reader.onload = (event: any) => {
-      setResumeText(event.target?.result as string);
-      toast.success("Resume content loaded!");
-    };
-    reader.readAsText(file);
-  };
+	const clear = () => {
+		run.current += 1;
+		setBusy(false);
+		setResume("");
+		setFile(null);
+		setError(null);
+	};
 
-  const analyzeATS = () => {
-    if (!resumeText.trim()) {
-      toast.error("Please provide your resume text.");
-      return;
-    }
+	return (
+		<ToolShell>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle icon={<FileText className="h-4 w-4" aria-hidden="true" />} title="Your resume" />
+						<ToolDropzone
+							title={busy ? "Reading the file..." : "Choose your resume"}
+							subtitle="PDF, Word (.docx) or .txt"
+							accept=".pdf,.docx,.txt,.md"
+							onFiles={load}
+							disabled={busy}
+							enablePaste={false}
+							className="p-5 md:p-6"
+						/>
+						{error ? (
+							<p role="alert" className="text-sm text-(--color-text-error)">
+								{error}
+							</p>
+						) : null}
+						{file ? (
+							<ToolFileBar>
+								<span className="min-w-0 break-all">{file.name}</span>
+								<span>{file.pages ? `${file.pages} ${file.pages === 1 ? "page" : "pages"}` : null}</span>
+							</ToolFileBar>
+						) : null}
+						<ToolField
+							label="Text software reads from it"
+							hint={file ? "Read it from top to bottom. If two columns are mixed together or a section is missing here, other software can stumble in the same place." : "Or paste the text here."}
+						>
+							<Textarea
+								value={resume}
+								onChange={(event) => {
+									setResume(event.target.value);
+									if (file) setFile(null);
+								}}
+								className="min-h-60"
+							/>
+						</ToolField>
+						{resume ? (
+							<Button type="button" variant="ghost" size="sm" onClick={clear}>
+								Clear resume
+							</Button>
+						) : null}
+					</ToolPanel>
+					<ToolPanel>
+						<ToolSectionTitle icon={<Target className="h-4 w-4" aria-hidden="true" />} title="The job" />
+						<ToolField label="Job advert" hint="Paste the duties and requirements. Leave out the part about the company, which only adds noise.">
+							<Textarea value={job} onChange={(event) => setJob(event.target.value)} className="min-h-48" />
+						</ToolField>
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<ToolPanel aria-live="polite">
+						<ToolSectionTitle title="Words from the advert" />
+						{terms.length === 0 ? (
+							<p className="text-sm">{job.trim() ? "No skills or duties found in that text. Paste more of the advert." : "Paste a job advert to see which of its terms your resume uses."}</p>
+						) : !resume.trim() ? (
+							<>
+								<p className="text-sm">The advert uses these terms. Add your resume to compare.</p>
+								<TermList terms={terms} />
+							</>
+						) : (
+							<>
+								<p className="text-2xl font-bold">
+									{found.length} of {terms.length} <span className="text-base font-medium">({percent}%)</span>
+								</p>
+								<Progress value={percent} aria-label="Share of advert terms found in the resume" className="h-2" />
+								{missing.length > 0 ? (
+									<div className="space-y-2">
+										<p className="text-sm font-medium">Not in your resume</p>
+										<TermList terms={missing} />
+										<p className="text-xs text-(--color-text-secondary)">Add one only if it is true, in the job where you used it.</p>
+									</div>
+								) : null}
+								{found.length > 0 ? (
+									<div className="space-y-2">
+										<p className="text-sm font-medium">Found</p>
+										<TermList terms={found} found />
+									</div>
+								) : null}
+							</>
+						)}
+					</ToolPanel>
+					<ToolPanel>
+						<ToolSectionTitle title="Can software read it?" />
+						{checks.length === 0 ? (
+							<p className="text-sm">Add your resume to run the checks.</p>
+						) : (
+							<>
+								<p className="text-2xl font-bold">
+									{passed} of {checks.length} <span className="text-base font-medium">checks passed</span>
+								</p>
+								<ul className="space-y-2 text-sm">
+									{[...checks].sort((a, b) => Number(a.ok) - Number(b.ok)).map((check) => (
+										<li key={check.id} className="flex items-start gap-2">
+											{check.ok ? (
+												<Check className="mt-0.5 h-4 w-4 shrink-0 text-(--color-text-success)" aria-label="Passed" />
+											) : (
+												<X className="mt-0.5 h-4 w-4 shrink-0 text-(--color-text-error)" aria-label="Needs work" />
+											)}
+											<span>{check.text}</span>
+										</li>
+									))}
+								</ul>
+							</>
+						)}
+					</ToolPanel>
+					<p className="text-xs leading-relaxed text-(--color-text-secondary)">
+						Employers use different systems, and this is not a score from any of them. It counts matching words and tests what plain software can read.
+					</p>
+				</ToolGridSide>
+			</ToolGrid>
+		</ToolShell>
+	);
+}
 
-    setIsAnalyzing(true);
-    
-    // Simulate complex analysis
-    setTimeout(() => {
-      const score = calculateScore(resumeText, jobDescription);
-      const findings = generateFindings(resumeText, jobDescription);
-      
-      setResults({
-        score,
-        findings,
-        timestamp: new Date().toLocaleTimeString()
-      });
-      setIsAnalyzing(false);
-      toast.success("Analysis complete!");
-    }, 1500);
-  };
-
-  const calculateScore = (resume, job) => {
-    let baseScore = 40;
-    
-    // Length heuristic
-    if (resume.length > 500) baseScore += 10;
-    if (resume.length > 1500) baseScore += 10;
-    
-    // Keyword matching
-    if (job.trim()) {
-      const keywords = job.toLowerCase().split(/\W+/).filter(w => w.length > 4);
-      const uniqueKeywords = [...new Set(keywords)];
-      const foundCount = uniqueKeywords.filter(kw => resume.toLowerCase().includes(kw)).length;
-      const matchRate = foundCount / uniqueKeywords.length;
-      baseScore += Math.floor(matchRate * 40);
-    } else {
-      baseScore += 20; // Default if no job description
-    }
-
-    return Math.min(98, baseScore);
-  };
-
-  const generateFindings = (resume, job) => {
-    const findings = [];
-    const text = resume || "";
-    const lower = text.toLowerCase();
-
-    // Contact details: detected by pattern, never assumed.
-    const email = text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
-    // Phone: optional +country code, then 7-15 digits with common separators.
-    const phone = text.match(/(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?){2}\d{4}|\+?\d[\d\s.-]{8,}\d/);
-    const hasLink = /(linkedin\.com|github\.com|https?:\/\/)/i.test(text);
-    if (email && phone) {
-      findings.push({ type: "success", text: `Contact information found (email: ${email[0]}, phone detected).` });
-    } else if (email || phone) {
-      findings.push({
-        type: "warning",
-        text: email
-          ? "Email address found, but no phone number detected — add one so recruiters can reach you."
-          : "Phone number found, but no email address detected — add one so recruiters can reach you.",
-      });
-    } else {
-      findings.push({ type: "error", text: "No email address or phone number detected. ATS parsers and recruiters need contact details at the top." });
-    }
-    if (hasLink) {
-      findings.push({ type: "success", text: "Profile/portfolio link detected (LinkedIn, GitHub or URL)." });
-    }
-
-    // Education section: heading or degree/institution signals.
-    const hasEducation =
-      /\beducation\b/.test(lower) ||
-      /\b(b\.?tech|b\.?e\.?|bachelor|master|m\.?tech|mba|ph\.?d|b\.?sc|m\.?sc|degree|university|college|institute of technology)\b/.test(lower);
-    if (hasEducation) {
-      findings.push({ type: "success", text: "Education section detected." });
-    } else {
-      findings.push({ type: "warning", text: "No education section detected — add an 'Education' heading with your degree and institution." });
-    }
-
-    // Experience / skills section headings.
-    if (/\b(experience|employment|work history)\b/.test(lower)) {
-      findings.push({ type: "success", text: "Experience section detected." });
-    } else {
-      findings.push({ type: "warning", text: "No experience section heading detected — label it 'Experience' so parsers can find it." });
-    }
-    if (/\b(skills|technologies|tech stack)\b/.test(lower)) {
-      findings.push({ type: "success", text: "Skills section detected." });
-    } else {
-      findings.push({ type: "warning", text: "No skills section detected — a labelled 'Skills' list helps keyword matching." });
-    }
-
-    // Action verbs: count real occurrences instead of always advising more.
-    const actionVerbs = ["directed", "developed", "built", "led", "designed", "implemented", "launched", "improved", "reduced", "increased", "automated", "delivered", "created", "optimized", "managed", "shipped"];
-    const verbCount = actionVerbs.filter((v) => new RegExp(`\\b${v}\\b`).test(lower)).length;
-    if (verbCount >= 5) {
-      findings.push({ type: "success", text: `Strong action verbs detected (${verbCount} distinct verbs such as built/led/shipped).` });
-    } else {
-      findings.push({ type: "warning", text: `Only ${verbCount} distinct action verb(s) detected. Consider using more (e.g., 'Directed', 'Developed', 'Shipped').` });
-    }
-
-    if (resume.length < 800) {
-      findings.push({ type: "error", text: "Resume content is quite short. Add more detail about your impact." });
-    }
-
-    if (job.trim()) {
-      const jobKws = [...new Set(job.toLowerCase().split(/\W+/).filter(w => w.length > 5))];
-      const missing = jobKws.filter(kw => !lower.includes(kw)).slice(0, 5);
-      if (missing.length > 0) {
-        findings.push({
-          type: "info",
-          text: `Missing potential keywords: ${missing.join(", ")}`
-        });
-      }
-    }
-
-    return findings;
-  };
-
-  return (
-    <div className="space-y-10 max-w-5xl mx-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Left Side: Input */}
-        <div className="space-y-6">
-          <Card className="border-primary/10 bg-card/50 backdrop-blur-sm">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <FileText className="h-5 w-5 text-primary" />
-                Your Resume
-              </CardTitle>
-              <CardDescription>
-                Paste your resume text or upload a plain text file.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <Textarea 
-                placeholder="Paste your resume content here..."
-                className="min-h-[250px] bg-background/50 resize-none font-mono text-sm"
-                value={resumeText}
-                onChange={(e) => setResumeText(e.target.value)}
-              />
-              <div className="flex items-center gap-3">
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  className="w-full gap-2 border-dashed"
-                  onClick={triggerFileSelect}
-                >
-                  <Upload className="h-4 w-4" />
-                  Upload .txt file
-                </Button>
-                <input 
-                  type="file" 
-                  ref={fileInputRef}
-                  className="hidden"
-                  accept=".txt,.md"
-                  onChange={handleFileUpload}
-                />
-                <Button 
-                  variant="ghost" 
-                  size="sm"
-                  onClick={() => setResumeText("")}
-                >
-                  Clear
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border-primary/10 bg-card/50 backdrop-blur-sm">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Target className="h-4 w-4 text-primary" />
-                Target Job Description (Optional)
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Textarea 
-                placeholder="Paste the job description to check keyword match..."
-                className="min-h-[150px] bg-background/50 resize-none text-sm"
-                value={jobDescription}
-                onChange={(e) => setJobDescription(e.target.value)}
-              />
-            </CardContent>
-          </Card>
-
-          <Button 
-            className="w-full h-14 text-lg font-bold gap-2 group relative overflow-hidden"
-            onClick={analyzeATS}
-            disabled={isAnalyzing}
-          >
-            {isAnalyzing ? (
-              <>
-                <RefreshCw className="h-5 w-5 animate-spin" />
-                Analyzing Resume...
-              </>
-            ) : (
-              <>
-                <Zap className="h-5 w-5 text-yellow-400 fill-yellow-400 group-hover:scale-125 transition-transform" />
-                Check ATS Score
-                <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              </>
-            )}
-          </Button>
-        </div>
-
-        {/* Right Side: Results */}
-        <div className="space-y-6">
-          {results ? (
-            <>
-              <Card className="border-primary/20 bg-primary/5 relative overflow-hidden">
-                <div className="absolute top-0 right-0 p-4">
-                   <Badge variant="outline" className="bg-background/50">Score {results.score}/100</Badge>
-                </div>
-                <CardHeader className="text-center">
-                  <CardTitle className="text-4xl font-black mb-2">{results.score}%</CardTitle>
-                  <CardDescription className="text-lg">Overall ATS Compatibility</CardDescription>
-                </CardHeader>
-                <CardContent className="px-10 pb-10">
-                  <Progress value={results.score} className="h-3" />
-                  <p className="mt-4 text-sm text-center text-muted-foreground">
-                    Analyzed at {results.timestamp}
-                  </p>
-                </CardContent>
-              </Card>
-
-              <div className="shrink-0">
-                <AdPlacement placement="in-content" slug="resume-ats-checker" category="utilities" />
-              </div>
-
-              <Card className="border-primary/10 bg-card/50">
-                <CardHeader>
-                  <CardTitle className="text-lg">Key Findings & Suggestions</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  {results.findings.map((finding, i) => (
-                    <div key={i} className="flex gap-3 p-3 rounded-lg bg-background/40 border border-border/50">
-                      {finding.type === "success" && <CheckCircle className="h-5 w-5 text-green-500 shrink-0" />}
-                      {finding.type === "warning" && <AlertTriangle className="h-5 w-5 text-yellow-500 shrink-0" />}
-                      {finding.type === "error" && <AlertTriangle className="h-5 w-5 text-red-500 shrink-0" />}
-                      {finding.type === "info" && <Search className="h-5 w-5 text-blue-500 shrink-0" />}
-                      <span className="text-sm leading-snug">{finding.text}</span>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-
-              <div className="rounded-2xl bg-secondary/5 border border-secondary/20 p-6 space-y-3">
-                <h4 className="font-bold flex items-center gap-2">
-                  <Star className="h-4 w-4 text-yellow-500" />
-                  Quick Tips for ATS
-                </h4>
-                <ul className="text-sm space-y-2 text-muted-foreground">
-                  <li>• Use a clean, single-column layout.</li>
-                  <li>• Avoid images, icons, and charts inside the resume.</li>
-                  <li>• Use standard section headings like "Work Experience".</li>
-                  <li>• Match keywords from the job description naturally.</li>
-                </ul>
-              </div>
-            </>
-          ) : (
-            <div className="h-full flex flex-col items-center justify-center p-10 text-center space-y-6 bg-secondary/5 rounded-2xl border border-dashed">
-              <div className="h-20 w-20 rounded-full bg-primary/10 flex items-center justify-center">
-                <Search className="h-10 w-10 text-primary/40" />
-              </div>
-              <div className="space-y-2">
-                <h3 className="text-xl font-bold">Ready to analyze</h3>
-                <p className="text-muted-foreground max-w-xs">
-                  Upload your resume to see your score, find missing keywords, and get job-fit suggestions.
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-
-      <div className="pt-8 border-t border-border/40 grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="flex items-start gap-3">
-           <div className="p-2 rounded-lg bg-primary/10"><Shield className="h-5 w-5 text-primary" /></div>
-           <div>
-             <h5 className="font-bold text-sm">Privacy First</h5>
-             <p className="text-xs text-muted-foreground">Your resume is processed in your browser. We don't save your data.</p>
-           </div>
-        </div>
-        <div className="flex items-start gap-3">
-           <div className="p-2 rounded-lg bg-primary/10"><Briefcase className="h-5 w-5 text-primary" /></div>
-           <div>
-             <h5 className="font-bold text-sm">Job Matching</h5>
-             <p className="text-xs text-muted-foreground">Get specific suggestions based on the job description you provide.</p>
-           </div>
-        </div>
-        <div className="flex items-start gap-3">
-           <div className="p-2 rounded-lg bg-primary/10"><CheckCircle className="h-5 w-5 text-primary" /></div>
-           <div>
-             <h5 className="font-bold text-sm">Free Forever</h5>
-             <p className="text-xs text-muted-foreground">No credit card or signup required. Just upload and check.</p>
-           </div>
-        </div>
-      </div>
-    </div>
-  );
+function TermList({ terms, found = false }: { terms: { term: string; uses: number }[]; found?: boolean }) {
+	return (
+		<ul className="flex flex-wrap gap-2">
+			{terms.map((item) => (
+				<li
+					key={item.term}
+					className={`max-w-full rounded-full border px-2.5 py-1 text-xs break-words text-(--color-text-primary) ${found ? "border-(--color-border) bg-(--color-background-muted)" : "border-(--color-border-emphasized)"}`}
+				>
+					{item.term}
+					{item.uses > 1 ? <span className="text-(--color-text-secondary)"> x{item.uses}</span> : null}
+				</li>
+			))}
+		</ul>
+	);
 }

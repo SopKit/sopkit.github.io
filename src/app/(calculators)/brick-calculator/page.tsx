@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { getToolByRoute } from "@/lib/tools";
-import ConstructionCalculator from "@/components/tools/calculators/ConstructionCalculator";
+import BrickCalculator from "@/components/tools/calculators/BrickCalculator";
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
@@ -20,7 +20,7 @@ export default async function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<ConstructionCalculator defaultTab="brick" />
+			<BrickCalculator />
 		</ToolLayout>
 	);
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRight, Home, type LucideIcon } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/shared/AppLink";
 import { usePathname } from "next/navigation";
 import { buildCanonicalUrl, pageHref } from "@/seo/canonical";
 

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import JsonPathExtractorTool from "@/components/tools/developer/JsonPathExtractorTool";
 import { getToolByRoute } from "@/lib/tools";
 import { generateToolMetadata } from "@/lib/seo";
 
@@ -14,5 +14,5 @@ export const metadata = generateToolMetadata({
 export default function ToolPage() {
   const tool = getToolByRoute("/json-path-extractor");
   if (!tool) return notFound();
-  return <ToolLayout breadcrumbs={[]} tool={tool}><IntentToolDispatcher toolId={tool.id} /></ToolLayout>;
+  return <ToolLayout breadcrumbs={[]} tool={tool}><JsonPathExtractorTool /></ToolLayout>;
 }

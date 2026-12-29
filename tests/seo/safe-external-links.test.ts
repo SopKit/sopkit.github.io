@@ -114,9 +114,9 @@ describe("safe-external-links validator", () => {
 			"safeExternalHref(auditData.url)",
 		);
 		expect(readSource(AUDIT_REL)).not.toContain("href={auditData.url}");
-		expect(readSource(QR_REL)).toContain("isSafeExternalUrl(scannedResult)");
+		expect(readSource(QR_REL)).toContain("const href = safeExternalHref(text);");
 		expect(readSource(QR_REL)).not.toContain(
-			'scannedResult.startsWith("http")',
+			'.startsWith("http")',
 		);
 	});
 
@@ -133,7 +133,7 @@ describe("safe-external-links validator", () => {
 			violations.some((v) => v.includes("raw href={auditData.url}")),
 		).toBe(true);
 		expect(
-			violations.some((v) => v.includes('startsWith("http")')),
+			violations.some((v) => v.includes("links a scanned text without the helper")),
 		).toBe(true);
 	});
 });

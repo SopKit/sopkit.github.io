@@ -284,6 +284,8 @@ function Select({
 			id={triggerProps.id}
 			width={isFullWidth ? "100%" : undefined}
 			containerClassName={layout}
+			// Same 44 px minimum as the Input adapter, so a select lines up with the fields beside it.
+			controlClassName={size === "sm" ? undefined : "min-h-11"}
 			renderOption={renderOption}
 		/>
 	);

@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { getAllTools, getRelatedTools } from "@/lib/tools";
 import { MANUAL_TOOL_CONTENT } from "@/data/generated-manual-content";
 import { isCuratedContent } from "@/data/content-curation";
+import { resolveDataProcessing } from "@/features/tools/archetypes";
 import { SITE_CONFIG, SITE_URL } from "@/constants/config";
 import { buildCanonicalUrl } from "@/seo/canonical";
 
@@ -48,7 +49,7 @@ export async function GET(
 
 	const canonical = buildCanonicalUrl(tool.route);
 	const related = getRelatedTools(tool, 6);
-	const isLocal = tool.executionType !== "external" && tool.id !== "ai-image-generator";
+	const processing = resolveDataProcessing(tool);
 
 	const lines: string[] = [];
 	lines.push(`# ${tool.name}`);
@@ -57,7 +58,7 @@ export async function GET(
 	lines.push("");
 	lines.push(`- **Canonical URL**: ${canonical}`);
 	lines.push(`- **Category**: ${tool.category || "Utility"}`);
-	lines.push(`- **Execution Mode**: ${isLocal ? "Client-Side (Local Browser Sandbox — No File Uploads)" : "External API / Network Processing"}`);
+	lines.push(`- **Data handling**: ${processing.label}. ${processing.description}`);
 	lines.push(`- **Access**: Free forever, no registration required`);
 	lines.push("");
 

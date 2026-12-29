@@ -173,6 +173,7 @@ export default function DiagramRendererClient() {
 		};
 
 		window.addEventListener("message", handler);
+		window.parent.postMessage("diagram-renderer-ready", location.origin);
 		return () => window.removeEventListener("message", handler);
 	}, []);
 

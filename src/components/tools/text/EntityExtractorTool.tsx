@@ -1,87 +1,194 @@
-
 "use client";
-import { Check, Clipboard, Download, FileText, Filter, Globe2, Link2, Mail, Search, X } from "lucide-react";
-import { useState } from "react";
-import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
+
+import { Trash2 } from "lucide-react";
+import { type ReactNode, useDeferredValue, useMemo, useState } from "react";
+import { CopyButton, ErrorNote, ResultHeader, SaveButton, SelectField, SwitchRow } from "@/components/tools/developer/dev-ui";
+import { ToolDropzone, ToolField, ToolPanel, ToolShell } from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import { decodeCsv, writeCsv } from "@/lib/csv/table";
+import { type Found, type FoundOrder, findDomains, findEmails, findIps, findLinks, findPhones, sortFound } from "@/lib/text/extract";
 
-type Mode = "email" | "phone" | "ip" | "domain";
-type Row = { value: string; detail: string };
+export type EntityMode = "email" | "phone" | "ip" | "domain" | "url";
 
-const META: Record<Mode, { title: string; description: string; placeholder: string; sample: string; icon: any }> = {
-  email: { title: "Extract Email Addresses", description: "Extract, normalize, deduplicate, and export email-like addresses locally.", placeholder: "Paste contacts, HTML, notes, logs, or document text…", sample: "alice@example.com\\nsupport@sopkit.space\\nalice@example.com\\nsales@example.org", icon: Mail },
-  phone: { title: "Extract Phone Numbers", description: "Find phone-like number sequences from notes, logs, contact lists, and copied text.", placeholder: "Paste text containing phone numbers…", sample: "+91 98765 43210\\n+1 (415) 555-0137\\n011-23456789", icon: Search },
-  ip: { title: "Extract IP Addresses", description: "Find IPv4 and IPv6 addresses and classify each extracted value.", placeholder: "Paste server logs, headers, diagnostics, or text…", sample: "Request from 192.168.1.22\\nGateway 10.0.0.1\\nIPv6 2001:db8::8a2e:370:7334", icon: Globe2 },
-  domain: { title: "Extract Domains", description: "Turn URLs and email addresses into a clean domain inventory.", placeholder: "Paste URLs, emails, links, logs, or hostnames…", sample: "https://www.google.com/search?q=test\\nhello@example.com\\nhttps://docs.github.com/en", icon: Link2 },
-};
-
-function unique(rows: Row[]) {
-  const seen = new Set<string>();
-  return rows.filter((r) => {
-    const key = r.value.toLowerCase();
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+interface Definition {
+	one: string;
+	many: string;
+	column: string;
+	file: string;
+	sample: string;
+	none: string;
 }
 
-export default function EntityExtractorTool({ mode }: { mode: Mode }) {
-  const meta = META[mode];
-  const Icon = meta.icon;
-  const [input, setInput] = useState("");
-  const [rows, setRows] = useState<Row[]>([]);
-  const [uniqueOnly, setUniqueOnly] = useState(true);
-  const [sort, setSort] = useState(false);
-  const [copied, setCopied] = useState(false);
+const MODES: Record<EntityMode, Definition> = {
+	email: {
+		one: "e-mail address",
+		many: "e-mail addresses",
+		column: "email",
+		file: "email-addresses",
+		sample: 'Order questions: sales@example.com or Sales@Example.com\n<a href="mailto:press@example.org?subject=Hello">Press office</a>\nAnn Lee <ann.lee+news@mail.example.net>, banner@2x.png',
+		none: "No e-mail address was found. An address needs an @ sign and a domain with a dot, such as ann@example.com.",
+	},
+	phone: {
+		one: "phone number",
+		many: "phone numbers",
+		column: "phone",
+		file: "phone-numbers",
+		sample: "Priya: +91 98765 43210\nFront desk (415) 555-0137, ext. 12 is billing\nMumbai office 022-2345 6789\nInvoice of 2026-03-14, paid from 192.168.10.120",
+		none: "No phone number was found. Lower the shortest length if you expect short local numbers.",
+	},
+	ip: {
+		one: "IP address",
+		many: "IP addresses",
+		column: "ip",
+		file: "ip-addresses",
+		sample: '192.168.1.22 - - [14/Mar/2026:10:15:32] "GET / HTTP/1.1" 200\n8.8.8.8:53 answered in 12 ms\nClient [2606:4700:4700::1111]:443, gateway fe80::1%eth0\nProxy 10.0.0.10, proxy 10.0.0.2',
+		none: "No IP address was found. An IPv4 address has four numbers from 0 to 255.",
+	},
+	domain: {
+		one: "domain",
+		many: "domains",
+		column: "domain",
+		file: "domains",
+		sample: "https://www.example.com/search?q=test\nhelp@example.com\nDocs: https://docs.example.org/en and status.example.net\nSee notes.txt",
+		none: "No domain was found.",
+	},
+	url: {
+		one: "link",
+		many: "links",
+		column: "url",
+		file: "links",
+		sample: "Read the guide (https://example.com/guide), then [sign up](https://example.org/join?ref=mail).\nMirror: www.example.net/files. Full list at https://example.com/guide\nOpen report.pdf from the mail of info@example.com",
+		none: "No link was found. Links start with https:// or look like example.com/page.",
+	},
+};
 
-  const extract = () => {
-    let result: Row[] = [];
-    if (mode === "email") {
-      result = (input.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) || []).map((value) => ({ value: value.toLowerCase().replace(/[),.;:]+$/g, ""), detail: "@" + value.split("@")[1] }));
-    } else if (mode === "phone") {
-      result = (input.match(/(?:\+?\d[\d .()\-]{7,}\d)/g) || []).map((value) => value.trim().replace(/[),.;:]+$/g, "")).filter((value) => value.replace(/\D/g, "").length >= 8).map((value) => ({ value, detail: value.replace(/\D/g, "").length + " digits" }));
-    } else if (mode === "ip") {
-      const v4 = input.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g) || [];
-      const v6 = input.match(/\b(?:[a-f0-9]{1,4}:){2,7}[a-f0-9]{1,4}\b/gi) || [];
-      result = [...v4.map((value) => ({ value, detail: value.split(".").every((x) => Number(x) <= 255) ? "IPv4" : "IPv4-like" })), ...v6.map((value) => ({ value, detail: "IPv6" }))];
-    } else {
-      const urls = input.match(/(?:https?:\/\/|www\.)[^\s<>"']+/gi) || [];
-      const emails = input.match(/[A-Z0-9._%+-]+@(?:[A-Z0-9-]+\.)+[A-Z]{2,}/gi) || [];
-      for (const raw of urls) { try { const value = new URL(raw.startsWith("www.") ? "https://" + raw : raw).hostname.replace(/^www\\./, "").toLowerCase(); result.push({ value, detail: "URL hostname" }); } catch {} }
-      for (const raw of emails) result.push({ value: raw.split("@").pop()!.toLowerCase(), detail: "email domain" });
-    }
-    if (uniqueOnly) result = unique(result);
-    if (sort) result.sort((a, b) => a.value.localeCompare(b.value, undefined, { numeric: true }));
-    setRows(result);
-    toast.success(result.length.toLocaleString() + " results extracted");
-  };
+const MAX_FILE = 20 * 1024 * 1024;
+const SHOWN = 500;
 
-  const copy = async () => {
-    await navigator.clipboard.writeText(rows.map((r) => r.value).join("\n"));
-    setCopied(true);
-    toast.success("Copied");
-    window.setTimeout(() => setCopied(false), 1500);
-  };
+export default function EntityExtractorTool({ mode }: { mode: EntityMode }) {
+	const definition = MODES[mode];
+	const [text, setText] = useState(definition.sample);
+	const [order, setOrder] = useState<FoundOrder>("found");
+	const [minimum, setMinimum] = useState<"7" | "8" | "10">("8");
+	const [digitsOnly, setDigitsOnly] = useState(false);
+	const [kind, setKind] = useState<"all" | "v4" | "v6">("all");
+	const [publicOnly, setPublicOnly] = useState(false);
+	const [keepWww, setKeepWww] = useState(false);
+	const [emails, setEmails] = useState(true);
+	const [bare, setBare] = useState(true);
+	const [fileError, setFileError] = useState("");
+	const settled = useDeferredValue(text);
 
-  const clear = () => { setInput(""); setRows([]); };
-  const sample = () => { setInput(meta.sample); setRows([]); };
+	const found = useMemo<Found[]>(() => {
+		switch (mode) {
+			case "email":
+				return findEmails(settled);
+			case "phone":
+				return findPhones(settled, { minimum: Number(minimum), digitsOnly });
+			case "ip":
+				return findIps(settled, { kind, publicOnly });
+			case "domain":
+				return findDomains(settled, { keepWww, emails });
+			case "url":
+				return findLinks(settled, { bare });
+		}
+	}, [mode, settled, minimum, digitsOnly, kind, publicOnly, keepWww, emails, bare]);
+	const items = useMemo(() => sortFound(found, order), [found, order]);
+	const list = useMemo(() => items.map((item) => item.value).join("\n"), [items]);
+	const csv = useMemo(
+		() => writeCsv([[definition.column, "details", "times found"], ...items.map((item) => [item.value, item.detail, String(item.count)])], { delimiter: ",", newline: "\r\n", bom: true }),
+		[items, definition.column],
+	);
+	const total = items.reduce((sum, item) => sum + item.count, 0);
 
-  const exportRows = (kind: "txt" | "csv" | "json") => {
-    if (!rows.length) return;
-    const content = kind === "txt" ? rows.map((r) => r.value).join("\n") : kind === "json" ? JSON.stringify(rows, null, 2) : ["value,detail", ...rows.map((r) => "\"" + r.value.replace(/"/g, "\"\"") + "\",\"" + r.detail.replace(/"/g, "\"\"") + "\"")].join("\n");
-    const href = URL.createObjectURL(new Blob([content], { type: kind === "json" ? "application/json" : kind === "csv" ? "text/csv" : "text/plain" }));
-    const a = document.createElement("a"); a.href = href; a.download = mode + "-results." + kind; a.click(); URL.revokeObjectURL(href);
-  };
+	const open = async (file: File | undefined) => {
+		if (!file) return;
+		if (file.size > MAX_FILE) {
+			setFileError(`${file.name} is larger than 20 MB.`);
+			return;
+		}
+		try {
+			setText(decodeCsv(new Uint8Array(await file.arrayBuffer())).text.replace(/^\ufeff/, ""));
+			setFileError("");
+		} catch {
+			setFileError(`${file.name} is not a text file. Copy the text out of it and paste it here.`);
+		}
+	};
 
-  return <div className="space-y-5">
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-      <div className="flex gap-3"><div className="rounded-xl border border-border/70 bg-muted/40 p-2.5"><Icon className="h-5 w-5" /></div><div><CardTitle className="text-lg">{meta.title}</CardTitle><CardDescription className="mt-1 max-w-2xl">{meta.description}</CardDescription></div></div>
-      <div className="flex gap-2"><Button size="sm" variant="outline" onClick={sample}><FileText className="mr-1.5 h-3.5 w-3.5" />Sample</Button><Button size="sm" variant="ghost" onClick={clear} disabled={!input && !rows.length}><X className="mr-1.5 h-3.5 w-3.5" />Clear</Button></div>
-    </div>
-    <Card className="border-border/60 shadow-none"><CardHeader className="pb-3"><CardTitle className="text-sm">Input</CardTitle><CardDescription className="text-xs">Parsing happens locally in your browser.</CardDescription></CardHeader><CardContent className="space-y-3"><Textarea value={input} onChange={(e) => setInput(e.target.value)} rows={11} placeholder={meta.placeholder} className="min-h-[220px] resize-y font-mono text-xs sm:text-sm" spellCheck={false} /><div className="flex flex-wrap gap-4 text-xs text-muted-foreground"><label className="inline-flex items-center gap-2"><input type="checkbox" checked={uniqueOnly} onChange={(e) => setUniqueOnly(e.target.checked)} />Deduplicate</label><label className="inline-flex items-center gap-2"><input type="checkbox" checked={sort} onChange={(e) => setSort(e.target.checked)} />Sort A–Z</label></div><div className="flex justify-end"><Button onClick={extract} disabled={!input.trim()}><Filter className="mr-2 h-4 w-4" />Extract</Button></div></CardContent></Card>
-    {rows.length > 0 && <Card className="overflow-hidden border-border/60"><CardHeader className="border-b border-border/50 py-3.5"><div className="flex flex-wrap items-center justify-between gap-2"><div><CardTitle className="text-sm">Results · {rows.length}</CardTitle><CardDescription className="text-xs">Copy or export the extracted values.</CardDescription></div><div className="flex flex-wrap gap-1.5"><Button size="sm" variant="outline" onClick={copy}>{copied ? <Check className="mr-1.5 h-3.5 w-3.5" /> : <Clipboard className="mr-1.5 h-3.5 w-3.5" />}{copied ? "Copied" : "Copy"}</Button><Button size="sm" variant="outline" onClick={() => exportRows("csv")}>CSV</Button><Button size="sm" variant="outline" onClick={() => exportRows("json")}>JSON</Button><Button size="sm" variant="outline" onClick={() => exportRows("txt")}><Download className="mr-1.5 h-3.5 w-3.5" />TXT</Button></div></div></CardHeader><CardContent className="p-0"><div className="max-h-[520px] overflow-auto divide-y divide-border/40">{rows.slice(0, 2000).map((row, i) => <div key={String(i) + row.value} className="grid grid-cols-[auto_1fr] gap-3 px-4 py-3 hover:bg-muted/20"><Badge variant="secondary" className="h-5 font-mono text-[10px]">{i + 1}</Badge><div className="min-w-0"><div className="break-words font-mono text-sm">{row.value}</div><div className="mt-1 text-[11px] text-muted-foreground">{row.detail}</div></div></div>)}</div></CardContent></Card>}
-  </div>;
+	const options: Record<EntityMode, ReactNode> = {
+		email: null,
+		phone: (
+			<>
+				<SelectField label="Shortest number" value={minimum} onChange={setMinimum} options={[{ value: "7", label: "7 digits" }, { value: "8", label: "8 digits" }, { value: "10", label: "10 digits" }]} />
+				<SwitchRow id="extract-digits" label="Digits only" hint="+1 (415) 555-0137 becomes +14155550137" checked={digitsOnly} onChange={setDigitsOnly} />
+			</>
+		),
+		ip: (
+			<>
+				<SelectField label="Version" value={kind} onChange={setKind} options={[{ value: "all", label: "IPv4 and IPv6" }, { value: "v4", label: "IPv4 only" }, { value: "v6", label: "IPv6 only" }]} />
+				<SwitchRow id="extract-public" label="Public addresses only" hint="Leaves out home, office and test ranges" checked={publicOnly} onChange={setPublicOnly} />
+			</>
+		),
+		domain: (
+			<>
+				<SwitchRow id="extract-www" label="Keep www." checked={keepWww} onChange={setKeepWww} />
+				<SwitchRow id="extract-emails" label="Include domains of e-mail addresses" checked={emails} onChange={setEmails} />
+			</>
+		),
+		url: <SwitchRow id="extract-bare" label="Links without https://" hint="Also finds example.com and www.example.com/page" checked={bare} onChange={setBare} />,
+	};
+
+	return (
+		<ToolShell>
+			<ToolPanel>
+				<ResultHeader title="Your text">
+					<Button type="button" size="sm" variant="ghost" disabled={!text} onClick={() => { setText(""); setFileError(""); }}>
+						<Trash2 className="h-4 w-4" aria-hidden="true" /> Clear
+					</Button>
+				</ResultHeader>
+				<ToolField label="Text to search" fieldId="extract-input">
+					<Textarea id="extract-input" value={text} onChange={(event) => setText(event.target.value)} spellCheck={false} className="min-h-44 text-sm" placeholder="Paste a message, a web page, a log or a list" />
+				</ToolField>
+				{(text === definition.sample || !text.trim()) && (
+					<ToolDropzone title="Open a text file" subtitle="TXT, CSV, HTML, LOG or another text file, up to 20 MB" accept="text/*,.csv,.log,.md,.html,.htm,.json,.xml,.eml,.vcf,.ics" onFiles={(files) => void open(files[0])} enablePaste={false} />
+				)}
+				{fileError && <ErrorNote>{fileError}</ErrorNote>}
+				<div className="grid gap-4 sm:grid-cols-2">
+					<SelectField label="Order" value={order} onChange={setOrder} options={[{ value: "found", label: "As found in the text" }, { value: "alphabet", label: "A to Z" }, { value: "count", label: "Most frequent first" }]} />
+					{options[mode]}
+				</div>
+			</ToolPanel>
+			<ToolPanel>
+				<ResultHeader title={<span role="status">{items.length.toLocaleString("en-US")} {items.length === 1 ? definition.one : definition.many}</span>}>
+					<CopyButton text={list} label="Copy list" variant="default" />
+					<SaveButton content={list} name={`${definition.file}.txt`} label="Download .txt" disabled={!items.length} />
+					<SaveButton content={csv} name={`${definition.file}.csv`} type="text/csv;charset=utf-8" label="Download .csv" disabled={!items.length} />
+				</ResultHeader>
+				{items.length > 0 && total > items.length && (
+					<p className="text-sm text-(--color-text-secondary)">
+						Found {total.toLocaleString("en-US")} times in total. Repeats are listed once.
+					</p>
+				)}
+				{!items.length && <p className="text-sm text-(--color-text-secondary)">{settled.trim() ? definition.none : "Paste some text to start."}</p>}
+				{items.length > 0 && (
+					<ul className="max-h-[32rem] divide-y divide-(--color-border) overflow-auto" aria-label={`Found ${definition.many}`} tabIndex={0}>
+						{items.slice(0, SHOWN).map((item) => (
+							<li key={item.value} className="flex items-center justify-between gap-3 py-2">
+								<div className="min-w-0">
+									<p className="font-mono text-sm break-all text-(--color-text-primary)">{item.value}</p>
+									<p className="text-xs text-(--color-text-secondary)">
+										{item.detail}
+										{item.count > 1 && `, found ${item.count.toLocaleString("en-US")} times`}
+									</p>
+								</div>
+								<CopyButton text={item.value} ariaLabel={`Copy ${item.value}`} iconOnly variant="ghost" />
+							</li>
+						))}
+					</ul>
+				)}
+				{items.length > SHOWN && <p className="text-sm text-(--color-text-secondary)">The first {SHOWN} are shown. Copy and download include all {items.length.toLocaleString("en-US")}.</p>}
+			</ToolPanel>
+		</ToolShell>
+	);
 }

@@ -22,6 +22,8 @@ export interface EngineFieldDefinition {
 	accept?: string;
 	multiple?: boolean;
 	directory?: boolean;
+	/** The order of several files matters, so the visitor can reorder them. */
+	ordered?: boolean;
 	required?: boolean;
 	placeholder?: string;
 }
@@ -45,6 +47,8 @@ export interface EngineToolDefinition {
 	action?: string;
 	note?: string;
 	warning?: string;
+	/** Result is quick and local: compute it on load and after every change. */
+	live?: boolean;
 	actions?: Array<{
 		label: string;
 		run: (

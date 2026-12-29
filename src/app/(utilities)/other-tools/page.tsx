@@ -1,40 +1,51 @@
-import { getAllToolsByCategory } from "@/lib/tools";
+import { getAllToolsByCategory, getToolById } from "@/lib/tools";
 import HubPage, { HubParagraph, HubProse } from "@/components/seo/HubPage";
 import { generateToolMetadata } from "@/lib/seo";
 import CollectionPageJsonLd from "@/components/seo/CollectionPageJsonLd";
+import { UTILITY_HUB_GROUPS } from "@/data/utility-hub-groups";
+
+const DESCRIPTION =
+	"Timers, device tests, unit converters, QR codes, random pickers, tax and percentage calculators, and link checks, sorted by the job they do.";
 
 export const metadata = generateToolMetadata({
-	name: "Other Tools",
-	description: "Private Other Tools: privately process web data entirely in your browser. Most tools process files on your device, with no AI training on them. Free, no signup.",
+	name: "Utility Tools",
+	description: DESCRIPTION,
 	route: "/other-tools",
 	category: "utilities",
 });
 
-export default function UtilitiesHub() {
-	const tools = getAllToolsByCategory("utilities");
+// The registry files two hub pages in this category; they are not utilities.
+const tools = getAllToolsByCategory("utilities").filter((tool) => !/^\/(other|text)-tools$/.test(tool.route));
+const grouped = new Set(UTILITY_HUB_GROUPS.flatMap((group) => group.toolIds));
+const groups = [
+	...UTILITY_HUB_GROUPS.map(({ heading, blurb, toolIds }) => ({
+		heading,
+		blurb,
+		tools: toolIds.flatMap((id) => getToolById(id) ?? []),
+	})),
+	{ heading: "More utilities", tools: tools.filter((tool) => !grouped.has(tool.id)) },
+];
 
+export default function UtilitiesHub() {
 	return (
 		<>
-			<CollectionPageJsonLd groupKey="utilities" name="Free Utility Tools Collection" description="A collection of essential online utilities to boost your productivity." />
+			<CollectionPageJsonLd groupKey="utilities" name="Utility Tools" description={DESCRIPTION} />
 			<HubPage
-				title="Utility Tools — Converters, QR Codes and Quick Checks"
-				description="Unit converters, percentage and tax calculators, QR codes, password and hash generators, URL helpers and browser or network checks."
+				title="Utility Tools"
+				description={DESCRIPTION}
 				route="/other-tools"
 				tools={tools}
+				groups={groups}
 				badge="Utility tools"
 				includeSiteSchema={false}
 				includeItemList={false}
 				inLayoutMain
 			>
-				<HubProse title="Finding the right utility">
+				<HubProse title="Which of these contact a server">
 					<HubParagraph>
-						Unit converters cover length, weight, temperature, area, volume, speed, pressure, energy and electrical units. Money helpers include GST, sales tax, discount, margin, loan and PayPal fee calculators.
-					</HubParagraph>
-					<HubParagraph>
-						For the web, there are URL encoders and parsers, a UTM builder, QR code and WhatsApp link generators, and checks for your IP address, browser, user agent and screen resolution.
-					</HubParagraph>
-					<HubParagraph>
-						Network checks such as IP lookup, DNS records and the speed test have to contact outside servers; converters and generators work entirely in your browser. Each tool page says which applies.
+						Converters, timers, generators and device tests work inside the page. Six tools cannot: the speed test
+						exchanges data with Cloudflare, the two DNS lookups ask Google Public DNS, the two IP address pages ask a
+						lookup service for your public address, and the currency converter downloads exchange rates.
 					</HubParagraph>
 				</HubProse>
 			</HubPage>

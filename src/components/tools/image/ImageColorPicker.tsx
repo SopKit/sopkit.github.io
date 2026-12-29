@@ -1,377 +1,405 @@
 "use client";
 
-import { useState, useCallback, useRef, useEffect } from "react";
-import { 
-    Upload, 
-    Copy, 
-    ImageIcon,
-    History,
-    Check,
-    Pipette,
-    ShieldCheck,
-    Palette
-} from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, Copy, Monitor, Pipette, Trash2 } from "lucide-react";
+import {
+	ToolDropzone,
+	ToolField,
+	ToolGrid,
+	ToolGridMain,
+	ToolGridSide,
+	ToolPanel,
+	ToolSectionTitle,
+	ToolShell,
+} from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { toast } from "sonner";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
+import { colorFormats, sampleColor, toHex, type PixelSource, type Rgba } from "@/lib/image/color-sample";
+
+const SAMPLE_WIDTH = 640;
+const SAMPLE_HEIGHT = 400;
+/** Larger pictures are scaled down first: phones refuse canvases much above this. */
+const MAX_PIXELS = 24_000_000;
+const LOUPE_CELLS = 11;
+const LOUPE_ZOOM = 10;
+const SIZES = [
+	{ value: 1, label: "Exact pixel" },
+	{ value: 3, label: "3 × 3 average" },
+	{ value: 5, label: "5 × 5 average" },
+	{ value: 11, label: "11 × 11 average" },
+];
+
+interface EyeDropperConstructor {
+	new (): { open: () => Promise<{ sRGBHex: string }> };
+}
+
+/** A small landscape so the tool can be tried before choosing a file. */
+function drawSample(canvas: HTMLCanvasElement) {
+	canvas.width = SAMPLE_WIDTH;
+	canvas.height = SAMPLE_HEIGHT;
+	const context = canvas.getContext("2d", { willReadFrequently: true });
+	if (!context) return;
+	const sky = context.createLinearGradient(0, 0, 0, 280);
+	sky.addColorStop(0, "#1d3557");
+	sky.addColorStop(0.6, "#e76f51");
+	sky.addColorStop(1, "#f4a261");
+	context.fillStyle = sky;
+	context.fillRect(0, 0, SAMPLE_WIDTH, SAMPLE_HEIGHT);
+	context.fillStyle = "#ffe8a3";
+	context.beginPath();
+	context.arc(440, 190, 46, 0, Math.PI * 2);
+	context.fill();
+	const hill = (color: string, points: number[][]) => {
+		context.fillStyle = color;
+		context.beginPath();
+		context.moveTo(0, SAMPLE_HEIGHT);
+		for (const [x, y] of points) context.lineTo(x, y);
+		context.lineTo(SAMPLE_WIDTH, SAMPLE_HEIGHT);
+		context.fill();
+	};
+	hill("#6d597a", [[0, 260], [130, 170], [250, 262], [360, 200], [500, 280], [640, 215]]);
+	hill("#355070", [[0, 300], [180, 250], [330, 318], [480, 262], [640, 312]]);
+	hill("#2a9d8f", [[0, 350], [220, 322], [420, 356], [640, 334]]);
+}
+
+const parseHex = (hex: string): Rgba => ({
+	r: Number.parseInt(hex.slice(1, 3), 16),
+	g: Number.parseInt(hex.slice(3, 5), 16),
+	b: Number.parseInt(hex.slice(5, 7), 16),
+	a: hex.length > 7 ? Number((Number.parseInt(hex.slice(7, 9), 16) / 255).toFixed(3)) : 1,
+});
 
 export default function ImageColorPicker() {
-    const [image, setImage] = useState<string | null>(null);
-    const [pickedColor, setPickedColor] = useState<string>("#0F172A");
-    const [rgb, setRgb] = useState<{r: number, g: number, b: number}>({r: 15, g: 23, b: 42});
-    const [history, setHistory] = useState<string[]>(["#0F172A", "#3B82F6", "#10B981", "#EF4444"]);
-    const [isHovering, setIsHovering] = useState(false);
-    const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-    const [zoomPos, setZoomPos] = useState({ x: 0, y: 0 });
-    const [copiedFormat, setCopiedFormat] = useState<string | null>(null);
-    
-    const canvasRef = useRef<HTMLCanvasElement>(null);
-    const imageRef = useRef<HTMLImageElement>(null);
-    const fileInputRef = useRef<HTMLInputElement>(null);
+	const canvasRef = useRef<HTMLCanvasElement>(null);
+	const loupeRef = useRef<HTMLCanvasElement>(null);
+	const pixels = useRef<PixelSource | null>(null);
+	const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+	const [name, setName] = useState("Sample picture");
+	const [dimensions, setDimensions] = useState({ width: SAMPLE_WIDTH, height: SAMPLE_HEIGHT });
+	const [size, setSize] = useState(1);
+	const [position, setPosition] = useState({ x: 440, y: 190 });
+	const [picked, setPicked] = useState<Rgba>({ r: 255, g: 232, b: 163, a: 1 });
+	const [list, setList] = useState<string[]>([]);
+	const [palette, setPalette] = useState<string[]>([]);
+	const [copied, setCopied] = useState("");
+	const [message, setMessage] = useState("");
+	const [error, setError] = useState("");
+	const [canPickScreen, setCanPickScreen] = useState(false);
 
-    const onFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0];
-        if (file && file.type.startsWith("image/")) {
-            const reader = new FileReader();
-            reader.onload = (event) => {
-                setImage(event.target?.result as string);
-                setHistory([]);
-            };
-            reader.readAsDataURL(file);
-            toast.success("Image loaded. Hover over the image to inspect colors.");
-        } else if (file) {
-            toast.error("Please select a valid image file");
-        }
-        e.target.value = "";
-    }, []);
+	const readPixels = useCallback(async () => {
+		const canvas = canvasRef.current;
+		const context = canvas?.getContext("2d", { willReadFrequently: true });
+		if (!canvas || !context) return;
+		const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+		pixels.current = { data, width: canvas.width, height: canvas.height };
+		setDimensions({ width: canvas.width, height: canvas.height });
+		// The main colours come from a small copy; 160 px keeps every sizeable area.
+		const scale = Math.min(1, 160 / Math.max(canvas.width, canvas.height));
+		const small = document.createElement("canvas");
+		small.width = Math.max(1, Math.round(canvas.width * scale));
+		small.height = Math.max(1, Math.round(canvas.height * scale));
+		const smallContext = small.getContext("2d", { willReadFrequently: true });
+		if (!smallContext) return;
+		smallContext.drawImage(canvas, 0, 0, small.width, small.height);
+		const source = smallContext.getImageData(0, 0, small.width, small.height).data;
+		const opaque = new Uint8ClampedArray(source.length);
+		let used = 0;
+		for (let at = 0; at < source.length; at += 4) {
+			if (source[at + 3] < 128) continue;
+			opaque.set([source[at], source[at + 1], source[at + 2], 255], used);
+			used += 4;
+		}
+		if (used === 0) {
+			setPalette([]);
+			return;
+		}
+		const { quantize } = await import("gifenc");
+		// A copy, not a view: the quantizer reads the whole underlying buffer.
+		const colors = quantize(opaque.slice(0, used), 8) as number[][];
+		setPalette([...new Set(colors.map(([r, g, b]) => toHex({ r, g, b, a: 1 })))]);
+	}, []);
 
-    const rgbToHex = (r: number, g: number, b: number) => {
-        return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
-    };
+	useEffect(() => {
+		if (canvasRef.current) {
+			drawSample(canvasRef.current);
+			void readPixels();
+		}
+		setCanPickScreen("EyeDropper" in window);
+		return () => {
+			if (copyTimer.current) clearTimeout(copyTimer.current);
+		};
+	}, [readPixels]);
 
-    const rgbToHsl = (r: number, g: number, b: number) => {
-        r /= 255; g /= 255; b /= 255;
-        const max = Math.max(r, g, b), min = Math.min(r, g, b);
-        let h = 0, s = 0, l = (max + min) / 2;
+	const colorAt = useCallback((x: number, y: number) => (pixels.current ? sampleColor(pixels.current, x, y, size) : null), [size]);
+	const current = colorAt(position.x, position.y);
 
-        if (max !== min) {
-            const d = max - min;
-            s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-            switch (max) {
-                case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-                case g: h = (b - r) / d + 2; break;
-                case b: h = (r - g) / d + 4; break;
-            }
-            h /= 6;
-        }
+	useEffect(() => {
+		const loupe = loupeRef.current;
+		const canvas = canvasRef.current;
+		const context = loupe?.getContext("2d");
+		if (!loupe || !canvas || !context) return;
+		const reach = Math.floor(LOUPE_CELLS / 2);
+		context.imageSmoothingEnabled = false;
+		context.clearRect(0, 0, loupe.width, loupe.height);
+		context.drawImage(canvas, position.x - reach, position.y - reach, LOUPE_CELLS, LOUPE_CELLS, 0, 0, loupe.width, loupe.height);
+		const area = Math.min(size, LOUPE_CELLS) * LOUPE_ZOOM;
+		const start = (loupe.width - area) / 2;
+		context.lineWidth = 1;
+		context.strokeStyle = "#000000";
+		context.strokeRect(start - 0.5, start - 0.5, area + 1, area + 1);
+		context.strokeStyle = "#ffffff";
+		context.strokeRect(start - 1.5, start - 1.5, area + 3, area + 3);
+		// Redraw when another picture arrives, too.
+	}, [position, size, dimensions, palette]);
 
-        return `hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
-    };
+	const copy = useCallback(async (value: string, label: string) => {
+		try {
+			await navigator.clipboard.writeText(value);
+			setMessage(`${label} ${value} copied.`);
+			setCopied(label);
+			if (copyTimer.current) clearTimeout(copyTimer.current);
+			copyTimer.current = setTimeout(() => setCopied(""), 2000);
+		} catch {
+			setMessage(`${label} ${value}. The browser blocked copying, so select the code and copy it by hand.`);
+		}
+	}, []);
 
-    const rgbToCmyk = (r: number, g: number, b: number) => {
-        let c = 1 - (r / 255);
-        let m = 1 - (g / 255);
-        let y = 1 - (b / 255);
-        let k = Math.min(c, m, y);
+	const pick = useCallback(
+		(color: Rgba) => {
+			const hex = toHex(color);
+			setPicked(color);
+			setList((existing) => [hex, ...existing.filter((item) => item !== hex)].slice(0, 24));
+			void copy(hex, "HEX");
+		},
+		[copy],
+	);
 
-        if (k === 1) {
-            return `cmyk(0%, 0%, 0%, 100%)`;
-        }
+	const loadFile = async (files: File[]) => {
+		const file = files[0];
+		if (!file) return;
+		setError("");
+		const url = URL.createObjectURL(file);
+		try {
+			const image = new Image();
+			image.src = url;
+			await image.decode();
+			const width = image.naturalWidth || 600;
+			const height = image.naturalHeight || 600;
+			const scale = Math.min(1, Math.sqrt(MAX_PIXELS / (width * height)));
+			const canvas = canvasRef.current;
+			const context = canvas?.getContext("2d", { willReadFrequently: true });
+			if (!canvas || !context) throw new Error("no canvas");
+			canvas.width = Math.max(1, Math.round(width * scale));
+			canvas.height = Math.max(1, Math.round(height * scale));
+			context.drawImage(image, 0, 0, canvas.width, canvas.height);
+			setName(file.name || "Pasted picture");
+			setPosition({ x: Math.floor(canvas.width / 2), y: Math.floor(canvas.height / 2) });
+			setMessage(scale < 1 ? `Scaled to ${canvas.width} × ${canvas.height} px, because the picture is very large.` : "");
+			await readPixels();
+		} catch {
+			setError(`${file.name || "This file"} could not be opened as a picture. Use JPG, PNG, WebP, GIF, AVIF, BMP or SVG; convert HEIC photos to JPG first.`);
+		} finally {
+			URL.revokeObjectURL(url);
+		}
+	};
 
-        c = ((c - k) / (1 - k)) * 100;
-        m = ((m - k) / (1 - k)) * 100;
-        y = ((y - k) / (1 - k)) * 100;
-        k = k * 100;
+	const locate = (event: React.PointerEvent | React.MouseEvent) => {
+		const canvas = event.currentTarget as HTMLCanvasElement;
+		const area = canvas.getBoundingClientRect();
+		return {
+			x: Math.min(canvas.width - 1, Math.max(0, Math.floor(((event.clientX - area.left) / area.width) * canvas.width))),
+			y: Math.min(canvas.height - 1, Math.max(0, Math.floor(((event.clientY - area.top) / area.height) * canvas.height))),
+		};
+	};
 
-        return `cmyk(${Math.round(c)}%, ${Math.round(m)}%, ${Math.round(y)}%, ${Math.round(k)}%)`;
-    };
+	const move = (dx: number, dy: number) =>
+		setPosition(({ x, y }) => ({
+			x: Math.min(dimensions.width - 1, Math.max(0, x + dx)),
+			y: Math.min(dimensions.height - 1, Math.max(0, y + dy)),
+		}));
 
-    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-        if (!imageRef.current || !canvasRef.current) return;
-        
-        const rect = imageRef.current.getBoundingClientRect();
-        const x = Math.floor(e.clientX - rect.left);
-        const y = Math.floor(e.clientY - rect.top);
-        
-        // Calculate original coordinate layout (mapping scaling variables)
-        const scaleX = imageRef.current.naturalWidth / rect.width;
-        const scaleY = imageRef.current.naturalHeight / rect.height;
-        const origX = Math.floor(x * scaleX);
-        const origY = Math.floor(y * scaleY);
+	const pickScreen = async () => {
+		const EyeDropper = (window as unknown as { EyeDropper?: EyeDropperConstructor }).EyeDropper;
+		if (!EyeDropper) return;
+		try {
+			const { sRGBHex } = await new EyeDropper().open();
+			pick(parseHex(sRGBHex));
+		} catch {
+			// The visitor pressed Escape.
+		}
+	};
 
-        setMousePos({ x, y });
-        setZoomPos({ x: origX, y: origY });
+	const nudges = [
+		{ label: "Move left one pixel", icon: ArrowLeft, dx: -1, dy: 0 },
+		{ label: "Move up one pixel", icon: ArrowUp, dx: 0, dy: -1 },
+		{ label: "Move down one pixel", icon: ArrowDown, dx: 0, dy: 1 },
+		{ label: "Move right one pixel", icon: ArrowRight, dx: 1, dy: 0 },
+	];
 
-        const ctx = canvasRef.current.getContext("2d", { willReadFrequently: true });
-        if (ctx) {
-            try {
-                const pixel = ctx.getImageData(origX, origY, 1, 1).data;
-                const r = pixel[0];
-                const g = pixel[1];
-                const b = pixel[2];
-                setRgb({ r, g, b });
-                setPickedColor(rgbToHex(r, g, b));
-            } catch (err) {
-                // Cross origin canvas fallback
-            }
-        }
-    };
+	return (
+		<ToolShell>
+			<ToolDropzone
+				title="Choose, drop or paste a picture"
+				subtitle="JPG, PNG, WebP, GIF, AVIF, BMP or SVG"
+				accept="image/*"
+				onFiles={(files) => void loadFile(files)}
+				className="p-5 md:p-6 space-y-2"
+			/>
+			{error && (
+				<p role="alert" className="text-sm text-(--color-text-error)">
+					{error}
+				</p>
+			)}
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle icon={<Pipette aria-hidden="true" className="h-4 w-4" />} title={name} subtitle={`${dimensions.width} × ${dimensions.height} px. Click or tap a spot to pick its color.`} />
+						<div className="flex flex-wrap items-center gap-4">
+							<canvas ref={loupeRef} width={LOUPE_CELLS * LOUPE_ZOOM} height={LOUPE_CELLS * LOUPE_ZOOM} aria-hidden="true" className="sopkit-checker h-[110px] w-[110px] shrink-0 rounded-(--radius-container) border border-(--color-border-emphasized)" />
+							<div className="min-w-0 flex-1 space-y-2 text-sm text-(--color-text-secondary)">
+								<p className="flex items-center gap-2 font-mono text-(--color-text-primary)">
+									<span aria-hidden="true" className="h-6 w-6 shrink-0 rounded-(--radius-element) border border-(--color-border-emphasized)" style={{ backgroundColor: current ? toHex(current) : undefined }} />
+									{current ? toHex(current) : "…"}
+								</p>
+								<p>
+									x {position.x}, y {position.y}
+									{current?.a === 0 ? " (fully transparent)" : ""}
+								</p>
+								<div className="flex flex-wrap gap-1">
+									{nudges.map(({ label, icon: Icon, dx, dy }) => (
+										<Button key={label} type="button" variant="outline" size="icon" aria-label={label} onClick={() => move(dx, dy)}>
+											<Icon aria-hidden="true" className="h-4 w-4" />
+										</Button>
+									))}
+									<Button type="button" disabled={!current} onClick={() => current && pick(current)}>
+										Pick
+									</Button>
+								</div>
+							</div>
+						</div>
+						<div className="flex justify-center rounded-(--radius-container) border border-(--color-border) bg-(--color-background-muted) p-2">
+							<div className="relative max-w-full leading-none">
+								<canvas
+									ref={canvasRef}
+									tabIndex={0}
+									role="application"
+									aria-label={`${name}. Arrow keys move the crosshair by 1 pixel, with Shift by 10. Enter picks the color.`}
+									width={SAMPLE_WIDTH}
+									height={SAMPLE_HEIGHT}
+									onPointerMove={(event) => event.pointerType === "mouse" && setPosition(locate(event))}
+									onClick={(event) => {
+										const spot = locate(event);
+										setPosition(spot);
+										const color = colorAt(spot.x, spot.y);
+										if (color) pick(color);
+									}}
+									onKeyDown={(event) => {
+										const step = event.shiftKey ? 10 : 1;
+										const moves: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+										if (moves[event.key]) {
+											event.preventDefault();
+											move(...moves[event.key]);
+										} else if (event.key === "Enter" || event.key === " ") {
+											event.preventDefault();
+											if (current) pick(current);
+										}
+									}}
+									className="sopkit-checker block h-auto max-h-[60vh] w-auto max-w-full cursor-crosshair focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
+								/>
+								<span
+									aria-hidden="true"
+									className="pointer-events-none absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-(--radius-full) border-2 border-white outline-1 outline-black"
+									style={{ left: `${((position.x + 0.5) / dimensions.width) * 100}%`, top: `${((position.y + 0.5) / dimensions.height) * 100}%` }}
+								/>
+							</div>
+						</div>
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<ToolPanel>
+						<ToolSectionTitle title="Picked color" />
+						<div className="flex items-center gap-3">
+							<span aria-hidden="true" className="h-14 w-14 shrink-0 rounded-(--radius-container) border border-(--color-border-emphasized)" style={{ backgroundColor: toHex(picked) }} />
+							<span className="font-mono text-xl font-semibold text-(--color-text-primary)">{toHex(picked)}</span>
+						</div>
+						<dl className="space-y-1">
+							{colorFormats(picked).map(({ label, value }) => (
+								<div key={label} className="flex items-center gap-2">
+									<dt className="w-12 shrink-0 text-sm text-(--color-text-secondary)">{label}</dt>
+									<dd className="min-w-0 flex-1 font-mono text-sm break-words text-(--color-text-primary) select-all">{value}</dd>
+									<Button type="button" variant="ghost" size="icon" aria-label={`Copy ${label}`} onClick={() => void copy(value, label)}>
+										{copied === label ? <Check aria-hidden="true" className="h-4 w-4" /> : <Copy aria-hidden="true" className="h-4 w-4" />}
+									</Button>
+								</div>
+							))}
+						</dl>
+						<p role="status" className="min-h-5 text-sm text-(--color-text-secondary)">
+							{message}
+						</p>
+						<ToolField label="Sample area" htmlFor="sample-area">
+							<select
+								id="sample-area"
+								value={size}
+								onChange={(event) => setSize(Number(event.target.value))}
+								className="h-11 w-full rounded-(--radius-element) border border-(--color-border-emphasized) bg-(--color-background-surface) px-3 text-base text-(--color-text-primary) focus-visible:outline-2 focus-visible:outline-(--color-accent) sm:text-sm"
+							>
+								{SIZES.map(({ value, label }) => (
+									<option key={value} value={value}>
+										{label}
+									</option>
+								))}
+							</select>
+						</ToolField>
+						{canPickScreen && (
+							<Button type="button" variant="outline" onClick={() => void pickScreen()}>
+								<Monitor aria-hidden="true" className="h-4 w-4" />
+								Pick from the screen
+							</Button>
+						)}
+					</ToolPanel>
+					{palette.length > 0 && (
+						<ToolPanel>
+							<ToolSectionTitle title="Main colors in the picture" />
+							<Swatches colors={palette} onSelect={(hex) => pick(parseHex(hex))} />
+						</ToolPanel>
+					)}
+					{list.length > 0 && (
+						<ToolPanel>
+							<ToolSectionTitle title="Colors you picked" />
+							<Swatches colors={list} onSelect={(hex) => pick(parseHex(hex))} />
+							<div className="flex flex-wrap gap-2">
+								<Button type="button" variant="outline" size="sm" onClick={() => void copy(list.join("\n"), "List")}>
+									<Copy aria-hidden="true" className="h-3.5 w-3.5" />
+									Copy all
+								</Button>
+								<Button type="button" variant="ghost" size="sm" onClick={() => setList([])}>
+									<Trash2 aria-hidden="true" className="h-3.5 w-3.5" />
+									Clear
+								</Button>
+							</div>
+						</ToolPanel>
+					)}
+				</ToolGridSide>
+			</ToolGrid>
+		</ToolShell>
+	);
+}
 
-    const handlePickColor = () => {
-        if (pickedColor) {
-            setHistory(prev => [pickedColor, ...prev.filter(c => c !== pickedColor)].slice(0, 10));
-            navigator.clipboard.writeText(pickedColor);
-            toast.success(`Copied HEX code: ${pickedColor}`);
-        }
-    };
-
-    const copyFormatText = (text: string, formatId: string) => {
-        navigator.clipboard.writeText(text);
-        setCopiedFormat(formatId);
-        setTimeout(() => setCopiedFormat(null), 1500);
-        toast.success(`Copied ${formatId.toUpperCase()} value: ${text}`);
-    };
-
-    useEffect(() => {
-        if (image && canvasRef.current) {
-            const img = new Image();
-            img.onload = () => {
-                const canvas = canvasRef.current!;
-                canvas.width = img.width;
-                canvas.height = img.height;
-                const ctx = canvas.getContext("2d");
-                if (ctx) {
-                    ctx.drawImage(img, 0, 0);
-                }
-            };
-            img.src = image;
-        }
-    }, [image]);
-
-    return (
-        <div className="space-y-8 max-w-5xl mx-auto">
-            {/* Privacy Badge */}
-            <div className="flex items-center gap-2 p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-sm backdrop-blur-sm">
-                <ShieldCheck className="h-4.5 w-4.5 text-emerald-500 shrink-0" />
-                <span>🔒 Browser-Based Sandbox: Image sampling and color calculations run locally in memory. No uploads.</span>
-            </div>
-
-            {/* Header Section */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card/20 p-6 border border-border/40 backdrop-blur-sm rounded-2xl">
-                <div className="flex items-center gap-4">
-                    <div className="p-3 bg-primary/10 text-primary rounded-xl">
-                        <Pipette className="h-6 w-6" />
-                    </div>
-                    <div>
-                        <h2 className="text-xl font-bold">Image Color Picker</h2>
-                        <p className="text-xs text-muted-foreground">Pick exact Hex, RGB, HSL, and CMYK color codes from images locally</p>
-                    </div>
-                </div>
-                <div className="flex items-center gap-2">
-                    <Button 
-                        variant="outline" 
-                        onClick={() => fileInputRef.current?.click()}
-                        className="border-border hover:bg-muted/40 text-xs font-bold"
-                    >
-                        <Upload className="mr-2 h-4 w-4" /> {image ? "Change Image" : "Select Image"}
-                    </Button>
-                </div>
-                <input 
-                    type="file" 
-                    accept="image/*" 
-                    className="hidden" 
-                    ref={fileInputRef}
-                    onChange={onFileChange}
-                />
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-                {/* Main Image Canvas View */}
-                <div className="lg:col-span-3 space-y-6">
-                    {!image ? (
-                        <div 
-                            onClick={() => fileInputRef.current?.click()}
-                            className="group cursor-pointer flex flex-col items-center justify-center p-12 md:p-24 border-2 border-dashed border-border/40 hover:border-primary/40 bg-card/25 hover:bg-card/40 transition-all rounded-2xl text-center"
-                        >
-                            <div className="p-6 bg-primary/5 rounded-2xl group-hover:scale-115 transition-all shadow-sm">
-                                <Pipette className="h-12 w-12 text-primary/40 group-hover:text-primary/60" />
-                            </div>
-                            <h3 className="mt-6 text-lg font-bold">Upload Image to Pick Colors</h3>
-                            <p className="mt-2 text-xs text-muted-foreground max-w-xs leading-relaxed">
-                                Upload a design draft, logo, or image. Hover and click anywhere on the viewport to grab precise color values.
-                            </p>
-                        </div>
-                    ) : (
-                        <Card className="border border-border/40 bg-white overflow-hidden shadow-lg rounded-2xl">
-                            <div className="bg-muted/15 border-b border-border/20 py-4 px-6 flex flex-row items-center justify-between">
-                                <div className="flex items-center gap-2 text-foreground">
-                                    <ImageIcon className="h-4 w-4 text-primary" />
-                                    <span className="text-xs font-bold uppercase tracking-wider">Hover & Click to Capture</span>
-                                </div>
-                                <Badge variant="outline" className="border-primary/20 text-primary uppercase text-[9px] font-bold">Zoom Loupe Active</Badge>
-                            </div>
-                            <div className="p-8 flex items-center justify-center bg-muted/5 relative overflow-hidden select-none">
-                                <div 
-                                    className="relative cursor-crosshair max-w-full"
-                                    onMouseMove={handleMouseMove}
-                                    onMouseEnter={() => setIsHovering(true)}
-                                    onMouseLeave={() => setIsHovering(false)}
-                                    onClick={handlePickColor}
-                                >
-                                    <img 
-                                        ref={imageRef}
-                                        src={image} 
-                                        alt="Color Picker Board" 
-                                        className="max-h-[400px] object-contain rounded-xl border pointer-events-none" 
-                                    />
-                                    
-                                    {/* Magnifying Loupe Circular Overlay */}
-                                    {isHovering && (
-                                        <div 
-                                            style={{
-                                                position: "absolute",
-                                                left: `${mousePos.x}px`,
-                                                top: `${mousePos.y}px`,
-                                                transform: "translate(-50%, -50%)",
-                                                pointerEvents: "none",
-                                                border: `4px solid ${pickedColor}`,
-                                                boxShadow: "0 10px 25px -5px rgba(0,0,0,0.3), inset 0 0 8px rgba(0,0,0,0.2)"
-                                            }}
-                                            className="w-16 h-16 rounded-full overflow-hidden z-30 bg-white flex items-center justify-center"
-                                        >
-                                            {/* Micro zoom background render using raw canvas scale mapping */}
-                                            <div 
-                                                style={{
-                                                    width: "100%",
-                                                    height: "100%",
-                                                    backgroundColor: pickedColor
-                                                }}
-                                                className="flex items-center justify-center"
-                                            >
-                                                <span className="text-[8px] text-white font-mono drop-shadow bg-black/40 px-1 rounded">
-                                                    {pickedColor}
-                                                </span>
-                                            </div>
-                                        </div>
-                                    )}
-                                </div>
-                                
-                                <canvas ref={canvasRef} className="hidden" />
-                            </div>
-                        </Card>
-                    )}
-                </div>
-
-                {/* Right Side Info & Values Panel */}
-                <div className="lg:col-span-2 space-y-6">
-                    <Card className="p-6 border border-border/40 bg-card/25 backdrop-blur-sm rounded-2xl space-y-6">
-                        <h3 className="font-bold text-sm text-foreground flex items-center gap-1.5">
-                            <Palette className="w-4 h-4 text-primary" /> Color Inspector
-                        </h3>
-
-                        <div className="space-y-4">
-                            {/* Color Preview Block */}
-                            <div className="flex gap-4 items-center">
-                                <div 
-                                    style={{ backgroundColor: pickedColor }}
-                                    className="w-16 h-16 rounded-2xl border border-border/40 shadow-inner shrink-0" 
-                                />
-                                <div className="min-w-0 flex-1">
-                                    <h4 className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Active Capture</h4>
-                                    <p className="text-lg font-black text-foreground font-mono mt-0.5">{pickedColor}</p>
-                                </div>
-                            </div>
-
-                            {/* Color Formats Inputs */}
-                            <div className="space-y-3.5 pt-2">
-                                <div className="space-y-1">
-                                    <Label className="text-[9px] font-bold text-muted-foreground uppercase">HEX Code</Label>
-                                    <div className="relative">
-                                        <Input readOnly value={pickedColor} className="font-mono text-xs h-9 bg-background/40 pr-10" />
-                                        <button aria-label="Copy HEX value"
-                                            onClick={() => copyFormatText(pickedColor, "hex")}
-                                            className="absolute right-2 top-1/2 -translate-y-1/2 p-1 hover:bg-muted rounded"
-                                        >
-                                            {copiedFormat === "hex" ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5 text-muted-foreground" />}
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div className="space-y-1">
-                                    <Label className="text-[9px] font-bold text-muted-foreground uppercase">RGB Value</Label>
-                                    <div className="relative">
-                                        <Input readOnly value={`rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`} className="font-mono text-xs h-9 bg-background/40 pr-10" />
-                                        <button aria-label="Copy RGB value"
-                                            onClick={() => copyFormatText(`rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`, "rgb")}
-                                            className="absolute right-2 top-1/2 -translate-y-1/2 p-1 hover:bg-muted rounded"
-                                        >
-                                            {copiedFormat === "rgb" ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5 text-muted-foreground" />}
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div className="space-y-1">
-                                    <Label className="text-[9px] font-bold text-muted-foreground uppercase">HSL Format</Label>
-                                    <div className="relative">
-                                        <Input readOnly value={rgbToHsl(rgb.r, rgb.g, rgb.b)} className="font-mono text-xs h-9 bg-background/40 pr-10" />
-                                        <button aria-label="Copy HSL value"
-                                            onClick={() => copyFormatText(rgbToHsl(rgb.r, rgb.g, rgb.b), "hsl")}
-                                            className="absolute right-2 top-1/2 -translate-y-1/2 p-1 hover:bg-muted rounded"
-                                        >
-                                            {copiedFormat === "hsl" ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5 text-muted-foreground" />}
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div className="space-y-1">
-                                    <Label className="text-[9px] font-bold text-muted-foreground uppercase">CMYK (Print)</Label>
-                                    <div className="relative">
-                                        <Input readOnly value={rgbToCmyk(rgb.r, rgb.g, rgb.b)} className="font-mono text-xs h-9 bg-background/40 pr-10" />
-                                        <button aria-label="Copy CMYK value"
-                                            onClick={() => copyFormatText(rgbToCmyk(rgb.r, rgb.g, rgb.b), "cmyk")}
-                                            className="absolute right-2 top-1/2 -translate-y-1/2 p-1 hover:bg-muted rounded"
-                                        >
-                                            {copiedFormat === "cmyk" ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5 text-muted-foreground" />}
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </Card>
-
-                    {/* History Panel */}
-                    {history.length > 0 && (
-                        <Card className="p-6 border border-border/40 bg-card/25 backdrop-blur-sm rounded-2xl space-y-4">
-                            <h3 className="font-bold text-xs uppercase tracking-widest text-muted-foreground flex items-center gap-1.5">
-                                <History className="w-3.5 h-3.5" /> Recent Color Swatches
-                            </h3>
-                            <div className="grid grid-cols-5 gap-3">
-                                {history.map((color, i) => (
-                                    <button
-                                        key={`${color}-${i}`}
-                                        style={{ backgroundColor: color }}
-                                        onClick={() => {
-                                            setPickedColor(color);
-                                            // Parse hex back to RGB to update sliders
-                                            const r = parseInt(color.slice(1, 3), 16) || 0;
-                                            const g = parseInt(color.slice(3, 5), 16) || 0;
-                                            const b = parseInt(color.slice(5, 7), 16) || 0;
-                                            setRgb({ r, g, b });
-                                            navigator.clipboard.writeText(color);
-                                            toast.success(`HEX code loaded and copied: ${color}`);
-                                        }}
-                                        className="aspect-square w-full rounded-xl border border-border/20 shadow-sm hover:scale-105 active:scale-95 transition-all"
-                                        title={color}
-                                    />
-                                ))}
-                            </div>
-                        </Card>
-                    )}
-                </div>
-            </div>
-        </div>
-    );
+function Swatches({ colors, onSelect }: { colors: string[]; onSelect: (hex: string) => void }) {
+	return (
+		<ul className="grid grid-cols-2 gap-2">
+			{colors.map((hex) => (
+				<li key={hex}>
+					<button
+						type="button"
+						aria-label={`Use and copy ${hex}`}
+						onClick={() => onSelect(hex)}
+						className="flex min-h-11 w-full items-center gap-2 rounded-(--radius-element) border border-(--color-border) px-2 font-mono text-sm text-(--color-text-primary) hover:bg-(--color-background-muted) focus-visible:outline-2 focus-visible:outline-(--color-accent)"
+					>
+						<span aria-hidden="true" className="h-6 w-6 shrink-0 rounded-(--radius-element) border border-(--color-border-emphasized)" style={{ backgroundColor: hex }} />
+						{hex}
+					</button>
+				</li>
+			))}
+		</ul>
+	);
 }

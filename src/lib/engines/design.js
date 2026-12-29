@@ -1,6 +1,7 @@
 import Color from 'colorjs.io';
-import { area, escapeHtml, flag, number, pick, text } from './common.js';
+import { area, escapeHtml, number, pick, text } from './common.js';
 import { diagrams } from './diagrams.js';
+import { fluidClamp, fluidSizeAt, zoomFailure } from '@/lib/css/fluid-type';
 
 const color = (name, label, value, type = 'color') => ({ ...text(name, label, value), type });
 const round = (value, decimals = 4) => Number(value.toFixed(decimals));
@@ -65,10 +66,6 @@ function srgb(value) {
 
 function hex(value) {
   return srgb(value).toString({ format: 'hex', collapse: false });
-}
-
-function cssHue(deg) {
-  return ((deg % 360) + 360) % 360;
 }
 
 function visible(source, background) {
@@ -185,44 +182,6 @@ const contrastChecker = engine(
   },
 );
 
-const paletteModes = {
-  Analogous: [-50, -25, 0, 25, 50],
-  Complementary: [0, 180],
-  'Split complementary': [0, 150, 210],
-  Triadic: [0, 120, 240],
-  Tetradic: [0, 90, 180, 270],
-};
-
-const palette = engine(
-  [
-    color('base', 'Base color', '#4970e8', 'text'),
-    pick('mode', 'Scheme', [...Object.keys(paletteModes), 'Shades', 'Tints', 'Full scale'], 'Full scale'),
-    number('count', 'Number of scale steps', 9, 2, 18, 1),
-  ],
-  ({ base, mode, count }) => {
-    const value = readColor(base);
-    const lch = value.to('oklch');
-    const colors = Object.hasOwn(paletteModes, mode)
-      ? paletteModes[mode].map(
-          (angle) =>
-            new Color('oklch', [lch.coords[0], lch.coords[1], cssHue((lch.coords[2] ?? 0) + angle)], lch.alpha),
-        )
-      : Array.from({ length: Math.floor(count) }, (_, index) => {
-          const fraction = index / (Math.floor(count) - 1);
-          if (mode === 'Shades') return mix(value, 'black', fraction * 0.86);
-          if (mode === 'Tints') return mix(value, 'white', fraction * 0.9);
-          return fraction < 0.5
-            ? mix('white', value, 0.14 + fraction * 1.72)
-            : mix(value, 'black', (fraction - 0.5) * 1.56);
-        });
-    const code = codeBlock(
-      ':root',
-      Object.fromEntries(colors.map((swatch, index) => [`--palette-${index + 1}`, hex(swatch)])),
-    );
-    return swatches('color-palette', colors, code);
-  },
-);
-
 function gradientStops(raw) {
   const items = raw
     .split(/\r?\n/)
@@ -249,20 +208,6 @@ function gradientStops(raw) {
   }
   return stops.map(({ color: stopColor, position }) => `${stopColor} ${percent(position)}`);
 }
-
-const gradient = engine(
-  [
-    pick('kind', 'Gradient type', ['Linear', 'Radial', 'Conic']),
-    area('stops', 'Color stops (one color per line, optional position)', '#ffd84d 0%\n#ff7b99 53%\n#5865ed 100%'),
-    number('angle', 'Angle (degrees)', 120, -360, 360),
-    flag('repeat', 'Repeat gradient'),
-  ],
-  ({ kind, stops, angle, repeat }) => {
-    const origin = kind === 'Radial' ? 'circle at center' : kind === 'Conic' ? `from ${angle}deg at center` : `${angle}deg`;
-    const fill = `${repeat ? 'repeating-' : ''}${kind.toLowerCase()}-gradient(${origin}, ${gradientStops(stops).join(', ')})`;
-    return sample('gradient', fill, '', codeBlock('.gradient', { background: fill }), 260);
-  },
-);
 
 function shadowRows(input, forText = false) {
   const values = input
@@ -303,23 +248,6 @@ function cardPreview(name, declarations, background, code, label = 'Preview') {
   );
 }
 
-const boxShadow = engine(
-  [
-    area('layers', 'Layers (x y blur spread | color | optional inset)', '7 9 16 -1 | #15274745\n1 2 4 0 | #15274732'),
-    color('surface', 'Card color', '#ffffff'),
-    color('background', 'Preview background', '#e7efff'),
-  ],
-  ({ layers, surface, background }) => {
-    const declarations = { 'box-shadow': shadowRows(layers) };
-    return cardPreview(
-      'box-shadow',
-      { ...declarations, background: surface, color: legibleText(readColor(surface)), 'border-radius': '15px' },
-      background,
-      codeBlock('.card', declarations),
-    );
-  },
-);
-
 const textShadow = engine(
   [
     pick('mode', 'Shadow style', ['Custom layers', '3D stack', 'Hard offset']),
@@ -347,57 +275,6 @@ const textShadow = engine(
       background,
       `<div style="font-size:clamp(20px,11vw,61px);text-align:center;line-height:1;font-weight:900;color:${foreground};text-shadow:${escapeHtml(style.replace(/\s+/g, ' '))}">${sampleText}</div>`,
       code,
-    );
-  },
-);
-
-const borderRadius = engine(
-  [
-    pick('unit', 'Radius unit', ['px', '%']),
-    number('tl', 'Top left', 40, 0, 500),
-    number('tr', 'Top right', 10, 0, 500),
-    number('br', 'Bottom right', 40, 0, 500),
-    number('bl', 'Bottom left', 10, 0, 500),
-    color('surface', 'Shape color', '#68a6ff'),
-    color('background', 'Preview background', '#ecf1f8'),
-  ],
-  ({ unit, tl, tr, br, bl, surface, background }) => {
-    const radius = [tl, tr, br, bl].map((value) => `${value}${unit}`).join(' ');
-    return cardPreview(
-      'rounded-corners',
-      { background: surface, 'border-radius': radius, color: legibleText(readColor(surface)) },
-      background,
-      codeBlock('.rounded', { 'border-radius': radius }),
-      '',
-    );
-  },
-);
-
-const glassmorphism = engine(
-  [
-    area('stops', 'Backdrop colors', '#a078f8\n#ec83a8\n#ffd84d'),
-    color('surface', 'Glass tint', '#ffffff'),
-    number('opacity', 'Glass opacity (%)', 32, 0, 100),
-    size('blur', 'Blur', 18, 60),
-    size('radius', 'Radius', 20, 200),
-  ],
-  ({ stops, surface, opacity, blur, radius }) => {
-    const tint = readColor(surface);
-    tint.alpha = opacity / 100;
-    const declarations = {
-      background: hex(tint),
-      'backdrop-filter': `blur(${px(blur)})`,
-      '-webkit-backdrop-filter': `blur(${px(blur)})`,
-      border: '1px solid #ffffff99',
-      'border-radius': px(radius),
-      'box-shadow': '0 12px 32px #1c15342b',
-    };
-    return cardPreview(
-      'glass-card',
-      { ...declarations, color: '#141124' },
-      `linear-gradient(125deg, ${gradientStops(stops).join(', ')})`,
-      codeBlock('.glass', declarations),
-      'Frosted glass',
     );
   },
 );
@@ -555,23 +432,30 @@ function typography(values, ratio) {
       ]),
     ),
   );
-  const height = Math.min(
-    780,
-    pixels.reduce((sum, [, value]) => sum + Math.ceil(Math.min(72, Math.max(12, value)) * 1.1 + 8), 46),
-  );
-  const content = `<div style="width:100%;display:grid;align-content:space-between;height:100%;overflow:auto">${pixels
-    .map(([step, value]) => {
-      const label = `${step > 0 ? '+' : ''}${step} · ${round(value, 2)} px`;
-      return `<div style="display:grid;grid-template-columns:115px 1fr;align-items:baseline;color:#171625"><span style="font:12px monospace">${label}</span><span style="font-size:${Math.min(72, Math.max(12, value))}px;line-height:1.04;font-weight:700;white-space:nowrap">Type scale</span></div>`;
-    })
-    .join('')}</div>`;
-  return sample('type-scale', '#fffaf1', content, code, height, 'stretch');
+  // Plain SVG text, so the download also opens in drawing programs. Sizes above 72 px would push the rest out of view.
+  let y = 14;
+  const rows = pixels.map(([step, value]) => {
+    const shown = Math.min(72, value);
+    y += Math.ceil(Math.max(12, shown) * 1.05) + 8;
+    const label = `${step > 0 ? '+' : ''}${step} · ${round(value, 2)} px`;
+    return `<text x="24" y="${y}" font-family="monospace" font-size="12">${label}</text><text x="150" y="${y}" font-family="Arial, sans-serif" font-weight="700" font-size="${round(shown, 2)}">Type scale</text>${value > 72 ? `<text x="624" y="${y}" text-anchor="end" font-family="monospace" font-size="10">72 px</text>` : ''}`;
+  });
+  const height = y + 26;
+  const svg = svgTag(`<rect width="640" height="${height}" fill="#fffaf1"/><g fill="#171625">${rows.join('')}</g>`, 640, height);
+  return preview('type-scale.svg', svg, code);
 }
 
-const typeScale = engine(
-  [...typeFields, pick('ratio', 'Scale ratio', Object.keys(ratioOptions), 'Major third · 1.250')],
-  (values) => typography(values, ratioOptions[values.ratio]),
-);
+const typeScale = {
+  action: 'Build scale',
+  ...engine(
+    [
+      ...typeFields,
+      pick('ratio', 'Scale ratio', [...Object.keys(ratioOptions), 'Custom'], 'Major third · 1.250'),
+      number('custom', 'Custom ratio (used when Custom is chosen)', 1.3, 1.01, 3, 0.001),
+    ],
+    (values) => typography(values, values.ratio === 'Custom' ? values.custom : ratioOptions[values.ratio]),
+  ),
+};
 
 const goldenRatio = engine([number('length', 'Total length (px)', 800, 0.001, 100000), ...typeFields], (values) => {
   const ratio = (1 + Math.sqrt(5)) / 2;
@@ -606,13 +490,41 @@ function fluid(values) {
   return `clamp(${calculate(Math.min(minSize, maxSize))}, ${preferred}, ${calculate(Math.max(minSize, maxSize))})`;
 }
 
-function fluidTool(fontOnly) {
-  const properties = ['font-size', 'padding', 'gap', 'margin-block', '--fluid-size'];
-  return engine([...fluidFields, ...(fontOnly ? [] : [pick('property', 'CSS property', properties)])], (values) => {
-    const property = fontOnly ? 'font-size' : values.property;
-    return codeBlock(property.startsWith('--') ? ':root' : '.fluid', { [property]: fluid(values) });
-  });
-}
+const clampGenerator = engine(
+  [...fluidFields, pick('property', 'CSS property', ['font-size', 'padding', 'gap', 'margin-block', '--fluid-size'])],
+  (values) => codeBlock(values.property.startsWith('--') ? ':root' : '.fluid', { [values.property]: fluid(values) }),
+);
+
+const responsiveFont = {
+  action: 'Calculate',
+  ...engine(
+    [
+      number('minSize', 'Font size on small screens (px)', 16, 1, 1000),
+      number('maxSize', 'Font size on large screens (px)', 32, 1, 1000),
+      number('minWidth', 'Small screen width (px)', 360, 1, 20000),
+      number('maxWidth', 'Large screen width (px)', 1440, 1, 20000),
+      pick('unit', 'Output unit', ['rem', 'px']),
+      number('root', 'Root font size (px)', 16, 1, 96),
+    ],
+    (values) => {
+      const { minSize, maxSize, minWidth, maxWidth, unit, root } = values;
+      const css = `font-size: ${fluidClamp(values, unit, root)};`;
+      const widths = [...new Set([320, 375, 768, 1024, 1280, 1440, 1920, minWidth, maxWidth])].sort((a, b) => a - b);
+      const table = widths.map((width) => `${String(width).padStart(5)} px wide   ${round(fluidSizeAt(values, width), 2)} px`).join('\n');
+      const failure = zoomFailure(values);
+      const largest = Math.max(minSize, maxSize);
+      const smallest = Math.min(minSize, maxSize);
+      const zoom = failure
+        ? `Fails WCAG 1.4.4 (Resize Text). In windows ${failure[0]} to ${failure[1]} px wide, zooming to 500% makes this text less than twice as large.\nA largest size of ${round(smallest * 2.5, 1)} px or less (2.5 times the smallest) always passes.`
+        : `Passes WCAG 1.4.4 (Resize Text): at 500% zoom the text is at least twice as large in every window width.\nLargest size is ${round(largest / smallest, 2)} times the smallest; up to 2.5 times always passes.`;
+      return [
+        { name: 'CSS', text: css },
+        { name: 'Size at common screen widths', text: table },
+        { name: 'Zoom check', text: zoom },
+      ];
+    },
+  ),
+};
 
 const pixelFields = [
   number('value', 'Value', 24, -100000, 100000),
@@ -655,19 +567,24 @@ const spacing = engine(
   },
 );
 
-const viewport = engine(
-  [
-    number('value', 'Viewport units', 5, -100000, 100000),
-    number('width', 'Viewport width (px)', 1440, 1, 100000),
-    number('height', 'Viewport height (px)', 900, 1, 100000),
-  ],
-  ({ value, width, height }) => {
-    const measurements = { vw: width, vh: height, vmin: Math.min(width, height), vmax: Math.max(width, height) };
-    return Object.entries(measurements)
-      .map(([unit, measure]) => `${value}${unit} = ${px((measure * value) / 100)}`)
-      .join('\n');
-  },
-);
+const viewport = {
+  action: 'Convert',
+  ...engine(
+    [
+      number('value', 'Value to convert', 24, -100000, 100000),
+      pick('from', 'Unit', ['px', 'vw', 'vh', 'vmin', 'vmax']),
+      number('width', 'Viewport width (px)', 1440, 1, 100000),
+      number('height', 'Viewport height (px)', 900, 1, 100000),
+    ],
+    ({ value, from, width, height }) => {
+      const sides = { vw: width, vh: height, vmin: Math.min(width, height), vmax: Math.max(width, height) };
+      const pixels = from === 'px' ? value : (value * sides[from]) / 100;
+      return [
+        { name: `${value}${from} on a ${width} × ${height} px viewport`, text: [px(pixels), ...Object.entries(sides).map(([unit, side]) => `${round((pixels / side) * 100)}${unit}`)].join('\n') },
+      ];
+    },
+  ),
+};
 
 const grid = engine(
   [
@@ -762,44 +679,6 @@ const gridGenerator = engine(
     ),
 );
 
-const clipPath = engine(
-  [
-    pick('shape', 'Shape', ['Polygon', 'Circle', 'Ellipse', 'Inset']),
-    area('points', 'Polygon coordinates as x y percentages, one point per line', '50 0\n96 34\n80 91\n20 91\n4 34'),
-    number('x', 'Center x (%)', 50, 0, 100),
-    number('y', 'Center y (%)', 50, 0, 100),
-    number('horizontal', 'Radius x (%) or inset left/right (%)', 45, 0, 100),
-    number('vertical', 'Radius y (%) or inset top/bottom (%)', 35, 0, 100),
-    color('fill', 'Fill color', '#ca93fb'),
-  ],
-  ({ shape, points, x, y, horizontal, vertical, fill }) => {
-    let clip;
-    if (shape === 'Circle') clip = `circle(${percent(horizontal)} at ${percent(x)} ${percent(y)})`;
-    else if (shape === 'Ellipse') {
-      clip = `ellipse(${percent(horizontal)} ${percent(vertical)} at ${percent(x)} ${percent(y)})`;
-    } else if (shape === 'Inset') {
-      if (horizontal >= 50 || vertical >= 50) throw new Error('Inset percentages must be smaller than 50%.');
-      clip = `inset(${percent(vertical)} ${percent(horizontal)})`;
-    } else {
-      const raw = points
-        .split(/\r?\n/)
-        .map((line) => line.trim())
-        .filter(Boolean);
-      if (raw.length < 3 || raw.length > 50) throw new Error('Enter 3 to 50 points.');
-      const polygon = raw.map((line) => {
-        const pair = line.split(/[,\s]+/).map(Number);
-        if (pair.length !== 2 || pair.some((item) => !Number.isFinite(item) || item < 0 || item > 100)) {
-          throw new Error('Use two percentages from 0 to 100 for each point.');
-        }
-        return pair.map(percent).join(' ');
-      });
-      clip = `polygon(${polygon.join(', ')})`;
-    }
-    const declarations = { 'clip-path': clip };
-    return cardPreview('clip-path', { ...declarations, background: fill }, '#edf0f9', codeBlock('.shape', declarations), '');
-  },
-);
-
 function downloadableStyle(previewItems, name, css) {
   return [...previewItems, { name: `${name}.css`, text: `${css}\n`, blob: new Blob([`${css}\n`], { type: 'text/css' }) }];
 }
@@ -882,26 +761,20 @@ export const design = {
   'css-filter-generator': cssFilter,
   'css-gradient-text-generator': gradientText,
   'color-tools': colorFormats,
-  'gradient-generator': gradient,
   'contrast-checker': contrastChecker,
-  'palette-generator': palette,
-  'css-shadow': boxShadow,
-  'border-radius': borderRadius,
   'type-scale': typeScale,
   'spacing-calculator': spacing,
   'text-shadow-generator': textShadow,
-  'glassmorphism-generator': glassmorphism,
   'neumorphism-generator': neumorphism,
   'neo-brutalism-generator': neoBrutal,
   'css-button-generator': button,
   'css-blob-generator': blobs,
-  'clamp-generator': fluidTool(false),
-  'responsive-font-calculator': fluidTool(true),
+  'clamp-generator': clampGenerator,
+  'responsive-font-calculator': responsiveFont,
   'px-to-rem': pixelConverter,
   'viewport-calculator': viewport,
   'grid-calculator': grid,
   'golden-ratio': goldenRatio,
   'flexbox-generator': flexbox,
   'css-grid-generator': gridGenerator,
-  'css-clip-path-generator': clipPath,
 };

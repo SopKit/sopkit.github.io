@@ -2,10 +2,19 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getAllCategories, getCategoryBySlug } from "@/lib/tools";
 import ToolCategoryGuidePage from "@/components/content/ToolCategoryGuidePage";
-import { SITE_URL } from "@/constants/config";
+import { constructPageMetadata } from "@/seo/metadata";
 
 interface ToolCategoryPageProps {
 	params: Promise<{ slug: string }>;
+}
+
+/** Names as many tools as fit, so that the text always matches the list on the page. */
+function describe(category: string, names: string[]) {
+	const text = (count: number) => `What is in ${category}, with a line on what each page does: ${names.slice(0, count).join(", ")}${count < names.length ? " and more" : ""}.`;
+	if (!names.length) return `${category} on SopKit: posts about exam photos, PDF and image limits, grades, loans, savings and other everyday questions.`;
+	let count = 1;
+	while (count < names.length && text(count + 1).length <= 158) count++;
+	return text(count);
 }
 
 export async function generateStaticParams() {
@@ -22,22 +31,11 @@ export async function generateMetadata({ params }: ToolCategoryPageProps): Promi
 		};
 	}
 
-	return {
-		title: `Best Free ${category.name} Tools Online | SopKit`,
-		description: category.description,
-		keywords: [`${category.name} tools`, "free online tools", "SopKit"].join(", "),
-		alternates: {
-			canonical: `${SITE_URL}/tool-guides/${category.slug}`,
-		},
-		openGraph: {
-			title: `Best Free ${category.name} Tools Online | SopKit`,
-			description: category.description,
-			url: `${SITE_URL}/tool-guides/${category.slug}`,
-			type: "website",
-			images: [{ url: "/og-image.jpg" }],
-		},
-		robots: { index: true, follow: true },
-	};
+	return constructPageMetadata({
+		title: `${category.name}: Guide and Full List`,
+		description: describe(category.name, category.tools.map((tool) => tool.name).filter((name) => name !== category.name)),
+		pathname: `/tool-guides/${category.slug}`,
+	});
 }
 
 export default async function ToolCategoryPage({ params }: ToolCategoryPageProps) {

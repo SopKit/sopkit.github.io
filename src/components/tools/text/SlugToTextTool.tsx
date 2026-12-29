@@ -1,132 +1,51 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { 
-	TypeIcon, 
-	CopyIcon, 
-	CheckCircleIcon,
-	TrashIcon,
-	FileTextIcon 
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { GlassCard } from "../shared/WorkspaceComponents";
-import { toast } from "sonner";
+import { useMemo, useState } from "react";
+import { ToolShell } from "@/components/tools/shared/design-system";
+import { convertSlugs, type SlugCase } from "@/lib/text/slug-to-text";
+import { OptionSelect, OptionSwitch, TextInputPanel, TextResultPanel, formatCount } from "./TextWorkbench";
+
+const SAMPLE = "how-to-brew-a-cup-of-tea\nhttps://example.com/blog/summer_sale-2026/?ref=mail";
+
+const CASES: readonly { value: SlugCase; label: string }[] = [
+	{ value: "title", label: "Title Case" },
+	{ value: "sentence", label: "Sentence case" },
+	{ value: "lower", label: "lower case" },
+	{ value: "upper", label: "UPPER CASE" },
+];
 
 export default function SlugToTextTool() {
-	const [input, setInput] = useState("my-seo-friendly-url-slug");
-	const [output, setOutput] = useState("");
-	const [caseFormat, setCaseFormat] = useState("title"); // title, sentence, upper, lower
-	const [copied, setCopied] = useState(false);
+	const [text, setText] = useState(SAMPLE);
+	const [style, setStyle] = useState<SlugCase>("title");
+	const [smallWords, setSmallWords] = useState(false);
 
-	const convertSlug = (slugStr: string, format: string) => {
-		if (!slugStr.trim()) {
-			setOutput("");
-			return;
-		}
-
-		// Replace hyphens and underscores with spaces
-		let words = slugStr.trim().replace(/[-_]+/g, " ").split(/\s+/);
-
-		let result = "";
-		if (format === "lower") {
-			result = words.join(" ").toLowerCase();
-		} else if (format === "upper") {
-			result = words.join(" ").toUpperCase();
-		} else if (format === "sentence") {
-			const sentence = words.join(" ").toLowerCase();
-			result = sentence.charAt(0).toUpperCase() + sentence.slice(1);
-		} else {
-			// Title Case
-			result = words
-				.map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
-				.join(" ");
-		}
-
-		setOutput(result);
-	};
-
-	useEffect(() => {
-		convertSlug(input, caseFormat);
-	}, [input, caseFormat]);
-
-	const copyToClipboard = () => {
-		navigator.clipboard.writeText(output);
-		setCopied(true);
-		toast.success("Text output copied!");
-		setTimeout(() => setCopied(false), 2000);
-	};
+	const output = useMemo(() => convertSlugs(text, style, smallWords), [text, style, smallWords]);
+	const converted = output.split("\n").filter(Boolean).length;
 
 	return (
-		<div className="space-y-6">
-			<div className="grid grid-cols-1 gap-6 min-h-[350px]">
-				{/* Input Panel */}
-				<GlassCard className="p-4 flex flex-col space-y-3">
-					<div className="flex items-center justify-between">
-						<div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-							<TypeIcon className="h-4 w-4" />
-							<span>Slug Input</span>
-						</div>
-						<Button aria-label="Clear input"
-							variant="ghost" 
-							size="icon" 
-							onClick={() => setInput("")}
-							className="h-8 w-8 text-muted-foreground hover:text-destructive"
-						>
-							<TrashIcon className="h-4 w-4" />
-						</Button>
-					</div>
-					<textarea
-						value={input}
-						onChange={(e) => setInput(e.target.value)}
-						className="w-full min-h-[100px] p-4 bg-muted/40 border border-border/40 rounded-2xl font-mono text-sm leading-relaxed text-foreground focus:outline-none"
-						placeholder="Enter URL slug here (e.g. 'my-url-slug')..."
-					/>
-					
-					{/* Case Selection Buttons */}
-					<div className="flex flex-wrap gap-2 pt-2">
-						{["title", "sentence", "upper", "lower"].map((fmt) => (
-							<Button
-								key={fmt}
-								variant={caseFormat === fmt ? "default" : "outline"}
-								size="sm"
-								onClick={() => setCaseFormat(fmt)}
-								className="capitalize font-semibold"
-							>
-								{fmt} Case
-							</Button>
-						))}
-					</div>
-				</GlassCard>
-
-				{/* Output Panel */}
-				<GlassCard className="p-4 flex flex-col space-y-3">
-					<div className="flex items-center justify-between">
-						<div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-							<FileTextIcon className="h-4 w-4 text-primary" />
-							<span>Readable Text Output</span>
-						</div>
-						<Button 
-							size="sm" 
-							onClick={copyToClipboard}
-							disabled={!output}
-							className="gap-1.5"
-						>
-							{copied ? (
-								<CheckCircleIcon className="h-4 w-4 text-green-400" />
-							) : (
-								<CopyIcon className="h-4 w-4" />
-							)}
-							{copied ? "Copied" : "Copy Result"}
-						</Button>
-					</div>
-					<textarea
-						readOnly
-						value={output}
-						className="w-full min-h-[100px] p-4 bg-muted/20 border border-border/20 rounded-2xl font-sans text-base leading-relaxed text-foreground focus:outline-none"
-						placeholder="Compiled text will appear here..."
-					/>
-				</GlassCard>
-			</div>
-		</div>
+		<ToolShell>
+			<TextInputPanel
+				title="Slugs or URLs"
+				label="Slugs or URLs, one per line"
+				placeholder="Paste one slug or web address per line"
+				value={text}
+				onChange={setText}
+				sample={SAMPLE}
+			>
+				<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+					<OptionSelect label="Capital letters" value={style} onChange={setStyle} options={CASES} />
+					{style === "title" && (
+						<OptionSwitch label="Keep a, of, the, to… small" checked={smallWords} onChange={setSmallWords} />
+					)}
+				</div>
+			</TextInputPanel>
+			<TextResultPanel
+				title="Readable text"
+				label="Readable text"
+				fileName="titles.txt"
+				value={output}
+				summary={converted ? `${formatCount(converted, "title")} ready` : "Paste a slug above to see the text."}
+			/>
+		</ToolShell>
 	);
 }

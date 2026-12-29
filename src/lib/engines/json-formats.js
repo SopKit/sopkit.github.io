@@ -1,15 +1,20 @@
+import { isLosslessNumber as isLong, isSafeNumber } from 'lossless-json';
 import { output, transform } from './common.js';
 
-export function sortJson(value) {
-  if (Array.isArray(value)) return value.map(sortJson);
-  if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(Object.keys(value).sort().map(key => [key, sortJson(value[key])]));
+// `isLong`: numbers that JavaScript would round arrive as LosslessNumber objects and count as numbers here.
+
+/** Without `compare`, keys follow their character codes, so capitals come first. */
+export function sortJson(value, compare) {
+  if (Array.isArray(value)) return value.map(item => sortJson(item, compare));
+  if (value !== null && typeof value === 'object' && !isLong(value)) {
+    return Object.fromEntries(Object.keys(value).sort(compare).map(key => [key, sortJson(value[key], compare)]));
   }
   return value;
 }
 
 export function inferSchema(value) {
   if (value === null) return { type: 'null' };
+  if (isLong(value)) return { type: /^-?\d+$/.test(value.toString()) ? 'integer' : 'number' };
   if (Array.isArray(value)) {
     const alternatives = [...new Map(value.map(item => {
       const schema = inferSchema(item);
@@ -47,6 +52,19 @@ export async function writeJsonLines(values) {
 const jsonlExample = '{"id":1,"name":"Ada"}\n{"id":2,"name":"Lin"}';
 const jsonFile = async value => output('result.json', (await import('lossless-json')).stringify(value, null, 2), 'application/json');
 
+const FAULTS = {
+  InvalidSymbol: 'Unknown word or name without double quotes', InvalidNumberFormat: 'Wrong number', PropertyNameExpected: 'A key in double quotes is expected',
+  ValueExpected: 'A value is missing', ColonExpected: 'A colon is missing', CommaExpected: 'A comma is missing', CloseBraceExpected: 'A closing } is missing',
+  CloseBracketExpected: 'A closing ] is missing', EndOfFileExpected: 'Text follows after the end of the JSON', InvalidCommentToken: 'A comment is not allowed here',
+  UnexpectedEndOfComment: 'A comment does not end', UnexpectedEndOfString: 'A text in quotes does not end', UnexpectedEndOfNumber: 'A number is cut off',
+  InvalidUnicode: 'Wrong \\u code', InvalidEscapeCharacter: 'Wrong sign after a backslash', InvalidCharacter: 'A character that is not allowed here',
+};
+/** Names the line and column of a fault, both counted from 1. */
+function placed(code, source, offset) {
+  const before = source.slice(0, offset).split('\n');
+  return new Error('Line ' + before.length + ', column ' + (before[before.length - 1].length + 1) + ': ' + (FAULTS[code] ?? code) + '.');
+}
+
 function canonicalNode(node, source, depth = 0) {
   if (depth > 300) throw new Error('Use JSON with at most 300 levels of nesting.');
   if (node.type === 'string') {
@@ -82,9 +100,14 @@ async function canonicalJson(input) {
   let doc;
   try { doc = parseTree(input, errors, { disallowComments: true }); }
   catch { throw new Error('Use valid JSON with at most 300 levels of nesting.'); }
-  if (errors.length) throw new Error(printParseErrorCode(errors[0].error) + ' at offset ' + errors[0].offset + '.');
+  if (errors.length) throw placed(printParseErrorCode(errors[0].error), input, errors[0].offset);
   if (!doc) throw new Error('Enter a JSON value.');
-  return output('canonical.json', canonicalNode(doc, input), 'application/json');
+  // RFC 8785 writes numbers as doubles, so long ones lose digits.
+  const rounded = [], digits = number => number.replace(/^-|e.*$/gi, '').replace('.', '').replace(/^0+|0+$/g, '');
+  const look = node => { if (node.type === 'number') { const raw = input.slice(node.offset, node.offset + node.length); if (!isSafeNumber(raw) && digits(raw) !== digits(String(Number(raw)))) rounded.push(raw + ' became ' + JSON.stringify(Number(raw))); } else node.children?.forEach(look); };
+  look(doc);
+  return [...output('canonical.json', canonicalNode(doc, input), 'application/json'),
+    ...(rounded.length ? [{ name: 'Rounded numbers', text: [...rounded.slice(0, 20), 'RFC 8785 stores numbers as doubles with about 16 digits. Send longer ones as text.'].join('\n') }] : [])];
 }
 
 async function jsonc(input) {
@@ -93,7 +116,7 @@ async function jsonc(input) {
   const source = input.replace(/^\ufeff/, '');
   const errors = [];
   const root = parseTree(source, errors, { allowTrailingComma: true });
-  if (errors.length) throw new Error(printParseErrorCode(errors[0].error) + ' at offset ' + errors[0].offset + '.');
+  if (errors.length) throw placed(printParseErrorCode(errors[0].error), source, errors[0].offset);
   if (!root) throw new Error('Enter JSONC.');
   function value(node) {
     if (node.type === 'number') return new LosslessNumber(source.slice(node.offset, node.offset + node.length));
@@ -153,6 +176,6 @@ export const jsonFormats = {
   'json5-to-json': transform(json5, "{ local: true, mode: 'browser', }"),
   'json-repair': transform(async input => {
     const { jsonrepair } = await import('jsonrepair');
-    return output('repaired.json', jsonrepair(input), 'application/json');
+    return output('repaired.json', jsonrepair(input).trim(), 'application/json');
   }, '{local: true, files: [1, 2,],}'),
 };

@@ -1,445 +1,384 @@
 "use client";
 
-import React, { useState, useRef } from "react";
-import { Upload, CheckCircle2, XCircle, FileImage, Trash2, Shield, FileText, Check, HelpCircle } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+/**
+ * @file src/components/tools/exam/FormImageSizeChecker.tsx
+ * @description Compares a photo, signature or PDF with the upload rules of a
+ * form before the visitor sends it. Rules: `src/lib/exam/exam-rules.ts`.
+ */
+
+import { CheckCircle2, CircleAlert, CircleHelp } from "lucide-react";
+import Link from "next/link";
+import * as React from "react";
+
+import {
+	ToolDropzone,
+	ToolField,
+	ToolGrid,
+	ToolGridMain,
+	ToolGridSide,
+	ToolPanel,
+	ToolSectionTitle,
+	ToolShell,
+} from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { toast } from "sonner";
+import { checkFormat, checkName, checkPixels, checkSize, type FileFormat, type Finding, FORMAT_NAMES, overall, sniffFormat, type Verdict } from "@/lib/exam/check-file";
+import { closePhoto, openPhoto } from "@/lib/exam/exam-canvas";
+import { kbWindow, PDF_RULES, type PixelRule, RULE_SETS, RULES_CHECKED_ON } from "@/lib/exam/exam-rules";
+import { formatKb, rangeProblem } from "@/lib/exam/file-size";
+import { cn } from "@/lib/utils";
+
+import { Message } from "./parts";
+
+interface Target {
+	id: string;
+	group: string;
+	label: string;
+	wanted: FileFormat;
+	minKb: number;
+	maxKb: number;
+	pixels: PixelRule | null;
+	names?: string[];
+	document?: string;
+	documentDate?: string;
+	url?: string;
+	/** Page here that makes the right file. */
+	fix: { href: string; label: string };
+}
+
+const FIX: Record<string, { href: string; label: string }> = {
+	ssc: { href: "/ssc-photo-resizer/", label: "SSC signature resizer" },
+	upsc: { href: "/upsc-photo-resizer/", label: "UPSC photo and signature resizer" },
+	neet: { href: "/neet-photo-resizer/", label: "NEET photo resizer" },
+	jee: { href: "/jee-photo-resizer/", label: "JEE Main photo resizer" },
+	cuet: { href: "/cuet-photo-resizer/", label: "CUET photo resizer" },
+	ibps: { href: "/ibps-photo-resizer/", label: "IBPS photo resizer" },
+	railway: { href: "/rrb-group-d-photo-resizer/", label: "RRB Group D signature resizer" },
+	"pan-protean": { href: "/pan-card-photo-resizer/", label: "PAN photo and signature resizer" },
+	"pan-protean-dsc": { href: "/pan-card-photo-resizer/", label: "PAN photo and signature resizer" },
+	"pan-utiitsl": { href: "/pan-card-photo-resizer/", label: "PAN photo and signature resizer" },
+};
+
+const TARGETS: Target[] = [
+	...Object.values(RULE_SETS).flatMap((rules) =>
+		rules.uploads
+			.filter((upload) => !upload.outOfUse)
+			.map(
+				(upload): Target => ({
+					id: `${rules.id}:${upload.id}`,
+					group: rules.name,
+					label: `${rules.name}: ${upload.label.toLowerCase()}`,
+					wanted: "jpeg",
+					minKb: upload.minKb,
+					maxKb: upload.maxKb,
+					pixels: upload.pixels,
+					names: upload.fileName ? [upload.fileName] : undefined,
+					document: rules.document,
+					documentDate: rules.documentDate,
+					url: rules.url,
+					fix: FIX[rules.id],
+				}),
+			),
+	),
+	...PDF_RULES.map(
+		(rule): Target => ({
+			id: rule.id,
+			group: "PDF certificates",
+			label: `${rule.name} (PDF)`,
+			wanted: "pdf",
+			minKb: rule.minKb,
+			maxKb: rule.maxKb,
+			pixels: null,
+			names: rule.fileNames,
+			document: rule.document,
+			documentDate: rule.documentDate,
+			url: rule.url,
+			fix: { href: "/pdf-compressor-under-200kb/", label: "PDF compressor for forms" },
+		}),
+	),
+];
+
+const CUSTOM = "custom";
+
+interface Checked {
+	name: string;
+	bytes: number;
+	format: FileFormat | null;
+	width: number | null;
+	height: number | null;
+	broken: string | null;
+}
+
+async function inspect(file: File): Promise<Checked> {
+	const format = sniffFormat(new Uint8Array(await file.slice(0, 1024).arrayBuffer()));
+	const base = { name: file.name, bytes: file.size, format };
+	if (format === "pdf" || format === null) return { ...base, width: null, height: null, broken: null };
+	try {
+		// A picture can have a good header and still be cut off, so it is really opened. The type is set from the content.
+		const photo = await openPhoto(new File([file], file.name, { type: file.type.startsWith("image/") ? file.type : `image/${format}` }));
+		const { width, height } = photo.original;
+		closePhoto(photo);
+		return { ...base, width, height, broken: null };
+	} catch {
+		return {
+			...base,
+			width: null,
+			height: null,
+			broken:
+				format === "tiff"
+					? "Browsers do not open TIFF pictures, so the pixel size could not be read."
+					: "The file starts like a picture but does not open. It may be cut off; copy or download it again.",
+		};
+	}
+}
+
+const LOOK: Record<Verdict, { icon: typeof CheckCircle2; word: string; tone: string }> = {
+	pass: { icon: CheckCircle2, word: "Meets the rule", tone: "text-(--color-text-success)" },
+	look: { icon: CircleHelp, word: "Look at this", tone: "text-(--color-text-warning)" },
+	fail: { icon: CircleAlert, word: "Needs fixing", tone: "text-(--color-text-error)" },
+};
 
 export default function FormImageSizeChecker() {
-    const [file, setFile] = useState(null);
-    const [previewUrl, setPreviewUrl] = useState("");
-    const [fileStats, setFileStats] = useState(null);
-    
-    // Portal/Exam rule preset
-    const [selectedPreset, setSelectedPreset] = useState("upsc-photo");
-    
-    const fileInputRef = useRef(null);
+	const id = React.useId();
+	const [targetId, setTargetId] = React.useState(TARGETS[0].id);
+	const [custom, setCustom] = React.useState({ format: "jpeg", min: "20", max: "50", width: "", height: "" });
+	const [checked, setChecked] = React.useState<Checked | null>(null);
+	const [reading, setReading] = React.useState(false);
+	const [error, setError] = React.useState<string | null>(null);
+	const run = React.useRef(0);
+	React.useEffect(
+		() => () => {
+			run.current++;
+		},
+		[],
+	);
 
-    const checkRules = {
-        "upsc-photo": {
-            name: "UPSC IAS Photo Guidelines",
-            type: "image",
-            minWidth: 350,
-            maxWidth: 1000,
-            minHeight: 350,
-            maxHeight: 1000,
-            aspectRatio: "1:1 preferred",
-            minKb: 20,
-            maxKb: 300,
-            format: ["jpg", "jpeg"]
-        },
-        "upsc-signature": {
-            name: "UPSC IAS Signature Guidelines",
-            type: "image",
-            minWidth: 350,
-            maxWidth: 1000,
-            minHeight: 350,
-            maxHeight: 1000,
-            aspectRatio: "3:1 preferred",
-            minKb: 20,
-            maxKb: 300,
-            format: ["jpg", "jpeg"]
-        },
-        "ssc-photo": {
-            name: "SSC Photograph Guidelines",
-            type: "image",
-            minWidth: 320,
-            maxWidth: 380,
-            minHeight: 420,
-            maxHeight: 480,
-            aspectRatio: "3.5 x 4.5 cm",
-            minKb: 20,
-            maxKb: 50,
-            format: ["jpg", "jpeg"]
-        },
-        "ssc-signature": {
-            name: "SSC Signature Guidelines",
-            type: "image",
-            minWidth: 350,
-            maxWidth: 450,
-            minHeight: 180,
-            maxHeight: 220,
-            aspectRatio: "4.0 x 2.0 cm",
-            minKb: 10,
-            maxKb: 20,
-            format: ["jpg", "jpeg"]
-        },
-        "neet-photo": {
-            name: "NEET Passport Photo Guidelines",
-            type: "image",
-            minWidth: 300,
-            maxWidth: 500,
-            minHeight: 400,
-            maxHeight: 600,
-            aspectRatio: "3.5 x 4.5 cm",
-            minKb: 10,
-            maxKb: 200,
-            format: ["jpg", "jpeg"]
-        },
-        "neet-postcard": {
-            name: "NEET Postcard Photo Guidelines",
-            type: "image",
-            minWidth: 400,
-            maxWidth: 1200,
-            minHeight: 600,
-            maxHeight: 1800,
-            aspectRatio: "4 x 6 inches",
-            minKb: 10,
-            maxKb: 200,
-            format: ["jpg", "jpeg"]
-        },
-        "jee-photo": {
-            name: "JEE Main Photo Guidelines",
-            type: "image",
-            minWidth: 300,
-            maxWidth: 500,
-            minHeight: 400,
-            maxHeight: 600,
-            aspectRatio: "3.5 x 4.5 cm",
-            minKb: 10,
-            maxKb: 200,
-            format: ["jpg", "jpeg"]
-        },
-        "jee-signature": {
-            name: "JEE Main Signature Guidelines",
-            type: "image",
-            minWidth: 300,
-            maxWidth: 500,
-            minHeight: 100,
-            maxHeight: 250,
-            aspectRatio: "3.5 x 1.5 cm",
-            minKb: 4,
-            maxKb: 30,
-            format: ["jpg", "jpeg"]
-        },
-        "cuet-photo": {
-            name: "CUET Photo Guidelines",
-            type: "image",
-            minWidth: 300,
-            maxWidth: 500,
-            minHeight: 400,
-            maxHeight: 600,
-            aspectRatio: "3.5 x 4.5 cm",
-            minKb: 10,
-            maxKb: 200,
-            format: ["jpg", "jpeg"]
-        },
-        "pdf-document-200": {
-            name: "Standard PDF Uploads (200KB limit)",
-            type: "pdf",
-            minKb: 10,
-            maxKb: 200,
-            format: ["pdf"]
-        }
-    };
+	const known = TARGETS.find((entry) => entry.id === targetId);
+	const customPixels = Number(custom.width) > 0 && Number(custom.height) > 0;
+	const target: Target = known ?? {
+		id: CUSTOM,
+		group: "",
+		label: "your own limits",
+		wanted: custom.format as FileFormat,
+		minKb: Number(custom.min || "0"),
+		maxKb: Number(custom.max),
+		pixels: customPixels ? { type: "exact", width: Number(custom.width), height: Number(custom.height) } : null,
+		fix: custom.format === "pdf" ? { href: "/pdf-compressor-under-200kb/", label: "PDF compressor for forms" } : { href: "/photo-compressor-under-50kb/", label: "photo compressor" },
+	};
+	const problem = known ? null : rangeProblem(target.minKb, target.maxKb);
 
-    const handleFileChange = (e) => {
-        const selectedFile = e.target.files[0];
-        if (!selectedFile) return;
+	const check = async (files: File[]) => {
+		if (!files[0]) return;
+		const now = ++run.current;
+		setError(null);
+		setReading(true);
+		try {
+			const result = await inspect(files[0]);
+			if (now === run.current) setChecked(result);
+		} catch {
+			if (now === run.current) setError(`${files[0].name} could not be read. Copy it to this device and try again.`);
+		} finally {
+			if (now === run.current) setReading(false);
+		}
+	};
 
-        const isPdf = selectedFile.type === "application/pdf" || selectedFile.name.endsWith(".pdf");
-        const fileExt = selectedFile.name.split(".").pop().toLowerCase();
-        
-        if (isPdf) {
-            setFile(selectedFile);
-            setPreviewUrl("");
-            setFileStats({
-                name: selectedFile.name,
-                sizeKb: selectedFile.size / 1024,
-                type: "pdf",
-                ext: fileExt,
-                width: null,
-                height: null
-            });
-            toast.success("PDF loaded successfully!");
-        } else if (selectedFile.type.startsWith("image/")) {
-            setFile(selectedFile);
-            
-            const reader = new FileReader();
-            reader.onload = (event) => {
-                setPreviewUrl(event.target.result as string);
-                
-                const img = new Image();
-                img.onload = () => {
-                    setFileStats({
-                        name: selectedFile.name,
-                        sizeKb: selectedFile.size / 1024,
-                        type: "image",
-                        ext: fileExt,
-                        width: img.width,
-                        height: img.height
-                    });
-                    toast.success("Image loaded successfully!");
-                };
-                img.src = event.target.result as string
-            };
-            reader.readAsDataURL(selectedFile);
-        } else {
-            toast.error("Unsupported file format. Please upload JPEG, PNG, or PDF.");
-        }
-    };
+	const findings: Finding[] = [];
+	if (checked && !problem) {
+		findings.push(checkFormat(checked.format, target.wanted, checked.name));
+		findings.push(checkSize(checked.bytes, target.minKb, target.maxKb, target.wanted));
+		if (target.wanted !== "pdf" && checked.width && checked.height) {
+			const pixels = checkPixels(target, checked.width, checked.height);
+			findings.push(!known && !target.pixels ? { ...pixels, advice: undefined } : pixels);
+		}
+		if (checked.broken) findings.push({ label: "Opens", found: "No", verdict: checked.format === "tiff" ? "look" : "fail", advice: checked.broken });
+		if (target.names) findings.push(checkName(checked.name, target.names, target.wanted === "pdf" ? "pdf" : "jpg"));
+	}
+	const verdict = overall(findings);
+	const groups = [...new Set(TARGETS.map((entry) => entry.group))];
 
-    const triggerFileSelect = () => {
-        fileInputRef.current.click();
-    };
+	return (
+		<ToolShell>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle>1. Which file is it?</ToolSectionTitle>
+						<ToolField label="Form and file" fieldId={`${id}-target`}>
+							<Select value={targetId} onValueChange={setTargetId}>
+								<SelectTrigger id={`${id}-target`} aria-label="Form and file">
+									<SelectValue />
+								</SelectTrigger>
+								<SelectContent>
+									{groups.flatMap((group) =>
+										TARGETS.filter((entry) => entry.group === group).map((entry) => (
+											<SelectItem key={entry.id} value={entry.id}>
+												{entry.label}
+											</SelectItem>
+										)),
+									)}
+									<SelectItem value={CUSTOM}>My own limits</SelectItem>
+								</SelectContent>
+							</Select>
+						</ToolField>
+						{!known && (
+							<div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+								<ToolField label="File type" fieldId={`${id}-type`}>
+									<Select value={custom.format} onValueChange={(format) => setCustom({ ...custom, format })}>
+										<SelectTrigger id={`${id}-type`} aria-label="File type">
+											<SelectValue />
+										</SelectTrigger>
+										<SelectContent>
+											<SelectItem value="jpeg">JPEG</SelectItem>
+											<SelectItem value="png">PNG</SelectItem>
+											<SelectItem value="pdf">PDF</SelectItem>
+										</SelectContent>
+									</Select>
+								</ToolField>
+								<ToolField
+									label="Minimum (KB)"
+									fieldId={`${id}-min`}
+									type="number"
+									inputMode="decimal"
+									value={custom.min}
+									onChange={(event) => setCustom({ ...custom, min: event.target.value })}
+								/>
+								<ToolField
+									label="Maximum (KB)"
+									fieldId={`${id}-max`}
+									type="number"
+									inputMode="decimal"
+									value={custom.max}
+									onChange={(event) => setCustom({ ...custom, max: event.target.value })}
+								/>
+								{custom.format !== "pdf" && (
+									<>
+										<ToolField
+											label="Width (px)"
+											fieldId={`${id}-w`}
+											type="number"
+											inputMode="numeric"
+											placeholder="any"
+											value={custom.width}
+											onChange={(event) => setCustom({ ...custom, width: event.target.value })}
+										/>
+										<ToolField
+											label="Height (px)"
+											fieldId={`${id}-h`}
+											type="number"
+											inputMode="numeric"
+											placeholder="any"
+											value={custom.height}
+											onChange={(event) => setCustom({ ...custom, height: event.target.value })}
+										/>
+									</>
+								)}
+							</div>
+						)}
+						{problem && <Message tone="error">{problem}</Message>}
+					</ToolPanel>
+					<ToolDropzone
+						title={reading ? "Reading the file…" : checked ? "Check another file" : "2. Choose the file you are going to upload"}
+						subtitle="The finished photo, signature or PDF. It is only read here, not changed."
+						accept="image/*,.pdf,.heic,.heif,.tif,.tiff"
+						disabled={reading}
+						onFiles={check}
+					/>
+					{error && <Message tone="error">{error}</Message>}
+				</ToolGridMain>
 
-    const handleClear = () => {
-        setFile(null);
-        setPreviewUrl("");
-        setFileStats(null);
-        if (fileInputRef.current) {
-            fileInputRef.current.value = "";
-        }
-    };
+				<ToolGridSide>
+					<ToolPanel>
+						<ToolSectionTitle>What the form accepts</ToolSectionTitle>
+						<dl className="space-y-2 text-sm">
+							<Line name="File type" value={FORMAT_NAMES[target.wanted]} />
+							<Line name="Size" value={problem ? "Fix the limits first" : kbWindow(target)} />
+							{target.wanted !== "pdf" && <Line name="Pixels" value={describePixels(target.pixels, Boolean(known))} />}
+							{target.names && (
+								<Line name="File name" value={target.names.length === 1 ? `${target.names[0]}.jpg` : "One fixed name for each certificate"} />
+							)}
+						</dl>
+						{known?.url && (
+							<p className="text-xs leading-relaxed text-(--color-text-secondary)">
+								Checked on {RULES_CHECKED_ON} against{" "}
+								<a
+									href={known.url}
+									target="_blank"
+									rel="noopener noreferrer nofollow"
+									className="font-medium text-(--color-text-primary) underline underline-offset-2 [overflow-wrap:anywhere]"
+								>
+									{known.document}
+								</a>{" "}
+								({known.documentDate}). Rules change, so follow your current notice. SopKit is not connected with any exam body or government office.
+							</p>
+						)}
+					</ToolPanel>
+				</ToolGridSide>
+			</ToolGrid>
 
-    const rules = checkRules[selectedPreset];
-    
-    // Rule evaluation engine
-    const evaluateStats = () => {
-        if (!fileStats) return null;
-        
-        const errors = [];
-        const successes = [];
-        
-        // 1. Format check
-        if (rules.format.includes(fileStats.ext)) {
-            successes.push(`Format matches: .${fileStats.ext.toUpperCase()}`);
-        } else {
-            errors.push(`Format mismatch: Expected .${rules.format.join(" or .").toUpperCase()}, got .${fileStats.ext.toUpperCase()}`);
-        }
+			<div aria-live="polite">
+				{checked && findings.length > 0 && (
+					<ToolPanel>
+						<div className="flex items-start gap-3">
+							<VerdictIcon verdict={verdict} className="mt-0.5 h-6 w-6" />
+							<div className="min-w-0">
+								<p className="font-semibold text-(--color-text-primary)">
+									{verdict === "pass"
+										? "The file meets every rule this page can measure"
+										: verdict === "look"
+											? "The file will probably pass, with one thing to look at"
+											: "Fix the file before you upload it"}
+								</p>
+								<p className="text-sm text-(--color-text-secondary) [overflow-wrap:anywhere]">
+									{checked.name}, {formatKb(checked.bytes)}, compared with {target.label}
+								</p>
+							</div>
+						</div>
+						<ul className="divide-y divide-(--color-border)">
+							{findings.map((finding) => (
+								<li key={finding.label} className="flex gap-3 py-3 text-sm">
+									<VerdictIcon verdict={finding.verdict} className="mt-0.5 h-4 w-4" />
+									<div className="min-w-0 space-y-0.5">
+										<p className="text-(--color-text-primary) [overflow-wrap:anywhere]">
+											<strong>{finding.label}:</strong> {finding.found} <span className={LOOK[finding.verdict].tone}>({LOOK[finding.verdict].word.toLowerCase()})</span>
+										</p>
+										{finding.advice && <p className="text-(--color-text-secondary) [overflow-wrap:anywhere]">{finding.advice}</p>}
+									</div>
+								</li>
+							))}
+						</ul>
+						{verdict !== "pass" && (
+							<Button asChild size="sm">
+								<Link href={target.fix.href}>Fix it with the {target.fix.label}</Link>
+							</Button>
+						)}
+						<p className="text-xs text-(--color-text-secondary)">
+							{target.wanted === "pdf"
+								? "Not measured: whether every page can be read and is the document the form asks for. People check that later."
+								: "Not measured: whether the face is large enough, the background is plain, or the signature matches yours. People check those later."}
+						</p>
+					</ToolPanel>
+				)}
+			</div>
+		</ToolShell>
+	);
+}
 
-        // 2. Size check
-        const kb = fileStats.sizeKb;
-        if (kb >= rules.minKb && kb <= rules.maxKb) {
-            successes.push(`File size is compliant: ${kb.toFixed(1)} KB (Rules state: ${rules.minKb}KB - ${rules.maxKb}KB)`);
-        } else if (kb < rules.minKb) {
-            errors.push(`File size is too small: ${kb.toFixed(1)} KB (Needs to be at least ${rules.minKb} KB)`);
-        } else {
-            errors.push(`File size is too large: ${kb.toFixed(1)} KB (Needs to be under ${rules.maxKb} KB)`);
-        }
+function VerdictIcon({ verdict, className }: { verdict: Verdict; className?: string }) {
+	const { icon: Icon, tone } = LOOK[verdict];
+	return <Icon aria-hidden="true" className={cn("shrink-0", tone, className)} />;
+}
 
-        // 3. Image Dimensions check
-        if (rules.type === "image" && fileStats.type === "image") {
-            const w = fileStats.width;
-            const h = fileStats.height;
-            
-            if (w >= rules.minWidth && w <= rules.maxWidth) {
-                successes.push(`Width is compliant: ${w}px (Rules state: ${rules.minWidth}px - ${rules.maxWidth}px)`);
-            } else {
-                errors.push(`Width mismatch: ${w}px (Expected: ${rules.minWidth}px - ${rules.maxWidth}px)`);
-            }
+function Line({ name, value }: { name: string; value: string }) {
+	return (
+		<div className="flex justify-between gap-4">
+			<dt className="text-(--color-text-secondary)">{name}</dt>
+			<dd className="text-right font-medium text-(--color-text-primary)">{value}</dd>
+		</div>
+	);
+}
 
-            if (h >= rules.minHeight && h <= rules.maxHeight) {
-                successes.push(`Height is compliant: ${h}px (Rules state: ${rules.minHeight}px - ${rules.maxHeight}px)`);
-            } else {
-                errors.push(`Height mismatch: ${h}px (Expected: ${rules.minHeight}px - ${rules.maxHeight}px)`);
-            }
-        } else if (rules.type === "image" && fileStats.type !== "image") {
-            errors.push("Expected an image file, but uploaded a PDF document.");
-        } else if (rules.type === "pdf" && fileStats.type !== "pdf") {
-            errors.push("Expected a PDF document, but uploaded an image file.");
-        }
-
-        return { errors, successes, isPass: errors.length === 0 };
-    };
-
-    const results = evaluateStats();
-
-    return (
-        <div className="w-full max-w-5xl mx-auto space-y-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                
-                {/* Upload & Preset Area */}
-                <div className="lg:col-span-7 space-y-6">
-                    <Card className="border border-border/40 bg-card/20 backdrop-blur-sm shadow-md">
-                        <CardContent className="p-6 space-y-6">
-                            
-                            {/* Preset Selector */}
-                            <div className="space-y-2">
-                                <Label htmlFor="exam-preset-checker">Target Exam / Document Portal Rules</Label>
-                                <Select value={selectedPreset} onValueChange={setSelectedPreset}>
-                                    <SelectTrigger id="exam-preset-checker" className="border-primary/10 h-11">
-                                        <SelectValue placeholder="Select portal" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectItem value="upsc-photo">UPSC IAS Photo (350-1000px, 20-300KB)</SelectItem>
-                                        <SelectItem value="upsc-signature">UPSC IAS Signature (350-1000px, 20-300KB)</SelectItem>
-                                        <SelectItem value="ssc-photo">SSC Photo (3.5x4.5cm, 20-50KB)</SelectItem>
-                                        <SelectItem value="ssc-signature">SSC Signature (4.0x2.0cm, 10-20KB)</SelectItem>
-                                        <SelectItem value="neet-photo">NEET Passport Photo (10-200KB)</SelectItem>
-                                        <SelectItem value="neet-postcard">NEET Postcard Photo (4x6", 10-200KB)</SelectItem>
-                                        <SelectItem value="jee-photo">JEE Main Photo (10-200KB)</SelectItem>
-                                        <SelectItem value="jee-signature">JEE Main Signature (4-30KB)</SelectItem>
-                                        <SelectItem value="cuet-photo">CUET Photo (10-200KB)</SelectItem>
-                                        <SelectItem value="pdf-document-200">Government PDF uploads (Max 200KB)</SelectItem>
-                                    </SelectContent>
-                                </Select>
-                            </div>
-
-                            {/* Drop/Upload Area */}
-                            {!file ? (
-                                <div
-                                    onClick={triggerFileSelect}
-                                    className="border-2 border-dashed border-border/60 hover:border-primary/50 transition-all p-16 text-center cursor-pointer space-y-4 hover:bg-muted/10 group rounded-xl"
-                                >
-                                    <input
-                                        type="file"
-                                        ref={fileInputRef}
-                                        onChange={handleFileChange}
-                                        accept="image/jpeg,image/png,application/pdf"
-                                        className="hidden"
-                                    />
-                                    <div className="p-4 bg-primary/10 text-primary rounded-full w-fit mx-auto group-hover:scale-110 transition-transform">
-                                        <Upload className="h-8 w-8" />
-                                    </div>
-                                    <div className="space-y-2">
-                                        <p className="font-bold text-lg">Upload Photo, Signature or PDF</p>
-                                        <p className="text-sm text-muted-foreground">Instantly validates dimensions and upload rules</p>
-                                    </div>
-                                </div>
-                            ) : (
-                                <div className="space-y-4">
-                                    <div className="relative border border-border/40 bg-muted/10 p-4 rounded-xl">
-                                        {fileStats?.type === "pdf" ? (
-                                            <div className="h-[200px] flex flex-col items-center justify-center gap-2 select-none">
-                                                <FileText className="h-16 w-16 text-primary" />
-                                                <span className="text-sm font-semibold max-w-xs truncate">{fileStats.name}</span>
-                                            </div>
-                                        ) : (
-                                            <img
-                                                src={previewUrl}
-                                                alt="Check preview"
-                                                className="max-h-[200px] mx-auto object-contain shadow-sm border border-border/20"
-                                            />
-                                        )}
-                                        <Button aria-label="Remove file"
-                                            variant="destructive"
-                                            size="icon"
-                                            onClick={handleClear}
-                                            className="absolute top-2 right-2 rounded-full h-8 w-8 shadow-md"
-                                        >
-                                            <Trash2 className="h-4 w-4" />
-                                        </Button>
-                                    </div>
-                                </div>
-                            )}
-
-                            {/* Guidelines Summary Display */}
-                            <div className="bg-primary/5 border border-primary/10 rounded p-4 space-y-2 text-xs">
-                                <div className="font-bold text-primary flex items-center gap-1.5">
-                                    <HelpCircle className="h-4 w-4" />
-                                    <span>Rules Selected: {rules.name}</span>
-                                </div>
-                                <div className="grid grid-cols-2 gap-2 text-muted-foreground mt-2">
-                                    {rules.type === "image" && (
-                                        <>
-                                            <div>Width range: <strong>{rules.minWidth} - {rules.maxWidth} px</strong></div>
-                                            <div>Height range: <strong>{rules.minHeight} - {rules.maxHeight} px</strong></div>
-                                            <div>Preferred aspect ratio: <strong>{rules.aspectRatio}</strong></div>
-                                        </>
-                                    )}
-                                    <div>File Size range: <strong>{rules.minKb} - {rules.maxKb} KB</strong></div>
-                                    <div className="col-span-2">Formats allowed: <strong>{rules.format.join(", ").toUpperCase()}</strong></div>
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
-                </div>
-
-                {/* Validation Output */}
-                <div className="lg:col-span-5 space-y-6">
-                    <Card className="border-2 border-primary/10 bg-card/30 backdrop-blur-sm shadow-xl min-h-[300px] flex flex-col justify-between">
-                        <CardContent className="p-6 flex-1 flex flex-col justify-between space-y-6">
-                            <div className="space-y-4">
-                                <h3 className="text-xl font-bold border-b border-border/20 pb-2 text-center">Validation Status</h3>
-
-                                {!fileStats && (
-                                    <div className="h-64 flex flex-col items-center justify-center border border-dashed border-border/40 rounded-xl p-6 bg-muted/5 text-center">
-                                        <FileImage className="h-12 w-12 text-muted-foreground/40 mb-3" />
-                                        <p className="text-sm text-muted-foreground">Upload a file to run compliance verification.</p>
-                                    </div>
-                                )}
-
-                                {fileStats && results && (
-                                    <div className="space-y-4">
-                                        {/* Status Header */}
-                                        <div className={`p-4 rounded-xl border flex items-center gap-3 ${
-                                            results.isPass
-                                                ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500"
-                                                : "bg-red-500/10 border-red-500/20 text-red-500"
-                                        }`}>
-                                            {results.isPass ? (
-                                                <>
-                                                    <CheckCircle2 className="h-8 w-8 shrink-0" />
-                                                    <div>
-                                                        <div className="font-bold text-sm">Perfect Compliance!</div>
-                                                        <div className="text-[10px] opacity-80">This document fits the selected portal rules.</div>
-                                                    </div>
-                                                </>
-                                            ) : (
-                                                <>
-                                                    <XCircle className="h-8 w-8 shrink-0" />
-                                                    <div>
-                                                        <div className="font-bold text-sm">Guidelines Mismatch</div>
-                                                        <div className="text-[10px] opacity-80">This file will be rejected by the portal.</div>
-                                                    </div>
-                                                </>
-                                            )}
-                                        </div>
-
-                                        {/* Checked stats lists */}
-                                        <div className="space-y-2">
-                                            {results.errors.map((err, i) => (
-                                                <div key={`err-${i}`} className="flex items-start gap-2 text-xs text-red-500 bg-red-500/5 p-2.5 border border-red-500/10 rounded">
-                                                    <XCircle className="h-4 w-4 shrink-0 text-red-500 mt-0.5" />
-                                                    <span>{err}</span>
-                                                </div>
-                                            ))}
-                                            {results.successes.map((suc, i) => (
-                                                <div key={`suc-${i}`} className="flex items-start gap-2 text-xs text-emerald-500 bg-emerald-500/5 p-2.5 border border-emerald-500/10 rounded">
-                                                    <Check className="h-4 w-4 shrink-0 text-emerald-500 mt-0.5" />
-                                                    <span>{suc}</span>
-                                                </div>
-                                            ))}
-                                        </div>
-
-                                        {/* File Metadata Details */}
-                                        <div className="bg-muted/30 border border-border/10 p-3 rounded text-xs space-y-1">
-                                            <div className="font-bold text-muted-foreground uppercase text-[10px] tracking-wider mb-1.5">File Metadata</div>
-                                            <div className="flex justify-between">
-                                                <span>File Size:</span>
-                                                <span className="font-semibold font-mono">{fileStats.sizeKb.toFixed(1)} KB</span>
-                                            </div>
-                                            {fileStats.type === "image" && (
-                                                <div className="flex justify-between">
-                                                    <span>Dimensions:</span>
-                                                    <span className="font-semibold font-mono">{fileStats.width} x {fileStats.height} px</span>
-                                                </div>
-                                            )}
-                                            <div className="flex justify-between">
-                                                <span>Format:</span>
-                                                <span className="font-semibold font-mono">.{fileStats.ext.toUpperCase()}</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-
-                            <div className="pt-4 border-t border-border/20 text-[10px] text-muted-foreground flex items-center justify-between">
-                                <span className="flex items-center gap-1">
-                                    <Shield className="h-3.5 w-3.5 text-emerald-500" />
-                                    100% Secure Client Validation
-                                </span>
-                                <span>No files are sent to servers</span>
-                            </div>
-                        </CardContent>
-                    </Card>
-                </div>
-
-            </div>
-        </div>
-    );
+function describePixels(rule: PixelRule | null, known: boolean): string {
+	if (!rule) return known ? "Not stated in the document" : "Any";
+	if (rule.type === "range") return `${rule.min} to ${rule.max} a side`;
+	const size = `${rule.width} × ${rule.height}`;
+	return rule.type === "exact" ? size : rule.type === "minimum" ? `At least ${size}` : `${size} preferred`;
 }

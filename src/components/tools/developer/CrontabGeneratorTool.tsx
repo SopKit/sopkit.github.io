@@ -1,306 +1,290 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import { 
-    Clock, 
-    Copy, 
-    Check, 
-    Sparkles, 
-    ShieldCheck, 
-    Settings,
-    HelpCircle,
-    Play
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { toast } from "sonner";
-import { Label } from "@/components/ui/label";
+import { useEffect, useMemo, useState } from "react";
+import { ToolField, ToolGrid, ToolGridMain, ToolGridSide, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
 import { Input } from "@/components/ui/input";
+import { buildCronFile, cronWarnings, describeCron, parseCron, type CronLogging, type CronTarget } from "@/lib/dev/cron";
+import { pageHref } from "@/seo/canonical";
+import { CopyButton, ErrorNote, NoteList, PRE_CLASS, ResultHeader, SaveButton, SelectField, SwitchRow } from "./dev-ui";
 
-const TEMPLATES = [
-    { name: "Every Minute", min: "*", hr: "*", dom: "*", mon: "*", dow: "*" },
-    { name: "Every Hour", min: "0", hr: "*", dom: "*", mon: "*", dow: "*" },
-    { name: "Every Midnight", min: "0", hr: "0", dom: "*", mon: "*", dow: "*" },
-    { name: "Every Sunday at Midnight", min: "0", hr: "0", dom: "*", mon: "*", dow: "0" },
-    { name: "First of Every Month", min: "0", hr: "0", dom: "1", mon: "*", dow: "*" },
-    { name: "Every Weekday at 9 AM", min: "0", hr: "9", dom: "*", mon: "*", dow: "1-5" }
+type Repeat = "minutes" | "hourly" | "daily" | "weekly" | "monthly" | "custom";
+
+const REPEATS: { value: Repeat; label: string }[] = [
+	{ value: "minutes", label: "Every few minutes" },
+	{ value: "hourly", label: "Every hour or few hours" },
+	{ value: "daily", label: "Every day" },
+	{ value: "weekly", label: "On chosen weekdays" },
+	{ value: "monthly", label: "Once a month" },
+	{ value: "custom", label: "Write the five fields myself" },
+];
+// Steps that divide the hour or the day evenly; any other step leaves a short gap at the end.
+const MINUTE_STEPS = [1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30];
+const HOUR_STEPS = [1, 2, 3, 4, 6, 8, 12];
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const WEEK = [1, 2, 3, 4, 5, 6, 0];
+const FIELDS = [
+	{ label: "Minute", hint: "0–59" },
+	{ label: "Hour", hint: "0–23" },
+	{ label: "Day of month", hint: "1–31" },
+	{ label: "Month", hint: "1–12 or JAN–DEC" },
+	{ label: "Day of week", hint: "0–7 or SUN–SAT; 0 and 7 are Sunday" },
 ];
 
+/** Weekday numbers as cron writes them: runs of three or more become a range. */
+function weekdayField(days: number[]) {
+	const sorted = [...days].sort((a, b) => a - b);
+	const parts: string[] = [];
+	for (let i = 0; i < sorted.length; ) {
+		let j = i;
+		while (sorted[j + 1] === sorted[j] + 1) j++;
+		if (j - i >= 2) parts.push(`${sorted[i]}-${sorted[j]}`);
+		else for (let k = i; k <= j; k++) parts.push(String(sorted[k]));
+		i = j + 1;
+	}
+	return parts.join(",");
+}
+
+interface Run {
+	local: string;
+	weekday: string;
+}
+
 export default function CrontabGeneratorTool() {
-    const [minute, setMinute] = useState("*");
-    const [hour, setHour] = useState("*");
-    const [dayOfMonth, setDayOfMonth] = useState("*");
-    const [month, setMonth] = useState("*");
-    const [dayOfWeek, setDayOfWeek] = useState("*");
+	const [repeat, setRepeat] = useState<Repeat>("weekly");
+	const [minuteStep, setMinuteStep] = useState("15");
+	const [hourStep, setHourStep] = useState("1");
+	const [minutePast, setMinutePast] = useState("0");
+	const [time, setTime] = useState("02:30");
+	const [weekdays, setWeekdays] = useState<number[]>([1, 2, 3, 4, 5]);
+	const [monthDay, setMonthDay] = useState("1");
+	const [custom, setCustom] = useState(["30", "2", "*", "*", "1-5"]);
 
-    const [expression, setExpression] = useState("* * * * *");
-    const [description, setDescription] = useState("Every minute");
-    const [copiedFormat, setCopiedFormat] = useState<string | null>(null);
+	const [target, setTarget] = useState<CronTarget>("user");
+	const [command, setCommand] = useState("/usr/local/bin/backup.sh");
+	const [user, setUser] = useState("root");
+	const [logging, setLogging] = useState<CronLogging>("append");
+	const [logFile, setLogFile] = useState("/var/log/backup.log");
+	const [singleRun, setSingleRun] = useState(false);
+	const [runs, setRuns] = useState<{ expression: string; rows: Run[] } | null>(null);
 
-    const applyTemplate = (t: typeof TEMPLATES[number]) => {
-        setMinute(t.min);
-        setHour(t.hr);
-        setDayOfMonth(t.dom);
-        setMonth(t.mon);
-        setDayOfWeek(t.dow);
-        toast.success(`Preset "${t.name}" loaded successfully.`);
-    };
+	const lastDay = repeat === "monthly" && monthDay === "last";
+	const { expression, problem } = useMemo(() => {
+		const [hour, minute] = time.split(":").map((part) => String(Number(part)));
+		if (repeat === "minutes") return { expression: `${minuteStep === "1" ? "*" : `*/${minuteStep}`} * * * *`, problem: "" };
+		if (repeat === "hourly") {
+			const past = Number(minutePast);
+			if (minutePast.trim() === "" || !Number.isInteger(past) || past < 0 || past > 59) return { expression: "", problem: "Minutes past the hour must be a whole number from 0 to 59." };
+			return { expression: `${past} ${hourStep === "1" ? "*" : `*/${hourStep}`} * * *`, problem: "" };
+		}
+		if (repeat === "custom") return { expression: custom.map((field) => field.trim()).join(" ").trim(), problem: "" };
+		if (!time) return { expression: "", problem: "Choose a time." };
+		if (repeat === "daily") return { expression: `${minute} ${hour} * * *`, problem: "" };
+		if (repeat === "monthly") return { expression: `${minute} ${hour} ${lastDay ? "28-31" : monthDay} * *`, problem: "" };
+		if (!weekdays.length) return { expression: "", problem: "Choose at least one weekday." };
+		return { expression: `${minute} ${hour} * * ${weekdays.length === 7 ? "*" : weekdayField(weekdays)}`, problem: "" };
+	}, [repeat, minuteStep, hourStep, minutePast, time, weekdays, monthDay, lastDay, custom]);
 
-    const handleExpressionChange = (val: string) => {
-        setExpression(val);
-        const parts = val.trim().split(/\s+/);
-        if (parts.length === 5) {
-            setMinute(parts[0]);
-            setHour(parts[1]);
-            setDayOfMonth(parts[2]);
-            setMonth(parts[3]);
-            setDayOfWeek(parts[4]);
-        }
-    };
+	const result = useMemo(() => {
+		if (problem) return { error: problem };
+		try {
+			const schedule = parseCron(expression);
+			const file = buildCronFile({ expression, command, target, logging, logFile, user, singleRun, lastDay });
+			return {
+				text: lastDay ? describeCron(parseCron(expression.replace("28-31", "*"))).replace("every day", "on the last day of every month") : describeCron(schedule),
+				warnings: lastDay ? [] : cronWarnings(schedule),
+				file,
+			};
+		} catch (error) {
+			return { error: (error as Error).message };
+		}
+	}, [problem, expression, command, target, logging, logFile, user, singleRun, lastDay]);
 
-    const generateExplanation = useCallback(() => {
-        const expr = `${minute} ${hour} ${dayOfMonth} ${month} ${dayOfWeek}`;
-        setExpression(expr);
+	const valid = !result.error;
+	useEffect(() => {
+		if (!valid) return;
+		const abort = new AbortController();
+		const timer = setTimeout(async () => {
+			try {
+				const { cronSchedules } = await import("@/lib/engines/cron-schedules");
+				const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+				const calculator = (cronSchedules as unknown as Record<string, { run: (values: Record<string, unknown>, options: { signal: AbortSignal }) => Promise<{ blob: Blob }[]> }>)["cron-next-run-calculator"];
+				const [file] = await calculator.run({ input: expression, zone, count: lastDay ? 16 : 4 }, { signal: abort.signal });
+				const rows = (await file.blob.text())
+					.trim()
+					.split("\r\n")
+					.slice(1)
+					.map((line) => line.split(",")[1])
+					.filter((local) => !lastDay || new Date(Date.parse(`${local}Z`) + 86_400_000).getUTCDate() === 1)
+					.slice(0, 4)
+					.map((local) => ({ local: local.slice(0, 16).replace("T", " "), weekday: DAY_NAMES[new Date(`${local}Z`).getUTCDay()] }));
+				if (!abort.signal.aborted) setRuns({ expression, rows });
+			} catch {
+				if (!abort.signal.aborted) setRuns(null);
+			}
+		}, 250);
+		return () => {
+			clearTimeout(timer);
+			abort.abort();
+		};
+	}, [valid, expression, lastDay]);
 
-        let desc = "Runs ";
+	const chooseRepeat = (next: Repeat) => {
+		if (next === "custom" && valid && !lastDay) setCustom(expression.split(" "));
+		setRepeat(next);
+	};
+	const pasteCustom = (index: number, value: string) => {
+		const parts = value.trim().split(/\s+/);
+		// A whole expression pasted into any box fills all five.
+		if (parts.length === 5) setCustom(parts);
+		else setCustom((current) => current.map((field, i) => (i === index ? value : field)));
+	};
 
-        // Minutes explanation
-        if (minute === "*") {
-            desc += "every minute ";
-        } else if (minute.startsWith("*/")) {
-            desc += `every ${minute.split("/")[1]} minutes `;
-        } else {
-            desc += `at minute ${minute} `;
-        }
+	const needsTime = repeat === "daily" || repeat === "weekly" || repeat === "monthly";
 
-        // Hours explanation
-        if (hour === "*") {
-            desc += "of every hour ";
-        } else if (hour.startsWith("*/")) {
-            desc += `of every ${hour.split("/")[1]} hours `;
-        } else {
-            desc += `at hour ${hour}:00 `;
-        }
+	return (
+		<ToolShell>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle>When</ToolSectionTitle>
+						<SelectField<Repeat> label="Repeat" value={repeat} onChange={chooseRepeat} options={REPEATS} />
+						{repeat === "minutes" && (
+							<SelectField label="Run every" value={minuteStep} onChange={setMinuteStep} options={MINUTE_STEPS.map((step) => ({ value: String(step), label: step === 1 ? "1 minute" : `${step} minutes` }))} />
+						)}
+						{repeat === "hourly" && (
+							<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+								<SelectField label="Run every" value={hourStep} onChange={setHourStep} options={HOUR_STEPS.map((step) => ({ value: String(step), label: step === 1 ? "1 hour" : `${step} hours` }))} />
+								<ToolField label="Minutes past the hour" type="number" min={0} max={59} value={minutePast} onChange={(event) => setMinutePast(event.target.value)} />
+							</div>
+						)}
+						{repeat === "weekly" && (
+							<div role="group" aria-label="Weekdays" className="grid grid-cols-4 gap-2 sm:grid-cols-7">
+								{WEEK.map((day) => {
+									const on = weekdays.includes(day);
+									return (
+										<button
+											key={day}
+											type="button"
+											aria-pressed={on}
+											aria-label={DAY_NAMES[day]}
+											onClick={() => setWeekdays((current) => (on ? current.filter((item) => item !== day) : [...current, day]))}
+											className={`min-h-11 cursor-pointer rounded-(--radius-element) border text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-(--color-accent) ${on ? "border-(--color-accent) bg-(--color-accent) text-(--color-on-accent)" : "border-(--color-border-emphasized) text-(--color-text-primary)"}`}
+										>
+											{DAYS[day]}
+										</button>
+									);
+								})}
+							</div>
+						)}
+						{repeat === "monthly" && (
+							<SelectField
+								label="Day of the month"
+								value={monthDay}
+								onChange={setMonthDay}
+								options={[...Array.from({ length: 31 }, (_, i) => ({ value: String(i + 1), label: String(i + 1) })), { value: "last", label: "Last day of the month" }]}
+							/>
+						)}
+						{needsTime && <ToolField label="Time (24-hour, on the server's clock)" type="time" value={time} onChange={(event) => setTime(event.target.value)} />}
+						{repeat === "custom" && (
+							<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+								{FIELDS.map(({ label, hint }, i) => (
+									<ToolField key={label} label={label} hint={hint}>
+										<Input value={custom[i]} onChange={(event) => pasteCustom(i, event.target.value)} spellCheck={false} autoCapitalize="off" className="font-mono" />
+									</ToolField>
+								))}
+								<p className="self-center text-sm text-(--color-text-secondary)">Paste a whole expression into any box to fill all five. Use , for a list, - for a range and */5 for a step.</p>
+							</div>
+						)}
+					</ToolPanel>
 
-        // Day of Month explanation
-        if (dayOfMonth === "*") {
-            desc += "on every day of the month ";
-        } else {
-            desc += `on day ${dayOfMonth} of the month `;
-        }
+					<ToolPanel>
+						{result.error ? (
+							<ErrorNote>{result.error}</ErrorNote>
+						) : (
+							<>
+								<ResultHeader title="Cron expression">
+									<CopyButton text={expression} ariaLabel="Copy the cron expression" />
+								</ResultHeader>
+								<output className="block text-2xl font-semibold break-words font-mono text-(--color-text-primary)">{expression}</output>
+								<p aria-live="polite" className="text-sm text-(--color-text-primary)">
+									{result.text}
+								</p>
+								<NoteList notes={result.warnings ?? []} />
+								<ResultHeader title={target === "github" ? "Workflow file" : target === "system" ? "Line for a file in /etc/cron.d" : "Line for crontab -e"}>
+									<CopyButton text={result.file?.text ?? ""} ariaLabel="Copy the cron job" />
+									{target !== "user" && <SaveButton content={result.file?.text ?? ""} name={target === "github" ? "scheduled.yml" : "my-job"} />}
+								</ResultHeader>
+								<pre tabIndex={0} aria-label="Cron job" className={`${PRE_CLASS} max-h-80`}>
+									{command.trim() ? result.file?.text.trimEnd() : "Enter a command to get the finished line."}
+								</pre>
+								<NoteList notes={result.file?.notes ?? []} />
+							</>
+						)}
+					</ToolPanel>
+				</ToolGridMain>
 
-        // Months explanation
-        if (month === "*") {
-            desc += "of every month ";
-        } else {
-            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-            const mIdx = parseInt(month, 10);
-            desc += `in ${months[mIdx - 1] || month} `;
-        }
-
-        // Day of Week explanation
-        if (dayOfWeek === "*") {
-            // standard every day
-        } else if (dayOfWeek === "1-5") {
-            desc += "on weekdays (Monday through Friday)";
-        } else if (dayOfWeek === "0,6") {
-            desc += "on weekends (Saturday and Sunday)";
-        } else {
-            const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-            const dIdx = parseInt(dayOfWeek, 10);
-            desc += `on ${days[dIdx] || dayOfWeek}`;
-        }
-
-        setDescription(desc.trim());
-    }, [minute, hour, dayOfMonth, month, dayOfWeek]);
-
-    useEffect(() => {
-        generateExplanation();
-    }, [minute, hour, dayOfMonth, month, dayOfWeek, generateExplanation]);
-
-    const copyToClipboard = async () => {
-        try {
-            await navigator.clipboard.writeText(expression);
-            setCopiedFormat("cron");
-            setTimeout(() => setCopiedFormat(null), 1500);
-            toast.success("Cron expression copied to clipboard.");
-        } catch (err) {
-            console.error(err);
-        }
-    };
-
-    return (
-        <div className="space-y-8 max-w-5xl mx-auto">
-            {/* Privacy Badge */}
-            <div className="flex items-center gap-2 p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-sm backdrop-blur-sm">
-                <ShieldCheck className="h-4.5 w-4.5 text-emerald-500 shrink-0" />
-                <span>🔒 Browser-Based Sandbox: Expression generation is fully calculated inside your local browser. No data is stored or logged.</span>
-            </div>
-
-            {/* Header Section */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card/20 p-6 border border-border/40 backdrop-blur-sm rounded-2xl">
-                <div className="flex items-center gap-4">
-                    <div className="p-3 bg-primary/10 text-primary rounded-xl">
-                        <Clock className="h-6 w-6" />
-                    </div>
-                    <div>
-                        <h2 className="text-xl font-bold">Cron Expression Generator</h2>
-                        <p className="text-xs text-muted-foreground">Generate, translate, and verify crontab syntax schedule expressions locally</p>
-                    </div>
-                </div>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                {/* Visual Selectors */}
-                <div className="lg:col-span-7 space-y-6">
-                    <Card className="p-6 border border-border/40 bg-card/25 backdrop-blur-sm rounded-2xl space-y-6 shadow-sm">
-                        <h3 className="font-bold text-xs uppercase tracking-widest text-muted-foreground flex items-center gap-1.5 border-b border-border/10 pb-2">
-                            <Settings className="w-3.5 h-3.5" /> Interactive Schedule Builder
-                        </h3>
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs font-semibold">
-                            {/* Minutes */}
-                            <div className="space-y-1.5">
-                                <Label htmlFor="minute-select" className="text-[10px] text-muted-foreground uppercase">Minutes</Label>
-                                <select
-                                    id="minute-select"
-                                    value={minute}
-                                    onChange={(e) => setMinute(e.target.value)}
-                                    className="w-full h-9 px-3 rounded-lg border border-border/35 bg-background text-xs"
-                                >
-                                    <option value="*">Every Minute (*)</option>
-                                    <option value="*/5">Every 5 Minutes (*/5)</option>
-                                    <option value="*/10">Every 10 Minutes (*/10)</option>
-                                    <option value="*/15">Every 15 Minutes (*/15)</option>
-                                    <option value="*/30">Every 30 Minutes (*/30)</option>
-                                    <option value="0">At start of hour (0)</option>
-                                </select>
-                            </div>
-
-                            {/* Hours */}
-                            <div className="space-y-1.5">
-                                <Label htmlFor="hour-select" className="text-[10px] text-muted-foreground uppercase">Hours</Label>
-                                <select
-                                    id="hour-select"
-                                    value={hour}
-                                    onChange={(e) => setHour(e.target.value)}
-                                    className="w-full h-9 px-3 rounded-lg border border-border/35 bg-background text-xs"
-                                >
-                                    <option value="*">Every Hour (*)</option>
-                                    <option value="*/2">Every 2 Hours (*/2)</option>
-                                    <option value="*/4">Every 4 Hours (*/4)</option>
-                                    <option value="*/6">Every 6 Hours (*/6)</option>
-                                    <option value="*/12">Every 12 Hours (*/12)</option>
-                                    <option value="0">Midnight (0)</option>
-                                    <option value="12">Noon (12)</option>
-                                </select>
-                            </div>
-
-                            {/* Day of Month */}
-                            <div className="space-y-1.5">
-                                <Label htmlFor="dom-select" className="text-[10px] text-muted-foreground uppercase">Day of Month</Label>
-                                <select
-                                    id="dom-select"
-                                    value={dayOfMonth}
-                                    onChange={(e) => setDayOfMonth(e.target.value)}
-                                    className="w-full h-9 px-3 rounded-lg border border-border/35 bg-background text-xs"
-                                >
-                                    <option value="*">Every Day (*)</option>
-                                    <option value="1">1st of Month (1)</option>
-                                    <option value="15">15th of Month (15)</option>
-                                    <option value="31">Last Day of Month (31)</option>
-                                </select>
-                            </div>
-
-                            {/* Month */}
-                            <div className="space-y-1.5">
-                                <Label htmlFor="month-select" className="text-[10px] text-muted-foreground uppercase">Month</Label>
-                                <select
-                                    id="month-select"
-                                    value={month}
-                                    onChange={(e) => setMonth(e.target.value)}
-                                    className="w-full h-9 px-3 rounded-lg border border-border/35 bg-background text-xs"
-                                >
-                                    <option value="*">Every Month (*)</option>
-                                    <option value="1">January</option>
-                                    <option value="2">February</option>
-                                    <option value="3">March</option>
-                                    <option value="6">June</option>
-                                    <option value="12">December</option>
-                                </select>
-                            </div>
-
-                            {/* Day of Week */}
-                            <div className="space-y-1.5 sm:col-span-2">
-                                <Label htmlFor="dow-select" className="text-[10px] text-muted-foreground uppercase">Day of Week</Label>
-                                <select
-                                    id="dow-select"
-                                    value={dayOfWeek}
-                                    onChange={(e) => setDayOfWeek(e.target.value)}
-                                    className="w-full h-9 px-3 rounded-lg border border-border/35 bg-background text-xs"
-                                >
-                                    <option value="*">Every Day (*)</option>
-                                    <option value="1-5">Weekdays only (Mon-Fri)</option>
-                                    <option value="0,6">Weekends only (Sat-Sun)</option>
-                                    <option value="1">Monday only</option>
-                                    <option value="5">Friday only</option>
-                                    <option value="0">Sunday only</option>
-                                </select>
-                            </div>
-                        </div>
-                    </Card>
-                </div>
-
-                {/* Expression and Preset Templates */}
-                <div className="lg:col-span-5 space-y-6">
-                    {/* Expression Box */}
-                    <Card className="p-6 border border-border/40 bg-card/25 backdrop-blur-sm rounded-2xl space-y-4 shadow-sm text-xs font-semibold">
-                        <Label htmlFor="expr-input" className="text-xs font-bold text-muted-foreground uppercase block">Expression Output</Label>
-                        <div className="flex gap-2">
-                            <Input 
-                                id="expr-input"
-                                type="text"
-                                value={expression}
-                                onChange={(e) => handleExpressionChange(e.target.value)}
-                                className="h-10 font-mono text-base tracking-wider font-bold border-border/30 bg-background/50 flex-1"
-                            />
-                            <Button aria-label="Copy cron expression"
-                                onClick={copyToClipboard}
-                                className="bg-primary hover:bg-primary/95 text-white h-10 px-4 font-bold rounded-lg"
-                            >
-                                {copiedFormat === "cron" ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                            </Button>
-                        </div>
-
-                        <div className="flex items-start gap-3 p-3.5 border border-border/20 rounded-xl bg-background/40">
-                            <HelpCircle className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                            <div>
-                                <span className="text-[10px] text-muted-foreground font-bold uppercase block mb-1">Human Translation</span>
-                                <p className="text-xs font-bold text-foreground capitalize leading-normal">{description}</p>
-                            </div>
-                        </div>
-                    </Card>
-
-                    {/* Presets Card */}
-                    <Card className="p-6 border border-border/40 bg-card/20 backdrop-blur-sm rounded-2xl space-y-4 text-xs font-semibold">
-                        <h3 className="font-bold text-xs uppercase tracking-widest text-muted-foreground flex items-center gap-1.5">
-                            <Sparkles className="w-3.5 h-3.5 text-primary" /> Common Schedule Presets
-                        </h3>
-                        <div className="grid grid-cols-1 gap-2.5">
-                            {TEMPLATES.map((t) => (
-                                <Button
-                                    key={t.name}
-                                    variant="outline"
-                                    onClick={() => applyTemplate(t)}
-                                    className="h-10 justify-start rounded-lg text-xs font-bold border-border/40 hover:border-primary/40 hover:bg-primary/5"
-                                >
-                                    <Play className="w-3 h-3 mr-2 text-primary" /> {t.name}
-                                </Button>
-                            ))}
-                        </div>
-                    </Card>
-                </div>
-            </div>
-        </div>
-    );
+				<ToolGridSide>
+					<ToolPanel>
+						<ToolSectionTitle>What to run</ToolSectionTitle>
+						<SelectField<CronTarget>
+							label="Where the job goes"
+							value={target}
+							onChange={setTarget}
+							options={[
+								{ value: "user", label: "Your crontab (crontab -e)" },
+								{ value: "system", label: "A file in /etc/cron.d" },
+								{ value: "github", label: "GitHub Actions" },
+							]}
+						/>
+						<ToolField label="Command">
+							<Input value={command} onChange={(event) => setCommand(event.target.value)} spellCheck={false} autoCapitalize="off" className="font-mono" />
+						</ToolField>
+						{target === "system" && <ToolField label="Run as user" value={user} onChange={(event) => setUser(event.target.value)} spellCheck={false} autoCapitalize="off" />}
+						{target !== "github" && (
+							<>
+								<SelectField<CronLogging>
+									label="Output"
+									value={logging}
+									onChange={setLogging}
+									options={[
+										{ value: "append", label: "Add to a log file" },
+										{ value: "mail", label: "Leave to cron (it sends mail)" },
+										{ value: "discard", label: "Throw away, errors too" },
+									]}
+								/>
+								{logging === "append" && <ToolField label="Log file" value={logFile} onChange={(event) => setLogFile(event.target.value)} spellCheck={false} autoCapitalize="off" />}
+								<SwitchRow id="cron-single" label="Skip a run if the last one is still going" hint="Uses flock" checked={singleRun} onChange={setSingleRun} />
+							</>
+						)}
+					</ToolPanel>
+					<ToolPanel>
+						<ToolSectionTitle>Next runs</ToolSectionTitle>
+						{valid && runs?.expression === expression ? (
+							runs.rows.length ? (
+								<ul className="space-y-1 text-sm tabular-nums">
+									{runs.rows.map((run) => (
+										<li key={run.local} className="flex justify-between gap-3">
+											<span>{run.local}</span>
+											<span className="text-(--color-text-secondary)">{run.weekday}</span>
+										</li>
+									))}
+								</ul>
+							) : (
+								<p className="text-sm text-(--color-text-secondary)">None in the next ten years.</p>
+							)
+						) : (
+							<p className="text-sm text-(--color-text-secondary)">{valid ? "Working them out…" : "Fix the schedule to see its next runs."}</p>
+						)}
+						<p className="text-xs text-(--color-text-secondary)">
+							As if the server used this device&apos;s time zone.{" "}
+							<a href={pageHref("/cron-next-run-calculator")} className="text-(--color-text-accent) underline underline-offset-2">
+								Check another time zone
+							</a>
+						</p>
+					</ToolPanel>
+				</ToolGridSide>
+			</ToolGrid>
+		</ToolShell>
+	);
 }

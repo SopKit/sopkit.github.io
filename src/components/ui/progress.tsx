@@ -6,7 +6,7 @@ interface ProgressProps extends Omit<React.ComponentProps<"div">, "children"> {
 	max?: number;
 }
 
-/** Astryx ProgressBar with a visually hidden label. */
+/** Astryx ProgressBar with a visually hidden label. `value={null}` means the end is not known yet. */
 function Progress({ value, max = 100, ...props }: ProgressProps) {
 	const barProps = {
 		...props,
@@ -14,6 +14,7 @@ function Progress({ value, max = 100, ...props }: ProgressProps) {
 		label: props["aria-label"] ?? "Progress",
 		isLabelHidden: true,
 		value: value ?? 0,
+		isIndeterminate: value === null,
 		max,
 	} as unknown as ProgressBarProps;
 	return <ProgressBar {...barProps} />;

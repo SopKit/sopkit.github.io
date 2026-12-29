@@ -11,6 +11,7 @@ import {
 } from "@/lib/typing/hindi-text";
 import {
 	applyKey,
+	isOnTheWay,
 	keyLabel,
 	LAYOUTS,
 	missingCharacters,
@@ -21,6 +22,7 @@ import {
 	type LayoutId,
 } from "@/lib/typing/hindi-layouts";
 import { buildCustomParagraphs, buildTestParagraphs, HINDI_PASSAGES } from "@/lib/typing/hindi-passages";
+import { buildWordList } from "@/lib/hindi/words";
 import { scoreAttempt, splitTyped, WordAligner } from "@/lib/typing/hindi-score";
 
 const same = (a: string, b: string) => normalizeHindi(a) === normalizeHindi(b);
@@ -131,6 +133,35 @@ describe("keyboard layouts", () => {
 		expect(press("remington", "=")).toBe("ृ");
 	});
 
+	it("types Remington GAIL in typewriter order, with ि before and र् after", () => {
+		// The same key sequences as Kruti Dev 010, except द्य, which sits on ~ here.
+		for (const [keys, word] of [
+			["fdrkc", "किताब"],
+			["fgUnh", "हिन्दी"],
+			["/keZ", "धर्म"],
+			["/keksZa", "धर्मों"],
+			["vkfFkZd", "आर्थिक"],
+			["fo~kFkhZ", "विद्यार्थी"],
+			["fLFkfr", "स्थिति"],
+			["fiz;", "प्रिय"],
+			["f'k{kk", "शिक्षा"],
+			["vfHkO;fDr", "अभिव्यक्ति"],
+			["dk;ZokbZ", "कार्यवाई"],
+			["ikfVZ;ksa", "पार्टियों"],
+			["fHkUu", "भिन्न"],
+		] as const) {
+			expect(press("typewriter", keys)).toBe(word);
+		}
+	});
+
+	it("shows ि on a dotted circle until its letter comes", () => {
+		expect(press("typewriter", "f")).toBe("\u25CCि");
+		expect(press("typewriter", "jkf")).toBe("रा\u25CCि");
+		expect(press("typewriter", "f[")).toBe("ख्\u25CCि");
+		expect(press("typewriter", "f[k")).toBe("खि");
+		expect(countKeystrokes("\u25CCि")).toBe(1);
+	});
+
 	it("uses the colon key as visarga only after a letter", () => {
 		expect(applyKey("remington", "अत", { code: "Digit3", shift: true })).toBe("अतः");
 		expect(applyKey("remington", "१", { code: "Digit3", shift: true })).toBe("१:");
@@ -138,7 +169,7 @@ describe("keyboard layouts", () => {
 	});
 
 	it("finds a key sequence for every word of every passage on both layouts", () => {
-		for (const layout of ["inscript", "remington"] as const) {
+		for (const layout of ["inscript", "remington", "typewriter"] as const) {
 			for (const passage of HINDI_PASSAGES) {
 				expect(missingCharacters(layout, passage.text)).toEqual([]);
 				for (const word of new Set(passage.text.normalize("NFC").split(/\s+/))) {
@@ -148,6 +179,34 @@ describe("keyboard layouts", () => {
 				}
 			}
 		}
+	});
+
+	it("leads through every word key by key in typewriter order", () => {
+		const words = [...new Set(buildWordList().map((entry) => entry.word.normalize("NFC")))];
+		expect(words.length).toBeGreaterThan(5000);
+		const stuck: string[] = [];
+		for (const word of words) {
+			let text = "";
+			let steps = 0;
+			for (let next = nextPress("typewriter", text, word); next !== "space"; next = nextPress("typewriter", text, word)) {
+				if (next === null || next === "backspace" || ++steps > 60 || !isOnTheWay("typewriter", text, word)) {
+					stuck.push(`${word} at ${text}`);
+					break;
+				}
+				text = applyKey("typewriter", text, next) ?? text;
+			}
+		}
+		expect(stuck).toEqual([]);
+	});
+
+	it("knows when a typewriter-order word has gone wrong", () => {
+		expect(isOnTheWay("typewriter", "धम", "धर्म")).toBe(true);
+		expect(isOnTheWay("typewriter", "\u25CCि", "किताब")).toBe(true);
+		expect(isOnTheWay("typewriter", "\u25CCि", "भारत")).toBe(false);
+		expect(isOnTheWay("typewriter", "धन", "धर्म")).toBe(false);
+		expect(nextPress("typewriter", "क", "किताब")).toBe("backspace"); // ि has to come first
+		expect(nextPress("typewriter", "धम", "धर्म")).toEqual({ code: "KeyZ", shift: true });
+		expect(nextPress("remington", "क", "किताब")).toEqual({ code: "KeyF", shift: false });
 	});
 
 	it("works around joins that would change the word", () => {
@@ -168,6 +227,7 @@ describe("keyboard layouts", () => {
 	it("lists characters a layout lacks", () => {
 		expect(missingCharacters("inscript", "क्या यह ठीक है?")).toEqual(["?"]);
 		expect(missingCharacters("remington", "क्या यह ठीक है?")).toEqual([]);
+		expect(missingCharacters("typewriter", "किताब@ धर्म")).toEqual(["@"]);
 	});
 });
 
@@ -225,6 +285,11 @@ describe("scoring", () => {
 		expect(s.unfinished).toBe("सु");
 		expect(s.errors).toBe(0);
 		expect(s.right).toBe(1);
+		const early = splitWords("किताब और धर्म की बात");
+		const typewriter = (typed: string) => scoreAttempt({ referenceWords: early, typed, seconds: 60, onTheWay: (p, e) => isOnTheWay("typewriter", p, e) });
+		expect(typewriter("\u25CCि").errors).toBe(0);
+		expect(typewriter("किताब और धम").errors).toBe(0);
+		expect(typewriter("किताब और धम ").errors).toBe(1);
 		const bad = scoreAttempt({ referenceWords: ref, typed: "हर गु", seconds: 60 });
 		expect(bad.errors).toBe(1);
 	});

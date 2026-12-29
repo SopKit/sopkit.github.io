@@ -1,347 +1,200 @@
 "use client";
 
-import { useState, useCallback, useRef } from "react";
-import { 
-    Upload, 
-    Download, 
-    FileText,
-    Loader2,
-    ShieldCheck,
-    X,
-    MoveUp,
-    MoveDown,
-    Image as ImageIcon,
-    Settings
-} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDown, ArrowUp, FileImage, RotateCw, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { toast } from "sonner";
+import { ToolDropzone, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { compareNames, moveItem, type PageOrientation, type PageSize, type Rotation } from "@/lib/pdf/heic-to-pdf";
+import { Choice, ErrorNote, fileSize, PdfResultPanel, RunButton, usePdfJob } from "./pdf-parts";
 
-interface ImageFile {
-    id: string;
-    file: File;
-    preview: string;
+interface Picture {
+	id: number;
+	file: File;
+	url: string;
+	turn: Rotation;
+	/** HEIC and TIFF cannot be shown by every browser. */
+	hidden?: boolean;
+}
+
+const SIZES: Record<string, PageSize> = { "A4 paper": "a4", "US Letter paper": "letter", "Same shape as the picture": "fit" };
+const WAYS: Record<string, PageOrientation> = { "Follow each picture": "auto", "Always upright": "portrait", "Always sideways": "landscape" };
+const MARGINS: Record<string, number> = { None: 0, "Small (5 mm)": 5, "Medium (10 mm)": 10, "Large (20 mm)": 20 };
+
+/** Formats a PDF cannot hold are drawn on white and saved as a high-quality JPEG. */
+async function redraw(file: File): Promise<Uint8Array> {
+	const { sniffPhoto } = await import("@/lib/pdf/heic-to-pdf");
+	if (sniffPhoto(new Uint8Array(await file.slice(0, 32).arrayBuffer())) === "heif") {
+		const { encodePhoto } = await import("@/lib/pdf/heic-to-pdf-browser");
+		const { jpeg } = await encodePhoto(file, { quality: 0.92, maxSide: 0 }, new AbortController().signal);
+		return new Uint8Array(await jpeg.arrayBuffer());
+	}
+	const url = URL.createObjectURL(file);
+	try {
+		const image = new Image();
+		image.src = url;
+		await image.decode().catch(() => {
+			throw new Error(`"${file.name}" is not a picture this browser can open. Save it as JPG or PNG and add it again.`);
+		});
+		// An SVG without a size of its own gets a sharp one.
+		const wide = image.naturalWidth || 1600;
+		const high = image.naturalHeight || 1600;
+		const scale = file.type === "image/svg+xml" ? Math.max(1, 2000 / Math.max(wide, high)) : 1;
+		const canvas = document.createElement("canvas");
+		canvas.width = Math.round(wide * scale);
+		canvas.height = Math.round(high * scale);
+		const context = canvas.getContext("2d");
+		if (!context) throw new Error(`The browser ran out of memory for "${file.name}". Close other tabs and try again.`);
+		context.fillStyle = "#ffffff";
+		context.fillRect(0, 0, canvas.width, canvas.height);
+		context.drawImage(image, 0, 0, canvas.width, canvas.height);
+		const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.93));
+		if (!blob) throw new Error(`The browser ran out of memory for "${file.name}". Close other tabs and try again.`);
+		return new Uint8Array(await blob.arrayBuffer());
+	} finally {
+		URL.revokeObjectURL(url);
+	}
 }
 
 export default function ImageToPDF() {
-    const [images, setImages] = useState<ImageFile[]>([]);
-    const [isProcessing, setIsProcessing] = useState(false);
-    const [pageSize, setPageSize] = useState<"A4" | "AUTO">("AUTO");
-    const [orientation, setOrientation] = useState<"PORTRAIT" | "LANDSCAPE">("PORTRAIT");
-    const [margin, setMargin] = useState<"NONE" | "SMALL" | "LARGE">("NONE");
-    const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
-    const fileInputRef = useRef<HTMLInputElement>(null);
+	const { busy, error, result, clear, start } = usePdfJob();
+	const [pictures, setPictures] = useState<Picture[]>([]);
+	const [size, setSize] = useState("A4 paper");
+	const [way, setWay] = useState("Follow each picture");
+	const [margin, setMargin] = useState("None");
+	const next = useRef(0);
+	const live = useRef<Picture[]>([]);
+	live.current = pictures;
+	useEffect(
+		() => () => {
+			for (const { url } of live.current) URL.revokeObjectURL(url);
+		},
+		[],
+	);
 
-    const onFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-        if (e.target.files) {
-            const newFiles = Array.from(e.target.files).map(file => ({
-                id: Math.random().toString(36).substring(2, 9),
-                file,
-                preview: URL.createObjectURL(file)
-            }));
-            setImages(prev => [...prev, ...newFiles]);
-            setDownloadUrl(null);
-            toast.success(`${newFiles.length} images added.`);
-        }
-        e.target.value = "";
-    }, []);
+	const change = (edit: (list: Picture[]) => Picture[]) => {
+		clear();
+		setPictures(edit);
+	};
+	const add = (files: File[]) => change((list) => [...list, ...files.map((file) => ({ id: next.current++, file, url: URL.createObjectURL(file), turn: 0 as Rotation }))]);
+	const drop = (picture: Picture) => {
+		URL.revokeObjectURL(picture.url);
+		change((list) => list.filter(({ id }) => id !== picture.id));
+	};
+	const setting = (set: (value: string) => void) => (value: string) => {
+		clear();
+		set(value);
+	};
 
-    const removeImage = (id: string) => {
-        setImages(prev => {
-            const filtered = prev.filter(img => img.id !== id);
-            const removed = prev.find(img => img.id === id);
-            if (removed) URL.revokeObjectURL(removed.preview);
-            return filtered;
-        });
-        setDownloadUrl(null);
-    };
+	const run = () =>
+		start(async () => {
+			const [{ readPicture, picturesToPdf }, { fileStem, pagesWord }] = await Promise.all([import("@/lib/pdf/image-pages"), import("@/lib/pdf/open-pdf")]);
+			const pages = [];
+			for (const { file, turn } of pictures) {
+				const picture = await readPicture(file, redraw);
+				const shown = new Image();
+				shown.src = URL.createObjectURL(new Blob([picture.bytes as BlobPart]));
+				await shown.decode().catch(() => {
+					throw new Error(`"${file.name}" is damaged or is not a picture. Remove it from the list, or save it again and add the new copy.`);
+				});
+				URL.revokeObjectURL(shown.src);
+				pages.push({ ...picture, extraTurn: turn });
+			}
+			const stem = pictures.length === 1 ? fileStem(pictures[0].file.name) : `${fileStem(pictures[0].file.name)}-and-${pictures.length - 1}-more`;
+			const bytes = await picturesToPdf(pages, { pageSize: SIZES[size], orientation: WAYS[way], marginMm: MARGINS[margin] }, fileStem(pictures[0].file.name)).catch(() => {
+				throw new Error("The PDF could not be made from these pictures. Try again with fewer of them.");
+			});
+			return { blob: new Blob([bytes as BlobPart], { type: "application/pdf" }), name: `${stem}.pdf`, summary: `${pagesWord(pages.length)}, one picture on each.` };
+		}, "The pictures could not be put into a PDF.");
 
-    const moveImage = (index: number, direction: 'up' | 'down') => {
-        const newImages = [...images];
-        const targetIndex = direction === 'up' ? index - 1 : index + 1;
-        if (targetIndex >= 0 && targetIndex < newImages.length) {
-            [newImages[index], newImages[targetIndex]] = [newImages[targetIndex], newImages[index]];
-            setImages(newImages);
-            setDownloadUrl(null);
-        }
-    };
-
-    const generatePDF = async () => {
-        if (images.length === 0) {
-            toast.error("Please add at least one image.");
-            return;
-        }
-
-        setIsProcessing(true);
-        try {
-            const { PDFDocument, PageSizes } = await import("pdf-lib");
-            const pdfDoc = await PDFDocument.create();
-
-            for (const imgFile of images) {
-                let imgBytes = await imgFile.file.arrayBuffer();
-                let isPng = imgFile.file.type === "image/png" || imgFile.file.name.toLowerCase().endsWith(".png");
-                let isJpg = imgFile.file.type === "image/jpeg" || imgFile.file.name.toLowerCase().endsWith(".jpg") || imgFile.file.name.toLowerCase().endsWith(".jpeg");
-
-                // If it is WebP, SVG, AVIF, or BMP, rasterize to JPEG first via canvas to keep pdf-lib happy
-                if (!isPng && !isJpg) {
-                    const imageEl = new Image();
-                    imageEl.src = imgFile.preview;
-                    await new Promise((resolve) => { imageEl.onload = resolve; });
-
-                    const canvas = document.createElement("canvas");
-                    canvas.width = imageEl.width;
-                    canvas.height = imageEl.height;
-                    const ctx = canvas.getContext("2d");
-                    ctx?.drawImage(imageEl, 0, 0);
-
-                    const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
-                    imgBytes = await fetch(dataUrl).then(res => res.arrayBuffer());
-                    isJpg = true;
-                }
-
-                // Embed the image
-                let embeddedImage: any;
-                if (isPng) {
-                    embeddedImage = await pdfDoc.embedPng(imgBytes);
-                } else {
-                    embeddedImage = await pdfDoc.embedJpg(imgBytes);
-                }
-
-                const imgWidth = embeddedImage.width;
-                const imgHeight = embeddedImage.height;
-
-                // Determine page size
-                let width = imgWidth;
-                let height = imgHeight;
-
-                if (pageSize === "A4") {
-                    const a4Size = orientation === "PORTRAIT" ? PageSizes.A4 : [PageSizes.A4[1], PageSizes.A4[0]];
-                    width = a4Size[0];
-                    height = a4Size[1];
-                }
-
-                // Add page
-                const page = pdfDoc.addPage([width, height]);
-
-                // Calculate margins
-                let marginSize = 0;
-                if (margin === "SMALL") marginSize = 20;
-                else if (margin === "LARGE") marginSize = 40;
-
-                const contentWidth = width - marginSize * 2;
-                const contentHeight = height - marginSize * 2;
-
-                // Fit image into the page boundaries preserving aspect ratio
-                const widthRatio = contentWidth / imgWidth;
-                const heightRatio = contentHeight / imgHeight;
-                const minRatio = Math.min(widthRatio, heightRatio, 1); // shrink only, don't stretch
-
-                const drawWidth = imgWidth * minRatio;
-                const drawHeight = imgHeight * minRatio;
-
-                const x = marginSize + (contentWidth - drawWidth) / 2;
-                const y = marginSize + (contentHeight - drawHeight) / 2;
-
-                page.drawImage(embeddedImage, {
-                    x,
-                    y,
-                    width: drawWidth,
-                    height: drawHeight,
-                });
-            }
-
-            const pdfBytes = await pdfDoc.save();
-            const blob = new Blob([pdfBytes as any], { type: "application/pdf" });
-            const url = URL.createObjectURL(blob);
-            setDownloadUrl(url);
-            toast.success("PDF generated successfully!");
-        } catch (error) {
-            console.error(error);
-            toast.error("Failed to generate PDF from images.");
-        } finally {
-            setIsProcessing(false);
-        }
-    };
-
-    return (
-        <div className="space-y-8 max-w-4xl mx-auto">
-            {/* Privacy Badge */}
-            <div className="flex items-center gap-2 p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-sm backdrop-blur-sm">
-                <ShieldCheck className="h-4.5 w-4.5 text-emerald-500 shrink-0" />
-                <span>🔒 Browser-Based Sandbox: Your images are converted to PDF locally in RAM. No file details are transmitted.</span>
-            </div>
-
-            {/* Header Section */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card/20 p-6 border border-border/40 backdrop-blur-sm rounded-2xl">
-                <div className="flex items-center gap-4">
-                    <div className="p-3 bg-primary/10 text-primary rounded-xl">
-                        <ImageIcon className="h-6 w-6" />
-                    </div>
-                    <div>
-                        <h2 className="text-xl font-bold">Image to PDF Converter</h2>
-                        <p className="text-xs text-muted-foreground">Convert JPG, PNG, WebP, SVG, and AVIF images into a single PDF document locally</p>
-                    </div>
-                </div>
-                <div className="flex items-center gap-2 flex-wrap">
-                    <Button 
-                        variant="outline" 
-                        onClick={() => fileInputRef.current?.click()}
-                        className="border-border hover:bg-muted/40 text-xs font-bold"
-                    >
-                        <Upload className="mr-2 h-4 w-4" /> {images.length > 0 ? "Add More Images" : "Select Images"}
-                    </Button>
-                    <Button 
-                        disabled={images.length === 0 || isProcessing}
-                        onClick={generatePDF}
-                        className="bg-primary hover:bg-primary/90 text-xs font-bold text-white shadow-md shadow-primary/10"
-                    >
-                        {isProcessing ? (
-                            <><Loader2 className="mr-2 h-4 w-4 animate-spin text-white" /> Generating...</>
-                        ) : (
-                            <><FileText className="mr-2 h-4 w-4" /> Convert to PDF</>
-                        )}
-                    </Button>
-                </div>
-                <input 
-                    type="file" 
-                    accept="image/*" 
-                    multiple
-                    className="hidden" 
-                    ref={fileInputRef}
-                    onChange={onFileChange}
-                />
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-                {/* Main Content Area */}
-                <div className="lg:col-span-3 space-y-6">
-                    {images.length === 0 ? (
-                        <div 
-                            onClick={() => fileInputRef.current?.click()}
-                            className="group cursor-pointer flex flex-col items-center justify-center p-12 md:p-24 border-2 border-dashed border-border/40 hover:border-primary/40 bg-card/25 hover:bg-card/40 transition-all rounded-2xl text-center"
-                        >
-                            <div className="p-6 bg-primary/5 rounded-2xl group-hover:scale-115 transition-all shadow-sm">
-                                <ImageIcon className="h-12 w-12 text-primary/40 group-hover:text-primary/60" />
-                            </div>
-                            <h3 className="mt-6 text-lg font-bold">Upload Images to Convert</h3>
-                            <p className="mt-2 text-xs text-muted-foreground max-w-xs leading-relaxed">
-                                Upload one or more image files. You can arrange their ordering and customize PDF margins.
-                            </p>
-                        </div>
-                    ) : (
-                        <div className="space-y-6">
-                            {/* Layout options bar */}
-                            <Card className="p-5 border border-border/30 bg-card/10 rounded-2xl flex flex-wrap items-center gap-6 text-xs font-semibold">
-                                <div className="flex items-center gap-2">
-                                    <Settings className="w-4 h-4 text-primary shrink-0" />
-                                    <span>Page Size:</span>
-                                    <select
-                                        value={pageSize}
-                                        onChange={(e) => setPageSize(e.target.value as any)}
-                                        className="h-8 px-2 rounded-lg border border-border/35 bg-background text-xs"
-                                    >
-                                        <option value="AUTO">Match Image Dimensions</option>
-                                        <option value="A4">A4 Document</option>
-                                    </select>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <span>Orientation:</span>
-                                    <select
-                                        value={orientation}
-                                        disabled={pageSize === "AUTO"}
-                                        onChange={(e) => setOrientation(e.target.value as any)}
-                                        className="h-8 px-2 rounded-lg border border-border/35 bg-background text-xs disabled:opacity-40"
-                                    >
-                                        <option value="PORTRAIT">Portrait</option>
-                                        <option value="LANDSCAPE">Landscape</option>
-                                    </select>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <span>Margins:</span>
-                                    <select
-                                        value={margin}
-                                        onChange={(e) => setMargin(e.target.value as any)}
-                                        className="h-8 px-2 rounded-lg border border-border/35 bg-background text-xs"
-                                    >
-                                        <option value="NONE">No Margins</option>
-                                        <option value="SMALL">Small Margins</option>
-                                        <option value="LARGE">Large Margins</option>
-                                    </select>
-                                </div>
-                            </Card>
-
-                            {/* Images Reordering Grid */}
-                            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
-                                {images.map((img, index) => (
-                                    <div
-                                        key={img.id}
-                                        className="group relative flex flex-col items-center p-3 rounded-2xl border border-border/40 bg-card/10 hover:bg-card/20 hover:border-primary/20 transition-all duration-300"
-                                    >
-                                        {/* Action buttons */}
-                                        <div className="absolute top-2 right-2 z-20 flex gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
-                                            <button aria-label="Move image up"
-                                                type="button"
-                                                disabled={index === 0}
-                                                onClick={() => moveImage(index, 'up')}
-                                                className="w-5 h-5 rounded-full bg-background border border-border flex items-center justify-center hover:bg-muted disabled:opacity-30"
-                                            >
-                                                <MoveUp className="w-3 h-3" />
-                                            </button>
-                                            <button aria-label="Move image down"
-                                                type="button"
-                                                disabled={index === images.length - 1}
-                                                onClick={() => moveImage(index, 'down')}
-                                                className="w-5 h-5 rounded-full bg-background border border-border flex items-center justify-center hover:bg-muted disabled:opacity-30"
-                                            >
-                                                <MoveDown className="w-3 h-3" />
-                                            </button>
-                                            <button aria-label="Remove image"
-                                                type="button"
-                                                onClick={() => removeImage(img.id)}
-                                                className="w-5 h-5 rounded-full bg-destructive border border-destructive/20 text-white flex items-center justify-center hover:bg-destructive/90"
-                                            >
-                                                <X className="w-3 h-3" />
-                                            </button>
-                                        </div>
-
-                                        <div className="relative aspect-[3/4] w-full rounded-lg overflow-hidden border border-border/10 bg-background shadow-inner flex items-center justify-center">
-                                            <img
-                                                src={img.preview}
-                                                alt={`Thumbnail ${index + 1}`}
-                                                className="w-full h-full object-contain pointer-events-none"
-                                            />
-                                        </div>
-                                        <span className="mt-3 text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
-                                            Page {index + 1}
-                                        </span>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    )}
-                </div>
-
-                {/* Right Side Info Bar */}
-                <div className="space-y-4">
-                    <Card className="p-5 border border-border/40 bg-card/20 backdrop-blur-sm rounded-2xl space-y-4 text-xs leading-relaxed">
-                        <h4 className="font-bold text-sm text-foreground">Advanced embedding</h4>
-                        <p className="text-muted-foreground">
-                            WebP, SVG, AVIF, and standard JPEG/PNG uploads are processed natively. Margins ensure clean print outlines.
-                        </p>
-                    </Card>
-                    
-                    {downloadUrl && (
-                        <Card className="p-5 border border-emerald-500/20 bg-emerald-500/5 rounded-2xl space-y-3 text-xs leading-relaxed animate-in">
-                            <h4 className="font-bold text-sm text-emerald-600 dark:text-emerald-400">PDF Ready!</h4>
-                            <Button asChild className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold h-9">
-                                <a href={downloadUrl} download="converted_images.pdf">
-                                    <Download className="w-4 h-4 mr-2" /> Download PDF
-                                </a>
-                            </Button>
-                        </Card>
-                    )}
-                </div>
-            </div>
-        </div>
-    );
+	return (
+		<ToolShell>
+			<ToolPanel>
+				<ToolSectionTitle title="Pictures" />
+				<ToolDropzone title={pictures.length ? "Add more pictures" : "Drop pictures here or click to choose"} subtitle="JPG, PNG, WebP, HEIC, AVIF, GIF, BMP or SVG" accept="image/*,.heic,.heif" multiple onFiles={add} />
+				{pictures.length > 0 && (
+					<>
+						<div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+							<span>
+								{pictures.length} {pictures.length === 1 ? "picture" : "pictures"}, one page each
+							</span>
+							<span className="flex gap-2">
+								<Button type="button" variant="ghost" size="sm" disabled={pictures.length < 2} onClick={() => change((list) => [...list].sort((a, b) => compareNames(a.file.name, b.file.name)))}>
+									Sort by name
+								</Button>
+								<Button
+									type="button"
+									variant="ghost"
+									size="sm"
+									onClick={() => {
+										for (const { url } of pictures) URL.revokeObjectURL(url);
+										change(() => []);
+									}}
+								>
+									Remove all
+								</Button>
+							</span>
+						</div>
+						<ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+							{pictures.map((picture, index) => (
+								<li key={picture.id} className="flex flex-col gap-2 rounded-(--radius-container) border border-(--color-border) p-2">
+									<div className="flex h-32 items-center justify-center overflow-hidden rounded-(--radius-container) bg-(--color-background-muted)">
+										{picture.hidden ? (
+											<FileImage className="h-8 w-8 text-(--color-text-secondary)" aria-hidden="true" />
+										) : (
+											// biome-ignore lint/performance/noImgElement: object URL of the visitor's own file
+											<img
+												src={picture.url}
+												alt=""
+												className="max-h-28 max-w-full object-contain"
+												style={{ transform: `rotate(${picture.turn}deg)` }}
+												onError={() => setPictures((list) => list.map((entry) => (entry.id === picture.id ? { ...entry, hidden: true } : entry)))}
+											/>
+										)}
+									</div>
+									<p className="truncate text-xs" title={picture.file.name}>
+										{index + 1}. {picture.file.name}
+									</p>
+									<p className="text-xs text-(--color-text-secondary)">{fileSize(picture.file.size)}</p>
+									<div className="flex justify-between">
+										<Button type="button" variant="ghost" size="sm" className="px-1.5" disabled={index === 0} onClick={() => change((list) => moveItem(list, index, index - 1))} aria-label={`Move ${picture.file.name} earlier`}>
+											<ArrowUp className="h-4 w-4" aria-hidden="true" />
+										</Button>
+										<Button type="button" variant="ghost" size="sm" className="px-1.5" disabled={index === pictures.length - 1} onClick={() => change((list) => moveItem(list, index, index + 1))} aria-label={`Move ${picture.file.name} later`}>
+											<ArrowDown className="h-4 w-4" aria-hidden="true" />
+										</Button>
+										<Button
+											type="button"
+											variant="ghost"
+											size="sm"
+											className="px-1.5"
+											onClick={() => change((list) => list.map((entry) => (entry.id === picture.id ? { ...entry, turn: ((entry.turn + 90) % 360) as Rotation } : entry)))}
+											aria-label={`Turn ${picture.file.name} right`}
+										>
+											<RotateCw className="h-4 w-4" aria-hidden="true" />
+										</Button>
+										<Button type="button" variant="ghost" size="sm" className="px-1.5" onClick={() => drop(picture)} aria-label={`Remove ${picture.file.name}`}>
+											<Trash2 className="h-4 w-4" aria-hidden="true" />
+										</Button>
+									</div>
+								</li>
+							))}
+						</ol>
+					</>
+				)}
+			</ToolPanel>
+			<ToolPanel>
+				<ToolSectionTitle title="Pages" />
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+					<Choice id="image-size" label="Page size" value={size} options={Object.keys(SIZES)} onChange={setting(setSize)} />
+					<Choice id="image-way" label="Page direction" value={way} options={Object.keys(WAYS)} onChange={setting(setWay)} hint={size === "Same shape as the picture" ? "Not used for this page size." : undefined} />
+					<Choice id="image-margin" label="White edge" value={margin} options={Object.keys(MARGINS)} onChange={setting(setMargin)} />
+				</div>
+			</ToolPanel>
+			<RunButton busy={busy} busyLabel="Making the PDF..." disabled={!pictures.length} icon={<FileImage className="h-4 w-4" aria-hidden="true" />} onClick={run}>
+				Make PDF
+			</RunButton>
+			<ErrorNote message={error} />
+			<PdfResultPanel title="Your PDF" result={result} />
+		</ToolShell>
+	);
 }

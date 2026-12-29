@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/AppLink";
 import { ArrowRight, TrendingUp } from "lucide-react";
 import { type Tool } from "@/lib/tools";
 import { pageHref } from "@/seo/canonical";

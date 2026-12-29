@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/AppLink";
 import { Check, Sparkles } from "lucide-react";
 import BreadcrumbsEnhanced from "@/components/seo/BreadcrumbsEnhanced";
 import { Suspense } from "react";
@@ -8,6 +8,8 @@ import { SITE_CONFIG } from "@/constants/config";
 export const metadata: Metadata = {
 	title: "SopKit Pricing — Free Tools & Developer Packages",
 	description: "Discover SopKit's plans. Access hundreds of online developer and file utilities completely free, or request custom API solutions.",
+	// Kept for visitors, left out of search: it answers no search query.
+	robots: { index: false, follow: true },
 	alternates: {
 		canonical: `${SITE_CONFIG.siteUrl}/pricing`,
 	},
@@ -20,29 +22,6 @@ export const metadata: Metadata = {
 };
 
 export default function PricingPage() {
-	const faqSchema = {
-		"@context": "https://schema.org",
-		"@type": "FAQPage",
-		"mainEntity": [
-			{
-				"@type": "Question",
-				"name": "Are the online utilities really free?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Core SopKit utilities are free to use. Processing differs by tool: many local utilities run in your browser, while some workflows use external or network services."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "Do you offer API access?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Yes, we support enterprise packages and high-performance server-side APIs for custom batch file operations."
-				}
-			}
-		]
-	};
-
 	const productSchema = {
 		"@context": "https://schema.org",
 		"@type": "Product",
@@ -58,12 +37,6 @@ export default function PricingPage() {
 
 	return (
 		<div className="min-h-screen bg-background text-foreground flex flex-col antialiased">
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{
-					__html: JSON.stringify(faqSchema),
-				}}
-			/>
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/AppLink";
 import { ArrowRight, ExternalLink, Copy, Check, Search, Sparkles, BookOpen } from "lucide-react";
 import { GridPattern } from "@/components/shared/GridPattern";
 import { GITHUB_REPO_URL } from "@/constants/config";

@@ -116,7 +116,7 @@ export default async function ToolIdPage() {
 							Browser-Based Execution
 						</h2>
 						<p className="text-sm text-muted-foreground leading-relaxed">
-							When you embed any SopKit tool using the <code className="text-xs bg-muted px-1.5 py-0.5 rounded font-mono">/embed-tool/?id=...</code> endpoint, all file processing, image transformations, and PDF calculations happen directly in the user&apos;s local browser session. Zero file uploads or payload transfers reach external servers.
+							When you embed any SopKit tool using the <code className="text-xs bg-muted px-1.5 py-0.5 rounded font-mono">/embed-tool/?id=...</code> endpoint, the tool runs in the visitor&apos;s own browser. Files are not uploaded to SopKit. A few tools, such as the currency converter and the DNS checker, ask an outside service for data; their pages name it.
 						</p>
 					</div>
 

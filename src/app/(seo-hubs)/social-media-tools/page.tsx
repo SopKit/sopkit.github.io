@@ -1,31 +1,57 @@
 import { constructPageMetadata } from "@/seo/metadata";
 import type { Metadata } from "next";
 import HubPage from "@/components/seo/HubPage";
-import { getAllTools, getAllToolsByCategory } from "@/lib/tools";
+import { pickTools } from "../pick-tools";
 
 export const metadata: Metadata = constructPageMetadata({
-	title: "Social Media Tools — Bio, Caption & Hashtag Tools | SopKit",
-	description: "Free online social media tools for content creators. Generate aesthetic Instagram bios, creative captions, hashtags, and text styles to grow your accounts.",
+	title: "Social Media Tools: Captions, Hashtags, Sizes | SopKit",
+	description: "Fill in caption, bio and hashtag patterns, count characters for each platform, keep line breaks, and make posts and banners in the right pixel size.",
 	pathname: "/social-media-tools",
 });
+
+const groups = [
+	{
+		heading: "Words",
+		blurb: "Starting points to edit. A caption anybody could have posted is not worth posting.",
+		tools: pickTools(["instagram-caption-generator", "bio-generator", "linkedin-headline-generator", "hashtag-generator", "social-character-counter", "line-break-formatter", "thread-splitter", "cursive-text-generator"]),
+	},
+	{
+		heading: "Pictures",
+		blurb: "Each page opens at the size its name says.",
+		tools: pickTools(["instagram-post-image", "instagram-story-image", "x-post-image", "x-header-image", "linkedin-post-image", "linkedin-banner-image", "social-image-resizer", "profile-picture-maker"]),
+	},
+	{
+		heading: "YouTube",
+		blurb: "Titles, thumbnails and the channel banner.",
+		tools: pickTools(["youtube-thumbnail-image", "youtube-banner-image", "youtube-title-length-checker", "youtube-title-generator", "youtube-timestamp-link-generator"]),
+	},
+	{
+		heading: "How a shared link looks",
+		blurb: "Tags for your own website.",
+		tools: pickTools(["open-graph-generator", "twitter-card-generator", "social-meta-validator"]),
+	},
+];
 
 export default function SocialMediaToolsHub() {
 	return (
 		<HubPage
 			title="Social Media Tools"
-			description="Boost your social media presence with free generators for bios, captions, hashtags, and text styles. Perfect for creators, influencers, and brand managers."
+			description="Caption and bio patterns, hashtags, character limits and picture sizes for Instagram, X, LinkedIn and YouTube. The text comes from fixed patterns, not from an AI model."
 			route="/social-media-tools"
-		tools={Array.from(new Map([...getAllToolsByCategory("social"), ...getAllTools().filter(t => ["instagram-bio-generator","instagram-caption-generator","hashtag-generator","youtube-thumbnail-generator","twitter-card-generator","open-graph-generator","qr-code-generator","bio-generator"].includes(t.id))].map(t => [t.id, t])).values())}
-			guideTitle="Social Media Copywriting Strategy"
+			tools={groups.flatMap((group) => group.tools)}
+			groups={groups}
+			badge="Social media tools"
+			guideTitle="Small things that make a post easier to read"
 			guidePoints={[
-				"Use bio generators to create aesthetic, formatted descriptions that match your profile brand.",
-				"Generate highly readable captions with logical line breaks and emojis for better engagement.",
-				"Include relevant, low-competition hashtags to increase search visibility on Instagram and TikTok.",
+				"Put the point in the first line. Most apps cut a caption after one or two lines and hide the rest behind \"more\".",
+				"A few hashtags that describe the post are enough. Long blocks of popular tags say nothing about it.",
+				"Letters in fancy fonts are special characters. Screen readers spell them out or skip them, so keep names, dates and links in normal text.",
+				"Keep faces and text away from the edges of a story or a banner, where the app places its own buttons.",
 			]}
 			faqs={[
-				{ question: "How do I copy bios or captions?", answer: "Click the Copy button to instantly copy the generated bio, caption, or hashtags to your device clipboard." },
-				{ question: "Do these generators use AI?", answer: "We provide template-based, heuristic, and AI-assisted generation tools to provide the best creative prompts without lag." },
-				{ question: "Are there any limits on generating hashtags?", answer: "No, you can generate as many hashtags, captions, and bios as you want completely free." },
+				{ question: "Do these generators use AI?", answer: "No. The caption, bio, hashtag and title pages fill your words into fixed patterns. That makes them quick and predictable, and the result needs your own editing." },
+				{ question: "Can these tools post for me?", answer: "No. You copy the text or download the picture and post it yourself. No page here asks for your social media password." },
+				{ question: "Why do my line breaks disappear?", answer: "Some apps remove empty lines when you paste. The Line Break Formatter puts an invisible character in them so that they stay." },
 			]}
 		/>
 	);

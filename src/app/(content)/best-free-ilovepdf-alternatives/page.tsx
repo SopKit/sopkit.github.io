@@ -1,240 +1,70 @@
-import { SITE_URL } from "@/constants/config";
-import Link from "next/link";
-import ToolLayout from "@/components/tools/shared/ToolLayout";
+import type { Metadata } from "next";
+import { constructPageMetadata } from "@/seo/metadata";
+import GuidePage from "../guide-page";
 
-export const metadata = {
-	title: "Best Free iLovePDF Alternatives (2026) | SopKit",
-	description:
-		"Honest iLovePDF alternatives for 2026: merge, split, compress, and convert PDFs without uploads — see where free client-side tools win and where they don't.",
-	keywords:
-		"best free ilovepdf alternatives, ilovepdf alternative free, smallpdf alternative, free pdf tools no upload, client-side pdf tools, sopkit pdf",
-	alternates: {
-		canonical: `${SITE_URL}/best-free-ilovepdf-alternatives`,
-	},
-	openGraph: {
-		title: "Best Free iLovePDF Alternatives (2026) | SopKit",
-		description:
-			"Honest iLovePDF alternatives for 2026: merge, split, compress, and convert PDFs without uploads — see where free client-side tools win and where they don't.",
-		url: `${SITE_URL}/best-free-ilovepdf-alternatives`,
-		siteName: "SopKit",
-		images: [{ url: "/og-image.jpg" }],
-		type: "website",
-	},
-	twitter: {
-		card: "summary_large_image",
-		title: "Best Free iLovePDF Alternatives (2026) | SopKit",
-		description:
-			"Honest iLovePDF alternatives for 2026: merge, split, compress, and convert PDFs without uploads — see where free client-side tools win and where they don't.",
-		images: ["/og-image.jpg"],
-	},
-	robots: { index: true, follow: true },
-};
+export const metadata: Metadata = constructPageMetadata({
+	title: "Best Free iLovePDF Alternatives (2026)",
+	description: "iLovePDF uploads your file and caps the free plan per tool. See which PDF jobs work without an upload, and where iLovePDF is still the better choice.",
+	pathname: "/best-free-ilovepdf-alternatives",
+});
 
-export default async function ToolPage() {
-	const tool = {
-		id: "best-free-ilovepdf-alternatives",
-		name: "Best Free iLovePDF Alternatives (2026)",
-		description:
-			"Compare iLovePDF and Smallpdf with SopKit's client-side PDF tools: merging, splitting, compression, and conversion that happen in your browser instead of on a server.",
-		route: "/best-free-ilovepdf-alternatives",
-		extraSlugs: [],
-		popular: false,
-		category: "content",
-	};
-
+export default function Page() {
 	return (
-		<>
-			<ToolLayout breadcrumbs={[]} tool={{ ...tool, category: "content" }}>
-				<div className="mx-auto max-w-3xl px-4 py-8">
-					<p className="leading-relaxed text-muted-foreground">
-						iLovePDF is a good product. So is Smallpdf. This isn't a hit
-						piece — it's a comparison for people whose requirements differ
-						from what those services are built around. If you've ever
-						paused before uploading a contract, an ID scan, or a client's
-						unpublished financials to someone else's server, read on. That
-						discomfort is the actual feature gap this page covers.
-					</p>
-
-					<h2 className="mt-8 text-2xl font-semibold">
-						The core difference: where your files go
-					</h2>
-					<p className="mt-4 leading-relaxed text-muted-foreground">
-						iLovePDF and Smallpdf work by uploading your document to their
-						infrastructure, processing it there, and sending back a result.
-						It's a proven model with real advantages — heavy server-side
-						compression, OCR across languages, integrations with Drive and
-						Dropbox. The trade-off is architectural: your file physically
-						leaves your device, however good the privacy policy is.
-					</p>
-					<p className="mt-4 leading-relaxed text-muted-foreground">
-						SopKit takes the opposite approach. Every PDF tool runs
-						client-side in your browser using WebAssembly and JavaScript —
-						your file is read from disk into memory, transformed locally,
-						and handed straight back as a download. Nothing is transmitted.
-						For sensitive documents (tax papers, medical records, legal
-						contracts), that difference isn't a marketing line; it changes
-						what you're willing to do in a browser at all.
-					</p>
-
-					<h2 className="mt-8 text-2xl font-semibold">Merging and splitting</h2>
-					<p className="mt-4 leading-relaxed text-muted-foreground">
-						This is the task most people open a PDF site for, and it's fully
-						covered locally. The{" "}
-						<Link href="/pdf-merger/" className="text-primary underline">PDF merger</Link>{" "}
-						combines documents in any order you arrange them, while{" "}
-						<Link href="/pdf-merger/" className="text-primary underline">merge PDF online</Link>{" "}
-						handles quick two-file jobs when you're in a hurry. On the
-						reverse side, the{" "}
-						<Link href="/pdf-splitter/" className="text-primary underline">PDF splitter</Link>{" "}
-						breaks a document into ranges or single pages, and{" "}
-						<Link href="/remove-pages-from-pdf/" className="text-primary underline">remove pages from PDF</Link>{" "}
-						 excises just the pages you don't want without generating extra
-						files. Both platforms handle these well; the difference is that
-						SopKit does it with zero upload wait, which matters on slow
-						connections and large files.
-					</p>
-
-					<h2 className="mt-8 text-2xl font-semibold">
-						Compression: honest expectations
-					</h2>
-					<p className="mt-4 leading-relaxed text-muted-foreground">
-						Server-side compressors sometimes squeeze harder because they can
-						throw serious CPU at rasterized pages. Client-side compression
-						is nonetheless strong on typical documents. The{" "}
-						<Link href="/pdf-compressor/" className="text-primary underline">PDF compressor</Link>{" "}
-						reduces size with sensible defaults, and if a portal enforces a
-						specific ceiling, the{" "}
-						<Link href="/pdf-compressor/" className="text-primary underline">compress to exact KB tool</Link>{" "}
-						targets a precise budget — useful for government forms that
-						reject anything over their stated limit. For exam applications
-						in particular, the{" "}
-						<Link href="/pdf-compressor-under-200kb/" className="text-primary underline">under 200 KB compressor</Link>{" "}
-						matches common upload rules exactly.
-					</p>
-
-					<h2 className="mt-8 text-2xl font-semibold">Conversions</h2>
-					<p className="mt-4 leading-relaxed text-muted-foreground">
-						Both ecosystems convert between PDF and other formats. Locally,
-						you get <Link href="/pdf-to-word/" className="text-primary underline">PDF to Word</Link> for
-						editable text,{" "}
-						<Link href="/pdf-to-jpg-converter/" className="text-primary underline">PDF to JPG</Link> and{" "}
-						<Link href="/pdf-to-jpg-converter/" className="text-primary underline">PDF to image</Link>{" "}
-						for visual exports, plus inbound conversion via{" "}
-						<Link href="/image-to-pdf/" className="text-primary underline">image to PDF</Link>,{" "}
-						<Link href="/word-to-pdf/" className="text-primary underline">Word to PDF</Link>, and{" "}
-						<Link href="/html-to-pdf/" className="text-primary underline">HTML to PDF</Link>. One
-						honest caveat: scanned image-PDFs converted to Word won't gain
-						real text recognition without OCR — that limitation is physics
-						of the input, not of any particular converter.
-					</p>
-
-					<h2 className="mt-8 text-2xl font-semibold">
-						Editing extras beyond the basics
-					</h2>
-					<p className="mt-4 leading-relaxed text-muted-foreground">
-						The long tail of PDF chores is where dedicated single-purpose
-						tools beat navigating a menu system: page numbers with the{" "}
-						<Link href="/pdf-page-numbers/" className="text-primary underline">page number adder</Link>,
-						fixing sideways scans via{" "}
-						<Link href="/pdf-rotation/" className="text-primary underline">PDF rotation</Link>,
-						locking documents with{" "}
-						<Link href="/pdf-protect/" className="text-primary underline">password protection</Link>,
-						regaining access through{" "}
-						<Link href="/pdf-unlocker/" className="text-primary underline">PDF unlocking</Link>{" "}
-						(for documents you own), cleaning metadata with the{" "}
-						<Link href="/pdf-metadata-editor/" className="text-primary underline">metadata editor</Link>, and
-						print-friendly output from the{" "}
-						<Link href="/pdf-grayscale/" className="text-primary underline">grayscale converter</Link>.
-					</p>
-
-					<h2 className="mt-8 text-2xl font-semibold">
-						Where iLovePDF and Smallpdf genuinely win
-					</h2>
-					<p className="mt-4 leading-relaxed text-muted-foreground">
-						Credit where due. Their OCR pipelines are more mature than
-						anything client-side JavaScript currently offers. Cloud storage
-						integrations save steps if your files already live there.
-						E-signature workflows are first-class features, not add-ons.
-						Desktop apps exist for offline batch processing. And their free
-						tiers are usable, even with daily limits. If those specific
-						capabilities are your requirement, they remain solid choices.
-					</p>
-
-					<h2 className="mt-8 text-2xl font-semibold">
-						Who should pick which
-					</h2>
-					<ul className="mt-4 list-disc space-y-2 pl-6 text-muted-foreground">
-						<li>
-							<strong>Sensitive documents, privacy-first workflows:</strong>{" "}
-							client-side processing wins outright — the file never leaves
-							the device.
-						</li>
-						<li>
-							<strong>Large batches, OCR, e-signatures, cloud drives:</strong>{" "}
-							the established platforms justify themselves.
-						</li>
-						<li>
-							<strong>Slow or metered connections:</strong> local processing
-							skips upload time entirely, so results arrive faster despite
-							less raw compute.
-						</li>
-						<li>
-							<strong>Budget-conscious users hitting free-tier caps:</strong>{" "}
-							no daily limits here — unlimited merges don't cost a
-							subscription.
-						</li>
-					</ul>
-
-					<h2 className="mt-8 text-2xl font-semibold">
-						Frequently asked questions
-					</h2>
-
-					<h3 className="mt-6 text-lg font-semibold">
-						Is SopKit really as capable as iLovePDF for everyday tasks?
-					</h3>
-					<p className="mt-2 leading-relaxed text-muted-foreground">
-						For merge, split, compress, rotate, protect, and standard
-						conversions — yes, with comparable quality and no upload step.
-						The gaps are advanced server-side features like OCR and native
-						e-signatures, which we say plainly rather than paper over.
-					</p>
-
-					<h3 className="mt-6 text-lg font-semibold">
-						How can PDF processing work without a server?
-					</h3>
-					<p className="mt-2 leading-relaxed text-muted-foreground">
-						Modern browsers ship fast engines (WebAssembly among them) that
-						run full PDF parsing and writing locally. Your tab downloads the
-						processing code once, then works entirely against the file you
-						selected — you can watch the network panel stay silent during
-						processing.
-					</p>
-
-					<h3 className="mt-6 text-lg font-semibold">
-						Are there file size or usage limits?
-					</h3>
-					<p className="mt-2 leading-relaxed text-muted-foreground">
-						No artificial caps. The practical ceiling is your device's
-						memory, since everything happens locally. There are also no
-						daily quotas to track, unlike free tiers that reset monthly.
-					</p>
-
-					<h3 className="mt-6 text-lg font-semibold">
-						Do I need to install anything?
-					</h3>
-					<p className="mt-2 leading-relaxed text-muted-foreground">
-						Nothing. No app, no extension, no account. It works in any modern
-						browser on Windows, macOS, Linux, Android, and iOS.
-					</p>
-
-					<p className="mt-8 leading-relaxed text-muted-foreground">
-						Try one task and compare the experience yourself — start from the{" "}
-						<Link href="/pdf-tools/" className="text-primary underline">PDF tools hub</Link>{" "}
-						or browse every category via{" "}
-						<Link href="/search/" className="text-primary underline">SopKit search</Link>.
-					</p>
-				</div>
-			</ToolLayout>
-		</>
+		<GuidePage
+			slug="best-free-ilovepdf-alternatives"
+			name="Best Free iLovePDF Alternatives (2026)"
+			lead="Two reasons to look for one: the file should not leave your computer, or you have hit a limit of the free plan."
+			opening={[
+				"iLovePDF is a good service, and this page is not an attack on it. It works on its own servers. Its security page says that a file travels there encrypted and is deleted within two hours, and signed documents are kept for five years. For a flyer that is fine. For a bank statement or a client's contract you may prefer a tool that never receives the file.",
+			]}
+			sections={[
+				{
+					heading: "What the free plan allows",
+					paragraphs: [
+						"The limits differ from tool to tool. When we read the pricing page on 30 December 2026, the free plan allowed 25 files and 100 MB for a merge, 15 MB for Word to PDF, and one file per task for splitting and OCR. It shows ads and does not include the desktop app.",
+						"The pages below have no such caps. Your own device does the work, so its memory is the limit: a scan of several hundred megabytes can be too much for a phone.",
+					],
+				},
+				{
+					heading: "Same job, no upload",
+					items: [
+						"Merge: [PDF Merger](/pdf-merger). For the front and back pages of a duplex scan there is [Merge Front and Back Scans](/pdf-interleave).",
+						"Split or take pages out: [PDF Splitter](/pdf-splitter) and [Organize PDF Pages](/pdf-organizer).",
+						"Compress: the [PDF Compressor](/pdf-compressor) makes the pictures inside a file smaller, and [Compress PDF to 200 KB](/pdf-compressor-under-200kb) works towards a limit you set. A PDF that holds mostly text is small already, and no compressor changes that much.",
+						"JPG to PDF: [Image to PDF](/image-to-pdf). For application forms, [JPG to PDF for Exam Forms](/jpg-to-pdf-exam-forms) aims at the usual 50 to 300 KB.",
+						"PDF to JPG: [PDF to JPG](/pdf-to-jpg-converter), with all pages in one ZIP.",
+						"Protect and unlock: [password protect](/pdf-protect) and [remove a known password](/pdf-unlocker).",
+						"Watermark, page numbers, rotate: [watermark](/pdf-watermark), [page numbers](/pdf-page-numbers), [rotate](/pdf-rotation).",
+					],
+				},
+				{
+					heading: "Where iLovePDF is better",
+					items: [
+						"PDF to Word with the layout. Our [PDF to Word](/pdf-to-word) carries over text, simple tables and pictures but not the page design, and [Word to PDF](/word-to-pdf) leaves out headers, footers and colors.",
+						"OCR in many languages. Our [OCR page](/pdf-ocr-searchable) reads English.",
+						"Signature requests that are sent to other people and tracked.",
+						"Files that already sit in Google Drive or Dropbox.",
+						"A slow phone and a large file, because a server does the work.",
+					],
+				},
+				{
+					heading: "Other options without an upload",
+					paragraphs: [
+						"PDFsam Basic is a free, open-source program for Windows, macOS and Linux that merges, splits and rotates offline. On a Mac, Preview joins PDFs when you drag thumbnails from one window into another. Both suit you if you do the same job every day.",
+					],
+				},
+				{
+					heading: "How to check whether a site uploads your file",
+					paragraphs: [
+						"Process a harmless test file once, so that the page has loaded everything it needs. Then switch on airplane mode and process a second one without reloading. If a result comes out, the work was done on your device. That is a better test than any sentence about privacy, including ours.",
+					],
+				},
+			]}
+			faqs={[
+				{ question: "Is iLovePDF safe?", answer: "We know of no reason to doubt it for ordinary files. It describes its encryption and its deletion times openly. The question is only whether your document may be on somebody else's server at all, and sometimes a contract or an employer says no." },
+				{ question: "Is Smallpdf different?", answer: "It is the same kind of service: you upload the file and download the result. If the upload is what bothers you, changing from one to the other does not help." },
+				{ question: "Do I have to install something for the browser tools?", answer: "No. They are web pages. They work in current versions of Chrome, Edge, Firefox and Safari." },
+			]}
+		/>
 	);
 }

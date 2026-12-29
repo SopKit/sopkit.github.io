@@ -122,10 +122,11 @@ export function graphemes(text: string, useSegmenter = true): string[] {
 /**
  * Keystrokes = characters left in the box: letters, matras, halant, marks and
  * spaces. A run of spaces counts once, erased characters do not count and
- * invisible joiners are ignored.
+ * invisible joiners are ignored, as is the dotted circle under a matra that is
+ * still waiting for its letter.
  */
 export function countKeystrokes(typed: string): number {
-	const s = typed.replace(INVISIBLE, "").replace(/\s+/g, " ").replace(/^ /, "");
+	const s = typed.replace(INVISIBLE, "").replace(/\u25CC/g, "").replace(/\s+/g, " ").replace(/^ /, "");
 	return Array.from(s).length;
 }
 

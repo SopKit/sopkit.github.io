@@ -1,399 +1,363 @@
 "use client";
 
-import {
-	ArrowLeftIcon,
-	MicIcon,
-	MicOffIcon,
-	MusicIcon,
-	SettingsIcon,
-	Volume2Icon,
-} from "lucide-react";
-import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Mic, MicOff, Volume2 } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { DS, ToolField, ToolGrid, ToolGridMain, ToolGridSide, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
-import {
-	Card,
-	CardContent,
-	CardDescription,
-	CardHeader,
-	CardTitle,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import SocialShareButtons from "@/components/shared/SocialShareButtons";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { type NoteMatch, TUNINGS, detectPitch, matchNote, median, noteHz, noteName, pitchRange, tuningAdvice } from "@/lib/audio/tuner";
+import { type MicProblem, detectPlatform, explainMicError, preflightProblem } from "@/lib/device/mic-errors";
+import { cn } from "@/lib/utils";
 
-const TUNINGS = {
-	standard: {
-		name: "Standard (EADGBE)",
-		notes: [
-			{ note: "E2", freq: 82.41 },
-			{ note: "A2", freq: 110.00 },
-			{ note: "D3", freq: 146.83 },
-			{ note: "G3", freq: 196.00 },
-			{ note: "B3", freq: 246.94 },
-			{ note: "E4", freq: 329.63 },
-		],
-	},
-	dropD: {
-		name: "Drop D (DADGBE)",
-		notes: [
-			{ note: "D2", freq: 73.42 },
-			{ note: "A2", freq: 110.00 },
-			{ note: "D3", freq: 146.83 },
-			{ note: "G3", freq: 196.00 },
-			{ note: "B3", freq: 246.94 },
-			{ note: "E4", freq: 329.63 },
-		],
-	},
-	halfStepDown: {
-		name: "Half Step Down (Eb Ab Db Gb Bb Eb)",
-		notes: [
-			{ note: "Eb2", freq: 77.78 },
-			{ note: "Ab2", freq: 103.83 },
-			{ note: "Db3", freq: 138.59 },
-			{ note: "Gb3", freq: 185.00 },
-			{ note: "Bb3", freq: 233.08 },
-			{ note: "Eb4", freq: 311.13 },
-		],
-	},
+interface Reading {
+	hz: number;
+	match: NoteMatch;
+	/** False once the string has faded and the last reading is only being kept on screen. */
+	live: boolean;
+}
+
+type Status = "idle" | "asking" | "listening";
+
+const A4_MIN = 415;
+const A4_MAX = 466;
+const READ_EVERY_MS = 50;
+const KEEP_MS = 400;
+
+const parseA4 = (text: string) => {
+	const value = Number(text);
+	return text.trim() !== "" && value >= A4_MIN && value <= A4_MAX ? value : null;
 };
 
+const signed = (cents: number) => `${cents > 0 ? "+" : cents < 0 ? "-" : ""}${Math.abs(cents)}`;
+
 export default function GuitarTunerTool() {
-	const [isListening, setIsListening] = useState(false);
-	const [pitch, setPitch] = useState<number>(0);
-	const [closestNote, setClosestNote] = useState<{ note: string; freq: number } | null>(null);
-	const [cents, setCents] = useState<number>(0);
-	const [tuning, setTuning] = useState<keyof typeof TUNINGS>("standard");
-	const [error, setError] = useState<string>("");
+	const [status, setStatus] = useState<Status>("idle");
+	const [problem, setProblem] = useState<MicProblem | null>(null);
+	const [tuningId, setTuningId] = useState("standard");
+	const [onlyString, setOnlyString] = useState(-1);
+	const [a4Text, setA4Text] = useState("440");
+	const [reading, setReading] = useState<Reading | null>(null);
+	const [toneError, setToneError] = useState("");
 
-	const audioCtxRef = useRef<AudioContext | null>(null);
-	const analyserRef = useRef<AnalyserNode | null>(null);
+	const tuning = TUNINGS.find((item) => item.id === tuningId) ?? TUNINGS[0];
+	const a4 = parseA4(a4Text);
+	const reference = a4 ?? 440;
+	const settings = useRef({ tuning, onlyString, a4: reference });
+	settings.current = { tuning, onlyString, a4: reference };
+
+	const session = useRef(0);
 	const streamRef = useRef<MediaStream | null>(null);
-	const requestRef = useRef<number | null>(null);
+	const contextRef = useRef<AudioContext | null>(null);
+	const frameRef = useRef(0);
+	const toneRef = useRef<AudioContext | null>(null);
 
-	useEffect(() => {
-		return () => {
-			stopListening();
-		};
+	const release = useCallback(() => {
+		session.current++;
+		cancelAnimationFrame(frameRef.current);
+		for (const track of streamRef.current?.getTracks() ?? []) {
+			track.onended = null;
+			track.stop();
+		}
+		streamRef.current = null;
+		void contextRef.current?.close();
+		contextRef.current = null;
 	}, []);
 
-	const startListening = async () => {
+	useEffect(
+		() => () => {
+			release();
+			void toneRef.current?.close();
+			toneRef.current = null;
+		},
+		[release],
+	);
+
+	const stop = () => {
+		release();
+		setStatus("idle");
+		setReading(null);
+	};
+
+	const fail = (name: string, message = "") => {
+		release();
+		setStatus("idle");
+		setReading(null);
+		const context = {
+			secure: window.isSecureContext,
+			supported: typeof navigator.mediaDevices?.getUserMedia === "function",
+			framed: window.self !== window.top,
+			platform: detectPlatform(navigator.userAgent),
+			message,
+		};
+		setProblem(preflightProblem(context) ?? explainMicError(name, context));
+	};
+
+	const start = async () => {
+		setProblem(null);
+		if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) return fail("");
+		release();
+		const mine = session.current;
+		setStatus("asking");
 		try {
-			setError("");
-			const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-			const AudioContext = window.AudioContext || (window as any).webkitAudioContext;
-			const audioCtx = new AudioContext();
-			const analyser = audioCtx.createAnalyser();
-			
-			// Increased FFT size for better low-frequency resolution (important for guitar E2 string)
-			analyser.fftSize = 4096; 
-			
-			const source = audioCtx.createMediaStreamSource(stream);
-			source.connect(analyser);
-
-			audioCtxRef.current = audioCtx;
-			analyserRef.current = analyser;
+			// Call filters treat a held note as background noise and fade it out, so they are switched off.
+			const stream = await navigator.mediaDevices.getUserMedia({
+				audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+			});
+			if (mine !== session.current) {
+				for (const track of stream.getTracks()) track.stop();
+				return;
+			}
 			streamRef.current = stream;
-			
-			setIsListening(true);
-			updatePitch();
-		} catch (err) {
-			console.error("Error accessing microphone:", err);
-			setError("Could not access the microphone. Please grant permission.");
-			setIsListening(false);
+			for (const track of stream.getTracks()) track.onended = () => fail("NotReadableError");
+			const context = new AudioContext();
+			contextRef.current = context;
+			await context.resume();
+			const analyser = context.createAnalyser();
+			context.createMediaStreamSource(stream).connect(analyser);
+			setStatus("listening");
+			listen(context, analyser);
+		} catch (error) {
+			if (mine !== session.current) return;
+			fail((error as DOMException)?.name ?? "", (error as DOMException)?.message);
 		}
 	};
 
-	const stopListening = () => {
-		if (requestRef.current) {
-			cancelAnimationFrame(requestRef.current);
-		}
-		if (streamRef.current) {
-			streamRef.current.getTracks().forEach((track) => track.stop());
-		}
-		if (audioCtxRef.current) {
-			audioCtxRef.current.close();
-		}
-		
-		setIsListening(false);
-		setPitch(0);
-		setClosestNote(null);
-		setCents(0);
-	};
-
-	// Autocorrelation algorithm for pitch detection
-	const autoCorrelate = (buf: Float32Array, sampleRate: number) => {
-		let SIZE = buf.length;
-		let rms = 0;
-
-		for (let i = 0; i < SIZE; i++) {
-			const val = buf[i];
-			rms += val * val;
-		}
-		rms = Math.sqrt(rms / SIZE);
-		
-		// Not enough signal
-		if (rms < 0.01) return -1;
-
-		let r1 = 0, r2 = SIZE - 1, thres = 0.2;
-		for (let i = 0; i < SIZE / 2; i++)
-			if (Math.abs(buf[i]) < thres) { r1 = i; break; }
-		for (let i = 1; i < SIZE / 2; i++)
-			if (Math.abs(buf[SIZE - i]) < thres) { r2 = SIZE - i; break; }
-
-		buf = buf.slice(r1, r2);
-		SIZE = buf.length;
-
-		const c = new Array(SIZE).fill(0);
-		for (let i = 0; i < SIZE; i++)
-			for (let j = 0; j < SIZE - i; j++)
-				c[i] = c[i] + buf[j] * buf[j + i];
-
-		let d = 0; while (c[d] > c[d + 1]) d++;
-		let maxval = -1, maxpos = -1;
-		for (let i = d; i < SIZE; i++) {
-			if (c[i] > maxval) {
-				maxval = c[i];
-				maxpos = i;
+	const listen = (context: AudioContext, analyser: AnalyserNode) => {
+		let recent: number[] = [];
+		let lastRead = 0;
+		let lastHeard = 0;
+		let samples = new Float32Array(0);
+		const loop = (now: number) => {
+			frameRef.current = requestAnimationFrame(loop);
+			if (now - lastRead < READ_EVERY_MS) return;
+			lastRead = now;
+			const current = settings.current;
+			const range = pitchRange(current.tuning, current.a4);
+			// Low bass notes need a longer look: about seven periods of a 41 Hz string.
+			const size = range.minHz < 45 ? 8192 : 4096;
+			if (samples.length !== size) {
+				analyser.fftSize = size;
+				samples = new Float32Array(size);
 			}
-		}
-		let T0 = maxpos;
-
-		const x1 = c[T0 - 1], x2 = c[T0], x3 = c[T0 + 1];
-		const a = (x1 + x3 - 2 * x2) / 2;
-		const b = (x3 - x1) / 2;
-		if (a) T0 = T0 - b / (2 * a);
-
-		return sampleRate / T0;
-	};
-
-	const updatePitch = () => {
-		if (!analyserRef.current || !audioCtxRef.current) return;
-
-		const bufferLength = analyserRef.current.fftSize;
-		const buffer = new Float32Array(bufferLength);
-		analyserRef.current.getFloatTimeDomainData(buffer);
-
-		const acPitch = autoCorrelate(buffer, audioCtxRef.current.sampleRate);
-
-		if (acPitch !== -1 && acPitch > 50 && acPitch < 2000) {
-			setPitch(acPitch);
-			
-			// Find closest note from selected tuning
-			const notes = TUNINGS[tuning].notes;
-			let closest = notes[0];
-			let minDiff = Math.abs(acPitch - notes[0].freq);
-			
-			for (let i = 1; i < notes.length; i++) {
-				const diff = Math.abs(acPitch - notes[i].freq);
-				if (diff < minDiff) {
-					minDiff = diff;
-					closest = notes[i];
+			analyser.getFloatTimeDomainData(samples);
+			const pitch = detectPitch(samples, context.sampleRate, range);
+			if (!pitch) {
+				if (now - lastHeard > KEEP_MS) {
+					recent = [];
+					setReading((shown) => (shown?.live ? { ...shown, live: false } : shown));
 				}
+				return;
 			}
-			
-			setClosestNote(closest);
-			
-			// Calculate cents
-			const centsDev = 1200 * Math.log2(acPitch / closest.freq);
-			setCents(Math.min(max(centsDev, -50), 50));
-		} else {
-			setCents(0);
-			setClosestNote(null);
+			lastHeard = now;
+			// A jump of more than half a semitone is a new note, so the average starts again.
+			if (recent.length && Math.abs(1200 * Math.log2(pitch.hz / median(recent))) > 50) recent = [];
+			recent = [...recent, pitch.hz].slice(-5);
+			const hz = median(recent);
+			setReading({ hz, match: matchNote(hz, current.tuning, current.a4, current.onlyString), live: true });
+		};
+		frameRef.current = requestAnimationFrame(loop);
+	};
+
+	/** A soft plucked note through the speaker, for tuning by ear. */
+	const playTone = async (hz: number) => {
+		setToneError("");
+		try {
+			void toneRef.current?.close();
+			const context = new AudioContext();
+			toneRef.current = context;
+			await context.resume();
+			const out = context.createGain();
+			const at = context.currentTime + 0.02;
+			out.gain.setValueAtTime(0, at);
+			out.gain.linearRampToValueAtTime(0.25, at + 0.01);
+			out.gain.exponentialRampToValueAtTime(0.001, at + 3);
+			out.connect(context.destination);
+			for (const [harmonic, strength] of [[1, 1], [2, 0.5], [3, 0.3], [4, 0.15]]) {
+				const voice = context.createOscillator();
+				const gain = context.createGain();
+				voice.frequency.value = hz * harmonic;
+				gain.gain.value = strength / 2;
+				voice.connect(gain).connect(out);
+				voice.start(at);
+				voice.stop(at + 3);
+			}
+		} catch {
+			setToneError("This browser could not play a tone.");
 		}
-
-		requestRef.current = requestAnimationFrame(updatePitch);
 	};
 
-	const max = (a: number, b: number) => a > b ? a : b;
-
-	// Visual tuning helper
-	const getTuningColor = () => {
-		if (Math.abs(cents) < 5) return "bg-green-500";
-		if (Math.abs(cents) < 15) return "bg-yellow-500";
-		return "bg-red-500";
-	};
-	
-	const getTuningStatus = () => {
-		if (Math.abs(cents) < 5) return "In Tune!";
-		return cents < 0 ? "Too Low - Tune Up" : "Too High - Tune Down";
-	};
+	const listening = status === "listening";
+	const shown = listening ? reading : null;
+	const cents = shown ? Math.round(shown.match.cents) : 0;
+	const advice = shown ? tuningAdvice(shown.match.cents) : null;
+	const needle = 50 + Math.max(-50, Math.min(50, shown?.match.cents ?? 0));
 
 	return (
-		<div className="container mx-auto px-4 py-8">
-			<div className="mb-8">
-				<Link
-					href="/audio-tools/"
-					className="inline-flex items-center text-sm text-muted-foreground hover:text-primary mb-4"
-				>
-					<ArrowLeftIcon className="mr-2 h-4 w-4" />
-					Back to Audio Tools
-				</Link>
-
-				<div className="flex items-center gap-3 mb-4">
-					<div className="p-2 bg-background border">
-						<MusicIcon className="h-6 w-6 text-foreground" />
-					</div>
-					<div>
-						<h2 className="text-3xl font-bold bg-background text-foreground">
-							Guitar Tuner
-						</h2>
-						<p className="text-muted-foreground">
-							Accurate microphone-based online guitar tuner
-						</p>
-					</div>
-				</div>
-
-				<div className="flex flex-wrap gap-2 mb-6">
-					<Badge variant="secondary">🎤 Microphone Required</Badge>
-					<Badge variant="secondary">🎸 Standard & Drop Tunings</Badge>
-					<Badge variant="secondary">⚡ Real-time Detection</Badge>
-				</div>
-			</div>
-
-			{error && (
-				<Alert variant="destructive" className="mb-6 rounded-none">
-					<AlertDescription>{error}</AlertDescription>
-				</Alert>
-			)}
-
-			<div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-				<div className="lg:col-span-2">
-					<Card className="rounded-none h-full relative overflow-hidden">
-						{/* Tuning Visualization */}
-						<div className="absolute top-0 left-0 w-full h-1 bg-muted">
-							{isListening && (
-								<div 
-									className={`h-full transition-all duration-100 ${getTuningColor()}`}
-									style={{ width: '100%' }}
-								/>
+		<ToolShell>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<div className="flex flex-wrap items-center justify-between gap-3">
+							<ToolSectionTitle title="Tuner" />
+							{listening ? (
+								<Button type="button" variant="outline" onClick={stop}>
+									<MicOff aria-hidden="true" className="h-4 w-4" />
+									Stop tuner
+								</Button>
+							) : (
+								<Button type="button" onClick={() => void start()} disabled={status === "asking"}>
+									<Mic aria-hidden="true" className="h-4 w-4" />
+									{status === "asking" ? "Waiting for permission" : problem ? "Try again" : "Start tuner"}
+								</Button>
 							)}
 						</div>
-						
-						<CardContent className="pt-12 pb-12 flex flex-col items-center justify-center min-h-[400px]">
-							{isListening ? (
-								<div className="flex flex-col items-center w-full max-w-lg mx-auto">
-									<div className="text-[8rem] font-bold tracking-tighter leading-none mb-4">
-										{closestNote ? closestNote.note : "-"}
-									</div>
-									<div className="text-2xl font-mono text-muted-foreground mb-12">
-										{pitch > 0 ? `${pitch.toFixed(1)} Hz` : "Waiting for sound..."}
-									</div>
-									
-									{/* Tuning Meter */}
-									<div className="w-full relative h-16 flex flex-col justify-end">
-										<div className="w-full h-2 bg-muted relative mb-2">
-											<div className="absolute top-0 bottom-0 left-1/2 w-0.5 bg-foreground -translate-x-1/2 scale-y-150 z-10" />
-											<div 
-												className={`absolute top-0 bottom-0 w-2.5 -translate-x-1/2 transition-all duration-75 ${getTuningColor()}`}
-												style={{ left: `${50 + cents}%` }}
-											/>
-										</div>
-										<div className="flex justify-between w-full text-xs text-muted-foreground font-mono px-2">
-											<span>-50</span>
-											<span>0</span>
-											<span>+50</span>
-										</div>
-									</div>
-									
-									{closestNote && (
-										<div className={`mt-8 text-xl font-bold ${Math.abs(cents) < 5 ? 'text-green-500' : 'text-foreground'}`}>
-											{getTuningStatus()}
-										</div>
-									)}
-								</div>
-							) : (
-								<div className="text-center text-muted-foreground">
-									<MicIcon className="w-24 h-24 mx-auto mb-6 opacity-20" />
-									<h3 className="text-2xl font-bold mb-2">Tuner is Offline</h3>
-									<p>Click "Start Tuner" to allow microphone access.</p>
-								</div>
-							)}
-						</CardContent>
-					</Card>
-				</div>
 
-				<div className="lg:col-span-1 space-y-6">
-					<Card className="rounded-none">
-						<CardHeader>
-							<CardTitle className="flex items-center gap-2">
-								<SettingsIcon className="w-5 h-5" />
-								Controls
-							</CardTitle>
-							<CardDescription>Select tuning and start tuning</CardDescription>
-						</CardHeader>
-						<CardContent className="space-y-6">
-							<div>
-								<label className="text-sm font-medium mb-2 block">
-									Tuning Mode
-								</label>
-								<div className="grid gap-2">
-									{(Object.keys(TUNINGS) as Array<keyof typeof TUNINGS>).map((t) => (
-										<Button
-											key={t}
-											variant={tuning === t ? "default" : "outline"}
-											className="w-full justify-start rounded-none"
-											onClick={() => setTuning(t)}
-										>
-											{TUNINGS[t].name}
-										</Button>
+						{problem && (
+							<div role="alert" className="space-y-2 rounded-(--radius-container) border border-(--color-border-error) p-4 text-sm">
+								<p className="font-semibold text-(--color-text-error)">{problem.title}</p>
+								<p className="text-(--color-text-primary)">{problem.cause}</p>
+								<ul className="list-disc space-y-1 pl-5 text-(--color-text-primary)">
+									{problem.steps.map((step) => (
+										<li key={step}>{step.replace("Start mic test", "Start tuner")}</li>
 									))}
-								</div>
+								</ul>
 							</div>
-							
-							<div className="pt-4 border-t">
-								{isListening ? (
-									<Button 
-										variant="destructive" 
-										className="w-full rounded-none h-12 text-lg font-bold"
-										onClick={stopListening}
-									>
-										<MicOffIcon className="mr-2 w-5 h-5" />
-										Stop Tuner
-									</Button>
-								) : (
-									<Button 
-										variant="default" 
-										className="w-full rounded-none h-12 text-lg font-bold"
-										onClick={startListening}
-									>
-										<MicIcon className="mr-2 w-5 h-5" />
-										Start Tuner
-									</Button>
+						)}
+
+						<div className={cn("text-center", shown && !shown.live && "opacity-60")}>
+							<p data-testid="note" className="text-7xl font-bold leading-tight text-(--color-text-primary) sm:text-8xl">
+								{shown ? noteName(shown.match.midi, tuning.flats) : "–"}
+							</p>
+							<p data-testid="reading" className="font-mono text-xs sm:text-sm text-(--color-text-secondary)">
+								{shown
+									? `${shown.hz.toFixed(1)} Hz, target ${shown.match.target.toFixed(1)} Hz, ${signed(cents)} cents`
+									: listening
+										? "Pluck one string"
+										: "Press Start tuner, then pluck one string"}
+							</p>
+						</div>
+
+						<div aria-hidden="true">
+							<div className="relative h-10 rounded-(--radius-element) border border-(--color-border) bg-(--color-background-muted)">
+								<div className="absolute inset-y-0 left-[45%] w-[10%] bg-(--color-background-green)" />
+								<div className="absolute inset-y-0 left-1/2 w-px bg-(--color-text-primary)" />
+								{shown && (
+									<div
+										className={cn(
+											"absolute inset-y-1 w-1.5 -translate-x-1/2 rounded-(--radius-full) motion-safe:transition-[left] motion-safe:duration-75",
+											advice?.state === "in-tune" ? "bg-(--color-text-success)" : "bg-(--color-text-error)",
+										)}
+										style={{ left: `${Math.max(1, Math.min(99, needle))}%` }}
+									/>
 								)}
 							</div>
-						</CardContent>
-					</Card>
-
-					<Card className="rounded-none">
-						<CardHeader>
-							<CardTitle className="flex items-center gap-2 text-sm">
-								<Volume2Icon className="w-4 h-4" />
-								Target Frequencies
-							</CardTitle>
-						</CardHeader>
-						<CardContent>
-							<div className="space-y-2">
-								{TUNINGS[tuning].notes.map((n, i) => (
-									<div key={i} className="flex justify-between items-center text-sm py-1 border-b last:border-0 border-border/50">
-										<span className="font-bold">{n.note}</span>
-										<span className="font-mono text-muted-foreground">{n.freq.toFixed(2)} Hz</span>
-									</div>
-								))}
+							<div className="mt-1 flex justify-between font-mono text-xs text-(--color-text-secondary)">
+								<span>-50 low</span>
+								<span>0</span>
+								<span>high +50</span>
 							</div>
-						</CardContent>
-					</Card>
-				</div>
-			</div>
+						</div>
 
-			<div className="mt-12">
-				<SocialShareButtons
-					toolName="Guitar Tuner"
-					toolDescription="Free online guitar tuner. Works directly in your browser using your microphone for accurate standard and drop tunings! 🎸"
-					toolUrl="/guitar-tuner"
-					category="audio"
-				/>
-			</div>
-		</div>
+						<p
+							data-testid="advice"
+							aria-live="polite"
+							className={cn(
+								"min-h-7 text-center text-lg font-semibold",
+								advice?.state === "in-tune" ? "text-(--color-text-success)" : "text-(--color-text-primary)",
+							)}
+						>
+							{shown && advice ? (shown.match.string >= 0 ? `${noteName(shown.match.midi, tuning.flats)}: ${advice.text}` : advice.text) : ""}
+						</p>
+					</ToolPanel>
+				</ToolGridMain>
+
+				<ToolGridSide>
+					<ToolPanel>
+						<ToolSectionTitle title="Strings" />
+						<ToolField label="Tuning" htmlFor="tuning">
+							<Select
+								value={tuningId}
+								onValueChange={(id) => {
+									setTuningId(id);
+									setOnlyString(-1);
+									setReading(null);
+								}}
+							>
+								<SelectTrigger id="tuning" className="w-full">
+									<SelectValue />
+								</SelectTrigger>
+								<SelectContent>
+									{TUNINGS.map((item) => (
+										<SelectItem key={item.id} value={item.id}>
+											{item.name}
+										</SelectItem>
+									))}
+								</SelectContent>
+							</Select>
+						</ToolField>
+
+						{tuning.strings.length > 0 && (
+							<>
+								<ToolField label="String to tune" htmlFor="string">
+									<Select value={String(onlyString)} onValueChange={(value) => setOnlyString(Number(value))}>
+										<SelectTrigger id="string" className="w-full">
+											<SelectValue />
+										</SelectTrigger>
+										<SelectContent>
+											<SelectItem value="-1">Automatic: nearest string</SelectItem>
+											{tuning.strings.map((midi, index) => (
+												<SelectItem key={midi} value={String(index)}>
+													{noteName(midi, tuning.flats)}
+												</SelectItem>
+											))}
+										</SelectContent>
+									</Select>
+								</ToolField>
+								<ul className="space-y-1.5">
+									{tuning.strings.map((midi, index) => {
+										const active = shown?.match.string === index;
+										const name = noteName(midi, tuning.flats);
+										return (
+											<li
+												key={midi}
+												className={cn(
+													"flex items-center justify-between gap-2 border px-3 py-1",
+													DS.radius.lg,
+													active ? "border-(--color-accent) font-semibold" : "border-(--color-border)",
+												)}
+											>
+												<span className="text-(--color-text-primary)">{name}</span>
+												<span className="font-mono text-xs text-(--color-text-secondary)">{noteHz(midi, reference).toFixed(2)} Hz</span>
+												<Button type="button" variant="ghost" size="sm" aria-label={`Play ${name}`} onClick={() => void playTone(noteHz(midi, reference))}>
+													<Volume2 aria-hidden="true" className="h-4 w-4" />
+													Play
+												</Button>
+											</li>
+										);
+									})}
+								</ul>
+							</>
+						)}
+						{toneError && (
+							<p role="alert" className="text-sm text-(--color-text-error)">
+								{toneError}
+							</p>
+						)}
+						<ToolField
+							label="Reference A4 (Hz)"
+							htmlFor="a4"
+							type="number"
+							inputMode="decimal"
+							min={A4_MIN}
+							max={A4_MAX}
+							step={1}
+							value={a4Text}
+							onChange={(event) => setA4Text(event.target.value)}
+							error={a4 === null ? `Enter a value from ${A4_MIN} to ${A4_MAX} Hz. 440 is used until then.` : undefined}
+						/>
+					</ToolPanel>
+				</ToolGridSide>
+			</ToolGrid>
+		</ToolShell>
 	);
 }

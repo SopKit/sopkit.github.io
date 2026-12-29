@@ -1,31 +1,57 @@
 import { constructPageMetadata } from "@/seo/metadata";
 import type { Metadata } from "next";
 import HubPage from "@/components/seo/HubPage";
-import { getAllTools, getAllToolsByCategory } from "@/lib/tools";
+import { pickTools } from "../pick-tools";
 
 export const metadata: Metadata = constructPageMetadata({
-	title: "Business Tools — Utilities for Startups & Shops | SopKit",
-	description: "Free online business tools including invoice generators, rent receipt creators, leave applications, and GST calculators. Boost your business efficiency.",
+	title: "Business Tools: Invoices, Quotes and Pricing | SopKit",
+	description: "Make an invoice, quotation, receipt or purchase order as a PDF, work out margins, markup and ad costs, and write a payment reminder or a proposal.",
 	pathname: "/business-tools",
 });
+
+const groups = [
+	{
+		heading: "Bills and orders",
+		blurb: "Pick the paper you need. Each one has its own fields and wording.",
+		tools: pickTools(["invoice-generator-india", "invoice-hours", "quotation-generator", "proforma-invoice", "receipt-generator", "credit-note", "purchase-order", "packing-slip", "expense-report", "rent-receipt-generator"]),
+	},
+	{
+		heading: "Prices and profit",
+		blurb: "From one sale to the point where the month pays for itself.",
+		tools: pickTools(["profit-margin-calculator", "markup-calculator", "break-even-calculator", "gst-calculator", "revenue-calculator", "commission-calculator", "meeting-cost-calculator"]),
+	},
+	{
+		heading: "Advertising",
+		blurb: "Check whether a campaign earned its money.",
+		tools: pickTools(["roas-calculator", "cpc-calculator", "ctr-calculator", "conversion-rate"]),
+	},
+	{
+		heading: "Letters and messages",
+		blurb: "Drafts from your own facts. Read them before you send them.",
+		tools: pickTools(["client-proposal-generator", "payment-reminder-generator", "google-business-profile-description-generator", "resignation-letter-generator", "leave-application-generator"]),
+	},
+];
 
 export default function BusinessToolsHub() {
 	return (
 		<HubPage
 			title="Business Tools"
-			description="Low-friction tools for business owners, freelancers, and startups. Generate invoices, print HRA rent receipts, draft HR letters, and estimate taxes easily."
+			description="Documents and sums for a small business or a freelancer: invoices, quotations and receipts to save as PDF, prices and margins, and the letters that go with them."
 			route="/business-tools"
-		tools={Array.from(new Map([...getAllToolsByCategory("business"), ...getAllTools().filter(t => ["rent-receipt-generator","simple-invoice-generator","resignation-letter-generator","bio-data-maker","leave-application-generator","payment-reminder-generator","client-proposal-generator","product-description-generator"].includes(t.id))].map(t => [t.id, t])).values())}
-			guideTitle="Business Tool Workflows"
+			tools={groups.flatMap((group) => group.tools)}
+			groups={groups}
+			badge="Business tools"
+			guideTitle="Keeping the paperwork straight"
 			guidePoints={[
-				"Use invoice and receipt generators to prepare client bills and claim tax deductions.",
-				"Draft professional HR communications, including leave applications and resignation letters.",
-				"All tools run entirely in the browser, ensuring your business data and client details remain completely private.",
+				"Number invoices in one series without gaps, and never reuse a number, even for a bill that was cancelled.",
+				"A quotation is an offer, a proforma invoice asks for payment before delivery, and only the invoice records the sale. Do not send one in place of another.",
+				"To correct an invoice that is already out, issue a credit note. Changing the original leaves you and the customer with two versions.",
+				"Save each PDF in your own folder. The site keeps no archive of what you made.",
 			]}
 			faqs={[
-				{ question: "Is my client or business data saved?", answer: "No, all receipts, invoices, and documents are generated locally in your browser. We never store or upload your data." },
-				{ question: "Are these tools free for commercial use?", answer: "Yes, you can use all generated invoices, receipts, and templates for your business or freelance projects for free." },
-				{ question: "Can I download receipts as PDF?", answer: "Yes, click print or download to save receipts and invoices as high-quality PDF files." },
+				{ question: "Is my client data stored?", answer: "No. It is not sent to us, and the page does not keep it either: the document is put together in your browser, and a reload empties the form. Download the PDF before you leave." },
+				{ question: "Can I save the documents as a PDF?", answer: "Yes. Some pages have a button for the PDF. Others open the print window, where you choose Save as PDF as the printer." },
+				{ question: "Is an invoice from here valid for GST?", answer: "The Indian invoice page has the fields a GST invoice needs, but the tax rate, HSN or SAC code and place of supply are for you to enter correctly. Businesses that must issue e-invoices also need the government portal, which this site is not connected to." },
 			]}
 		/>
 	);

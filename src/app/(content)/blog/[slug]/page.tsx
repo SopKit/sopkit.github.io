@@ -1,5 +1,5 @@
 import { SITE_URL } from "@/constants/config";
-import Link from "next/link";
+import Link from "@/components/shared/AppLink";
 import { notFound } from "next/navigation";
 import { getBlogArticleBySlug } from "@/constants/blog-data";
 import { getToolByRoute } from "@/lib/tools";

@@ -57,7 +57,7 @@ const CONFIG_MAP: Record<
 	REMOTE: {
 		label: "Secure Cloud API",
 		badgeText: "External Processing",
-		explanation: "Your input is sent to secure API services for processing. No data is stored.",
+		explanation: "Your input is sent over HTTPS to an outside service that does the work.",
 		colorClass: "bg-purple-500/10 text-purple-800 dark:text-purple-400 border-purple-500/20",
 		dotColor: "bg-purple-500",
 		icon: Cloud,
@@ -75,6 +75,9 @@ export function ProcessingBadge({
 	const resolvedType: DataProcessingModel = model || info?.type || "LOCAL";
 	const config = CONFIG_MAP[resolvedType] || CONFIG_MAP.LOCAL;
 	const Icon = config.icon;
+	// The per-tool text names the service and the moment; the map is a fallback.
+	const label = info?.label || config.label;
+	const explanation = info?.description || config.explanation;
 	const [tooltipOpen, setTooltipOpen] = React.useState(false);
 
 	return (
@@ -89,7 +92,7 @@ export function ProcessingBadge({
 				className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-all select-none ${
 					config.colorClass
 				} ${interactive ? "cursor-help hover:opacity-90" : "cursor-default"}`}
-				aria-label={`Processing model: ${config.label}. ${config.explanation}`}
+				aria-label={`How your data is handled: ${label}. ${explanation}`}
 			>
 				<span className={`h-1.5 w-1.5 rounded-full ${config.dotColor}`} />
 				{showIcon && <Icon className="h-3 w-3 shrink-0" />}

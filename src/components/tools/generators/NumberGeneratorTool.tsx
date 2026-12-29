@@ -1,506 +1,186 @@
 "use client";
 
-import { useState, useCallback, useMemo } from "react";
-import {
-	ToolShell,
-	ToolGrid,
-	ToolGridMain,
-	ToolGridSide,
-	ToolPanel,
-	ToolSectionTitle,
-	ToolField,
-} from "@/components/tools/shared/design-system";
+import { useEffect, useMemo, useState } from "react";
+import { Download, Hash, Shuffle } from "lucide-react";
+import { ToolField, ToolGrid, ToolGridMain, ToolGridSide, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { Choice, CopyButton, ErrorText, Facts, SwitchRow } from "@/components/tools/shared/small-tool-kit";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { toast } from "sonner";
-import { Copy, RefreshCw, Download, ShieldCheck, Dices, Sparkles, BarChart3, Shuffle } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { drawNumbers, formatNumbers, MAX_COUNT, MAX_DECIMALS, summarise, type NumberRequest, type OutputFormat, type SortOrder } from "@/lib/random/number-set";
 
-type PresetType = "custom" | "dice" | "lottery" | "pin" | "coin";
-type OutputFormat = "comma" | "newline" | "space" | "json" | "bullets";
-type SortOption = "none" | "asc" | "desc";
+const PRESETS: { label: string; request: NumberRequest; format: OutputFormat }[] = [
+	{ label: "1 to 100", request: { min: "1", max: "100", count: "1", decimals: "0", unique: true, sort: "none" }, format: "comma" },
+	{ label: "1 to 10", request: { min: "1", max: "10", count: "1", decimals: "0", unique: true, sort: "none" }, format: "comma" },
+	{ label: "Lottery, 6 of 49", request: { min: "1", max: "49", count: "6", decimals: "0", unique: true, sort: "asc" }, format: "comma" },
+	{ label: "6-digit PIN", request: { min: "0", max: "9", count: "6", decimals: "0", unique: false, sort: "none" }, format: "space" },
+	{ label: "Two dice", request: { min: "1", max: "6", count: "2", decimals: "0", unique: false, sort: "none" }, format: "comma" },
+	{ label: "0 to 1, 4 decimals", request: { min: "0", max: "1", count: "5", decimals: "4", unique: false, sort: "none" }, format: "newline" },
+];
+const LARGE_LIMIT = 12;
+
+const same = (a: NumberRequest, b: NumberRequest) => (Object.keys(a) as (keyof NumberRequest)[]).every((k) => a[k] === b[k]);
 
 export default function NumberGeneratorTool() {
-	// Mode & Presets
-	const [preset, setPreset] = useState<PresetType>("custom");
-	const [min, setMin] = useState<string>("1");
-	const [max, setMax] = useState<string>("100");
-	const [count, setCount] = useState<string>("10");
-	const [unique, setUnique] = useState<boolean>(true);
-	const [useCrypto, setUseCrypto] = useState<boolean>(true);
-	const [sortOrder, setSortOrder] = useState<SortOption>("none");
-	const [outputFormat, setOutputFormat] = useState<OutputFormat>("comma");
-	const [decimalPlaces, setDecimalPlaces] = useState<string>("0");
+	const [request, setRequest] = useState<NumberRequest>(PRESETS[0].request);
+	const [format, setFormat] = useState<OutputFormat>("comma");
+	const [values, setValues] = useState<string[]>([]);
+	const [possible, setPossible] = useState(0);
+	const [error, setError] = useState<string | null>(null);
+	const [draws, setDraws] = useState(0);
 
-	// Results
-	const [results, setResults] = useState<number[]>([]);
-	const [isGenerating, setIsGenerating] = useState(false);
-
-	// Preset Handlers
-	const applyPreset = (type: PresetType) => {
-		setPreset(type);
-		if (type === "custom") {
-			setMin("1");
-			setMax("100");
-			setCount("10");
-			setUnique(true);
-			setDecimalPlaces("0");
-		} else if (type === "dice") {
-			setMin("1");
-			setMax("6");
-			setCount("2");
-			setUnique(false);
-			setDecimalPlaces("0");
-		} else if (type === "lottery") {
-			setMin("1");
-			setMax("49");
-			setCount("6");
-			setUnique(true);
-			setSortOrder("asc");
-			setDecimalPlaces("0");
-		} else if (type === "pin") {
-			setMin("0");
-			setMax("9");
-			setCount("6");
-			setUnique(false);
-			setOutputFormat("space");
-			setDecimalPlaces("0");
-		} else if (type === "coin") {
-			setMin("0");
-			setMax("1");
-			setCount("10");
-			setUnique(false);
-			setDecimalPlaces("0");
-		}
-	};
-
-	// Secure CSPRNG or standard PRNG
-	const getRandomFloat = useCallback((cryptoMode: boolean): number => {
-		if (cryptoMode && typeof window !== "undefined" && window.crypto?.getRandomValues) {
-			const buffer = new Uint32Array(1);
-			window.crypto.getRandomValues(buffer);
-			return buffer[0] / (0xffffffff + 1);
-		}
-		return Math.random();
-	}, []);
-
-	const generate = useCallback(() => {
-		setIsGenerating(true);
+	const draw = (from: NumberRequest) => {
 		try {
-			const lo = Number(min);
-			const hi = Number(max);
-			const n = Math.max(1, Math.min(10000, Math.floor(Number(count) || 1)));
-			const decimals = Math.max(0, Math.min(6, Math.floor(Number(decimalPlaces) || 0)));
-
-			if (isNaN(lo) || isNaN(hi)) {
-				toast.error("Please enter valid minimum and maximum boundaries.");
-				setIsGenerating(false);
+			const result = drawNumbers(from);
+			if ("error" in result) {
+				setError(result.error);
+				setValues([]);
 				return;
 			}
-
-			if (lo >= hi) {
-				toast.error("Minimum value must be strictly less than maximum value.");
-				setIsGenerating(false);
-				return;
-			}
-
-			const isInteger = decimals === 0;
-
-			if (isInteger && unique && n > hi - lo + 1) {
-				toast.error(`Range [${lo}, ${hi}] contains only ${hi - lo + 1} integers, but ${n} unique numbers were requested.`);
-				setIsGenerating(false);
-				return;
-			}
-
-			const nums: number[] = [];
-			const used = new Set<number>();
-			const maxAttempts = n * 50;
-			let attempts = 0;
-
-			while (nums.length < n && attempts < maxAttempts) {
-				attempts++;
-				const rand = getRandomFloat(useCrypto);
-				let val: number;
-
-				if (isInteger) {
-					val = lo + Math.floor(rand * (hi - lo + 1));
-				} else {
-					val = Number((lo + rand * (hi - lo)).toFixed(decimals));
-				}
-
-				if (unique) {
-					if (!used.has(val)) {
-						used.add(val);
-						nums.push(val);
-					}
-				} else {
-					nums.push(val);
-				}
-			}
-
-			if (sortOrder === "asc") {
-				nums.sort((a, b) => a - b);
-			} else if (sortOrder === "desc") {
-				nums.sort((a, b) => b - a);
-			}
-
-			setResults(nums);
-			toast.success(`Generated ${nums.length} random number${nums.length > 1 ? "s" : ""}!`);
-		} finally {
-			setIsGenerating(false);
+			setError(null);
+			setValues(result.values);
+			setPossible(result.possible);
+			setDraws((n) => n + 1);
+		} catch {
+			setError("This browser does not offer a secure random source. Update it and try again.");
 		}
-	}, [min, max, count, decimalPlaces, unique, useCrypto, sortOrder, getRandomFloat]);
-
-	// Formatted Output String
-	const formattedOutput = useMemo(() => {
-		if (results.length === 0) return "";
-		switch (outputFormat) {
-			case "comma":
-				return results.join(", ");
-			case "newline":
-				return results.join("\n");
-			case "space":
-				return results.join(" ");
-			case "json":
-				return JSON.stringify(results, null, 2);
-			case "bullets":
-				return results.map((n, i) => `${i + 1}. ${n}`).join("\n");
-			default:
-				return results.join(", ");
-		}
-	}, [results, outputFormat]);
-
-	// Statistics
-	const stats = useMemo(() => {
-		if (results.length === 0) return null;
-		const sum = results.reduce((acc, curr) => acc + curr, 0);
-		const avg = sum / results.length;
-		const minVal = Math.min(...results);
-		const maxVal = Math.max(...results);
-
-		const sorted = [...results].sort((a, b) => a - b);
-		const mid = Math.floor(sorted.length / 2);
-		const median = sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-
-		return {
-			count: results.length,
-			sum: Number(sum.toFixed(3)),
-			avg: Number(avg.toFixed(3)),
-			median: Number(median.toFixed(3)),
-			min: minVal,
-			max: maxVal,
-		};
-	}, [results]);
-
-	const handleCopy = () => {
-		if (!formattedOutput) return;
-		navigator.clipboard.writeText(formattedOutput);
-		toast.success("Numbers copied to clipboard!");
 	};
+	// The first number is drawn in the visitor's browser, never while the page is built.
+	useEffect(() => draw(PRESETS[0].request), []);
 
-	const handleDownload = () => {
-		if (!formattedOutput) return;
-		const ext = outputFormat === "json" ? "json" : "txt";
-		const blob = new Blob([formattedOutput], { type: "text/plain;charset=utf-8" });
-		const url = URL.createObjectURL(blob);
+	const set = <K extends keyof NumberRequest>(key: K, value: NumberRequest[K]) => setRequest((r) => ({ ...r, [key]: value }));
+	const text = useMemo(() => formatNumbers(values, format), [values, format]);
+	const summary = useMemo(() => (values.length > 1 ? summarise(values) : null), [values]);
+
+	const download = () => {
+		const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
 		const link = document.createElement("a");
 		link.href = url;
-		link.download = `random-numbers-${Date.now()}.${ext}`;
+		link.download = format === "json" ? "random-numbers.json" : "random-numbers.txt";
 		link.click();
-		URL.revokeObjectURL(url);
-		toast.success(`Saved as ${link.download}`);
+		setTimeout(() => URL.revokeObjectURL(url), 10_000);
 	};
 
 	return (
 		<ToolShell>
-			{/* Mode Presets */}
-			<div className="flex flex-wrap items-center gap-2 mb-6">
-				<Button
-					size="sm"
-					variant={preset === "custom" ? "default" : "outline"}
-					onClick={() => applyPreset("custom")}
-					className="rounded-full"
-				>
-					Custom Range
-				</Button>
-				<Button
-					size="sm"
-					variant={preset === "dice" ? "default" : "outline"}
-					onClick={() => applyPreset("dice")}
-					className="rounded-full gap-1.5"
-				>
-					<Dices className="h-4 w-4" /> Dice (2d6)
-				</Button>
-				<Button
-					size="sm"
-					variant={preset === "lottery" ? "default" : "outline"}
-					onClick={() => applyPreset("lottery")}
-					className="rounded-full gap-1.5"
-				>
-					<Sparkles className="h-4 w-4" /> Lottery 6/49
-				</Button>
-				<Button
-					size="sm"
-					variant={preset === "pin" ? "default" : "outline"}
-					onClick={() => applyPreset("pin")}
-					className="rounded-full gap-1.5"
-				>
-					<ShieldCheck className="h-4 w-4" /> 6-Digit PIN
-				</Button>
-				<Button
-					size="sm"
-					variant={preset === "coin" ? "default" : "outline"}
-					onClick={() => applyPreset("coin")}
-					className="rounded-full gap-1.5"
-				>
-					<Shuffle className="h-4 w-4" /> Coin Flips (0/1)
-				</Button>
+			<div className="flex flex-wrap gap-2" role="group" aria-label="Ready-made ranges">
+				{PRESETS.map((p) => {
+					const on = same(p.request, request);
+					return (
+						<Button
+							key={p.label}
+							type="button"
+							size="sm"
+							variant={on ? "default" : "outline"}
+							aria-pressed={on}
+							className="rounded-full"
+							onClick={() => {
+								setRequest(p.request);
+								setFormat(p.format);
+								draw(p.request);
+							}}
+						>
+							{p.label}
+						</Button>
+					);
+				})}
 			</div>
-
 			<ToolGrid>
-				{/* Settings Main Panel */}
 				<ToolGridMain>
 					<ToolPanel>
-						<ToolSectionTitle
-							title="Range & Quantity Settings"
-							description="Configure numeric bounds, volume, and precision parameters."
-						/>
-						<div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
-							<ToolField label="Minimum (Inclusive)">
-								<Input
-									type="number"
-									value={min}
-									onChange={(e) => {
-										setMin(e.target.value);
-										setPreset("custom");
-									}}
-									className="font-mono"
-								/>
-							</ToolField>
-							<ToolField label="Maximum (Inclusive)">
-								<Input
-									type="number"
-									value={max}
-									onChange={(e) => {
-										setMax(e.target.value);
-										setPreset("custom");
-									}}
-									className="font-mono"
-								/>
-							</ToolField>
-							<ToolField label="Count (Up to 10,000)">
-								<Input
-									type="number"
-									min="1"
-									max="10000"
-									value={count}
-									onChange={(e) => {
-										setCount(e.target.value);
-										setPreset("custom");
-									}}
-									className="font-mono"
-								/>
-							</ToolField>
-						</div>
-
-						<div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
-							<ToolField label="Decimal Places (0 for integers)">
-								<Input
-									type="number"
-									min="0"
-									max="6"
-									value={decimalPlaces}
-									onChange={(e) => setDecimalPlaces(e.target.value)}
-									className="font-mono"
-								/>
-							</ToolField>
-							<ToolField label="Sort Order">
-								<Select value={sortOrder} onValueChange={(val: SortOption) => setSortOrder(val)}>
-									<SelectTrigger>
-										<SelectValue placeholder="Sort order" />
-									</SelectTrigger>
-									<SelectContent>
-										<SelectItem value="none">Original (Unsorted)</SelectItem>
-										<SelectItem value="asc">Ascending (Low to High)</SelectItem>
-										<SelectItem value="desc">Descending (High to Low)</SelectItem>
-									</SelectContent>
-								</Select>
-							</ToolField>
-							<ToolField label="Delimiter & Format">
-								<Select value={outputFormat} onValueChange={(val: OutputFormat) => setOutputFormat(val)}>
-									<SelectTrigger>
-										<SelectValue placeholder="Format" />
-									</SelectTrigger>
-									<SelectContent>
-										<SelectItem value="comma">Comma Separated (1, 2, 3)</SelectItem>
-										<SelectItem value="newline">One Per Line (\n)</SelectItem>
-										<SelectItem value="space">Space Separated (1 2 3)</SelectItem>
-										<SelectItem value="json">JSON Array ([1, 2, 3])</SelectItem>
-										<SelectItem value="bullets">Numbered List (1. 2.)</SelectItem>
-									</SelectContent>
-								</Select>
-							</ToolField>
-						</div>
-
-						{/* Toggles */}
-						<div className="mt-6 pt-5 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-4">
-							<div className="flex items-center justify-between p-3 rounded-xl bg-muted/40 border border-border/50">
-								<div className="space-y-0.5 pr-2">
-									<Label htmlFor="unique-toggle" className="text-sm font-semibold cursor-pointer">
-										Unique Numbers Only
-									</Label>
-									<p className="text-xs text-muted-foreground">
-										Disallow repeat numbers (sampling without replacement).
-									</p>
-								</div>
-								<Switch id="unique-toggle" checked={unique} onCheckedChange={setUnique} />
+						<form
+							className="space-y-5"
+							onSubmit={(e) => {
+								e.preventDefault();
+								draw(request);
+							}}
+						>
+							<ToolSectionTitle icon={<Hash className="h-4 w-4" aria-hidden="true" />} title="Range" subtitle="Both ends can be drawn." />
+							<div className="grid grid-cols-2 gap-3">
+								<ToolField label="Minimum" inputMode="text" autoComplete="off" value={request.min} onChange={(e) => set("min", e.target.value)} />
+								<ToolField label="Maximum" inputMode="text" autoComplete="off" value={request.max} onChange={(e) => set("max", e.target.value)} />
+								<ToolField label="How many" type="number" min="1" max={MAX_COUNT} step="1" inputMode="numeric" value={request.count} onChange={(e) => set("count", e.target.value)} />
+								<ToolField label="Decimal places" type="number" min="0" max={MAX_DECIMALS} step="1" inputMode="numeric" value={request.decimals} onChange={(e) => set("decimals", e.target.value)} />
 							</div>
-
-							<div className="flex items-center justify-between p-3 rounded-xl bg-muted/40 border border-border/50">
-								<div className="space-y-0.5 pr-2">
-									<Label htmlFor="crypto-toggle" className="text-sm font-semibold cursor-pointer flex items-center gap-1.5">
-										<ShieldCheck className="h-4 w-4 text-emerald-500" />
-										Cryptographic CSPRNG
-									</Label>
-									<p className="text-xs text-muted-foreground">
-										Web Crypto API entropy for security, PINs, and fair draws.
-									</p>
-								</div>
-								<Switch id="crypto-toggle" checked={useCrypto} onCheckedChange={setUseCrypto} />
-							</div>
-						</div>
-
-						<div className="mt-6 flex flex-wrap gap-3">
-							<Button
-								size="lg"
-								onClick={generate}
-								disabled={isGenerating}
-								className="gap-2 font-semibold shadow-sm"
-							>
-								<RefreshCw className={`h-4 w-4 ${isGenerating ? "animate-spin" : ""}`} />
-								Generate Numbers
-							</Button>
-							{results.length > 0 && (
-								<>
-									<Button variant="outline" size="lg" onClick={handleCopy} className="gap-2">
-										<Copy className="h-4 w-4" /> Copy All
-									</Button>
-									<Button variant="outline" size="lg" onClick={handleDownload} className="gap-2">
-										<Download className="h-4 w-4" /> Download
-									</Button>
-								</>
-							)}
-						</div>
-					</ToolPanel>
-
-					{/* Visual Badges Display */}
-					{results.length > 0 && (
-						<ToolPanel className="mt-6">
-							<ToolSectionTitle
-								title="Generated Sequence"
-								description={`${results.length} number${results.length > 1 ? "s" : ""} generated locally in your browser.`}
+							<SwitchRow id="random-unique" label="No repeats" hint="Each number can come up once, like balls from a bag." checked={request.unique} onChange={(on) => set("unique", on)} />
+							<Choice
+								id="random-sort"
+								label="Order"
+								value={request.sort}
+								onChange={(v: SortOrder) => set("sort", v)}
+								options={[
+									{ value: "none", label: "As drawn" },
+									{ value: "asc", label: "Smallest first" },
+									{ value: "desc", label: "Largest first" },
+								]}
 							/>
-							<div className="flex flex-wrap gap-2 mt-4 max-h-60 overflow-y-auto p-1">
-								{results.map((n, i) => (
-									<span
-										key={i}
-										className="inline-flex items-center justify-center min-w-[2.5rem] px-3 py-1.5 rounded-xl bg-primary/10 text-primary text-sm font-mono font-bold border border-primary/20 hover:bg-primary/20 transition-colors"
-									>
-										{n}
+							{error && <ErrorText>{error}</ErrorText>}
+							<Button type="submit" size="lg" className="min-h-12 w-full">
+								<Shuffle className="h-4 w-4" aria-hidden="true" />
+								Generate
+							</Button>
+						</form>
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<ToolPanel>
+						<div className="flex items-start justify-between gap-3">
+							<ToolSectionTitle title={values.length === 1 ? "Your number" : `Your ${values.length || ""} numbers`} />
+							<CopyButton text={text} what="the numbers" />
+						</div>
+						<div role="status" key={draws} className="flex min-h-20 flex-wrap items-center gap-2">
+							{values.length === 0 && <p className="text-sm text-(--color-text-secondary)">{error ? "No numbers drawn." : "Drawing"}</p>}
+							{values.length === 1 && <p className="w-full text-center text-5xl font-bold tabular-nums [overflow-wrap:anywhere]">{values[0]}</p>}
+							{values.length > 1 &&
+								values.length <= LARGE_LIMIT &&
+								values.map((v, i) => (
+									<span key={i} className="min-w-12 rounded-(--radius-container) border border-(--color-border-emphasized) bg-(--color-background-muted) px-3 py-2 text-center text-xl font-bold tabular-nums">
+										{v}
 									</span>
 								))}
-							</div>
-						</ToolPanel>
-					)}
-
-					{/* Raw Text Output */}
-					{results.length > 0 && (
-						<ToolPanel className="mt-6">
-							<div className="flex items-center justify-between mb-3">
-								<ToolSectionTitle
-									title="Formatted Output"
-									description="Ready for spreadsheets, codebases, or documentation."
-								/>
-								<Button variant="ghost" size="sm" onClick={handleCopy} className="gap-1 text-xs">
-									<Copy className="h-3.5 w-3.5" /> Quick Copy
-								</Button>
-							</div>
-							<Textarea
-								readOnly
-								rows={8}
-								className="font-mono text-sm bg-muted/30 resize-y"
-								value={formattedOutput}
-							/>
-						</ToolPanel>
-					)}
-				</ToolGridMain>
-
-				{/* Sidebar Stats and Explanations */}
-				<ToolGridSide>
-					{stats ? (
-						<ToolPanel>
-							<ToolSectionTitle
-								title="Statistical Summary"
-								description="Computed distribution metrics from your current batch."
-							/>
-							<div className="space-y-3 mt-4 text-sm">
-								<div className="flex justify-between py-2 border-b border-border/50">
-									<span className="text-muted-foreground">Sample Size (N)</span>
-									<span className="font-mono font-bold">{stats.count}</span>
-								</div>
-								<div className="flex justify-between py-2 border-b border-border/50">
-									<span className="text-muted-foreground">Sum Total</span>
-									<span className="font-mono font-semibold">{stats.sum}</span>
-								</div>
-								<div className="flex justify-between py-2 border-b border-border/50">
-									<span className="text-muted-foreground">Arithmetic Mean (Avg)</span>
-									<span className="font-mono font-semibold">{stats.avg}</span>
-								</div>
-								<div className="flex justify-between py-2 border-b border-border/50">
-									<span className="text-muted-foreground">Median Value</span>
-									<span className="font-mono font-semibold">{stats.median}</span>
-								</div>
-								<div className="flex justify-between py-2 border-b border-border/50">
-									<span className="text-muted-foreground">Minimum Generated</span>
-									<span className="font-mono font-semibold">{stats.min}</span>
-								</div>
-								<div className="flex justify-between py-2">
-									<span className="text-muted-foreground">Maximum Generated</span>
-									<span className="font-mono font-semibold">{stats.max}</span>
-								</div>
-							</div>
-						</ToolPanel>
-					) : (
-						<ToolPanel>
-							<div className="text-center py-6 text-muted-foreground space-y-2">
-								<BarChart3 className="h-8 w-8 mx-auto opacity-50" />
-								<p className="text-sm font-medium">No Numbers Generated Yet</p>
-								<p className="text-xs">
-									Configure your range and click Generate to view live summary statistics.
-								</p>
-							</div>
-						</ToolPanel>
-					)}
-
-					<ToolPanel className="mt-6">
-						<div className="space-y-3 text-xs text-muted-foreground leading-relaxed">
-							<h3 className="font-semibold text-foreground text-sm flex items-center gap-1.5">
-								<ShieldCheck className="h-4 w-4 text-emerald-500" />
-								100% Cryptographic Sandbox
-							</h3>
-							<p>
-								When CSPRNG mode is toggled, randomness is harvested directly from your hardware operating system via <code className="bg-muted px-1 py-0.5 rounded font-mono">crypto.getRandomValues()</code>.
-							</p>
-							<p>
-								Zero seeds, generated keys, or numbers ever transit across the internet. Everything runs in your browser's V8 or JavaScriptCore runtime.
-							</p>
+							{values.length > LARGE_LIMIT && <p className="text-sm">{values.length.toLocaleString("en-US")} numbers drawn. The full list is below.</p>}
 						</div>
+						{values.length > 0 && (
+							<Facts
+								rows={[
+									["Possible values", possible.toLocaleString("en-US")],
+									summary && ["Sum", summary.sum],
+									summary && ["Average", summary.mean],
+									summary && ["Median", summary.median],
+									summary && ["Lowest and highest", `${summary.lowest} and ${summary.highest}`],
+								]}
+							/>
+						)}
 					</ToolPanel>
 				</ToolGridSide>
 			</ToolGrid>
+			{values.length > 1 && (
+				<ToolPanel>
+					<ToolSectionTitle title="List to copy or save" />
+					<Choice
+						id="random-format"
+						label="Format"
+						value={format}
+						onChange={setFormat}
+						className="max-w-xs"
+						options={[
+							{ value: "comma", label: "Commas: 1, 2, 3" },
+							{ value: "newline", label: "One per line" },
+							{ value: "space", label: "Spaces: 1 2 3" },
+							{ value: "json", label: "JSON: [1, 2, 3]" },
+							{ value: "numbered", label: "Numbered list" },
+						]}
+					/>
+					<div className="space-y-1.5">
+						<Label htmlFor="random-output">Numbers</Label>
+						<Textarea id="random-output" readOnly rows={Math.min(8, Math.max(2, text.split("\n").length))} value={text} className="font-mono" />
+					</div>
+					<Button type="button" variant="outline" size="sm" onClick={download}>
+						<Download className="h-4 w-4" aria-hidden="true" />
+						Download
+					</Button>
+				</ToolPanel>
+			)}
 		</ToolShell>
 	);
 }

@@ -1,52 +1,40 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Textarea } from "@/components/ui/textarea";
+import { useCallback, useState } from "react";
+import { SelectField, SwitchRow } from "@/components/tools/developer/dev-ui";
+import { type Grouping, wordsToDigits } from "@/lib/text/number-words";
+import LiveText from "./LiveText";
 
-const ones = { "zero":0,"one":1,"two":2,"three":3,"four":4,"five":5,"six":6,"seven":7,"eight":8,"nine":9,"ten":10,"eleven":11,"twelve":12,"thirteen":13,"fourteen":14,"fifteen":15,"sixteen":16,"seventeen":17,"eighteen":18,"nineteen":19 };
-const tens = { "twenty":20,"thirty":30,"forty":40,"fifty":50,"sixty":60,"seventy":70,"eighty":80,"ninety":90 };
-
-function wordsToNumbers(str) {
-  const tokens = str.toLowerCase().replace(/-/g, " ").split(/\s+/).filter(Boolean);
-  if (tokens.length === 0) return "";
-  let total = 0, current = 0;
-  for (const token of tokens) {
-    if (ones[token] !== undefined) {
-      current += ones[token];
-    } else if (tens[token] !== undefined) {
-      current += tens[token];
-    } else if (token === "hundred") {
-      current *= 100;
-    } else if (token === "thousand") {
-      total += current * 1000;
-      current = 0;
-    } else if (token === "million") {
-      total += current * 1000000;
-      current = 0;
-    } else {
-      return NaN;
-    }
-  }
-  return total + current;
-}
+const SAMPLE = "one thousand two hundred thirty-four\nfive lakh forty thousand\nminus three point one four\nThe order has twenty-four plates and two bowls.";
 
 export default function WordToNumberTool() {
-  const [text, setText] = useState("");
-  const num = useMemo(() => {
-    const n = wordsToNumbers(text);
-    return typeof n === "number" && !isNaN(n) ? n.toString() : "";
-  }, [text]);
+	const [grouping, setGrouping] = useState<Grouping>("none");
+	const [loneOne, setLoneOne] = useState(false);
+	const [ordinals, setOrdinals] = useState(false);
+	const convert = useCallback(
+		(text: string) => {
+			const { text: result, found } = wordsToDigits(text, { grouping, loneOne, ordinals });
+			return { text: result, notes: [found.length ? `${found.length.toLocaleString("en-US")} ${found.length === 1 ? "number" : "numbers"} converted.` : "No English number words were found."] };
+		},
+		[grouping, loneOne, ordinals],
+	);
 
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-lg">Words to Number</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        <Textarea placeholder="Enter number words (e.g., one thousand two hundred thirty-four)" value={text} onChange={e => setText(e.target.value)} />
-        {num && <p className="text-lg font-mono">{num}</p>}
-      </CardContent>
-    </Card>
-  );
+	return (
+		<LiveText
+			sample={SAMPLE}
+			inputLabel="Number words"
+			outputLabel="Text with digits"
+			placeholder="two hundred and five"
+			convert={convert}
+			copyLabel="Copy result"
+			saveAs="numbers.txt"
+			options={
+				<div className="grid gap-4 sm:grid-cols-2">
+					<SelectField label="Commas" value={grouping} onChange={setGrouping} options={[{ value: "none", label: "None: 1234567" }, { value: "western", label: "Thousands: 1,234,567" }, { value: "indian", label: "Lakhs and crores: 12,34,567" }]} />
+					<SwitchRow id="words-ordinals" label="Convert first, second, third" hint="Twenty-first becomes 21st either way" checked={ordinals} onChange={setOrdinals} />
+					<SwitchRow id="words-one" label="Convert a single “one” in a sentence" hint="Off, because “no one” is no number" checked={loneOne} onChange={setLoneOne} />
+				</div>
+			}
+		/>
+	);
 }

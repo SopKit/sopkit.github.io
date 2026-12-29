@@ -1,245 +1,69 @@
 "use client";
 
-import { Copy, FileText, RefreshCw } from "lucide-react";
-import React, { useState } from "react";
-import { toast } from "sonner";
+import { useMemo, useState } from "react";
+import { RefreshCw } from "lucide-react";
+import { ToolField, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { OptionSelect, OptionSwitch, TextResultPanel, formatCount } from "@/components/tools/text/TextWorkbench";
 import { Button } from "@/components/ui/button";
-import {
-	Card,
-	CardContent,
-	CardDescription,
-	CardHeader,
-	CardTitle,
-} from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Slider } from "@/components/ui/slider";
-import { Textarea } from "@/components/ui/textarea";
+import { LOREM_LIMITS, generateLorem, type LoremUnit } from "@/lib/text/lorem-ipsum";
+
+const UNITS: readonly { value: LoremUnit; label: string }[] = [
+	{ value: "paragraphs", label: "Paragraphs" },
+	{ value: "sentences", label: "Sentences" },
+	{ value: "words", label: "Words" },
+	{ value: "characters", label: "Characters" },
+];
+const DEFAULTS: Record<LoremUnit, string> = { paragraphs: "3", sentences: "5", words: "100", characters: "500" };
 
 export default function LoremIpsumGeneratorTool() {
-	const [count, setCount] = useState(3);
-	const [type, setType] = useState("paragraphs"); // paragraphs, sentences, words
-	const [startWithLorem, setStartWithLorem] = useState(true);
-	const [generatedText, setGeneratedText] = useState("");
+	const [unit, setUnit] = useState<LoremUnit>("paragraphs");
+	const [amounts, setAmounts] = useState(DEFAULTS);
+	const [classicStart, setClassicStart] = useState(true);
+	const [html, setHtml] = useState(false);
+	// A fixed first seed keeps the server and browser render identical.
+	const [seed, setSeed] = useState(1);
 
-	const loremWords = [
-		"lorem",
-		"ipsum",
-		"dolor",
-		"sit",
-		"amet",
-		"consectetur",
-		"adipiscing",
-		"elit",
-		"sed",
-		"do",
-		"eiusmod",
-		"tempor",
-		"incididunt",
-		"ut",
-		"labore",
-		"et",
-		"dolore",
-		"magna",
-		"aliqua",
-		"ut",
-		"enim",
-		"ad",
-		"minim",
-		"veniam",
-		"quis",
-		"nostrud",
-		"exercitation",
-		"ullamco",
-		"laboris",
-		"nisi",
-		"ut",
-		"aliquip",
-		"ex",
-		"ea",
-		"commodo",
-		"consequat",
-		"duis",
-		"aute",
-		"irure",
-		"dolor",
-		"in",
-		"reprehenderit",
-		"in",
-		"voluptate",
-		"velit",
-		"esse",
-		"cillum",
-		"dolore",
-		"eu",
-		"fugiat",
-		"nulla",
-		"pariatur",
-		"excepteur",
-		"sint",
-		"occaecat",
-		"cupidatat",
-		"non",
-		"proident",
-		"sunt",
-		"in",
-		"culpa",
-		"qui",
-		"officia",
-		"deserunt",
-		"mollit",
-		"anim",
-		"id",
-		"est",
-		"laborum",
-	];
-
-	const generate = () => {
-		const result = [];
-
-		if (type === "words") {
-			for (let i = 0; i < count; i++) {
-				result.push(loremWords[i % loremWords.length]);
-			}
-			let text = result.join(" ");
-			if (startWithLorem && !text.toLowerCase().startsWith("lorem ipsum")) {
-				text = `Lorem ipsum ${text}`;
-			}
-			setGeneratedText(`${capitalize(text)}.`);
-			return;
-		}
-
-		const sentencesPerPara = 5;
-		const numSentences =
-			type === "sentences" ? count : count * sentencesPerPara;
-
-		const sentences = [];
-		for (let i = 0; i < numSentences; i++) {
-			const sentenceLength = Math.floor(Math.random() * 10) + 5;
-			const sentenceWords = [];
-			for (let j = 0; j < sentenceLength; j++) {
-				const word = loremWords[Math.floor(Math.random() * loremWords.length)];
-				sentenceWords.push(word);
-			}
-			const sentenceStr = `${capitalize(sentenceWords.join(" "))}.`;
-			sentences.push(sentenceStr);
-		}
-
-		if (type === "sentences") {
-			let text = sentences.join(" ");
-			if (startWithLorem && !text.toLowerCase().startsWith("lorem ipsum")) {
-				// Force replace first two words
-				text = `Lorem ipsum ${text.split(" ").slice(2).join(" ")}`;
-			}
-			setGeneratedText(text);
-		} else {
-			// Paragraphs
-			const paras = [];
-			for (let i = 0; i < sentences.length; i += sentencesPerPara) {
-				paras.push(sentences.slice(i, i + sentencesPerPara).join(" "));
-			}
-			let text = paras.join("\n\n");
-			if (startWithLorem && !text.toLowerCase().startsWith("lorem ipsum")) {
-				text = `Lorem ipsum ${text.split(" ").slice(2).join(" ")}`;
-			}
-			setGeneratedText(text);
-		}
-	};
-
-	const capitalize = (str) => str.charAt(0).toUpperCase() + str.slice(1);
-
-	React.useEffect(() => {
-		generate();
-	}, [generate]);
-
-	const copyToClipboard = () => {
-		if (!generatedText) return;
-		navigator.clipboard.writeText(generatedText);
-		toast.success("Text copied to clipboard!");
-	};
+	const limit = LOREM_LIMITS[unit];
+	const count = Number(amounts[unit]);
+	const valid = Number.isInteger(count) && count >= 1 && count <= limit;
+	const text = useMemo(
+		() => (valid ? generateLorem({ unit, count, classicStart, html, seed }) : ""),
+		[valid, unit, count, classicStart, html, seed],
+	);
+	const visible = html ? text.replace(/<\/?p>/g, "") : text;
+	const words = visible.split(/\s+/).filter(Boolean).length;
 
 	return (
-		<Card className="w-full max-w-4xl mx-auto shadow-lg">
-			<CardHeader className="bg-muted/30">
-				<CardTitle className="flex items-center gap-2">
-					<FileText className="h-6 w-6 text-primary" />
-					Lorem Ipsum Generator
-				</CardTitle>
-				<CardDescription>
-					Generate placeholder text for your designs and layouts.
-				</CardDescription>
-			</CardHeader>
-			<CardContent className="p-6 space-y-6">
-				{/* Controls */}
-				<div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-					<div className="space-y-4">
-						<Label className="text-base font-semibold">Generate</Label>
-						<RadioGroup
-							defaultValue="paragraphs"
-							value={type}
-							onValueChange={setType}
-							className="flex flex-col space-y-2"
-						>
-							<div className="flex items-center space-x-2">
-								<RadioGroupItem value="paragraphs" id="paragraphs" />
-								<Label htmlFor="paragraphs">Paragraphs</Label>
-							</div>
-							<div className="flex items-center space-x-2">
-								<RadioGroupItem value="sentences" id="sentences" />
-								<Label htmlFor="sentences">Sentences</Label>
-							</div>
-							<div className="flex items-center space-x-2">
-								<RadioGroupItem value="words" id="words" />
-								<Label htmlFor="words">Words</Label>
-							</div>
-						</RadioGroup>
-					</div>
-
-					<div className="space-y-6">
-						<div className="space-y-4">
-							<Label className="text-base font-semibold">Count: {count}</Label>
-							<Slider
-								value={[count]}
-								onValueChange={(val) => setCount(val[0])}
-								min={1}
-								max={type === "words" ? 100 : 20}
-								step={1}
-							/>
-						</div>
-
-						<div className="flex items-center space-x-2">
-							<Checkbox
-								id="startLorem"
-								checked={startWithLorem}
-								onCheckedChange={setStartWithLorem}
-							/>
-							<Label htmlFor="startLorem">Start with "Lorem ipsum..."</Label>
-						</div>
-					</div>
-				</div>
-
-				{/* Output */}
-				<div className="space-y-3 pt-6 border-t">
-					<div className="flex justify-between items-center">
-						<h3 className="text-lg font-semibold">Generated Text</h3>
-						<div className="flex gap-2">
-							<Button variant="outline" size="sm" onClick={generate}>
-								<RefreshCw className="mr-2 h-4 w-4" /> Regenerate
-							</Button>
-							<Button onClick={copyToClipboard} size="sm">
-								<Copy className="mr-2 h-4 w-4" /> Copy Text
-							</Button>
-						</div>
-					</div>
-
-					<Textarea
-						value={generatedText}
-						readOnly
-						className="min-h-[300px] font-serif text-lg leading-relaxed resize-none bg-secondary/20"
+		<ToolShell>
+			<ToolPanel>
+				<ToolSectionTitle title="How much text" />
+				<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+					<OptionSelect label="Count in" value={unit} onChange={setUnit} options={UNITS} />
+					<ToolField
+						label={`Number of ${unit}`}
+						type="number"
+						min={1}
+						max={limit}
+						step={1}
+						inputMode="numeric"
+						value={amounts[unit]}
+						onChange={(event) => setAmounts((current) => ({ ...current, [unit]: event.target.value }))}
+						error={valid ? undefined : `Enter a whole number from 1 to ${limit.toLocaleString("en-US")}.`}
 					/>
+					<OptionSwitch label="Start with “Lorem ipsum dolor sit amet”" checked={classicStart} onChange={setClassicStart} />
+					<OptionSwitch label="Add HTML <p> tags" checked={html} onChange={setHtml} />
 				</div>
-			</CardContent>
-		</Card>
+				<Button type="button" variant="outline" onClick={() => setSeed((value) => value + 1)} disabled={!valid}>
+					<RefreshCw className="h-4 w-4" aria-hidden="true" /> New text
+				</Button>
+			</ToolPanel>
+			<TextResultPanel
+				title="Placeholder text"
+				label="Placeholder text"
+				fileName={html ? "lorem-ipsum.html" : "lorem-ipsum.txt"}
+				value={text}
+				summary={text ? `${formatCount(words, "word")}, ${formatCount(visible.length, "character")}` : "Enter an amount above."}
+			/>
+		</ToolShell>
 	);
 }

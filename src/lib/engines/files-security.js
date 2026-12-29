@@ -1,3 +1,4 @@
+import { lazy } from 'react';
 import { area, text, number, pick, flag, files, output, pretty, transform, utf, fromUtf, hex, b64, fromB64, bytes, secureRandom } from './common.js';
 
 const requiredFile = values => {
@@ -216,11 +217,7 @@ const archiveTools = {
   'file-inspector': { fields: [multi], async run({ files }) { requiredFile(files); return pretty(await Promise.all(files.map(inspect))); } },
   'file-type-detector': { fields: [multi], async run({ files }) { requiredFile(files); return (await Promise.all(files.map(async file => file.name + ': ' + await sniff(file)))).join('\n'); } },
   'file-size-analyzer': { fields: [multi], run({ files }) { requiredFile(files); return `Total: ${bytes(files.reduce((sum, file) => sum + file.size, 0))}\n` + files.map(file => file.name + ': ' + bytes(file.size)).join('\n'); } },
-  'folder-inspector': { fields: [{ ...files('files', 'Choose a folder', '', true), directory: true }], run({ files }) {
-    requiredFile(files);
-    const paths = files.map(file => ({ path: file.webkitRelativePath || file.name, bytes: file.size }));
-    return output('folder-inventory.json', pretty({ files: paths.length, bytes: files.reduce((total, file) => total + file.size, 0), paths }), 'application/json');
-  }},
+  'folder-inspector': { Component: lazy(() => import('@/components/tools/workspaces/files/FolderOverview')) },
   'batch-rename': { fields: [multi, text('prefix', 'Prefix', 'file-'), number('start', 'Start at', 1, 0, 1000000000, 1), number('digits', 'Minimum digits', 3, 1, 16, 1)], async run({ files, prefix, start, digits }) {
     requiredFile(files);
     const first = Number(start), pad = Number(digits);
@@ -241,21 +238,7 @@ const archiveTools = {
     const [aHash, bHash] = await Promise.all([a.arrayBuffer().then(value => sha(value)), b.arrayBuffer().then(value => sha(value))]);
     return `${aHash === bHash ? 'Files are identical.' : 'Files differ.'}\n${a.name}: ${aHash}\n${b.name}: ${bHash}`;
   }},
-  'hex-viewer': { fields: [files(), number('start', 'Byte offset', 0, 0, Number.MAX_SAFE_INTEGER, 1), number('length', 'Bytes to view', 256, 1, 65536, 1)], async run({ files, start, length }) {
-    const file = requiredFile(files);
-    const offset = Number(start), size = Number(length);
-    if (!Number.isInteger(offset) || offset < 0 || !Number.isInteger(size) || size < 1 || size > 65536) throw new Error('Enter a valid byte offset and length (1–65,536).');
-    if (offset >= file.size && file.size !== 0) throw new Error('The offset is beyond the end of the file.');
-    const data = new Uint8Array(await file.slice(offset, offset + size).arrayBuffer());
-    const lines = [];
-    for (let i = 0; i < data.length; i += 16) {
-      const row = data.slice(i, i + 16);
-      const hexes = Array.from(row, byte => byte.toString(16).padStart(2, '0')).join(' ').padEnd(47, ' ');
-      const ascii = Array.from(row, byte => byte >= 32 && byte <= 126 ? String.fromCharCode(byte) : '.').join('');
-      lines.push((offset + i).toString(16).padStart(8, '0') + '  ' + hexes + '  ' + ascii);
-    }
-    return lines.join('\n');
-  }},
+  'hex-viewer': { Component: lazy(() => import('@/components/tools/workspaces/files/HexViewer')) },
 };
 
 const hashOptions = ['SHA-256', 'SHA-384', 'SHA-512', 'SHA-1'];
@@ -341,7 +324,7 @@ export const filesSecurity = {
   }, 'SopKit', [pick('algorithm', 'Algorithm', hashOptions), { ...text('secret', 'HMAC secret (optional)'), type: 'password' }]),
   'file-hash': { fields: [multi, pick('algorithm', 'Algorithm', hashOptions)], async run({ files, algorithm }) { requiredFile(files); return (await Promise.all(files.map(async file => `${await sha(await file.arrayBuffer(), algorithm)}  ${file.name}`))).join('\n'); } },
   'jwt-inspect': jwtInspect,
-  'jwt-decoder': jwtInspect,
+  'jwt-decoder': { Component: lazy(() => import('@/components/tools/developer/JwtDecoderTool')) },
   'jwt-generator': { fields: [area('claims', 'Claims JSON', '{"sub":"sopkit-example","local":true}'), pick('algorithm', 'Algorithm', ['HS256', 'HS384', 'HS512']), passwordField('HMAC signing secret')], async run({ claims, algorithm, password }) {
     const parsed = JSON.parse(claims);
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Claims must be an object.');

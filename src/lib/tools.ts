@@ -1,5 +1,7 @@
 import { isCuratedContent } from "@/data/content-curation";
-import { getClusterMates } from "@/data/related-clusters";
+import { getMonetizationDecision } from "@/data/monetization";
+import { DIRECTED_LINKS, getClusterMates } from "@/data/related-clusters";
+import relatedOverrides from "@/data/related-overrides.json";
 import toolsData from "@/constants/tools.json";
 
 export { STATIC_ROUTES } from "@/constants/routes";
@@ -155,12 +157,22 @@ function hasIntent(tool: Tool, intent: string): boolean {
 	return tool.id.toLowerCase().includes(intent) || tool.name.toLowerCase().includes(intent);
 }
 
+/** True when the tool's page is offered to search engines (same rule as its robots tag). */
+export function isIndexableTool(tool: Pick<Tool, "id" | "category">): boolean {
+	return isCuratedContent(tool.id) && getMonetizationDecision({ slug: tool.id, category: tool.category }).indexable;
+}
+
+// src/data/related-overrides.json, written by scripts/build-related-overrides.mjs.
+const RELATED_OVERRIDES: Record<string, string[]> = relatedOverrides;
+
 /**
- * Related tools for a tool page. Same-category tools come first, rotated so
- * the list starts at the tool's own neighbours (by index within the category)
- * instead of always the first N tools of that category; the rotation is
- * deterministic, so static export output is stable. Popular tools from other
- * categories fill the remainder.
+ * Related tools for a tool page, best first: the list picked by hand for this
+ * tool, its directed links (these always keep a place), the rest of its
+ * cluster, and then same-category tools, rotated so the list starts at the
+ * tool's own neighbours instead of always the first N tools of that category.
+ * The rotation is deterministic, so static export output is stable. Popular
+ * tools from other categories fill the remainder. Indexable tools come before
+ * others inside each step.
  */
 export function getRelatedTools(tool: Tool, limit: number = 10): Tool[] {
 	if (!tool) return [];
@@ -180,16 +192,26 @@ export function getRelatedTools(tool: Tool, limit: number = 10): Tool[] {
 		return [...list.filter((t) => hasIntent(t, toolIntent)), ...list.filter((t) => !hasIntent(t, toolIntent))];
 	};
 
-	const mates = getClusterMates(tool.id).flatMap((id) => allTools.find((t) => t.id === id) ?? []);
+	const byIds = (ids: readonly string[]): Tool[] => ids.flatMap((id) => allTools.find((t) => t.id === id) ?? []);
 	// Indexable tools first: a link from a crawled page to a noindex tool is of
 	// no use to search engines, and those tools also have the least text.
 	const indexableFirst = (list: Tool[]): Tool[] => [
-		...list.filter((t) => isCuratedContent(t.id)),
-		...list.filter((t) => !isCuratedContent(t.id)),
+		...list.filter(isIndexableTool),
+		...list.filter((t) => !isIndexableTool(t)),
+	];
+
+	const directed = byIds(DIRECTED_LINKS[tool.id] ?? []);
+	const chosen = indexableFirst(byIds(RELATED_OVERRIDES[tool.id] ?? [])).filter((t) => !directed.includes(t));
+	const reserved = Math.max(0, limit - directed.length);
+	const handPicked = [
+		...chosen.slice(0, reserved),
+		...directed,
+		...chosen.slice(reserved),
+		...indexableFirst(byIds(getClusterMates(tool.id))),
 	];
 
 	const popularOthers = allTools.filter((t) => t.category !== tool.category && t.popular && t.id !== tool.id);
 
-	const ordered = [...mates, ...indexableFirst(byIntent(neighbours)), ...byIntent(popularOthers)];
-	return ordered.filter((t, i) => ordered.findIndex((o) => o.id === t.id) === i).slice(0, limit);
+	const ordered = [...handPicked, ...indexableFirst(byIntent(neighbours)), ...byIntent(popularOthers)];
+	return ordered.filter((t, i) => t.id !== tool.id && ordered.findIndex((o) => o.id === t.id) === i).slice(0, limit);
 }

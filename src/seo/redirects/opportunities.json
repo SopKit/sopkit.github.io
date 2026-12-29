@@ -71,7 +71,7 @@
 	},
 	{
 		"from": "/meta-description-length-checker",
-		"to": "/meta-tag-generator",
+		"to": "/serp-snippet-preview",
 		"reason": "SEO-check page rendered a meta-tag or Open Graph tool that did not match the URL promise; folded into the real tool."
 	},
 	{

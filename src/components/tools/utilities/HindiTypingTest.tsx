@@ -17,6 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import {
 	applyKey,
+	isOnTheWay,
 	keyDef,
 	keyLabel,
 	LAYOUTS,
@@ -24,6 +25,7 @@ import {
 	nextPress,
 	planKeys,
 	pressFromChar,
+	WAITING_I,
 	type KeyPress,
 	type LayoutId,
 	type NextPress,
@@ -35,9 +37,9 @@ import {
 	MAX_CUSTOM_WORDS,
 } from "@/lib/typing/hindi-passages";
 import { scoreAttempt, splitTyped, WordAligner, type RefStatus, type Score } from "@/lib/typing/hindi-score";
-import { hasDevanagari, isPrefixOf, markGraphemes, splitWords } from "@/lib/typing/hindi-text";
+import { hasDevanagari, markGraphemes, splitWords } from "@/lib/typing/hindi-text";
 
-type KeyboardMode = "own" | LayoutId;
+type KeyboardMode = "own" | "inscript" | "remington";
 type Status = "ready" | "running" | "done";
 
 const TIMERS = [1, 2, 5, 10, 15];
@@ -405,6 +407,8 @@ function ResultPanel({
 export default function HindiTypingTest() {
 	const [minutes, setMinutes] = useState(1);
 	const [keyboard, setKeyboard] = useState<KeyboardMode>("inscript");
+	/** Remington only: ि before its letter and र् after, as on a typewriter. */
+	const [iFirst, setIFirst] = useState(true);
 	const [source, setSource] = useState<"ready" | "custom">("ready");
 	const [passageId, setPassageId] = useState(HINDI_PASSAGES[0].id);
 	const [customText, setCustomText] = useState("");
@@ -426,7 +430,7 @@ export default function HindiTypingTest() {
 	const statusRef = useRef<Status>("ready");
 	const touchedKeyboard = useRef(false);
 
-	const layout: LayoutId | null = keyboard === "own" ? null : keyboard;
+	const layout: LayoutId | null = keyboard === "own" ? null : keyboard === "remington" && iFirst ? "typewriter" : keyboard;
 	const duration = minutes * 60;
 
 	// Phones have a Hindi keyboard of their own that beats tapping a 47-key chart.
@@ -476,11 +480,11 @@ export default function HindiTypingTest() {
 		return { statuses: marks, currentIndex: next };
 	}, [doneText, aligner]);
 	const expected = referenceWords[currentIndex] ?? "";
-	const partialBad = partial !== "" && !isPrefixOf(partial, expected);
+	const partialBad = useMemo(() => partial !== "" && !isOnTheWay(layout, partial, expected), [layout, partial, expected]);
 
 	const live = useMemo(
-		() => (status === "running" && elapsed >= 3 ? scoreAttempt({ referenceWords, typed, seconds: elapsed }, aligner) : null),
-		[status, elapsed, typed, referenceWords, aligner],
+		() => (status === "running" && elapsed >= 3 ? scoreAttempt({ referenceWords, typed, seconds: elapsed, onTheWay: (p, e) => isOnTheWay(layout, p, e) }, aligner) : null),
+		[status, elapsed, typed, referenceWords, aligner, layout],
 	);
 
 	const hint: NextPress = layout && showHints && status !== "done" && expected ? nextPress(layout, partial, expected) : null;
@@ -506,14 +510,19 @@ export default function HindiTypingTest() {
 			if (statusRef.current !== "running") return;
 			statusRef.current = "done";
 			const used = Math.max(0.1, Math.round(seconds * 10) / 10);
-			const score = scoreAttempt({ referenceWords, typed: boxRef.current?.value ?? "", seconds: used });
+			const score = scoreAttempt({
+				referenceWords,
+				typed: boxRef.current?.value ?? "",
+				seconds: used,
+				onTheWay: (p, e) => isOnTheWay(layout, p, e),
+			});
 			setElapsed(used);
 			setResult(score);
 			setStatus("done");
 			setAnnouncement(`Test finished. Net speed ${one(score.netWpm)} words per minute, accuracy ${one(score.accuracy)} percent.`);
 			requestAnimationFrame(() => resultRef.current?.focus());
 		},
-		[referenceWords],
+		[referenceWords, layout],
 	);
 
 	useEffect(() => {
@@ -528,10 +537,6 @@ export default function HindiTypingTest() {
 	}, [status, duration, finish]);
 
 	const minuteLeft = status === "running" && duration > 60 && duration - elapsed <= 60;
-	useEffect(() => {
-		if (minuteLeft) setAnnouncement("One minute left.");
-	}, [minuteLeft]);
-
 	const onText = useCallback(
 		(value: string) => {
 			if (statusRef.current === "done") return;
@@ -564,7 +569,7 @@ export default function HindiTypingTest() {
 			if (!box || box.readOnly || box.disabled) return;
 			const start = box.selectionStart ?? box.value.length;
 			const end = box.selectionEnd ?? start;
-			const from = Math.max(0, start - 8);
+			const from = Math.max(0, start - 16);
 			const next = change(box.value.slice(from, start));
 			if (next === null) return;
 			box.setRangeText(next, from, end, "end");
@@ -592,7 +597,7 @@ export default function HindiTypingTest() {
 		}
 		if (!boxRef.current?.value) return;
 		setBackspaces((n) => n + 1);
-		edit((before) => Array.from(before).slice(0, -1).join(""));
+		edit((before) => (before.endsWith(WAITING_I) ? before.slice(0, -WAITING_I.length) : Array.from(before).slice(0, -1).join("")));
 	}, [allowBackspace, edit]);
 
 	// beforeinput sees every edit, including phone keyboards that send no key events.
@@ -618,6 +623,13 @@ export default function HindiTypingTest() {
 
 	const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
 		if (!layout || e.ctrlKey || e.metaKey || e.altKey || e.nativeEvent.isComposing) return;
+		const box = e.currentTarget;
+		// A waiting ि is two characters, the sign and its dotted circle: Backspace removes both.
+		if (e.key === "Backspace" && box.selectionStart === box.selectionEnd && box.value.slice(0, box.selectionStart).endsWith(WAITING_I)) {
+			e.preventDefault();
+			eraseOne();
+			return;
+		}
 		const press: KeyPress | null = keyDef(layout, e.code)
 			? { code: e.code, shift: e.shiftKey || shiftOn }
 			: e.code === "" && e.key.length === 1
@@ -684,8 +696,21 @@ export default function HindiTypingTest() {
 						? "Type with the Hindi keyboard already set up on this device. Any Unicode layout works, including phonetic ones."
 						: keyboard === "inscript"
 							? "Your English keyboard types Inscript inside the box below. Nothing to install."
-							: "Remington GAIL in Unicode: your English keyboard types it inside the box below. The matra ि goes after its letter, not before it as in Kruti Dev."}
+							: "Remington GAIL in Unicode: your English keyboard types it inside the box below. Nothing to install."}
 				</p>
+				{keyboard === "remington" && (
+					<div className="flex items-start gap-2">
+						<Switch id="hindi-i-first" checked={iFirst} onCheckedChange={change(setIFirst)} />
+						<div className="space-y-0.5">
+							<Label htmlFor="hindi-i-first">Typewriter order (ि before its letter)</Label>
+							<p className="text-xs text-(--color-text-secondary)">
+								{iFirst
+									? "किताब is F D R K C, and र् comes after its letter: the order of Kruti Dev and of Hindi Indic Input 3."
+									: "किताब is D F R K C, and र् comes before its letter: the order of the Remington GAIL keyboard by SIL."}
+							</p>
+						</div>
+					</div>
+				)}
 				<div className="grid grid-cols-1 md:grid-cols-2 gap-5">
 					<div className="space-y-1.5">
 						<p className="text-sm font-medium">Text</p>
@@ -802,7 +827,7 @@ export default function HindiTypingTest() {
 					))}
 				</div>
 				<p className="sr-only" aria-live="polite">
-					{announcement}
+					{minuteLeft ? "One minute left." : announcement}
 				</p>
 
 				{canType ? (
