@@ -137,7 +137,11 @@ export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolb
 		trackEmbedInteraction(toolId, "tab_switch");
 		const embedSection = document.querySelector("#embed-widget-giver, section[class*='border-border/40']");
 		if (embedSection) {
-			embedSection.scrollIntoView({ behavior: "smooth", block: "center" });
+			const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			embedSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+			// Move keyboard focus with the view, or Tab restarts from the toolbar.
+			if (!embedSection.hasAttribute("tabindex")) embedSection.setAttribute("tabindex", "-1");
+			(embedSection as HTMLElement).focus({ preventScroll: true });
 		} else {
 			toast.info("Embed code available below in documentation.");
 		}
@@ -174,6 +178,9 @@ export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolb
 
 	return (
 		<div className="flex items-center flex-wrap sm:justify-end gap-1.5 select-none text-xs text-muted-foreground">
+			<span role="status" aria-live="polite" className="sr-only">
+				{shareCopied || stateCopied ? "Link copied to clipboard" : ""}
+			</span>
 			{/* Real 1-Click Favorite Toggle */}
 			<Button
 				variant="ghost"
@@ -185,6 +192,7 @@ export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolb
 						: "border-border/70 hover:border-foreground/30 text-muted-foreground hover:text-foreground hover:bg-muted/50"
 				}`}
 				aria-label={favorited ? "Favorited, remove from toolbox" : "Favorite this tool"}
+				aria-pressed={favorited}
 			>
 				<Star className={`h-3.5 w-3.5 ${favorited ? "fill-amber-500 text-amber-500" : ""}`} />
 				<span>{favorited ? "Favorited" : "Favorite"}</span>
@@ -251,6 +259,7 @@ export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolb
 				onClick={handleToggleFullscreen}
 				className="hidden md:inline-flex h-9 sm:h-8 text-xs px-2.5 gap-1.5 rounded-lg border border-border/70 hover:border-foreground/30 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors cursor-pointer"
 				aria-label={isFullscreen ? "Exit fullscreen" : "Fullscreen mode"}
+				aria-pressed={isFullscreen}
 			>
 				{isFullscreen ? (
 					<Minimize2 className="h-3.5 w-3.5" />
