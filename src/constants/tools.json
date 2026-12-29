@@ -89,7 +89,7 @@
           "name": "Number Generator",
           "route": "/number-generator",
           "description": "Draw lottery numbers, PINs, dice rolls or custom ranges from either quick pseudo-random maths or the cryptographic Web Crypto source.",
-          "seoDescription": "Generate truly random numbers, lottery picks, PIN codes, and custom sequences instantly. Fast, customizable parameters with privacy-focused in-browser generation.",
+          "seoDescription": "Generate random numbers, lottery picks, PIN codes and custom sequences. Set the range and quantity, and get results directly in your browser.",
           "seoTitle": "Free Random Number Generator — Secure PINs & Picks"
         },
         {

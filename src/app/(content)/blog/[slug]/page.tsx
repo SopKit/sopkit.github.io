@@ -92,7 +92,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 			url: `${SITE_URL}/`,
 			logo: {
 				"@type": "ImageObject",
-				url: `${SITE_URL}/icons/icon-512x512.png`,
+				url: `${SITE_URL}/app-icons/icon-512x512.png`,
 			},
 		},
 		mainEntityOfPage: buildCanonicalUrl(`/blog/${article.slug}`),

@@ -10,7 +10,7 @@ import { ToolDirectory, getDirectoryCategories } from "@/components/layout/ToolD
 export async function generateMetadata(): Promise<Metadata> {
 	return baseGenerateMetadata({
 		title: `All Free Online Tools Directory (${SITE_CONFIG.toolCountString} Tools) | SopKit`,
-		description: `Browse a curated directory of SopKit browser utilities for Image, PDF, Video, Audio, SEO, and developer workflows, with processing details shown on each tool page.`,
+		description: `Browse every SopKit browser tool for images, PDFs, video, audio, SEO and development. Each tool page explains how your files are processed.`,
 		path: "/tools",
 	});
 }

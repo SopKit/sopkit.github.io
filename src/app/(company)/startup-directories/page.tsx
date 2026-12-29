@@ -4,7 +4,7 @@ import StartupDirectoriesClient from "./StartupDirectoriesClient";
 
 export const metadata: Metadata = generateMetadata({
 	title: "100+ Startup Directories to Submit Your SaaS | SopKit",
-	description: "Curated, prioritized list of 100+ startup directories, review sites and communities to submit your software or AI tool. Filter by priority, cost and tag — free forever.",
+	description: "A prioritized list of 100+ startup directories, review sites and communities where you can submit your software. Filter by priority, cost and tag.",
 	path: "/startup-directories",
 });
 

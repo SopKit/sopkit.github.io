@@ -1,8 +1,8 @@
 const sharp = require('sharp');
 const path = require('path');
 
-const src = path.resolve(__dirname, '../public/icons/base-icon.png');
-const iconsDir = path.resolve(__dirname, '../public/icons');
+const src = path.resolve(__dirname, '../public/app-icons/base-icon.png');
+const iconsDir = path.resolve(__dirname, '../public/app-icons');
 const publicDir = path.resolve(__dirname, '../public');
 
 const targets = [
