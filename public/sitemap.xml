@@ -157,6 +157,12 @@
     <priority>0.88</priority>
   </url>
   <url>
+    <loc>https://sopkit.space/device-tests/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
     <loc>https://sopkit.space/ai-tools/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
@@ -464,31 +470,31 @@
   </url>
   <url>
     <loc>https://sopkit.space/qr-code-reader/</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/bio-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/business-name-generator/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/font-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/number-generator/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -500,13 +506,13 @@
   </url>
   <url>
     <loc>https://sopkit.space/leave-application-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/resignation-letter-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -518,19 +524,19 @@
   </url>
   <url>
     <loc>https://sopkit.space/instagram-caption-generator/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/hashtag-generator/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/slogan-generator/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -542,43 +548,43 @@
   </url>
   <url>
     <loc>https://sopkit.space/google-business-profile-description-generator/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/review-reply-generator/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/restaurant-menu-description-generator/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/client-proposal-generator/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/payment-reminder-generator/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/product-description-generator/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/refund-policy-generator/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -608,205 +614,211 @@
   </url>
   <url>
     <loc>https://sopkit.space/ascii-art-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/signature-generator/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/gemini-watermark-remover/</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/ico-to-png/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/image-color-picker/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/background-remover/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/exif-reader/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/image-compressor/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/image-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/circular-image-crop/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/image-resizer/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/compress-image-to-20kb/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/image-dpi-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/contact-sheet/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/edge-detection/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/film-grain/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/gamma-correction/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/hue-shift/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/image-color-blindness/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/batch-crop/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/image-border/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/browser-mockup/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/green-screen-remover/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/image-auto-trim/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/heic-converter/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/image-ocr/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/document-scanner/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/image-color-background-remover/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/image-layer-editor/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/remove-duplicate-lines/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/markdown-to-html/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/url-encoder-decoder/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/text-to-binary-hex-octal/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/slug-to-text-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/case-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -818,55 +830,55 @@
   </url>
   <url>
     <loc>https://sopkit.space/random-word-generator/</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/resume-ats-score-checker/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/cover-letter-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/linkedin-headline-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/internship-message-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/comma-separator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/line-sorter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/lorem-ipsum/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/remove-line-breaks/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -878,217 +890,229 @@
   </url>
   <url>
     <loc>https://sopkit.space/word-counter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/kruti-dev-to-unicode/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/hinglish-to-hindi/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/hindi-typing-tool/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/camel-case/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pascal-case/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/kebab-case/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/constant-case/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/dot-case/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/path-case/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/sentence-case/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/character-counter/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/reading-time/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/remove-empty-lines/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/extract-hashtags/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/extract-mentions/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/find-replace/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/markdown-toc/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/markdown-link-extractor/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/duplicate-word-finder/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/repeated-phrase-finder/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/shuffle-lines/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/remove-extra-spaces/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/paragraph-counter/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/bold-text-generator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/italic-text-generator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/cursive-text-generator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/small-caps-text/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/bubble-text/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/fancy-to-plain-text/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/readability-score/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/caesar-cipher/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/nato-phonetic-alphabet/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-to-jpg-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-compressor/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-page-numbers/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-merger/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-splitter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -1100,145 +1124,157 @@
   </url>
   <url>
     <loc>https://sopkit.space/pdf-protect/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-to-word/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-unlocker/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/word-to-pdf/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-grayscale/</loc>
-    <lastmod>2026-09-17</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-images/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-redact/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-organizer/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-compare/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-header-footer/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-bates/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-flatten/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-page-dimensions/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-presentation/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-extract-odd-even/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-restrict/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-n-up/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-booklet/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-interleave/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-verify-signatures/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-linearize/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-ocr-searchable/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-duplex-collate/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-color-adjust/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/heic-to-pdf/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/epub-to-pdf/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -1256,265 +1292,265 @@
   </url>
   <url>
     <loc>https://sopkit.space/guitar-tuner/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/audio-equalizer/</loc>
-    <lastmod>2026-07-20</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/audio-joiner/</loc>
-    <lastmod>2026-07-20</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/noise-generator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/metronome/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/audio-waveform/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/extract-audio/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/audio-fade/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/voice-recorder/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/audio-tempo/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/audio-pitch/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/remove-silence/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/stereo-to-mono/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/audio-converter/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/frequency-sweep/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/binaural-beats/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/audio-to-mp3/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/audio-noise-gate/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/uuid-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/json-to-typescript/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/sql-formatter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/html-minifier/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/user-agent-parser/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/yaml-to-json-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/json-to-yaml-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/css-border-radius-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/crontab-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/binary-to-hex-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/ascii-to-binary-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/ascii-to-text-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/binary-to-ascii-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/binary-to-decimal-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/binary-to-octal-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/binary-to-text-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/decimal-to-binary-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/decimal-to-hex-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/decimal-to-octal-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/decimal-to-text-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/hex-to-binary-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/hex-to-decimal-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/hex-to-octal-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/hex-to-text-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/html-decoder/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/html-encoder/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -1526,103 +1562,103 @@
   </url>
   <url>
     <loc>https://sopkit.space/json-minify/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/json-to-csv-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/json-to-json-schema/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/json-to-text-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/json-to-tsv-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/json-to-xml-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/octal-to-binary-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/octal-to-decimal-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/octal-to-hex-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/octal-to-text-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/text-to-ascii-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/text-to-binary-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/text-to-decimal-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/text-to-hex-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/text-to-octal-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/base64-tool/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/javascript-notebook/</loc>
-    <lastmod>2026-07-20</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -1658,73 +1694,73 @@
   </url>
   <url>
     <loc>https://sopkit.space/code-point-converter/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/base32-encoder/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/fetch-generator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/axios-generator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/git-commands/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/ascii-table/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/gitignore-generator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/conventional-commit/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/github-url-parser/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/cidr-splitter/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/chmod-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/cron-next-run-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -1742,7 +1778,7 @@
   </url>
   <url>
     <loc>https://sopkit.space/adsense-calculator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -1754,13 +1790,13 @@
   </url>
   <url>
     <loc>https://sopkit.space/angle-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/apparent-power-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -1772,325 +1808,325 @@
   </url>
   <url>
     <loc>https://sopkit.space/average-calculator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/base64-decode/</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/charge-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/confidence-interval-calculator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/convert-srt-to-vtt/</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/convert-vtt-to-srt/</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/cpm-calculator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/currency-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/current-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/digital-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/disclaimer-generator/</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/discount-calculator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/dns-records-checker/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/domain-to-ip-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/energy-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/faq-schema-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/frequency-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/gst-calculator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/hex-to-rgb-converter/</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/htaccess-redirect-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/illuminance-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/internet-speed-test/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/ip-address-lookup/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/length-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/number-to-roman-numerals/</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pace-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/parts-per-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/password-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/paypal-fee-calculator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/percentage-calculator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pressure-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/privacy-policy-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/probability-calculator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/qr-code-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/reactive-power-converter/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/rgb-to-hex-converter/</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/qr-code-generator-business/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/time-zone-converter/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pomodoro-timer/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/number-base-converter/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/aspect-ratio/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/dpi-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/resolution-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/barcode-generator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/ean-barcode/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/iso-8601-formatter/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/relative-time/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/countdown-timer/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/random-number/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/random-color/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/dice-roller/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/amount-in-words/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/fuel-economy-converter/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/random-team-maker/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -2131,80 +2167,158 @@
     <priority>0.90</priority>
   </url>
   <url>
+    <loc>https://sopkit.space/mic-test/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/speaker-test/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/webcam-test/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/gamepad-tester/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/cps-test/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/mouse-test/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/reaction-time-test/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/refresh-rate-test/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/dead-pixel-test/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/online-notepad/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/teleprompter/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/coin-flip/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/hindi-typing-test/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://sopkit.space/seo-title-meta-description-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/keyword-density-checker/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/meta-tag-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/open-graph-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/seotoolkit/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/twitter-card-generator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/website-ranking-checker/</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/heading-hierarchy/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/social-meta-validator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/breadcrumb-schema-auditor/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/resource-hints-generator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/llms-txt-generator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/serp-snippet-preview/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -2276,7 +2390,7 @@
   </url>
   <url>
     <loc>https://sopkit.space/salary-calculator-india/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -2432,151 +2546,151 @@
   </url>
   <url>
     <loc>https://sopkit.space/hra-exemption-calculator/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/ppf-calculator/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/step-up-sip-calculator/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/cagr-calculator/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/percentage-change/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/time-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/scientific-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/simple-interest/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/rule-of-72/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/unit-price/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/vat-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/prime-checker/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/gcd-lcm/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/factorial-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/exponent-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/logarithm-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/modulo-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/quadratic-solver/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/fraction-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/split-bill/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/duration-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/add-days/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/electricity-cost-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pace-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/grade-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -2611,128 +2725,152 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://sopkit.space/swp-calculator/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/lumpsum-calculator/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/final-grade-calculator/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/concrete-calculator/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://sopkit.space/upsc-photo-resizer-350x350/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/upsc-photo-resizer/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/ssc-photo-resizer/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/signature-resizer-under-20kb/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/neet-photo-resizer/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/jee-photo-resizer/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/cuet-photo-resizer/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/ibps-photo-resizer/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pan-card-photo-resizer/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/passport-photo-maker/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/photo-compressor-under-50kb/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/form-image-size-checker/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/photo-name-date-editor/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/jpg-to-pdf-exam-forms/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/pdf-compressor-under-200kb/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/rrb-group-d-photo-resizer/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/bmr-calculator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/tdee-calculator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/macro-calculator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/ideal-body-weight-calculator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/body-fat-calculator/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -2804,283 +2942,283 @@
   </url>
   <url>
     <loc>https://sopkit.space/csv-studio/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/csv-missing/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/csv-sort-filter/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/json-validator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/json-viewer/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/json-paths-list/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/sqlite-playground/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/csv-compare-by-key/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/csv-append-by-header/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/csv-split-by-value/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/csv-dedupe-by-column/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/gpx-to-geojson/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/geojson-to-wkt/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/benchmark-comparison/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/noise-texture-generator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/px-to-rem/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/viewport-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/grid-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/type-scale/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/svg-optimizer/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/responsive-font-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/3d-model-viewer/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/mermaid-diagram-editor/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/sequence-diagram-generator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/css-clip-path-generator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/batch-images/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/hex-viewer/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/file-inspector/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/zip-studio/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://sopkit.space/folder-inspector/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/receipt-generator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/quote-generator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/bill-generator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/expense-report/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/packing-slip/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/markup-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/revenue-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/commission-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/roas-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/conversion-rate/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/ctr-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/cpc-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/invoice-hours/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/purchase-order/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/proforma-invoice/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/credit-note/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://sopkit.space/meeting-cost-calculator/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -3110,6 +3248,12 @@
   </url>
   <url>
     <loc>https://sopkit.space/blog/page/5/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/blog/page/6/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.75</priority>
@@ -3435,6 +3579,54 @@
   <url>
     <loc>https://sopkit.space/blog/how-to-create-a-strong-password-you-can-remember/</loc>
     <lastmod>2026-11-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/blog/check-and-change-monitor-refresh-rate/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/blog/controller-stick-drift-test-and-fix/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/blog/excel-to-pdf-fit-all-columns-on-one-page/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/blog/lumpsum-vs-sip-which-gives-more/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/blog/microphone-not-working-how-to-test-and-fix/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/blog/open-heic-files-on-windows-android-and-convert/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/blog/swp-vs-fd-monthly-income-how-long-money-lasts/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://sopkit.space/blog/what-grade-do-i-need-on-my-final-exam/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
