@@ -46,7 +46,8 @@ function ToolArticle({
 	let pendingList: string[] = [];
 	const flushList = (key: number) => {
 		if (pendingList.length > 0) {
-			blocks.push({ kind: "list", items: pendingList, key });
+			// Half a step back, so the list never shares a key with the line after it.
+			blocks.push({ kind: "list", items: pendingList, key: key - 0.5 });
 			pendingList = [];
 		}
 	};
