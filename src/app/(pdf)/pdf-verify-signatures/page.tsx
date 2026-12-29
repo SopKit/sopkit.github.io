@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Verify PDF Digital Signatures",
-	description: "Inspect embedded PDF PKCS#7 signatures, ByteRange byte integrity, and revision coverage locally. Runs locally in your browser with most tools process on-device.",
+	description: "Inspect embedded PDF PKCS#7 signatures, ByteRange byte integrity, and revision coverage locally. Runs locally in your browser, no signup.",
 	route: "/pdf-verify-signatures",
 	category: "pdf",
 });

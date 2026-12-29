@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF to HTML",
-	description: "Convert the text layer into simple semantic HTML. Free PDF to HTML on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Convert the text layer into simple semantic HTML. Free PDF to HTML on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/pdf-to-html",
 	category: "pdf",
 });

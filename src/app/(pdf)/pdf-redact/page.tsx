@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Redact PDF (secure)",
-	description: "Black out text so it’s truly removed, search or draw, then flatten. Free Redact PDF (secure) on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Black out text so it’s truly removed, search or draw, then flatten. Free Redact PDF (secure) on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/pdf-redact",
 	category: "pdf",
 });

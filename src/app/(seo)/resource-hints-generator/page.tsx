@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Resource Hints Generator",
-	description: "Generate preconnect, preload, prefetch and DNS-prefetch HTML tags. Free Resource Hints Generator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Generate preconnect, preload, prefetch and DNS-prefetch HTML tags. Free Resource Hints Generator on SopKit. Works in your browser, no signup.",
 	route: "/resource-hints-generator",
 	category: "seo",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Credit Note",
-	description: "Credit notes for refunds and invoice corrections. Free Credit Note on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Credit notes for refunds and invoice corrections. Free Credit Note on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/credit-note",
 	category: "business",
 });

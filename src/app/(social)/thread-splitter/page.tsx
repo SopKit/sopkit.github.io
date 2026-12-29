@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Thread Splitter",
-	description: "Split long text into numbered posts for X, Threads, Bluesky or Mastodon. Free Thread Splitter on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Split long text into numbered posts for X, Threads, Bluesky or Mastodon. Free Thread Splitter on SopKit. Runs locally in your browser, no signup.",
 	route: "/thread-splitter",
 	category: "social",
 });

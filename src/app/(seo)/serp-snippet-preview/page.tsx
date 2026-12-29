@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Search Snippet Preview",
-	description: "Preview a title, URL and description with approximate truncation. Free Search Snippet Preview on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Preview a title, URL and description with approximate truncation. Free Search Snippet Preview on SopKit. Works in your browser, no signup.",
 	route: "/serp-snippet-preview",
 	category: "seo",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Benchmark Comparison",
-	description: "Compare medians, means and percentile timings from two sets of runs. Free Benchmark Comparison on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Compare medians, means and percentile timings from two sets of runs. Free Benchmark Comparison on SopKit. Runs locally in your browser, no signup.",
 	route: "/benchmark-comparison",
 	category: "data",
 });

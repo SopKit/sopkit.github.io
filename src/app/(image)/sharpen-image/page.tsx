@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Sharpen Image",
-	description: "Crisper detail. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
+	description: "Crisper detail. Free Sharpen Image on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/sharpen-image",
 	category: "image",
 });

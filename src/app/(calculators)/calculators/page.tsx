@@ -5,7 +5,7 @@ import CollectionPageJsonLd from "@/components/seo/CollectionPageJsonLd";
 
 export const metadata = generateToolMetadata({
 	name: "Calculators",
-	description: "Privacy-friendly, browser-based calculators. Run secure local processing in your browser with local-first processing for most tools. Fast, safe, and free forever.",
+	description: "Free online calculators for loans, GPA, percentages, dates, science and construction. Runs in your browser, with no signup or install.",
 	route: "/calculators",
 	category: "calculators",
 });

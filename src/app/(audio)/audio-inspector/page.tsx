@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Audio Inspector",
-	description: "Format, duration, sample rate, tags and waveform. Free Audio Inspector on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Format, duration, sample rate, tags and waveform. Free Audio Inspector on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/audio-inspector",
 	category: "audio",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF to Markdown",
-	description: "Extract selectable text with a Markdown heading for each page. Free PDF to Markdown on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Extract selectable text with a Markdown heading for each page. Free PDF to Markdown on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/pdf-to-markdown",
 	category: "pdf",
 });

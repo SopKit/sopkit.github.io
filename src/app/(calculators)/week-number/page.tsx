@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Week Number",
-	description: "ISO week number, day of year and week date ranges. Free Week Number on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "ISO week number, day of year and week date ranges. Free Week Number on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/week-number",
 	category: "calculators",
 });

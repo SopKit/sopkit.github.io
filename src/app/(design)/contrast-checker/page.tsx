@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Contrast Checker",
-	description: "WCAG 2 contrast ratio for text and UI. Free Contrast Checker on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "WCAG 2 contrast ratio for text and UI. Free Contrast Checker on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/contrast-checker",
 	category: "design",
 });

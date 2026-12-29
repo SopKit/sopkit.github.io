@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Nano ID Generator",
-	description: "Short, URL-safe random IDs with custom alphabets. Free Nano ID Generator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Short, URL-safe random IDs with custom alphabets. Free Nano ID Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/nanoid-generator",
 	category: "developer",
 });

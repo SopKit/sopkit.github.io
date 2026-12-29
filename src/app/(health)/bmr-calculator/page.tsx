@@ -7,7 +7,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "BMR Calculator (Basal Metabolic Rate)",
-	description: "Privacy-friendly, browser-based bmr calculator (basal metabolic rate). Run secure local processing in your browser with local-first processing for most tools and no data selling. No AI training on your data. Fast, safe, and free forever.",
+	description: "Privacy-friendly, browser-based bmr calculator (basal metabolic rate). Runs in your browser with no signup and no data selling. No AI training on your data. Free to use.",
 	route: "/bmr-calculator",
 	category: "health",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "kebab-case",
-	description: "Convert text to kebab-case. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
+	description: "Convert text to kebab-case. Free kebab-case on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/kebab-case",
 	category: "text",
 });

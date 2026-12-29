@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSV Validator",
-	description: "Find ragged rows, duplicate headers and parse errors. Free CSV Validator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Find ragged rows, duplicate headers and parse errors. Free CSV Validator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/csv-validator",
 	category: "data",
 });

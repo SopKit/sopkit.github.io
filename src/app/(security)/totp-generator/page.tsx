@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "2FA Code Generator (TOTP)",
-	description: "Live authenticator codes from a secret or otpauth:// link, plus setup QR codes. Runs locally in your browser with most tools process on-device.",
+	description: "Live authenticator codes from a secret or otpauth:// link, plus setup QR codes. Free 2FA Code Generator (TOTP) on SopKit. Runs in your browser.",
 	route: "/totp-generator",
 	category: "security",
 });

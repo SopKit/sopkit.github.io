@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Sepia Filter",
-	description: "Warm vintage brown tones. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
+	description: "Warm vintage brown tones. Free Sepia Filter on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/sepia-filter",
 	category: "image",
 });

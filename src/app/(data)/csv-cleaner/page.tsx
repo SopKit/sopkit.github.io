@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSV Cleaner",
-	description: "Trim, dedupe, rename, split and convert columns. Free CSV Cleaner on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Trim, dedupe, rename, split and convert columns. Free CSV Cleaner on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/csv-cleaner",
 	category: "data",
 });

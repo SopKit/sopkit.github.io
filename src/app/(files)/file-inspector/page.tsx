@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "File Inspector",
-	description: "Type, signature, metadata and hex for any file. Free File Inspector on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Type, signature, metadata and hex for any file. Free File Inspector on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/file-inspector",
 	category: "files",
 });

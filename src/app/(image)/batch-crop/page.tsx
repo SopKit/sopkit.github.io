@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Batch Crop to Ratio",
-	description: "Crop many images to 1:1, 4:5, 16:9 and more. Free Batch Crop to Ratio on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Crop many images to 1:1, 4:5, 16:9 and more. Free Batch Crop to Ratio on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/batch-crop",
 	category: "image",
 });

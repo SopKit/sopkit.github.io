@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "YouTube Banner (2560×1440)",
-	description: "Channel art with the TV/desktop/mobile safe area. Free YouTube Banner (2560×1440) on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Channel art with the TV/desktop/mobile safe area. Free YouTube Banner (2560×1440) on SopKit. Works in your browser, with no signup and nothing to install.",
 	route: "/youtube-banner-image",
 	category: "social",
 });

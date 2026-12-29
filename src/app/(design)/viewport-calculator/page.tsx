@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Viewport Unit Calculator",
-	description: "vw, vh, vmin and vmax to pixels. Free Viewport Unit Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "vw, vh, vmin and vmax to pixels. Free Viewport Unit Calculator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/viewport-calculator",
 	category: "design",
 });

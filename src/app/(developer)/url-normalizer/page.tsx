@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "URL Normalizer",
-	description: "Normalize absolute HTTP and HTTPS URLs with the browser URL parser. Free URL Normalizer on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Normalize absolute HTTP and HTTPS URLs with the browser URL parser. Free URL Normalizer on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/url-normalizer",
 	category: "developer",
 });

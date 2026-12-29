@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "HTML to Markdown",
-	description: "Convert HTML (sanitized first) into Markdown. Free HTML to Markdown on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Convert HTML (sanitized first) into Markdown. Free HTML to Markdown on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/html-to-markdown",
 	category: "text",
 });

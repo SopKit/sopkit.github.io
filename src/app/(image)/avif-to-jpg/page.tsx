@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "AVIF to JPG",
-	description: "Convert AVIF images to JPG, one or many. Free AVIF to JPG on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Convert AVIF images to JPG, one or many. Free AVIF to JPG on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/avif-to-jpg",
 	category: "image",
 });

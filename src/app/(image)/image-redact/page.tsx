@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Blur & Redact",
-	description: "Hide faces, names and numbers before sharing. Free Blur & Redact on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Hide faces, names and numbers before sharing. Free Blur & Redact on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/image-redact",
 	category: "image",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Merge Front & Back Scans",
-	description: "Interleave two PDFs: front 1, back 1, front 2…. Free Merge Front & Back Scans on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Interleave two PDFs: front 1, back 1, front 2…. Free Merge Front & Back Scans on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/pdf-interleave",
 	category: "pdf",
 });

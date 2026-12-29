@@ -9,6 +9,7 @@ import {
   formatSeoDescription,
 } from "../../src/seo/metadata";
 import { generateToolMetadata } from "../../src/lib/seo";
+import toolsData from "../../src/constants/tools.json";
 
 describe("SEO Platform & Canonical Resolution", () => {
   it("normalizes canonical URLs properly", () => {
@@ -65,6 +66,20 @@ describe("Metadata Constructor Engine", () => {
 
     const long = "A".repeat(90) + " " + "B".repeat(90);
     expect(formatSeoDescription(long).length).toBeLessThanOrEqual(160);
+  });
+
+  it("leaves complete descriptions alone instead of appending filler", () => {
+    const complete = "Lay out many images in a captioned grid. Free Contact Sheet on SopKit. Runs locally in your browser, no signup.";
+    expect(formatSeoDescription(complete)).toBe(complete);
+  });
+
+  it("keeps registry descriptions readable and free of find-and-replace debris", () => {
+    const debris = /with most tools process|this tool most tools|with local-first processing for most tools/i;
+    const broken = Object.values((toolsData as any).categories)
+      .flatMap((category: any) => category.tools ?? [])
+      .filter((tool: any) => debris.test(`${tool.description} ${tool.seoDescription}`))
+      .map((tool: any) => tool.id);
+    expect(broken).toEqual([]);
   });
 
   it("emits no keywords meta and derives the OpenGraph image type from the extension", () => {

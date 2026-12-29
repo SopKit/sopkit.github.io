@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF to PNG",
-	description: "Render pages as lossless PNG images. Free PDF to PNG on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Render pages as lossless PNG images. Free PDF to PNG on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/pdf-to-png",
 	category: "pdf",
 });

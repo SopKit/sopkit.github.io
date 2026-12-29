@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Colorize Image",
-	description: "Tint a whole image with one color. Free Colorize Image on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Tint a whole image with one color. Free Colorize Image on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/colorize-image",
 	category: "image",
 });

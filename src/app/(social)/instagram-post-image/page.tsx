@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Instagram Post (1080×1080)",
-	description: "Square posts. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
+	description: "Square posts. Free Instagram Post (1080×1080) on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/instagram-post-image",
 	category: "social",
 });

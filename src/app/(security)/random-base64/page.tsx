@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Random Base64 / Key Generator",
-	description: "Secure random bytes as hex, Base64 and Base64URL. Free Random Base64 / Key Generator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Secure random bytes as hex, Base64 and Base64URL. Free Random Base64 / Key Generator on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/random-base64",
 	category: "security",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "TOML Validator",
-	description: "Check TOML syntax and see parser diagnostics. Free TOML Validator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Check TOML syntax and see parser diagnostics. Free TOML Validator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/toml-validator",
 	category: "developer",
 });

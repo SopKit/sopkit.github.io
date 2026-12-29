@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "RSA Key Generator",
-	description: "2048–4096-bit RSA keys in PEM (SPKI / PKCS#8). Free RSA Key Generator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "2048–4096-bit RSA keys in PEM (SPKI / PKCS#8). Free RSA Key Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/rsa-key-generator",
 	category: "security",
 });

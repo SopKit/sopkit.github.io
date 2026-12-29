@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Batch Compressor",
-	description: "Compress a whole folder of images. Free Batch Compressor on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Compress a whole folder of images. Free Batch Compressor on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/batch-compress",
 	category: "image",
 });

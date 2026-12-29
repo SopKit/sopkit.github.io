@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "HTTP Headers Reference",
-	description: "What every common request and response header does. Free HTTP Headers Reference on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "What every common request and response header does. Free HTTP Headers Reference on SopKit. Works in your browser, with no signup and nothing to install.",
 	route: "/http-headers-reference",
 	category: "developer",
 });

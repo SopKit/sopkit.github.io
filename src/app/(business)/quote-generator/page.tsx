@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Quote / Estimate Generator",
-	description: "Price quotes with validity dates. Free Quote / Estimate Generator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Price quotes with validity dates. Free Quote / Estimate Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/quote-generator",
 	category: "business",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON Redactor",
-	description: "Replace values by JSON Pointer or exact property name without changing other values. Runs locally in your browser with most tools process on-device.",
+	description: "Replace values by JSON Pointer or exact property name without changing other values. Free JSON Redactor on SopKit. Runs locally in your browser, no signup.",
 	route: "/json-redactor",
 	category: "data",
 });

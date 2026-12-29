@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Logarithm Calculator",
-	description: "log in any base, ln and log₂. Free Logarithm Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "log in any base, ln and log₂. Free Logarithm Calculator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/logarithm-calculator",
 	category: "calculators",
 });

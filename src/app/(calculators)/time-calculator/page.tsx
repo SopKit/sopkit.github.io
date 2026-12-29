@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Time Calculator",
-	description: "Add and subtract hours, minutes and seconds. Free Time Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Add and subtract hours, minutes and seconds. Free Time Calculator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/time-calculator",
 	category: "calculators",
 });

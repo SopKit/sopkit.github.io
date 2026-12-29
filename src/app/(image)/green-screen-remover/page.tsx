@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Green Screen Remover",
-	description: "Chroma-key green or blue backgrounds with spill suppression. Free Green Screen Remover on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Chroma-key green or blue backgrounds with spill suppression. Free Green Screen Remover on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/green-screen-remover",
 	category: "image",
 });

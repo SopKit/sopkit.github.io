@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JavaScript Playground",
-	description: "Run JavaScript with a console, no network access. Free JavaScript Playground on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Run JavaScript with a console, no network access. Free JavaScript Playground on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/javascript-playground",
 	category: "developer",
 });

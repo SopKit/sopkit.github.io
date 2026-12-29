@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Unicode Character Inspector",
-	description: "Inspect code points, UTF-8 bytes, UTF-16 code units and character types. Runs locally in your browser with most tools process on-device.",
+	description: "Inspect code points, UTF-8 bytes, UTF-16 code units and character types. Free Unicode Character Inspector on SopKit. Runs locally in your browser, no signup.",
 	route: "/unicode-inspector",
 	category: "developer",
 });

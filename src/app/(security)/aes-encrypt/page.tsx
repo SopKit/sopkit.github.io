@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "AES-256-GCM Text Encryption",
-	description: "Encrypt and decrypt sensitive text locally with AES-256-GCM and PBKDF2 key derivation. Runs locally in your browser with most tools process on-device.",
+	description: "Encrypt and decrypt sensitive text locally with AES-256-GCM and PBKDF2 key derivation. Free AES-256-GCM Text Encryption on SopKit. Runs in your browser.",
 	route: "/aes-encrypt",
 	category: "security",
 });

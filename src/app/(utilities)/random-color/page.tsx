@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Random Color Generator",
-	description: "Random colors with HEX, RGB and HSL. Free Random Color Generator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Random colors with HEX, RGB and HSL. Free Random Color Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/random-color",
 	category: "utilities",
 });

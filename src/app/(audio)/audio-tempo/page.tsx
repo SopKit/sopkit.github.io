@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Change Tempo (Keep Pitch)",
-	description: "Faster or slower audio without the chipmunk effect. Free Change Tempo (Keep Pitch) on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Faster or slower audio without the chipmunk effect. Free Change Tempo (Keep Pitch) on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/audio-tempo",
 	category: "audio",
 });

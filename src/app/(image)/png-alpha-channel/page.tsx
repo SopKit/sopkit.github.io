@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PNG Alpha Channel",
-	description: "Extract, flatten or invert a still PNG’s transparency. Free PNG Alpha Channel on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Extract, flatten or invert a still PNG’s transparency. Free PNG Alpha Channel on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/png-alpha-channel",
 	category: "image",
 });

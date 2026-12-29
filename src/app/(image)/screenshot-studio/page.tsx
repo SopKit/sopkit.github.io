@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Screenshot Studio",
-	description: "Frame screenshots with backgrounds, shadows and annotations. Free Screenshot Studio on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Frame screenshots with backgrounds, shadows and annotations. Free Screenshot Studio on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/screenshot-studio",
 	category: "image",
 });

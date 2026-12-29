@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Trim Video",
-	description: "Cut a clip out of a video and save it (re-encoded in real time). Free Trim Video on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Cut a clip out of a video and save it (re-encoded in real time). Free Trim Video on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/video-trim",
 	category: "video",
 });

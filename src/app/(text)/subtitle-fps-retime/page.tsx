@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Subtitle Frame Rate Retime",
-	description: "Scale subtitle timestamps from one frame rate to another. Free Subtitle Frame Rate Retime on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Scale subtitle timestamps from one frame rate to another. Free Subtitle Frame Rate Retime on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/subtitle-fps-retime",
 	category: "text",
 });

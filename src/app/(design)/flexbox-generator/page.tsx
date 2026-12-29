@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSS Flexbox Generator",
-	description: "Preview and generate CSS for a flex layout. Free CSS Flexbox Generator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Preview and generate CSS for a flex layout. Free CSS Flexbox Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/flexbox-generator",
 	category: "design",
 });

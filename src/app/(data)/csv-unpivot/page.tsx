@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSV Unpivot",
-	description: "Unpivot columns into name and value rows. Free CSV Unpivot on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Unpivot columns into name and value rows. Free CSV Unpivot on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/csv-unpivot",
 	category: "data",
 });

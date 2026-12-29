@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Random Picker",
-	description: "Pick winners or shuffle a list fairly. Free Random Picker on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Pick winners or shuffle a list fairly. Free Random Picker on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/random-picker",
 	category: "utilities",
 });

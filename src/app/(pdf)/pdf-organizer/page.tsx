@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Page Organizer",
-	description: "Visual page grid for any document. Free Page Organizer on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Visual page grid for any document. Free Page Organizer on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/pdf-organizer",
 	category: "pdf",
 });

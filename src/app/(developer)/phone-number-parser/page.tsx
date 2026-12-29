@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Phone Number Parser",
-	description: "Validate and format phone numbers with offline numbering data. Free Phone Number Parser on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Validate and format phone numbers with offline numbering data. Free Phone Number Parser on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/phone-number-parser",
 	category: "developer",
 });

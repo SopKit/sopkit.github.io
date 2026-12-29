@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Merge vCard Files",
-	description: "Combine contact files with optional deduplication by email or phone. Free Merge vCard Files on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Combine contact files with optional deduplication by email or phone. Free Merge vCard Files on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/vcard-merge",
 	category: "data",
 });

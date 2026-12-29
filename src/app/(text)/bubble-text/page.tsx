@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Bubble Text",
-	description: "Ⓒⓘⓡⓒⓛⓔⓓ and squared letters. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
+	description: "Ⓒⓘⓡⓒⓛⓔⓓ and squared letters. Free Bubble Text on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/bubble-text",
 	category: "text",
 });

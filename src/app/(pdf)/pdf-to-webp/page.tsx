@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF to WebP",
-	description: "Render pages as WebP images (where the browser supports it). Free PDF to WebP on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Render pages as WebP images (where the browser supports it). Free PDF to WebP on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/pdf-to-webp",
 	category: "pdf",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Sprite Sheet Generator",
-	description: "Pack icons or frames into one PNG with CSS and JSON. Free Sprite Sheet Generator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Pack icons or frames into one PNG with CSS and JSON. Free Sprite Sheet Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/sprite-sheet-generator",
 	category: "image",
 });

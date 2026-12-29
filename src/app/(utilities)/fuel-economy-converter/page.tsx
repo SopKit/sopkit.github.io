@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Fuel Economy Converter",
-	description: "Convert US MPG, imperial MPG, liters per 100 km and other fuel economy units. Runs locally in your browser with most tools process on-device.",
+	description: "Convert US MPG, imperial MPG, liters per 100 km and other fuel economy units. Free Fuel Economy Converter on SopKit. Runs locally in your browser, no signup.",
 	route: "/fuel-economy-converter",
 	category: "utilities",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "GitHub URL Parser",
-	description: "Owner, repo, branch and path, plus raw, clone and ZIP links. Free GitHub URL Parser on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Owner, repo, branch and path, plus raw, clone and ZIP links. Free GitHub URL Parser on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/github-url-parser",
 	category: "developer",
 });

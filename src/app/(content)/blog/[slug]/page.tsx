@@ -172,7 +172,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 						<p className="text-sm sm:text-base leading-relaxed text-muted-foreground max-w-2xl">
 							{article.description}
 						</p>
-						<div className="flex items-center gap-4 text-xs font-semibold text-muted-foreground/80 pt-2">
+						<div className="flex items-center gap-4 text-xs font-semibold text-muted-foreground pt-2">
 							<span className="flex items-center gap-1">
 								<Calendar className="h-3.5 w-3.5" />
 								<time dateTime={article.date}>Published {article.date}</time>
@@ -243,7 +243,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 												);
 											}
 											return (
-												<p key={paragraph} className="text-base leading-relaxed text-muted-foreground/90">
+												<p key={paragraph} className="text-base leading-relaxed text-muted-foreground">
 													{paragraph}
 												</p>
 											);

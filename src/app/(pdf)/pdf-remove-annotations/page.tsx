@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Remove PDF Annotations",
-	description: "Remove selected markup or links while retaining form fields. Free Remove PDF Annotations on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Remove selected markup or links while retaining form fields. Free Remove PDF Annotations on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/pdf-remove-annotations",
 	category: "pdf",
 });

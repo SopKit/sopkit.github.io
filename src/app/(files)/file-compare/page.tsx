@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "File Compare",
-	description: "Check whether two files are byte-for-byte identical. Free File Compare on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Check whether two files are byte-for-byte identical. Free File Compare on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/file-compare",
 	category: "files",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "IP Address Converter",
-	description: "IPv4 as integer, hex, binary and IPv4-mapped IPv6. Free IP Address Converter on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "IPv4 as integer, hex, binary and IPv4-mapped IPv6. Free IP Address Converter on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/ip-converter",
 	category: "developer",
 });

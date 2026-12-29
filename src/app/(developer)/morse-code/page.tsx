@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Morse Code Translator",
-	description: "Text ⇄ Morse code. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
+	description: "Text ⇄ Morse code. Free Morse Code Translator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/morse-code",
 	category: "developer",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Video Metadata",
-	description: "Duration, resolution and frame preview. Free Video Metadata on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Duration, resolution and frame preview. Free Video Metadata on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/video-inspector",
 	category: "video",
 });

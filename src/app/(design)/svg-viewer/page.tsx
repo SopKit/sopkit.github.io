@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "SVG Viewer",
-	description: "Preview and inspect SVG safely. Free SVG Viewer on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Preview and inspect SVG safely. Free SVG Viewer on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/svg-viewer",
 	category: "design",
 });

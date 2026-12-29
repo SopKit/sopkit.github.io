@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Halftone Generator",
-	description: "Comic-style dot screens. Free Halftone Generator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Comic-style dot screens. Free Halftone Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/halftone-generator",
 	category: "image",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "robots.txt Tester",
-	description: "Test a URL and crawler against pasted robots.txt rules. Free robots.txt Tester on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Test a URL and crawler against pasted robots.txt rules. Free robots.txt Tester on SopKit. Works in your browser, with no signup and nothing to install.",
 	route: "/robots-txt-tester",
 	category: "seo",
 });

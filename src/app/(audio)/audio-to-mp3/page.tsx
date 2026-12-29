@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Audio and Video to MP3",
-	description: "Encode audio or a supported video soundtrack as MP3. Free Audio and Video to MP3 on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Encode audio or a supported video soundtrack as MP3. Free Audio and Video to MP3 on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/audio-to-mp3",
 	category: "audio",
 });

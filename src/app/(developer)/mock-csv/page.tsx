@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Mock CSV Generator",
-	description: "Synthetic CSV datasets from a schema. Free Mock CSV Generator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Synthetic CSV datasets from a schema. Free Mock CSV Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/mock-csv",
 	category: "developer",
 });

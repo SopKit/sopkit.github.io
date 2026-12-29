@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Page Labels",
-	description: "Replace PDF navigation labels with custom numbering or prefixes. Free PDF Page Labels on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Replace PDF navigation labels with custom numbering or prefixes. Free PDF Page Labels on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/pdf-page-labels",
 	category: "pdf",
 });

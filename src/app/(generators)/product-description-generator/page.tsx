@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Product Description Generator",
-	description: "Privacy-friendly, browser-based product description generation. Run secure local processing in your browser with local-first processing for most tools and no data selling. No AI training on your data. Fast, safe, and free forever.",
+	description: "Privacy-friendly, browser-based product description generation. Runs in your browser with no signup and no data selling. No AI training on your data. Free to use.",
 	route: "/product-description-generator",
 	category: "generators",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "LinkedIn Post (1200×627)",
-	description: "Feed images and article covers. Free LinkedIn Post (1200×627) on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Feed images and article covers. Free LinkedIn Post (1200×627) on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/linkedin-post-image",
 	category: "social",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Social Metadata Validator",
-	description: "Check Open Graph and Twitter metadata in pasted HTML. Free Social Metadata Validator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Check Open Graph and Twitter metadata in pasted HTML. Free Social Metadata Validator on SopKit. Works in your browser, with no signup and nothing to install.",
 	route: "/social-meta-validator",
 	category: "seo",
 });

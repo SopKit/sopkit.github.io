@@ -5,7 +5,7 @@ import CollectionPageJsonLd from "@/components/seo/CollectionPageJsonLd";
 
 export const metadata = generateToolMetadata({
 	name: "Text Tools",
-	description: "Private Text Tools: privately convert web data entirely in your browser. browser-based sandbox — most tools process on-device, no AI training on your files. Unlike tools that sell your data, most SopKit tools process on-device. Free, instant, and secure.",
+	description: "Private Text Tools: privately convert web data entirely in your browser. Most tools process files on your device, with no AI training on them. Free, no signup.",
 	route: "/text-tools",
 	category: "utilities",
 });

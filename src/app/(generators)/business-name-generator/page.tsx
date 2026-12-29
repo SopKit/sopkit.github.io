@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Business Name Generator",
-	description: "Privacy-friendly, browser-based business name generation. Run secure local processing in your browser with local-first processing for most tools and no data selling. No AI training on your data. Fast, safe, and free forever.",
+	description: "Privacy-friendly, browser-based business name generation. Runs in your browser with no signup and no data selling. No AI training on your data. Free to use.",
 	route: "/business-name-generator",
 	category: "generators",
 });

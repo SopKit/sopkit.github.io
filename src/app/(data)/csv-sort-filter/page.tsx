@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Sort & Filter Data",
-	description: "Sort by any column and filter rows instantly. Free Sort & Filter Data on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Sort by any column and filter rows instantly. Free Sort & Filter Data on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/csv-sort-filter",
 	category: "data",
 });

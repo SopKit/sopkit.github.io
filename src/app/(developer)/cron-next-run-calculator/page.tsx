@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Cron Next Run Calculator",
-	description: "Calculate upcoming cron runs in a chosen time zone. Free Cron Next Run Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Calculate upcoming cron runs in a chosen time zone. Free Cron Next Run Calculator on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/cron-next-run-calculator",
 	category: "developer",
 });

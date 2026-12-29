@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSV Charts",
-	description: "Bar, line, histogram, scatter and pie charts. Free CSV Charts on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Bar, line, histogram, scatter and pie charts. Free CSV Charts on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/csv-chart",
 	category: "data",
 });

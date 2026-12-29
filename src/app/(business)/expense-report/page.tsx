@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Expense Report",
-	description: "Itemized expenses for reimbursement. Free Expense Report on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Itemized expenses for reimbursement. Free Expense Report on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/expense-report",
 	category: "business",
 });

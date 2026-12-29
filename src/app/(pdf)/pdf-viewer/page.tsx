@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Viewer",
-	description: "Fast, private PDF reading with zoom and search. Free PDF Viewer on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Fast, private PDF reading with zoom and search. Free PDF Viewer on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/pdf-viewer",
 	category: "pdf",
 });

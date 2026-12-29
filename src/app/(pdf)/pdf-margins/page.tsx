@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Add Margins to PDF",
-	description: "Add white space around pages for binding or notes. Free Add Margins to PDF on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Add white space around pages for binding or notes. Free Add Margins to PDF on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/pdf-margins",
 	category: "pdf",
 });

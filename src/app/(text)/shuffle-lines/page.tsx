@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Shuffle Lines",
-	description: "Randomize the order of lines. Free Shuffle Lines on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Randomize the order of lines. Free Shuffle Lines on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/shuffle-lines",
 	category: "text",
 });

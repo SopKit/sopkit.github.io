@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Image Viewer",
-	description: "Zoom, pan and flip through images with the keyboard. Free Image Viewer on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Zoom, pan and flip through images with the keyboard. Free Image Viewer on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/image-viewer",
 	category: "image",
 });

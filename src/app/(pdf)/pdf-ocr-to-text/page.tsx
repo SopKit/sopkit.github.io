@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF OCR to Text",
-	description: "Recognize English text on scanned PDF pages locally without uploading your documents. Runs locally in your browser with most tools process on-device.",
+	description: "Recognize English text on scanned PDF pages locally without uploading your documents. Free PDF OCR to Text on SopKit. Runs locally in your browser, no signup.",
 	route: "/pdf-ocr-to-text",
 	category: "pdf",
 });

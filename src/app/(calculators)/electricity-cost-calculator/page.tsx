@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Electricity Cost Calculator",
-	description: "Running cost of a device per day, month and year. Free Electricity Cost Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Running cost of a device per day, month and year. Free Electricity Cost Calculator on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/electricity-cost-calculator",
 	category: "calculators",
 });

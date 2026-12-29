@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSV to SQL INSERT",
-	description: "INSERT statements (and CREATE TABLE) from CSV. Free CSV to SQL INSERT on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "INSERT statements (and CREATE TABLE) from CSV. Free CSV to SQL INSERT on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/csv-to-sql",
 	category: "developer",
 });

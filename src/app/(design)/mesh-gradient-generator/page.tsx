@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Mesh Gradient Generator",
-	description: "Soft, blended multi-color gradients. Free Mesh Gradient Generator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Soft, blended multi-color gradients. Free Mesh Gradient Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/mesh-gradient-generator",
 	category: "design",
 });

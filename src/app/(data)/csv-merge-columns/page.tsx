@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Column Merger",
-	description: "Join columns into one with a separator. Free Column Merger on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Join columns into one with a separator. Free Column Merger on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/csv-merge-columns",
 	category: "data",
 });

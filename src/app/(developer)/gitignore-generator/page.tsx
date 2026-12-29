@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Gitignore Generator",
-	description: "Combine templates for Node, Python, Go, Rust, Next.js, IDEs and OSes. Free Gitignore Generator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Combine templates for Node, Python, Go, Rust, Next.js, IDEs and OSes. Free Gitignore Generator on SopKit. Runs locally in your browser, no signup.",
 	route: "/gitignore-generator",
 	category: "developer",
 });

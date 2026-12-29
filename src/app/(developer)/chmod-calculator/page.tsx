@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "chmod Calculator",
-	description: "Unix permissions: checkboxes, octal, symbolic and umask. Free chmod Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Unix permissions: checkboxes, octal, symbolic and umask. Free chmod Calculator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/chmod-calculator",
 	category: "developer",
 });

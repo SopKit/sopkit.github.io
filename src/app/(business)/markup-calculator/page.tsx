@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Markup Calculator",
-	description: "Selling price from cost and markup. Free Markup Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Selling price from cost and markup. Free Markup Calculator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/markup-calculator",
 	category: "business",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Trim Transparent Image Edges",
-	description: "Crop transparent padding using an alpha threshold. Free Trim Transparent Image Edges on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Crop transparent padding using an alpha threshold. Free Trim Transparent Image Edges on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/image-auto-trim",
 	category: "image",
 });

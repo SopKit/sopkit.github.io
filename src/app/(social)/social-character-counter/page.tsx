@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Social Character Counter",
-	description: "Live limits for X, Instagram, LinkedIn, TikTok, YouTube, SEO and SMS. Runs locally in your browser with most tools process on-device.",
+	description: "Live limits for X, Instagram, LinkedIn, TikTok, YouTube, SEO and SMS. Free Social Character Counter on SopKit. Runs locally in your browser, no signup.",
 	route: "/social-character-counter",
 	category: "social",
 });

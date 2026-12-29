@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Statistics Calculator",
-	description: "Mean, median, mode, standard deviation, percentiles and outliers. Free Statistics Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Mean, median, mode, standard deviation, percentiles and outliers. Free Statistics Calculator on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/statistics-calculator",
 	category: "data",
 });

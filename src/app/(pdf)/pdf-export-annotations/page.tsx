@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Export PDF Annotations",
-	description: "Export PDF comments and link annotations as JSON. Free Export PDF Annotations on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Export PDF comments and link annotations as JSON. Free Export PDF Annotations on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/pdf-export-annotations",
 	category: "pdf",
 });

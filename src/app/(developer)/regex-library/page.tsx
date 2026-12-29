@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Regex Patterns",
-	description: "Ready-made patterns for emails, URLs, dates and more. Free Regex Patterns on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Ready-made patterns for emails, URLs, dates and more. Free Regex Patterns on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/regex-library",
 	category: "developer",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "KML to GeoJSON",
-	description: "Convert supported KML placemarks and tracks to GeoJSON. Free KML to GeoJSON on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Convert supported KML placemarks and tracks to GeoJSON. Free KML to GeoJSON on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/kml-to-geojson",
 	category: "data",
 });

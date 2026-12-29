@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Text ⇄ Unicode Code Points",
-	description: "U+0041 notation for every character. Free Text ⇄ Unicode Code Points on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "U+0041 notation for every character. Free Text ⇄ Unicode Code Points on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/code-point-converter",
 	category: "developer",
 });

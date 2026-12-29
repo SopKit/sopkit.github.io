@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON Viewer",
-	description: "Collapsible tree view for large documents. Free JSON Viewer on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Collapsible tree view for large documents. Free JSON Viewer on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/json-viewer",
 	category: "data",
 });

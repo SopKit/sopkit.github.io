@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "GeoJSON Coordinate Precision",
-	description: "Round coordinates to a selected number of decimal places. Free GeoJSON Coordinate Precision on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Round coordinates to a selected number of decimal places. Free GeoJSON Coordinate Precision on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/geojson-precision",
 	category: "data",
 });

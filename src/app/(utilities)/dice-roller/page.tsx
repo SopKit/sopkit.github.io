@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Dice Roller & Coin Flip",
-	description: "Roll any dice (d4–d100) or flip a coin. Free Dice Roller & Coin Flip on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Roll any dice (d4–d100) or flip a coin. Free Dice Roller & Coin Flip on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/dice-roller",
 	category: "utilities",
 });

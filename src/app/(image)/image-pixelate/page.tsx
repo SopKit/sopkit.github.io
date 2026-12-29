@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Pixelate",
-	description: "Pixelate selected areas of an image. Free Pixelate on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Pixelate selected areas of an image. Free Pixelate on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/image-pixelate",
 	category: "image",
 });

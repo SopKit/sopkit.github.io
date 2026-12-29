@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "camelCase",
-	description: "Convert text to camelCase. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
+	description: "Convert text to camelCase. Free camelCase on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/camel-case",
 	category: "text",
 });

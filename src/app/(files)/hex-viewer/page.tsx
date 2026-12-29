@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Hex Viewer",
-	description: "Raw bytes of any file in hex and ASCII, with search and an inspector. Free Hex Viewer on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Raw bytes of any file in hex and ASCII, with search and an inspector. Free Hex Viewer on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/hex-viewer",
 	category: "files",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Metronome",
-	description: "Accurate clicks with accents, 30–260 BPM. Free Metronome on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Accurate clicks with accents, 30–260 BPM. Free Metronome on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/metronome",
 	category: "audio",
 });

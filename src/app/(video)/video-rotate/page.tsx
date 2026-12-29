@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Rotate / Flip Video",
-	description: "Turn a sideways video upright or mirror it. Free Rotate / Flip Video on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Turn a sideways video upright or mirror it. Free Rotate / Flip Video on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/video-rotate",
 	category: "video",
 });

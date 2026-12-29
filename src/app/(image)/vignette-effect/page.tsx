@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Vignette",
-	description: "Darken the edges to focus attention. Free Vignette on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Darken the edges to focus attention. Free Vignette on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/vignette-effect",
 	category: "image",
 });

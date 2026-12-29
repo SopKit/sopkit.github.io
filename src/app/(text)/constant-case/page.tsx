@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CONSTANT_CASE",
-	description: "Convert text to CONSTANT_CASE. Free CONSTANT_CASE on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Convert text to CONSTANT_CASE. Free CONSTANT_CASE on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/constant-case",
 	category: "text",
 });

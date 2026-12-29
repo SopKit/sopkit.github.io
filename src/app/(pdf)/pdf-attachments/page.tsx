@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Attachment Extractor",
-	description: "List and save files embedded inside a PDF. Free PDF Attachment Extractor on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "List and save files embedded inside a PDF. Free PDF Attachment Extractor on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/pdf-attachments",
 	category: "pdf",
 });

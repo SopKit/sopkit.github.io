@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Base64 to PDF",
-	description: "Decode Base64 text or a PDF data URL into a downloadable PDF. Free Base64 to PDF on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Decode Base64 text or a PDF data URL into a downloadable PDF. Free Base64 to PDF on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/base64-to-pdf",
 	category: "pdf",
 });

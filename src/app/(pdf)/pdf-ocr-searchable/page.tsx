@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Make PDF Searchable with OCR",
-	description: "Add a searchable English OCR text layer to scanned PDFs locally in your browser. Runs locally in your browser with most tools process on-device.",
+	description: "Add a searchable English OCR text layer to scanned PDFs locally in your browser. Free Make PDF Searchable with OCR on SopKit. Runs in your browser.",
 	route: "/pdf-ocr-searchable",
 	category: "pdf",
 });

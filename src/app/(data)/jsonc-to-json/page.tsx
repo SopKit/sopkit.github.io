@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSONC to JSON",
-	description: "Remove comments and trailing commas from JSONC. Free JSONC to JSON on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Remove comments and trailing commas from JSONC. Free JSONC to JSON on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/jsonc-to-json",
 	category: "data",
 });

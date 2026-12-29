@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Sign PDF",
-	description: "Draw or type a signature and place it. Free Sign PDF on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Draw or type a signature and place it. Free Sign PDF on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/pdf-sign",
 	category: "pdf",
 });

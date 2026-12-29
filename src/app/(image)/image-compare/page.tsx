@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Image Compare",
-	description: "Compare two images with a slider or difference view. Free Image Compare on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Compare two images with a slider or difference view. Free Image Compare on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/image-compare",
 	category: "image",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Quadratic Equation Solver",
-	description: "Real and complex roots of ax² + bx + c. Free Quadratic Equation Solver on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Real and complex roots of ax² + bx + c. Free Quadratic Equation Solver on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/quadratic-solver",
 	category: "calculators",
 });

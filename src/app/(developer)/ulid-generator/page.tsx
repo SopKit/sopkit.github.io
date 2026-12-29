@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "ULID Generator",
-	description: "Generate sortable Crockford Base32 identifiers. Free ULID Generator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Generate sortable Crockford Base32 identifiers. Free ULID Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/ulid-generator",
 	category: "developer",
 });

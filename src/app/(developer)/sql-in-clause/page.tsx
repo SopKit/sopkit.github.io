@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "SQL IN Clause Generator",
-	description: "Turn a list of values into IN (…). Free SQL IN Clause Generator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Turn a list of values into IN (…). Free SQL IN Clause Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/sql-in-clause",
 	category: "developer",
 });

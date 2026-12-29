@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "IP Range to CIDR",
-	description: "The smallest set of CIDR blocks covering a range. Free IP Range to CIDR on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "The smallest set of CIDR blocks covering a range. Free IP Range to CIDR on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/ip-range-to-cidr",
 	category: "developer",
 });

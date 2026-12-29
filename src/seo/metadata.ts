@@ -106,18 +106,19 @@ export function formatSeoTitle(rawTitle: string): string {
 }
 
 /**
- * Format description strictly between 140 and 160 characters (ideal 150-160 chars)
+ * Keep descriptions within the 100-160 character band. Shorter copy is extended,
+ * longer copy is cut at a word boundary.
  */
 export function formatSeoDescription(rawDesc: string, toolName?: string): string {
   let desc = rawDesc.trim().replace(/\s+/g, " ");
 
-  // If already in optimal zone, return immediately
-  if (desc.length >= 140 && desc.length <= 160) {
+  // Anything already inside the 100-160 band is complete copy: appending filler
+  // would only add repeated boilerplate to the snippet.
+  if (desc.length >= 100 && desc.length <= 160) {
     return desc;
   }
 
-  // If shorter than 140 chars, enrich with privacy and browser sandbox guarantee
-  if (desc.length < 140) {
+  if (desc.length < 100) {
     const privacyAdd = " Fast, browser-based processing on SopKit. See the tool page for supported formats and privacy details.";
     if (desc.length + privacyAdd.length <= 160) {
       return `${desc}${privacyAdd}`;
@@ -325,7 +326,7 @@ export function constructCategoryMetadata(input: CategoryMetadataInput): Metadat
 
   const rawDesc =
     input.description ||
-    `Explore ${countStr}free online ${cleanName.toLowerCase()} on SopKit. Private, high-speed, browser-based utilities with local-first processing for most tools and no account required.`;
+    `Explore ${countStr}free online ${cleanName.toLowerCase()} on SopKit. Private, high-speed, browser-based utilities. Most process files on your device, and none need an account.`;
   const description = formatSeoDescription(rawDesc);
 
   const ogImageUrl = resolveOgImage(catSlug.replace(/-tools$/, ""), input.ogImage);

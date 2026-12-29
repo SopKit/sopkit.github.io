@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Barcode Generator",
-	description: "Generate Code 128, EAN-13, UPC-A, EAN-8, and Code 39 barcodes as downloadable SVG or PNG. Runs locally in your browser with most tools process on-device.",
+	description: "Generate Code 128, EAN-13, UPC-A, EAN-8, and Code 39 barcodes as downloadable SVG or PNG. Free Barcode Generator on SopKit. Runs in your browser.",
 	route: "/barcode-generator",
 	category: "utilities",
 });

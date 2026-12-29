@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "cURL Converter",
-	description: "Convert cURL commands into JavaScript fetch, Axios, cURL, or HTTPie code in your browser. Runs locally in your browser with most tools process on-device.",
+	description: "Convert cURL commands into JavaScript fetch, Axios, cURL, or HTTPie code in your browser. Free cURL Converter on SopKit. Runs in your browser.",
 	route: "/curl-converter",
 	category: "developer",
 });

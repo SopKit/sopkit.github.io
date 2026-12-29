@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Video Frame Extractor",
-	description: "Save frames at any time or interval as images. Free Video Frame Extractor on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Save frames at any time or interval as images. Free Video Frame Extractor on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/video-frames",
 	category: "video",
 });

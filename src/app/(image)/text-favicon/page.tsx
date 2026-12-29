@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Letter / Emoji Favicon",
-	description: "A favicon from a letter, initials or an emoji. Free Letter / Emoji Favicon on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "A favicon from a letter, initials or an emoji. Free Letter / Emoji Favicon on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/text-favicon",
 	category: "image",
 });

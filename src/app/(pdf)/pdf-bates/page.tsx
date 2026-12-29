@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Bates Numbering",
-	description: "Sequential legal numbering like ACME-000001. Free Bates Numbering on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Sequential legal numbering like ACME-000001. Free Bates Numbering on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/pdf-bates",
 	category: "pdf",
 });

@@ -5,7 +5,7 @@ import CollectionPageJsonLd from "@/components/seo/CollectionPageJsonLd";
 
 export const metadata = generateToolMetadata({
 	name: "SEO Tools",
-	description: "Privacy-friendly, browser-based SEO Tools. Run secure local processing in your browser with local-first processing for most tools. Fast, safe, and free forever.",
+	description: "Free SEO tools to check meta tags, headings, robots.txt, sitemaps, JSON-LD and search snippets. No signup, with results you can copy.",
 	route: "/seo-tools",
 	category: "seo",
 });

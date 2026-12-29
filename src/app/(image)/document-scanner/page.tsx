@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Document Scanner",
-	description: "Detect visible page edges in photos and export straightened PNG pages or one PDF. Runs locally in your browser with most tools process on-device.",
+	description: "Detect visible page edges in photos and export straightened PNG pages or one PDF. Free Document Scanner on SopKit. Runs locally in your browser, no signup.",
 	route: "/document-scanner",
 	category: "image",
 });

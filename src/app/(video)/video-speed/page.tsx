@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Change Video Speed",
-	description: "Speed up or slow down a video (audio pitch is kept). Free Change Video Speed on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Speed up or slow down a video (audio pitch is kept). Free Change Video Speed on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/video-speed",
 	category: "video",
 });

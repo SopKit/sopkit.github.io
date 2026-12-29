@@ -6,7 +6,7 @@ import CategoryToolGrid from "@/components/seo/CategoryToolGrid";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Tools",
-	description: "Private PDF Tools: privately compress PDF documents entirely in your browser. browser-based sandbox — most tools process on-device, no AI training on your files. Unlike tools that sell your data, most SopKit tools process on-device. Free, instant, and secure.",
+	description: "Private PDF Tools: privately compress PDF documents entirely in your browser. Most tools process files on your device, with no AI training on them. Free, no signup.",
 	route: "/pdf-tools",
 	category: "pdf",
 });
@@ -37,7 +37,7 @@ Unlike competitors who gate productivity behind paywalls and account creation, S
 			<CategoryToolGrid
 				categorySlug="pdf"
 				heading="All PDF tools"
-				intro="Every PDF utility on SopKit: merge, split, compress, convert, protect, and unlock documents with most tools processing on-device."
+				intro="Every PDF utility on SopKit: merge, split, compress, convert, protect, and unlock documents. Most tools process files on your device."
 			/>
 		</ToolLayout>
 	);

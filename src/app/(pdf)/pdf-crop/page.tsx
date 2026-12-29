@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Crop PDF",
-	description: "Trim page margins, with automatic white-space detection. Free Crop PDF on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Trim page margins, with automatic white-space detection. Free Crop PDF on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/pdf-crop",
 	category: "pdf",
 });

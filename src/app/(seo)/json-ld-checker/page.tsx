@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON-LD Structure Checker",
-	description: "Inspect JSON-LD entities and common Schema.org fields without fetching contexts. Runs locally in your browser with most tools process on-device.",
+	description: "Inspect JSON-LD entities and common Schema.org fields without fetching contexts. Free JSON-LD Structure Checker on SopKit. Works in your browser, no signup.",
 	route: "/json-ld-checker",
 	category: "seo",
 });

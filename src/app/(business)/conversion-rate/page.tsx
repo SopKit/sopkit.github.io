@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Conversion Rate Calculator",
-	description: "Conversions as a share of visitors. Free Conversion Rate Calculator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Conversions as a share of visitors. Free Conversion Rate Calculator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/conversion-rate",
 	category: "business",
 });

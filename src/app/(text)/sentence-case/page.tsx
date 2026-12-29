@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Sentence case",
-	description: "Convert text to Sentence case. Free Sentence case on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Convert text to Sentence case. Free Sentence case on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/sentence-case",
 	category: "text",
 });

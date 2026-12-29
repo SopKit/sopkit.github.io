@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Split Excel Workbook by Sheet",
-	description: "Export each sheet and its cell values as a separate XLSX workbook. Runs locally in your browser with most tools process on-device.",
+	description: "Export each sheet and its cell values as a separate XLSX workbook. Free Split Excel Workbook by Sheet on SopKit. Runs locally in your browser, no signup.",
 	route: "/xlsx-split-sheets",
 	category: "data",
 });

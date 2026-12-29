@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Reverse Pages",
-	description: "Flip the page order. Runs locally in your browser with most tools process on-device. Fast, free, and no signup needed.",
+	description: "Flip the page order. Free Reverse Pages on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/pdf-reverse",
 	category: "pdf",
 });

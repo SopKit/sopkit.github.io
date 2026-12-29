@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSV Delimiter Converter",
-	description: "Switch between comma, semicolon, tab and pipe. Free CSV Delimiter Converter on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Switch between comma, semicolon, tab and pipe. Free CSV Delimiter Converter on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/csv-delimiter-converter",
 	category: "data",
 });

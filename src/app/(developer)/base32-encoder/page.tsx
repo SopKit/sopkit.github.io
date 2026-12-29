@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Base32 Encode / Decode",
-	description: "RFC 4648 Base32 (used by TOTP secrets). Free Base32 Encode / Decode on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "RFC 4648 Base32 (used by TOTP secrets). Free Base32 Encode / Decode on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/base32-encoder",
 	category: "developer",
 });

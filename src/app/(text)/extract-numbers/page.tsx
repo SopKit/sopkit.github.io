@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Extract Numbers",
-	description: "Pull every number out of text. Free Extract Numbers on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Pull every number out of text. Free Extract Numbers on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/extract-numbers",
 	category: "text",
 });

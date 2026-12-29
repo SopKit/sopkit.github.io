@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Restrict PDF Permissions",
-	description: "Block copying, editing or printing without an open password. Free Restrict PDF Permissions on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Block copying, editing or printing without an open password. Free Restrict PDF Permissions on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/pdf-restrict",
 	category: "pdf",
 });

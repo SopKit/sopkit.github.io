@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Remove White Background",
-	description: "Turn white pixels transparent, including inside letters. Free Remove White Background on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Turn white pixels transparent, including inside letters. Free Remove White Background on SopKit. Runs locally in your browser, with no signup or install.",
 	route: "/remove-white-background",
 	category: "image",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Structure Inspector",
-	description: "Version, pages, fonts, attachments, color spaces and annotations. Free PDF Structure Inspector on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Version, pages, fonts, attachments, color spaces and annotations. Free PDF Structure Inspector on SopKit. Runs locally in your browser, no signup.",
 	route: "/pdf-structure",
 	category: "pdf",
 });

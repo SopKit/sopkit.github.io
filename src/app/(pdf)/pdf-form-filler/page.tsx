@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Form Filler",
-	description: "Inspect, fill or flatten AcroForm fields in a PDF. Free PDF Form Filler on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Inspect, fill or flatten AcroForm fields in a PDF. Free PDF Form Filler on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/pdf-form-filler",
 	category: "pdf",
 });

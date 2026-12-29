@@ -43,7 +43,7 @@ export default function ResourcesPage() {
 		},
 		{
 			title: "XML Sitemap",
-			desc: "Direct access to the complete XML sitemap directory listing all 1,200+ online utilities.",
+			desc: "Direct access to the complete XML sitemap directory of every indexable SopKit page.",
 			link: "/sitemap.xml",
 			icon: FileText,
 			external: true

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Image Dimensions",
-	description: "Width, height, aspect ratio and megapixels. Free Image Dimensions on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Width, height, aspect ratio and megapixels. Free Image Dimensions on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/image-dimensions",
 	category: "image",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Markdown Diff",
-	description: "Compare two Markdown documents line by line. Free Markdown Diff on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Compare two Markdown documents line by line. Free Markdown Diff on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/markdown-diff",
 	category: "text",
 });

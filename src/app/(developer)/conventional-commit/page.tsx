@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Conventional Commit Builder",
-	description: "Well-formed commit messages with type, scope and breaking changes. Runs locally in your browser with most tools process on-device.",
+	description: "Well-formed commit messages with type, scope and breaking changes. Free Conventional Commit Builder on SopKit. Runs locally in your browser, no signup.",
 	route: "/conventional-commit",
 	category: "developer",
 });

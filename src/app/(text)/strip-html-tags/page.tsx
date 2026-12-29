@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Strip HTML Tags",
-	description: "Plain text from HTML markup. Free Strip HTML Tags on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Plain text from HTML markup. Free Strip HTML Tags on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/strip-html-tags",
 	category: "text",
 });

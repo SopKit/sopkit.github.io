@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Stopwatch",
-	description: "Precise stopwatch with lap times. Free Stopwatch on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Precise stopwatch with lap times. Free Stopwatch on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/stopwatch",
 	category: "utilities",
 });

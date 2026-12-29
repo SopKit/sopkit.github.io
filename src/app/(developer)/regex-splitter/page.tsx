@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Regex Splitter",
-	description: "Split text on a regular expression. Free Regex Splitter on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Split text on a regular expression. Free Regex Splitter on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/regex-splitter",
 	category: "developer",
 });

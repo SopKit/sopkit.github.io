@@ -6,7 +6,7 @@ import TextToHandwriting from "@/components/tools/text/TextToHandwriting";
 
 export const metadata = generateToolMetadata({
 	name: "Text to Handwriting",
-	description: "Privacy-friendly, browser-based text to handwriting conversion. Run secure local processing in your browser with local-first processing for most tools and no data selling. No AI training on your data. Fast, safe, and free forever.",
+	description: "Privacy-friendly, browser-based text to handwriting conversion. Runs in your browser with no signup and no data selling. No AI training on your data. Free to use.",
 	route: "/text-to-handwriting",
 	category: "text",
 });

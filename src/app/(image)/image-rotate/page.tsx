@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Image Rotator",
-	description: "Rotate, flip and straighten images. Free Image Rotator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Rotate, flip and straighten images. Free Image Rotator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/image-rotate",
 	category: "image",
 });

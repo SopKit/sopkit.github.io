@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Mermaid Diagram Editor",
-	description: "Render Mermaid flowcharts and other supported diagrams and export SVG or PNG. Runs locally in your browser with most tools process on-device.",
+	description: "Render Mermaid flowcharts and other supported diagrams and export SVG or PNG. Free Mermaid Diagram Editor on SopKit. Runs locally in your browser, no signup.",
 	route: "/mermaid-diagram-editor",
 	category: "design",
 });

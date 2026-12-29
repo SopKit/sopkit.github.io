@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "YAML Formatter",
-	description: "Validate and format YAML, convert to JSON. Free YAML Formatter on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Validate and format YAML, convert to JSON. Free YAML Formatter on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/yaml-formatter",
 	category: "developer",
 });

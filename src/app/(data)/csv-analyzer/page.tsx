@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSV Analyzer",
-	description: "Column types, statistics, distributions and outliers. Free CSV Analyzer on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Column types, statistics, distributions and outliers. Free CSV Analyzer on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/csv-analyzer",
 	category: "data",
 });

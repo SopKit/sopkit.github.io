@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSV Pivot Table",
-	description: "Group CSV rows and aggregate values into columns. Free CSV Pivot Table on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Group CSV rows and aggregate values into columns. Free CSV Pivot Table on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/csv-pivot",
 	category: "data",
 });

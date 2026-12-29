@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Wi-Fi QR Code",
-	description: "Let guests join your Wi-Fi by scanning. Free Wi-Fi QR Code on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Let guests join your Wi-Fi by scanning. Free Wi-Fi QR Code on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/wifi-qr",
 	category: "utilities",
 });

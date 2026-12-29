@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Resize PDF Pages",
-	description: "Scale pages to A4, Letter, A3, A5 or Legal. Free Resize PDF Pages on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Scale pages to A4, Letter, A3, A5 or Legal. Free Resize PDF Pages on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/pdf-resize",
 	category: "pdf",
 });

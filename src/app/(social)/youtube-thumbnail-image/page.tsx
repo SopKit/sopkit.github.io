@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "YouTube Thumbnail (1280×720)",
-	description: "Bold thumbnails with big readable text. Free YouTube Thumbnail (1280×720) on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Bold thumbnails with big readable text. Free YouTube Thumbnail (1280×720) on SopKit. Works in your browser, with no signup and nothing to install.",
 	route: "/youtube-thumbnail-image",
 	category: "social",
 });

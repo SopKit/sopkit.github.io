@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON Schema Validator",
-	description: "Check JSON data against a supplied schema. Free JSON Schema Validator on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Check JSON data against a supplied schema. Free JSON Schema Validator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/json-schema-validator",
 	category: "data",
 });

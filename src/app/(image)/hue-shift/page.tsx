@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Hue Shift",
-	description: "Rotate every color around the color wheel. Free Hue Shift on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Rotate every color around the color wheel. Free Hue Shift on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/hue-shift",
 	category: "image",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSV Join",
-	description: "Join two CSV tables by matching key columns. Free CSV Join on SopKit — Runs locally in your browser with most tools process on-device.",
+	description: "Join two CSV tables by matching key columns. Free CSV Join on SopKit. Runs locally in your browser, with no signup and nothing to install.",
 	route: "/csv-join",
 	category: "data",
 });
