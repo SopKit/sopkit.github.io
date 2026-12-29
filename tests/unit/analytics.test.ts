@@ -176,13 +176,13 @@ describe("GA4 Custom User Properties & Event Dispatcher", () => {
 	});
 
 	it("dispatches active engagement time events", () => {
-		trackEngagementTime(30, "/markdown-editor", "markdown-editor");
+		trackEngagementTime(30, "/online-markdown-editor", "online-markdown-editor");
 
 		const events = (globalThis as any).window.dataLayer;
 		const engEvent = events.find((e: any[]) => e[0] === "event" && e[1] === "user_engagement");
 		expect(engEvent).toBeDefined();
 		expect(engEvent[2].engagement_time_msec).toBe(30000);
-		expect(engEvent[2].tool_id).toBe("markdown-editor");
+		expect(engEvent[2].tool_id).toBe("online-markdown-editor");
 	});
 
 	it("dispatches file_download events with sanitized names", () => {

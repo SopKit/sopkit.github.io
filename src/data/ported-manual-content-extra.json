@@ -14513,10 +14513,10 @@
 		],
 		"seoDescription": "Advanced Favicon Generator (/favicon-generator-pro): Create all required favicon sizes and formats (ICO, PNG, SVG) for modern web projects from one image..."
 	},
-	"markdown-editor": {
-		"whatItIs": "Markdown Editor on SopKit (/markdown-editor) lets you write Markdown with a live, sanitized preview interactively using Markdown Editor client formulas.\n\n## How Markdown Editor handles browser state evaluation\n\nBuilt around Markdown Editor client formulas, Markdown Editor works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Markdown Editor—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Markdown Editor output\n\nInside Markdown Editor, adjust workspace options and preview Markdown Editor output prior to saving.\nVery large binaries or deeply nested payloads in Markdown Editor depend on tab memory, so verify downloaded copies first.",
+	"online-markdown-editor": {
+		"whatItIs": "Markdown Editor on SopKit (/online-markdown-editor) lets you write Markdown with a live, sanitized preview interactively using Markdown Editor client formulas.\n\n## How Markdown Editor handles browser state evaluation\n\nBuilt around Markdown Editor client formulas, Markdown Editor works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Markdown Editor—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Markdown Editor output\n\nInside Markdown Editor, adjust workspace options and preview Markdown Editor output prior to saving.\nVery large binaries or deeply nested payloads in Markdown Editor depend on tab memory, so verify downloaded copies first.",
 		"features": [
-			"Markdown Editor evaluates pasted content locally at /markdown-editor",
+			"Markdown Editor evaluates pasted content locally at /online-markdown-editor",
 			"Powered by Markdown Editor client formulas for Markdown Editor workflows",
 			"Configurable workspace options in Markdown Editor preview pane",
 			"Direct copy and export during Markdown Editor exports"
@@ -14540,7 +14540,7 @@
 		},
 		"faqs": [
 			{
-				"question": "How private is Markdown Editor at /markdown-editor?",
+				"question": "How private is Markdown Editor at /online-markdown-editor?",
 				"answer": "Markdown Editor runs Markdown Editor client formulas purely inside local browser memory without uploading pasted content to servers."
 			},
 			{
@@ -14552,7 +14552,7 @@
 				"answer": "No. Markdown Editor reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Markdown Editor (/markdown-editor): Write Markdown with a live, sanitized preview with Markdown Editor client formulas. Runs offline cleanly."
+		"seoDescription": "Markdown Editor (/online-markdown-editor): Write Markdown with a live, sanitized preview with Markdown Editor client formulas. Runs offline cleanly."
 	},
 	"pdf-form-filler": {
 		"whatItIs": "PDF Form Filler on SopKit (/pdf-form-filler) lets you inspect, fill or flatten AcroForm fields in a PDF interactively using pdf-lib & pdf.js workers.\n\n## How PDF Form Filler handles page trees and streams\n\nBuilt around pdf-lib & pdf.js workers, PDF Form Filler works over page trees and streams to deliver document ArrayBuffers strictly in browser RAM.\nInputs in PDF Form Filler—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking PDF Form Filler output\n\nInside PDF Form Filler, adjust workspace options and preview PDF Form Filler output prior to saving.\nVery large binaries or deeply nested payloads in PDF Form Filler depend on tab memory, so verify downloaded copies first.",

@@ -79,7 +79,7 @@ function suggestToolsForFile(file: File, allTools: SearchableTool[]): { label: s
 		return { label: `Video file (${file.name})`, slugs: ["video-converter", "video-trim", "video-to-gif", "extract-audio", "video-inspector"] };
 	}
 	if (["md", "markdown", "txt", "srt", "vtt"].includes(ext)) {
-		return { label: `Document/Subtitle (${file.name})`, slugs: ["markdown-editor", "word-counter", "convert-srt-to-vtt", "subtitle-time-shifter"] };
+		return { label: `Document/Subtitle (${file.name})`, slugs: ["online-markdown-editor", "word-counter", "convert-srt-to-vtt", "subtitle-time-shifter"] };
 	}
 	if (!allTools.length) {
 		return { label: `File (${file.name})`, slugs: ["file-inspector", "file-hash"] };

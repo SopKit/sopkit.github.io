@@ -360,7 +360,7 @@
 		"mac-address-parser",
 		"macro-calculator",
 		"markdown-diff",
-		"markdown-editor",
+		"online-markdown-editor",
 		"markdown-formatter",
 		"markdown-link-extractor",
 		"markdown-table-generator",
@@ -3301,7 +3301,7 @@
 			"words": 887,
 			"shared": 0.002
 		},
-		"markdown-editor": {
+		"online-markdown-editor": {
 			"words": 539,
 			"shared": 0
 		},

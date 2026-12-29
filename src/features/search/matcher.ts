@@ -123,7 +123,7 @@ export const INTENT_MAP: IntentRule[] = [
 	},
 	{
 		triggers: ["markdown to html", "render markdown", "markdown preview", "html to markdown"],
-		targetSlugs: ["markdown-editor", "markdown-to-html", "html-to-markdown"],
+		targetSlugs: ["online-markdown-editor", "markdown-to-html", "html-to-markdown"],
 		explanation: "Best match for Markdown editing and HTML conversion",
 	},
 	{

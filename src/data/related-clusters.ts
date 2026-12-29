@@ -22,7 +22,7 @@ export const RELATED_CLUSTERS: readonly (readonly string[])[] = [
 	["hindi-typing-test", "typing-speed-test", "hindi-typing-tool", "kruti-dev-to-unicode", "unicode-to-kruti-dev", "keyboard-tester"],
 	["caesar-cipher", "rot13", "morse-code", "text-to-binary-converter", "base64-tool", "encrypt-text"],
 	["nato-phonetic-alphabet", "morse-code", "text-to-speech", "caesar-cipher", "phone-number-parser", "text-reverser"],
-	["online-notepad", "word-counter", "markdown-editor", "text-compare", "find-replace", "text-cleaner"],
+	["online-notepad", "word-counter", "online-markdown-editor", "text-compare", "find-replace", "text-cleaner"],
 	["teleprompter", "webcam-recorder", "screen-recorder", "text-to-speech", "mic-test"],
 ];
 

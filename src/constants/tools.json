@@ -1955,10 +1955,10 @@
           "isClientOnly": true
         },
         {
-          "id": "markdown-editor",
+          "id": "online-markdown-editor",
           "name": "Markdown Editor",
           "description": "Write Markdown with a live preview. Export .md, HTML code or a complete web page. GitHub tables and task lists.",
-          "route": "/markdown-editor",
+          "route": "/online-markdown-editor",
           "category": "text",
           "popular": false,
           "seoTitle": "Markdown Editor with Live Preview and HTML",

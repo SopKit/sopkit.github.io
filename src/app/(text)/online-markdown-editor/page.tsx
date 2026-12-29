@@ -7,17 +7,17 @@ import { getToolByRoute } from "@/lib/tools";
 export const metadata = generateToolMetadata({
 	name: "Markdown Editor",
 	description: "Write Markdown with a live, sanitized preview. Free Markdown Editor on SopKit. Runs locally in your browser, with no signup and nothing to install.",
-	route: "/markdown-editor",
+	route: "/online-markdown-editor",
 	category: "text",
 });
 
 export default function ToolPage() {
-	const tool = getToolByRoute("/markdown-editor");
+	const tool = getToolByRoute("/online-markdown-editor");
 	if (!tool) return notFound();
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId="markdown-editor" />
+			<IntentToolDispatcher toolId="online-markdown-editor" />
 		</ToolLayout>
 	);
 }

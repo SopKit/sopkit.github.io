@@ -1246,7 +1246,7 @@
 	"html-to-markdown": [
 		"markdown-to-html",
 		"markdown-formatter",
-		"markdown-editor",
+		"online-markdown-editor",
 		"strip-html-tags",
 		"html-beautifier"
 	],
@@ -1836,7 +1836,7 @@
 		"placeholder-image",
 		"character-counter",
 		"word-counter",
-		"markdown-editor"
+		"online-markdown-editor"
 	],
 	"mac-address-parser": [
 		"ipv6-calculator",
@@ -1855,11 +1855,11 @@
 	"markdown-diff": [
 		"text-compare",
 		"markdown-formatter",
-		"markdown-editor",
+		"online-markdown-editor",
 		"file-compare",
 		"json-diff-checker"
 	],
-	"markdown-editor": [
+	"online-markdown-editor": [
 		"markdown-to-html",
 		"markdown-to-pdf",
 		"markdown-to-text",
@@ -1868,7 +1868,7 @@
 		"markdown-formatter"
 	],
 	"markdown-formatter": [
-		"markdown-editor",
+		"online-markdown-editor",
 		"markdown-table-generator",
 		"markdown-toc",
 		"markdown-diff",
@@ -1886,7 +1886,7 @@
 		"markdown-formatter",
 		"markdown-to-html",
 		"json-to-markdown-table",
-		"markdown-editor"
+		"online-markdown-editor"
 	],
 	"markdown-to-pdf": [
 		"markdown-to-html",
@@ -1897,14 +1897,14 @@
 	],
 	"markdown-to-text": [
 		"markdown-to-html",
-		"markdown-editor",
+		"online-markdown-editor",
 		"strip-html-tags",
 		"html-to-markdown",
 		"markdown-formatter",
 		"text-cleaner"
 	],
 	"markdown-toc": [
-		"markdown-editor",
+		"online-markdown-editor",
 		"markdown-formatter",
 		"markdown-link-extractor",
 		"markdown-to-html",

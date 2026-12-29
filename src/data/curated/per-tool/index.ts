@@ -268,7 +268,6 @@ import { content as t_lumpsum_calculator } from "./lumpsum-calculator";
 import { content as t_mac_address_parser } from "./mac-address-parser";
 import { content as t_macro_calculator } from "./macro-calculator";
 import { content as t_markdown_diff } from "./markdown-diff";
-import { content as t_markdown_editor } from "./markdown-editor";
 import { content as t_markdown_formatter } from "./markdown-formatter";
 import { content as t_markdown_link_extractor } from "./markdown-link-extractor";
 import { content as t_markdown_to_pdf } from "./markdown-to-pdf";
@@ -295,6 +294,7 @@ import { content as t_noise_texture_generator } from "./noise-texture-generator"
 import { content as t_normalize_audio } from "./normalize-audio";
 import { content as t_number_base_converter } from "./number-base-converter";
 import { content as t_number_to_words_converter } from "./number-to-words-converter";
+import { content as t_online_markdown_editor } from "./online-markdown-editor";
 import { content as t_online_notepad } from "./online-notepad";
 import { content as t_open_graph_generator } from "./open-graph-generator";
 import { content as t_pace_calculator } from "./pace-calculator";
@@ -785,7 +785,6 @@ export const PER_TOOL_CONTENT: Record<string, ManualToolContent> = {
 	"mac-address-parser": t_mac_address_parser,
 	"macro-calculator": t_macro_calculator,
 	"markdown-diff": t_markdown_diff,
-	"markdown-editor": t_markdown_editor,
 	"markdown-formatter": t_markdown_formatter,
 	"markdown-link-extractor": t_markdown_link_extractor,
 	"markdown-to-pdf": t_markdown_to_pdf,
@@ -812,6 +811,7 @@ export const PER_TOOL_CONTENT: Record<string, ManualToolContent> = {
 	"normalize-audio": t_normalize_audio,
 	"number-base-converter": t_number_base_converter,
 	"number-to-words-converter": t_number_to_words_converter,
+	"online-markdown-editor": t_online_markdown_editor,
 	"online-notepad": t_online_notepad,
 	"open-graph-generator": t_open_graph_generator,
 	"pace-calculator": t_pace_calculator,

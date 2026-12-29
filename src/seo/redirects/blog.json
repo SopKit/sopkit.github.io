@@ -255,11 +255,6 @@
     "reason": "thin rewrite (188 words) of longer post"
   },
   {
-    "from": "/blog/page/6",
-    "to": "/blog",
-    "reason": "49 posts / 12 per page = 5 pages"
-  },
-  {
     "from": "/blog/page/7",
     "to": "/blog",
     "reason": "blog archive shrank from 9 to 5 pages after retiring thin and duplicate posts"

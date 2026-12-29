@@ -19,7 +19,7 @@ export const textPanels = {
   'kebab-case': nameCase('kebab'),
   'snake-case': nameCase('snake'),
   'title-case': panel(() => import('@/components/tools/text/TitleCaseTool')),
-  'markdown-editor': panel(() => import('@/components/tools/text/MarkdownStudio'), { target: 'editor' }),
+  'online-markdown-editor': panel(() => import('@/components/tools/text/MarkdownStudio'), { target: 'editor' }),
   'sentence-case': panel(() => import('@/components/tools/text/SentenceCaseTool')),
   'character-counter': panel(() => import('@/components/tools/text/CharacterCounter')),
   'readability-score': panel(() => import('@/components/tools/text/ReadabilityChecker')),
