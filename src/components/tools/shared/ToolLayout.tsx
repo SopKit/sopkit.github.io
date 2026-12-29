@@ -7,6 +7,7 @@ import StructuredData, { getCategoryHubUrl } from "@/components/shared/Structure
 import CollectionLinks from "@/components/seo/CollectionLinks";
 import { getCollectionsForCategory } from "@/data/collections";
 import { ToolFAQ, ToolFeatures, ToolSteps } from "./ToolSharedComponents";
+import { ToolExample } from "./ToolExample";
 import { getRelatedTools, type Tool } from "@/lib/tools";
 import AdPlacement from "@/components/ads/AdPlacement";
 import { getSeoOpportunityByRoute } from "@/data/seo-opportunities";
@@ -301,6 +302,8 @@ export default function ToolLayout({
 				{/* Secondary Content & SEO Documentation (Subordinated to Tool) */}
 				{!isCompanyPage && (
 					<div className="w-full max-w-4xl mx-auto space-y-10 pt-6">
+						{/* Short worked example (issue #14); renders only for tools that have one */}
+						{!isHubPage && <ToolExample toolId={tool.id} />}
 						{/* Workspace / documentation divider, only when curated prose follows */}
 						{showsReference && (
 							<div className="flex items-center justify-between border-b border-border/60 pb-2 text-xs font-mono text-muted-foreground">
