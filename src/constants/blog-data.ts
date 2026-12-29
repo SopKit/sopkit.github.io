@@ -3729,6 +3729,858 @@ export const blogs: BlogArticle[] = [
 	      "answer": "Change a password when there is a reason, such as a breach or suspected compromise. Regular forced changes tend to produce weaker, patterned passwords."
 	    }
 	  ]
+	},
+	{
+		"slug": "check-and-change-monitor-refresh-rate",
+		"title": "How to Check and Change Your Monitor's Refresh Rate",
+		"description": "See and change the refresh rate on Windows, macOS and Android, and find out why a 144 Hz monitor stays at 60 Hz or why Windows shows 59.94 Hz.",
+		"date": "2026-12-29",
+		"readTimeMinutes": 6,
+		"featuredToolRoutes": [
+			"/refresh-rate-test",
+			"/what-is-my-screen-resolution",
+			"/dead-pixel-test"
+		],
+		"intro": "In Windows 11, open Settings > System > Display > Advanced display to see the refresh rate, and change it next to Choose a refresh rate. On a Mac, open System Settings > Displays and use the Refresh Rate menu. If the rate printed on the monitor's box is not in the list, check the port, the cable and the resolution before you blame the monitor.",
+		"sections": [
+			{
+				"heading": "Where to find the setting",
+				"paragraphs": [
+					"Windows 11: Go to Settings > System > Display > Advanced display. With several monitors, select the right one first, because each has its own rate. The information panel shows the current resolution and rate, and whether the display supports variable refresh rate.",
+					"Windows 10: Go to Settings > System > Display > Advanced display settings. Pick the monitor under Choose Display, then the rate under Refresh rate.",
+					"macOS: Choose Apple menu > System Settings > Displays, select the display and open the Refresh Rate menu. On 14-inch and 16-inch MacBook Pro models with Apple silicon, the adaptive choice is called ProMotion and goes up to 120 Hz.",
+					"Samsung Galaxy: Go to Settings > Display > Motion smoothness. Adaptive goes up to 120 Hz on supported models. Standard stays at 60 Hz.",
+					"Google Pixel: Go to Settings > Display & touch > Smooth Display. It raises the rate for some content, up to 90 Hz or 120 Hz depending on the model."
+				]
+			},
+			{
+				"heading": "The asterisk in the Windows list",
+				"paragraphs": [
+					"Windows 11 puts an asterisk (*) next to rates that do not work at your current resolution. If you choose one, Windows changes the resolution to reach it.",
+					"So check two numbers after a change, not one. If 144 Hz appears only with an asterisk, your setup is not offering it at the resolution you use now, and the next section covers the likely reasons."
+				],
+				"toolRoutes": [
+					"/what-is-my-screen-resolution"
+				]
+			},
+			{
+				"heading": "Why a 144 Hz monitor runs at 60 Hz",
+				"paragraphs": [
+					"Work through these in order. The first ones cost nothing.",
+					"Wrong setting: Windows and the monitor each have their own settings. BenQ tells owners to look for the 144 Hz option in the monitor's on-screen menu, then confirm that Windows is not still set to 60 Hz.",
+					"Wrong port: Two ports on one monitor can have different limits. Dell's guide for the S3222DGM lists 2560 × 1440 at up to 144 Hz over HDMI 2.0 and up to 165 Hz over DisplayPort 1.2. Look for the same table in your manual.",
+					"Cable limit: HDMI.org rates a High Speed cable at 10.2 Gbps, Premium High Speed at 18 Gbps and Ultra High Speed at 48 Gbps. A 2560 × 1440 picture with 24-bit colour needs 5.3 Gbps at 60 Hz and 12.7 Gbps at 144 Hz, before any signal overhead. So a High Speed cable has plenty of room at 60 Hz and is past its rating at 144 Hz.",
+					"DisplayPort cable: DisplayPort.org says every certified cable supports the HBR2 speed, enough for 4K at 60 Hz. Cables marked DP8K are built for the faster HBR3 speed.",
+					"Graphics output: The computer's port matters as much as the monitor's. BenQ notes that built-in or older graphics may not support the rate. An adapter or dock is one more possible limit, so test with a single cable plugged straight into the computer.",
+					"Mirrored displays: When Windows duplicates a screen, it uses the lowest rate the monitors share, according to a Microsoft support specialist on the company's Q&A site. Press Windows key + P, choose Extend, then set each monitor separately.",
+					"Battery saving: Some laptops lower the rate to save power. Intel calls this Dynamic Refresh Rate Switching, offers it on 10th generation processors and newer, and puts the switch in Intel Graphics Command Center > System > Power. On phones, Pixel's Battery Saver turns Smooth Display off."
+				]
+			},
+			{
+				"heading": "Why Windows shows 59.94 Hz instead of 60",
+				"paragraphs": [
+					"Some monitors and TVs report a TV timing of 59.94 Hz and no exact 60 Hz. Microsoft's support article 2006076, written for Windows 7 to 10, says Windows then lists both 59 Hz and 60 Hz but sends 59.94 Hz to the graphics driver for either one. Microsoft calls this by design and says no action is needed.",
+					"The same thing happens at other rates. A display that reports 119.88 Hz but not 120 Hz is one of Microsoft's examples. The gap between 59.94 and 60 is one frame about every 17 seconds."
+				]
+			},
+			{
+				"heading": "What variable refresh rate does",
+				"paragraphs": [
+					"With a fixed rate, the screen refreshes on schedule whether or not the graphics card has finished the next picture. The mismatch shows up as tearing or stutter. With variable refresh rate (VRR), the display waits for each frame instead, within the range it supports.",
+					"To use it, the display must support it. On a Mac, choose Variable or Adaptive in the Refresh Rate menu. Apple says to connect such a display by Thunderbolt, USB-C or another DisplayPort cable, not HDMI.",
+					"Windows 11 also has Dynamic Refresh Rate, which does a different job: it changes the rate with what you are doing, to save battery. It needs a display with VRR and at least 120 Hz. Microsoft warns that it can limit the rate in some games, and suggests turning it off if a game runs at a lower rate than before."
+				]
+			},
+			{
+				"heading": "Confirm it with a browser test",
+				"paragraphs": [
+					"The settings page shows what the system has asked for. Our Refresh Rate Test shows how fast your browser really draws. It times about four seconds of frames, then gives the rate in Hz, the nearest common rate and the number of dropped frames.",
+					"Put the browser window on the monitor you want to test, plug in the laptop, close heavy tabs and keep the test in front. A reading close to 144 means the monitor setting, cable and browser are all keeping up.",
+					"A low reading does not prove that the monitor is slow, because a website cannot read the monitor's own setting. Check the browser first. Chrome's Energy Saver lowers the drawing rate on battery, and you can turn it off under Settings > Performance. Safari has a feature flag named Prefer Page Rendering Updates near 60fps. On an iPhone, Low Power Mode holds page animation to 30 frames per second.",
+					"If the system says 144 Hz and the test still says 60 after that, try another browser. If both agree on 60, go back to the port and cable checks."
+				],
+				"toolRoutes": [
+					"/refresh-rate-test"
+				]
+			}
+		],
+		"faqs": [
+			{
+				"question": "Can I make a 60 Hz monitor run at 144 Hz?",
+				"answer": "Not from the settings page. Windows lists only the rates your display supports, so a faster rate needs a faster display."
+			},
+			{
+				"question": "Does HDMI support 144 Hz?",
+				"answer": "Yes, if the monitor's port, the computer's port and the cable all allow it. Dell's S3222DGM, for example, takes 2560 × 1440 at 144 Hz over HDMI 2.0. The limit differs between models, so read the manual."
+			},
+			{
+				"question": "Should I choose 59.94 Hz or 60 Hz?",
+				"answer": "If your display reports only 59.94 Hz, it makes no difference: Microsoft says Windows sends 59.94 Hz either way."
+			},
+			{
+				"question": "Does a higher refresh rate use more battery?",
+				"answer": "Yes. Microsoft says lowering the rate can save battery power, and Google says Smooth Display increases battery use on Pixel phones."
+			}
+		]
+	},
+	{
+		"slug": "controller-stick-drift-test-and-fix",
+		"title": "Controller Stick Drift: How to Test and Fix It",
+		"description": "Tell real stick drift from a dead zone set too small, measure it, then clean, calibrate or repair. Steps for Steam, PlayStation, Xbox and Switch.",
+		"date": "2026-12-29",
+		"readTimeMinutes": 7,
+		"featuredToolRoutes": [
+			"/gamepad-tester",
+			"/mouse-test",
+			"/keyboard-tester"
+		],
+		"intro": "If your character or camera moves in every game while the stick is untouched, the controller has stick drift. If it happens in one game only, that game's dead zone is probably too small. Measure the resting stick first: a small, steady offset can be hidden or calibrated away, while an offset that changes each time points to wear, and no setting repairs wear.",
+		"sections": [
+			{
+				"heading": "Drift, or a dead zone set too small?",
+				"paragraphs": [
+					"A dead zone is the part of the stick's travel that a game ignores around the centre. An untouched stick can still report a little movement. Microsoft's guidance for game developers treats that as normal and expects the game to filter it out.",
+					"So compare. Try a second game, then a second device. Xbox Support uses the same rule: one game means that game's settings, while the same behaviour on several devices means the controller may need repair or replacement.",
+					"Check for look-alikes too. Tilt controls in games such as Mario Kart 8 Deluxe can feel like a faulty stick, and Nintendo tells you to take off skins and covers before you calibrate."
+				]
+			},
+			{
+				"heading": "Measure it before you change anything",
+				"paragraphs": [
+					"Connect the controller to a computer by USB or Bluetooth and close Steam and any remapping software, so that nothing sits between the controller and the browser. Open the Gamepad Tester and press a button, because browsers hide a controller until you use it.",
+					"Lay the controller on a table, press Check drift and keep your hands off for five seconds. The tool samples both sticks, then reports how far each one sits from the centre, its resting position and the smallest dead zone that hides the offset.",
+					"Now push the stick fully to the left, let it snap back and run the check again. Repeat for right, up and down, and write down the results. One reading tells you the size of the problem. Five readings tell you what kind of problem it is."
+				],
+				"toolRoutes": [
+					"/gamepad-tester"
+				]
+			},
+			{
+				"heading": "What the readings mean",
+				"paragraphs": [
+					"The same offset every time: the stick rests slightly off centre but reads consistently. This is the case that calibration or a dead zone can solve.",
+					"A different offset after each release: the stick no longer returns to one place. Calibration can only correct one resting point, so expect the drift to come back.",
+					"A value that jumps while untouched: this fits a worn or dirty sensor. In a conventional stick a small contact slides along a resistive track, and wear or dust there changes the reading.",
+					"There is no official percentage at which a stick counts as faulty. For scale, Microsoft's suggested dead zones for Xbox-style controllers are 7849 and 8689 out of 32767, about 24% for the left stick and 27% for the right. A stick resting at 6% goes unnoticed in a game that uses those values and drifts in a game with a 5% dead zone."
+				]
+			},
+			{
+				"heading": "Clean around the stick, by your maker's rules",
+				"paragraphs": [
+					"Cleaning is worth trying when the stick feels sticky or grit is visible. Switch the controller off and unplug it first. The rules differ by brand, so a tip that suits one controller can be wrong for another.",
+					"Nintendo: for Joy-Con and Joy-Con 2 sticks that feel stuck, brush around the stick with a clean, dry toothbrush, wipe with a soft dry cloth, then calibrate.",
+					"Xbox: use a lint-free cloth lightly dampened with mild soap and water or with isopropyl alcohol of 70% or less. Never put liquid directly on the controller.",
+					"PlayStation: the DualSense manual says not to use alcohol, thinner or benzine, or wipes that contain them. A dry brush and a dry cloth keep within that rule."
+				]
+			},
+			{
+				"heading": "Calibrate or set the dead zone",
+				"paragraphs": [
+					"Start with the value the drift check gave you. If it says 7%, set 7%, play, and go up one step at a time only if the drift still shows. If the slider shows no percentage, raise it from zero until the movement stops. Every step costs control, because at 7% the game ignores the first 7% of stick movement.",
+					"PC with Steam: open Settings > Controller > Calibration & Advanced Settings and set the left and right joystick dead zone. If a game ignores it, check that Steam Input is on for that game, then open its controller layout and look at Deadzone Source in the joystick settings. Controller Preference uses your value, Custom sets one for that game, and No Deadzone sends the raw stick.",
+					"Xbox: open the Xbox Accessories app on the console or a PC, select the three dots under your controller, install any firmware update, then choose Recalibration options and the stick. Microsoft offers this for the Xbox Wireless Controller and the Elite Series 2, and says it cannot fix drift caused by normal wear. Its stick settings cover the Elite Series 2, so with a standard controller look for a dead zone setting inside the game.",
+					"PS5 with a DualSense: Sony's support pages list a reset, an update and a repair, but no stick calibration or dead zone. To reset, turn off the console, unplug the controller and hold the button in the small hole near the Sony logo for at least five seconds with a pin. Reconnect by USB and press the PS button.",
+					"PS5 with a DualSense Edge: go to Settings > Accessories > DualSense Edge Wireless Controller > Custom Profiles, create a profile and open Stick Sensitivity/Deadzone.",
+					"Switch: go to System Settings > Controllers and Sensors > Calibrate Control Sticks, tilt the stick fully in one direction and follow the prompts.",
+					"Switch 2: go to System Settings > Controllers & Accessories > Calibrate Control Sticks. Nintendo asks you not to calibrate unless there is a problem."
+				],
+				"toolRoutes": [
+					"/gamepad-tester"
+				]
+			},
+			{
+				"heading": "What does not work",
+				"paragraphs": [
+					"Spraying cleaner or alcohol into the gap goes against Sony's and Microsoft's instructions. iFixit reports some success with cleaning the inside of the stick, but notes that without taking it apart you are often only moving the dust.",
+					"Calibrating again and again does not help a stick that rests in a different place each time. Raising the dead zone every few weeks only hides the wear until fine aiming is gone."
+				]
+			},
+			{
+				"heading": "Warranty first, then repair or replace",
+				"paragraphs": [
+					"Check your cover before you try anything with a screwdriver. Local consumer law may give you more than the maker's own warranty.",
+					"Xbox: 90 days for a standard controller and one year for the Elite Series 2, under Microsoft's warranty for the US and Canada.",
+					"PlayStation: one year from purchase for the DualSense, under Sony's warranty for the US and Canada.",
+					"Nintendo: 12 months from Nintendo of America. For Joy-Con bought in the EEA, the UK or Switzerland, Nintendo currently repairs drift free of charge, even after the warranty and even when wear caused it. Exclusions such as accidental damage apply.",
+					"Opening a controller carries real risk. Sony's manual warns of fire, electric shock and injury, the DualSense contains a lithium-ion battery, and unauthorised modification voids its guarantee. iFixit counted 16 solder joints on each DualSense stick. Microsoft sells Xbox replacement parts, but says they need tools and moderate technical skill. The DualSense Edge is the exception: its stick modules are sold separately and made to be swapped.",
+					"Replace the controller when it is out of warranty and one of these is true: the offset changes with every release, the drift is back soon after cleaning and calibration, or the dead zone you need is so large that slow, precise movement is gone. Compare the repair price with a new controller, and consider one with magnetic Hall effect or TMR sticks, which have no sliding electrical contact to wear out."
+				]
+			}
+		],
+		"faqs": [
+			{
+				"question": "Is a little stick drift normal?",
+				"answer": "A small offset at rest is normal, and games are expected to ignore it with a dead zone. It becomes a problem when the offset is larger than the game's dead zone or keeps growing."
+			},
+			{
+				"question": "What dead zone should I use?",
+				"answer": "Use the smallest one that stops the movement. The Gamepad Tester reports that value for each stick; start there and raise it one step at a time while you play."
+			},
+			{
+				"question": "Can stick drift be fixed for good?",
+				"answer": "Sometimes, if the cause is dirt or a simple centring offset. A worn sensor cannot be fixed by software or a reset; the stick or the controller has to be replaced."
+			},
+			{
+				"question": "Do Hall effect and TMR sticks never drift?",
+				"answer": "They avoid the most familiar cause, a contact rubbing on a track. They can still drift for other reasons, so ask about the warranty as well."
+			}
+		]
+	},
+	{
+		"slug": "excel-to-pdf-fit-all-columns-on-one-page",
+		"title": "Excel to PDF: Fit All Columns on One Page",
+		"description": "Stop Excel columns spilling onto extra PDF pages. Exact settings for Excel, Excel for the web, Google Sheets, LibreOffice and phones, without tiny text.",
+		"date": "2026-12-29",
+		"readTimeMinutes": 7,
+		"featuredToolRoutes": [
+			"/xlsx-to-pdf",
+			"/xlsx-to-csv",
+			"/pdf-page-dimensions"
+		],
+		"intro": "To keep every column together, open File > Print in Excel, change No Scaling to Fit All Columns on One Page, check the preview, then save the file as a PDF. The rows still run on to as many pages as they need. Below are the fixes for tiny text and missing columns, and the steps for Excel for the web, Google Sheets, LibreOffice and phones.",
+		"sections": [
+			{
+				"heading": "Why columns spill onto extra pages",
+				"paragraphs": [
+					"A worksheet has no edges, but a PDF page does. Excel works out page breaks from the paper size, the margins, the scale and any breaks added by hand, and whatever does not fit the width moves to another page.",
+					"To see the cuts before you export, choose View > Page Break Preview. Dashed lines are breaks Excel chose, and solid lines are breaks somebody added. If the dashed line falls just before your last column, a small change to margins or column widths may be enough, with no shrinking at all."
+				]
+			},
+			{
+				"heading": "Desktop Excel: the settings, in the order that keeps text readable",
+				"paragraphs": [
+					"Leave scaling until last. Every change you make before it gives Excel less to shrink.",
+					"Start on the Page Layout tab. Set Size to the paper your reader will use, set Orientation to Landscape, and set Margins to Narrow. Then tighten columns that are wider than their contents and hide the ones your reader does not need.",
+					"Now go to the Scale to Fit group on the same tab. Set Width to 1 page and leave Height on Automatic. Do not set Height to 1 page as well unless the sheet is short, because that squeezes every row onto one page too. On a Mac, open Page Setup, choose Fit to, and enter 1 page wide by 9999 tall, as Microsoft advises.",
+					"If the sheet runs to several pages, repeat the header row. Choose Page Layout > Print Titles, and in Rows to repeat at top enter $1:$1 for row 1. The button is dimmed while you are editing a cell or have a chart selected, or when no printer is installed. The boxes are also unavailable while several sheets are selected."
+				]
+			},
+			{
+				"heading": "Export the whole workbook, one sheet or a selection",
+				"paragraphs": [
+					"Choose File > Save As or Save a Copy, pick PDF as the file type, then open Options. Under Publish what you can choose the selected cells, the active sheets or the entire workbook.",
+					"For a range you will export again, select it and choose Page Layout > Print Area > Set Print Area. The print area is saved with the workbook. If you set several areas, each one lands on its own page.",
+					"Page setup can differ from sheet to sheet. Before you export an entire workbook, check the width setting on every tab."
+				]
+			},
+			{
+				"heading": "If a column is still missing or cut off",
+				"paragraphs": [
+					"First look for an old print area. If one was set before the last columns were added, Excel leaves those columns out. Use Page Layout > Print Area > Clear Print Area, or tick Ignore print areas in the PDF options.",
+					"Next look for manual page breaks. Excel ignores them when Fit to is on, but they still split the sheet at 100 percent or any other fixed percentage. Page Layout > Breaks > Reset All Page Breaks removes them.",
+					"Then check for a mix of A4 and Letter. Excel has a setting under File > Options > Advanced, in the General section, called Scale content for A4 or 8.5 x 11\" paper sizes, which adjusts output between the two. If the PDF page size is not the one you chose, clear that box and export again."
+				],
+				"toolRoutes": [
+					"/pdf-page-dimensions"
+				]
+			},
+			{
+				"heading": "Why the text turns tiny, and what to do instead",
+				"paragraphs": [
+					"Excel shows the percentage it used in the Scale box on the Page Layout tab. Multiply it by your font size to know what the reader gets. At 45 percent, 11-point text comes out at about 5 points, which is hard to read on paper.",
+					"Paper makes the biggest difference. Ignoring margins, A4 landscape is 1.41 times as wide as A4 portrait, and A3 landscape is exactly twice as wide. A sheet that needs 45 percent on A4 portrait therefore needs about 64 percent on A4 landscape, giving 7-point text, or 90 percent on A3 landscape, giving nearly 10-point text.",
+					"A3 suits a PDF that will be read on a screen. If someone prints it on A4, the page shrinks to about 71 percent and the small text returns.",
+					"When A3 is not an option, split the sheet on purpose. Set Width to 2 pages, then use Print Titles > Columns to repeat at left for the name or ID column. Each half then still shows which row belongs to whom."
+				]
+			},
+			{
+				"heading": "Excel for the web, Google Sheets and LibreOffice",
+				"paragraphs": [
+					"In Excel for the web, choose File > Print. The page setup pane lets you choose what to print, the orientation, the paper size and the scaling. Pick the option that fits all columns on one page, select Print, then choose Save as PDF in the browser's own print window. Microsoft says the web version cannot add page breaks or repeat header rows, so open the file in the desktop app for those.",
+					"In Google Sheets, choose File > Print. Select the current sheet, the workbook or the selected cells, then set the paper size, choose Landscape and set Scale to Fit to width. To repeat a header, freeze that row first, then tick Repeat frozen rows under Headers & footers. Click Next. Chrome opens its print window, where you can save as PDF, while Firefox and Safari download the PDF directly.",
+					"In LibreOffice Calc, open Format > Page Style. Choose Landscape on the Page tab. On the Sheet tab, set Scaling mode to Shrink print range(s) to width/height, enter 1 for the width and switch off the height box. Repeated rows are under Format > Print Ranges > Edit. Then use File > Export As > Export as PDF.",
+					"LibreOffice also has a Whole sheet export option in that PDF window. It puts each sheet on one page made exactly as large as the sheet, which works well on a screen. It also ignores print ranges and includes hidden sheets, so check the file before you send it."
+				]
+			},
+			{
+				"heading": "On a phone",
+				"paragraphs": [
+					"In Excel for iPhone, tap the File button, then Export, then PDF. To control the layout, open Print instead, where the layout options include orientation, paper size, scaling and what to print.",
+					"Excel for Android offers the same four choices on its Print screen. On the Android print screen that follows, choose Save as PDF as the printer. In the Google Sheets app, tap More, then Share & export, then Print. If the sheet needs repeated headers or a print area, set those on a computer."
+				]
+			},
+			{
+				"heading": "When a plain-text PDF is enough",
+				"paragraphs": [
+					"SopKit's Excel Sheet to Text PDF tool does a different job from the exports above. It reads the values from one sheet of an XLSX file in your browser and writes each row as a line of text, with a vertical bar between cells. Long rows wrap to the next line, so nothing is lost at the side of the page.",
+					"The layout does not survive. Columns do not line up, and fonts, colours, borders, charts and pictures are left out. Number formats go too, so 18% appears as 0.18, a currency symbol added by formatting disappears, and a date appears as a long timestamp such as 2026-12-29T00:00:00.000Z. Pages are always portrait. Hindi and other text outside the basic Latin set is drawn as a picture, so you cannot select or search it.",
+					"Use it when you have no spreadsheet program and only need to read or keep the values. For an invoice, a quotation, a marksheet or anything else where layout matters, use the export in Excel, Google Sheets or LibreOffice."
+				],
+				"toolRoutes": [
+					"/xlsx-to-pdf"
+				]
+			}
+		],
+		"faqs": [
+			{
+				"question": "Why are the gridlines missing from my PDF?",
+				"answer": "Excel does not print gridlines by default, even when you can see them on screen. Open the Page Setup window, go to the Sheet tab and tick Gridlines, or add real cell borders."
+			},
+			{
+				"question": "What is the difference between Fit Sheet on One Page and Fit All Columns on One Page?",
+				"answer": "Fit Sheet on One Page shrinks both the width and the height, so a long list becomes very small. Fit All Columns on One Page limits only the width and lets the rows continue on more pages."
+			},
+			{
+				"question": "Can I repair a PDF whose columns are already split across pages?",
+				"answer": "No, not cleanly. Go back to the workbook, set the width to one page and export again."
+			},
+			{
+				"question": "Why did my page breaks stop working after I set Fit to?",
+				"answer": "Excel ignores manual page breaks while Fit to is in use. Switch to Adjust to with a percentage if you need the breaks to fall in exact places."
+			}
+		]
+	},
+	{
+		"slug": "lumpsum-vs-sip-which-gives-more",
+		"title": "Lumpsum vs SIP: Which Gives More, and When",
+		"description": "A lump sum wins when prices rise steadily; a SIP wins when they fall and recover. Worked rupee examples, how XIRR misleads, and a way to choose between them.",
+		"date": "2026-12-29",
+		"readTimeMinutes": 7,
+		"featuredToolRoutes": [
+			"/lumpsum-calculator",
+			"/sip-calculator",
+			"/step-up-sip-calculator",
+			"/cagr-calculator"
+		],
+		"intro": "If prices rise steadily, a lump sum gives more than a SIP of the same total, because all the money is invested from the first day. If prices fall after you start and then recover, the SIP gives more, and nobody can know beforehand which will happen. This guide works through both cases in rupees, shows why a SIP's percentage return is easy to misread, and puts a price on spreading money over several months. Every return used is an assumption, and this is general information, not advice.",
+		"sections": [
+			{
+				"heading": "Why a lump sum wins when returns are steady",
+				"paragraphs": [
+					"Take ₹6,00,000, five years, and a fund that grows at exactly 10% a year without a single bad month.",
+					"Lump sum: ₹6,00,000 on day one becomes ₹9,66,306, a gain of ₹3,66,306.",
+					"SIP: ₹10,000 at the start of each of 60 months becomes ₹7,71,717, a gain of ₹1,71,717.",
+					"The fund and the rate are the same. Only the time differs. The first SIP instalment grows for 60 months and becomes ₹16,105, while the last grows for one month and becomes ₹10,080. On average an instalment is invested for 30.5 months, about half as long as the lump sum.",
+					"That comparison assumes the money waiting for the SIP earns nothing. If you had the full ₹6 lakh on day one and the waiting part earned 6% a year, you would end with ₹8,76,413. The lump sum's lead shrinks from ₹1,94,589 to ₹89,893.",
+					"Check the method when you compare two calculators. The lumpsum calculator here applies the exact yearly rate to both sides. The SIP calculator divides the yearly rate by 12, a common convention that compounds to 10.47% a year, so it shows ₹7,80,824 for the same SIP. The extra ₹9,107 comes from the formula, not from the SIP."
+				],
+				"toolRoutes": [
+					"/lumpsum-calculator",
+					"/sip-calculator"
+				]
+			},
+			{
+				"heading": "When a SIP does better, and when it does worse",
+				"paragraphs": [
+					"Now let prices move. Compare ₹10,000 invested at the start of each of 12 months with ₹1,20,000 invested in the first month, when a unit costs ₹100. Both are valued at the end of the year.",
+					"Fall, then recovery: the price drops ₹5 a month to ₹70, then climbs ₹5 a month back to ₹100. The SIP buys 1,427.6 units at an average cost of ₹84.06, and they are worth ₹1,42,757. The lump sum bought 1,200 units and is back at ₹1,20,000.",
+					"Rise, then fall: the price climbs ₹5 a month to ₹130, then drops back to ₹100. The SIP pays ₹114.31 a unit on average and ends at ₹1,04,980, a loss of 12.5%. The lump sum is again at ₹1,20,000.",
+					"Fall with no recovery: the price slides evenly from ₹100 to ₹70. The SIP ends at ₹98,384 and the lump sum at ₹84,000. Both lose. The SIP loses less because much of its money went in later, at lower prices.",
+					"The second case is the one usually left out. Putting equal amounts in at different prices always gives an average cost a little below the average price, but that is not a profit. You gain only if the final price is above your average cost, so a SIP that runs through a rise and ends in a fall can lose money while the fund itself is flat."
+				],
+				"toolRoutes": [
+					"/lumpsum-calculator"
+				]
+			},
+			{
+				"heading": "Why SIP return percentages mislead",
+				"paragraphs": [
+					"One SIP can be described by several percentages, and they do not mean the same thing. Go back to the five-year example, where everything grew at 10% a year.",
+					"Absolute return: 28.6% for the SIP and 61.1% for the lump sum. The lump sum looks twice as good, yet every rupee in both earned 10% a year. This figure ignores time.",
+					"CAGR: entering ₹6,00,000, ₹7,71,717 and five years gives 5.16% a year for the SIP. That is too low, because CAGR treats all the money as invested for the full five years. It suits one amount in and one amount out.",
+					"XIRR: the single yearly rate that takes every instalment, from its own date, to the final value. For this SIP it gives 10%, the true rate. In Excel or Google Sheets, list each instalment as a negative amount with its date, add today's value as a positive amount, and use the XIRR function.",
+					"XIRR has a trap of its own over short periods. In the fall-and-recovery year above, the SIP's XIRR is 36.8%, but the gain is ₹22,757 on ₹1,20,000, or 19.0%. The instalments had been invested for only 6.5 months on average, and XIRR stretches that result to a full year. Over the same 12 months the fund itself returned zero.",
+					"So a high SIP return tells you about the path of prices and the dates of the instalments as well as the fund. Before comparing two figures, make sure both cover the same dates, use the same measure, and come with the gain in rupees."
+				],
+				"toolRoutes": [
+					"/cagr-calculator"
+				]
+			},
+			{
+				"heading": "What it costs to spread a lump sum",
+				"paragraphs": [
+					"If you already have the money, spreading it has an expected cost that you can estimate in one line.",
+					"Expected cost: amount × (fund return - parking return) × (number of months - 1) ÷ 24.",
+					"For ₹6 lakh in six monthly parts, assuming 10% a year in the fund and 6% where the rest waits, that is ₹6,00,000 × 4% × 5 ÷ 24 = ₹5,000. Worked month by month it is ₹4,883. Over 12 parts it is ₹11,300, more than double.",
+					"In return you get some protection. If the price falls 20% evenly over those six months, investing at once loses ₹1,20,000 and spreading loses ₹66,898. If it rises 20% evenly instead, spreading leaves you ₹46,108 behind.",
+					"The protection ends with the last instalment. From then on all the money is in the market, and a fall the next month hurts nearly as much as if you had invested on day one. If the waiting money sits in another mutual fund, each transfer out is also a sale that can create a taxable gain."
+				]
+			},
+			{
+				"heading": "A simple way to decide",
+				"paragraphs": [
+					"Money that arrives monthly: there is no lump sum to compare. Holding it back to invest a larger amount later only delays it. If your income rises, you can raise the instalment as well: ₹10,000 a month, raised 10% every year, puts in ₹7,32,612 over five years instead of ₹6,00,000.",
+					"Money you will need soon: neither method fixes a short horizon. If a 20% fall just before the date would break your plan, the first question is whether the money belongs in that fund at all.",
+					"Money in hand for the long term: compare two rupee figures, the expected cost of spreading and the early loss you could sit through. On ₹6 lakh, those were about ₹5,000 and ₹1,20,000. If a loss of that size would not make you sell, the arithmetic favours investing now. If it would, a short spread is the price of staying invested.",
+					"If you do spread, write down the dates and amounts first and keep to them. Stopping because prices fell skips the cheaper units, which are the reason for spreading."
+				],
+				"toolRoutes": [
+					"/step-up-sip-calculator",
+					"/lumpsum-calculator"
+				]
+			}
+		],
+		"faqs": [
+			{
+				"question": "Does a SIP reduce risk compared with a lump sum?",
+				"answer": "Only through the money that has not gone in yet. The units a SIP already holds fall by the same percentage as a lump sum in the same fund."
+			},
+			{
+				"question": "Is a SIP's XIRR comparable with a fund's CAGR?",
+				"answer": "Not directly. CAGR describes money invested for the whole period, while XIRR also depends on when each instalment went in. In the fall-and-recovery example the fund returned 0% and the SIP's XIRR was 36.8%."
+			},
+			{
+				"question": "Why does my SIP show a lower gain than the fund's advertised return?",
+				"answer": "Most of your instalments have been invested for less time than the advertised period. At a steady 10% a year, a 12-month SIP shows a gain of only 5.3% on the money put in."
+			},
+			{
+				"question": "Over how many months should I spread a lump sum?",
+				"answer": "There is no correct number. The expected cost grows with every extra month, so choose the shortest period that would keep you from selling after an early fall."
+			}
+		]
+	},
+	{
+		"slug": "microphone-not-working-how-to-test-and-fix",
+		"title": "Microphone Not Working: How to Test and Fix It",
+		"description": "Nobody can hear you on calls? Find the cause, fastest check first: mute switches, wrong input, browser and system permission, busy apps and Bluetooth.",
+		"date": "2026-12-29",
+		"readTimeMinutes": 7,
+		"featuredToolRoutes": [
+			"/mic-test",
+			"/speaker-test",
+			"/webcam-test",
+			"/voice-recorder"
+		],
+		"intro": "If nobody can hear you on a call, check for a mute switch, then run a microphone test in your browser. The result tells you whether the fault is the call app, the chosen input, a blocked permission, another program or the microphone itself. The checks below run from fastest to slowest, so drivers come last. Menu paths were compared with the makers' own documentation in December 2026.",
+		"sections": [
+			{
+				"heading": "Fastest check: is something muted?",
+				"paragraphs": [
+					"Look at the mute button in the call window, then at the hardware. A mute switch can leave the microphone listed as normal while it sends nothing, which is why the settings can look right and still be useless.",
+					"Headset: check the mute switch on the cable or ear cup.",
+					"Laptop keyboard: look for a key with a microphone symbol. On several Lenovo ThinkPads a lit light on that key means the microphones are muted, not that they are on.",
+					"AirPods: on AirPods 3, 4, 5 and Pro, one press of the stem during a call mutes or unmutes you.",
+					"Closed MacBook: MacBooks with Apple silicon or the T2 chip disconnect the built-in microphone in hardware when the lid is shut. If yours runs closed on a desk, no setting brings that microphone back, so choose another one."
+				]
+			},
+			{
+				"heading": "Run a test and read the result",
+				"paragraphs": [
+					"Open the Mic Test, press Start mic test, allow access and talk at your normal volume. Then record a short clip and play it back. The meter shows that sound arrives. The playback is closer to what other people hear.",
+					"Hearing you: the microphone and the browser permission work. That points to the call app, so check its choice of input first.",
+					"Very quiet: the loudest sounds stay under -30 dBFS. Move closer or raise the input volume, and make sure you are not talking to a laptop microphone across the desk.",
+					"Silent or no signal: the browser opened the device, but no sound comes from it. Suspect a mute switch, the wrong input or a dead microphone.",
+					"Access is blocked: the site, the browser or the system said no. Go to the two permission sections.",
+					"No microphone found: the system offers no input at all. Reconnect the device, straight into the computer rather than through a hub.",
+					"The microphone could not be opened: permission is fine, but another program or the driver is in the way.",
+					"The test has one limit. On a Mac every app has its own microphone switch, so a pass in Chrome does not prove that the Zoom or Teams app is allowed to listen."
+				],
+				"toolRoutes": [
+					"/mic-test"
+				]
+			},
+			{
+				"heading": "Choose the right microphone in both places",
+				"paragraphs": [
+					"The system has a default input, and a call app can keep its own choice. Plug in a webcam or a monitor with a microphone and the two may point at different devices. Check both.",
+					"Windows 11: open Start > Settings > System > Sound and pick the device under Input.",
+					"macOS: open Apple menu > System Settings > Sound > Input and select the device. The input volume slider is on the same screen.",
+					"Google Meet: select the arrow next to the microphone icon and choose the microphone. The bar moves when Meet hears you.",
+					"Microsoft Teams: open Settings and more > Settings > Devices and use the Microphone menu. Make a test call is on the same screen.",
+					"Chrome: open More > Settings > Privacy and security > Site settings > Microphone. The menu there sets the default microphone for websites."
+				]
+			},
+			{
+				"heading": "Unblock the site in your browser",
+				"paragraphs": [
+					"If you once chose to block a site, the browser remembers it and does not ask again. Change the saved answer, then reload the page.",
+					"Chrome on a computer: go to More > Settings > Privacy and security > Site settings > Microphone. Select the site under the not allowed list and change it to Allow.",
+					"Firefox: go to Settings > Permissions and data (Privacy & Security in older versions), open Microphone under Permissions and set the site to Allow.",
+					"Safari on a Mac: go to Safari > Settings > Websites > Microphone and set the site to Ask or Allow.",
+					"Chrome on Android: go to More > Settings > Site settings > Microphone. If the site is listed under Blocked, tap it and allow it.",
+					"Safari on iPhone: go to Settings > Apps > Safari > Microphone and choose Ask or Allow. For one site, open it, tap the page menu, then Website Settings.",
+					"On a work or school computer an administrator can lock these settings. In that case only the IT team can change them."
+				]
+			},
+			{
+				"heading": "Check the system privacy switch",
+				"paragraphs": [
+					"The system can refuse the browser or the call app even when the website is allowed.",
+					"Windows 11: go to Start > Settings > Privacy & security > Microphone. Turn on Microphone access, Let apps access your microphone and Let desktop apps access your microphone. Desktop programs are not listed one by one, so a missing entry is normal.",
+					"macOS: go to System Settings > Privacy & Security > Microphone and turn on the switch for the browser and for each call app. Then quit and reopen the app.",
+					"Android: go to Settings > Security & privacy > Privacy > Privacy controls and turn on Microphone access. Then check Settings > Apps > your app > Permissions. The microphone tile in Quick Settings also cuts off every app at once.",
+					"iPhone: go to Settings > Privacy & Security > Microphone and turn on the app. If Chrome is off here, a website may show no permission prompt at all."
+				]
+			},
+			{
+				"heading": "Close the program that holds the microphone",
+				"paragraphs": [
+					"Quit other call apps, recorders and browser tabs that use the microphone, then try again. Quit them fully, because closing a window can leave the program running in the tray or menu bar.",
+					"Windows lets a program take exclusive control of a microphone, which can cut off programs already using it. To prevent that, run mmsys.cpl, open the Recording tab, select the microphone, then Properties > Advanced, and clear Allow applications to take exclusive control of this device.",
+					"To see who is listening on a phone, tap the green indicator on Android, or open Control Center on an iPhone, which shows when an app has recently used the microphone."
+				]
+			},
+			{
+				"heading": "Bluetooth: heard, but it sounds like a phone line",
+				"paragraphs": [
+					"Classic Bluetooth uses one mode for good stereo playback and another for two-way calls. When an app opens the headset microphone, Windows moves the headset to the Hands-Free Profile: mono, at 8 or 16 kHz. Apple describes the same switch on the Mac. Nothing is broken, and the sound recovers when the microphone closes.",
+					"The fix is to keep the headset for listening and choose the laptop or a USB microphone as the input. Other people will then hear the better microphone. On Windows your own playback may stay in call quality, because Microsoft lists call audio itself as a second reason to use that mode."
+				]
+			},
+			{
+				"heading": "Slowest checks: hardware and drivers",
+				"paragraphs": [
+					"Test without a browser. In Windows 11, open Settings > System > Sound, select the arrow beside the microphone and press Start test. If that is silent too, try the microphone on another device. A microphone that fails on both has failed.",
+					"Reinstall the driver only when Windows does not detect the microphone. In Device Manager, open Sound, video and game controllers, right-click the audio device, choose Uninstall device and restart.",
+					"On an iPhone, take off the case and any film, clear the openings and record a Voice Memo while speaking at the bottom of the phone. If it is still unclear, Apple's next step is service."
+				],
+				"toolRoutes": [
+					"/voice-recorder"
+				]
+			},
+			{
+				"heading": "What does not help",
+				"paragraphs": [
+					"Raising the input volume does nothing when the test shows no signal, because there is nothing to make louder. Reinstalling the browser does not turn on a system privacy switch. Reinstalling audio drivers is wasted time when the browser already hears you. Waiting for a permission prompt does not work once a site is blocked."
+				]
+			}
+		],
+		"faqs": [
+			{
+				"question": "Why does my microphone work in a test but not in Zoom, Teams or Meet?",
+				"answer": "The call app is probably using another input, or the system has not allowed that app to use the microphone. Choose the microphone inside the app, then check the app's own switch in the system privacy settings."
+			},
+			{
+				"question": "Why is there no permission prompt?",
+				"answer": "Either you blocked the site earlier, or the system blocks the browser, so the browser never asks. Browsers also refuse microphone access on pages that do not use https."
+			},
+			{
+				"question": "Why do I sound bad only with Bluetooth earbuds?",
+				"answer": "Using their microphone puts the earbuds into call mode, which is mono and carries less detail. Keep the earbuds for listening and select a built-in or USB microphone as the input."
+			},
+			{
+				"question": "Is my voice uploaded when I use the Mic Test?",
+				"answer": "No. The level meter and the recorded clip are handled in your browser and are not sent to SopKit."
+			}
+		]
+	},
+	{
+		"slug": "open-heic-files-on-windows-android-and-convert",
+		"title": "Open HEIC Files on Windows and Android, or Convert Them",
+		"description": "Open iPhone HEIC photos on Windows 11, Windows 10, Android and Mac, make the iPhone send JPG instead, and see what is lost when you convert.",
+		"date": "2026-12-29",
+		"readTimeMinutes": 7,
+		"featuredToolRoutes": [
+			"/heic-converter",
+			"/heic-to-pdf",
+			"/exif-reader"
+		],
+		"intro": "A .heic file is an ordinary photo, usually from an iPhone, saved in a compact format that many Windows PCs and some Android phones cannot open. On Windows you can add support with two extensions from the Microsoft Store, and on any device you can convert the photo to JPG in a browser instead. If the photos come from your own iPhone, one setting stops the problem for every new picture.",
+		"sections": [
+			{
+				"heading": "What a HEIC file is",
+				"paragraphs": [
+					"HEIF is a standard container for images. HEIC is the common version of it, in which the picture is compressed with HEVC, the same method used for H.265 video. That is why Windows asks for a video extension before it will show you a photo.",
+					"Apple has used the format since iOS 11, on iPhone 7 and later, because it takes less storage than JPEG at the same visual quality. Renaming photo.heic to photo.jpg does not convert anything. The contents stay the same, and a website that checks the file will still refuse it."
+				]
+			},
+			{
+				"heading": "Windows 11 and Windows 10: you need two parts",
+				"paragraphs": [
+					"The first part is HEIF Image Extension, also written HEIF Image Extensions, which is free in the Microsoft Store. Many guides stop there, but its Store page says the HEVC Video Extensions package must also be installed to view .heic files.",
+					"That second part is a paid app. On 29 December 2026 the Microsoft Store listed HEVC Video Extensions at $0.99 in the United States and ₹74 in India. Close and reopen the Photos app after installing both.",
+					"Older guides recommend a free copy called HEVC Video Extensions from Device Manufacturer. Its page still exists, but on the same date the Store was not offering it for download. It is meant for PC makers, and your computer may already include it. So install the free HEIF part first, try a photo, and pay only if Windows still asks for HEVC. Avoid copies of the codec from sites you do not know.",
+					"Once photos open, you can also convert them without another program. Right-click the file, choose Open with > Paint, then use Save as and pick JPEG picture.",
+					"If you would rather install nothing, Microsoft says HEIC photos can be viewed on the OneDrive website in any browser. Do not count on OneDrive to convert them, though. An older Microsoft page suggests that it does, while the current OneDrive help says its iPhone app uploads photos in their original format."
+				]
+			},
+			{
+				"heading": "Android, Mac and web apps",
+				"paragraphs": [
+					"Android can decode HEIF from version 9 onwards, but Google's developer documentation marks it as optional for each device. That explains why the same photo opens on one phone and not on another. Try Google Photos first, since Google lists .heic and .heif among the types it accepts. If the photo still does not open, convert it.",
+					"On a Mac with macOS High Sierra or later, HEIC opens in Photos and Preview. To convert, choose File > Export and pick JPEG. In Finder you can Control-click a photo and choose Quick Actions > Convert Image.",
+					"In a web browser, only Safari 17 and later displays HEIC. Chrome, Edge and Firefox do not, which is why an upload page may show a blank preview. A web app can still accept the file if it brings its own decoder."
+				]
+			},
+			{
+				"heading": "Make the iPhone produce or send JPG",
+				"paragraphs": [
+					"For every new photo, open Settings > Camera > Formats and choose Most Compatible. The camera then saves JPEG photos and H.264 video. Photos you have already taken stay as HEIC, and new ones use more storage.",
+					"To send one photo as JPG without changing the camera, open it in Photos, tap Share, then tap Options. Apple's choices there are Automatic, Current and Most Compatible, and the last one may convert the file to JPEG. This helps when you want to keep HEIC on the phone but a form or a friend needs JPG.",
+					"For copying over a USB cable, open Settings > Apps > Photos and scroll to Transfer to Mac or PC. On older iOS versions, Photos is directly in Settings. Keep Originals always sends HEIC. Automatic lets the iPhone convert, but Apple says only that the files might be converted, so check the extension of the first few before you copy hundreds."
+				]
+			},
+			{
+				"heading": "What you lose when you convert",
+				"paragraphs": [
+					"Some quality goes, usually too little to notice. JPG is a lossy format, so the picture is compressed a second time. Convert once from the original rather than from a copy that has already been converted. The JPG will not necessarily be smaller, and at high quality it can be larger than the HEIC.",
+					"Portrait mode control goes too. An iPhone can store a depth map with the photo, which is what lets you change the background blur later. A converter that redraws the picture, as SopKit's does, keeps only the blur you can see now. The extra brightness data that iPhones store for HDR screens is dropped in the same way.",
+					"Motion and sound were never in the HEIC. A Live Photo is a still picture plus a separate video file, so converting the still gives you one frame.",
+					"Date, location and camera details depend on the tool. SopKit's converter removes them, which is good for privacy but means the new file no longer records when and where it was taken. For all these reasons, keep the original HEIC and treat the JPG as a copy for sharing."
+				],
+				"toolRoutes": [
+					"/exif-reader"
+				]
+			},
+			{
+				"heading": "Convert HEIC to JPG in the browser",
+				"paragraphs": [
+					"The SopKit HEIC Converter includes its own decoder, so it does not need the Windows extensions. Add one or more photos, leave Output format on JPEG, and run it. Quality starts at 85 percent, and you can raise it for photos you plan to print. Several results can be downloaded together as a ZIP.",
+					"The width and height in pixels stay the same. Conversion happens on your device, so the photos are not uploaded. Large photos need a lot of memory, so on an older phone work in small batches."
+				],
+				"toolRoutes": [
+					"/heic-converter"
+				]
+			},
+			{
+				"heading": "Put several HEIC photos into one PDF for a form",
+				"paragraphs": [
+					"Read the form before you convert anything. If it asks for a passport-style photo, it usually wants a JPG. If it asks for a marksheet, an ID card or several pages of proof, one PDF is normally easier.",
+					"SopKit's HEIC to PDF tool takes the photos directly, so there is no need to make JPG files first. Add them, put them in the order the form lists them, and rotate any that are sideways. A4 suits most Indian forms and US Letter suits American ones. The margin and orientation can be changed too.",
+					"Check the expected size before you create the file. If it is above the form's limit, reduce the photo size first and the JPEG quality second, then open the PDF and make sure the smallest print is still readable.",
+					"On a Mac you can do this without any website. Select the photos in Finder in the order you want, Control-click, and choose Quick Actions > Create PDF. The pages follow the order of selection."
+				],
+				"toolRoutes": [
+					"/heic-to-pdf"
+				]
+			}
+		],
+		"faqs": [
+			{
+				"question": "Do I have to pay to open HEIC photos on Windows?",
+				"answer": "Not always. The HEIF part is free and some PCs already include the HEVC part. If yours does not, you can pay for Microsoft's extension, view the photo on the OneDrive website, or convert it to JPG in a browser."
+			},
+			{
+				"question": "Is HEIC better than JPG?",
+				"answer": "For storage, yes, because it needs less space for the same visual quality. For sending files to other people and websites, JPG is safer because almost everything can open it."
+			},
+			{
+				"question": "Will Most Compatible change my old photos?",
+				"answer": "No. It affects only photos taken after you change the setting. Earlier photos stay as HEIC until you convert them or share them as JPEG."
+			},
+			{
+				"question": "Can I turn a JPG back into the original HEIC?",
+				"answer": "No. You can save a JPG as a new HEIC file, but the detail, depth data and metadata removed in the first conversion do not come back."
+			}
+		]
+	},
+	{
+		"slug": "swp-vs-fd-monthly-income-how-long-money-lasts",
+		"title": "SWP vs FD: Monthly Income and How Long ₹50 Lakh Lasts",
+		"description": "FD interest or a mutual fund SWP for monthly income? See how long ₹50 lakh lasts at 6%, 8% and 10%, with rising withdrawals, bad early years and tax.",
+		"date": "2026-12-29",
+		"readTimeMinutes": 7,
+		"featuredToolRoutes": [
+			"/swp-calculator",
+			"/fd-calculator-india",
+			"/inflation-calculator",
+			"/income-tax-calculator"
+		],
+		"intro": "A fixed deposit (FD) pays interest you can predict and leaves the deposit whole, while a systematic withdrawal plan (SWP) sells some of your mutual fund units every month and can run out. On ₹50 lakh, taking ₹30,000 a month lasts 28 years and 8 months if the fund grows a steady 6% a year and never runs out at a steady 8%, but three bad years at the start can empty it in about 18 years even when the average return is above 8%. The returns here are assumptions used to show the arithmetic, not forecasts, and this is general information, not advice.",
+		"sections": [
+			{
+				"heading": "Where the monthly money comes from",
+				"paragraphs": [
+					"With an FD you lend the bank a fixed sum at a fixed rate. At an assumed 6.5% a year, ₹50 lakh earns ₹3,25,000 a year, or ₹27,083 a month. The amount credited is usually a little lower, because banks work out FD interest by the quarter and pay the monthly version at a discounted value. The rate holds only until the deposit matures; after that you renew at whatever the bank offers that day.",
+					"With an SWP you choose the amount and the fund sells enough units on the chosen date to pay it. When the unit price is down, more units have to go. Part of every payment is growth and part is your own money coming back.",
+					"Safety differs too. Deposit insurance covers up to ₹5 lakh per depositor in each bank, principal and interest together, so most of a ₹50 lakh deposit in a single bank sits above the limit. Mutual fund units have no such cover, and their value can fall on any day."
+				],
+				"toolRoutes": [
+					"/fd-calculator-india"
+				]
+			},
+			{
+				"heading": "How long ₹50 lakh lasts at a steady return",
+				"paragraphs": [
+					"These results assume ₹50 lakh at the start, the same withdrawal at the end of every month, growth that compounds to exactly the stated yearly rate, and no tax or exit load. To repeat them in the SWP calculator, choose withdrawals at the end of each month and a period of 30 years; with withdrawals at the start, the first case ends in month 340.",
+					"₹30,000 a month at 6%: the money runs out in month 344, after 28 years and 8 months.",
+					"₹30,000 a month at 8%: it does not run out. After 20 years ₹62.35 lakh is left.",
+					"₹30,000 a month at 10%: it does not run out. After 20 years ₹1.21 crore is left.",
+					"₹40,000 a month: gone in month 194 at 6% (16 years 2 months) and month 255 at 8% (21 years 3 months). At 10%, ₹49.07 lakh is left after 20 years.",
+					"₹50,000 a month: gone in month 138 at 6% (11 years 6 months), month 161 at 8% (13 years 5 months) and month 202 at 10% (16 years 10 months).",
+					"The dividing line is one month's growth. In the first month ₹50 lakh grows by about ₹24,338 at 6%, ₹32,170 at 8% and ₹39,871 at 10%. Take less than that and the balance rises. Take more and it shrinks, slowly at first and then quickly.",
+					"A deposit that earned 6% a year after tax, with ₹30,000 a month taken from it, would also be empty in month 344. What separates the two is how sure the return is and how it is taxed."
+				],
+				"toolRoutes": [
+					"/swp-calculator"
+				]
+			},
+			{
+				"heading": "What rising prices do to the plan",
+				"paragraphs": [
+					"If prices rise 6% a year, which is an assumption, ₹30,000 paid 20 years from now buys what about ₹9,354 buys today. The ₹50 lakh in the FD is still there after 20 years, but it buys what ₹15.59 lakh buys now.",
+					"An SWP can be raised to keep up, and that shortens its life sharply. Start at ₹30,000 a month and raise the withdrawal by 6% after every 12 payments:",
+					"Fund grows 6% a year: gone in month 172 (14 years 4 months), half the 28 years 8 months of the flat withdrawal.",
+					"Fund grows 8% a year: gone in month 201 (16 years 9 months), when the flat withdrawal never ran out.",
+					"Fund grows 10% a year: gone in month 246 (20 years 6 months).",
+					"An FD that pays out all its interest has no way to give this rise. To keep up with prices you would have to break into the deposit itself."
+				],
+				"toolRoutes": [
+					"/swp-calculator",
+					"/inflation-calculator"
+				]
+			},
+			{
+				"heading": "Same average return, two very different endings",
+				"paragraphs": [
+					"Funds do not grow by the same amount every year, and once you are withdrawing, the order matters. Take 20 years made of 17 years at +12% and three bad years of -20%, -10% and 0%. In any order the compound average is about 8.3% a year, and ₹50 lakh left alone grows to ₹2.47 crore. Now withdraw ₹30,000 a month.",
+					"Bad years first: the money runs out in month 220, after 18 years and 4 months. Only ₹26.04 lakh is left after the third year, so the good years work on about half the money.",
+					"Bad years last: ₹1.05 crore is left after 20 years.",
+					"The same 8.3% every year: ₹70.10 lakh is left after 20 years.",
+					"This is sequence-of-returns risk. Units sold cheaply in the early years are not there for the recovery. A calculator that uses one steady rate cannot show it, so treat a result of \"never runs out\" as the middle of a wide range. An FD does not carry this risk."
+				]
+			},
+			{
+				"heading": "How the tax differs in tax year 2026-27",
+				"paragraphs": [
+					"These rules are for resident individuals from April 2026 to March 2027, under the Income-tax Act, 2025. A 4% cess is added to the tax. Check the current rules before you file.",
+					"FD interest: the whole amount is added to your income and taxed at your slab rate. On ₹3,25,000 at the 30% slab the tax with cess is ₹1,01,400, which leaves ₹18,633 a month. In the new regime, a rebate wipes out the tax if your total income, interest included, is ₹12 lakh or less.",
+					"TDS on FD interest: the bank deducts 10% once the year's interest passes ₹50,000, or ₹1 lakh if you are 60 or older. It counts towards your final tax.",
+					"Equity-oriented funds: only the gain inside each withdrawal is taxed. It is taxed at 20% on units held for 12 months or less. On older units the rate is 12.5%, and only on the part of the year's long-term gains from shares and equity funds above ₹1.25 lakh.",
+					"Debt-heavy funds: if the fund keeps more than 65% in debt and money market instruments and you bought on or after 1 April 2023, the gain is taxed at your slab rate however long you hold.",
+					"As an example, put ₹50 lakh into an equity-oriented fund in one go, assume a steady 8%, and withdraw ₹30,000 a month. The gains inside the first year's withdrawals add up to about ₹14,614, taxed at 20%. The second year's come to ₹40,198, under the limit. They pass ₹1.25 lakh only in the seventh year, when the tax with cess is about ₹2,255 if you have no other such gains.",
+					"The tax is low partly because most of each early withdrawal is your own capital. Fund houses do not deduct TDS from a resident's capital gains, so paying this tax is your job."
+				],
+				"toolRoutes": [
+					"/income-tax-calculator"
+				]
+			},
+			{
+				"heading": "Matching the option to the need",
+				"paragraphs": [
+					"An FD fits payments that must arrive in full, such as rent or medicine, and money you want to keep whole. You accept that prices rise, that the renewal rate may be lower, and that all the interest is taxable.",
+					"An SWP fits when you can live with a balance that moves, can cut the withdrawal after a bad year, and want payments that can grow. The two can also be combined, with FD interest covering fixed bills.",
+					"Before starting an SWP, run three tests. Divide a year's withdrawals by the amount invested; ₹30,000 a month from ₹50 lakh is 7.2%. Lower your assumed return by two points, which in the first example turns \"never\" into 28 years 8 months. Then switch on a yearly increase. Also check the fund's exit load on units sold early."
+				],
+				"toolRoutes": [
+					"/swp-calculator"
+				]
+			}
+		],
+		"faqs": [
+			{
+				"question": "How much can I withdraw each month from ₹50 lakh without reducing it?",
+				"answer": "At a steady 8% a year, about ₹32,170 a month; at 6%, about ₹24,338. Real returns vary from year to year, and an unchanged ₹50 lakh still loses buying power."
+			},
+			{
+				"question": "What monthly interest does a ₹50 lakh FD pay?",
+				"answer": "Before tax, ₹27,083 a month at 6.5% and ₹29,167 at 7%. The bank's monthly payout is slightly less because it is a discounted share of the quarterly interest."
+			},
+			{
+				"question": "Is SWP income guaranteed?",
+				"answer": "No. The payment stays fixed only while there are units left to sell. In the 6% example the last payment, in month 344, is ₹11,490 instead of ₹30,000, and then payments stop."
+			},
+			{
+				"question": "Do I pay tax on the full SWP amount?",
+				"answer": "No. Each withdrawal is a sale of units, so only the difference between their sale price and what you paid for them is taxed as a capital gain."
+			}
+		]
+	},
+	{
+		"slug": "what-grade-do-i-need-on-my-final-exam",
+		"title": "What Grade Do I Need on My Final Exam? Formula and Examples",
+		"description": "The score you need on a final exam, with worked examples for percentage, weighted and points courses, plus dropped tests and weights that miss 100%.",
+		"date": "2026-12-29",
+		"readTimeMinutes": 8,
+		"featuredToolRoutes": [
+			"/final-grade-calculator",
+			"/grade-calculator",
+			"/pomodoro-timer"
+		],
+		"intro": "Take the course grade you want, subtract your current grade multiplied by the share of the course already marked, then divide by the weight of the final. With 82.4% now, a final worth 30% and a target of 85%, that is (85 − 82.4 × 0.70) ÷ 0.30, so you need 91.1%. The sum changes when a mark is missing, when weights do not reach 100, or when the final replaces a test, so each of those has its own example below.",
+		"sections": [
+			{
+				"heading": "The formula, and a quicker version",
+				"paragraphs": [
+					"Score needed = (target − current × (1 − w)) ÷ w, where w is the weight of the final as a decimal. A final worth 25% has w = 0.25.",
+					"The same sum can be done from the gap between your target and your current grade: score needed = target + gap × (1 − w) ÷ w. The last part is a fixed multiplier for each weight. It is 9 for a 10% final, 4 for 20%, 3 for 25%, 2.33 for 30%, 1.5 for 40% and 1 for 50%.",
+					"That multiplier also shows how far a small error travels. With a 20% final, a current grade that is out by 1 point moves the answer by 4 points, so use the unrounded grade from your gradebook.",
+					"Check what your current grade includes. Ohio State's guide to its Canvas site says the default figure counts only graded assignments, so work you never handed in may be missing from it until the instructor records a zero."
+				],
+				"toolRoutes": [
+					"/final-grade-calculator"
+				]
+			},
+			{
+				"heading": "Example 1: a percentage course",
+				"paragraphs": [
+					"Your grade before the final is 82.4%, the final is worth 30%, and you want 85%.",
+					"The marked 70% of the course has already earned 82.4 × 0.70 = 57.68 points. You need 85 − 57.68 = 27.32 more from an exam that can give at most 30. Then 27.32 ÷ 0.30 = 91.07, which you should round up to 91.1%.",
+					"The gap version agrees. The gap is 2.6, and 2.6 × 0.70 ÷ 0.30 = 6.07, so the answer is 85 + 6.07 = 91.07."
+				]
+			},
+			{
+				"heading": "Example 2: weighted categories with a missing mark",
+				"paragraphs": [
+					"Homework is 20% of the course and you have 91. Quizzes are 10% and you have 84. The midterm is 25% and you have 76. The project is 15% and has not been marked. The final is 30%, and you want 80%.",
+					"The marks already banked are 91 × 0.20 + 84 × 0.10 + 76 × 0.25 = 18.2 + 8.4 + 19 = 45.6 points. A gradebook that ignores unmarked work divides that by the 55% marked so far and shows 82.9%.",
+					"Putting 82.9% into the formula with a 30% final gives 73.2%. That answer quietly assumes the project will also score 82.9%.",
+					"Project scores 90: it adds 13.5 points, and you need (80 − 59.1) ÷ 0.30 = 69.7% on the final.",
+					"Project scores 70: it adds 10.5 points, and you need (80 − 56.1) ÷ 0.30 = 79.7%.",
+					"Project never handed in: it adds nothing, and you would need (80 − 45.6) ÷ 0.30 = 114.7%, which is out of reach.",
+					"Here each project mark is worth half a mark on the final, because 15 is half of 30. If the project is still open, it may be the cheaper place to find points."
+				]
+			},
+			{
+				"heading": "Example 3: a points-based course",
+				"paragraphs": [
+					"You have 437 of the 500 points marked so far, the final is worth 150, and you want 85% overall.",
+					"The course total is 650 points, and 85% of that is 552.5. You need 552.5 − 437 = 115.5 points, which is 115.5 ÷ 150 = 77% on the final. For 90% you would need 585 − 437 = 148 of the 150 points, or 98.7%.",
+					"A common slip is to call this a 30% final because 150 is 30% of 500. Its real share is 150 ÷ 650 = 23.1%. Using 30% in the formula would have told you 79.4% when 77% is enough."
+				]
+			},
+			{
+				"heading": "When a target is impossible or already safe",
+				"paragraphs": [
+					"Work out your floor and ceiling first. The floor is your grade if you score 0 on the final, and the ceiling is your grade if you score 100. In Example 1 the floor is 57.68% and the ceiling is 87.68%, so a 90% finish is not possible with the final alone.",
+					"If the formula gives more than 100, look for unmarked work, extra credit or a rounding rule in the syllabus. Otherwise, aim for the next grade boundary down. In Example 1, an 80% finish needs 74.4%.",
+					"If it gives 0 or less, the target is safe on arithmetic alone. Read the syllabus before you relax. The University of British Columbia's science calendar, for example, says that some courses require a pass on the final exam to pass the course."
+				]
+			},
+			{
+				"heading": "When the weights do not add up to 100",
+				"paragraphs": [
+					"Suppose the syllabus lists homework 20%, midterm 25%, project 15% and final 30%. That is 90%. With scores of 90, 78 and 84 you have banked 18 + 19.5 + 12.6 = 50.1 points, and you want 80%.",
+					"If the instructor scales the weights up to 100, you need (80 × 0.90 − 50.1) ÷ 0.30 = 73%. If the other 10% is a category you have not noticed, such as participation, and you earn nothing in it, you need (80 − 50.1) ÷ 0.30 = 99.7%. Ask which one applies, because no calculator can tell from the numbers.",
+					"Canvas does its own version of this. Its instructor guide says that when a category has no graded items, the remaining categories are divided by their combined weight. Weights above 100 are different. The University of Illinois guide to Canvas says they should total 100% unless extra credit is being given, so do not scale 105% down to 100 without checking."
+				],
+				"toolRoutes": [
+					"/grade-calculator"
+				]
+			},
+			{
+				"heading": "When the final replaces your lowest test",
+				"paragraphs": [
+					"Say homework is 20% and you have 92, three tests are worth 15% each and you scored 78, 62 and 85, and the final is 35%. You want 80%.",
+					"Without a replacement rule you have 18.4 + 11.7 + 9.3 + 12.75 = 52.15 points, and you need (80 − 52.15) ÷ 0.35 = 79.6%.",
+					"With the rule, drop the 62 and let the final fill its 15% as well. You have 42.85 points, the final now carries 35 + 15 = 50%, and you need (80 − 42.85) ÷ 0.50 = 74.3%. That is above 62, so the swap does happen and the answer holds.",
+					"If your answer comes out below the test being replaced, the swap would not help, so go back to the ordinary formula. Check the wording too. Some instructors replace the lowest test only when that raises your grade, and others may replace it either way."
+				],
+				"toolRoutes": [
+					"/final-grade-calculator"
+				]
+			},
+			{
+				"heading": "Turning the number into a study plan",
+				"paragraphs": [
+					"Sit a past paper or practice test under exam conditions and compare the score with the one you need.",
+					"With several finals, weigh each gap by what it buys. Suppose Course A needs 96 on a 20% final and you are scoring 80 in practice, while Course B needs 74 on a 40% final and you are scoring 68. One extra exam mark adds 0.2 to the course grade in A and 0.4 in B, and B is 6 marks short, not 16. Unless A matters more for another reason, B gets the first hours.",
+					"Then spend those hours on questions. A 2013 review of ten study techniques gave its highest rating to practice testing and to spreading study over time, and a low rating to rereading and highlighting. Take a fresh practice score every few days and move time to the course whose gap is closing too slowly.",
+					"The formula cannot say how likely you are to reach the score. Practice papers can be easier or harder than the real exam, so aim a few marks above the line."
+				],
+				"toolRoutes": [
+					"/pomodoro-timer"
+				]
+			}
+		],
+		"faqs": [
+			{
+				"question": "What if I need more than 100 on the final?",
+				"answer": "The target cannot be reached with the final alone. Work out your ceiling, which is current grade × (1 − w) plus the weight of the final in points, and aim for the highest grade boundary below it."
+			},
+			{
+				"question": "Does an 89.5 round up to a 90?",
+				"answer": "Only if your instructor or school says so. Use the exact cutoff as your target unless the syllabus states a rounding rule."
+			},
+			{
+				"question": "What if the final counts as two test grades?",
+				"answer": "Add it to the test average twice. With test scores of 78, 62 and 85 and a final of 80, the average becomes (78 + 62 + 85 + 80 + 80) ÷ 5 = 77."
+			},
+			{
+				"question": "Can I use a letter grade as my current grade?",
+				"answer": "Only for a rough answer. A B can cover ten points on some scales, and with a 20% final a 10-point spread in the current grade moves the score you need by 40 points."
+			}
+		]
 	}
 ];
 

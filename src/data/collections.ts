@@ -12,6 +12,7 @@ export interface CollectionLink {
 }
 
 export const TOOL_COLLECTIONS: readonly CollectionLink[] = [
+	{ title: "Device tests", href: "/device-tests", blurb: "Mic, webcam, speaker, controller, mouse and screen checks.", categories: ["utilities"] },
 	{ title: "Student tools", href: "/student-tools", blurb: "Notes, citations, grades and assignment helpers.", categories: ["exam-tools"] },
 	{ title: "Student calculators", href: "/student-calculators", blurb: "CGPA, percentage, attendance and marks.", categories: ["calculators", "exam-tools"] },
 	{ title: "Exam image tools", href: "/exam-image-tools", blurb: "Photos and signatures sized for application forms.", categories: ["exam-tools", "image"] },

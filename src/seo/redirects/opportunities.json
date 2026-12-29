@@ -150,11 +150,6 @@
 		"reason": "Attendance synonym page rendering the same calculator as the parent."
 	},
 	{
-		"from": "/final-grade-calculator",
-		"to": "/grade-calculator",
-		"reason": "Weighted grade calculator is a real tool at /grade-calculator."
-	},
-	{
 		"from": "/high-school-gpa-calculator",
 		"to": "/sgpa-calculator",
 		"reason": "GPA/grade synonym page rendering the same academic grades calculator tab as the parent."

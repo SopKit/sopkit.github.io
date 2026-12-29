@@ -74,6 +74,7 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Pixel Art Maker](https://sopkit.space/pixel-art-maker/) - Create pixel art with an interactive grid-based editor. Choose colors, draw pixel by pixel, and export as PNG. Free and private.
 - [Avatar Generator](https://sopkit.space/avatar-generator/) - Generate unique identicon-style avatars from any seed text. Customize colors and export as PNG. Perfect for profiles, forums, and placeholders.
 - [Ascii Art Generator](https://sopkit.space/ascii-art-generator/) - Samples a photo's brightness and maps it to text characters, with width and contrast sliders plus copy and download for the finished art.
+- [Signature Generator](https://sopkit.space/signature-generator/) - Draw a signature with a mouse, pen or finger, or type your name in a script font from your device, then download it as PNG, JPG or SVG.
 
 ### Image Tools
 
@@ -281,6 +282,8 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Subtitles to Text](https://sopkit.space/subtitle-to-text/) - Extract plain captions from SRT or WebVTT files
 - [Subtitle Frame Rate Retime](https://sopkit.space/subtitle-fps-retime/) - Scale subtitle timestamps from one frame rate to another
 - [Readability Score](https://sopkit.space/readability-score/) - Estimate four standard readability scores for English prose
+- [Caesar Cipher](https://sopkit.space/caesar-cipher/) - Shift letters by any amount to encode or decode text, or try all 25 shifts at once and let letter frequency suggest the likely answer.
+- [NATO Phonetic Alphabet](https://sopkit.space/nato-phonetic-alphabet/) - Turn any name, code or booking reference into Alfa, Bravo, Charlie spelling, hear it read aloud, and convert code words back to letters.
 
 ### PDF Tools
 
@@ -372,6 +375,8 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Adjust PDF Page Colors](https://sopkit.space/pdf-color-adjust/) - Render PDF pages in grayscale, inverted color, or adjusted brightness and contrast
 - [PDF Text Tables to Excel](https://sopkit.space/pdf-to-xlsx/) - Extract aligned selectable PDF text to separate workbook sheets
 - [Excel Sheet to Text PDF](https://sopkit.space/xlsx-to-pdf/) - Export cell values from one Excel sheet to a PDF
+- [HEIC to PDF Converter](https://sopkit.space/heic-to-pdf/) - Turn one or many iPhone HEIC photos into a single PDF, in the order you choose, with page size, orientation and margin options.
+- [EPUB to PDF Converter](https://sopkit.space/epub-to-pdf/) - Convert a DRM-free EPUB book to a PDF with real selectable text, chapter bookmarks and a page size and font size you choose.
 
 ### Video Tools
 
@@ -664,7 +669,7 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [IP Address Lookup](https://sopkit.space/ip-address-lookup/) - Look up your public IP through an external geolocation service: city, region, ISP, ASN, timezone and map coordinates, with a button to open Maps.
 - [Length Converter](https://sopkit.space/length-converter/) - Convert length between mm, cm, inches, feet, meters and miles. Everyday math — free.
 - [Margin Calculator](https://sopkit.space/margin-calculator/) - Feed in cost and sell price to see the gross margin percentage, useful when quoting, listing or repricing a product or service.
-- [SHA256 Hash Generator](https://sopkit.space/sha256-hash-generator/) - Compute a SHA-256 digest from pasted text or an uploaded text file, with SHA-1, SHA-512, SHA-3 and MD5 results shown alongside for comparison.
+- [SHA256 Hash Generator](https://sopkit.space/sha256-hash-generator/) - Compute a SHA-256 digest from pasted text or an uploaded file, with SHA-1, SHA-512, SHA3-512 and MD5 results shown alongside for comparison.
 - [Number to Roman Numerals](https://sopkit.space/number-to-roman-numerals/) - Enter a whole number and get the equivalent in Roman numerals, with a copy button for homework answers, inscriptions or chapter headings.
 - [Pace Converter](https://sopkit.space/pace-converter/) - Translate a running pace such as 5:30 per kilometre into minutes per mile or seconds per metre, handy when a training plan uses different units.
 - [Parts Per Converter](https://sopkit.space/parts-per-converter/) - Express a concentration as a ratio, percent, ppm or ppb and see the other three forms update together, for dilution and water testing.
@@ -720,7 +725,7 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Random Number Generator](https://sopkit.space/random-number/) - Secure random numbers in any range, unique or sorted
 - [Random Color Generator](https://sopkit.space/random-color/) - Random colors with HEX, RGB and HSL
 - [Random Picker](https://sopkit.space/random-picker/) - Pick winners or shuffle a list fairly
-- [Dice Roller & Coin Flip](https://sopkit.space/dice-roller/) - Roll any dice (d4–d100) or flip a coin
+- [Dice Roller](https://sopkit.space/dice-roller/) - Roll any dice from d4 to d100, with a quick coin toss mode.
 - [Amount in Words (Cheque Writer)](https://sopkit.space/amount-in-words/) - Money amounts written out for cheques and invoices
 - [Stopwatch](https://sopkit.space/stopwatch/) - Precise stopwatch with lap times
 - [Countdown Timer](https://sopkit.space/timer/) - Minutes-and-seconds timer with an alarm
@@ -733,6 +738,19 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Data Size Converter](https://sopkit.space/data-size-converter/) - Convert bytes, KB, MB, GB, TB and binary KiB/MiB/GiB, with download time at your internet speed.
 - [Paper Size Converter](https://sopkit.space/paper-size-converter/) - Exact A4, A3, A5, Letter and Legal dimensions in mm, cm, inches and pixels at any DPI.
 - [Typing Speed Test](https://sopkit.space/typing-speed-test/) - Measure typing speed in words per minute with live accuracy on three practice paragraphs.
+- [Mic Test](https://sopkit.space/mic-test/) - Check that your microphone works: see a live level meter and waveform, pick the input device, then record a short clip and play it back.
+- [Speaker Test](https://sopkit.space/speaker-test/) - Play test tones through the left, right or both channels to check stereo wiring, swapped headphones and the frequency range you can hear.
+- [Webcam Test](https://sopkit.space/webcam-test/) - Check that your camera works before a call: live preview, real resolution and frame rate, camera switcher and a clear reason when access fails.
+- [Gamepad Tester](https://sopkit.space/gamepad-tester/) - See every button, trigger and stick value from a connected controller in real time, measure stick drift and fire a vibration test.
+- [CPS Test](https://sopkit.space/cps-test/) - Measure how many times you click or press the spacebar per second over a fixed time, with best scores kept on your device.
+- [Mouse Test](https://sopkit.space/mouse-test/) - Check every mouse button, the scroll wheel and unwanted double clicks, with the time between clicks shown in milliseconds.
+- [Reaction Time Test](https://sopkit.space/reaction-time-test/) - Click when the panel changes colour and see your reaction time in milliseconds, with the average, median and best of five tries.
+- [Refresh Rate Test](https://sopkit.space/refresh-rate-test/) - Measure how many frames per second your browser is really drawing, compare it with common monitor rates and see 30, 60 and full speed side by side.
+- [Dead Pixel Test](https://sopkit.space/dead-pixel-test/) - Fill the whole screen with solid colours to find dead, stuck or hot pixels, backlight bleed and uneven patches.
+- [Online Notepad](https://sopkit.space/online-notepad/) - Write notes that save automatically on this device, keep several notes in one list, and download them as text files. No account.
+- [Teleprompter](https://sopkit.space/teleprompter/) - Paste a script and read it as it scrolls, with speed in words per minute, mirror mode, font size and keyboard control.
+- [Coin Flip](https://sopkit.space/coin-flip/) - Flip one coin or many, see heads and tails totals, and get a fair result from your browser's cryptographic random source.
+- [Hindi Typing Test](https://sopkit.space/hindi-typing-test/) - Practise Hindi typing on timed passages with Inscript, Remington GAIL or your own keyboard, and see gross speed, net speed and accuracy.
 
 ### SEO Tools
 
@@ -877,6 +895,10 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Notice Period Calculator](https://sopkit.space/notice-period-calculator/) - Find your last working day from resignation date and notice days, plus the buyout cost of leaving early.
 - [Salary Hike Calculator](https://sopkit.space/salary-hike-calculator/) - See your new CTC after a hike percentage, the monthly gain, and what the same hike compounds to over years.
 - [Marks to Percentage Calculator](https://sopkit.space/marks-to-percentage-calculator/) - Add subject-wise marks to get total, percentage and division for board, semester and entrance results.
+- [SWP Calculator](https://sopkit.space/swp-calculator/) - See how long a mutual fund investment lasts when you withdraw a fixed amount every month, with an optional yearly increase in the withdrawal.
+- [Lumpsum Calculator](https://sopkit.space/lumpsum-calculator/) - Project the value of a one-time investment, adjust it for inflation, and compare it with putting the same money in month by month.
+- [Final Grade Calculator](https://sopkit.space/final-grade-calculator/) - Find the score you need on the final exam to reach a target grade, from your current grade and how much the final counts.
+- [Concrete Calculator](https://sopkit.space/concrete-calculator/) - Work out concrete volume for slabs, footings, columns and steps, with bags or cement, sand and aggregate quantities for common mixes.
 
 ### Exam Image & Form Tools
 

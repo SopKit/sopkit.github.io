@@ -46,7 +46,7 @@ export const TOOL_EXAMPLES: Record<string, ToolExample> = {
 	},
 	"slug-to-text-converter": {
 		input: "Paste the slug: best-free-tools",
-		output: "Readable text with the hyphens removed: “best free tools”.",
+		output: "“Best Free Tools” in the default Title Case, or “best free tools” with Lower Case selected.",
 	},
 	"markdown-to-html": {
 		input: "Write Markdown: # Hello, then a line with **Bold** text.",

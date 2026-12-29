@@ -35,7 +35,7 @@ describe("pdf.js worker delivery", () => {
 		const worker = path.join(rootDir, "public", PDF_WORKER_PATH);
 		expect(fs.existsSync(worker)).toBe(true);
 		expect(fs.statSync(worker).size).toBeGreaterThan(100 * 1024);
-		const source = fs.readFileSync(path.join(rootDir, "node_modules/pdfjs-dist/build/pdf.worker.min.mjs"));
+		const source = fs.readFileSync(path.join(rootDir, "node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs"));
 		expect(Buffer.compare(fs.readFileSync(worker), source)).toBe(0);
 	});
 

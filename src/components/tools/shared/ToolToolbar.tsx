@@ -36,6 +36,16 @@ interface ToolToolbarProps {
 	category?: string;
 }
 
+// Text typed into these tools is often secret, so it never goes into a link.
+const PRIVATE_INPUT_CATEGORIES: ReadonlySet<string> = new Set(["security", "privacy-tools", "privacy"]);
+
+// First visible text field of the tool, unless the tool opted out by placing it
+// inside an element marked data-no-share (notes, scripts, personal text).
+function findShareableInput(): HTMLTextAreaElement | HTMLInputElement | null {
+	const el = document.querySelector<HTMLTextAreaElement | HTMLInputElement>("main textarea, main input[type='text']");
+	return el && !el.closest("[data-no-share]") ? el : null;
+}
+
 export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolbarProps) {
 	const [shareCopied, setShareCopied] = useState(false);
 	const [stateCopied, setStateCopied] = useState(false);
@@ -67,23 +77,31 @@ export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolb
 		return () => window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
 	}, []);
 
-	// Automated URL State Rehydration: checks if "?input=..." is present in URL
+	// Fills the tool from a shared link. New links carry the text in the URL
+	// fragment, which browsers never send to a server; "?input=" links made
+	// before that change still work.
 	useEffect(() => {
-		const searchParams = new URLSearchParams(window.location.search);
-		const inputVal = searchParams.get("input");
-		if (inputVal) {
-			setTimeout(() => {
-				const activeFormEl = document.querySelector(
-					"main textarea, main input[type='text']"
-				) as HTMLTextAreaElement | HTMLInputElement | null;
+		const inputVal =
+			new URLSearchParams(window.location.hash.slice(1)).get("input") ??
+			new URLSearchParams(window.location.search).get("input");
+		if (!inputVal) return;
 
-				if (activeFormEl) {
-					activeFormEl.value = inputVal;
-					const event = new Event("input", { bubbles: true });
-					activeFormEl.dispatchEvent(event);
-				}
-			}, 300);
-		}
+		// The tool itself loads after this toolbar, so wait for its field.
+		let attempts = 0;
+		const timer = window.setInterval(() => {
+			const field = findShareableInput();
+			attempts += 1;
+			if (!field && attempts < 50) return;
+			window.clearInterval(timer);
+			if (!field) return;
+
+			// React ignores a plain `.value =` on a controlled field, so go
+			// through the native setter before dispatching the event.
+			const proto = field instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+			Object.getOwnPropertyDescriptor(proto, "value")?.set?.call(field, inputVal);
+			field.dispatchEvent(new Event("input", { bubbles: true }));
+		}, 200);
+		return () => window.clearInterval(timer);
 	}, []);
 
 	const getShareUrl = () => {
@@ -116,20 +134,18 @@ export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolb
 	};
 
 	const handleCopyState = () => {
-		const activeFormEl = document.querySelector(
-			"main textarea, main input[type='text']"
-		) as HTMLTextAreaElement | HTMLInputElement | null;
+		const activeFormEl = PRIVATE_INPUT_CATEGORIES.has(category ?? "") ? null : findShareableInput();
 
 		const baseVal = activeFormEl ? activeFormEl.value.trim() : "";
 		const shareUrl = baseVal
-			? `${SITE_URL}${toolRoute}?input=${encodeURIComponent(baseVal)}`
+			? `${SITE_URL}${toolRoute}#input=${encodeURIComponent(baseVal)}`
 			: getShareUrl();
 
 		navigator.clipboard.writeText(shareUrl);
 		trackCopyToClipboard(toolId, "url");
 		trackShare(toolId, "clipboard");
 		setStateCopied(true);
-		toast.success("Shareable link with your input copied!");
+		toast.success(baseVal ? "Link copied. It contains the text you entered." : "Tool link copied to clipboard!");
 		setTimeout(() => setStateCopied(false), 2000);
 	};
 

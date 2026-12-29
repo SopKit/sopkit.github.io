@@ -185,15 +185,25 @@ export default function CaseConverter() {
           </div>
         </div>
 
-        {/* Text Area */}
+        {/* Input and converted result side by side */}
+        <div className="grid gap-3 lg:grid-cols-2">
         <Textarea
+          aria-label="Your text"
           value={inputText}
           onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
             setInputText(e.target.value)
           }
           placeholder="Type or paste your text here..."
-          className="min-h-[300px] text-base p-4 sm:p-6 bg-background/60 border-border/50 focus-visible:ring-primary/30 rounded-xl transition-all resize-none shadow-xs font-sans leading-relaxed"
+          className="min-h-[200px] lg:min-h-[300px] text-base p-4 sm:p-6 bg-background/60 border-border/50 focus-visible:ring-primary/30 rounded-xl transition-all resize-none shadow-xs font-sans leading-relaxed"
         />
+        <Textarea
+          aria-label="Converted text"
+          readOnly
+          value={outputText}
+          placeholder="The converted text appears here."
+          className="min-h-[200px] lg:min-h-[300px] text-base p-4 sm:p-6 bg-muted/20 border-border/50 focus-visible:ring-primary/30 rounded-xl transition-all resize-none shadow-xs font-sans leading-relaxed"
+        />
+        </div>
       </div>
 
       {/* Stats Cards */}

@@ -97,6 +97,7 @@ const staticPages = [
   { path: '/finance-tools', priority: '0.80', changefreq: 'weekly' },
   { path: '/social-media-tools', priority: '0.80', changefreq: 'weekly' },
   { path: '/qr-tools', priority: '0.88', changefreq: 'weekly' },
+  { path: '/device-tests', priority: '0.88', changefreq: 'weekly' },
   { path: '/ai-tools', priority: '0.90', changefreq: 'weekly' },
   { path: '/ai-writing-tools', priority: '0.80', changefreq: 'weekly' },
   { path: '/generators', priority: '0.80', changefreq: 'weekly' },

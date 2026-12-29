@@ -14,6 +14,11 @@
  * `next dev` and `next build` (see package.json `predev`/`prebuild`), so the
  * worker version always matches the bundled library and nothing is fetched
  * from a third party at runtime.
+ *
+ * The legacy build is deliberate: the modern pdfjs-dist 6 build calls
+ * `Map.prototype.getOrInsertComputed` and `Math.sumPrecise`, which Chrome 142
+ * and older Safari versions do not have, so page rendering threw there. The
+ * library and the worker must come from the same build.
  */
 
 export const PDF_WORKER_PATH = "/vendor/pdf.worker.min.js";
@@ -25,7 +30,7 @@ let pending: Promise<PdfJsModule> | null = null;
 /** Loads pdfjs-dist once, configures the self-hosted worker, and caches the module. */
 export function loadPdfJs(): Promise<PdfJsModule> {
 	if (!pending) {
-		pending = import("pdfjs-dist")
+		pending = (import("pdfjs-dist/legacy/build/pdf.mjs") as Promise<PdfJsModule>)
 			.then((lib) => {
 				lib.GlobalWorkerOptions.workerSrc = PDF_WORKER_PATH;
 				return lib;

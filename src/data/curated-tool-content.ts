@@ -12,6 +12,7 @@ import { NEW_UTILITY_TOOLS_CONTENT } from "./curated/new-tools-utility";
 import { PDF_CONTENT } from "./curated/pdf";
 import { UTILITIES_CONTENT } from "./curated/utilities";
 import { HERO_TOOLS_2026_CONTENT } from "./curated/hero-tools-2026";
+import { PER_TOOL_CONTENT } from "./curated/per-tool";
 
 export const CURATED_TOOL_CONTENT: Record<string, ManualToolContent> = {
 	...PDF_CONTENT,
@@ -21,4 +22,5 @@ export const CURATED_TOOL_CONTENT: Record<string, ManualToolContent> = {
 	...NEW_TOOLS_CONTENT,
 	...NEW_UTILITY_TOOLS_CONTENT,
 	...HERO_TOOLS_2026_CONTENT,
+	...PER_TOOL_CONTENT,
 };

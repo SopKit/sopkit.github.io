@@ -1,3 +1,5 @@
+import { isCuratedContent } from "@/data/content-curation";
+import { getClusterMates } from "@/data/related-clusters";
 import toolsData from "@/constants/tools.json";
 
 export { STATIC_ROUTES } from "@/constants/routes";
@@ -178,7 +180,16 @@ export function getRelatedTools(tool: Tool, limit: number = 10): Tool[] {
 		return [...list.filter((t) => hasIntent(t, toolIntent)), ...list.filter((t) => !hasIntent(t, toolIntent))];
 	};
 
+	const mates = getClusterMates(tool.id).flatMap((id) => allTools.find((t) => t.id === id) ?? []);
+	// Indexable tools first: a link from a crawled page to a noindex tool is of
+	// no use to search engines, and those tools also have the least text.
+	const indexableFirst = (list: Tool[]): Tool[] => [
+		...list.filter((t) => isCuratedContent(t.id)),
+		...list.filter((t) => !isCuratedContent(t.id)),
+	];
+
 	const popularOthers = allTools.filter((t) => t.category !== tool.category && t.popular && t.id !== tool.id);
 
-	return [...byIntent(neighbours), ...byIntent(popularOthers)].slice(0, limit);
+	const ordered = [...mates, ...indexableFirst(byIntent(neighbours)), ...byIntent(popularOthers)];
+	return ordered.filter((t, i) => ordered.findIndex((o) => o.id === t.id) === i).slice(0, limit);
 }

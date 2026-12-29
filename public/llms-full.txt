@@ -144,6 +144,10 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Samples a photo's brightness and maps it to text characters, with width and contrast sliders plus copy and download for the finished art.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/ascii-art-generator.md
 
+#### [Signature Generator](https://sopkit.space/signature-generator/)
+- **Description**: Draw a signature with a mouse, pen or finger, or type your name in a script font from your device, then download it as PNG, JPG or SVG.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/signature-generator.md
+
 
 ### Image Tools Tools
 
@@ -828,6 +832,14 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Estimate four standard readability scores for English prose
 - **Markdown Representation**: https://sopkit.space/tool-markdown/readability-score.md
 
+#### [Caesar Cipher](https://sopkit.space/caesar-cipher/)
+- **Description**: Shift letters by any amount to encode or decode text, or try all 25 shifts at once and let letter frequency suggest the likely answer.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/caesar-cipher.md
+
+#### [NATO Phonetic Alphabet](https://sopkit.space/nato-phonetic-alphabet/)
+- **Description**: Turn any name, code or booking reference into Alfa, Bravo, Charlie spelling, hear it read aloud, and convert code words back to letters.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/nato-phonetic-alphabet.md
+
 
 ### PDF Tools Tools
 
@@ -1125,6 +1137,14 @@ RSS: https://sopkit.space/feed.xml
 
 #### [Excel Sheet to Text PDF](https://sopkit.space/xlsx-to-pdf/)
 - **Description**: Export cell values from one Excel sheet to a PDF
+
+#### [HEIC to PDF Converter](https://sopkit.space/heic-to-pdf/)
+- **Description**: Turn one or many iPhone HEIC photos into a single PDF, in the order you choose, with page size, orientation and margin options.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/heic-to-pdf.md
+
+#### [EPUB to PDF Converter](https://sopkit.space/epub-to-pdf/)
+- **Description**: Convert a DRM-free EPUB book to a PDF with real selectable text, chapter bookmarks and a page size and font size you choose.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/epub-to-pdf.md
 
 
 ### Video Tools Tools
@@ -2091,7 +2111,7 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Feed in cost and sell price to see the gross margin percentage, useful when quoting, listing or repricing a product or service.
 
 #### [SHA256 Hash Generator](https://sopkit.space/sha256-hash-generator/)
-- **Description**: Compute a SHA-256 digest from pasted text or an uploaded text file, with SHA-1, SHA-512, SHA-3 and MD5 results shown alongside for comparison.
+- **Description**: Compute a SHA-256 digest from pasted text or an uploaded file, with SHA-1, SHA-512, SHA3-512 and MD5 results shown alongside for comparison.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/sha256-hash-generator.md
 
 #### [Number to Roman Numerals](https://sopkit.space/number-to-roman-numerals/)
@@ -2286,8 +2306,8 @@ RSS: https://sopkit.space/feed.xml
 #### [Random Picker](https://sopkit.space/random-picker/)
 - **Description**: Pick winners or shuffle a list fairly
 
-#### [Dice Roller & Coin Flip](https://sopkit.space/dice-roller/)
-- **Description**: Roll any dice (d4–d100) or flip a coin
+#### [Dice Roller](https://sopkit.space/dice-roller/)
+- **Description**: Roll any dice from d4 to d100, with a quick coin toss mode.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/dice-roller.md
 
 #### [Amount in Words (Cheque Writer)](https://sopkit.space/amount-in-words/)
@@ -2334,6 +2354,58 @@ RSS: https://sopkit.space/feed.xml
 #### [Typing Speed Test](https://sopkit.space/typing-speed-test/)
 - **Description**: Measure typing speed in words per minute with live accuracy on three practice paragraphs.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/typing-speed-test.md
+
+#### [Mic Test](https://sopkit.space/mic-test/)
+- **Description**: Check that your microphone works: see a live level meter and waveform, pick the input device, then record a short clip and play it back.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/mic-test.md
+
+#### [Speaker Test](https://sopkit.space/speaker-test/)
+- **Description**: Play test tones through the left, right or both channels to check stereo wiring, swapped headphones and the frequency range you can hear.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/speaker-test.md
+
+#### [Webcam Test](https://sopkit.space/webcam-test/)
+- **Description**: Check that your camera works before a call: live preview, real resolution and frame rate, camera switcher and a clear reason when access fails.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/webcam-test.md
+
+#### [Gamepad Tester](https://sopkit.space/gamepad-tester/)
+- **Description**: See every button, trigger and stick value from a connected controller in real time, measure stick drift and fire a vibration test.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/gamepad-tester.md
+
+#### [CPS Test](https://sopkit.space/cps-test/)
+- **Description**: Measure how many times you click or press the spacebar per second over a fixed time, with best scores kept on your device.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/cps-test.md
+
+#### [Mouse Test](https://sopkit.space/mouse-test/)
+- **Description**: Check every mouse button, the scroll wheel and unwanted double clicks, with the time between clicks shown in milliseconds.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/mouse-test.md
+
+#### [Reaction Time Test](https://sopkit.space/reaction-time-test/)
+- **Description**: Click when the panel changes colour and see your reaction time in milliseconds, with the average, median and best of five tries.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/reaction-time-test.md
+
+#### [Refresh Rate Test](https://sopkit.space/refresh-rate-test/)
+- **Description**: Measure how many frames per second your browser is really drawing, compare it with common monitor rates and see 30, 60 and full speed side by side.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/refresh-rate-test.md
+
+#### [Dead Pixel Test](https://sopkit.space/dead-pixel-test/)
+- **Description**: Fill the whole screen with solid colours to find dead, stuck or hot pixels, backlight bleed and uneven patches.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/dead-pixel-test.md
+
+#### [Online Notepad](https://sopkit.space/online-notepad/)
+- **Description**: Write notes that save automatically on this device, keep several notes in one list, and download them as text files. No account.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/online-notepad.md
+
+#### [Teleprompter](https://sopkit.space/teleprompter/)
+- **Description**: Paste a script and read it as it scrolls, with speed in words per minute, mirror mode, font size and keyboard control.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/teleprompter.md
+
+#### [Coin Flip](https://sopkit.space/coin-flip/)
+- **Description**: Flip one coin or many, see heads and tails totals, and get a fair result from your browser's cryptographic random source.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/coin-flip.md
+
+#### [Hindi Typing Test](https://sopkit.space/hindi-typing-test/)
+- **Description**: Practise Hindi typing on timed passages with Inscript, Remington GAIL or your own keyboard, and see gross speed, net speed and accuracy.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/hindi-typing-test.md
 
 
 ### SEO Tools Tools
@@ -2820,6 +2892,22 @@ RSS: https://sopkit.space/feed.xml
 #### [Marks to Percentage Calculator](https://sopkit.space/marks-to-percentage-calculator/)
 - **Description**: Add subject-wise marks to get total, percentage and division for board, semester and entrance results.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/marks-to-percentage-calculator.md
+
+#### [SWP Calculator](https://sopkit.space/swp-calculator/)
+- **Description**: See how long a mutual fund investment lasts when you withdraw a fixed amount every month, with an optional yearly increase in the withdrawal.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/swp-calculator.md
+
+#### [Lumpsum Calculator](https://sopkit.space/lumpsum-calculator/)
+- **Description**: Project the value of a one-time investment, adjust it for inflation, and compare it with putting the same money in month by month.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/lumpsum-calculator.md
+
+#### [Final Grade Calculator](https://sopkit.space/final-grade-calculator/)
+- **Description**: Find the score you need on the final exam to reach a target grade, from your current grade and how much the final counts.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/final-grade-calculator.md
+
+#### [Concrete Calculator](https://sopkit.space/concrete-calculator/)
+- **Description**: Work out concrete volume for slabs, footings, columns and steps, with bags or cement, sand and aggregate quantities for common mixes.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/concrete-calculator.md
 
 
 ### Exam Image & Form Tools Tools

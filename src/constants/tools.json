@@ -306,6 +306,17 @@
           "popular": false,
           "seoDescription": "Turn uploaded images into custom ASCII text art with adjustable character width, contrast and inversion, then copy or download the result in one click.",
           "seoTitle": "Free ASCII Art Generator — Image to Text Art Online"
+        },
+        {
+          "id": "signature-generator",
+          "name": "Signature Generator",
+          "description": "Draw a signature with a mouse, pen or finger, or type your name in a script font from your device, then download it as PNG, JPG or SVG.",
+          "route": "/signature-generator",
+          "category": "generators",
+          "popular": false,
+          "seoTitle": "Signature Generator — Draw or Type Online",
+          "seoDescription": "Draw a signature or type your name, then download a cropped transparent PNG or white JPG, or an SVG for drawn ones. Set exact pixels and a KB limit.",
+          "isClientOnly": true
         }
       ]
     },
@@ -2490,6 +2501,28 @@
           "seoTitle": "Free Readability Score Online — Browser Tool",
           "seoDescription": "Estimate four standard readability scores for English prose. Free Readability Score on SopKit. Runs locally in your browser, with no signup or install.",
           "isClientOnly": true
+        },
+        {
+          "id": "caesar-cipher",
+          "name": "Caesar Cipher",
+          "description": "Shift letters by any amount to encode or decode text, or try all 25 shifts at once and let letter frequency suggest the likely answer.",
+          "route": "/caesar-cipher",
+          "category": "text",
+          "popular": false,
+          "seoTitle": "Caesar Cipher — Encode, Decode & Brute Force",
+          "seoDescription": "Encode or decode a Caesar cipher with any shift, or paste one you cannot read and see all 25 shifts ranked by English letter frequency.",
+          "isClientOnly": true
+        },
+        {
+          "id": "nato-phonetic-alphabet",
+          "name": "NATO Phonetic Alphabet",
+          "description": "Turn any name, code or booking reference into Alfa, Bravo, Charlie spelling, hear it read aloud, and convert code words back to letters.",
+          "route": "/nato-phonetic-alphabet",
+          "category": "text",
+          "popular": false,
+          "seoTitle": "NATO Phonetic Alphabet Translator & Chart",
+          "seoDescription": "Spell any word in the NATO phonetic alphabet, from Alfa to Zulu. Hear it, decode it, print the A to Z and 0 to 9 chart, or take the quiz.",
+          "isClientOnly": true
         }
       ]
     },
@@ -3426,6 +3459,28 @@
           "popular": false,
           "seoTitle": "Free Excel Sheet to Text PDF Online — Browser Tool",
           "seoDescription": "Export cell values from one Excel sheet to a PDF. Free Excel Sheet to Text PDF on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+          "isClientOnly": true
+        },
+        {
+          "id": "heic-to-pdf",
+          "name": "HEIC to PDF Converter",
+          "description": "Turn one or many iPhone HEIC photos into a single PDF, in the order you choose, with page size, orientation and margin options.",
+          "route": "/heic-to-pdf",
+          "category": "pdf",
+          "popular": false,
+          "seoTitle": "HEIC to PDF — Convert iPhone Photos Free",
+          "seoDescription": "Convert HEIC photos to PDF in your browser. Combine many iPhone pictures, set order, page size and margins, and see the expected file size first.",
+          "isClientOnly": true
+        },
+        {
+          "id": "epub-to-pdf",
+          "name": "EPUB to PDF Converter",
+          "description": "Convert a DRM-free EPUB book to a PDF with real selectable text, chapter bookmarks and a page size and font size you choose.",
+          "route": "/epub-to-pdf",
+          "category": "pdf",
+          "popular": false,
+          "seoTitle": "EPUB to PDF Converter — Free, No Upload",
+          "seoDescription": "Convert EPUB to PDF with selectable text, chapter bookmarks and links. Pick A4, A5, Letter or 6 × 9 in, text size and margins, all in your browser.",
           "isClientOnly": true
         }
       ]
@@ -6729,13 +6784,13 @@
         },
         {
           "id": "dice-roller",
-          "name": "Dice Roller & Coin Flip",
-          "description": "Roll any dice (d4–d100) or flip a coin",
+          "name": "Dice Roller",
+          "description": "Roll any dice from d4 to d100, with a quick coin toss mode.",
           "route": "/dice-roller",
           "category": "utilities",
           "popular": false,
-          "seoTitle": "Free Dice Roller & Coin Flip Online — Browser Tool",
-          "seoDescription": "Roll any dice (d4–d100) or flip a coin. Free Dice Roller & Coin Flip on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+          "seoTitle": "Dice Roller — Roll d4 to d100 Online",
+          "seoDescription": "Roll dice online from d4 to d100 for board games and tabletop RPGs, with a quick coin toss mode. Results are random and nothing needs installing.",
           "isClientOnly": true
         },
         {
@@ -6857,6 +6912,149 @@
           "popular": true,
           "seoDescription": "Test your typing speed in words per minute with live character accuracy on practice paragraphs. Free online WPM test, no signup needed.",
           "seoTitle": "Typing Speed Test — WPM & Accuracy"
+        },
+        {
+          "id": "mic-test",
+          "name": "Mic Test",
+          "description": "Check that your microphone works: see a live level meter and waveform, pick the input device, then record a short clip and play it back.",
+          "route": "/mic-test",
+          "category": "utilities",
+          "popular": false,
+          "seoTitle": "Mic Test — Online Microphone Test & Recorder",
+          "seoDescription": "Free mic test: speak and see at once whether your microphone is heard, too quiet, clipping or silent. Check devices, compare settings and play back a clip.",
+          "isClientOnly": true
+        },
+        {
+          "id": "speaker-test",
+          "name": "Speaker Test",
+          "description": "Play test tones through the left, right or both channels to check stereo wiring, swapped headphones and the frequency range you can hear.",
+          "route": "/speaker-test",
+          "category": "utilities",
+          "popular": false,
+          "seoTitle": "Speaker Test — Left, Right Channel & Headphones",
+          "seoDescription": "Speaker test for left, right and both channels, with a phase check, a 20 Hz to 20 kHz sweep and a clear diagnosis for swapped, mono or silent speakers.",
+          "isClientOnly": true
+        },
+        {
+          "id": "webcam-test",
+          "name": "Webcam Test",
+          "description": "Check that your camera works before a call: live preview, real resolution and frame rate, camera switcher and a clear reason when access fails.",
+          "route": "/webcam-test",
+          "category": "utilities",
+          "popular": false,
+          "seoTitle": "Webcam Test — Online Camera Test With Real FPS",
+          "seoDescription": "Test your webcam or phone camera online: live preview, real resolution, frame rate and brightness, plus the exact fix when the camera will not start.",
+          "isClientOnly": true
+        },
+        {
+          "id": "gamepad-tester",
+          "name": "Gamepad Tester",
+          "description": "See every button, trigger and stick value from a connected controller in real time, measure stick drift and fire a vibration test.",
+          "route": "/gamepad-tester",
+          "category": "utilities",
+          "popular": false,
+          "seoTitle": "Gamepad Tester — Controller & Stick Drift Test",
+          "seoDescription": "Test any controller online: live buttons, trigger values and sticks, a drift check that gives the dead zone you need, circularity and vibration.",
+          "isClientOnly": true
+        },
+        {
+          "id": "cps-test",
+          "name": "CPS Test",
+          "description": "Measure how many times you click or press the spacebar per second over a fixed time, with best scores kept on your device.",
+          "route": "/cps-test",
+          "category": "utilities",
+          "popular": false,
+          "seoTitle": "CPS Test — Click Speed & Spacebar Counter",
+          "seoDescription": "Click speed test for 1 to 100 seconds, plus a spacebar mode. Shows average and peak clicks per second, a bar for each second and how steady you were.",
+          "isClientOnly": true
+        },
+        {
+          "id": "mouse-test",
+          "name": "Mouse Test",
+          "description": "Check every mouse button, the scroll wheel and unwanted double clicks, with the time between clicks shown in milliseconds.",
+          "route": "/mouse-test",
+          "category": "utilities",
+          "popular": false,
+          "seoTitle": "Mouse Test — Buttons, Scroll & Double Click",
+          "seoDescription": "Test all five mouse buttons and the wheel, list the gap between clicks in ms to catch a double-click fault, and check if a button lets go while dragging.",
+          "isClientOnly": true
+        },
+        {
+          "id": "reaction-time-test",
+          "name": "Reaction Time Test",
+          "description": "Click when the panel changes colour and see your reaction time in milliseconds, with the average, median and best of five tries.",
+          "route": "/reaction-time-test",
+          "category": "utilities",
+          "popular": false,
+          "seoTitle": "Reaction Time Test — Measure in Milliseconds",
+          "seoDescription": "Test your reaction time in milliseconds over five rounds, by sight or sound. See the median, mean, best and spread, with early clicks caught.",
+          "isClientOnly": true
+        },
+        {
+          "id": "refresh-rate-test",
+          "name": "Refresh Rate Test",
+          "description": "Measure how many frames per second your browser is really drawing, compare it with common monitor rates and see 30, 60 and full speed side by side.",
+          "route": "/refresh-rate-test",
+          "category": "utilities",
+          "popular": false,
+          "seoTitle": "Refresh Rate Test — Check Your Monitor Hz",
+          "seoDescription": "Check your screen's refresh rate in Hz in about 5 seconds. See dropped frames, compare 30 and 60 fps with full speed, and fix a low reading.",
+          "isClientOnly": true
+        },
+        {
+          "id": "dead-pixel-test",
+          "name": "Dead Pixel Test",
+          "description": "Fill the whole screen with solid colours to find dead, stuck or hot pixels, backlight bleed and uneven patches.",
+          "route": "/dead-pixel-test",
+          "category": "utilities",
+          "popular": false,
+          "seoTitle": "Dead Pixel Test — Full Screen Color Check",
+          "seoDescription": "Dead pixel test with nine full-screen colours and one-pixel patterns. Find a faulty dot, then learn from its colour whether it is dead, stuck or hot.",
+          "isClientOnly": true
+        },
+        {
+          "id": "online-notepad",
+          "name": "Online Notepad",
+          "description": "Write notes that save automatically on this device, keep several notes in one list, and download them as text files. No account.",
+          "route": "/online-notepad",
+          "category": "utilities",
+          "popular": false,
+          "seoTitle": "Online Notepad — Autosaves in Your Browser",
+          "seoDescription": "Online notepad that saves as you type in your own browser. Keep many notes, search them, find and replace, download as .txt, and back up to one file.",
+          "isClientOnly": true
+        },
+        {
+          "id": "teleprompter",
+          "name": "Teleprompter",
+          "description": "Paste a script and read it as it scrolls, with speed in words per minute, mirror mode, font size and keyboard control.",
+          "route": "/teleprompter",
+          "category": "utilities",
+          "popular": false,
+          "seoTitle": "Teleprompter Online — Free Scrolling Script",
+          "seoDescription": "Online teleprompter that scrolls at a real words-per-minute speed. Paste a script, see the time left, mirror the text and control it from the keyboard.",
+          "isClientOnly": true
+        },
+        {
+          "id": "coin-flip",
+          "name": "Coin Flip",
+          "description": "Flip one coin or many, see heads and tails totals, and get a fair result from your browser's cryptographic random source.",
+          "route": "/coin-flip",
+          "category": "utilities",
+          "popular": false,
+          "seoTitle": "Coin Flip — Heads or Tails, Fair & Free",
+          "seoDescription": "Flip a coin for heads or tails with a fair random result. Toss up to 1,000 at once, play best of 3, 5 or 7, and see totals, streaks and the real odds.",
+          "isClientOnly": true
+        },
+        {
+          "id": "hindi-typing-test",
+          "name": "Hindi Typing Test",
+          "description": "Practise Hindi typing on timed passages with Inscript, Remington GAIL or your own keyboard, and see gross speed, net speed and accuracy.",
+          "route": "/hindi-typing-test",
+          "category": "utilities",
+          "popular": false,
+          "seoTitle": "Hindi Typing Test — Mangal, Inscript, Remington",
+          "seoDescription": "Hindi typing test in Unicode (Mangal) with built-in Inscript and Remington GAIL keyboards. See gross speed, net speed, accuracy and every wrong word.",
+          "isClientOnly": true
         }
       ]
     },
@@ -8079,6 +8277,50 @@
           "popular": false,
           "seoDescription": "Convert subject-wise marks into total, percentage and division for board and semester results. Add any number of subjects free, no signup.",
           "seoTitle": "Marks to Percentage Calculator — All Subjects"
+        },
+        {
+          "id": "swp-calculator",
+          "name": "SWP Calculator",
+          "description": "See how long a mutual fund investment lasts when you withdraw a fixed amount every month, with an optional yearly increase in the withdrawal.",
+          "route": "/swp-calculator",
+          "category": "calculators",
+          "popular": false,
+          "seoTitle": "SWP Calculator — Monthly Withdrawal Plan",
+          "seoDescription": "SWP calculator that shows the month your money runs out, the largest withdrawal that lasts, values after inflation and a yearly table you can download.",
+          "isClientOnly": true
+        },
+        {
+          "id": "lumpsum-calculator",
+          "name": "Lumpsum Calculator",
+          "description": "Project the value of a one-time investment, adjust it for inflation, and compare it with putting the same money in month by month.",
+          "route": "/lumpsum-calculator",
+          "category": "calculators",
+          "popular": false,
+          "seoTitle": "Lumpsum Calculator — Mutual Fund Returns",
+          "seoDescription": "Lumpsum calculator for one-time investments: future value, value after inflation, amount needed for a target, SIP comparison and results at six return rates.",
+          "isClientOnly": true
+        },
+        {
+          "id": "final-grade-calculator",
+          "name": "Final Grade Calculator",
+          "description": "Find the score you need on the final exam to reach a target grade, from your current grade and how much the final counts.",
+          "route": "/final-grade-calculator",
+          "category": "calculators",
+          "popular": false,
+          "seoTitle": "Final Grade Calculator — What Do I Need?",
+          "seoDescription": "Find the score you need on your final from your current grade, weighted categories or points, with a table for every letter grade and the working shown.",
+          "isClientOnly": true
+        },
+        {
+          "id": "concrete-calculator",
+          "name": "Concrete Calculator",
+          "description": "Work out concrete volume for slabs, footings, columns and steps, with bags or cement, sand and aggregate quantities for common mixes.",
+          "route": "/concrete-calculator",
+          "category": "calculators",
+          "popular": false,
+          "seoTitle": "Concrete Calculator — Volume, Bags & Mix",
+          "seoDescription": "Work out concrete for slabs, footings, columns and steps in yards or metres, then get premix bags, a ready-mix order, or cement, sand and aggregate.",
+          "isClientOnly": true
         }
       ]
     },

@@ -76,3 +76,12 @@ The MediaPipe Authors at Google released `@mediapipe/tasks-vision` (v0.10.35) an
 - `tesseract.js` & `@tesseract.js-data/eng` — Apache-2.0
 - `sql.js` — MIT
 - `mermaid`, `three`, `docx`, `mammoth`, `pptxgenjs`, `read-excel-file`, `write-excel-file`, `papaparse`, `jszip`, `fflate`, `ag-psd`, `heic-to`, `utif`, `gifenc`, `gifuct-js`, `imagetracerjs`, `jsbarcode`, `qrcode`, `jsqr`, `ical.js`, `pkijs`, `asn1js`, `prettier`, `terser`, `dompurify`, `marked`, `markdown-it`, `turndown`, `yaml`, `smol-toml`, `json5`, `jsonc-parser`, `jsonrepair`, `lossless-json`, `fast-json-patch`, `jsonpath-plus`, `quicktype-core`, `mathjs`, `gpt-tokenizer`, `libphonenumber-js`, `iban`, `colorjs.io`, `exifr`, `@tmcw/togeojson`, `@terraformer/wkt`, `@placemarkio/check-geojson` — licensed under their respective MIT, Apache-2.0, ISC, or BSD licenses in `node_modules/*/LICENSE*`.
+
+---
+
+## 5. Liberation Sans fonts
+
+The EPUB to PDF converter embeds Liberation Sans, as shipped with pdfjs-dist, in the PDF files it makes.
+Copyright (c) 2007 Red Hat, Inc. Licensed under the GNU General Public License, version 2, with the Liberation font
+exception, which allows embedding the fonts in documents. The full licence text is served next to the font files at
+`/vendor/fonts/LICENSE_LIBERATION.txt`.

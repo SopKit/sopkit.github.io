@@ -42,10 +42,17 @@ function copyAsset(srcRel, destRel, { optional = false } = {}) {
 
 const ASSETS = [
 	// pdfjs-dist worker (exact path pinned by tests/unit/pdfjs-loader.test.ts)
-	["node_modules/pdfjs-dist/build/pdf.worker.min.mjs", "public/vendor/pdf.worker.min.js", false],
-	["node_modules/pdfjs-dist/build/pdf.worker.min.mjs", "public/vendor/pdf.worker.min.mjs", false],
+	["node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs", "public/vendor/pdf.worker.min.js", false],
+	["node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs", "public/vendor/pdf.worker.min.mjs", false],
 	["node_modules/pdfjs-dist/wasm/jbig2.wasm", "public/vendor/pdfjs/jbig2.wasm", true],
 	["node_modules/pdfjs-dist/wasm/openjpeg.wasm", "public/vendor/pdfjs/openjpeg.wasm", true],
+
+	// Liberation Sans (embedded by the EPUB to PDF converter)
+	["node_modules/pdfjs-dist/standard_fonts/LiberationSans-Regular.ttf", "public/vendor/fonts/LiberationSans-Regular.ttf", false],
+	["node_modules/pdfjs-dist/standard_fonts/LiberationSans-Bold.ttf", "public/vendor/fonts/LiberationSans-Bold.ttf", false],
+	["node_modules/pdfjs-dist/standard_fonts/LiberationSans-Italic.ttf", "public/vendor/fonts/LiberationSans-Italic.ttf", false],
+	["node_modules/pdfjs-dist/standard_fonts/LiberationSans-BoldItalic.ttf", "public/vendor/fonts/LiberationSans-BoldItalic.ttf", false],
+	["node_modules/pdfjs-dist/standard_fonts/LICENSE_LIBERATION", "public/vendor/fonts/LICENSE_LIBERATION.txt", false],
 
 	// qpdf-wasm (PDF repair, encrypt, decrypt, restrict, linearize)
 	["node_modules/@jspawn/qpdf-wasm/qpdf.js", "public/vendor/qpdf/qpdf.js", true],

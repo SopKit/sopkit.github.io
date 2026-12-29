@@ -24,6 +24,7 @@ function Textarea({
 	autoFocus,
 	maxLength,
 	style,
+	spellCheck,
 	...props
 }: React.ComponentProps<"textarea">) {
 	if (value === undefined || defaultValue !== undefined) {
@@ -39,6 +40,7 @@ function Textarea({
 				autoFocus={autoFocus}
 				maxLength={maxLength}
 				style={style}
+				spellCheck={spellCheck}
 				className={cn(
 					"flex min-h-16 w-full rounded-[var(--radius-element)] border border-[var(--color-border-emphasized)] bg-[var(--color-background-surface)] px-3 py-2 text-base sm:text-sm text-[var(--color-text-primary)] outline-none placeholder:text-[var(--color-text-secondary)] focus-visible:border-[var(--color-accent)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/30 disabled:cursor-not-allowed disabled:opacity-50",
 					className,
@@ -69,6 +71,7 @@ function Textarea({
 		htmlName: name,
 		hasAutoFocus: autoFocus,
 		htmlMaxLength: maxLength,
+		...(spellCheck === undefined ? {} : { hasSpellCheck: spellCheck === true || spellCheck === "true" }),
 		width: "100%",
 		controlClassName: cn(
 			"flex flex-col [&_textarea]:min-h-0 [&_textarea]:flex-1 [&_textarea]:text-base sm:[&_textarea]:text-sm",

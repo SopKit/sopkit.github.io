@@ -19,7 +19,7 @@ export function EmbedWidgetGiver({ toolId, toolName }: EmbedWidgetGiverProps) {
 	const [height, setHeight] = useState("550");
 
 	const embedUrl = `${SITE_URL}/embed-tool/?id=${toolId}&theme=${theme}&accent=${accent}`;
-	const embedCode = `<iframe src="${embedUrl}" width="100%" height="${height}" style="border:0; border-radius:12px; overflow:hidden;" title="Free Local ${toolName} by SopKit"></iframe>`;
+	const embedCode = `<iframe src="${embedUrl}" width="100%" height="${height}" style="border:0; border-radius:12px; overflow:hidden;" title="Free Local ${toolName} by SopKit" allow="camera; microphone; gamepad; fullscreen; clipboard-write; screen-wake-lock"></iframe>`;
 
 	const handleCopy = () => {
 		navigator.clipboard.writeText(embedCode);
@@ -119,6 +119,7 @@ export function EmbedWidgetGiver({ toolId, toolName }: EmbedWidgetGiverProps) {
 								className="w-full h-full border-0"
 								title={`Preview: ${toolName}`}
 								loading="lazy"
+								allow="camera; microphone; gamepad; fullscreen; clipboard-write; screen-wake-lock"
 							/>
 						</div>
 					</div>
