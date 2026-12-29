@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Animated PNG Maker",
-	description: "Make an APNG from still PNGs with individual frame durations and loop settings. Free Animated PNG Maker on SopKit. Runs locally in your browser, no signup.",
+	name: "APNG Maker",
+	description: "Make an animated PNG from 2 to 120 PNG pictures. Set the time for each frame and the number of plays, and keep soft transparency that GIF loses.",
 	route: "/apng-maker",
 	category: "image",
 });

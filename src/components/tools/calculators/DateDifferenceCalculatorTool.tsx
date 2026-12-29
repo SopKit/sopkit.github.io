@@ -1,222 +1,111 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { 
-	CalendarIcon, 
-	CopyIcon, 
-	CheckCircleIcon,
-	ClockIcon,
-	ArrowRightIcon
-} from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpDown, CalendarDays } from "lucide-react";
+import { ToolField, ToolGrid, ToolGridMain, ToolGridSide, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { CopyButton, ErrorText, Facts, SwitchRow } from "@/components/tools/shared/small-tool-kit";
 import { Button } from "@/components/ui/button";
-import { GlassCard } from "../shared/WorkspaceComponents";
-import { toast } from "sonner";
+import { localToday } from "@/lib/datetime/age";
+import { fromDay, isoDate, longDate, parseDate, toDay } from "@/lib/datetime/calendar";
+import { calendarGap, countText, gapText } from "@/lib/datetime/date-gap";
+import { countWorkingDays } from "@/lib/datetime/working-days";
 
-interface DateDifferenceResult {
-	years: number;
-	months: number;
-	days: number;
-	totalDays: number;
-	weeks: number;
-	remainingDaysForWeeks: number;
-	totalHours: number;
-	totalMinutes: number;
-	isSwapped: boolean;
-}
+const num = (n: number) => n.toLocaleString("en-US");
+const WEEKEND = new Set([0, 6]);
 
 export default function DateDifferenceCalculatorTool() {
-	const todayStr = new Date().toISOString().split("T")[0];
-	const [startDate, setStartDate] = useState(todayStr);
-	const [endDate, setEndDate] = useState(todayStr);
-	const [result, setResult] = useState<DateDifferenceResult | null>(null);
-	const [copied, setCopied] = useState(false);
+	const [startText, setStartText] = useState("");
+	const [endText, setEndText] = useState("");
+	const [includeEnd, setIncludeEnd] = useState(false);
+	const [today, setToday] = useState<number | null>(null);
 
-	const parseUtcDate = (iso: string): Date | null => {
-		const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-		if (!m) return null;
-		const dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
-		return Number.isNaN(dt.getTime()) ? null : dt;
-	};
-
-	const calculateDifference = () => {
-		const start = parseUtcDate(startDate);
-		const end = parseUtcDate(endDate);
-		if (!start || !end) return;
-
-		// Normalize order so duration breakdown is always non-negative
-		const isSwapped = start.getTime() > end.getTime();
-		const date1 = isSwapped ? end : start;
-		const date2 = isSwapped ? start : end;
-
-		const diffTime = date2.getTime() - date1.getTime();
-		const diffDays = Math.round(diffTime / 86_400_000);
-
-		// Calculate calendar years, months, days in UTC
-		let years = date2.getUTCFullYear() - date1.getUTCFullYear();
-		let months = date2.getUTCMonth() - date1.getUTCMonth();
-		let days = date2.getUTCDate() - date1.getUTCDate();
-
-		if (days < 0) {
-			months -= 1;
-			const daysInPrevMonth = new Date(
-				Date.UTC(date2.getUTCFullYear(), date2.getUTCMonth(), 0),
-			).getUTCDate();
-			const clampedStartDay = Math.min(date1.getUTCDate(), daysInPrevMonth);
-			days = date2.getUTCDate() + (daysInPrevMonth - clampedStartDay);
-		}
-
-		if (months < 0) {
-			years -= 1;
-			months += 12;
-		}
-
-		// Calculate alternative values
-		const weeks = Math.floor(diffDays / 7);
-		const remainingDaysForWeeks = diffDays % 7;
-		const totalHours = diffDays * 24;
-		const totalMinutes = totalHours * 60;
-
-		setResult({
-			years,
-			months,
-			days,
-			totalDays: diffDays,
-			weeks,
-			remainingDaysForWeeks,
-			totalHours,
-			totalMinutes,
-			isSwapped
-		});
-	};
-
+	// Opens on "how long until next year", worked out on the visitor's own calendar after loading.
 	useEffect(() => {
-		calculateDifference();
-	}, [startDate, endDate]);
+		const day = localToday();
+		setToday(day);
+		setStartText(isoDate(day));
+		setEndText(isoDate(toDay(fromDay(day).year + 1, 1, 1)));
+	}, []);
 
-	const copySummary = () => {
-		if (!result) return;
-		const summary = `Date Difference:\n- Duration: ${result.years} years, ${result.months} months, ${result.days} days\n- Total Days: ${result.totalDays} days\n- Total Hours: ${result.totalHours} hours`;
-		navigator.clipboard.writeText(summary);
-		setCopied(true);
-		toast.success("Summary copied!");
-		setTimeout(() => setCopied(false), 2000);
-	};
+	const start = parseDate(startText);
+	const end = parseDate(endText);
+	const known = start !== null && end !== null;
+	const from = known ? Math.min(start, end) : 0;
+	const to = known ? Math.max(start, end) : 0;
+	const reversed = known && start > end;
+	// Counting the last day too is the same as measuring to the morning after it.
+	const until = to + (includeEnd ? 1 : 0);
+	const days = until - from;
+	const gap = known ? calendarGap(from, until) : null;
+	const weekdays = known && days > 0 ? countWorkingDays(from, until - 1, WEEKEND, []).workingDays : 0;
+	const words = gap ? gapText(gap) : "";
 
 	return (
-		<div className="w-full max-w-5xl mx-auto space-y-12 pb-24 animate-in">
-			<div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-				{/* Inputs */}
-				<div className="lg:col-span-6 space-y-8">
-					<GlassCard className="p-8 space-y-6">
-						<h3 className="text-2xl font-bold flex items-center gap-2 mb-4">
-							<CalendarIcon className="text-primary w-6 h-6" />
-							Select Date Range
-						</h3>
-
-						<div className="space-y-6">
-							<div className="space-y-2">
-								<label className="text-sm font-bold">Start Date</label>
-								<input
-									type="date"
-									value={startDate}
-									onChange={(e: React.ChangeEvent<HTMLInputElement>) => setStartDate(e.target.value)}
-									className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-								/>
+		<ToolShell>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle icon={<CalendarDays className="h-4 w-4" aria-hidden="true" />} title="Two dates" />
+						{([
+							["Start date", startText, setStartText],
+							["End date", endText, setEndText],
+						] as const).map(([label, value, set]) => (
+							<div key={label} className="flex items-end gap-2">
+								<ToolField className="flex-1" label={label} type="date" min="0001-01-01" max="9999-12-31" value={value} onChange={(e) => set(e.target.value)} />
+								<Button type="button" variant="outline" className="min-h-11" aria-label={`Use today as the ${label.toLowerCase()}`} disabled={today === null} onClick={() => today !== null && set(isoDate(today))}>
+									Today
+								</Button>
 							</div>
-
-							<div className="flex justify-center my-2">
-								<ArrowRightIcon className="text-muted-foreground w-6 h-6 rotate-90 lg:rotate-0" />
-							</div>
-
-							<div className="space-y-2">
-								<label className="text-sm font-bold">End Date</label>
-								<input
-									type="date"
-									value={endDate}
-									onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEndDate(e.target.value)}
-									className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-								/>
-							</div>
+						))}
+						<Button
+							type="button"
+							variant="outline"
+							size="sm"
+							onClick={() => {
+								setStartText(endText);
+								setEndText(startText);
+							}}
+						>
+							<ArrowUpDown className="h-4 w-4" aria-hidden="true" />
+							Swap the dates
+						</Button>
+						<SwitchRow id="date-diff-inclusive" label="Count the end date too" hint="For stays, leave and rules where the first and the last day both count. Adds one day." checked={includeEnd} onChange={setIncludeEnd} />
+						{today !== null && !known && <ErrorText>{start === null ? "Enter a start date that exists." : "Enter an end date that exists."}</ErrorText>}
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<ToolPanel>
+						<div className="flex items-start justify-between gap-3">
+							<ToolSectionTitle title="Difference" />
+							<CopyButton text={known ? `${longDate(from)} to ${longDate(to)}${includeEnd ? ", both days counted" : ""}: ${countText(days, "day")} (${words})` : ""} what="the difference" />
 						</div>
-					</GlassCard>
-				</div>
-
-				{/* Output Display */}
-				<div className="lg:col-span-6 space-y-8">
-					<GlassCard className="p-8 flex flex-col h-full justify-between">
-						<div className="space-y-6">
-							<div className="flex justify-between items-center">
-								<span className="font-bold text-2xl">Results</span>
-								<ClockIcon className="text-muted-foreground w-6 h-6" />
-							</div>
-
-							{result && (
-								<div className="space-y-6">
-									{result.isSwapped && (
-										<div className="p-3 bg-amber-500/10 border border-amber-500/20 text-amber-500 rounded-xl text-xs font-semibold">
-											Start date was after end date. Values were swapped.
-										</div>
-									)}
-
-									<div className="grid grid-cols-3 gap-4">
-										<div className="p-4 bg-muted/15 border border-border/40 rounded-2xl text-center">
-											<div className="text-3xl font-black text-primary font-mono">{result.years}</div>
-											<div className="text-xs text-muted-foreground font-bold mt-1">Years</div>
-										</div>
-										<div className="p-4 bg-muted/15 border border-border/40 rounded-2xl text-center">
-											<div className="text-3xl font-black text-primary font-mono">{result.months}</div>
-											<div className="text-xs text-muted-foreground font-bold mt-1">Months</div>
-										</div>
-										<div className="p-4 bg-muted/15 border border-border/40 rounded-2xl text-center">
-											<div className="text-3xl font-black text-primary font-mono">{result.days}</div>
-											<div className="text-xs text-muted-foreground font-bold mt-1">Days</div>
-										</div>
-									</div>
-
-									<div className="border-t border-border/40 pt-6 space-y-4">
-										<div className="flex justify-between text-sm">
-											<span className="text-muted-foreground font-medium">Total Days:</span>
-											<span className="font-bold text-foreground font-mono">{result.totalDays.toLocaleString()} days</span>
-										</div>
-										<div className="flex justify-between text-sm">
-											<span className="text-muted-foreground font-medium">Total Weeks:</span>
-											<span className="font-bold text-foreground font-mono">{result.weeks} weeks, {result.remainingDaysForWeeks} days</span>
-										</div>
-										<div className="flex justify-between text-sm">
-											<span className="text-muted-foreground font-medium">Total Hours:</span>
-											<span className="font-bold text-foreground font-mono">{result.totalHours.toLocaleString()} hours</span>
-										</div>
-										<div className="flex justify-between text-sm">
-											<span className="text-muted-foreground font-medium">Total Minutes:</span>
-											<span className="font-bold text-foreground font-mono">{result.totalMinutes.toLocaleString()} mins</span>
-										</div>
-									</div>
-								</div>
+						<div role="status" className="min-h-24 space-y-1">
+							{known && (
+								<>
+									<p className="text-4xl font-bold tabular-nums">{countText(days, "day")}</p>
+									<p className="text-lg">{words}</p>
+									<p className="text-sm text-(--color-text-secondary)">
+										{longDate(from)} to {longDate(to)}
+										{includeEnd ? ", both days counted" : ""}
+									</p>
+									{reversed && <p className="text-sm">The end date is before the start date, so the gap is counted backwards from it.</p>}
+								</>
 							)}
 						</div>
-
-						<div className="mt-8">
-							<Button
-								onClick={copySummary}
-								disabled={!result}
-								className="w-full h-16 rounded-[1.5rem] font-bold bg-primary hover:scale-[1.01] active:scale-[0.99] transition-all shadow-xl shadow-primary/20 flex items-center justify-center gap-2"
-							>
-								{copied ? (
-									<>
-										<CheckCircleIcon className="w-5 h-5" />
-										COPIED SUMMARY!
-									</>
-								) : (
-									<>
-										<CopyIcon className="w-5 h-5" />
-										COPY SUMMARY
-									</>
-								)}
-							</Button>
-						</div>
-					</GlassCard>
-				</div>
-			</div>
-		</div>
+						{known && (
+							<Facts
+								rows={[
+									["Weeks", `${num(Math.floor(days / 7))}${days % 7 ? ` and ${countText(days % 7, "day")}` : ""}`],
+									["Monday to Friday", countText(weekdays, "day")],
+									["Saturdays and Sundays", countText(days - weekdays, "day")],
+									["Hours", num(days * 24)],
+									["Minutes", num(days * 1440)],
+								]}
+							/>
+						)}
+					</ToolPanel>
+				</ToolGridSide>
+			</ToolGrid>
+		</ToolShell>
 	);
 }

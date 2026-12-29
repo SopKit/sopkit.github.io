@@ -43,9 +43,9 @@ export default function UtilitiesHub() {
 			>
 				<HubProse title="Which of these contact a server">
 					<HubParagraph>
-						Converters, timers, generators and device tests work inside the page. Six tools cannot: the speed test
-						exchanges data with Cloudflare, the two DNS lookups ask Google Public DNS, the two IP address pages ask a
-						lookup service for your public address, and the currency converter downloads exchange rates.
+						Converters, timers, generators and device tests work inside the page. Five tools cannot: the speed test
+						exchanges data with Cloudflare, the DNS checker asks Google or Cloudflare, the two IP address pages ask a
+						lookup service, and the currency converter can download the daily exchange rates.
 					</HubParagraph>
 				</HubProse>
 			</HubPage>

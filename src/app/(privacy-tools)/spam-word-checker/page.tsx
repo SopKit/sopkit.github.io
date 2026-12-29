@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
-	name: "Spam Word Checker",
-	description: "Scan email copy for spam trigger words. Get a spam score and suggestions to improve deliverability before sending.",
+	name: "Spam Word and Spam Score Checker",
+	description: "Check an email against published SpamAssassin wording rules, with real points out of 5, and see trigger words marked. Wording is one part of spam filtering.",
 	route: "/spam-word-checker",
 	category: "privacy-tools",
 });

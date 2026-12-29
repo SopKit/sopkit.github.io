@@ -22,7 +22,8 @@ export function calculateCagr(start: number, end: number, years: number): CagrOu
 	if (!Number.isFinite(years) || years <= 0) {
 		return { ok: false, error: "The period must be longer than zero years. Check that the end date is after the start date." };
 	}
-	return { ok: true, value: Math.pow(end / start, 1 / years) - 1 };
+	const value = Math.pow(end / start, 1 / years) - 1;
+	return Number.isFinite(value) ? { ok: true, value } : { ok: false, error: "The growth is too fast to show as a yearly rate. Check the period." };
 }
 
 /** Value after `years` of growth at `cagrPercent` per year. */
@@ -36,5 +37,6 @@ export function futureValueAtCagr(start: number, cagrPercent: number, years: num
 	if (!Number.isFinite(years) || years < 0) {
 		return { ok: false, error: "The period cannot be negative." };
 	}
-	return { ok: true, value: start * Math.pow(1 + cagrPercent / 100, years) };
+	const value = start * Math.pow(1 + cagrPercent / 100, years);
+	return Number.isFinite(value) ? { ok: true, value } : { ok: false, error: "The result is too large to show. Lower the rate or the period." };
 }

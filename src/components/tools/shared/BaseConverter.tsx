@@ -16,7 +16,9 @@ import {
 } from "@/components/tools/shared/design-system";
 import { ToolAutoSaveIndicator } from "@/components/tools/shared/ToolAutoSaveIndicator";
 import { useToolStorage } from "@/hooks/useToolStorage";
-import { type Converted, type DecimalCodes, type Separator, convertNumbers, decodeText, encodeText } from "@/lib/text/base-convert";
+import { SelectField, SwitchRow } from "@/components/tools/developer/dev-ui";
+import { type Converted, type DecimalCodes, type NumberOptions, type Separator, type Width, asciiNote, convertNumbers, decodeText, encodeText, numbersIn } from "@/lib/text/base-convert";
+import { workOut } from "@/lib/text/base-working";
 
 export type BaseConverterKind =
   | "ascii-to-binary"
@@ -315,13 +317,34 @@ type NumberName = keyof typeof BASES;
 const isNumberName = (name: string): name is NumberName => name in BASES;
 
 /** "Text" and "ASCII" mean characters, except in ASCII to Text and Text to ASCII, where ASCII means decimal codes. */
-function convertByKind(kind: BaseConverterKind, input: string, separator: Separator, codes: DecimalCodes): Converted {
+function convertByKind(kind: BaseConverterKind, input: string, separator: Separator, codes: DecimalCodes, options: NumberOptions): Converted {
   const [from, to] = kind.split("-to-");
-  if (kind === "text-to-ascii") return encodeText(input, 10, separator, codes);
-  if (kind === "ascii-to-text") return decodeText(input, 10, codes);
-  if (isNumberName(from)) return isNumberName(to) ? convertNumbers(input, BASES[from], BASES[to], separator) : decodeText(input, BASES[from], codes);
+  if (kind === "text-to-ascii") return withNote(encodeText(input, 10, separator, codes), asciiNote(input, codes));
+  if (kind === "ascii-to-text") {
+    const decoded = decodeText(input, 10, codes);
+    return withNote(decoded, asciiNote(decoded.output, codes));
+  }
+  if (isNumberName(from)) return isNumberName(to) ? convertNumbers(input, BASES[from], BASES[to], separator, options) : decodeText(input, BASES[from], codes);
   return encodeText(input, BASES[to as NumberName], separator, codes);
 }
+
+const withNote = (converted: Converted, note?: string): Converted => (note ? { ...converted, note: [converted.note, note].filter(Boolean).join(" ") } : converted);
+
+/** A grouped number for the hint of the "One number on each line" switch. */
+const GROUPED: Record<NumberName, string> = {
+  binary: "Spaces and commas then only group digits: 1111 0000 is one number, 240",
+  octal: "Spaces and commas then only group digits: 17 755 is one number",
+  decimal: "Spaces and commas then only group digits: 1,024 and 1 024 are one number",
+  hex: "Spaces and commas then only group digits: DEAD BEEF is one number",
+};
+
+const WIDTHS = [
+  { value: "0", label: "No, as short as possible" },
+  { value: "8", label: "8 bits" },
+  { value: "16", label: "16 bits" },
+  { value: "32", label: "32 bits" },
+  { value: "64", label: "64 bits" },
+];
 
 const VISIBLE: Record<string, string> = { " ": "\u2423", "\n": "\u21b5", "\t": "\u21e5" };
 const ROW_LIMIT = 24;
@@ -350,6 +373,8 @@ export default function BaseConverter({ inputPlaceholder, outputPlaceholder, con
   const [entry, setEntry, storageMeta] = useToolStorage<Entry>(`converter-${converterKind}`, "entry", first);
   const [delimiter, setDelimiter] = useState<Separator>("space");
   const [codes, setCodes] = useState<DecimalCodes>("code-points");
+  const [width, setWidth] = useState<Width>(0);
+  const [onePerLine, setOnePerLine] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
 
   const kind = entry.kind in KIND_METADATA ? entry.kind : converterKind;
@@ -358,16 +383,26 @@ export default function BaseConverter({ inputPlaceholder, outputPlaceholder, con
   const reciprocal = RECIPROCAL_MAP[kind];
   const setInput = (text: string) => setEntry({ kind, text });
   const hasCodes = ["ascii-to-text", "text-to-ascii", "decimal-to-text", "text-to-decimal"].includes(kind);
+  const [from, to] = kind.split("-to-");
+  const numbers = isNumberName(from) && isNumberName(to) ? { from, to } : null;
+  // Two's complement only has a meaning where a signed decimal number is on one side.
+  const hasWidth = numbers !== null && (from === "decimal" || to === "decimal");
 
   const result = useMemo<Converted & { error?: string }>(() => {
     if (!(meta.isTextInput ? input : input.trim())) return { output: "" };
     try {
-      return convertByKind(kind, input, delimiter, hasCodes ? codes : "bytes");
+      return convertByKind(kind, input, delimiter, hasCodes ? codes : "bytes", { onePerLine, width: hasWidth ? width : 0 });
     } catch (error) {
       return { output: "", error: error instanceof Error ? error.message : "These values could not be read." };
     }
-  }, [kind, input, delimiter, codes, hasCodes, meta.isTextInput]);
+  }, [kind, input, delimiter, codes, hasCodes, onePerLine, hasWidth, width, meta.isTextInput]);
   const { output } = result;
+
+  const working = useMemo(() => {
+    if (!isNumberName(from) || !isNumberName(to) || !output) return null;
+    const token = numbersIn(input, BASES[from], onePerLine).tokens[0];
+    return { token, steps: workOut(token, BASES[from], BASES[to], hasWidth ? width : 0) };
+  }, [from, to, input, output, onePerLine, hasWidth, width]);
 
   const handleCopy = async () => {
     if (!output) return;
@@ -411,9 +446,8 @@ export default function BaseConverter({ inputPlaceholder, outputPlaceholder, con
   );
   const inputBytes = useMemo(() => new TextEncoder().encode(input).length, [input]);
   const inputCharacters = useMemo(() => Array.from(input).length, [input]);
-  const outputCount = meta.isTextOutput
-    ? `${Array.from(output).length} characters`
-    : `${output.trim() ? output.trim().split(/[\s,]+/).length : 0} values`;
+  const count = meta.isTextOutput ? Array.from(output).length : (result.numbers ?? (output.trim() ? output.trim().split(/[\s,]+/).length : 0));
+  const outputCount = `${count} ${meta.isTextOutput ? "character" : numbers ? "number" : "value"}${count === 1 ? "" : "s"}`;
 
   return (
     <ToolShell className="max-w-5xl">
@@ -424,7 +458,7 @@ export default function BaseConverter({ inputPlaceholder, outputPlaceholder, con
           onClear={() => setInput("")}
         />
         {reciprocal && (
-          <Button variant="outline" size="sm" onClick={handleSwap} className="gap-1.5" title={`Change to ${reciprocal.label}`}>
+          <Button variant="outline" size="sm" onClick={handleSwap} className="gap-1.5" title={`Swap to ${reciprocal.label}`}>
             <ArrowRightLeft aria-hidden="true" className="h-3.5 w-3.5" />
             Swap
           </Button>
@@ -455,7 +489,7 @@ export default function BaseConverter({ inputPlaceholder, outputPlaceholder, con
             value={input}
             onChange={(e) => setInput(e.target.value)}
             spellCheck={false}
-            className="min-h-[200px] font-mono text-sm leading-relaxed"
+            className={`${numbers ? "min-h-[110px]" : "min-h-[200px]"} font-mono text-sm leading-relaxed`}
           />
           <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span>{inputCharacters} characters</span>
@@ -476,6 +510,16 @@ export default function BaseConverter({ inputPlaceholder, outputPlaceholder, con
               />
             </ToolField>
           )}
+          {hasWidth && (
+            <SelectField
+              label="Fixed size (two's complement)"
+              value={String(width)}
+              onChange={(value) => setWidth(Number(value) as Width)}
+              options={WIDTHS}
+              hint={from === "decimal" ? "Fills up with zeros and stores negative numbers the way a computer does" : "Reads the first bit as the sign, so the largest values become negative"}
+            />
+          )}
+          {numbers && <SwitchRow id="one-number-per-line" label="One number on each line" hint={GROUPED[numbers.from]} checked={onePerLine} onChange={setOnePerLine} />}
           {hasCodes && (
             <ToolField label="Codes are">
               <ToolModeTabs
@@ -510,7 +554,7 @@ export default function BaseConverter({ inputPlaceholder, outputPlaceholder, con
             placeholder={outputPlaceholder || "The result appears here as you type"}
             value={output}
             readOnly
-            className="min-h-[200px] font-mono text-sm leading-relaxed"
+            className={`${numbers ? "min-h-[110px]" : "min-h-[200px]"} font-mono text-sm leading-relaxed`}
           />
           <p className="text-xs text-muted-foreground" aria-live="polite">{outputCount}</p>
           {result.error && <p role="alert" className="text-sm text-destructive">{result.error}</p>}
@@ -518,11 +562,42 @@ export default function BaseConverter({ inputPlaceholder, outputPlaceholder, con
         </ToolPanel>
       </ToolGrid>
 
+      {working && (
+        <ToolPanel>
+          <ToolSectionTitle title="Step by step" subtitle={working.steps ? `The first number, ${working.token}. ${working.steps.method}` : "The first number is too long to show step by step. Numbers of up to 32 steps are shown here."} />
+          {working.steps && (
+            <>
+              <div className="overflow-x-auto rounded-xl border border-border/60" tabIndex={0} role="region" aria-label="Step by step table">
+                <table className="w-full text-xs text-left font-mono">
+                  <thead className="bg-muted/70 text-muted-foreground border-b border-border/60">
+                    <tr>
+                      {working.steps.head.map((name) => (
+                        <th key={name} scope="col" className="px-3 py-2">{name}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border/40">
+                    {working.steps.rows.map((cells, index) => (
+                      <tr key={index}>
+                        {cells.map((cell, column) => (
+                          <td key={column} className="px-3 py-1.5 whitespace-nowrap">{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-sm break-words">{working.steps.result}</p>
+            </>
+          )}
+        </ToolPanel>
+      )}
+
       {rows.length > 0 && (
         <ToolPanel>
           <div className="flex items-center justify-between gap-2">
             <ToolSectionTitle title="Character breakdown" subtitle="The code point of each character and its bytes in UTF-8" />
-            <Badge variant="secondary" className="text-xs">{rows.length === ROW_LIMIT ? `First ${ROW_LIMIT}` : rows.length} characters</Badge>
+            <Badge variant="secondary" className="text-xs">{rows.length === ROW_LIMIT ? `First ${ROW_LIMIT} characters` : `${rows.length} character${rows.length === 1 ? "" : "s"}`}</Badge>
           </div>
           <div className="overflow-x-auto rounded-xl border border-border/60" tabIndex={0} role="region" aria-label="Character breakdown table">
             <table className="w-full text-xs text-left font-mono">

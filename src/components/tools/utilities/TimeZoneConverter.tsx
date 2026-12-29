@@ -13,6 +13,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import {
+	CITY_ZONES,
+	currentZoneName,
+	findZone,
 	formatWall,
 	hourStrip,
 	isValidTimeZone,
@@ -87,7 +90,7 @@ export default function TimeZoneConverter() {
 		setZones(listTimeZones());
 		let browserZone = "UTC";
 		try {
-			browserZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+			browserZone = currentZoneName(Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC");
 		} catch {
 			browserZone = "UTC";
 		}
@@ -98,7 +101,7 @@ export default function TimeZoneConverter() {
 		try {
 			const raw = localStorage.getItem(STORAGE_KEY);
 			const parsed = raw ? JSON.parse(raw) : null;
-			if (Array.isArray(parsed)) saved = parsed.filter((z) => typeof z === "string" && isValidTimeZone(z));
+			if (Array.isArray(parsed)) saved = [...new Set(parsed.filter((z) => typeof z === "string" && isValidTimeZone(z)).map(currentZoneName))];
 		} catch {
 			saved = null;
 		}
@@ -115,9 +118,13 @@ export default function TimeZoneConverter() {
 	};
 
 	const addZone = (zone: string) => {
-		const z = zone.trim();
-		if (!isValidTimeZone(z)) {
-			setAddError("Pick a zone from the list, for example Asia/Kolkata or America/New_York.");
+		const z = findZone(zone, zones.length > 0 ? zones : undefined)?.zone;
+		if (!z) {
+			setAddError(
+				/^[a-z]{2,5}$/i.test(zone.trim()) && zone.trim() === zone.trim().toUpperCase()
+					? "Abbreviations are shared by several countries: IST is India, Ireland and Israel. Type a city instead."
+					: "No zone found with that name. Type a large city such as Tokyo or Mumbai, or pick one from the list.",
+			);
 			return;
 		}
 		setAddError("");
@@ -127,7 +134,8 @@ export default function TimeZoneConverter() {
 
 	const onSourceInput = (value: string) => {
 		setSourceInput(value);
-		if (isValidTimeZone(value.trim())) setSourceZone(value.trim());
+		const found = findZone(value, zones.length > 0 ? zones : undefined);
+		if (found) setSourceZone(found.zone);
 	};
 
 	const date = parseDate(dateValue);
@@ -174,6 +182,11 @@ export default function TimeZoneConverter() {
 						{zoneLabel(z)}
 					</option>
 				))}
+				{Object.entries(CITY_ZONES).map(([city, z]) => (
+					<option key={city} value={city}>
+						{zoneLabel(z)}
+					</option>
+				))}
 			</datalist>
 
 			<ToolPanel>
@@ -198,7 +211,13 @@ export default function TimeZoneConverter() {
 						onChange={(e) => onSourceInput(e.target.value)}
 						autoComplete="off"
 						spellCheck={false}
-						hint={sourceInput && !isValidTimeZone(sourceInput.trim()) ? "Not a known zone yet; keep typing or pick from the list." : undefined}
+						hint={
+							sourceInput && !findZone(sourceInput, zones.length > 0 ? zones : undefined)
+								? `Not a known city or zone yet. Still using ${zoneLabel(sourceZone)}.`
+								: sourceInput && !sourceInput.includes("/")
+									? `Using ${zoneLabel(sourceZone)}`
+									: undefined
+						}
 					/>
 				</div>
 				<div className={DS.actionRow}>
@@ -289,7 +308,7 @@ export default function TimeZoneConverter() {
 							}}
 							autoComplete="off"
 							spellCheck={false}
-							hint={addError || undefined}
+							error={addError || undefined}
 						/>
 						<Button type="button" onClick={() => addZone(addInput)}>
 							<Plus className="h-4 w-4" aria-hidden="true" />

@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Excuse Generator",
-	description: "Privacy-friendly, browser-based excuse generation. Runs in your browser with no signup and no data selling. No AI training on your data. Free to use.",
+	description: "Get three short excuses at a time from a list of 20 written reasons, for laughs or a quick reply. No AI is used and nothing is sent.",
 	route: "/excuse-generator",
 	category: "generators",
 });

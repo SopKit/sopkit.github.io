@@ -6,7 +6,7 @@ import CagrCalculator from "@/components/tools/calculators/CagrCalculator";
 
 export const metadata = generateToolMetadata({
 	name: "CAGR Calculator",
-	description: "Find the compound annual growth rate between two values over any number of years or between two dates, or project a value at a given CAGR.",
+	description: "Calculate CAGR from start and end values over years or between two dates, or project a future value at a given CAGR, with worked examples and limits.",
 	route: "/cagr-calculator",
 	category: "calculators",
 });

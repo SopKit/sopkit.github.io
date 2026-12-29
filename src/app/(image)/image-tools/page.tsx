@@ -5,8 +5,8 @@ import CollectionPageJsonLd from "@/components/seo/CollectionPageJsonLd";
 import CategoryToolGrid from "@/components/seo/CategoryToolGrid";
 
 export const metadata = generateToolMetadata({
-	name: "Free Image Tools Online",
-	description: "Private Free Image Tools: privately process images entirely in your browser. Most tools process files on your device, with no AI training on them. Free, no signup.",
+	name: "Image Tools",
+	description: "Compress, resize, crop and convert pictures, set exact sizes for forms and print, and remove location data. The pictures stay in your browser.",
 	route: "/image-tools",
 	category: "image",
 });
@@ -22,11 +22,11 @@ export default async function ToolPage() {
 ## Pick the tool by the problem
 **The file is too large:** the image compressor reduces KB and keeps the pixels. If the picture is also bigger than it needs to be, resize it first, because that saves more than any quality setting.
 
-**The form or print shop asks for a size:** use the resizer for pixels, and the centimetre resizer for prints such as 3.5 x 4.5 cm. The DPI converter changes the print density tag without touching the picture.
+**The form or print shop asks for a size:** use the resizer for pixels, and the centimetre resizer for prints such as 3.5 x 4.5 cm. The DPI converter can change the print density alone and leave every pixel as it is.
 
 **The format is refused:** convert HEIC photos from an iPhone to JPG, or WebP to PNG.
 
-**The background has to go:** the background remover clears a plain light or dark background. It does not recognise people or objects, so a busy scene needs an editor.
+**The background has to go:** the background remover clears a plain backdrop of one color, or cuts out a person with a small AI model that runs in your browser. A dog or a car in front of a busy street needs a photo editor.
 
 ### Where the work happens
 Your browser does the editing on your own device and the picture is not uploaded. The AI image generator is the exception: it sends your text prompt to an outside service, and its page says so.

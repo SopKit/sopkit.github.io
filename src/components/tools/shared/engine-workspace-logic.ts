@@ -17,15 +17,12 @@ export type WorkspaceValues = Record<string, any>;
 /**
  * Tools that compute on first load and after each change. Every one was read
  * and timed before it was added: same input gives the same output, no network,
- * camera, sound, clock or random numbers, no library download, and at most
- * about 25 ms with the largest input it accepts. Do not add a tool that
- * misses any of these; image, QR and barcode tools keep their button.
+ * camera, sound, clock or random numbers, and at most about 25 ms with the
+ * largest input it accepts. Do not add a tool that misses any of these. A tool
+ * can also opt in with `live: true` in its own definition, as the QR makers do.
  */
 const LIVE_TOOLS: Partial<Record<EngineBundleKey, ReadonlySet<string>>> = {
 	calculators: new Set([
-		"amount-in-words",
-		"aspect-ratio",
-		"dpi-calculator",
 		"electricity-cost-calculator",
 		"exponent-calculator",
 		"factorial-calculator",
@@ -40,32 +37,15 @@ const LIVE_TOOLS: Partial<Record<EngineBundleKey, ReadonlySet<string>>> = {
 		"prime-checker",
 		"quadratic-solver",
 		"ratio-calculator",
-		"resolution-calculator",
-		"scientific-calculator",
-		"split-bill",
-		"time-unit-converter",
-		"unit-converter",
-		"week-number",
 	]),
 	design: new Set([
-		"clamp-generator",
-		"color-tools",
-		"contrast-checker",
-		"css-blob-generator",
-		"css-button-generator",
-		"css-filter-generator",
-		"css-grid-generator",
-		"flexbox-generator",
 		"golden-ratio",
-		"neo-brutalism-generator",
-		"neumorphism-generator",
-		"px-to-rem",
 		"responsive-font-calculator",
 		"spacing-calculator",
 		"type-scale",
 		"viewport-calculator",
 	]),
-	developer: new Set(["cidr-splitter", "gitignore-generator", "regex-library"]),
+	developer: new Set(["cidr-splitter", "regex-library"]),
 };
 
 /** Field types a live tool may have. Files, passwords and long text always wait for the button. */
@@ -86,13 +66,9 @@ export function runsLive(bundle: EngineBundleKey, engineSlug: string, definition
 /** Tools whose result depends on the order of the files: joined, numbered, animated or compared. */
 const ORDERED_FILES = new Set([
 	"apng-maker",
-	"batch-rename",
 	"contact-sheet",
-	"document-scanner",
 	"image-combine",
-	"image-compare",
 	"pdf-bates",
-	"photo-editor",
 	"screenshot-stitch-horizontal",
 	"screenshot-stitch-vertical",
 	"sprite-sheet-generator",
@@ -106,20 +82,12 @@ export function isOrdered(engineSlug: string, field: WorkspaceField): boolean {
 
 /** Tools where picking a whole folder is a normal way to start. */
 const FOLDER_FILES = new Set([
-	"batch-compress",
-	"batch-convert",
 	"batch-crop",
 	"batch-images",
-	"batch-rename",
-	"batch-resize",
 	"batch-rotate",
 	"contact-sheet",
 	"duplicate-files",
 	"file-hash",
-	"file-size-analyzer",
-	"file-type-detector",
-	"image-compress",
-	"image-convert",
 	"sprite-sheet-generator",
 ]);
 
@@ -141,6 +109,17 @@ export function startingValues(
 		else values[field.name] = "";
 	}
 	return values;
+}
+
+/** Whether a field belongs to the current choice; see `showWhen` in the engine types. */
+export function isShown(field: WorkspaceField, values: WorkspaceValues): boolean {
+	return !field.showWhen || field.showWhen.is.includes(values[field.showWhen.field]);
+}
+
+/** What the status line says after a run. */
+export function doneText(definition: WorkspaceDefinition, values: WorkspaceValues): string {
+	const text = typeof definition.done === "function" ? definition.done(values) : definition.done;
+	return text ?? "Completed locally in your browser.";
 }
 
 const isBlank = (value: unknown) => value === undefined || value === null || String(value).trim() === "";

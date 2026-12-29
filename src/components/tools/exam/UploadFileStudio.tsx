@@ -4,7 +4,8 @@
  * @file src/components/tools/exam/UploadFileStudio.tsx
  * @description Makes the photo, signature and other image files an official form
  * asks for. The rules come from `src/lib/exam/exam-rules.ts`; this component
- * knows nothing about any single exam.
+ * knows nothing about any single exam. A rule set without a `url` is a general
+ * one: its `document` is then only the heading of the list of points.
  */
 
 import { Download, RotateCw, Trash2 } from "lucide-react";
@@ -390,7 +391,7 @@ function UploadWorkspace({
 							<ToolSectionTitle>{words.result}</ToolSectionTitle>
 							<div aria-live="polite" aria-busy={working} className="space-y-4">
 								{done && usable ? (
-									<Result done={done} rule={rule} words={words} minKb={minKb} maxKb={maxKb} limitsChanged={limitsChanged} dim={working} />
+									<Result done={done} rule={rule} words={words} minKb={minKb} maxKb={maxKb} limitsChanged={limitsChanged && rules.url !== ""} dim={working} />
 								) : (
 									<p className="text-sm text-(--color-text-secondary)">{sizeError ?? limitError ?? words.working}</p>
 								)}
@@ -416,13 +417,13 @@ function UploadWorkspace({
 						</ToolPanel>
 					)}
 					<ToolPanel>
-						<ToolSectionTitle>{words.asks(rules.name)}</ToolSectionTitle>
+						<ToolSectionTitle>{rules.url ? words.asks(rules.name) : rules.document}</ToolSectionTitle>
 						<ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-(--color-text-primary)">
 							{rule.asks.map((line) => (
 								<li key={line}>{line}</li>
 							))}
 						</ul>
-						<SourceLine rules={rules} hindi={language === "hi"} />
+						{rules.url && <SourceLine rules={rules} hindi={language === "hi"} />}
 					</ToolPanel>
 				</ToolGridSide>
 			</ToolGrid>

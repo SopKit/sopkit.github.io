@@ -7,7 +7,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Working Days Calculator",
-	description: "Pick a start and end date, exclude Saturdays, Sundays and custom holidays, and get the net business days in the period plus a calendar-day breakdown.",
+	description: "Count working days between two dates or find the date after a number of them. Choose your own days off and add holidays by hand or from official lists.",
 	route: "/working-days-calculator",
 	category: "calculators",
 });

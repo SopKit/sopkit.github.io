@@ -1,5 +1,5 @@
 import { createElement, lazy } from 'react';
-import { area, number, text, pick, flag, transform, output, pretty, utf, fromUtf, hex, secureRandom } from './common.js';
+import { area, number, text, pick, flag, transform, output, pretty, utf, hex, secureRandom } from './common.js';
 import { seo } from './seo.js';
 import { parseLocalXml } from './local-xml.js';
 import { jsonCodeGenerator } from './typed-code.js';
@@ -27,34 +27,7 @@ const Playground = lazy(() => import('@/components/tools/developer/CodePlaygroun
 const playground = start => ({ Component: () => createElement(Playground, { start }) });
 const urlExample = 'https://example.com/tool?name=SopKit&utm_source=sample#result';
 const preferredTz = ['UTC', 'America/New_York', 'America/Los_Angeles', 'Europe/London', 'Europe/Paris', 'Asia/Kolkata', 'Asia/Tokyo', 'Australia/Sydney'];
-const baseTransforms = {
-  'hex-encoder': value => hex(utf(value)),
-  'hex-decoder': value => {
-    const input = value.replace(/\s+/g, '').replace(/^0x/i, '');
-    if (!/^(?:[\da-f]{2})*$/i.test(input)) throw new Error('Enter complete hexadecimal byte pairs.');
-    return fromUtf(Uint8Array.from(input.match(/../g) || [], byte => parseInt(byte, 16)));
-  },
-  'ascii-converter': (value, { mode }) => mode === 'Encode' ? [...value].map(c => c.codePointAt(0)).join(' ') : decodeUnits(value, 10, 0x10ffff),
-  'binary-converter': (value, { mode }) => mode === 'Encode' ? [...utf(value)].map(c => c.toString(2).padStart(8, '0')).join(' ') : decodeByteUnits(value, 2),
-  'octal-converter': (value, { mode }) => mode === 'Encode' ? [...utf(value)].map(c => c.toString(8).padStart(3, '0')).join(' ') : decodeByteUnits(value, 8),
-};
-function parseUnits(value, radix, max) {
-  const pattern = ({ 2: /^[01]+$/, 8: /^[0-7]+$/, 10: /^\d+$/, 16: /^[0-9a-f]+$/i })[radix];
-  return value.trim().split(/[\s,]+/).filter(Boolean).map(token => {
-    token = token.replace(/^(?:U\+|0[xbo])/i, '');
-    if (!pattern.test(token)) throw new Error('Invalid digit in ' + token);
-    const code = parseInt(token, radix);
-    if (code > max) throw new Error('Number outside supported range.');
-    return code;
-  });
-}
-const decodeUnits = (value, radix, max) => parseUnits(value, radix, max).map(code => String.fromCodePoint(code)).join('');
-const decodeByteUnits = (value, radix) => fromUtf(Uint8Array.from(parseUnits(value, radix, 255)));
 const modes = [pick('mode', 'Direction', ['Encode', 'Decode'])];
-const basex = Object.fromEntries(Object.entries(baseTransforms).map(([slug, operation]) => [
-  slug,
-  transform(operation, slug === 'hex-decoder' ? '53 6f 70 4b 69 74' : 'SopKit 🌐', slug.startsWith('hex-') ? [] : modes),
-]));
 const characterTypes = [
   ['Letter', /\p{L}/u], ['Mark', /\p{M}/u], ['Number', /\p{N}/u], ['Punctuation', /\p{P}/u],
   ['Symbol', /\p{S}/u], ['Separator', /\p{Z}/u], ['Control', /\p{Cc}/u], ['Format', /\p{Cf}/u],
@@ -195,19 +168,7 @@ const mock = (kind = 'JSON') => ({
 const insertFields = [text('table', 'SQL table', 'records'), pick('names', 'Quotes around names', SQL_NAMES), number('batch', 'Rows in one INSERT (0 for all)', 500, 0, 100000, 1), flag('create', 'Add a CREATE TABLE statement')];
 const apiMethods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'];
 const apiFields = [text('url', 'URL', 'https://example.com/api/items'), pick('method', 'Method', apiMethods), area('headers', 'Headers (one Name: Value per line)', 'Accept: application/json'), area('body', 'Request body (optional)', '')];
-function parseHeaders(raw) {
-  return raw.split(/\r?\n/).filter(line => line.trim()).map(line => {
-    const at = line.indexOf(':'); if (at < 1) throw new Error('Header lines must use Name: Value.');
-    return [line.slice(0, at).trim(), line.slice(at + 1).trim()];
-  });
-}
-function browserRequest({ url, method, headers, body }) {
-  const target = new URL(url.trim());
-  if (!['http:', 'https:'].includes(target.protocol)) throw new Error('Enter an HTTP or HTTPS URL.');
-  return { url: target.href, options: { method, headers: parseHeaders(headers), ...(!['GET', 'HEAD'].includes(method) && body ? { body } : {}) } };
-}
 const httpGen = target => ({ fields: apiFields, run: async values => (await curlKit()).fromFields(values, target) });
-const gitignore = { Node: 'node_modules/\n.npm/\ndist/\ncoverage/', Python: '__pycache__/\n*.py[cod]\n.venv/\ndist/', Go: 'bin/\n*.test\ncoverage.out', Rust: 'target/\n**/*.rs.bk', Java: '.gradle/\nbuild/\ntarget/\n*.class', Common: '.DS_Store\n.env\n.env.local\n.idea/' };
 const dateFields = [pick('unit', 'Numbers are', STAMP_UNITS), pick('zone', 'Time zone', preferredTz)];
 function ipv4(value) {
   const p = value.trim().split('.');
@@ -299,7 +260,6 @@ export const developer = {
       return Array.from({ length }, (_, index) => time + encode(randomness + BigInt(index), 16)).join('\n');
     },
   },
-  ...basex,
   'regex-library': { live: true, fields: [pick('topic', 'Pattern', Object.keys(PATTERNS))], run: ({ topic }) => showPattern(topic) },
   'regex-escape': transform((input, { slash }) => input.replace(slash ? /[.*+?^${}()|[\]\\/]/g : /[.*+?^${}()|[\]\\]/g, '\\$&'), 'open (local)?', [flag('slash', 'Also escape / for a pattern between slashes', true)]),
   'regex-splitter': { fields: regexFields, run: values => regexRun('split', values) },
@@ -353,14 +313,31 @@ export const developer = {
   'http-headers-reference': transform(async value => (await httpKit()).findHeader(value), 'cache'),
   'mime-lookup': transform(async value => (await httpKit()).findMedia(value), 'photo.webp\nfont/woff2'),
   'http-client': {
-    warning: 'Requests are sent from your browser only when you enable the send toggle, and remain subject to browser CORS rules.',
-    fields: [...apiFields, flag('send', 'Send this request to the URL above')],
+    action: 'Send request',
+    warning: 'Your browser sends the request itself, so CORS applies: it only shows answers from servers that allow web pages of other sites. Many public APIs do. Most ordinary websites and many private APIs do not, and then curl is the right tool.',
+    done: values => values.send ? 'Your browser sent the request to the address above and got an answer.' : 'Nothing was sent.',
+    fields: [text('url', 'URL', 'https://sopkit.space/manifest.json'), pick('method', 'Method', apiMethods), area('headers', 'Headers (one Name: Value per line)', 'Accept: application/json'), area('body', 'Request body (optional)', ''), flag('send', 'Send this request to the URL above', true)],
     async run(values, { signal } = {}) {
-      if (!values.send) return 'Enable Send this request to contact the specified URL.';
-      const { url, options } = browserRequest(values);
-      const response = await fetch(url, { ...options, signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(15000)]) : AbortSignal.timeout(15000), credentials: 'omit' });
-      const body = await response.text();
-      return 'HTTP ' + response.status + ' ' + response.statusText + '\n' + [...response.headers].map(([key, value]) => key + ': ' + value).join('\n') + '\n\n' + body.slice(0, 1000000) + (body.length > 1000000 ? '\n[Response truncated]' : '');
+      const { prepareRequest, explainFailure, describeResponse } = await import('../dev/http-send');
+      const { url, options, notes } = prepareRequest(values, globalThis.location?.protocol === 'https:');
+      if (!values.send) return ['Nothing was sent, because "Send this request to the URL above" is off.', '', options.method + ' ' + url, ...options.headers.map(([name, value]) => name + ': ' + value), ...(options.body ? ['', options.body] : []), ...(notes.length ? ['', ...notes] : [])].join('\n');
+      // Not AbortSignal.any: Safari before 17.4 lacks it, and the error would look like a CORS failure.
+      const limit = new AbortController();
+      let isLate = false;
+      const stop = () => limit.abort();
+      const timer = setTimeout(() => { isLate = true; stop(); }, 30000);
+      signal?.addEventListener('abort', stop);
+      const start = performance.now();
+      try {
+        const response = await fetch(url, { ...options, signal: limit.signal, credentials: 'omit' });
+        return describeResponse(response, await response.text(), performance.now() - start, notes);
+      } catch (error) {
+        if (signal?.aborted) throw error;
+        throw new Error(isLate ? 'No answer within 30 seconds.' : explainFailure(error, url));
+      } finally {
+        clearTimeout(timer);
+        signal?.removeEventListener('abort', stop);
+      }
     },
   },
   'curl-generator': httpGen('curl'),
@@ -376,7 +353,6 @@ export const developer = {
   },
   'httpie-generator': httpGen('httpie'),
   'curl-converter': transform(async (value, options) => (await curlKit()).convertCurl(value, options), "curl 'https://example.com/api/items' -H 'Accept: application/json' --json '{\"name\": \"Notebook\"}'", [pick('format', 'Convert to', CURL_TARGETS)]),
-  'gitignore-generator': { fields: [pick('template', 'Project', ['Node', 'Python', 'Go', 'Rust', 'Java'])], run: ({ template }) => output('.gitignore', gitignore[template] + '\n' + gitignore.Common + '\n') },
   'code-point-converter': {
     action: 'Convert',
     fields: [area('input', 'Text or code points', 'Aé€🌐'), pick('mode', 'Convert', CODE_POINT_MODES), pick('format', 'Write code points as', CODE_POINT_FORMATS), flag('perLine', 'One per line, with the character')],
@@ -402,8 +378,6 @@ export const developer = {
     run: runGitHubUrl,
   },
   'mock-data-generator': mock('Any'),
-  'mock-json': mock('JSON'),
-  'mock-csv': mock('CSV'),
   'html-formatter': htmlU,
   'css-formatter': cssU,
   'html-minifier': transform(async (value, { comments }) => { const { minifyHtml, savedReport } = await minifyKit(); const small = minifyHtml(value, { comments }); return [...output('minified.html', small, 'text/html'), { name: 'Size', text: savedReport(value, small) }]; }, '<!-- menu -->\n<ul class="menu">\n  <li><a href="/tea">Tea</a> from <b>Assam</b></li>\n  <li><a href="/coffee">Coffee</a></li>\n</ul>', [flag('comments', 'Keep comments')]),

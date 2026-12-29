@@ -1,463 +1,340 @@
 "use client";
 
-import { useState, useCallback, useRef, useEffect } from "react";
-import { loadPdfJs } from "@/lib/pdfjs";
-import { 
-    Upload, 
-    FileText,
-    Loader2,
-    ShieldCheck,
-    Type,
-    ChevronLeft,
-    ChevronRight,
-    Save,
-    Trash2,
-    Palette
-} from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Plus, Save, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { toast } from "sonner";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { Textarea } from "@/components/ui/textarea";
+import { ToolDropzone, ToolField, ToolModeTabs, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { type EditFont, type EditMark, LINE_HEIGHT, SIGN_LINES, SIGN_WIDTH } from "@/lib/pdf/edit-marks";
+import { type EditorPicture, readPicture, SCREEN_FONTS, textPicture, textSize } from "./edit-pictures";
+import PdfBoard, { type BoardItem, type BoardPoint } from "./PdfBoard";
+import { Choice, ErrorNote, PdfFilePanel, PdfResultPanel, RunButton, usePdfFile, usePdfJob } from "./pdf-parts";
+import type { StageBox } from "./PdfStage";
+import { usePdfView } from "./usePdfView";
 
-interface Annotation {
-    id: string;
-    page: number;
-    text: string;
-    x: number; // canvas X
-    y: number; // canvas Y
-    fontSize: number;
-    color: string; // "black" | "red" | "blue"
+type Kind = "text" | "cover" | "picture" | "sign";
+type Sign = "tick" | "cross" | "dot";
+type EditorItem = EditMark & { id: string; url?: string; ratio?: number };
+
+const TABS: { value: Kind; label: string }[] = [
+	{ value: "text", label: "Text" },
+	{ value: "sign", label: "Tick" },
+	{ value: "picture", label: "Picture" },
+	{ value: "cover", label: "Cover" },
+];
+const HELP: Record<Kind, string> = {
+	text: "Click the page where the text should start, then type. Drag the text to move it.",
+	sign: "Click a box or circle on the page to mark it with a tick, cross or dot.",
+	picture: "Choose a picture. It appears in the middle of the page, ready to be moved and resized.",
+	cover: "Drag over the part to hide. You can then type new text on top of it.",
+};
+const SIGN_NAMES: Record<string, Sign> = { Tick: "tick", Cross: "cross", Dot: "dot" };
+const FONT_NAMES: Record<string, EditFont> = { "Sans (Helvetica)": "Sans", "Serif (Times)": "Serif", "Typewriter (Courier)": "Typewriter" };
+const nameOf = <T,>(names: Record<string, T>, value: T) => Object.keys(names).find((name) => names[name] === value) ?? "";
+const clampSize = (value: number) => Math.min(200, Math.max(4, value));
+
+function SignPicture({ kind, color }: { kind: Sign; color: string }) {
+	return (
+		<svg viewBox="0 0 1 1" aria-hidden="true" className="pointer-events-none h-full w-full overflow-visible">
+			{kind === "dot" ? (
+				<circle cx={0.5} cy={0.5} r={0.32} fill={color} />
+			) : (
+				SIGN_LINES[kind].map((line) => <polyline key={line.join()} points={line.map((point) => point.join()).join(" ")} fill="none" stroke={color} strokeWidth={SIGN_WIDTH} strokeLinecap="round" />)
+			)}
+		</svg>
+	);
+}
+
+/** Text the way the saved page will show it: same size, same lines. */
+function TextPreview({ item }: { item: EditorItem }) {
+	if (item.kind !== "text") return null;
+	return (
+		<div
+			className="pointer-events-none whitespace-pre"
+			style={{ color: item.text ? item.color : "#6b7280", fontFamily: SCREEN_FONTS[item.font], fontWeight: item.bold ? 700 : 400, fontSize: `calc(var(--pt) * ${item.size})`, lineHeight: LINE_HEIGHT }}
+		>
+			{item.text || "Type here"}
+		</div>
+	);
 }
 
 export default function PDFEditor() {
-    const [file, setFile] = useState<File | null>(null);
-    const [isProcessing, setIsProcessing] = useState(false);
-    const [currentPage, setCurrentPage] = useState(1);
-    const [totalPages, setTotalPages] = useState(0);
-    const [annotations, setAnnotations] = useState<Annotation[]>([]);
-    const [activeTool, setActiveTool] = useState<"text" | null>(null);
-    const [selectedColor, setSelectedColor] = useState<string>("black");
-    const [selectedFontSize, setSelectedFontSize] = useState<number>(14);
-    const [editingAnnotationId, setEditingAnnotationId] = useState<string | null>(null);
-    
-    const canvasRef = useRef<HTMLCanvasElement>(null);
-    const fileInputRef = useRef<HTMLInputElement>(null);
-    const pdfDocumentRef = useRef<any>(null);
+	const { busy, error, result, clear, start } = usePdfJob();
+	const { file, pageCount, choose, remove } = usePdfFile(clear);
+	const { view } = usePdfView(pageCount ? file : null);
+	const [mode, setMode] = useState<Kind>("text");
+	const [page, setPage] = useState(1);
+	const [pageSize, setPageSize] = useState({ width: 595, height: 842 });
+	const [items, setItems] = useState<EditorItem[]>([]);
+	const [selected, setSelected] = useState("");
+	const [look, setLook] = useState({ size: 12, color: "#111111", coverColor: "#ffffff", font: "Sans" as EditFont, bold: false, sign: "tick" as Sign });
+	const [pictureError, setPictureError] = useState("");
+	const [hasFields, setHasFields] = useState(false);
+	const typing = useRef<HTMLDivElement>(null);
+	const nextId = useRef(1);
+	const urls = useRef<string[]>([]);
+	const current = items.find(({ id }) => id === selected);
 
-    const renderPage = async (pageNum: number) => {
-        if (!pdfDocumentRef.current) return;
-        try {
-            const page = await pdfDocumentRef.current.getPage(pageNum);
-            const viewport = page.getViewport({ scale: 1.3 });
-            const canvas = canvasRef.current;
-            if (!canvas) return;
+	useEffect(() => () => urls.current.forEach((url) => URL.revokeObjectURL(url)), []);
+	useEffect(() => {
+		let stale = false;
+		setHasFields(false);
+		view?.getFieldObjects().then(
+			(fields) => !stale && setHasFields(Boolean(fields && Object.keys(fields).length)),
+			() => {},
+		);
+		return () => {
+			stale = true;
+		};
+	}, [view]);
 
-            const context = canvas.getContext("2d");
-            if (!context) return;
-            canvas.height = viewport.height;
-            canvas.width = viewport.width;
+	const change = useCallback(
+		(update: (previous: EditorItem[]) => EditorItem[]) => {
+			clear();
+			setItems(update);
+		},
+		[clear],
+	);
+	/** Text boxes that were left empty are dropped as soon as something else is chosen. */
+	const select = useCallback((id: string) => {
+		setSelected(id);
+		setItems((previous) => (previous.some((item) => item.kind === "text" && !item.text.trim() && item.id !== id) ? previous.filter((item) => item.kind !== "text" || item.text.trim() || item.id === id) : previous));
+	}, []);
+	const edit = (id: string, values: Partial<EditorItem>) =>
+		change((previous) =>
+			previous.map((item) => {
+				if (item.id !== id) return item;
+				const next = { ...item, ...values } as EditorItem;
+				return next.kind === "text" ? { ...next, ...textSize({ ...next, text: next.text || "Type here" }) } : next;
+			}),
+		);
+	const setStyle = (values: Partial<typeof look>) => {
+		setLook((previous) => ({ ...previous, ...values }));
+		if (!current) return;
+		if (current.kind === "text") edit(current.id, { ...(values.size && { size: values.size }), ...(values.font && { font: values.font }), ...(values.bold !== undefined && { bold: values.bold }), ...(values.color && { color: values.color }) } as Partial<EditorItem>);
+		else if (current.kind === "cover") values.coverColor && edit(current.id, { color: values.coverColor });
+		else if (current.kind !== "picture") edit(current.id, { ...(values.color && { color: values.color }), ...(values.sign && { kind: values.sign }) } as Partial<EditorItem>);
+	};
 
-            await page.render({ canvas, canvasContext: context, viewport }).promise;
+	const add = (item: Omit<EditorItem, "id" | "page">) => {
+		const id = `mark-${nextId.current++}`;
+		change((previous) => [...previous.filter((old) => old.kind !== "text" || old.text.trim()), { ...item, id, page } as EditorItem]);
+		setSelected(id);
+		return id;
+	};
+	const inside = (x: number, y: number, width: number, height: number) => ({ width, height, x: Math.max(0, Math.min(x, pageSize.width - width)), y: Math.max(0, Math.min(y, pageSize.height - height)) });
+	const addText = ({ x, y }: BoardPoint) => {
+		const { size, font, bold, color } = look;
+		const { width, height } = textSize({ text: "Type here", size, font, bold });
+		// The click marks the middle of the first line, where the pointer is.
+		add({ kind: "text", text: "", size, font, bold, color, width, height, x: Math.max(0, Math.min(x, pageSize.width - size)), y: Math.max(0, Math.min(y - height / 2, pageSize.height - height)) } as EditorItem);
+		requestAnimationFrame(() => typing.current?.querySelector("textarea")?.focus({ preventScroll: true }));
+	};
+	const addSign = ({ x, y }: BoardPoint) => add({ kind: look.sign, color: look.color, ratio: 1, ...inside(x - 7, y - 7, 14, 14) } as EditorItem);
+	const addCover = (box: StageBox) => add({ kind: "cover", color: look.coverColor, ...box } as EditorItem);
+	const addPicture = async (next: File) => {
+		try {
+			setPictureError("");
+			const { url, ratio, bytes, png }: EditorPicture = await readPicture(next);
+			urls.current.push(url);
+			const width = Math.min(pageSize.width * 0.35, (pageSize.height * 0.5) / ratio);
+			add({ kind: "picture", bytes, png, url, ratio, color: "#000000", ...inside((pageSize.width - width) / 2, (pageSize.height - width * ratio) / 2, width, width * ratio) } as EditorItem);
+		} catch (cause) {
+			setPictureError(cause instanceof Error ? cause.message : "The picture could not be read.");
+		}
+	};
+	const middle = { x: pageSize.width / 2, y: pageSize.height / 3 };
+	const addInMiddle = () => {
+		if (mode === "text") addText({ x: pageSize.width * 0.2, y: middle.y });
+		else if (mode === "sign") addSign(middle);
+		else addCover({ x: middle.x - 75, y: middle.y - 10, width: 150, height: 20 });
+	};
+	const drop = (id: string) => {
+		change((previous) => previous.filter((item) => item.id !== id));
+		setSelected("");
+	};
 
-            // Render existing annotations for this page on canvas overlay
-            drawAnnotationsOverlay();
-        } catch (err) {
-            console.error("Failed to render PDF page:", err);
-        }
-    };
+	const onPage = items.filter((item) => item.page === page);
+	// Covers lie under everything else, on the screen as in the file.
+	const board: BoardItem[] = [...onPage.filter(({ kind }) => kind === "cover"), ...onPage.filter(({ kind }) => kind !== "cover")].map((item) => ({
+		id: item.id,
+		x: item.x,
+		y: item.y,
+		width: item.width,
+		height: item.height,
+		ratio: item.ratio,
+		resizable: item.kind !== "text",
+		label: item.kind === "text" ? `Text: ${item.text || "empty"}` : item.kind === "cover" ? "Cover" : item.kind === "picture" ? "Picture" : item.kind === "tick" ? "Tick" : item.kind === "cross" ? "Cross" : "Dot",
+		content:
+			item.kind === "text" ? (
+				<TextPreview item={item} />
+			) : item.kind === "cover" ? (
+				<div className="pointer-events-none h-full w-full" style={{ background: item.color }} />
+			) : item.kind === "picture" ? (
+				// biome-ignore lint/performance/noImgElement: object URL of a picture the visitor chose
+				<img src={item.url} alt="" draggable={false} className="pointer-events-none h-full w-full" />
+			) : (
+				<SignPicture kind={item.kind} color={item.color} />
+			),
+	}));
+	const marks = items.filter((item) => item.kind !== "text" || item.text.trim());
+	const counts = marks.reduce<Record<number, number>>((all, item) => ({ ...all, [item.page]: (all[item.page] ?? 0) + 1 }), {});
 
-    const drawAnnotationsOverlay = () => {
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-        const context = canvas.getContext("2d");
-        if (!context) return;
+	const run = () =>
+		start(async () => {
+			const [{ openPdf, pagesWord, fileStem, PdfFileError }, { applyMarks }] = await Promise.all([import("@/lib/pdf/open-pdf"), import("@/lib/pdf/edit-marks")]);
+			if (!marks.length) throw new PdfFileError("Add some text, a tick, a picture or a cover to the page first.");
+			const pdf = await openPdf(file ?? undefined);
+			const { pages, pictures } = await applyMarks(pdf, marks, textPicture);
+			const bytes = await pdf.save({ updateFieldAppearances: false });
+			const lines = [`${marks.length} ${marks.length === 1 ? "item" : "items"} added on ${pagesWord(pages)}.`];
+			if (pictures) lines.push("Text with letters outside the Western European set was added as a sharp picture, so it cannot be selected or searched.");
+			if (marks.some(({ kind }) => kind === "cover")) lines.push("What lies under a cover is still inside the file. Use the Redact PDF tool for anything private.");
+			return { blob: new Blob([bytes as BlobPart], { type: "application/pdf" }), name: `${fileStem(file?.name)}-edited.pdf`, summary: lines.join("\n"), startPage: marks[0].page };
+		}, "The changes could not be saved.");
 
-        // Note: Instead of canvas drawing, we will render absolute overlay divs on top of the canvas
-        // inside the react render loop to support rich user typing inputs! This is a much better UX!
-    };
+	const reset = () => {
+		setItems([]);
+		setSelected("");
+		setPage(1);
+		setPictureError("");
+	};
+	const styled = current?.kind ?? (mode === "sign" ? look.sign : mode);
+	const color = current && current.kind !== "picture" ? current.color : mode === "cover" ? look.coverColor : look.color;
 
-    const loadPDF = async (pdfFile: File) => {
-        setIsProcessing(true);
-        try {
-            const pdfjsLib = await loadPdfJs();
-
-            const arrayBuffer = await pdfFile.arrayBuffer();
-            const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
-            const pdf = await loadingTask.promise;
-            
-            pdfDocumentRef.current = pdf;
-            setTotalPages(pdf.numPages);
-            setCurrentPage(1);
-            setAnnotations([]);
-            await renderPage(1);
-            toast.success(`PDF loaded with ${pdf.numPages} pages.`);
-        } catch (error) {
-            console.error(error);
-            toast.error("Failed to load PDF preview.");
-        } finally {
-            setIsProcessing(false);
-        }
-    };
-
-    const onFileChange = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
-        const selectedFile = e.target.files?.[0];
-        if (selectedFile && (selectedFile.type === "application/pdf" || selectedFile.name.toLowerCase().endsWith(".pdf"))) {
-            setFile(selectedFile);
-            await loadPDF(selectedFile);
-        } else if (selectedFile) {
-            toast.error("Please select a valid PDF file");
-        }
-        e.target.value = "";
-    }, []);
-
-    // Re-render canvas when changing page
-    useEffect(() => {
-        if (file && pdfDocumentRef.current) {
-            renderPage(currentPage);
-        }
-    }, [currentPage, file]);
-
-    const handleCanvasClick = (e: React.MouseEvent<HTMLDivElement>) => {
-        if (activeTool !== "text" || !canvasRef.current) return;
-
-        const rect = canvasRef.current.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        const newAnn: Annotation = {
-            id: Math.random().toString(36).substring(2, 9),
-            page: currentPage,
-            text: "Text Annotation",
-            x,
-            y,
-            fontSize: selectedFontSize,
-            color: selectedColor,
-        };
-
-        setAnnotations(prev => [...prev, newAnn]);
-        setEditingAnnotationId(newAnn.id);
-        setActiveTool(null);
-    };
-
-    const deleteAnnotation = (id: string) => {
-        setAnnotations(prev => prev.filter(a => a.id !== id));
-        if (editingAnnotationId === id) setEditingAnnotationId(null);
-    };
-
-    const updateAnnotationText = (id: string, text: string) => {
-        setAnnotations(prev =>
-            prev.map(a => a.id === id ? { ...a, text } : a)
-        );
-    };
-
-    const updateAnnotationSize = (id: string, fontSize: number) => {
-        setAnnotations(prev =>
-            prev.map(a => a.id === id ? { ...a, fontSize } : a)
-        );
-    };
-
-    const updateAnnotationColor = (id: string, color: string) => {
-        setAnnotations(prev =>
-            prev.map(a => a.id === id ? { ...a, color } : a)
-        );
-    };
-
-    const savePDF = async () => {
-        if (!file) return;
-
-        setIsProcessing(true);
-        try {
-            const { PDFDocument, rgb, StandardFonts } = await import("pdf-lib");
-            const arrayBuffer = await file.arrayBuffer();
-            const pdfDoc = await PDFDocument.load(arrayBuffer);
-            const pagesList = pdfDoc.getPages();
-            const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-
-            const canvas = canvasRef.current;
-            if (!canvas) return;
-            const canvasWidth = canvas.width;
-            const canvasHeight = canvas.height;
-
-            for (const ann of annotations) {
-                const page = pagesList[ann.page - 1];
-                const { width, height } = page.getSize();
-                
-                // Convert canvas coordinates back to PDF points
-                const pdfX = (ann.x / canvasWidth) * width;
-                // PDF Y starts from the bottom of the page, canvas starts from the top
-                const pdfY = height - ((ann.y / canvasHeight) * height) - (ann.fontSize * 0.7);
-
-                let colorVal = rgb(0, 0, 0); // black
-                if (ann.color === "red") colorVal = rgb(0.85, 0.18, 0.18);
-                else if (ann.color === "blue") colorVal = rgb(0.18, 0.35, 0.85);
-
-                page.drawText(ann.text, {
-                    x: pdfX,
-                    y: pdfY,
-                    size: ann.fontSize * 0.75, // Adjust font scaling factor
-                    font,
-                    color: colorVal,
-                });
-            }
-
-            const pdfBytes = await pdfDoc.save();
-            const blob = new Blob([pdfBytes as any], { type: "application/pdf" });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = `${file.name.replace(/\.pdf$/i, "")}_annotated.pdf`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-            
-            toast.success("PDF saved and downloaded successfully!");
-        } catch (error) {
-            console.error(error);
-            toast.error("Failed to save PDF annotations.");
-        } finally {
-            setIsProcessing(false);
-        }
-    };
-
-    return (
-        <div className="space-y-8 max-w-5xl mx-auto">
-            {/* Privacy Badge */}
-            <div className="flex items-center gap-2 p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-sm backdrop-blur-sm">
-                <ShieldCheck className="h-4.5 w-4.5 text-emerald-500 shrink-0" />
-                <span>🔒 Browser-Based Sandbox: Your annotations are compiled locally in RAM. No file details are transmitted.</span>
-            </div>
-
-            {/* Toolbar */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card/20 p-6 border border-border/40 backdrop-blur-sm rounded-2xl">
-                <div className="flex items-center gap-4">
-                    <div className="p-3 bg-primary/10 text-primary rounded-xl">
-                        <Type className="h-6 w-6" />
-                    </div>
-                    <div>
-                        <h2 className="text-xl font-bold">PDF Page Annotator</h2>
-                        <p className="text-xs text-muted-foreground">Add text blocks, notes, and comments to PDF pages locally</p>
-                    </div>
-                </div>
-                <div className="flex items-center gap-2 flex-wrap">
-                    <Button 
-                        variant="outline" 
-                        onClick={() => fileInputRef.current?.click()}
-                        className="border-border hover:bg-muted/40 text-xs font-bold"
-                    >
-                        <Upload className="mr-2 h-4 w-4" /> {file ? "Change PDF" : "Select PDF"}
-                    </Button>
-                    {file && (
-                        <>
-                            <Button 
-                                variant={activeTool === "text" ? "secondary" : "outline"}
-                                onClick={() => setActiveTool(activeTool === "text" ? null : "text")}
-                                className={`text-xs font-bold ${activeTool === "text" ? "bg-primary/15 text-primary border-primary/20" : "border-border"}`}
-                            >
-                                <Type className="mr-2 h-4 w-4" /> Click to Add Text
-                            </Button>
-                            <Button 
-                                disabled={isProcessing}
-                                onClick={savePDF}
-                                className="bg-primary hover:bg-primary/95 text-xs font-bold text-white shadow-md shadow-primary/10"
-                            >
-                                {isProcessing ? (
-                                    <><Loader2 className="mr-2 h-4 w-4 animate-spin text-white" /> Saving...</>
-                                ) : (
-                                    <><Save className="mr-2 h-4 w-4" /> Save PDF</>
-                                )}
-                            </Button>
-                        </>
-                    )}
-                </div>
-                <input 
-                    type="file" 
-                    accept="application/pdf" 
-                    className="hidden" 
-                    ref={fileInputRef}
-                    onChange={onFileChange}
-                />
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-                {/* Editor Workspace Area */}
-                <div className="lg:col-span-3 space-y-4">
-                    {!file ? (
-                        <div 
-                            onClick={() => fileInputRef.current?.click()}
-                            className="group cursor-pointer flex flex-col items-center justify-center p-12 md:p-24 border-2 border-dashed border-border/40 hover:border-primary/40 bg-card/25 hover:bg-card/40 transition-all rounded-2xl text-center"
-                        >
-                            <div className="p-6 bg-primary/5 rounded-2xl group-hover:scale-115 transition-all shadow-sm">
-                                <Type className="h-12 w-12 text-primary/40 group-hover:text-primary/60" />
-                            </div>
-                            <h3 className="mt-6 text-lg font-bold">Upload PDF to Add Text</h3>
-                            <p className="mt-2 text-xs text-muted-foreground max-w-xs leading-relaxed">
-                                Upload a PDF document, select "Click to Add Text" tool, and tap anywhere on the page to insert custom annotations.
-                            </p>
-                        </div>
-                    ) : (
-                        <div className="space-y-4">
-                            {/* Pagination controls */}
-                            <div className="flex items-center justify-between p-4 bg-muted/10 border border-border/30 rounded-2xl text-xs">
-                                <div className="flex items-center gap-2">
-                                    <FileText className="w-4 h-4 text-primary" />
-                                    <span className="font-bold text-foreground truncate max-w-[200px]">{file.name}</span>
-                                </div>
-                                <div className="flex items-center gap-3">
-                                    <Button aria-label="Show previous page"
-                                        variant="outline"
-                                        size="icon"
-                                        disabled={currentPage === 1}
-                                        onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
-                                        className="w-7 h-7 border-border hover:bg-muted"
-                                    >
-                                        <ChevronLeft className="w-4 h-4" />
-                                    </Button>
-                                    <span className="font-bold uppercase tracking-wider text-muted-foreground">
-                                        Page {currentPage} of {totalPages}
-                                    </span>
-                                    <Button aria-label="Show next page"
-                                        variant="outline"
-                                        size="icon"
-                                        disabled={currentPage === totalPages}
-                                        onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
-                                        className="w-7 h-7 border-border hover:bg-muted"
-                                    >
-                                        <ChevronRight className="w-4 h-4" />
-                                    </Button>
-                                </div>
-                            </div>
-
-                            {/* Main Interactive Canvas Viewer wrapper */}
-                            <div 
-                                onClick={handleCanvasClick}
-                                className={`relative border border-border/40 rounded-2xl bg-white shadow-md overflow-hidden max-w-full flex justify-center p-4 select-none ${activeTool === "text" ? "cursor-crosshair" : "cursor-default"}`}
-                            >
-                                <div className="relative">
-                                    <canvas ref={canvasRef} className="max-w-full h-auto bg-white border border-border/10 shadow-sm" />
-                                    
-                                    {/* HTML Annotation overlays inside viewport space */}
-                                    {canvasRef.current && annotations.filter(a => a.page === currentPage).map((ann) => {
-                                        const isEditing = editingAnnotationId === ann.id;
-                                        return (
-                                            <div
-                                                key={ann.id}
-                                                style={{ 
-                                                    position: "absolute",
-                                                    left: `${(ann.x / canvasRef.current!.width) * 100}%`,
-                                                    top: `${(ann.y / canvasRef.current!.height) * 100}%`,
-                                                    transform: "translate(-50%, -50%)",
-                                                }}
-                                                className={`absolute z-30 group p-1.5 rounded-lg border border-transparent hover:border-primary/20 hover:bg-primary/5 transition-all text-xs font-bold leading-none ${ann.color === "red" ? "text-red-500" : ann.color === "blue" ? "text-blue-500" : "text-black"}`}
-                                            >
-                                                {isEditing ? (
-                                                    <input
-                                                        type="text"
-                                                        value={ann.text}
-                                                        onChange={(e) => updateAnnotationText(ann.id, e.target.value)}
-                                                        onBlur={() => setEditingAnnotationId(null)}
-                                                        autoFocus
-                                                        className="px-1.5 py-0.5 border border-primary bg-white text-black rounded text-xs focus:outline-none focus:ring-2 focus:ring-primary/20"
-                                                    />
-                                                ) : (
-                                                    <span 
-                                                        onDoubleClick={() => setEditingAnnotationId(ann.id)}
-                                                        style={{ fontSize: `${ann.fontSize * 0.7}px` }}
-                                                        className="cursor-text"
-                                                    >
-                                                        {ann.text}
-                                                    </span>
-                                                )}
-                                                <button
-                                                    onClick={(e) => {
-                                                        e.stopPropagation();
-                                                        deleteAnnotation(ann.id);
-                                                    }}
-                                                    className="absolute -top-2 -right-2 bg-destructive text-white rounded-full w-4 h-4 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[8px]"
-                                                >
-                                                    ✕
-                                                </button>
-                                            </div>
-                                        );
-                                    })}
-                                </div>
-                            </div>
-                        </div>
-                    )}
-                </div>
-
-                {/* Sidebar Controls Area */}
-                {file && (
-                    <div className="space-y-4">
-                        <Card className="p-5 border border-border/40 bg-card/20 backdrop-blur-sm rounded-2xl space-y-4">
-                            <h4 className="font-bold text-xs uppercase tracking-widest text-muted-foreground flex items-center gap-1.5">
-                                <Palette className="w-3.5 h-3.5" /> Options
-                            </h4>
-                            <div className="space-y-4 text-xs">
-                                <div className="space-y-1.5">
-                                    <Label className="text-[10px] font-bold text-muted-foreground uppercase">Ink Color</Label>
-                                    <div className="flex gap-2">
-                                        {[
-                                            { id: "black", label: "Black", bg: "bg-black" },
-                                            { id: "blue", label: "Blue", bg: "bg-blue-600" },
-                                            { id: "red", label: "Red", bg: "bg-red-600" }
-                                        ].map(c => (
-                                            <button
-                                                key={c.id}
-                                                type="button"
-                                                onClick={() => setSelectedColor(c.id)}
-                                                className={`flex-1 flex items-center justify-center h-8 rounded-lg border text-[10px] font-bold gap-1 transition-all ${selectedColor === c.id ? "bg-primary border-primary text-primary-foreground shadow" : "border-border hover:bg-muted"}`}
-                                            >
-                                                <span className={`w-2.5 h-2.5 rounded-full ${c.bg} border border-white/20`} />
-                                                {c.label}
-                                            </button>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                <div className="space-y-1.5">
-                                    <Label htmlFor="font-size" className="text-[10px] font-bold text-muted-foreground uppercase">Font Size (px)</Label>
-                                    <Input
-                                        id="font-size"
-                                        type="number"
-                                        min="10"
-                                        max="60"
-                                        value={selectedFontSize}
-                                        onChange={(e) => setSelectedFontSize(Math.max(10, Math.min(60, parseInt(e.target.value, 10) || 14)))}
-                                        className="h-8 text-xs border-border/30 bg-background/50 text-center font-bold"
-                                    />
-                                </div>
-                            </div>
-                        </Card>
-
-                        {/* Annotations List */}
-                        {annotations.length > 0 && (
-                            <Card className="p-5 border border-border/40 bg-card/20 backdrop-blur-sm rounded-2xl space-y-3">
-                                <h4 className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Annotations ({annotations.length})</h4>
-                                <div className="space-y-2 max-h-[220px] overflow-y-auto pr-1">
-                                    {annotations.map((ann) => (
-                                        <div key={ann.id} className="flex items-center justify-between p-2 border border-border/20 rounded-xl bg-background/40 text-xs">
-                                            <div className="flex-1 min-w-0 pr-2">
-                                                <p className="font-bold truncate text-foreground leading-normal">{ann.text}</p>
-                                                <p className="text-[9px] text-muted-foreground font-semibold">Page {ann.page} — Size {ann.fontSize}px</p>
-                                            </div>
-                                            <Button aria-label="Delete annotation"
-                                                variant="ghost" 
-                                                size="icon" 
-                                                onClick={() => deleteAnnotation(ann.id)}
-                                                className="w-7 h-7 text-destructive hover:bg-destructive/10 shrink-0"
-                                            >
-                                                <Trash2 className="w-3.5 h-3.5" />
-                                            </Button>
-                                        </div>
-                                    ))}
-                                </div>
-                            </Card>
-                        )}
-                    </div>
-                )}
-            </div>
-        </div>
-    );
+	return (
+		<ToolShell>
+			<PdfFilePanel
+				file={file}
+				pageCount={pageCount}
+				onFiles={(files) => {
+					reset();
+					choose(files);
+				}}
+				onRemove={() => {
+					reset();
+					remove();
+				}}
+			/>
+			{!file && (
+				<ToolPanel>
+					<ToolSectionTitle title="What you can do here" />
+					<ul className="list-disc space-y-1 pl-5 text-sm text-(--color-text-secondary)">
+						<li>Type on any page, for example into a form that has no fields to click.</li>
+						<li>Set ticks and crosses, add a logo or photo, and cover a part with a white box.</li>
+						<li>Words that are already printed in the PDF cannot be retyped. Cover them and write on top.</li>
+					</ul>
+				</ToolPanel>
+			)}
+			{file && view && (
+				<ToolPanel>
+					<ToolSectionTitle title="Add to the page" />
+					{hasFields && <p className="text-sm text-(--color-text-secondary)">This PDF has form fields. The PDF Form Filler tool fills them in properly; what you add here is printed on top of the page.</p>}
+					<ToolModeTabs
+						tabs={TABS}
+						value={mode}
+						ariaLabel="What to add"
+						onChange={(value) => {
+							setMode(value as Kind);
+							select("");
+						}}
+					/>
+					<p className="text-sm text-(--color-text-secondary)">{HELP[mode]}</p>
+					{styled === "text" && (
+						<div ref={typing}>
+							<ToolField label="Text">
+								<Textarea
+									rows={2}
+									disabled={current?.kind !== "text"}
+									value={current?.kind === "text" ? current.text : ""}
+									onChange={(event) => current && edit(current.id, { text: event.target.value } as Partial<EditorItem>)}
+									placeholder={current ? "Type here" : "Click the page first"}
+								/>
+							</ToolField>
+						</div>
+					)}
+					{mode === "picture" && (
+						<>
+							<ToolDropzone title="Drop a picture here or click to choose" subtitle="JPG, PNG or WebP" accept="image/*" enablePaste={false} onFiles={([next]) => next && addPicture(next)} />
+							<ErrorNote message={pictureError} />
+						</>
+					)}
+					<div className="grid grid-cols-2 items-end gap-4 sm:grid-cols-4">
+						{styled === "text" && (
+							<>
+								<ToolField label="Size (pt)" type="number" min={4} max={200} value={current?.kind === "text" ? current.size : look.size} onChange={(event) => Number(event.target.value) && setStyle({ size: clampSize(Number(event.target.value)) })} />
+								<Choice id="edit-font" label="Font" value={nameOf(FONT_NAMES, current?.kind === "text" ? current.font : look.font)} options={Object.keys(FONT_NAMES)} onChange={(value) => setStyle({ font: FONT_NAMES[value] })} />
+								<div className="flex h-10 items-center gap-3 text-sm">
+									<Switch id="edit-bold" checked={current?.kind === "text" ? current.bold : look.bold} onCheckedChange={(bold) => setStyle({ bold })} />
+									<label htmlFor="edit-bold">Bold</label>
+								</div>
+							</>
+						)}
+						{(styled === "tick" || styled === "cross" || styled === "dot") && <Choice id="edit-sign" label="Mark" value={nameOf(SIGN_NAMES, styled)} options={Object.keys(SIGN_NAMES)} onChange={(value) => setStyle({ sign: SIGN_NAMES[value] })} />}
+						{styled !== "picture" && (
+							<ToolField label={styled === "cover" ? "Cover color" : "Color"} htmlFor="edit-color">
+								<input
+									id="edit-color"
+									type="color"
+									value={color}
+									onChange={(event) => setStyle(styled === "cover" ? { coverColor: event.target.value } : { color: event.target.value })}
+									className="h-10 w-full cursor-pointer rounded-(--radius-element) border border-(--color-border) bg-(--color-background-surface) p-1"
+								/>
+							</ToolField>
+						)}
+					</div>
+					{styled === "cover" && (
+						<p className="text-sm">
+							<strong>A cover only hides.</strong> The text below it stays in the file and can be copied out. For private data use the Redact PDF tool, which removes it.
+						</p>
+					)}
+					<div className="flex flex-wrap gap-2">
+						{mode !== "picture" && (
+							<Button type="button" variant="outline" size="sm" onClick={addInMiddle}>
+								<Plus className="h-4 w-4" aria-hidden="true" /> {mode === "text" ? "Add text" : mode === "sign" ? "Add mark" : "Add cover"}
+							</Button>
+						)}
+						{current && (
+							<Button type="button" variant="ghost" size="sm" onClick={() => drop(current.id)}>
+								<Trash2 className="h-4 w-4" aria-hidden="true" /> Remove selected
+							</Button>
+						)}
+					</div>
+					<PdfBoard
+						view={view}
+						page={page}
+						onPage={(next) => {
+							select("");
+							setPage(next);
+						}}
+						onSize={setPageSize}
+						items={board}
+						selected={selected}
+						onSelect={select}
+						onMove={(id, { x, y, width, height }) => edit(id, { x, y, width, height })}
+						onRemove={drop}
+						mode={mode === "cover" ? "box" : "point"}
+						draftClass="bg-white/70"
+						onPoint={(point) => (mode === "text" ? addText(point) : mode === "sign" ? addSign(point) : select(""))}
+						onBox={addCover}
+					/>
+					{marks.length > 0 && (
+						<p className="text-sm text-(--color-text-secondary)" aria-live="polite">
+							Added so far:{" "}
+							{Object.entries(counts)
+								.map(([number, count]) => `page ${number}: ${count}`)
+								.join(", ")}
+							.
+						</p>
+					)}
+				</ToolPanel>
+			)}
+			<RunButton busy={busy} busyLabel="Saving..." disabled={!file || !marks.length} icon={<Save className="h-4 w-4" aria-hidden="true" />} onClick={run}>
+				Save PDF
+			</RunButton>
+			<ErrorNote message={error} />
+			<PdfResultPanel title="Edited PDF" result={result} />
+		</ToolShell>
+	);
 }

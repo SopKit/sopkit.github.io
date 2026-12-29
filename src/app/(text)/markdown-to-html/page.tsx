@@ -7,7 +7,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Markdown to HTML Converter",
-	description: "Private Markdown to HTML Converter: privately convert text content entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert Markdown to clean HTML with tables, task lists and heading ids. Preview it, copy a fragment or a full page. Scripts and unsafe attributes are removed.",
 	route: "/markdown-to-html",
 	category: "text",
 });

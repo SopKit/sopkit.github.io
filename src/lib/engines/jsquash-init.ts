@@ -8,7 +8,6 @@ let jxlEncModuleReady: Promise<{ encode: (data: Uint8ClampedArray, width: number
 let jxlDecReady: Promise<void> | null = null;
 let qoiEncReady: Promise<void> | null = null;
 let qoiDecReady: Promise<void> | null = null;
-let oxipngReady: Promise<void> | null = null;
 
 function wasmLocate(filename: string) {
 	const name = filename.split("/").pop() || filename;
@@ -103,22 +102,4 @@ export async function getQoiDecoder() {
 	qoiDecReady ??= mod.init({ locateFile: wasmLocate } as never).then(() => undefined);
 	await qoiDecReady;
 	return mod.default;
-}
-
-export async function getOxipngOptimiser() {
-	// Use single-threaded oxipng pkg to avoid wasm-bindgen-rayon's cyclic workerHelpers import graph.
-	const [pkg, { defaultOptions }] = await Promise.all([
-		import("@jsquash/oxipng/codec/pkg/squoosh_oxipng.js"),
-		import("@jsquash/oxipng/meta.js"),
-	]);
-	oxipngReady ??= pkg.default("/vendor/jsquash/squoosh_oxipng_bg.wasm").then(() => undefined);
-	await oxipngReady;
-	return async (data: BufferSource | ImageData, options: Record<string, unknown> = {}) => {
-		const merged = { ...defaultOptions, ...options };
-		if (data instanceof ImageData) {
-			return pkg.optimise_raw(data.data, data.width, data.height, merged.level, merged.interlace, merged.optimiseAlpha).buffer;
-		}
-		const bytes = data instanceof ArrayBuffer ? new Uint8Array(data) : new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
-		return pkg.optimise(bytes, merged.level, merged.interlace, merged.optimiseAlpha).buffer;
-	};
 }

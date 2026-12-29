@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Neo-Brutalism Generator",
-	description: "Thick borders, hard shadows and tactile states. Free Neo-Brutalism Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Make a hard-shadow button with hover, press and focus states you can try in the preview. The copied CSS does not lose clicks near the button edge.",
 	route: "/neo-brutalism-generator",
 	category: "design",
 });

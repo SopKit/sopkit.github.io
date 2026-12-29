@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Webcam Photo",
-	description: "Take photos with your camera, with a countdown. Free Webcam Photo on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Take a photo with your laptop, USB or phone camera and save it as PNG, JPG or WebP. Live preview, countdown and mirror option, with no upload.",
 	route: "/webcam-photo",
 	category: "image",
 });

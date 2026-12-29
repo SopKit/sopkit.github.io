@@ -33,6 +33,8 @@ export interface QuantizeOptions {
 	dither?: boolean;
 	/** Colour composited under pixels with alpha < 128. Default white. */
 	background?: RgbTriple;
+	/** Keep pixels with alpha < 128 see-through instead: they get the last palette entry. */
+	transparent?: boolean;
 }
 
 export interface QuantizedFrame {
@@ -40,6 +42,8 @@ export interface QuantizedFrame {
 	palette: Uint8Array;
 	/** One palette index per pixel, row-major. */
 	indices: Uint8Array;
+	/** Index of the see-through entry; absent when the frame has none. */
+	transparentIndex?: number;
 }
 
 export interface GifFrameInput {
@@ -56,6 +60,7 @@ export interface EncodeGifOptions {
 	maxColors?: number;
 	dither?: boolean;
 	background?: RgbTriple;
+	transparent?: boolean;
 }
 
 const MAX_CODE_TABLE = 4096;
@@ -356,12 +361,46 @@ export function quantizeFrame(
 	const background = options.background ?? DEFAULT_BACKGROUND;
 
 	const rgb = compositeToRgb(rgba, pixelCount, background);
+	if (options.transparent) return quantizeTransparent(rgba, rgb, width, height, maxColors, options.dither ?? false);
 	const palette = medianCutPalette(buildHistogram(rgb), maxColors);
 	const matcher = new PaletteMatcher(palette);
 	const indices = options.dither
 		? mapWithFloydSteinberg(rgb, width, height, palette, matcher)
 		: mapWithoutDither(rgb, matcher);
 	return { palette, indices };
+}
+
+/** Like the opaque path, with one palette entry set aside for see-through pixels. */
+function quantizeTransparent(
+	rgba: Uint8ClampedArray | Uint8Array,
+	rgb: Uint8Array,
+	width: number,
+	height: number,
+	maxColors: number,
+	dither: boolean,
+): QuantizedFrame {
+	const pixelCount = width * height;
+	const solid = new Uint8Array(rgb.length);
+	let solidCount = 0;
+	for (let p = 0; p < pixelCount; p++) {
+		if (rgba[p * 4 + 3] < ALPHA_THRESHOLD) continue;
+		solid.set(rgb.subarray(p * 3, p * 3 + 3), solidCount * 3);
+		solidCount++;
+	}
+	const colors = solidCount
+		? medianCutPalette(buildHistogram(solid.subarray(0, solidCount * 3)), Math.max(1, maxColors - 1))
+		: new Uint8Array(3);
+	const transparentIndex = colors.length / 3;
+	const palette = new Uint8Array(colors.length + 3);
+	palette.set(colors);
+	// An exact palette colour under the see-through pixels leaves no rounding error to spread into the edges.
+	for (let p = 0; p < pixelCount; p++) if (rgba[p * 4 + 3] < ALPHA_THRESHOLD) rgb.set(colors.subarray(0, 3), p * 3);
+	const matcher = new PaletteMatcher(colors);
+	const indices = dither
+		? mapWithFloydSteinberg(rgb, width, height, colors, matcher)
+		: mapWithoutDither(rgb, matcher);
+	for (let p = 0; p < pixelCount; p++) if (rgba[p * 4 + 3] < ALPHA_THRESHOLD) indices[p] = transparentIndex;
+	return { palette, indices, transparentIndex };
 }
 
 /* ------------------------------------------------------------------ */
@@ -515,25 +554,27 @@ export function encodeGifHeader(width: number, height: number, loop: boolean | n
 /** Graphic Control Extension + Image Descriptor + local colour table + LZW image data. */
 export function encodeGifFrame(
 	frame: GifFrameInput,
-	options: Pick<EncodeGifOptions, "delayMs" | "maxColors" | "dither" | "background">,
+	options: Pick<EncodeGifOptions, "delayMs" | "maxColors" | "dither" | "background" | "transparent">,
 ): Uint8Array {
-	const { palette, indices } = quantizeFrame(frame.rgba, frame.width, frame.height, {
+	const { palette, indices, transparentIndex } = quantizeFrame(frame.rgba, frame.width, frame.height, {
 		maxColors: options.maxColors ?? 256,
 		dither: options.dither ?? false,
 		background: options.background,
+		transparent: options.transparent,
 	});
 	const bits = colorTableBits(palette.length / 3);
 	const tableSize = 1 << bits;
 	const minCodeSize = Math.max(2, bits);
 
 	const out = new ByteWriter(indices.length / 2 + tableSize * 3 + 32);
-	// Graphic Control Extension: disposal 1 (leave in place), no transparency.
+	// Graphic Control Extension. Opaque frames use disposal 1 (leave in place);
+	// see-through ones use 2 (clear), or the previous frame would show through.
 	out.byte(0x21);
 	out.byte(0xf9);
 	out.byte(0x04);
-	out.byte(0x04);
+	out.byte(transparentIndex === undefined ? 0x04 : 0x09);
 	out.uint16(delayToCentiseconds(options.delayMs));
-	out.byte(0x00);
+	out.byte(transparentIndex ?? 0);
 	out.byte(0x00);
 	// Image Descriptor with a local colour table of 2^bits entries.
 	out.byte(0x2c);

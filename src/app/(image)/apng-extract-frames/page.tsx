@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Animated PNG Frame Extractor",
-	description: "Export composited APNG frames and their timing and loop settings. Free Animated PNG Frame Extractor on SopKit. Runs locally in your browser, no signup.",
+	name: "APNG Frame Extractor",
+	description: "Extract all frames of an animated PNG as full-size PNG files, with a JSON file that lists the delay of each frame. Up to 120 frames per file.",
 	route: "/apng-extract-frames",
 	category: "image",
 });

@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "HEX to Decimal Converter",
-	description: "Private HEX to Decimal Converter: privately convert code and data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert hex to decimal with the working shown. Reads 0x, # and h notation, splits colour codes, and gives signed values for 8 to 64-bit numbers.",
 	route: "/hex-to-decimal-converter",
 	category: "developer",
 });

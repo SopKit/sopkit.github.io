@@ -1,58 +1,119 @@
 "use client";
 
-import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useMemo, useState } from "react";
+import { MailWarning } from "lucide-react";
+import { ToolField, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
+import { checkSpam, SPAM_THRESHOLD } from "@/lib/privacy/spam-rules";
+import { Finding, Findings, TextField } from "./parts";
 
-const SPAM_WORDS = [
-  "free", "act now", "limited time", "buy now", "click here", "urgent", "guaranteed",
-  "congratulations", "winner", "exclusive deal", "amazing", "unlimited", "million dollars",
-  "no cost", "risk free", "satisfaction guaranteed", "opt in", "double your", "earn extra",
-  "extra cash", "fast cash", "instant", "investment", "lottery", "make money", "promise",
-  "refinance", "shopping spree", "sign up free", "special promotion", "this is not spam",
-  "while you sleep", "work from home", "you are a winner", "social security", "click below",
-  "order now", "subscribe", "meet singles", "direct email", "dear friend", "no questions asked",
-];
+const EXAMPLE_SUBJECT = "YOU HAVE WON A PRIZE!!!";
+const EXAMPLE_BODY = "Dear friend,\n\nCongratulations! You have been selected. Click here to claim your FREE gift: http://bit.ly/claim-now\n\nThis is a limited time offer, 100% guaranteed. Act now!!!";
 
 export default function SpamWordChecker() {
-  const [input, setInput] = useState("");
-  const [result, setResult] = useState<{ score: number; found: string[] } | null>(null);
+	const [subject, setSubject] = useState("");
+	const [body, setBody] = useState("");
+	const report = useMemo(() => checkSpam(subject, body), [subject, body]);
+	const empty = !subject.trim() && !body.trim();
 
-  const check = () => {
-    const lower = input.toLowerCase();
-    const found = SPAM_WORDS.filter(w => lower.includes(w));
-    const score = Math.min(100, Math.round((found.length / Math.max(1, input.split(/\s+/).length)) * 1000));
-    setResult({ score, found });
-  };
+	const marked: { text: string; on: boolean; at: number }[] = [];
+	let at = 0;
+	for (const m of report.marks) {
+		if (m.start > at) marked.push({ text: body.slice(at, m.start), on: false, at });
+		marked.push({ text: body.slice(m.start, m.end), on: true, at: m.start });
+		at = m.end;
+	}
+	if (at < body.length) marked.push({ text: body.slice(at), on: false, at });
 
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-lg">Spam Word Checker</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        <Textarea placeholder="Paste your email content to check for spam words..." value={input} onChange={e => setInput(e.target.value)} rows={6} />
-        <Button onClick={check} disabled={!input}>Check</Button>
-        {result && (
-          <div className="space-y-2">
-            <div className="flex gap-2 items-center">
-              <div className="text-2xl font-bold">{result.score}%</div>
-              <span className="text-sm">{result.score > 20 ? "High spam risk" : result.score > 5 ? "Moderate risk" : "Low spam risk"}</span>
-            </div>
-            {result.found.length > 0 ? (
-              <>
-                <p className="text-sm font-medium">Spam trigger words found ({result.found.length}):</p>
-                <div className="flex flex-wrap gap-1">
-                  {result.found.map((w, i) => <span key={i} className="px-2 py-0.5 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 text-xs rounded-full">{w}</span>)}
-                </div>
-              </>
-            ) : (
-              <p className="text-sm text-green-600">No spam trigger words detected.</p>
-            )}
-          </div>
-        )}
-      </CardContent>
-    </Card>
-  );
+	return (
+		<ToolShell>
+			<ToolPanel>
+				<ToolSectionTitle icon={<MailWarning className="h-4 w-4" aria-hidden="true" />} title="Your email" />
+				<ToolField label="Subject line" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Your March invoice is ready" autoComplete="off" />
+				<TextField id="spam-body" label="Message, as text or HTML" value={body} onChange={setBody} placeholder="Paste the text of the email" tall />
+				<div className="flex flex-wrap gap-2">
+					<Button
+						type="button"
+						variant="outline"
+						size="lg"
+						className="min-h-11"
+						onClick={() => {
+							setSubject(EXAMPLE_SUBJECT);
+							setBody(EXAMPLE_BODY);
+						}}
+					>
+						Load example
+					</Button>
+					<Button
+						type="button"
+						variant="ghost"
+						size="lg"
+						className="min-h-11"
+						disabled={!subject && !body}
+						onClick={() => {
+							setSubject("");
+							setBody("");
+						}}
+					>
+						Clear
+					</Button>
+				</div>
+			</ToolPanel>
+			<ToolPanel>
+				<ToolSectionTitle title="SpamAssassin text rules" subtitle={`Rules of the open-source filter SpamAssassin that look at wording. It marks a mail as spam at ${SPAM_THRESHOLD} points, counted over all its rules.`} />
+				<div aria-live="polite" className="space-y-3">
+					{empty ? (
+						<p className="text-sm text-(--color-text-secondary)">Paste a message to see which rules it meets.</p>
+					) : (
+						<>
+							<p className="text-sm font-medium">
+								{report.hits.length === 0 ? "No wording rule applies: 0 points." : `${report.points.toFixed(1)} of ${SPAM_THRESHOLD} points from ${report.hits.length} ${report.hits.length === 1 ? "rule" : "rules"}.`}
+							</p>
+							{report.hits.length > 0 && (
+								<Findings>
+									{report.hits.map((h) => (
+										<Finding key={h.id} tone={h.points >= 1 ? "bad" : "warn"} tag={`+${h.points}`} title={h.why}>
+											<p>
+												{h.where}: &quot;{h.text}&quot; ({h.id})
+											</p>
+										</Finding>
+									))}
+								</Findings>
+							)}
+							<p className="text-xs text-(--color-text-secondary)">Sender reputation, SPF, DKIM, blocklists and reader complaints weigh more than words. Gmail and Outlook use their own systems. No page can promise that a mail reaches the inbox.</p>
+						</>
+					)}
+				</div>
+			</ToolPanel>
+			{report.notes.length > 0 && (
+				<ToolPanel>
+					<ToolSectionTitle title="Links and form" />
+					<Findings>
+						{report.notes.map((n) => (
+							<Finding key={n.title} tone="warn" tag="Check" title={n.title}>
+								<p>{n.detail}</p>
+							</Finding>
+						))}
+					</Findings>
+				</ToolPanel>
+			)}
+			{report.words.length > 0 && (
+				<ToolPanel>
+					<ToolSectionTitle title="Common trigger words" subtitle="From the lists that marketing guides repeat. They carry no points here: a normal mail may say free." />
+					<p className="text-sm">{report.words.map((w) => (w.count > 1 ? `${w.word} (${w.count})` : w.word)).join(", ")}</p>
+					<div tabIndex={0} role="region" aria-label="Message with trigger words marked" className="max-h-72 overflow-auto rounded-(--radius-container) border border-(--color-border) p-3 text-sm whitespace-pre-wrap [overflow-wrap:anywhere]">
+						{marked.map((part) =>
+							part.on ? (
+								<mark key={part.at} className="bg-amber-200 px-0.5 text-black">
+									{part.text}
+								</mark>
+							) : (
+								<span key={part.at}>{part.text}</span>
+							),
+						)}
+					</div>
+				</ToolPanel>
+			)}
+		</ToolShell>
+	);
 }

@@ -21,8 +21,8 @@ export default function Page() {
 				{
 					heading: "Pictures",
 					items: [
-						"A form or an old program refuses a WebP or PNG: the [image converter](/image-converter) saves JPG, PNG or WebP, many pictures at a time. JPG has no transparency, so a logo gets a solid background.",
-						"Photos from an iPhone: the [HEIC converter](/heic-converter) makes JPEG files that every program opens.",
+						"A form or an old program refuses a WebP or PNG: the [image converter](/image-converter) saves JPG, PNG, WebP or BMP, many pictures at a time. JPG has no transparency, so a logo gets a solid background.",
+						"Photos from an iPhone: the [HEIC to JPG converter](/heic-converter) makes files that every program opens.",
 						"A drawing or logo as SVG: [SVG to PNG](/svg-to-png) makes a picture in the size you choose. Choose it large enough, because a PNG gets blurred when it is enlarged.",
 					],
 				},

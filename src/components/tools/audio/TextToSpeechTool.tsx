@@ -7,15 +7,13 @@ import {
 	LoaderCircle,
 	Pause,
 	Play,
-	RotateCcw,
 	Sparkles,
+	Square,
 	Trash2,
 	Volume2,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { KokoroTTS as KokoroTTSInstance } from "kokoro-js";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
 	Select,
 	SelectContent,
@@ -23,6 +21,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import { Progress } from "@/components/ui/progress";
 import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea";
 import { LocalModelPicker } from "@/components/tools/shared/LocalModelPicker";
@@ -39,115 +38,81 @@ import {
 	ToolShell,
 } from "@/components/tools/shared/design-system";
 import { LOCAL_TTS_MODELS } from "@/features/local-models/catalog";
+import { changeRate } from "@/lib/audio/dsp";
+import { encodeWavPcm16 } from "@/lib/audio/joiner-utils";
+import { type ModelWorker, connectWorker, downloadPercent, modelLoadError } from "@/lib/audio/model-worker";
+import { encodeSound } from "@/lib/audio/mp3";
+import { type SpeechPiece, joinSpeech, nonLatinShare, splitForSpeech } from "@/lib/audio/speech";
 import type { LocalModelStatus } from "@/components/tools/shared/LocalModelPicker";
 
-type ProviderMode = "local" | "openai" | "system";
-type KokoroVoiceId = keyof KokoroTTSInstance["voices"];
+type Mode = "local" | "system";
 
-interface VoiceOption<Id extends string = string> {
-	id: Id;
+interface VoiceOption {
+	id: string;
 	name: string;
 	tone: string;
 }
 
+type Spoken = { samples: Float32Array; rate: number };
+
 const SAMPLE_SCRIPT =
 	"Somewhere between the first cup of coffee and the first light of morning, a good idea finds its voice.";
 
-const KOKORO_VOICES: VoiceOption<KokoroVoiceId>[] = [
-	{ id: "af_heart", name: "Heart", tone: "Warm storyteller" },
-	{ id: "af_bella", name: "Bella", tone: "Expressive narrator" },
-	{ id: "af_nicole", name: "Nicole", tone: "Soft and close" },
-	{ id: "af_sarah", name: "Sarah", tone: "Clear and steady" },
-	{ id: "am_fenrir", name: "Fenrir", tone: "Low and assured" },
-	{ id: "am_michael", name: "Michael", tone: "Relaxed narrator" },
-	{ id: "bf_emma", name: "Emma", tone: "British and composed" },
-	{ id: "bm_george", name: "George", tone: "British storyteller" },
-];
+const MAX_CHARACTERS = 4096;
 
-const OPENAI_VOICES: VoiceOption[] = [
-	{ id: "alloy", name: "Alloy", tone: "Even and versatile" },
-	{ id: "ash", name: "Ash", tone: "Assured and direct" },
-	{ id: "ballad", name: "Ballad", tone: "Warm and reflective" },
-	{ id: "coral", name: "Coral", tone: "Bright and friendly" },
-	{ id: "echo", name: "Echo", tone: "Clear and crisp" },
-	{ id: "fable", name: "Fable", tone: "Expressive storyteller" },
-	{ id: "marin", name: "Marin", tone: "Natural and balanced" },
-	{ id: "nova", name: "Nova", tone: "Lively and conversational" },
-	{ id: "onyx", name: "Onyx", tone: "Grounded and calm" },
-	{ id: "sage", name: "Sage", tone: "Measured and smooth" },
-	{ id: "shimmer", name: "Shimmer", tone: "Gentle and reassuring" },
-	{ id: "verse", name: "Verse", tone: "Dynamic and engaging" },
-	{ id: "cedar", name: "Cedar", tone: "Natural and rich" },
-];
+/** Characters per piece for Kokoro. It drops everything after about 30 seconds of speech, so a long script goes in pieces. */
+const KOKORO_PIECE = 250;
 
-function makeWaveBlob(samples: Float32Array, sampleRate: number): Blob {
-	const bytesPerSample = 2;
-	const buffer = new ArrayBuffer(44 + samples.length * bytesPerSample);
-	const view = new DataView(buffer);
-	const writeText = (offset: number, value: string) => {
-		for (let index = 0; index < value.length; index += 1) {
-			view.setUint8(offset + index, value.charCodeAt(index));
-		}
-	};
-	writeText(0, "RIFF");
-	view.setUint32(4, 36 + samples.length * bytesPerSample, true);
-	writeText(8, "WAVE");
-	writeText(12, "fmt ");
-	view.setUint32(16, 16, true);
-	view.setUint16(20, 1, true);
-	view.setUint16(22, 1, true);
-	view.setUint32(24, sampleRate, true);
-	view.setUint32(28, sampleRate * bytesPerSample, true);
-	view.setUint16(32, bytesPerSample, true);
-	view.setUint16(34, 16, true);
-	writeText(36, "data");
-	view.setUint32(40, samples.length * bytesPerSample, true);
-	for (let index = 0; index < samples.length; index += 1) {
-		const sample = Math.max(-1, Math.min(1, samples[index]));
-		view.setInt16(44 + index * bytesPerSample, sample < 0 ? sample * 32768 : sample * 32767, true);
-	}
-	return new Blob([buffer], { type: "audio/wav" });
+/** The English voices of Kokoro 82M v1.0. The best-rated ones of each group in the model card come first. */
+const KOKORO_VOICES: VoiceOption[] = [
+	["af_heart", "af_bella", "af_nicole", "af_aoede", "af_kore", "af_sarah", "af_alloy", "af_nova", "af_sky", "af_jessica", "af_river"].map((id) => ({ id, tone: "American, female" })),
+	["am_fenrir", "am_michael", "am_puck", "am_echo", "am_eric", "am_liam", "am_onyx", "am_santa", "am_adam"].map((id) => ({ id, tone: "American, male" })),
+	["bf_emma", "bf_isabella", "bf_alice", "bf_lily"].map((id) => ({ id, tone: "British, female" })),
+	["bm_fable", "bm_george", "bm_lewis", "bm_daniel"].map((id) => ({ id, tone: "British, male" })),
+].flat().map(({ id, tone }) => ({ id, tone, name: id.charAt(3).toUpperCase() + id.slice(4) }));
+
+const FEATURED_VOICES = ["af_heart", "am_fenrir", "bf_emma", "bm_george"].map((id) => KOKORO_VOICES.find((voice) => voice.id === id)!);
+
+function clock(seconds: number): string {
+	return `${Math.floor(seconds / 60)}:${Math.floor(seconds % 60).toString().padStart(2, "0")}`;
 }
 
-function progressPercent(progress: unknown): number | null {
-	if (!progress || typeof progress !== "object") return null;
-	const event = progress as { progress?: unknown; loaded?: unknown; total?: unknown };
-	let value = typeof event.progress === "number" ? event.progress : null;
-	if (value === null && typeof event.loaded === "number" && typeof event.total === "number" && event.total > 0) {
-		value = (event.loaded / event.total) * 100;
-	}
-	if (value === null || !Number.isFinite(value)) return null;
-	return Math.max(0, Math.min(100, value <= 1 ? value * 100 : value));
+/** Best first guess: the default voice when it speaks the language of the browser, else any voice that does. */
+function firstVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined {
+	const language = navigator.language.slice(0, 2).toLowerCase();
+	const speaksIt = voices.filter((voice) => voice.lang.toLowerCase().startsWith(language));
+	return speaksIt.find((voice) => voice.default) ?? speaksIt[0] ?? voices.find((voice) => voice.default) ?? voices[0];
 }
 
 export default function TextToSpeechTool() {
-	const [mode, setMode] = useState<ProviderMode>("local");
+	const [mode, setMode] = useState<Mode>("local");
 	const [text, setText] = useState(SAMPLE_SCRIPT);
 	const [speed, setSpeed] = useState([1]);
 	const [pitch, setPitch] = useState([1]);
-	const [localVoiceId, setLocalVoiceId] = useState<KokoroVoiceId>("af_heart");
-	const [openaiVoiceId, setOpenaiVoiceId] = useState("marin");
+	const [voiceId, setVoiceId] = useState("af_heart");
 	const [systemVoices, setSystemVoices] = useState<SpeechSynthesisVoice[]>([]);
 	const [systemVoiceId, setSystemVoiceId] = useState("");
-	const [apiKey, setApiKey] = useState("");
-	const [voiceDirection, setVoiceDirection] = useState("Speak naturally, like a warm, clear narrator.");
 	const [modelKey, setModelKey] = useState(LOCAL_TTS_MODELS[0].key);
 	const [readyModelKey, setReadyModelKey] = useState("");
 	const [modelLoading, setModelLoading] = useState(false);
 	const [modelProgress, setModelProgress] = useState<number | null>(null);
 	const [modelError, setModelError] = useState("");
-	const [isGenerating, setIsGenerating] = useState(false);
-	const [isSystemSpeaking, setIsSystemSpeaking] = useState(false);
-	const [isSystemPaused, setIsSystemPaused] = useState(false);
+	const [generating, setGenerating] = useState<{ done: number; total: number; seconds: number } | null>(null);
+	const [isStopping, setIsStopping] = useState(false);
+	const [reading, setReading] = useState<{ at: number; total: number; paused: boolean } | null>(null);
+	const [spoken, setSpoken] = useState<Spoken | null>(null);
 	const [audioUrl, setAudioUrl] = useState("");
-	const [audioFormat, setAudioFormat] = useState<"wav" | "mp3">("wav");
 	const [audioLabel, setAudioLabel] = useState("");
-	const [generatedSettingsSignature, setGeneratedSettingsSignature] = useState("");
+	const [isMakingMp3, setIsMakingMp3] = useState(false);
+	const [generatedSettings, setGeneratedSettings] = useState("");
 	const [error, setError] = useState("");
-	const ttsRef = useRef<KokoroTTSInstance | null>(null);
-	const ttsModelKeyRef = useRef("");
-	const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
-	const audioRef = useRef<HTMLAudioElement>(null);
+	const workerRef = useRef<ModelWorker | null>(null);
+	const stopRef = useRef(false);
+	const queueRef = useRef<{ pieces: SpeechPiece[]; at: number }>({ pieces: [], at: 0 });
+	/** Voice settings for the next piece, so a change while reading is heard after the current one. */
+	const systemSettingsRef = useRef<{ voice?: SpeechSynthesisVoice; rate: number; pitch: number }>({ rate: 1, pitch: 1 });
+	/** Goes up whenever playback is stopped or restarted, so late events of an older sentence are ignored. */
+	const readingRunRef = useRef(0);
 
 	const selectedModel = useMemo(
 		() => LOCAL_TTS_MODELS.find((model) => model.key === modelKey) ?? LOCAL_TTS_MODELS[0],
@@ -155,40 +120,31 @@ export default function TextToSpeechTool() {
 	);
 	const localModelStatus: LocalModelStatus =
 		modelLoading ? "loading" : modelError ? "error" : readyModelKey === modelKey ? "ready" : "idle";
-	const voices = mode === "local" ? KOKORO_VOICES : OPENAI_VOICES;
-	const voiceId = mode === "local" ? localVoiceId : openaiVoiceId;
-	const updateVoiceId = (nextVoiceId: string) => {
-		if (mode === "local") setLocalVoiceId(nextVoiceId as KokoroVoiceId);
-		else setOpenaiVoiceId(nextVoiceId);
-	};
-	const selectedVoice = voices.find((voice) => voice.id === voiceId) ?? voices[0];
-	const audioSettingsSignature = useMemo(
-		() => JSON.stringify({
-			mode,
-			text,
-			voiceId,
-			speed: speed[0],
-			modelKey: mode === "local" ? modelKey : "",
-			voiceDirection: mode === "openai" ? voiceDirection : "",
-		}),
-		[mode, modelKey, speed, text, voiceDirection, voiceId],
-	);
-	const isAudioStale = Boolean(audioUrl && generatedSettingsSignature !== audioSettingsSignature);
-	const featuredVoices = mode === "local"
-		? KOKORO_VOICES.slice(0, 4)
-		: ["ballad", "coral", "fable", "marin"].map((id) => OPENAI_VOICES.find((voice) => voice.id === id)!);
-	const speedBounds = mode === "openai" ? { min: 0.25, max: 4, step: 0.05 } : { min: 0.5, max: 2, step: 0.1 };
+	const selectedVoice = KOKORO_VOICES.find((voice) => voice.id === voiceId) ?? KOKORO_VOICES[0];
+	const selectedSystemVoice = systemVoices.find((voice) => voice.voiceURI === systemVoiceId);
+	const settings = JSON.stringify({ text, voiceId, speed: speed[0], modelKey });
+	const isAudioStale = Boolean(audioUrl && generatedSettings !== settings);
+
+	useEffect(() => {
+		systemSettingsRef.current = { voice: selectedSystemVoice, rate: speed[0], pitch: pitch[0] };
+	}, [selectedSystemVoice, speed, pitch]);
 
 	useEffect(() => {
 		if (!("speechSynthesis" in window)) return;
+		// Chrome fills the list a moment after the first call and then sends an event. Some browsers never send it.
 		const loadVoices = () => {
 			const available = window.speechSynthesis.getVoices();
+			if (!available.length) return;
 			setSystemVoices(available);
-			setSystemVoiceId((current) => current || available[0]?.voiceURI || "");
+			setSystemVoiceId((current) => current || firstVoice(available)?.voiceURI || "");
 		};
 		loadVoices();
-		window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
-		return () => window.speechSynthesis.removeEventListener("voiceschanged", loadVoices);
+		const retries = [250, 1000, 3000].map((delay) => window.setTimeout(loadVoices, delay));
+		window.speechSynthesis.addEventListener?.("voiceschanged", loadVoices);
+		return () => {
+			retries.forEach((timer) => window.clearTimeout(timer));
+			window.speechSynthesis.removeEventListener?.("voiceschanged", loadVoices);
+		};
 	}, []);
 
 	useEffect(() => {
@@ -199,56 +155,71 @@ export default function TextToSpeechTool() {
 
 	useEffect(() => {
 		return () => {
+			stopRef.current = true;
+			readingRunRef.current += 1;
+			workerRef.current?.close();
 			if ("speechSynthesis" in window) window.speechSynthesis.cancel();
 		};
 	}, []);
 
-	const stopSystemSpeech = () => {
+	const stopReading = () => {
+		readingRunRef.current += 1;
 		if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-		setIsSystemSpeaking(false);
-		setIsSystemPaused(false);
+		setReading(null);
 	};
 
-	const playSystemSpeech = () => {
-		if (!text.trim()) {
-			setError("Add some text before playing a voice preview.");
+	/** Reads the queue one piece at a time. Chrome goes silent after about 15 seconds of one long text with its online voices. */
+	const readFrom = (at: number) => {
+		const { pieces } = queueRef.current;
+		if (at >= pieces.length) {
+			setReading(null);
 			return;
 		}
-		if (!("speechSynthesis" in window)) {
-			setError("This browser does not provide a system speech voice.");
-			return;
+		const run = readingRunRef.current;
+		queueRef.current.at = at;
+		setReading({ at, total: pieces.length, paused: false });
+		const utterance = new SpeechSynthesisUtterance(pieces[at].text);
+		const { voice, rate, pitch: height } = systemSettingsRef.current;
+		if (voice) {
+			utterance.voice = voice;
+			utterance.lang = voice.lang;
 		}
-		if (window.speechSynthesis.speaking && window.speechSynthesis.paused) {
-			window.speechSynthesis.resume();
-			setIsSystemPaused(false);
-			setIsSystemSpeaking(true);
-			return;
-		}
-		if (window.speechSynthesis.speaking) {
-			window.speechSynthesis.pause();
-			setIsSystemPaused(true);
-			return;
-		}
-		const utterance = new SpeechSynthesisUtterance(text);
-		utterance.voice = systemVoices.find((voice) => voice.voiceURI === systemVoiceId) ?? null;
-		utterance.rate = speed[0];
-		utterance.pitch = pitch[0];
-		utterance.onstart = () => {
-			setIsSystemSpeaking(true);
-			setIsSystemPaused(false);
-		};
+		utterance.rate = rate;
+		utterance.pitch = height;
 		utterance.onend = () => {
-			setIsSystemSpeaking(false);
-			setIsSystemPaused(false);
+			if (run === readingRunRef.current) readFrom(at + 1);
 		};
 		utterance.onerror = (event) => {
-			if (event.error === "canceled" || event.error === "interrupted") return;
-			setError("The selected system voice could not read this script.");
-			setIsSystemSpeaking(false);
-			setIsSystemPaused(false);
+			if (run !== readingRunRef.current || event.error === "canceled" || event.error === "interrupted") return;
+			readingRunRef.current += 1;
+			setReading(null);
+			setError(
+				event.error === "network"
+					? "This voice is an online service and could not be reached. Check your connection, or choose a voice without “online” in the list."
+					: `The voice could not read this script (${event.error}). Try another voice from the list.`,
+			);
 		};
-		utteranceRef.current = utterance;
 		window.speechSynthesis.speak(utterance);
+	};
+
+	const toggleReading = () => {
+		setError("");
+		if (reading && !reading.paused) {
+			// The browser's own pause ends the speech on Android and can hang in Chrome, so the sentence starts again on Resume.
+			readingRunRef.current += 1;
+			window.speechSynthesis.cancel();
+			setReading({ ...reading, paused: true });
+			return;
+		}
+		if (reading) {
+			readFrom(queueRef.current.at);
+			return;
+		}
+		readingRunRef.current += 1;
+		window.speechSynthesis.cancel();
+		// About ten seconds of speech at the chosen pace.
+		queueRef.current = { pieces: splitForSpeech(text, Math.min(250, Math.max(80, Math.round(150 * speed[0])))), at: 0 };
+		readFrom(0);
 	};
 
 	const loadLocalModel = async () => {
@@ -257,97 +228,113 @@ export default function TextToSpeechTool() {
 		setModelError("");
 		setError("");
 		try {
-			if (selectedModel.device === "webgpu" && !("gpu" in navigator)) {
-				throw new Error("WebGPU is not available here. Choose the compact WebAssembly model instead.");
+			if (selectedModel.device === "webgpu") {
+				const gpu = (navigator as Navigator & { gpu?: { requestAdapter: () => Promise<unknown> } }).gpu;
+				if (!(await gpu?.requestAdapter().catch(() => null))) throw new Error("This browser or graphics card does not offer WebGPU. Choose the compact model instead.");
 			}
-			if (!ttsRef.current || ttsModelKeyRef.current !== modelKey) {
-				const { KokoroTTS } = await import("kokoro-js");
-				const model = await KokoroTTS.from_pretrained(selectedModel.modelId, {
-					device: selectedModel.device,
-					dtype: selectedModel.dtype,
-					progress_callback: (event) => setModelProgress(progressPercent(event)),
-				});
-				ttsRef.current = model;
-				ttsModelKeyRef.current = modelKey;
-			}
+			workerRef.current?.close();
+			setReadyModelKey("");
+			const worker = connectWorker(
+				new Worker(new URL("../../../lib/audio/kokoro-worker.js", import.meta.url), { type: "module" }),
+				(event) => setModelProgress(downloadPercent(event)),
+			);
+			workerRef.current = worker;
+			await worker.ask({ load: { modelId: selectedModel.modelId, dtype: selectedModel.dtype, device: selectedModel.device } });
 			setReadyModelKey(modelKey);
 			setModelProgress(100);
 		} catch (cause) {
-			if (cause instanceof Error && /failed to fetch|networkerror|load failed/i.test(cause.message)) {
-				setModelError("Could not download the model from Hugging Face. Check your connection and try again.");
-			} else {
-				setModelError(cause instanceof Error ? cause.message : "The model could not be downloaded. Check your connection and try again.");
-			}
+			setModelError(modelLoadError(cause));
 		} finally {
 			setModelLoading(false);
 		}
 	};
 
+	/** Speaks one piece. A piece full of digits can be too long for the model although it has few characters; then it is halved. */
+	const speakPiece = async (worker: ModelWorker, piece: string): Promise<Spoken> => {
+		const force = piece.length < 24;
+		const result = await worker.ask<Spoken | { tooLong: true }>({ speak: { text: piece, voice: voiceId, speed: speed[0], force } });
+		if (!("tooLong" in result)) return result;
+		const middle = Math.floor(piece.length / 2);
+		const space = piece.indexOf(" ", middle);
+		const at = space > 0 && space < piece.length - 1 ? space : middle;
+		const first = await speakPiece(worker, piece.slice(0, at));
+		const second = await speakPiece(worker, piece.slice(at));
+		return { rate: first.rate, samples: joinSpeech([{ samples: first.samples, pause: 0 }, { samples: second.samples, pause: 0 }], first.rate) };
+	};
+
 	const generateSpeech = async () => {
-		if (!text.trim()) {
-			setError("Add some text before generating audio.");
+		const worker = workerRef.current;
+		if (!worker || localModelStatus !== "ready") return;
+		if (nonLatinShare(text) > 0.3) {
+			setError("These voices read English only. For Hindi and other languages, open “Read aloud now” above and choose a voice of that language.");
+			return;
+		}
+		const pieces = splitForSpeech(text, KOKORO_PIECE);
+		if (!/[\p{L}\p{N}]/u.test(text) || !pieces.length) {
+			setError("Add some words before generating audio.");
 			return;
 		}
 		setError("");
+		setSpoken(null);
 		setAudioUrl("");
-		setAudioLabel("");
-		setIsGenerating(true);
+		setIsStopping(false);
+		stopRef.current = false;
+		const parts: { samples: Float32Array; pause: number }[] = [];
+		let rate = 24000, seconds = 0;
+		setGenerating({ done: 0, total: pieces.length, seconds });
 		try {
-			let audioBlob: Blob;
-			if (mode === "openai") {
-				if (!apiKey.trim()) throw new Error("Add an OpenAI API key to generate audio.");
-				const response = await fetch("https://api.openai.com/v1/audio/speech", {
-					method: "POST",
-					headers: {
-						Authorization: `Bearer ${apiKey.trim()}`,
-						"Content-Type": "application/json",
-					},
-					body: JSON.stringify({
-						model: "gpt-4o-mini-tts",
-						voice: voiceId,
-						input: text,
-						instructions: voiceDirection.trim() || undefined,
-						speed: speed[0],
-						response_format: "mp3",
-					}),
-				});
-				if (!response.ok) {
-					const payload = await response.json().catch(() => null) as { error?: { message?: string } } | null;
-					throw new Error(payload?.error?.message ?? `OpenAI could not generate audio (${response.status}).`);
-				}
-				audioBlob = await response.blob();
-				setAudioFormat("mp3");
-			} else {
-				if (!ttsRef.current || ttsModelKeyRef.current !== modelKey) {
-					throw new Error("Download and prepare the selected local model first.");
-				}
-				const result = await ttsRef.current.generate(text, { voice: localVoiceId, speed: speed[0] });
-				audioBlob = makeWaveBlob(result.audio, result.sampling_rate);
-				setAudioFormat("wav");
+			for (const piece of pieces) {
+				const result = await speakPiece(worker, piece.text);
+				rate = result.rate;
+				parts.push({ samples: result.samples, pause: piece.pause });
+				seconds += result.samples.length / rate + piece.pause;
+				if (stopRef.current) break;
+				setGenerating({ done: parts.length, total: pieces.length, seconds });
 			}
-			setAudioLabel(`${mode === "openai" ? "OpenAI" : "Kokoro"} · ${selectedVoice.name}`);
-			setGeneratedSettingsSignature(audioSettingsSignature);
-			setAudioUrl(URL.createObjectURL(audioBlob));
+			const samples = joinSpeech(parts, rate);
+			setSpoken({ samples, rate });
+			setAudioLabel(`${selectedVoice.name} · ${clock(samples.length / rate)}${parts.length < pieces.length ? ` · stopped after part ${parts.length} of ${pieces.length}` : ""}`);
+			setGeneratedSettings(settings);
+			setAudioUrl(URL.createObjectURL(encodeWavPcm16([samples], rate)));
 		} catch (cause) {
-			setError(cause instanceof Error ? cause.message : "Audio generation failed. Please try again.");
+			setError(`The audio could not be made. ${cause instanceof Error ? cause.message : "Reload the page and try again."}`);
 		} finally {
-			setIsGenerating(false);
+			setGenerating(null);
+			setIsStopping(false);
+		}
+	};
+
+	const downloadMp3 = async () => {
+		if (!spoken) return;
+		setIsMakingMp3(true);
+		setError("");
+		try {
+			// 48,000 Hz is a rate that every MP3 player handles; the model speaks at 24,000 Hz.
+			const sound = await changeRate({ rate: spoken.rate, channels: [spoken.samples] }, 48000);
+			const url = URL.createObjectURL(await encodeSound(sound, 96));
+			const link = document.createElement("a");
+			link.href = url;
+			link.download = "sopkit-voiceover.mp3";
+			link.click();
+			window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+		} catch (cause) {
+			setError(cause instanceof Error ? cause.message : "The MP3 could not be made. Download the WAV file instead.");
+		} finally {
+			setIsMakingMp3(false);
 		}
 	};
 
 	const clearScript = () => {
 		setText("");
 		setError("");
+		setSpoken(null);
 		setAudioUrl("");
-		setAudioLabel("");
-		setGeneratedSettingsSignature("");
-		stopSystemSpeech();
+		stopReading();
 	};
 
 	const modeTabs = [
-		{ value: "local", label: "Local model" },
-		{ value: "openai", label: "OpenAI API" },
-		{ value: "system", label: "System voice" },
+		{ value: "local", label: "Make an audio file" },
+		{ value: "system", label: "Read aloud now" },
 	];
 
 	return (
@@ -355,7 +342,7 @@ export default function TextToSpeechTool() {
 			<div className="space-y-2">
 				<h2 className="text-xl font-semibold tracking-tight text-(--color-text-primary)">Give your words a voice</h2>
 				<p className="max-w-2xl text-sm leading-relaxed text-(--color-text-secondary)">
-					Write a script, choose a voice character, then listen or download the finished audio.
+					Make an MP3 or WAV with an English voice that runs on your device, or let a voice of your phone or computer read the text aloud.
 				</p>
 			</div>
 
@@ -369,13 +356,13 @@ export default function TextToSpeechTool() {
 						<ToolField
 							label="Text to read aloud"
 							fieldId="tts-script"
-							hint="Up to 4,096 characters. Paragraph breaks help shape the narration."
+							hint="Up to 4,096 characters, about four minutes of speech. An empty line makes a short pause."
 						>
 							<Textarea
 								id="tts-script"
 								value={text}
 								onChange={(event) => setText(event.target.value)}
-								maxLength={4096}
+								maxLength={MAX_CHARACTERS}
 								placeholder="Paste or write the words you want to hear…"
 								className="min-h-56 resize-y leading-relaxed"
 							/>
@@ -387,7 +374,7 @@ export default function TextToSpeechTool() {
 									<Sparkles aria-hidden="true" className="size-4" />
 									Try a sample
 								</Button>
-								<Button type="button" variant="ghost" onClick={clearScript} disabled={!text && !audioUrl}>
+								<Button type="button" variant="ghost" onClick={clearScript} disabled={(!text && !audioUrl) || generating !== null}>
 									<Trash2 aria-hidden="true" className="size-4" />
 									Clear
 								</Button>
@@ -407,14 +394,16 @@ export default function TextToSpeechTool() {
 							tabs={modeTabs}
 							value={mode}
 							onChange={(value) => {
-								setMode(value as ProviderMode);
+								setMode(value as Mode);
 								setError("");
-								if (value !== "system") stopSystemSpeech();
+								if (value !== "system") stopReading();
 							}}
-							ariaLabel="Speech provider"
+							ariaLabel="What to do with the text"
 						/>
 						<p className="text-xs leading-relaxed text-(--color-text-secondary)">
-							Local stays on this device after a model download · OpenAI sends your script and may charge · System voice is instant but cannot be exported.
+							{mode === "local"
+								? "English only. The voice model is downloaded once, then your script stays on this device."
+								: "Starts at once and speaks every language that is installed. A browser cannot save these voices as a file."}
 						</p>
 
 						{mode === "local" && (
@@ -430,90 +419,72 @@ export default function TextToSpeechTool() {
 								error={modelError}
 								onLoad={loadLocalModel}
 								actionLabel="Download and prepare"
+								disabled={generating !== null}
 							/>
-						)}
-
-						{mode === "openai" && (
-							<div className="space-y-4">
-								<ToolField
-									label="OpenAI API key"
-									fieldId="tts-openai-key"
-									hint="Kept in this tab’s memory and sent directly to OpenAI. SopKit does not save it."
-								>
-									<Input
-										id="tts-openai-key"
-										type="password"
-										autoComplete="off"
-										required
-										value={apiKey}
-										onChange={(event) => setApiKey(event.target.value)}
-										placeholder="sk-…"
-										className="min-h-11"
-									/>
-								</ToolField>
-								<ToolField label="Voice direction" fieldId="tts-voice-direction" hint="Describe the delivery, such as calm, excited, or measured.">
-									<Textarea id="tts-voice-direction" value={voiceDirection} onChange={(event) => setVoiceDirection(event.target.value)} maxLength={500} className="min-h-20" />
-								</ToolField>
-								<div className="border border-(--color-border) bg-(--color-background-muted) p-3 text-xs leading-relaxed text-(--color-text-secondary)">
-									OpenAI may charge for usage. Its current Speech API is scheduled to retire on January 6, 2027; local Kokoro remains available for private generation. A browser key can be inspected on this device, so use a restricted key with a spending limit.
-								</div>
-								<ToolPrivacyNote>The script and key go directly from your browser to OpenAI for this request; SopKit does not receive them.</ToolPrivacyNote>
-							</div>
 						)}
 
 						{mode === "system" && (
 							<div className="space-y-3">
 								{systemVoices.length > 0 ? (
 									<ToolField label="Voice" fieldId="tts-system-voice">
-										<Select value={systemVoiceId} onValueChange={setSystemVoiceId}>
+										<Select value={systemVoiceId} onValueChange={(value) => { stopReading(); setSystemVoiceId(value); }}>
 											<SelectTrigger id="tts-system-voice" className="w-full">
 												<SelectValue placeholder="Choose a system voice" />
 											</SelectTrigger>
 											<SelectContent>
 												{systemVoices.map((voice) => (
 													<SelectItem key={voice.voiceURI} value={voice.voiceURI}>
-														{voice.name} · {voice.lang}
+														{voice.name} · {voice.lang}{voice.localService ? "" : " · online"}
 													</SelectItem>
 												))}
 											</SelectContent>
 										</Select>
 									</ToolField>
 								) : (
-									<p className="text-sm text-(--color-text-secondary)">No system voices were found in this browser.</p>
+									<p className="text-sm text-(--color-text-primary)" role="status">
+										No voices were found. Windows, macOS and iOS include some. On Android, install “Speech Recognition &amp; Synthesis from Google”. On Linux, install speech-dispatcher with espeak-ng and restart the browser. You can also make an audio file instead.
+									</p>
 								)}
-								<p className="text-xs leading-relaxed text-(--color-text-secondary)">System voices play instantly, but the browser cannot export them as an audio file.</p>
-								<ToolPrivacyNote>Playback stays on this device.</ToolPrivacyNote>
+								{selectedSystemVoice && (
+									<ToolPrivacyNote>
+										{selectedSystemVoice.localService
+											? "This voice is installed on your device, so the text is not sent anywhere."
+											: "This voice is an online service of your browser: the text you play is sent to the company that makes the browser."}
+									</ToolPrivacyNote>
+								)}
 							</div>
 						)}
 
-						{mode !== "system" && (
+						{mode === "local" && (
 							<div className="space-y-4">
-								<ToolSectionTitle>Voice characters</ToolSectionTitle>
-								<div className="grid grid-cols-2 gap-2" role="group" aria-label="Choose a voice character">
-									{featuredVoices.map((voice) => (
+								<ToolSectionTitle>Voice</ToolSectionTitle>
+								<div className="grid grid-cols-2 gap-2" role="group" aria-label="Choose a voice">
+									{FEATURED_VOICES.map((voice) => (
 										<Button
 											key={voice.id}
 											type="button"
 											variant={voice.id === voiceId ? "secondary" : "outline"}
 											aria-pressed={voice.id === voiceId}
-											className="h-auto min-h-14 flex-col items-start justify-center gap-0.5 px-3 py-2 text-left"
-											onClick={() => updateVoiceId(voice.id)}
+											className="h-auto min-h-14 justify-start px-3 py-2 text-left"
+											onClick={() => setVoiceId(voice.id)}
 										>
-											<span className="flex w-full items-center justify-between gap-2 text-sm font-semibold">
-												{voice.name}
-												{voice.id === voiceId && <Check aria-hidden="true" className="size-3.5" />}
+											<span className="flex flex-col items-start gap-0.5">
+												<span className="flex items-center gap-2 text-sm font-semibold">
+													{voice.name}
+													{voice.id === voiceId && <Check aria-hidden="true" className="size-3.5" />}
+												</span>
+												<span className="text-xs font-normal text-(--color-text-secondary)">{voice.tone}</span>
 											</span>
-											<span className="text-xs font-normal text-(--color-text-secondary)">{voice.tone}</span>
 										</Button>
 									))}
 								</div>
-								<ToolField label="Browse all voices" fieldId="tts-voice-library">
-									<Select value={voiceId} onValueChange={updateVoiceId}>
+								<ToolField label={`All ${KOKORO_VOICES.length} voices`} fieldId="tts-voice-library">
+									<Select value={voiceId} onValueChange={setVoiceId}>
 										<SelectTrigger id="tts-voice-library" className="w-full">
 											<SelectValue />
 										</SelectTrigger>
 										<SelectContent>
-											{voices.map((voice) => (
+											{KOKORO_VOICES.map((voice) => (
 												<SelectItem key={voice.id} value={voice.id}>
 													{voice.name} · {voice.tone}
 												</SelectItem>
@@ -524,9 +495,9 @@ export default function TextToSpeechTool() {
 							</div>
 						)}
 
-						{mode !== "system" && (
+						{mode === "local" && (
 							<ToolField label={`Speaking pace · ${speed[0].toFixed(1)}×`} fieldId="tts-speed">
-								<Slider id="tts-speed" value={speed} onValueChange={setSpeed} min={speedBounds.min} max={speedBounds.max} step={speedBounds.step} />
+								<Slider id="tts-speed" value={speed} onValueChange={setSpeed} min={0.5} max={2} step={0.1} />
 							</ToolField>
 						)}
 						{mode === "system" && (
@@ -542,29 +513,46 @@ export default function TextToSpeechTool() {
 
 						<div className="space-y-3 border-t border-(--color-border) pt-4">
 							{mode === "system" ? (
-								<div className="flex gap-2">
-									<Button type="button" onClick={playSystemSpeech} disabled={!text.trim() || systemVoices.length === 0}>
-										{isSystemSpeaking && !isSystemPaused ? <Pause aria-hidden="true" className="size-4" /> : <Play aria-hidden="true" className="size-4" />}
-										{isSystemPaused ? "Resume" : isSystemSpeaking ? "Pause" : "Read aloud"}
-									</Button>
-									<Button type="button" variant="outline" onClick={stopSystemSpeech} disabled={!isSystemSpeaking}>
-										<RotateCcw aria-hidden="true" className="size-4" />
-										Stop
+								<>
+									<div className="flex flex-wrap gap-2">
+										<Button type="button" onClick={toggleReading} disabled={!text.trim() || systemVoices.length === 0}>
+											{reading && !reading.paused ? <Pause aria-hidden="true" className="size-4" /> : <Play aria-hidden="true" className="size-4" />}
+											{!reading ? "Read aloud" : reading.paused ? "Resume" : "Pause"}
+										</Button>
+										<Button type="button" variant="outline" onClick={stopReading} disabled={!reading}>
+											<Square aria-hidden="true" className="size-4" />
+											Stop
+										</Button>
+									</div>
+									{reading && (
+										<p className="text-xs text-(--color-text-secondary)">
+											{reading.paused ? "Paused" : "Reading"} part {reading.at + 1} of {reading.total}.{reading.paused ? " Resume starts this part again." : ""}
+										</p>
+									)}
+								</>
+							) : generating ? (
+								<div className="space-y-3">
+									<Progress value={(generating.done / generating.total) * 100} aria-label="Audio generation progress" />
+									<p className="text-xs text-(--color-text-secondary)" role="status">
+										{isStopping
+											? "Stopping after this part."
+											: `Part ${Math.min(generating.done + 1, generating.total)} of ${generating.total}. ${clock(generating.seconds)} of speech is ready.`}
+									</p>
+									<Button type="button" variant="outline" className="w-full" disabled={isStopping} onClick={() => { stopRef.current = true; setIsStopping(true); }}>
+										<Square aria-hidden="true" className="size-4" />
+										Stop and keep what is ready
 									</Button>
 								</div>
 							) : (
-								<Button
-									type="button"
-									className="w-full"
-									onClick={generateSpeech}
-									disabled={!text.trim() || isGenerating || (mode === "local" && localModelStatus !== "ready") || (mode === "openai" && !apiKey.trim())}
-								>
-									{isGenerating ? <LoaderCircle aria-hidden="true" className="size-4 animate-spin" /> : <Play aria-hidden="true" className="size-4" />}
-									{isGenerating ? "Making your audio…" : "Generate voiceover"}
-								</Button>
+								<>
+									<Button type="button" className="w-full" onClick={generateSpeech} disabled={!text.trim() || localModelStatus !== "ready"}>
+										<Play aria-hidden="true" className="size-4" />
+										Generate voiceover
+									</Button>
+									{localModelStatus !== "ready" && <p className="text-xs text-(--color-text-secondary)">Press “Download and prepare” first.</p>}
+								</>
 							)}
 							{error && <p className="text-sm text-destructive" role="alert">{error}</p>}
-							{isGenerating && <p className="text-xs text-(--color-text-secondary)" role="status">This can take a moment for longer scripts.</p>}
 						</div>
 					</ToolPanel>
 
@@ -575,18 +563,22 @@ export default function TextToSpeechTool() {
 								Your audio
 							</ToolSectionTitle>
 							<ToolPreviewFrame className="space-y-3">
-								<audio ref={audioRef} controls src={audioUrl} className="w-full" aria-label="Generated speech audio" />
+								<audio controls src={audioUrl} className="w-full" aria-label="Generated speech audio" />
 								{isAudioStale && (
 									<p className="text-xs leading-relaxed text-(--color-text-secondary)" role="status">
 										The script or voice settings changed after this file was generated. It still plays as the previous version.
 									</p>
 								)}
-								<div className="flex flex-wrap items-center justify-between gap-3">
-									<p className="text-xs text-(--color-text-secondary)">Generated with {audioLabel} · {audioFormat.toUpperCase()}</p>
+								<p className="text-xs text-(--color-text-secondary)">{audioLabel}</p>
+								<div className="flex flex-wrap gap-2">
+									<Button type="button" variant="outline" onClick={downloadMp3} disabled={isMakingMp3}>
+										{isMakingMp3 ? <LoaderCircle aria-hidden="true" className="size-4 animate-spin" /> : <Download aria-hidden="true" className="size-4" />}
+										{isMakingMp3 ? "Making MP3…" : "Download MP3"}
+									</Button>
 									<Button asChild type="button" variant="outline">
-										<a href={audioUrl} download={`sopkit-voiceover.${audioFormat}`}>
+										<a href={audioUrl} download="sopkit-voiceover.wav">
 											<Download aria-hidden="true" className="size-4" />
-											Download {audioFormat.toUpperCase()}
+											Download WAV
 										</a>
 									</Button>
 								</div>
@@ -595,7 +587,7 @@ export default function TextToSpeechTool() {
 					)}
 				</ToolGridSide>
 			</ToolGrid>
-			<p className="text-xs leading-relaxed text-(--color-text-secondary)">Voices are synthetic. Local and system playback stay in this tab; OpenAI receives the script only when you choose that provider.</p>
+			<p className="text-xs leading-relaxed text-(--color-text-secondary)">All voices are computer-made. Say so when you publish a recording, if your platform or law asks for it.</p>
 		</ToolShell>
 	);
 }

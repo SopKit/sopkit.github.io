@@ -6,7 +6,7 @@ import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
 	name: "Email Header Analyzer",
-	description: "Analyze email headers for deliverability issues, spoofing, and routing problems. Inspect SPF, DKIM, DMARC, and IP paths.",
+	description: "Paste an email header to see SPF, DKIM and DMARC results, whether they match the From domain, and the delay at each server. Shows no location of the sender.",
 	route: "/email-header-analyzer",
 	category: "privacy-tools",
 });

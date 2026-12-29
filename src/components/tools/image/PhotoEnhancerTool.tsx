@@ -1,323 +1,155 @@
 "use client";
 
-import {
-	Contrast,
-	Download,
-	Droplets,
-	Eye,
-	GitCompare,
-	RotateCcw,
-	Sun,
-	Upload,
-	Wand2,
-} from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
+import { Download, Eye, RotateCcw, SlidersHorizontal, Wand2 } from "lucide-react";
+import { useCallback, useState } from "react";
+import { DS, ToolGrid, ToolGridMain, ToolGridSide, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Slider } from "@/components/ui/slider";
+import { trackToolAction } from "@/lib/analytics";
+import type { Size } from "@/lib/image/crop-box";
+import { type Adjustments, autoAdjust, isNeutral, NEUTRAL } from "@/lib/image/photo-adjust";
+import { saveBlob } from "@/lib/image/print-render";
+import { errorMessage } from "@/lib/image/resize-canvas";
+import { cn } from "@/lib/utils";
+import { AdjustControls } from "./editing/AdjustControls";
+import { ErrorText, PhotoOpener, SaveOptions } from "./editing/controls";
+import { adjustFull, adjustPreview } from "./editing/draw";
+import { PictureStage, previewScale } from "./editing/PictureStage";
+import { chosenFormat, editedName, encodePicture, formatBytes, makeCanvas, type Photo, type SaveChoice, sizeText } from "./editing/photo-io";
+import { usePhoto } from "./editing/use-photo";
+
+/** Slider values from the light in the photo, read from a small copy of it. */
+function readAuto(photo: Photo): Adjustments {
+	const scale = Math.min(1, 400 / Math.max(photo.width, photo.height));
+	const { canvas, ctx } = makeCanvas({ width: photo.width * scale, height: photo.height * scale });
+	ctx.drawImage(photo.image, 0, 0, canvas.width, canvas.height);
+	return autoAdjust(ctx.getImageData(0, 0, canvas.width, canvas.height).data);
+}
 
 export default function PhotoEnhancerTool() {
-	const [image, setImage] = useState(null);
-	const [previewUrl, setPreviewUrl] = useState(null);
-	const [originalUrl, setOriginalUrl] = useState(null);
-	const [_isProcessing, _setIsProcessing] = useState(false);
-	const [showCompare, setShowCompare] = useState(false);
+	const [adjustments, setAdjustments] = useState<Adjustments>(NEUTRAL);
+	const [showOriginal, setShowOriginal] = useState(false);
+	const [choice, setChoice] = useState<SaveChoice>("same");
+	const [quality, setQuality] = useState(92);
+	const [status, setStatus] = useState("");
+	const [isSaving, setIsSaving] = useState(false);
 
-	// Adjustments
-	const [adjustments, setAdjustments] = useState({
-		brightness: 100,
-		contrast: 100,
-		saturation: 100,
-		sharpness: 0,
-		blur: 0,
-		warmth: 0,
+	const { photo, isLoading, error, setError, open, remove } = usePhoto(() => {
+		setAdjustments(NEUTRAL);
+		setShowOriginal(false);
+		setStatus("");
 	});
+	const size: Size = photo ?? { width: 1, height: 1 };
+	const isUnchanged = isNeutral(adjustments);
 
-	const canvasRef = useRef(null);
-	const fileInputRef = useRef(null);
+	const paint = useCallback(
+		(ctx: CanvasRenderingContext2D) => {
+			if (!photo) return;
+			ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+			ctx.drawImage(photo.image, 0, 0, ctx.canvas.width, ctx.canvas.height);
+			if (!showOriginal) adjustPreview(ctx.canvas, adjustments, photo);
+		},
+		[photo, adjustments, showOriginal],
+	);
 
-	const handleFileChange = (e) => {
-		const file = e.target.files[0];
-		if (file) {
-			if (file.size > 10 * 1024 * 1024) {
-				toast.error("File size too large. Max 10MB allowed.");
-				return;
-			}
+	const change = (next: Adjustments, note = "") => {
+		setAdjustments(next);
+		setShowOriginal(false);
+		setStatus(note);
+	};
 
-			const url = URL.createObjectURL(file);
-			setImage(file);
-			setOriginalUrl(url);
-			setPreviewUrl(url);
-			resetAdjustments();
+	const enhance = () => {
+		if (!photo) return;
+		const next = readAuto(photo);
+		const isLightFine = next.brightness === 100 && next.contrast === 100;
+		change(
+			next,
+			isLightFine
+				? "This photo already runs from dark to light, so only sharpness was raised."
+				: `Set from the light in this photo: brightness ${next.brightness}%, contrast ${next.contrast}%, sharpness ${next.sharpness}.`,
+		);
+	};
+
+	const save = async () => {
+		if (!photo) return;
+		setIsSaving(true);
+		setError("");
+		setStatus("");
+		trackToolAction("photo-enhancer", "start");
+		try {
+			const { canvas, ctx } = makeCanvas(photo);
+			ctx.drawImage(photo.image, 0, 0, photo.width, photo.height);
+			const result = await adjustFull(canvas, adjustments);
+			const saved = await encodePicture(result, editedName(photo.file, "enhanced"), chosenFormat(choice, photo.file), quality);
+			saveBlob(saved.blob, saved.name);
+			setStatus(`Saved ${saved.name}: ${sizeText(result)}, ${formatBytes(saved.blob.size)}.`);
+			trackToolAction("photo-enhancer", "download");
+		} catch (reason) {
+			setError(errorMessage(reason));
+			trackToolAction("photo-enhancer", "error");
+		} finally {
+			setIsSaving(false);
 		}
 	};
 
-	const resetAdjustments = () => {
-		setAdjustments({
-			brightness: 100,
-			contrast: 100,
-			saturation: 100,
-			sharpness: 0,
-			blur: 0,
-			warmth: 0,
-		});
-	};
-
-	const applyFilters = useCallback(() => {
-		if (!originalUrl || !canvasRef.current) return;
-
-		const canvas = canvasRef.current;
-		const ctx = canvas.getContext("2d");
-		const img = new Image();
-
-		img.onload = () => {
-			canvas.width = img.width;
-			canvas.height = img.height;
-
-			// Apply basic filters
-			ctx.filter = `
- brightness(${adjustments.brightness}%) 
- contrast(${adjustments.contrast}%) 
- saturate(${adjustments.saturation}%)
- blur(${adjustments.blur}px)
- `;
-
-			ctx.drawImage(img, 0, 0);
-
-			// Apply Warmth (Overlay)
-			if (adjustments.warmth !== 0) {
-				ctx.fillStyle =
-					adjustments.warmth > 0
-						? `rgba(255, 160, 0, ${adjustments.warmth / 200})` // Orange for warmth
-						: `rgba(0, 100, 255, ${Math.abs(adjustments.warmth) / 200})`; // Blue for cool
-				ctx.fillRect(0, 0, canvas.width, canvas.height);
-			}
-
-			// Update preview
-			setPreviewUrl(canvas.toDataURL("image/jpeg", 0.9));
-		};
-
-		img.src = originalUrl;
-	}, [originalUrl, adjustments]);
-
-	useEffect(() => {
-		const timer = setTimeout(() => {
-			if (image) applyFilters();
-		}, 100); // Debounce
-		return () => clearTimeout(timer);
-	}, [image, applyFilters]);
-
-	const handleDownload = () => {
-		if (!previewUrl) return;
-		const link = document.createElement("a");
-		link.download = `enhanced-${image.name}`;
-		link.href = previewUrl;
-		link.click();
-		toast.success("Enhanced photo downloaded successfully!");
-	};
-
-	const autoEnhance = () => {
-		setAdjustments({
-			brightness: 110,
-			contrast: 115,
-			saturation: 120,
-			sharpness: 0,
-			blur: 0,
-			warmth: 10,
-		});
-		toast.success("Auto enhancement applied!");
-	};
-
 	return (
-		<div className="w-full max-w-6xl mx-auto p-4">
-			{!image ? (
-				<div
-					className="border-2 border-dashed border-gray-300 dark:border-gray-700 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors flex flex-col items-center justify-center p-12 text-center"
-					onClick={() => fileInputRef.current?.click()}
-				>
-					<div className="w-20 h-20 bg-primary/10 flex items-center justify-center mx-auto mb-6 rounded-2xl">
-						<Upload className="w-10 h-10 text-primary" />
-					</div>
-					<h2 className="text-2xl font-bold mb-2">
-						Upload a Photo to Enhance with AI
-					</h2>
-					<p className="text-muted-foreground mb-6">
-						Support for JPG, PNG, WebP up to 10MB. AI photo enhancement in
-						seconds.
-					</p>
-					<Button size="lg">Select Photo</Button>
-					<input
-						type="file"
-						ref={fileInputRef}
-						className="hidden"
-						accept="image/*"
-						onChange={handleFileChange}
-					/>
-				</div>
-			) : (
-				<div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-					{/* Controls Sidebar */}
-					<div className="lg:col-span-4 space-y-6">
-						<div className="bg-card border shadow-sm">
-							<div className="flex items-center justify-between mb-6">
-								<h3 className="font-semibold text-lg">Adjustments</h3>
-								<Button variant="outline" size="sm" onClick={resetAdjustments}>
-									<RotateCcw className="w-4 h-4 mr-2" />
-									Reset
-								</Button>
-							</div>
-
-							<div className="space-y-6">
-								<Button
-									className="w-full"
-									onClick={autoEnhance}
-									variant="secondary"
-								>
-									<Wand2 className="w-4 h-4 mr-2" />
-									Auto Enhance Photo
-								</Button>
-
-								<div className="space-y-2">
-									<div className="flex justify-between">
-										<Label className="flex items-center gap-2">
-											<Sun className="w-4 h-4" /> Brightness
-										</Label>
-										<span className="text-xs text-muted-foreground">
-											{adjustments.brightness}%
-										</span>
-									</div>
-									<Slider
-										value={[adjustments.brightness]}
-										min={0}
-										max={200}
-										onValueChange={([v]) =>
-											setAdjustments((prev) => ({ ...prev, brightness: v }))
-										}
-									/>
+		<ToolShell>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<PhotoOpener photo={photo} isLoading={isLoading} title="Choose a photo to improve" onFiles={open} onRemove={remove} />
+						{photo && (
+							<>
+								<PictureStage
+									size={size}
+									paint={paint}
+									boxes={[]}
+									label={showOriginal ? "Original photo" : "Photo with your settings"}
+									help={
+										showOriginal
+											? "Showing the original."
+											: previewScale(photo) < 1
+												? "Shown smaller than it is. The file you download has every pixel of the original."
+												: "Showing your settings."
+									}
+								/>
+								<div className="flex justify-center">
+									<Button type="button" variant={showOriginal ? "default" : "outline"} aria-pressed={showOriginal} disabled={isUnchanged} onClick={() => setShowOriginal(!showOriginal)}>
+										<Eye aria-hidden="true" className="h-4 w-4" />
+										Show original
+									</Button>
 								</div>
-
-								<div className="space-y-2">
-									<div className="flex justify-between">
-										<Label className="flex items-center gap-2">
-											<Contrast className="w-4 h-4" /> Contrast
-										</Label>
-										<span className="text-xs text-muted-foreground">
-											{adjustments.contrast}%
-										</span>
-									</div>
-									<Slider
-										value={[adjustments.contrast]}
-										min={0}
-										max={200}
-										onValueChange={([v]) =>
-											setAdjustments((prev) => ({ ...prev, contrast: v }))
-										}
-									/>
-								</div>
-
-								<div className="space-y-2">
-									<div className="flex justify-between">
-										<Label className="flex items-center gap-2">
-											<Droplets className="w-4 h-4" /> Saturation
-										</Label>
-										<span className="text-xs text-muted-foreground">
-											{adjustments.saturation}%
-										</span>
-									</div>
-									<Slider
-										value={[adjustments.saturation]}
-										min={0}
-										max={200}
-										onValueChange={([v]) =>
-											setAdjustments((prev) => ({ ...prev, saturation: v }))
-										}
-									/>
-								</div>
-
-								<div className="space-y-2">
-									<div className="flex justify-between">
-										<Label className="flex items-center gap-2">
-											<Eye className="w-4 h-4" /> Blur
-										</Label>
-										<span className="text-xs text-muted-foreground">
-											{adjustments.blur}px
-										</span>
-									</div>
-									<Slider
-										value={[adjustments.blur]}
-										min={0}
-										max={10}
-										step={0.1}
-										onValueChange={([v]) =>
-											setAdjustments((prev) => ({ ...prev, blur: v }))
-										}
-									/>
-								</div>
-
-								<div className="space-y-2">
-									<div className="flex justify-between">
-										<Label className="flex items-center gap-2">🌡️ Warmth</Label>
-										<span className="text-xs text-muted-foreground">
-											{adjustments.warmth}
-										</span>
-									</div>
-									<Slider
-										value={[adjustments.warmth]}
-										min={-100}
-										max={100}
-										onValueChange={([v]) =>
-											setAdjustments((prev) => ({ ...prev, warmth: v }))
-										}
-									/>
-								</div>
-							</div>
-						</div>
-
-						<div className="flex gap-3">
-							<Button
-								className="flex-1"
-								variant="outline"
-								onClick={() => fileInputRef.current?.click()}
-							>
-								Replace Image
+							</>
+						)}
+						<ErrorText>{error}</ErrorText>
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<ToolPanel>
+						<ToolSectionTitle icon={<SlidersHorizontal aria-hidden="true" className="h-4 w-4" />} title="Adjustments" />
+						<div className="flex flex-wrap gap-2">
+							<Button type="button" className="flex-1" variant="secondary" disabled={!photo} onClick={enhance}>
+								<Wand2 aria-hidden="true" className="h-4 w-4" />
+								Auto fix
 							</Button>
-							<Button className="flex-1" onClick={handleDownload}>
-								<Download className="w-4 h-4 mr-2" />
-								Download
+							<Button type="button" variant="outline" disabled={!photo || isUnchanged} onClick={() => change(NEUTRAL)}>
+								<RotateCcw aria-hidden="true" className="h-4 w-4" />
+								Reset
 							</Button>
 						</div>
-					</div>
-
-					{/* Preview Area */}
-					<div className="lg:col-span-8">
-						<div className="bg-gray-100 dark:bg-gray-900 items-center justify-center relative overflow-hidden border">
-							<img
-								src={showCompare ? originalUrl : previewUrl}
-								alt="Preview"
-								className="max-w-full max-h-full object-contain shadow-lg transition-all duration-200"
-							/>
-
-							<Button
-								variant="secondary"
-								size="sm"
-								className="absolute top-4 right-4 z-10"
-								onMouseDown={() => setShowCompare(true)}
-								onMouseUp={() => setShowCompare(false)}
-								onMouseLeave={() => setShowCompare(false)}
-								onTouchStart={() => setShowCompare(true)}
-								onTouchEnd={() => setShowCompare(false)}
-							>
-								<GitCompare className="w-4 h-4 mr-2" />
-								Hold to Compare
-							</Button>
-
-							{/* Hidden Canvas for processing */}
-							<canvas ref={canvasRef} className="hidden" />
+						<AdjustControls value={adjustments} disabled={!photo} onChange={(key, value) => change({ ...adjustments, [key]: value })} />
+						<div className={cn("space-y-4", DS.panel.divider)}>
+							<SaveOptions file={photo?.file ?? null} choice={choice} quality={quality} onChoice={setChoice} onQuality={setQuality} />
 						</div>
-					</div>
-				</div>
-			)}
-		</div>
+						<Button type="button" size="lg" className="w-full" disabled={!photo || isSaving} onClick={() => void save()}>
+							<Download aria-hidden="true" className="h-4 w-4" />
+							{isSaving ? "Saving" : "Download photo"}
+						</Button>
+						<p role="status" className="break-words text-sm text-(--color-text-secondary) empty:hidden">
+							{status}
+						</p>
+					</ToolPanel>
+				</ToolGridSide>
+			</ToolGrid>
+		</ToolShell>
 	);
 }

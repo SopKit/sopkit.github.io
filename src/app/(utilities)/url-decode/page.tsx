@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "URL Decode",
-	description: "Private URL Decode: privately process web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Decode %20, %3A and other codes in a link to plain text. Broken % signs do not stop it, double encoding is pointed out and parameters are listed.",
 	route: "/url-decode",
 	category: "utilities",
 });

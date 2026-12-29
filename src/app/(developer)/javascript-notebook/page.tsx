@@ -7,7 +7,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "JavaScript Notebook",
-	description: "Private JavaScript Notebook: interactively write, run, and debug JavaScript code entirely in your browser. A Jupyter-style environment with multi-cell support, console output, async/await, and export/import. browser-based sandbox — most tools process on-device, no AI training, no data collection.",
+	description: "Run JavaScript in cells that share variables, with results, tables and await. The code runs in a closed frame; save it as .js, .json or a link.",
 	route: "/javascript-notebook",
 	category: "developer",
 });

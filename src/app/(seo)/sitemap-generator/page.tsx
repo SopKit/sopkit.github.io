@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "XML Sitemap Generator",
-	description: "Create a sitemap from page URLs and optional metadata. Free XML Sitemap Generator on SopKit. Works in your browser, with no signup and nothing to install.",
+	description: "Paste page URLs, with a date for each if you like, and get a valid sitemap.xml. Escapes &, checks dates and splits lists over 50,000 URLs with an index file.",
 	route: "/sitemap-generator",
 	category: "seo",
 });

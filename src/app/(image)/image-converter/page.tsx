@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Image Converter",
-	description: "Private Image Converter: privately convert images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert JPG, PNG, WebP, HEIC, AVIF, TIFF, SVG and more to JPG, PNG, WebP or BMP. Drop mixed files, set size and quality, and save them as a ZIP.",
 	route: "/image-converter",
 	category: "image",
 });
@@ -20,7 +20,7 @@ export default async function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<ImageConverterTool />
+			<ImageConverterTool preset="image-converter" />
 		</ToolLayout>
 	);
 }

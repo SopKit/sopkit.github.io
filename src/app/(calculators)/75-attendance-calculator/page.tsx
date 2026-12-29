@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "75% Attendance Calculator",
-	description: "Enter classes attended, total classes held and target percentage to see your current attendance, how many classes you can safely miss, and how many to attend to hit it. Free, no signup.",
+	description: "Enter classes attended and held to see your attendance, how many classes you can still miss at 75%, or how many you must attend to get back above it.",
 	route: "/75-attendance-calculator",
 	category: "calculators",
 });

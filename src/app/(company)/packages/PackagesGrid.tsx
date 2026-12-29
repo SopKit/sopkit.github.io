@@ -62,7 +62,7 @@ const ALL_PACKAGES: PackageItem[] = [
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/hash`,
 		packageBase: "@sopkit/hash",
 		badge: "Crypto & Hash",
-		toolLink: "/sha256-hash-generator",
+		toolLink: "/hash-generator",
 		version: "1.0.1",
 		bundleSize: "1.6 KB",
 	},

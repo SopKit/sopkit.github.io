@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Compress Image to 30KB",
-	description: "Private Compress Image to 30KB: privately compress images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Compress a photo to 30 KB or less as JPG. Set 213 × 213 pixels for the PAN card photo at UTIITSL, or let the page find the sharpest size that fits.",
 	route: "/compress-image-to-30kb",
 	category: "image",
 });

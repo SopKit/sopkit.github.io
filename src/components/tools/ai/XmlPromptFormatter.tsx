@@ -1,211 +1,125 @@
 "use client";
 
-import { useState, useMemo, type ReactNode } from "react";
-import { Copy, Check, CodeXml, Lightbulb, FolderTree } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { CopyButton, ErrorNote, NoteList, PRE_CLASS, ResultHeader, SaveButton } from "@/components/tools/developer/dev-ui";
+import { ToolField, ToolModeTabs, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { toast } from "sonner";
+import { buildXmlPrompt, closesEarly, type PromptPart, readXmlPrompt, TAG_NAME, type TagNode } from "@/lib/ai/xml-prompt";
 
-interface Section {
-	key: string;
-	tag: string;
-	label: string;
-	placeholder: string;
-}
-
-const SECTIONS: Section[] = [
-	{ key: "context", tag: "context", label: "Context / Background", placeholder: "Background documents, data, or reference material…" },
-	{ key: "instructions", tag: "instructions", label: "Instructions / Task", placeholder: "What should Claude do with the context above?" },
-	{ key: "examples", tag: "examples", label: "Examples", placeholder: "One or more input/output examples demonstrating the task…" },
-	{ key: "thinking_instructions", tag: "thinking_instructions", label: "Thinking Instructions", placeholder: "Think step by step inside <thinking> tags before answering." },
-	{ key: "output_format", tag: "output_format", label: "Output Format", placeholder: "Respond with a JSON object containing keys …" },
+const START: (PromptPart & { id: number })[] = [
+	{ id: 1, tag: "document", text: "Returns are open for 14 days after delivery. Sale items can be exchanged but not refunded." },
+	{ id: 2, tag: "examples", text: "<example>\nQuestion: Can I return a full-price mug after ten days?\nAnswer: Yes. Returns are open for 14 days.\n</example>" },
+	{ id: 3, tag: "instructions", text: "Answer the customer's question from the document. If the document does not say, reply that you will ask a colleague." },
+	{ id: 4, tag: "output_format", text: "One or two sentences, no greeting." },
 ];
+const SAMPLE = "<instructions>\nCompare the two reports and list the figures that differ.\n</instructions>\n\n<documents>\n<document index=\"1\">\nSales in March: 412\n</document>\n<document index=\"2\">\nSales in March: 421\n</documents>";
 
-const DEFAULT_THINKING = "Think step by step inside <thinking> tags before answering. Evaluate multiple approaches, then commit to the strongest one.";
-
-function Highlighted({ code }: { code: string }): ReactNode[] {
-	return code.split("\n").map((line, li) => (
-		<span key={li}>
-			{line.split(/(<\/?[a-zA-Z][\w-]*>)/g).map((token, ti) =>
-				/^<\/?[a-zA-Z][\w-]*>$/.test(token) ? (
-					<span key={ti} className={token.startsWith("</") ? "text-violet-600 dark:text-violet-400 font-semibold" : "text-sky-600 dark:text-sky-400 font-semibold"}>
-						{token}
-					</span>
-				) : token.includes("<") || token.includes(">") ? (
-					<FragmentInline key={ti} text={token} />
-				) : (
-					<span key={ti}>{token}</span>
-				),
-			)}
-			{"\n"}
-		</span>
-	));
-}
-
-function FragmentInline({ text }: { text: string }): ReactNode[] {
-	const parts = text.split(/(<\/?[a-zA-Z][\w-]*(?:\s*\/)?>)/g);
-	return parts.map((p, i) =>
-		/^<\/?[a-zA-Z][\w-]*(?:\s\/)?>$/.test(p) ? (
-			<span key={i} className={p.startsWith("</") ? "text-violet-600 dark:text-violet-400 font-semibold" : "text-sky-600 dark:text-sky-400 font-semibold"}>{p}</span>
-		) : (
-			<span key={i}>{p}</span>
-		),
+function Tree({ nodes }: { nodes: TagNode[] }) {
+	return (
+		<ul className="space-y-1 border-l border-(--color-border) pl-3">
+			{nodes.map((node) => (
+				<li key={`${node.line}-${node.name}`}>
+					<p className="break-words text-sm text-(--color-text-primary)">
+						<code className="font-mono">&lt;{node.name}&gt;</code>
+						<span className="text-(--color-text-secondary)">
+							{" "}
+							line {node.line}
+							{node.snippet && `: ${node.snippet}`}
+						</span>
+					</p>
+					{node.children.length > 0 && <Tree nodes={node.children} />}
+				</li>
+			))}
+		</ul>
 	);
-}
-
-interface TreeNode {
-	name: string;
-	children: TreeNode[];
-	snippet?: string;
-}
-
-function parseTopLevel(text: string, depth = 0): TreeNode[] {
-	if (depth > 4 || !text) return [];
-	const nodes: TreeNode[] = [];
-	const regex = /<([a-zA-Z][\w-]*)>([\s\S]*?)<\/\1>/g;
-	let match: RegExpExecArray | null;
-	while ((match = regex.exec(text)) !== null) {
-		const inner = match[2].trim();
-		const children = parseTopLevel(inner, depth + 1);
-		nodes.push({
-			name: match[1],
-			children,
-			snippet: children.length === 0 && inner ? inner.slice(0, 80) + (inner.length > 80 ? "…" : "") : undefined,
-		});
-	}
-	return nodes;
 }
 
 export default function XmlPromptFormatter() {
-	const [texts, setTexts] = useState<Record<string, string>>({
-		context: "",
-		instructions: "",
-		examples: "",
-		thinking_instructions: DEFAULT_THINKING,
-		output_format: "",
-	});
-	const [enabled, setEnabled] = useState<Record<string, boolean>>({
-		context: true,
-		instructions: true,
-		examples: false,
-		thinking_instructions: false,
-		output_format: true,
-	});
-	const [parsedInput, setParsedInput] = useState("");
-	const [copied, setCopied] = useState(false);
+	const [mode, setMode] = useState("build");
+	const [parts, setParts] = useState(START);
+	const [source, setSource] = useState(SAMPLE);
+	const nextId = useRef(START.length + 1);
 
-	const composed = useMemo(() => {
-		const blocks: string[] = [];
-		for (const section of SECTIONS) {
-			if (enabled[section.key]) {
-				blocks.push(`<${section.tag}>\n${(texts[section.key] || "").trim()}\n</${section.tag}>`);
-			}
+	const change = (id: number, next: Partial<PromptPart>) => setParts((current) => current.map((part) => (part.id === id ? { ...part, ...next } : part)));
+	const built = useMemo(() => {
+		try {
+			return { text: buildXmlPrompt(parts), error: "" };
+		} catch (error) {
+			return { text: "", error: (error as Error).message };
 		}
-		return blocks.join("\n\n");
-	}, [texts, enabled]);
-
-	const tree = useMemo(() => parseTopLevel(parsedInput), [parsedInput]);
-
-	const handleCopy = () => {
-		navigator.clipboard.writeText(composed);
-		setCopied(true);
-		toast.success("Structured prompt copied to clipboard!");
-		setTimeout(() => setCopied(false), 2000);
-	};
+	}, [parts]);
+	const warnings = parts.filter(closesEarly).map(({ tag }) => `The text of <${tag}> holds </${tag}>, which ends the section too early. Rename the tag.`);
+	const check = useMemo(() => readXmlPrompt(source), [source]);
 
 	return (
-		<div className="space-y-8 max-w-5xl mx-auto">
-			<Tabs defaultValue="build">
-				<TabsList className="flex-wrap h-auto">
-					<TabsTrigger value="build" className="gap-1.5"><CodeXml className="h-3.5 w-3.5" />Build</TabsTrigger>
-					<TabsTrigger value="parse" className="gap-1.5"><FolderTree className="h-3.5 w-3.5" />Parse Existing</TabsTrigger>
-				</TabsList>
-
-				<TabsContent value="build" className="space-y-6 pt-6">
-					<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-						<div className="space-y-4">
-							{SECTIONS.map((section) => (
-								<div key={section.key} className={`p-4 rounded-xl border transition-colors ${enabled[section.key] ? "border-border bg-card shadow-sm" : "border-dashed border-border/60 opacity-60"}`}>
-									<div className="flex items-center gap-3 mb-2">
-										<Checkbox
-											id={`enable-${section.key}`}
-											checked={enabled[section.key]}
-											onCheckedChange={(v) => setEnabled((prev) => ({ ...prev, [section.key]: v === true }))}
-										/>
-										<Label htmlFor={`enable-${section.key}`} className="text-sm font-semibold cursor-pointer flex-1">{section.label}</Label>
-										<code className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-muted text-muted-foreground">&lt;{section.tag}&gt;</code>
+		<ToolShell>
+			<ToolModeTabs
+				tabs={[
+					{ value: "build", label: "Write a prompt" },
+					{ value: "check", label: "Check a prompt" },
+				]}
+				value={mode}
+				onChange={setMode}
+				ariaLabel="Write or check"
+			/>
+			{mode === "build" ? (
+				<>
+					<ToolPanel>
+						<ToolSectionTitle>Sections</ToolSectionTitle>
+						<div className="space-y-5">
+							{parts.map((part) => (
+								<div key={part.id} className="space-y-2">
+									<div className="flex items-end gap-2">
+										<ToolField label="Tag name" className="min-w-0 flex-1" value={part.tag} error={part.text.trim() && !TAG_NAME.test(part.tag) ? "Use letters, digits, - and _. Start with a letter." : undefined} onChange={(event) => change(part.id, { tag: event.target.value.trim() })} />
+										<Button variant="ghost" aria-label={`Remove section ${part.tag}`} onClick={() => setParts((current) => current.filter((other) => other.id !== part.id))}>
+											<Trash2 className="h-4 w-4" aria-hidden="true" />
+										</Button>
 									</div>
-									<Textarea
-										value={texts[section.key]}
-										onChange={(e) => setTexts((prev) => ({ ...prev, [section.key]: e.target.value }))}
-										placeholder={section.placeholder}
-										disabled={!enabled[section.key]}
-										className="min-h-[64px] text-sm resize-y"
-									/>
+									<Textarea rows={4} aria-label={`Text of ${part.tag || "this section"}`} value={part.text} onChange={(event) => change(part.id, { text: event.target.value })} />
 								</div>
 							))}
 						</div>
-
-						<div className="space-y-4 lg:sticky lg:top-6">
-							<div className="p-5 rounded-2xl bg-card border border-border/60 shadow-sm space-y-3">
-								<div className="flex items-center justify-between">
-									<h4 className="text-xs font-bold uppercase tracking-wider text-foreground">Composed Prompt</h4>
-									<Button size="sm" variant="outline" disabled={!composed} onClick={handleCopy} className="h-7 text-xs gap-1.5">
-										{copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
-										Copy
-									</Button>
-								</div>
-								<pre className="p-3.5 rounded-xl bg-muted/50 border border-border/40 font-mono text-[12px] leading-relaxed whitespace-pre-wrap max-h-[480px] overflow-y-auto text-foreground">
-									{composed ? <Highlighted code={composed} /> : "Enable sections on the left to compose your structured prompt."}
-								</pre>
+						<Button variant="outline" size="sm" className="mt-4" onClick={() => setParts((current) => [...current, { id: nextId.current++, tag: "context", text: "" }])}>
+							<Plus className="h-4 w-4" aria-hidden="true" /> Add a section
+						</Button>
+					</ToolPanel>
+					{built.error ? (
+						<ErrorNote>{built.error}</ErrorNote>
+					) : (
+						<ToolPanel>
+							<ResultHeader title="Prompt">
+								<CopyButton text={built.text} label="Copy prompt" />
+								<SaveButton content={built.text} name="prompt.txt" disabled={!built.text} />
+							</ResultHeader>
+							<pre className={`mt-3 ${PRE_CLASS}`}>{built.text || "Fill in at least one section."}</pre>
+							<NoteList notes={warnings} className="mt-3 text-(--color-text-error)" />
+						</ToolPanel>
+					)}
+				</>
+			) : (
+				<>
+					<ToolPanel>
+						<ToolField label="Prompt with tags">
+							<Textarea rows={12} className="font-mono text-sm" value={source} onChange={(event) => setSource(event.target.value)} />
+						</ToolField>
+					</ToolPanel>
+					<ToolPanel>
+						<ToolSectionTitle>Result</ToolSectionTitle>
+						<p className="text-sm text-(--color-text-primary)" role="status">
+							{check.problems.length ? `${check.problems.length} ${check.problems.length === 1 ? "tag needs" : "tags need"} attention.` : check.tree.length ? "Every tag is closed." : "No tags found."}
+						</p>
+						<NoteList notes={check.problems} className="mt-2 text-(--color-text-error)" />
+						{check.tree.length > 0 && (
+							<div className="mt-4">
+								<Tree nodes={check.tree} />
 							</div>
-							<div className="flex gap-2.5 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-300">
-								<Lightbulb className="h-4 w-4 shrink-0 mt-0.5" />
-								<p className="text-xs leading-relaxed">Anthropic&apos;s documented guidance recommends wrapping distinct prompt parts in XML tags so Claude can clearly separate instructions from data — tagged structure measurably reduces instruction confusion and improves output consistency on complex prompts.</p>
-							</div>
-						</div>
-					</div>
-				</TabsContent>
-
-				<TabsContent value="parse" className="space-y-6 pt-6">
-					<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-						<div className="space-y-2 p-5 rounded-2xl bg-card border border-border/60 shadow-sm">
-							<Label htmlFor="parse-input" className="text-xs font-semibold">Paste an existing XML-tagged prompt</Label>
-							<Textarea id="parse-input" value={parsedInput} onChange={(e) => setParsedInput(e.target.value)} placeholder={"<context>\n…\n</context>\n\n<instructions>\n…\n</instructions>"} className="min-h-[280px] text-sm resize-y font-mono" />
-						</div>
-						<div className="p-5 rounded-2xl bg-card border border-border/60 shadow-sm">
-							<h4 className="text-xs font-bold uppercase tracking-wider text-foreground mb-3">Detected Structure</h4>
-							{tree.length === 0 ? (
-								<p className="text-sm text-muted-foreground py-8 text-center">No top-level XML tags detected yet.</p>
-							) : (
-								<ul className="space-y-2">
-									<TreeView nodes={tree} depth={0} />
-								</ul>
-							)}
-						</div>
-					</div>
-				</TabsContent>
-			</Tabs>
-		</div>
-	);
-}
-
-function TreeView({ nodes, depth }: { nodes: TreeNode[]; depth: number }) {
-	return (
-		<>
-			{nodes.map((node, i) => (
-				<li key={`${node.name}-${i}`} style={{ paddingLeft: `${depth * 16}px` }}>
-					<div className="flex items-baseline gap-2 flex-wrap">
-						<code className="text-xs font-mono font-bold text-sky-600 dark:text-sky-400">&lt;{node.name}&gt;</code>
-						{node.snippet && <span className="text-[11px] text-muted-foreground truncate max-w-[240px]">{node.snippet}</span>}
-						{node.children.length > 0 && <span className="text-[10px] px-1.5 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 font-semibold">{node.children.length} nested</span>}
-					</div>
-					{node.children.length > 0 && <ul className="mt-1 space-y-1 border-l border-border/50 ml-1.5"><TreeView nodes={node.children} depth={depth + 1} /></ul>}
-				</li>
-			))}
-		</>
+						)}
+						{check.outside > 0 && check.tree.length > 0 && <p className="mt-3 text-sm text-(--color-text-secondary)">{check.outside.toLocaleString("en-US")} characters stand outside any tag.</p>}
+					</ToolPanel>
+				</>
+			)}
+		</ToolShell>
 	);
 }

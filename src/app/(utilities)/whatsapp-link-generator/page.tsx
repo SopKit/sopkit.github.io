@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "WhatsApp Link Generator",
-	description: "Private WhatsApp Link: privately generate web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Make a wa.me link and QR code that open a WhatsApp chat with your number and a ready message. Removes the +, spaces and leading 0 that break such links.",
 	route: "/whatsapp-link-generator",
 	category: "utilities",
 });

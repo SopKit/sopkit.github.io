@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "YAML to JSON Converter",
-	description: "Private YAML to JSON Converter: privately convert code and data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert YAML to JSON with anchors, block text and several documents. Lists values such as no and 0644 that YAML 1.1 and 1.2 read differently.",
 	route: "/yaml-to-json-converter",
 	category: "developer",
 });

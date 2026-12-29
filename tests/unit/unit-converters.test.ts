@@ -34,6 +34,11 @@ const NIST: Partial<Record<UnitPreset, Record<string, [factor: string, exact?: "
 		// Not in SP 811. UK Weights and Measures Act: 1 stone = 14 pounds.
 		st: ["6.35029318", "exact"],
 		ton_us: ["9.071847e2"],
+		ug: ["1e-9", "exact"],
+		q: ["100", "exact"],
+		ton_uk: ["1.016047e3"],
+		ozt: ["3.110348e-2"],
+		ct: ["2.0e-4", "exact"],
 	},
 	area: {
 		mm2: ["1e-6", "exact"],
@@ -48,6 +53,16 @@ const NIST: Partial<Record<UnitPreset, Record<string, [factor: string, exact?: "
 		// retired at the end of 2022. 43,560 international square feet:
 		ac: ["4046.8564224", "exact"],
 		mi2: ["2.589988e6"],
+		// Indian units are fractions of the acre above, or square feet x 0.09290304.
+		// Department of Land Resources, Glossary of revenue terms: cent (Kerala) and
+		// decimal 1/100 acre, guntha (Gujarat) 1/40 acre, 8 kanals to the acre
+		// (Haryana), 14,400 sq ft to the bigha (Assam). CAG Revenue Audit Manual,
+		// Rajasthan allotment rules: 1 bigha is 5/8 of an acre.
+		cent: ["40.468564224", "exact"],
+		guntha: ["101.17141056", "exact"],
+		kanal: ["505.8570528", "exact"],
+		bigha_as: ["1337.803776", "exact"],
+		bigha_rj: ["2529.285264", "exact"],
 	},
 	volume: {
 		ml: ["1e-6", "exact"],
@@ -64,6 +79,11 @@ const NIST: Partial<Record<UnitPreset, Record<string, [factor: string, exact?: "
 		gal_uk: ["4.54609e-3", "exact"],
 		in3: ["1.638706e-5"],
 		ft3: ["2.831685e-2"],
+		cm3: ["1e-6", "exact"],
+		cup_m: ["2.5e-4", "exact"],
+		floz_uk: ["2.841306e-5"],
+		yd3: ["7.645549e-1"],
+		bbl: ["1.589873e-1"],
 	},
 	speed: {
 		mps: ["1", "exact"],
@@ -71,6 +91,7 @@ const NIST: Partial<Record<UnitPreset, Record<string, [factor: string, exact?: "
 		mph: ["4.4704e-1", "exact"],
 		kn: ["5.144444e-1"],
 		fts: ["3.048e-1", "exact"],
+		fpm: ["5.08e-3", "exact"],
 	},
 	time: {
 		ns: ["1e-9", "exact"],
@@ -82,6 +103,12 @@ const NIST: Partial<Record<UnitPreset, Record<string, [factor: string, exact?: "
 		d: ["8.64e4", "exact"],
 		wk: ["604800", "exact"],
 		yr: ["3.1536e7", "exact"],
+		fn: ["1209600", "exact"],
+		// 146,097 days in 400 Gregorian years.
+		mo: ["2629746", "exact"],
+		yr_avg: ["31556952", "exact"],
+		dec: ["315569520", "exact"],
+		cen: ["3155695200", "exact"],
 	},
 	pressure: {
 		Pa: ["1", "exact"],
@@ -117,6 +144,13 @@ const NIST: Partial<Record<UnitPreset, Record<string, [factor: string, exact?: "
 		hp: ["7.456999e2"],
 		PS: ["7.354988e2"],
 		BTUh: ["2.930711e-1"],
+		GW: ["1e9", "exact"],
+		hpe: ["7.46e2", "exact"],
+		hpb: ["9.80950e3", "exact"],
+		TR: ["3.516853e3"],
+		// NIST prints 69.73333 W for 1 kcal per minute; an hour is 60 of those.
+		kcalh: ["1.162222"],
+		ftlbs: ["1.355818"],
 	},
 	torque: {
 		Nm: ["1", "exact"],
@@ -124,6 +158,9 @@ const NIST: Partial<Record<UnitPreset, Record<string, [factor: string, exact?: "
 		lbfin: ["1.129848e-1"],
 		kgfm: ["9.80665", "exact"],
 		kgfcm: ["9.80665e-2", "exact"],
+		Ncm: ["1e-2", "exact"],
+		kNm: ["1e3", "exact"],
+		ozfin: ["7.061552e-3"],
 	},
 	flowVolume: {
 		Ls: ["1e-3", "exact"],
@@ -132,6 +169,14 @@ const NIST: Partial<Record<UnitPreset, Record<string, [factor: string, exact?: "
 		m3h: ["2.777778e-4"],
 		gpm: ["6.309020e-5"],
 		cfm: ["4.719474e-4"],
+		mLmin: ["1.666667e-8"],
+		Lh: ["2.777778e-7"],
+		MLD: ["1.157407e-2"],
+		gph: ["1.051503e-6"],
+		// NIST: 1 gal/d is 4.381264e-8 m3/s.
+		MGD: ["4.381264e-2"],
+		gpm_uk: ["7.576817e-5"],
+		cfs: ["2.831685e-2"],
 	},
 	current: { nA: ["1e-9", "exact"], uA: ["1e-6", "exact"], mA: ["1e-3", "exact"], A: ["1", "exact"], kA: ["1e3", "exact"] },
 	voltage: { uV: ["1e-6", "exact"], mV: ["1e-3", "exact"], V: ["1", "exact"], kV: ["1e3", "exact"], MV: ["1e6", "exact"] },
@@ -159,6 +204,9 @@ const NIST: Partial<Record<UnitPreset, Record<string, [factor: string, exact?: "
 	// Bytes; IEC 80000-13 prefixes.
 	digital: {
 		b: ["0.125", "exact"],
+		kbit: ["125", "exact"],
+		Mbit: ["125000", "exact"],
+		Gbit: ["125000000", "exact"],
 		B: ["1", "exact"],
 		kB: ["1e3", "exact"],
 		MB: ["1e6", "exact"],
@@ -184,7 +232,7 @@ const NIST: Partial<Record<UnitPreset, Record<string, [factor: string, exact?: "
 };
 
 /** Presets whose units are not simple multiples of each other are tested case by case. */
-const NOT_LINEAR: UnitPreset[] = ["temperature", "pace", "frequency"];
+const NOT_LINEAR: UnitPreset[] = ["temperature", "pace", "frequency", "fuelEconomy"];
 
 const unit = (preset: UnitPreset, id: string) => {
 	const found = UNIT_PRESETS[preset].units.find((u) => u.id === id);

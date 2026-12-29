@@ -1,571 +1,476 @@
 "use client";
 
-import {
-  Play, Trash2, Plus, ChevronUp, ChevronDown, Download, Upload,
-  RotateCcw, ChevronRight, Copy, Check, Terminal, AlertCircle,
-  ShieldCheck, Clock, FileCode, SplitSquareHorizontal, Eye, EyeOff, Share2, Bookmark, Eraser,
-} from "lucide-react";
+import { ChevronDown, ChevronUp, Play, Plus, Square, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
+import { CopyButton, ErrorNote, SaveButton, SELECT_CLASS, SwitchRow } from "@/components/tools/developer/dev-ui";
+import { ToolDropzone, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
+import { fromHash, prepareCell, readNotebook, sessionPage, toHash, writeNotebook } from "@/lib/dev/notebook";
+import { cn } from "@/lib/utils";
 
-// ─── Types ───────────────────────────────────────────────────────────
+const STORE = "sopkit-notebook";
 
-interface CellOutput {
-  type: "log" | "error" | "warn" | "info" | "result" | "clear";
-  text: string;
-  timestamp: number;
+const SAMPLE = [
+	`// Names declared in one cell can be used in the next ones.
+const orders = [
+  { city: "Pune", total: 420 },
+  { city: "Delhi", total: 1250 },
+  { city: "Pune", total: 980 },
+];
+console.table(orders);`,
+	`const byCity = Object.groupBy(orders, (order) => order.city);
+const sums = {};
+for (const city in byCity) {
+  sums[city] = byCity[city].reduce((sum, order) => sum + order.total, 0);
 }
-
-interface Cell {
-  id: string;
-  code: string;
-  outputs: CellOutput[];
-  executionCount: number | null;
-  isRunning: boolean;
-  executionTime: number | null;
-  isCodeCollapsed: boolean;
-}
-
-type NotebookData = { cells: { code: string }[] };
-
-// ─── Snippets ────────────────────────────────────────────────────────
-
-const SNIPPETS: { name: string; code: string }[] = [
-  { name: "Fetch JSON API", code: "async function fetchData() {\n  const res = await fetch('https://jsonplaceholder.typicode.com/todos/1');\n  const data = await res.json();\n  console.log('Fetched:', data);\n  return data;\n}\nconst result = await fetchData();" },
-  { name: "Array Operations", code: "const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\nconst evens = nums.filter(n => n % 2 === 0);\nconst doubled = nums.map(n => n * 2);\nconst sum = nums.reduce((a, b) => a + b, 0);\nconsole.log('Evens:', evens);\nconsole.log('Doubled:', doubled);\nconsole.log('Sum:', sum);" },
-  { name: "Date Formatting", code: "const now = new Date();\nconsole.log('ISO:', now.toISOString());\nconsole.log('Locale:', now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }));\nconsole.log('Time:', now.toLocaleTimeString('en-US'));\n\nconst y = now.getFullYear();\nconst m = String(now.getMonth()+1).padStart(2,'0');\nconst d = String(now.getDate()).padStart(2,'0');\nconsole.log('Custom:', y + '-' + m + '-' + d);" },
-  { name: "String Manipulation", code: "const str = '  Hello, JavaScript Notebook!  ';\nconsole.log('Original:', str);\nconsole.log('Trimmed:', str.trim());\nconsole.log('Uppercase:', str.toUpperCase().trim());\nconsole.log('Reversed:', str.trim().split('').reverse().join(''));\nconsole.log('Word count:', str.trim().split(/\\s+/).length);\nconsole.log(\"Contains 'JS':\", str.includes('JS'));" },
-  { name: "Async / Promises", code: "function delay(ms) {\n  return new Promise(resolve => setTimeout(resolve, ms));\n}\n\nconsole.log('Start');\nawait delay(300);\nconsole.log('After 300ms');\nawait delay(500);\nconsole.log('After 800ms total');\n\n'All timers completed!'" },
-  { name: "Object / Class", code: "class Animal {\n  constructor(name, sound) {\n    this.name = name;\n    this.sound = sound;\n  }\n  speak() {\n    return this.name + ' says ' + this.sound + '!';\n  }\n}\n\nclass Dog extends Animal {\n  constructor(name) {\n    super(name, 'woof');\n  }\n  fetch() {\n    return this.name + ' fetches the ball.';\n  }\n}\n\nconst rex = new Dog('Rex');\nconsole.log(rex.speak());\nconsole.log(rex.fetch());" },
-  { name: "Set / Map", code: "const set = new Set([1, 2, 3, 3, 4, 4, 5]);\nconsole.log('Set:', [...set]);\n\nconst map = new Map([\n  ['name', 'Alice'],\n  ['age', 30],\n  ['city', 'NYC']\n]);\nconsole.log('Map keys:', [...map.keys()]);\nconsole.log('Map values:', [...map.values()]);\n\nconsole.log('Object:', Object.fromEntries(map));" },
-  { name: "Error Handling", code: "function riskyOperation(shouldFail) {\n  if (shouldFail) throw new Error('Something went wrong!');\n  return 'Success!';\n}\n\nconsole.log('Attempt 1:');\ntry {\n  const r = riskyOperation(false);\n  console.log(r);\n} catch (e) {\n  console.error(e.message);\n}\n\nconsole.log('Attempt 2:');\ntry {\n  const r = riskyOperation(true);\n  console.log(r);\n} catch (e) {\n  console.error('Caught:', e.message);\n}\n\n'Done with error handling'" },
+sums // the value of the last line is shown`,
+	`const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+console.log("Waiting half a second");
+await wait(500);
+new Date().toISOString()`,
 ];
 
-// ─── Helpers ──────────────────────────────────────────────────────────
+const EXAMPLES: { name: string; code: string }[] = [
+	{ name: "Count words in a text", code: 'const text = "the cat and the dog and the bird";\nconst counts = {};\nfor (const word of text.match(/\\p{L}+/gu)) counts[word] = (counts[word] ?? 0) + 1;\nObject.entries(counts).sort((a, b) => b[1] - a[1])' },
+	{ name: "Days between two dates", code: 'const from = Date.UTC(2026, 0, 1);\nconst to = Date.UTC(2026, 11, 25);\n(to - from) / 86_400_000' },
+	{ name: "Measure how long code takes", code: 'console.time("sort");\nconst numbers = Array.from({ length: 200_000 }, () => Math.random());\nnumbers.sort((a, b) => a - b);\nconsole.timeEnd("sort");' },
+	{ name: "Read an ISO date with a pattern", code: 'const pattern = /^(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})$/;\n({ ...pattern.exec("2026-08-15").groups })' },
+	{ name: "Hash a text with SHA-256", code: 'const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("hello"));\n[...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, "0")).join("")' },
+];
 
-let cellCounter = 0;
+type Line = { kind: "log" | "info" | "warn" | "error" | "result" | "table"; text: string; columns?: string[]; rows?: string[][] };
+type State = "idle" | "waiting" | "running";
 
-function createCell(code = ""): Cell {
-  cellCounter++;
-  return {
-    id: `cell-${cellCounter}-${Date.now()}`,
-    code,
-    outputs: [],
-    executionCount: null,
-    isRunning: false,
-    executionTime: null,
-    isCodeCollapsed: false,
-  };
+interface Cell {
+	id: string;
+	code: string;
+	lines: Line[];
+	state: State;
+	/** Number of the run, as in Jupyter. */
+	run: number | null;
+	time: number | null;
 }
 
-// ─── Sandbox Execution ────────────────────────────────────────────────
+type Message = Omit<Line, "kind"> & { cell: string; ok?: boolean; time?: number; kind: Line["kind"] | "ready" | "done" | "clear" | "late" };
 
-async function executeJavaScript(code: string): Promise<{ outputs: CellOutput[]; time: number }> {
-  const outputs: CellOutput[] = [];
-  const startTime = performance.now();
-  const perfTimers: Record<string, number> = {};
+const blank = (id: string, code: string): Cell => ({ id, code, lines: [], state: "idle", run: null, time: null });
 
-  const mockConsole = {
-    log: (...args: unknown[]) => { outputs.push({ type: "log", text: args.map(a => formatValue(a)).join(" "), timestamp: Date.now() }); },
-    error: (...args: unknown[]) => { outputs.push({ type: "error", text: args.map(a => formatValue(a)).join(" "), timestamp: Date.now() }); },
-    warn: (...args: unknown[]) => { outputs.push({ type: "warn", text: args.map(a => formatValue(a)).join(" "), timestamp: Date.now() }); },
-    info: (...args: unknown[]) => { outputs.push({ type: "info", text: args.map(a => formatValue(a)).join(" "), timestamp: Date.now() }); },
-    clear: () => { outputs.push({ type: "clear", text: "", timestamp: Date.now() }); },
-    table: (data: unknown) => { outputs.push({ type: "log", text: formatTable(data), timestamp: Date.now() }); },
-    dir: (obj: unknown) => { outputs.push({ type: "log", text: formatValue(obj), timestamp: Date.now() }); },
-    time: (label: string) => { perfTimers[label] = performance.now(); },
-    timeEnd: (label: string) => {
-      const start = perfTimers[label];
-      if (start !== undefined) {
-        outputs.push({ type: "log", text: `${label}: ${(performance.now() - start).toFixed(2)} ms`, timestamp: Date.now() });
-        delete perfTimers[label];
-      }
-    },
-  };
+const LINE_STYLE: Record<Line["kind"], string> = {
+	log: "",
+	info: "",
+	table: "",
+	warn: "text-amber-700 dark:text-amber-400",
+	error: "text-(--color-text-error)",
+	result: "font-semibold",
+};
 
-  function formatValue(val: unknown): string {
-    if (val === null) return "null";
-    if (val === undefined) return "undefined";
-    if (typeof val === "string") return val;
-    if (typeof val === "number" || typeof val === "boolean") return String(val);
-    if (Array.isArray(val)) return `[${val.map(formatValue).join(", ")}]`;
-    if (val instanceof Error) return `${val.name}: ${val.message}\n${val.stack || ""}`;
-    if (val instanceof Promise) return "Promise { <pending> }";
-    if (typeof val === "object") {
-      try { return JSON.stringify(val, null, 2); }
-      catch { return String(val); }
-    }
-    return String(val);
-  }
-
-  function formatTable(data: unknown): string {
-    if (!data || typeof data !== "object") return String(data);
-    const arr = Array.isArray(data) ? data : Object.entries(data);
-    if (arr.length === 0) return "(empty)";
-    const first = arr[0];
-    const keys = typeof first === "object" && first !== null ? Object.keys(first) : ["Value"];
-    const rows = arr.map(item => {
-      if (typeof item === "object" && item !== null) return keys.map(k => String((item as Record<string, unknown>)[k] ?? "")).join("\t");
-      return String(item);
-    });
-    return `| ${keys.join("\t")} |\n| ${keys.map(() => "---").join("\t")} |\n${rows.map(r => `| ${r} |`).join("\n")}`;
-  }
-
-  try {
-    const asyncFn = new Function("console", `return (async () => { ${code} })();`);
-    const result = await asyncFn(mockConsole);
-    if (result !== undefined) outputs.push({ type: "result", text: formatValue(result), timestamp: Date.now() });
-  } catch (error) {
-    outputs.push({ type: "error", text: error instanceof Error ? `${error.name}: ${error.message}` : String(error), timestamp: Date.now() });
-  }
-
-  return { outputs, time: performance.now() - startTime };
+function OutputLine({ line }: { line: Line }) {
+	if (line.kind === "table" && line.columns && line.rows)
+		return (
+			<div className="overflow-x-auto">
+				<table className="min-w-48 border-collapse text-left">
+					<thead>
+						<tr>
+							{line.columns.map((column, index) => (
+								<th key={index} scope="col" className="border-b border-(--color-border-emphasized) px-3 py-1 font-semibold">
+									{column || <span className="sr-only">Row</span>}
+								</th>
+							))}
+						</tr>
+					</thead>
+					<tbody>
+						{line.rows.map((row, index) => (
+							<tr key={index}>
+								{row.map((value, column) => (
+									<td key={column} className="border-b border-(--color-border) px-3 py-1">
+										{value}
+									</td>
+								))}
+							</tr>
+						))}
+					</tbody>
+				</table>
+				{line.text}
+			</div>
+		);
+	const mark = line.kind === "result" ? "Result: " : line.kind === "error" ? "Error: " : line.kind === "warn" ? "Warning: " : "";
+	return (
+		<pre className={cn("whitespace-pre-wrap break-words font-mono", LINE_STYLE[line.kind])}>
+			{mark && <span className="sr-only">{mark}</span>}
+			{line.kind === "result" && <span aria-hidden="true">= </span>}
+			{line.text}
+		</pre>
+	);
 }
-
-// ─── Sample Notebook ──────────────────────────────────────────────────
-
-const SAMPLE_NOTEBOOK = `// ─── JavaScript Notebook ───
-// Jupyter-like interactive env for JavaScript
-
-const greeting = "Hello, Notebook!";
-console.log(greeting);
-console.log("Math:", 42 * 2, "is the answer");
-console.table([{ name: "Alice", age: 30 }, { name: "Bob", age: 25 }]);
-
-42 * 2 + 100`;
-
-// ─── Component ────────────────────────────────────────────────────────
 
 export default function JavaScriptNotebookTool() {
-  const [cells, setCells] = useState<Cell[]>([
-    createCell(SAMPLE_NOTEBOOK),
-    createCell(`const fruits = ["apple", "banana", "cherry"];
-fruits.push("date");
-console.log("Fruits:", fruits);
-fruits.toReversed();`),
-    createCell(`async function fetchGreeting() {
-  await new Promise(r => setTimeout(r, 500));
-  return "Async data loaded!";
-}
-console.log("Fetching...");
-const data = await fetchGreeting();
-console.log("Result:", data);
-"Done ✨"`),
-  ]);
-  const [collapseOutputs, setCollapseOutputs] = useState<Set<string>>(new Set());
-  const [copiedId, setCopiedId] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [showSnippets, setShowSnippets] = useState(false);
-  const [savedStatus, setSavedStatus] = useState<"saved" | "unsaved" | "saving">("saved");
-  const saveTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
+	const [cells, setCells] = useState<Cell[]>(() => SAMPLE.map((code, index) => blank(`s${index}`, code)));
+	const [session, setSession] = useState(0);
+	const [allowWeb, setAllowWeb] = useState(false);
+	const [notice, setNotice] = useState("");
+	const [problem, setProblem] = useState("");
+	const [link, setLink] = useState("");
+	const [fromLink, setFromLink] = useState(false);
+	const [removed, setRemoved] = useState<{ cell: Cell; at: number } | null>(null);
+	const [loaded, setLoaded] = useState(false);
 
-  // Load from localStorage
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("sopkit-notebook");
-      if (saved) {
-        const data: NotebookData = JSON.parse(saved);
-        if (data.cells?.length) setCells(data.cells.map(c => createCell(c.code)));
-      }
-      // Check URL hash for shared notebook
-      const hash = window.location.hash.slice(1);
-      if (hash) {
-        try {
-          const decoded = atob(hash);
-          const data: NotebookData = JSON.parse(decoded);
-          if (data.cells?.length) {
-            setCells(data.cells.map(c => createCell(c.code)));
-            toast.success("Loaded shared notebook from URL");
-          }
-        } catch { /* ignore invalid hash */ }
-      }
-    } catch { /* ignore */ }
-  }, []);
+	const frame = useRef<HTMLIFrameElement>(null);
+	const latest = useRef(cells);
+	latest.current = cells;
+	const queue = useRef<string[]>([]);
+	const busy = useRef<string | null>(null);
+	const ready = useRef(false);
+	const runs = useRef(0);
+	const made = useRef(0);
+	const buffer = useRef(new Map<string, Line[]>());
+	const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-  // Debounced save to localStorage
-  useEffect(() => {
-    setSavedStatus("unsaved");
-    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
-    saveTimerRef.current = setTimeout(() => {
-      setSavedStatus("saving");
-      try {
-        localStorage.setItem("sopkit-notebook", JSON.stringify({ cells: cells.map(c => ({ code: c.code })) }));
-        setSavedStatus("saved");
-      } catch { setSavedStatus("saved"); }
-    }, 500);
-    return () => { if (saveTimerRef.current) clearTimeout(saveTimerRef.current); };
-  }, [cells]);
+	const change = useCallback((id: string, part: Partial<Cell>) => setCells((current) => current.map((cell) => (cell.id === id ? { ...cell, ...part } : cell))), []);
 
-  const updateCellCode = useCallback((id: string, code: string) => {
-    setCells(prev => prev.map(c => c.id === id ? { ...c, code } : c));
-  }, []);
+	const flush = useCallback(() => {
+		clearTimeout(timer.current);
+		timer.current = undefined;
+		if (buffer.current.size === 0) return;
+		const waiting = buffer.current;
+		buffer.current = new Map();
+		setCells((current) => current.map((cell) => (waiting.has(cell.id) ? { ...cell, lines: [...cell.lines, ...(waiting.get(cell.id) ?? [])] } : cell)));
+	}, []);
 
-  const runCell = useCallback(async (id: string) => {
-    setCells(prev => prev.map(c => c.id === id ? { ...c, isRunning: true, outputs: [] } : c));
-    const cell = cells.find(c => c.id === id);
-    if (!cell) return;
-    const { outputs, time } = await executeJavaScript(cell.code);
-    setCells(prev => prev.map(c => c.id === id ? { ...c, outputs, executionCount: (c.executionCount || 0) + 1, isRunning: false, executionTime: Math.round(time) } : c));
-  }, [cells]);
+	const pump = useCallback(async () => {
+		if (busy.current || !ready.current) return;
+		const id = queue.current.shift();
+		const cell = latest.current.find((entry) => entry.id === id);
+		if (!id || !cell) {
+			if (queue.current.length > 0) void pump();
+			return;
+		}
+		busy.current = id;
+		runs.current += 1;
+		const run = runs.current;
+		const label = `notebook-cell-${run}`;
+		change(id, { state: "running", lines: [], run, time: null });
+		try {
+			const source = await prepareCell(cell.code, label);
+			if (busy.current === id && runs.current === run) frame.current?.contentWindow?.postMessage({ cell: id, label, source }, "*");
+		} catch (error) {
+			if (runs.current !== run) return;
+			busy.current = null;
+			for (const other of queue.current.splice(0)) change(other, { state: "idle" });
+			change(id, { state: "idle", lines: [{ kind: "error", text: error instanceof Error ? `${error.name}: ${error.message}` : String(error) }] });
+		}
+	}, [change]);
 
-  const runAllCells = useCallback(async () => {
-    for (const cell of cells) await runCell(cell.id);
-    toast.success("All cells executed");
-  }, [cells, runCell]);
+	useEffect(() => {
+		const listen = (event: MessageEvent<Message>) => {
+			if (!frame.current || event.source !== frame.current.contentWindow || typeof event.data !== "object") return;
+			const { kind, cell, ok, time, ...line } = event.data;
+			if (kind === "ready") {
+				ready.current = true;
+				void pump();
+			} else if (kind === "done") {
+				if (cell !== busy.current) return;
+				flush();
+				busy.current = null;
+				change(cell, { state: "idle", time: time ?? null });
+				if (ok) void pump();
+				else for (const other of queue.current.splice(0)) change(other, { state: "idle" });
+			} else if (kind === "clear") {
+				buffer.current.delete(cell);
+				change(cell, { lines: [] });
+			} else {
+				const target = kind === "late" ? (busy.current ?? latest.current[latest.current.length - 1]?.id ?? "") : cell;
+				buffer.current.set(target, [...(buffer.current.get(target) ?? []), { kind: kind === "late" ? "error" : kind, ...line, text: String(line.text) }]);
+				timer.current ??= setTimeout(flush, 40);
+			}
+		};
+		window.addEventListener("message", listen);
+		return () => {
+			window.removeEventListener("message", listen);
+			clearTimeout(timer.current);
+		};
+	}, [change, flush, pump]);
 
-  const addCell = useCallback((afterId?: string) => {
-    const newCell = createCell();
-    setCells(prev => {
-      if (!afterId) return [...prev, newCell];
-      const idx = prev.findIndex(c => c.id === afterId);
-      if (idx === -1) return [...prev, newCell];
-      const copy = [...prev];
-      copy.splice(idx + 1, 0, newCell);
-      return copy;
-    });
-  }, []);
+	const restart = () => {
+		queue.current = [];
+		busy.current = null;
+		ready.current = false;
+		buffer.current.clear();
+		runs.current += 1;
+		setSession((value) => value + 1);
+	};
 
-  const deleteCell = useCallback((id: string) => {
-    setCells(prev => prev.length <= 1 ? prev : prev.filter(c => c.id !== id));
-  }, []);
+	const run = (ids: string[], fresh = false) => {
+		setNotice("");
+		if (fresh || session === 0) {
+			restart();
+			runs.current = 0;
+		}
+		queue.current.push(...ids.filter((id) => !queue.current.includes(id)));
+		setCells((current) => current.map((cell) => (ids.includes(cell.id) && cell.state === "idle" ? { ...cell, state: "waiting" } : fresh ? { ...cell, state: ids.includes(cell.id) ? "waiting" : "idle", lines: [], run: null, time: null } : cell)));
+		void pump();
+	};
 
-  const moveCell = useCallback((id: string, dir: "up" | "down") => {
-    setCells(prev => {
-      const idx = prev.findIndex(c => c.id === id);
-      if (idx === -1) return prev;
-      const newIdx = dir === "up" ? idx - 1 : idx + 1;
-      if (newIdx < 0 || newIdx >= prev.length) return prev;
-      const copy = [...prev];
-      [copy[idx], copy[newIdx]] = [copy[newIdx], copy[idx]];
-      return copy;
-    });
-  }, []);
+	const stop = () => {
+		restart();
+		setCells((current) => current.map((cell) => ({ ...cell, state: "idle" })));
+		setNotice("Stopped. The variables are gone, so run the earlier cells again.");
+	};
 
-  const clearOutputs = useCallback(() => {
-    setCells(prev => prev.map(c => ({ ...c, outputs: [], executionCount: null, executionTime: null })));
-    toast.success("All outputs cleared");
-  }, []);
+	const newId = () => {
+		made.current += 1;
+		return `n${made.current}`;
+	};
 
-  const clearCellOutput = useCallback((id: string) => {
-    setCells(prev => prev.map(c => c.id === id ? { ...c, outputs: [], executionTime: null } : c));
-  }, []);
+	const replaceAll = useCallback((codes: string[]) => {
+		queue.current = [];
+		busy.current = null;
+		ready.current = false;
+		buffer.current.clear();
+		setSession(0);
+		setCells(codes.map((code) => blank(newId(), code)));
+	}, []);
 
-  const toggleCodeCollapse = useCallback((id: string) => {
-    setCells(prev => prev.map(c => c.id === id ? { ...c, isCodeCollapsed: !c.isCodeCollapsed } : c));
-  }, []);
+	useEffect(() => {
+		const shared = fromHash(window.location.hash);
+		if (shared) {
+			replaceAll(shared);
+			setFromLink(true);
+		} else {
+			try {
+				const saved = localStorage.getItem(STORE);
+				if (saved) replaceAll(readNotebook(saved));
+			} catch {
+				// Storage is blocked or holds something else: the sample stays.
+			}
+		}
+		setLoaded(true);
+	}, [replaceAll]);
 
-  const resetNotebook = useCallback(() => {
-    setCells([createCell(SAMPLE_NOTEBOOK), createCell('console.log("Hello, world!");')]);
-    toast.success("Notebook reset");
-  }, []);
+	const text = writeNotebook(cells.map((cell) => cell.code));
+	useEffect(() => {
+		if (!loaded || fromLink) return;
+		const saving = setTimeout(() => {
+			try {
+				localStorage.setItem(STORE, text);
+			} catch {
+				// Private windows may refuse to store.
+			}
+		}, 400);
+		return () => clearTimeout(saving);
+	}, [text, loaded, fromLink]);
 
-  const exportNotebook = useCallback(() => {
-    const blob = new Blob([JSON.stringify({ cells: cells.map(c => ({ code: c.code })) }, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `javascript-notebook-${Date.now()}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    toast.success("Notebook exported!");
-  }, [cells]);
+	const addAfter = (index: number, code = "") => {
+		const cell = blank(newId(), code);
+		setCells((current) => [...current.slice(0, index + 1), cell, ...current.slice(index + 1)]);
+		setTimeout(() => document.getElementById(`cell-${cell.id}`)?.focus(), 0);
+	};
 
-  const exportHtml = useCallback(() => {
-    const code = cells.map((c, i) => `// Cell ${i + 1}\n${c.code}`).join("\n\n");
-    const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>JS Notebook Export</title><style>body{font-family:system-ui,sans-serif;max-width:800px;margin:40px auto;padding:0 20px;background:#0d1117;color:#e6edf3}pre{background:#161b22;padding:16px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.6}h2{color:#58a6ff}code{color:#f0883e}.output{background:#0d1117;border:1px solid #30363d;padding:12px 16px;border-radius:6px;margin-top:8px;color:#7ee787}</style></head><body><h1>JavaScript Notebook Export</h1><p>Generated: ${new Date().toLocaleString()}</p><h2>Code</h2><pre><code>${code.replace(/</g, "&lt;")}</code></pre><h2>Execute in Console</h2><p>Open DevTools (F12) &gt; Console, paste and run.</p><hr><p><small>SopKit JavaScript Notebook — browser-based</small></p></body></html>`;
-    const blob = new Blob([html], { type: "text/html" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `javascript-notebook-${Date.now()}.html`;
-    a.click();
-    URL.revokeObjectURL(url);
-    toast.success("Exported as HTML!");
-  }, [cells]);
+	const move = (index: number, by: 1 | -1) =>
+		setCells((current) => {
+			const next = [...current];
+			[next[index], next[index + by]] = [next[index + by], next[index]];
+			return next;
+		});
 
-  const shareNotebook = useCallback(() => {
-    try {
-      const data = JSON.stringify({ cells: cells.map(c => ({ code: c.code })) });
-      const encoded = btoa(data);
-      const url = `${window.location.origin}${window.location.pathname}#${encoded}`;
-      navigator.clipboard.writeText(url);
-      toast.success("Share link copied to clipboard!");
-    } catch {
-      toast.error("Failed to generate share link");
-    }
-  }, [cells]);
+	const open = async ([file]: File[]) => {
+		if (!file) return;
+		setProblem("");
+		try {
+			replaceAll(readNotebook(await file.text()));
+			setNotice(`${file.name} is open. Nothing has run yet.`);
+		} catch (error) {
+			setProblem(error instanceof Error ? error.message : String(error));
+		}
+	};
 
-  const importNotebook = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = event => {
-      try {
-        const data: NotebookData = JSON.parse(event.target?.result as string);
-        if (data.cells?.length) { setCells(data.cells.map(c => createCell(c.code))); toast.success(`Imported ${data.cells.length} cells`); }
-        else toast.error("Invalid notebook file");
-      } catch { toast.error("Failed to parse notebook file"); }
-    };
-    reader.readAsText(file);
-    e.target.value = "";
-  }, []);
+	const active = cells.some((cell) => cell.state !== "idle");
 
-  const copyCellCode = useCallback(async (code: string, id: string) => {
-    try { await navigator.clipboard.writeText(code); setCopiedId(id); setTimeout(() => setCopiedId(null), 1500); }
-    catch { toast.error("Failed to copy"); }
-  }, []);
+	return (
+		<ToolShell>
+			<ToolPanel>
+				<div className="flex flex-wrap items-center gap-2">
+					{active ? (
+						<Button type="button" size="sm" onClick={stop}>
+							<Square className="h-3.5 w-3.5" aria-hidden="true" />
+							Stop
+						</Button>
+					) : (
+						<Button type="button" size="sm" onClick={() => run(cells.map((cell) => cell.id), true)}>
+							<Play className="h-3.5 w-3.5" aria-hidden="true" />
+							Run all
+						</Button>
+					)}
+					<Button
+						type="button"
+						size="sm"
+						variant="outline"
+						onClick={() => {
+							replaceAll([""]);
+							setNotice("New notebook.");
+						}}
+					>
+						New
+					</Button>
+					<SaveButton content={writeNotebook(cells.map((cell) => cell.code), 2)} name="notebook.json" type="application/json" label="Download notebook" />
+					<SaveButton content={cells.map((cell) => cell.code).join("\n\n")} name="notebook.js" type="text/javascript" label="Download .js" />
+					<Button type="button" size="sm" variant="outline" onClick={() => setLink(`${window.location.origin}${window.location.pathname}#${toHash(cells.map((cell) => cell.code))}`)}>
+						Make a link
+					</Button>
+				</div>
+				{link && (
+					<div className="space-y-2">
+						<div className="text-sm text-(--color-text-secondary)">The link holds the code itself ({link.length.toLocaleString("en-US")} characters). Results are not in it.</div>
+						<div className="flex items-center gap-2">
+							<input readOnly aria-label="Link to this notebook" value={link} onFocus={(event) => event.target.select()} className={SELECT_CLASS} />
+							<CopyButton text={link} label="Copy link" />
+						</div>
+					</div>
+				)}
+				<SwitchRow
+					id="notebook-web"
+					label="Let the code use the internet"
+					hint="Off: fetch and imports from other sites are blocked. Changing this clears the variables."
+					checked={allowWeb}
+					onChange={(value) => {
+						setAllowWeb(value);
+						if (session > 0) {
+							restart();
+							setCells((current) => current.map((cell) => ({ ...cell, state: "idle" })));
+						}
+					}}
+				/>
+				<div className="text-xs text-(--color-text-secondary)">Shift+Enter runs a cell and goes to the next one. Ctrl+Enter or ⌘+Enter runs it and stays.</div>
+				{fromLink && (
+					<div role="note" className="flex flex-wrap items-center justify-between gap-2 rounded-(--radius-container) border border-(--color-border-emphasized) px-4 py-3 text-sm text-(--color-text-primary)">
+						<span>This notebook came with the link. Read the code before you run it. Your own saved notebook is unchanged.</span>
+						<Button
+							type="button"
+							size="sm"
+							variant="outline"
+							onClick={() => {
+								setFromLink(false);
+								window.history.replaceState(null, "", window.location.pathname);
+							}}
+						>
+							Keep this one instead
+						</Button>
+					</div>
+				)}
+				<div role="status" className="text-sm text-(--color-text-secondary)">
+					{notice}
+				</div>
+			</ToolPanel>
 
-  const insertSnippet = useCallback((code: string) => {
-    const newCell = createCell(code);
-    setCells(prev => [...prev, newCell]);
-    setShowSnippets(false);
-    toast.success("Snippet added");
-  }, []);
+			<ol className="space-y-4" aria-label="Cells">
+				{cells.map((cell, index) => (
+					<li key={cell.id}>
+						<ToolPanel>
+							<div className="flex flex-wrap items-center justify-between gap-2">
+								<label htmlFor={`cell-${cell.id}`} className="text-sm font-medium text-(--color-text-primary)">
+									Cell {index + 1}
+									<span className="ml-2 font-normal text-(--color-text-secondary)">
+										{cell.state === "running" ? "running" : cell.state === "waiting" ? "waiting" : cell.run ? `run [${cell.run}]${cell.time === null ? "" : `, ${cell.time < 10 ? cell.time.toFixed(1) : Math.round(cell.time)} ms`}` : "not run"}
+									</span>
+								</label>
+								<div className="flex items-center gap-1">
+									<Button type="button" size="sm" variant="outline" disabled={cell.state !== "idle"} onClick={() => run([cell.id])} aria-label={`Run cell ${index + 1}`}>
+										<Play className="h-3.5 w-3.5" aria-hidden="true" />
+										Run
+									</Button>
+									<Button type="button" size="sm" variant="ghost" disabled={index === 0} onClick={() => move(index, -1)} aria-label={`Move cell ${index + 1} up`}>
+										<ChevronUp className="h-4 w-4" aria-hidden="true" />
+									</Button>
+									<Button type="button" size="sm" variant="ghost" disabled={index === cells.length - 1} onClick={() => move(index, 1)} aria-label={`Move cell ${index + 1} down`}>
+										<ChevronDown className="h-4 w-4" aria-hidden="true" />
+									</Button>
+									<Button
+										type="button"
+										size="sm"
+										variant="ghost"
+										disabled={cells.length === 1 || cell.state !== "idle"}
+										aria-label={`Delete cell ${index + 1}`}
+										onClick={() => {
+											setRemoved({ cell, at: index });
+											setCells((current) => current.filter((entry) => entry.id !== cell.id));
+										}}
+									>
+										<Trash2 className="h-4 w-4" aria-hidden="true" />
+									</Button>
+								</div>
+							</div>
+							<Textarea
+								id={`cell-${cell.id}`}
+								value={cell.code}
+								rows={Math.min(24, Math.max(3, cell.code.split("\n").length))}
+								spellCheck={false}
+								autoCapitalize="off"
+								className="font-mono text-sm"
+								onChange={(event) => change(cell.id, { code: event.target.value })}
+								onKeyDown={(event) => {
+									if (event.key !== "Enter" || !(event.shiftKey || event.ctrlKey || event.metaKey)) return;
+									event.preventDefault();
+									if (cell.state === "idle") run([cell.id]);
+									if (!event.shiftKey) return;
+									const next = cells[index + 1];
+									if (next) document.getElementById(`cell-${next.id}`)?.focus();
+									else addAfter(index);
+								}}
+							/>
+							{cell.lines.length > 0 && (
+								<div className="max-h-96 space-y-1 overflow-auto rounded-(--radius-container) border border-(--color-border) bg-(--color-background-muted) p-3 text-sm text-(--color-text-primary)" role="log" aria-label={`Output of cell ${index + 1}`} tabIndex={0}>
+									{cell.lines.map((line, position) => (
+										<OutputLine key={position} line={line} />
+									))}
+								</div>
+							)}
+						</ToolPanel>
+					</li>
+				))}
+			</ol>
 
-  const toggleOutputs = useCallback((id: string) => {
-    setCollapseOutputs(prev => { const next = new Set(prev); if (next.has(id)) next.delete(id); else next.add(id); return next; });
-  }, []);
+			<ToolPanel>
+				<div className="flex flex-wrap items-center gap-2">
+					<Button type="button" size="sm" variant="outline" onClick={() => addAfter(cells.length - 1)}>
+						<Plus className="h-3.5 w-3.5" aria-hidden="true" />
+						Add a cell
+					</Button>
+					<select
+						aria-label="Add an example cell"
+						value=""
+						className={cn(SELECT_CLASS, "sm:w-64")}
+						onChange={(event) => {
+							const example = EXAMPLES[Number(event.target.value)];
+							if (example) addAfter(cells.length - 1, example.code);
+						}}
+					>
+						<option value="">Add an example…</option>
+						{EXAMPLES.map((example, index) => (
+							<option key={example.name} value={index}>
+								{example.name}
+							</option>
+						))}
+					</select>
+					{removed && (
+						<Button
+							type="button"
+							size="sm"
+							variant="ghost"
+							onClick={() => {
+								setCells((current) => [...current.slice(0, removed.at), removed.cell, ...current.slice(removed.at)]);
+								setRemoved(null);
+							}}
+						>
+							Bring back the deleted cell
+						</Button>
+					)}
+				</div>
+				<ToolSectionTitle>Open a notebook</ToolSectionTitle>
+				<ToolDropzone title="Drop a notebook file here, or click to choose" subtitle=".json from this page or .ipynb from Jupyter" accept=".json,.ipynb,application/json" className="p-5" onFiles={(files) => void open(files)} />
+				{problem && <ErrorNote>{problem}</ErrorNote>}
+			</ToolPanel>
 
-  const handleKeyDown = useCallback((e: React.KeyboardEvent, cellId: string) => {
-    if (e.key === "Enter" && (e.shiftKey || e.metaKey)) { e.preventDefault(); runCell(cellId); }
-    if (e.key === "Escape") { (e.target as HTMLTextAreaElement).blur(); }
-  }, [runCell]);
-
-  const renderOutput = (output: CellOutput, idx: number) => {
-    const baseClass = "text-xs leading-relaxed px-3 py-1.5 font-mono";
-    switch (output.type) {
-      case "error":
-        return <div key={idx} className={`${baseClass} text-red-500 bg-red-500/5 flex items-start gap-2`}><AlertCircle className="h-3.5 w-3.5 mt-0.5 shrink-0" /><pre className="whitespace-pre-wrap break-all">{output.text}</pre></div>;
-      case "warn":
-        return <div key={idx} className={`${baseClass} text-amber-500 bg-amber-500/5 flex items-start gap-2`}><span className="font-bold shrink-0">⚠</span><pre className="whitespace-pre-wrap break-all">{output.text}</pre></div>;
-      case "info":
-        return <div key={idx} className={`${baseClass} text-blue-400 bg-blue-500/5`}><pre className="whitespace-pre-wrap break-all">{output.text}</pre></div>;
-      case "result":
-        return <div key={idx} className={`${baseClass} text-emerald-400 bg-emerald-500/5 border-t border-emerald-500/10 flex items-start gap-2`}><ChevronRight className="h-3.5 w-3.5 mt-0.5 shrink-0 text-emerald-400" /><pre className="whitespace-pre-wrap break-all">{output.text}</pre></div>;
-      case "clear": return null;
-      default: return <div key={idx} className={baseClass}><pre className="whitespace-pre-wrap break-all">{output.text}</pre></div>;
-    }
-  };
-
-  const totalTime = cells.reduce((sum, c) => sum + (c.executionTime || 0), 0);
-
-  const statusColor = savedStatus === "saved" ? "text-emerald-500" : savedStatus === "saving" ? "text-yellow-500" : "text-muted-foreground";
-
-  return (
-    <div className="space-y-6 max-w-5xl mx-auto">
-      {/* Privacy Badge */}
-      <div className="flex items-center gap-2 p-3 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-sm backdrop-blur-sm">
-        <ShieldCheck className="h-4 w-4 text-emerald-500 shrink-0" />
-        <span>100% Sandboxed: Your code runs in an isolated JavaScript sandbox. No data leaves your browser.</span>
-      </div>
-
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card/20 p-5 border border-border/40 backdrop-blur-sm rounded-2xl">
-        <div className="flex items-center gap-4">
-          <div className="p-2.5 bg-indigo-500/10 text-indigo-500 rounded-xl"><Terminal className="h-5 w-5" /></div>
-          <div>
-            <h2 className="text-lg font-bold">JavaScript Notebook</h2>
-            <p className="text-xs text-muted-foreground">
-              Interactive Jupyter-style environment for JavaScript | {cells.length} cell{cells.length !== 1 ? "s" : ""}
-              {totalTime > 0 && ` · ${totalTime.toFixed(0)}ms total`}
-            </p>
-          </div>
-        </div>
-        <div className="flex items-center gap-1.5 flex-wrap">
-          <Badge variant="secondary" className="text-[10px] font-bold gap-1"><Terminal className="h-3 w-3" /> JS</Badge>
-          <Badge variant="secondary" className="text-[10px] font-bold gap-1"><FileCode className="h-3 w-3" /> ES2024</Badge>
-          <Badge variant="outline" className={`text-[10px] gap-1 ${statusColor}`}>
-            <Clock className="h-3 w-3" /> {savedStatus === "saved" ? "Saved" : savedStatus === "saving" ? "Saving..." : "Unsaved"}
-          </Badge>
-        </div>
-      </div>
-
-      {/* Toolbar */}
-      <div className="flex items-center gap-1.5 flex-wrap bg-card/15 border border-border/30 rounded-xl p-2 backdrop-blur-sm">
-        <Button variant="ghost" size="sm" onClick={runAllCells} className="h-8 text-xs font-bold gap-1.5" title="Run All Cells">
-          <Play className="h-3.5 w-3.5 text-emerald-500" /> Run All
-        </Button>
-        <div className="w-px h-5 bg-border/40" />
-        <Button variant="ghost" size="sm" onClick={() => addCell()} className="h-8 text-xs font-bold gap-1.5" title="Add Cell">
-          <Plus className="h-3.5 w-3.5" /> Add
-        </Button>
-        <div className="relative">
-          <Button variant="ghost" size="sm" onClick={() => setShowSnippets(!showSnippets)} className="h-8 text-xs font-bold gap-1.5" title="Snippet Library">
-            <Bookmark className="h-3.5 w-3.5" /> Snippets
-          </Button>
-          {showSnippets && (
-            <div className="absolute top-full left-0 mt-1 z-50 w-64 bg-popover border border-border/50 rounded-xl shadow-xl backdrop-blur-xl max-h-72 overflow-y-auto">
-              <div className="p-2 space-y-0.5">
-                <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Snippet Library</div>
-                {SNIPPETS.map(s => (
-                  <button key={s.name} onClick={() => insertSnippet(s.code)} className="w-full text-left px-2 py-1.5 text-xs rounded-lg hover:bg-accent transition-colors">
-                    <span className="font-medium">{s.name}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-        <div className="w-px h-5 bg-border/40" />
-        <Button variant="ghost" size="sm" onClick={clearOutputs} className="h-8 text-xs font-bold gap-1.5" title="Clear All Outputs">
-          <RotateCcw className="h-3.5 w-3.5" /> Clear
-        </Button>
-        <div className="w-px h-5 bg-border/40" />
-        <Button variant="ghost" size="sm" onClick={exportNotebook} className="h-8 text-xs font-bold gap-1.5" title="Export as JSON">
-          <Download className="h-3.5 w-3.5" /> Export
-        </Button>
-        <Button variant="ghost" size="sm" onClick={exportHtml} className="h-8 text-xs font-bold gap-1.5" title="Export as HTML">
-          <FileCode className="h-3.5 w-3.5" /> HTML
-        </Button>
-        <Button variant="ghost" size="sm" onClick={() => fileInputRef.current?.click()} className="h-8 text-xs font-bold gap-1.5" title="Import Notebook">
-          <Upload className="h-3.5 w-3.5" /> Import
-        </Button>
-        <Button variant="ghost" size="sm" onClick={shareNotebook} className="h-8 text-xs font-bold gap-1.5" title="Share Notebook">
-          <Share2 className="h-3.5 w-3.5" /> Share
-        </Button>
-        <div className="w-px h-5 bg-border/40" />
-        <Button variant="ghost" size="sm" onClick={resetNotebook} className="h-8 text-xs font-bold gap-1.5 text-muted-foreground hover:text-destructive" title="Reset Notebook">
-          <Trash2 className="h-3.5 w-3.5" /> Reset
-        </Button>
-        <input ref={fileInputRef} type="file" accept=".json" className="hidden" onChange={importNotebook} />
-      </div>
-
-      {/* Notebook Cells */}
-      <div className="space-y-3">
-        {cells.map((cell, index) => (
-          <div key={cell.id} className="group relative border border-border/40 rounded-xl bg-card/20 backdrop-blur-sm hover:border-border/60 transition-all duration-200 overflow-hidden">
-            {/* Cell Header */}
-            <div className="flex items-center justify-between px-3 py-1.5 bg-muted/20 border-b border-border/20">
-              <div className="flex items-center gap-2 text-[10px] font-mono text-muted-foreground">
-                <span className="font-bold text-foreground/60">In [{cell.executionCount ?? " "}]</span>
-                {cell.executionTime !== null && <span className="flex items-center gap-1 text-[9px]"><Clock className="h-2.5 w-2.5" />{cell.executionTime}ms</span>}
-              </div>
-              <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => toggleCodeCollapse(cell.id)} title={cell.isCodeCollapsed ? "Show code" : "Hide code"}>
-                  {cell.isCodeCollapsed ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
-                </Button>
-                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => copyCellCode(cell.code, `copy-${cell.id}`)} title="Copy cell code">
-                  {copiedId === `copy-${cell.id}` ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
-                </Button>
-                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => moveCell(cell.id, "up")} disabled={index === 0} title="Move up">
-                  <ChevronUp className="h-3 w-3" />
-                </Button>
-                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => moveCell(cell.id, "down")} disabled={index === cells.length - 1} title="Move down">
-                  <ChevronDown className="h-3 w-3" />
-                </Button>
-                <div className="w-px h-4 bg-border/30 mx-0.5" />
-                <Button variant="ghost" size="icon" className="h-6 w-6 text-emerald-500 hover:text-emerald-400 hover:bg-emerald-500/10" onClick={() => runCell(cell.id)} disabled={cell.isRunning} title="Run cell (Shift+Enter)">
-                  <Play className={`h-3 w-3 ${cell.isRunning ? "animate-pulse" : ""}`} />
-                </Button>
-                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => addCell(cell.id)} title="Add cell below">
-                  <Plus className="h-3 w-3" />
-                </Button>
-                {cell.outputs.length > 0 && (
-                  <Button variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground hover:text-amber-500" onClick={() => clearCellOutput(cell.id)} title="Clear cell output">
-                    <Eraser className="h-3 w-3" />
-                  </Button>
-                )}
-                <Button variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground hover:text-destructive" onClick={() => deleteCell(cell.id)} disabled={cells.length <= 1} title="Delete cell">
-                  <Trash2 className="h-3 w-3" />
-                </Button>
-              </div>
-            </div>
-
-            {/* Code Editor */}
-            {!cell.isCodeCollapsed && (
-              <div className="relative">
-                <div className="flex">
-                  <div className="select-none text-right pr-3 pl-2 py-3 text-[11px] font-mono text-muted-foreground/30 leading-[1.6] bg-muted/10 border-r border-border/10 min-w-[3rem]">
-                    {cell.code.split("\n").map((_, i) => <div key={i}>{i + 1}</div>)}
-                  </div>
-                  <textarea
-                    value={cell.code}
-                    onChange={e => updateCellCode(cell.id, e.target.value)}
-                    onKeyDown={e => handleKeyDown(e, cell.id)}
-                    spellCheck={false}
-                    className="flex-1 min-h-[80px] resize-y bg-transparent p-3 text-sm font-mono leading-[1.6] text-foreground placeholder:text-muted-foreground/25 border-0 outline-none focus:ring-0 selection:bg-primary/20"
-                    placeholder="// Write your JavaScript code here..."
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* Output Area */}
-            {cell.outputs.length > 0 && (
-              <>
-                <div className="flex items-center gap-2 px-3 py-1 border-t border-border/15 bg-muted/10">
-                  <button onClick={() => toggleOutputs(cell.id)} className="flex items-center gap-1 text-[10px] font-mono text-muted-foreground hover:text-foreground transition-colors">
-                    {collapseOutputs.has(cell.id) ? <ChevronRight className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
-                    Output ({cell.outputs.filter(o => o.type !== "clear").length})
-                  </button>
-                </div>
-                {!collapseOutputs.has(cell.id) && (
-                  <div className="border-t border-border/10 bg-card/10 divide-y divide-border/5 max-h-[400px] overflow-y-auto">
-                    {cell.outputs.map((output, idx) => (
-                      <div key={idx} className="group/output relative">
-                        {renderOutput(output, idx)}
-                        <button
-                          onClick={() => { navigator.clipboard.writeText(output.text); toast.success("Output copied"); }}
-                          className="absolute right-1 top-1 opacity-0 group-hover/output:opacity-100 p-1 rounded hover:bg-muted/50 transition-all"
-                          title="Copy output"
-                        >
-                          <Copy className="h-3 w-3 text-muted-foreground" />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </>
-            )}
-
-            {/* Running indicator */}
-            {cell.isRunning && (
-              <div className="absolute inset-0 bg-background/50 backdrop-blur-[1px] flex items-center justify-center z-10">
-                <div className="flex items-center gap-3 text-sm font-medium text-muted-foreground">
-                  <div className="h-4 w-4 rounded-full border-2 border-primary border-t-transparent animate-spin" />
-                  Running...
-                </div>
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* Footer Info */}
-      <Card className="border border-border/30 bg-card/10 rounded-xl">
-        <CardHeader className="pb-2 pt-3 px-4">
-          <CardTitle className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-            <SplitSquareHorizontal className="h-3 w-3" />
-            Shortcuts &amp; Info
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="px-4 pb-3">
-          <div className="flex flex-wrap gap-x-6 gap-y-1 text-[10px] text-muted-foreground">
-            <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border/40 text-[9px] font-mono font-bold">Shift</kbd>+
-              <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border/40 text-[9px] font-mono font-bold">Enter</kbd> Run cell
-            </span>
-            <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border/40 text-[9px] font-mono font-bold">⌘</kbd>+
-              <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border/40 text-[9px] font-mono font-bold">Enter</kbd> Run cell
-            </span>
-            <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border/40 text-[9px] font-mono font-bold">Esc</kbd> Blur cell
-            </span>
-            <span className="text-muted-foreground/40">·</span>
-            <span>Auto-saved to localStorage</span>
-            <span className="text-muted-foreground/40">·</span>
-            <span>Supports <code className="text-primary font-mono">async/await</code></span>
-            <span className="text-muted-foreground/40">·</span>
-            <span>ES2024 features</span>
-            <span className="text-muted-foreground/40">·</span>
-            <span>Share via URL hash</span>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
+			{session > 0 && <iframe key={session} ref={frame} title="Code runner" sandbox="allow-scripts" srcDoc={sessionPage(allowWeb)} className="hidden" tabIndex={-1} aria-hidden="true" />}
+		</ToolShell>
+	);
 }

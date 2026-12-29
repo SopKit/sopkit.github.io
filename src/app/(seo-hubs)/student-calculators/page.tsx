@@ -46,7 +46,7 @@ export default function StudentCalculatorsHub() {
 			faqs={[
 				{ question: "How many classes can I miss at 75%?", answer: "Divide the classes you attended by 0.75 and take away the classes held so far, then round down. With 60 attended out of 70 held, 60 ÷ 0.75 = 80, so you can miss the next 10." },
 				{ question: "How is CGPA worked out from SGPA?", answer: "Multiply each SGPA by the credits of that semester, add the results and divide by all credits. Semesters of 20 credits at 8.0 and 24 credits at 7.0 give (160 + 168) ÷ 44 = 7.45." },
-				{ question: "Which formula turns CGPA into a percentage?", answer: "The one your university publishes. The calculator offers 9.5, 10 and 9. A rule that subtracts a number, such as (CGPA − 0.75) × 10 for older VTU schemes, has to be worked out by hand." },
+				{ question: "Which formula turns CGPA into a percentage?", answer: "The one your university publishes. The calculator has × 9.5, × 10 and (CGPA − 0.75) × 10, which VTU uses for its 2015 to 2018 schemes. For any other rule, type the multiplier and the number to add or subtract." },
 			]}
 		/>
 	);

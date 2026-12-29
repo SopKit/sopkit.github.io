@@ -22,6 +22,8 @@ import {
 
 export type Drawable = ImageBitmap | HTMLImageElement;
 
+export type Decoder = (file: File, url: string) => Promise<Drawable>;
+
 export interface RenderOptions {
 	mode: ResizeMode;
 	width: number;
@@ -77,8 +79,8 @@ export const releaseDrawable = (drawable: Drawable): void => {
 };
 
 /** Reads intrinsic dimensions, releasing the decoded bitmap afterwards. */
-export async function readImageSize(file: File, url: string): Promise<Size> {
-	const drawable = await loadDrawable(file, url);
+export async function readImageSize(file: File, url: string, decode: Decoder = loadDrawable): Promise<Size> {
+	const drawable = await decode(file, url);
 	const size = drawableSize(drawable);
 	releaseDrawable(drawable);
 	if (size.width < 1 || size.height < 1) {
@@ -113,8 +115,9 @@ export async function renderResized(
 	file: File,
 	previewUrl: string,
 	options: RenderOptions,
+	decode: Decoder = loadDrawable,
 ): Promise<RenderResult> {
-	const drawable = await loadDrawable(file, previewUrl);
+	const drawable = await decode(file, previewUrl);
 	try {
 		const source = drawableSize(drawable);
 		const output = computeOutputSize({

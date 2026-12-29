@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "YouTube Subscribe Link Generator",
-	description: "Private YouTube Subscribe Link: privately generate YouTube content entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Make a YouTube link that asks visitors to subscribe, from your handle or channel ID. Copy it as a link, HTML or Markdown.",
 	route: "/youtube-subscribe-link-generator",
 	category: "youtube",
 });

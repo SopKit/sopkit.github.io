@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "robots.txt Generator",
-	description: "Build a robots.txt file with crawler rules and sitemap URLs. Free robots.txt Generator on SopKit. Works in your browser, with no signup and nothing to install.",
+	description: "Create a robots.txt file: block folders, allow exceptions, add your sitemap and choose what AI training and AI search crawlers may read. Runs in your browser.",
 	route: "/robots-txt-generator",
 	category: "seo",
 });

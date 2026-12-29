@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import UniversalUnitConverter from "@/components/tools/built-ins/UniversalUnitConverter";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Time Unit Converter",
-	description: "Convert nanoseconds through centuries using Gregorian averages for calendar units. Free Time Unit Converter on SopKit. Runs locally in your browser, no signup.",
+	description: "Convert minutes to hours, seconds to days and ms to seconds, up to centuries. Splits any duration into d, h, min, s and says which year length it uses.",
 	route: "/time-unit-converter",
 	category: "utilities",
 });
@@ -17,7 +17,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId="time-unit-converter" />
+			<UniversalUnitConverter preset="time" />
 		</ToolLayout>
 	);
 }

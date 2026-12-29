@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
+import AllUnitsConverter from "@/components/tools/units/AllUnitsConverter";
 import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Unit Converter",
-	description: "Length, mass, temperature, data, speed and more. Free Unit Converter on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Convert length, weight, temperature, volume, speed, data, fuel economy, pressure and ten more quantities. Every unit of the kind is shown at once.",
 	route: "/unit-converter",
 	category: "utilities",
 });
@@ -17,7 +17,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId="unit-converter" />
+			<AllUnitsConverter />
 		</ToolLayout>
 	);
 }

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Word Counter",
-	description: "Words, characters, reading time and per-page counts. Free PDF Word Counter on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Count words, characters and reading time of a PDF, in total and per page. Says how hyphens and headers are counted. Scans need OCR first.",
 	route: "/pdf-word-counter",
 	category: "pdf",
 });

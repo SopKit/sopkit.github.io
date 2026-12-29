@@ -6,7 +6,7 @@ import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
 	name: "PII Scrubber",
-	description: "Remove personal information from text before sending to AI. Scrub emails, phone numbers, SSNs, credit cards, and API keys locally.",
+	description: "Replace emails, phone numbers, cards, PAN, Aadhaar and API keys in a text with placeholders, then put the originals back. Names must be listed by you.",
 	route: "/pii-scrubber",
 	category: "privacy-tools",
 });

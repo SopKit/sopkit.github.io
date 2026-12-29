@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Rounded Corners",
-	description: "Round the corners of any image (transparent PNG). Free Rounded Corners on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Round Image Corners",
+	description: "Round the corners of a picture by percent or pixels. Transparent PNG or WebP, or a solid corner color that keeps a JPG small. Works on batches.",
 	route: "/rounded-corners",
 	category: "image",
 });

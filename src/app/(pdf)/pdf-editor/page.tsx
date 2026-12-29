@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Editor",
-	description: "Upload a PDF, click any page to add a text annotation, then adjust its wording, size and colour before saving the annotated PDF. Free, no signup.",
+	description: "Type on a PDF, tick boxes, add a picture or cover a part, right where you click. Existing text cannot be retyped, and covered words stay in the file.",
 	route: "/pdf-editor",
 	category: "pdf",
 });

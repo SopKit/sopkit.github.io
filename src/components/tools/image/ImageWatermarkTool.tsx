@@ -1,355 +1,318 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
-import { 
-	TypeIcon, 
-	UploadIcon, 
-	DownloadIcon, 
-	Settings2Icon, 
-	EyeIcon,
-	FileImageIcon
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Stamp } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+	DS,
+	ToolDropzone,
+	ToolField,
+	ToolFileList,
+	ToolGrid,
+	ToolGridMain,
+	ToolGridSide,
+	ToolModeTabs,
+	ToolPanel,
+	ToolSectionTitle,
+	ToolShell,
+} from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
-import { GlassCard } from "../shared/WorkspaceComponents";
-import { toast } from "sonner";
+import { trackToolAction } from "@/lib/analytics";
+import type { Size } from "@/lib/image/crop-box";
+import { looksLikeImage, saveBlob } from "@/lib/image/print-render";
+import { errorMessage, releaseDrawable } from "@/lib/image/resize-canvas";
+import { FONT_OPTIONS, FONTS, type FontName } from "@/lib/image/text-draw";
+import { PLACES, type Place, placeMarks } from "@/lib/image/watermark-layout";
+import { cn } from "@/lib/utils";
+import { ErrorText, RangeField, SaveOptions, SelectField } from "./editing/controls";
+import { PictureStage } from "./editing/PictureStage";
+import { chosenFormat, editedName, encodePicture, formatBytes, makeCanvas, type Photo, type SaveChoice, type Saved, sizeText } from "./editing/photo-io";
+import { readPhoto, usePhoto } from "./editing/use-photo";
+
+interface Look {
+	kind: "text" | "logo";
+	text: string;
+	font: FontName;
+	color: string;
+	place: Place;
+	/** Width of the mark in percent of the picture's width. */
+	share: number;
+	opacity: number;
+	angle: number;
+	/** Distance from the edges in percent of the shorter side. */
+	margin: number;
+	/** Space between tiled marks in percent of the mark's width. */
+	gap: number;
+}
+
+const START: Look = {
+	kind: "text",
+	text: "© Your name",
+	font: "sans",
+	color: "#ffffff",
+	place: "bottom-right",
+	share: 30,
+	opacity: 60,
+	angle: 0,
+	margin: 4,
+	gap: 60,
+};
+
+const PLACE_OPTIONS = [...PLACES, ["tile", "Repeated over the whole photo"]] as const;
+
+/** Draws the watermark in picture pixels. */
+function stamp(ctx: CanvasRenderingContext2D, picture: Size, look: Look, logo: Photo | null) {
+	const target = (picture.width * look.share) / 100;
+	let mark: Size;
+	let fontSize = 0;
+	const text = look.text.trim();
+	if (look.kind === "logo") {
+		if (!logo) return;
+		mark = { width: target, height: (target * logo.height) / logo.width };
+	} else {
+		if (!text) return;
+		ctx.font = `bold 100px ${FONTS[look.font]}`;
+		// Short words would get huge letters, so they stop at a quarter of the picture's height.
+		fontSize = Math.min((100 * target) / Math.max(1, ctx.measureText(text).width), picture.height / 4);
+		ctx.font = `bold ${fontSize}px ${FONTS[look.font]}`;
+		mark = { width: ctx.measureText(text).width, height: fontSize * 1.2 };
+	}
+	ctx.save();
+	ctx.globalAlpha = look.opacity / 100;
+	ctx.textAlign = "center";
+	ctx.textBaseline = "middle";
+	for (const at of placeMarks(picture, mark, look.place, look.angle, look.margin, look.gap)) {
+		ctx.save();
+		ctx.translate(at.x, at.y);
+		ctx.rotate((look.angle * Math.PI) / 180);
+		if (look.kind === "logo" && logo) {
+			ctx.drawImage(logo.image, -mark.width / 2, -mark.height / 2, mark.width, mark.height);
+		} else {
+			// A thin dark edge keeps light text readable on light parts, and the other way round.
+			const [r, g, b] = [1, 3, 5].map((i) => Number.parseInt(look.color.slice(i, i + 2), 16));
+			ctx.lineJoin = "round";
+			ctx.lineWidth = fontSize * 0.05;
+			ctx.strokeStyle = r * 0.3 + g * 0.59 + b * 0.11 > 140 ? "rgba(0,0,0,0.45)" : "rgba(255,255,255,0.45)";
+			ctx.strokeText(text, 0, 0);
+			ctx.fillStyle = look.color;
+			ctx.fillText(text, 0, 0);
+		}
+		ctx.restore();
+	}
+	ctx.restore();
+}
 
 export default function ImageWatermarkTool() {
-	const [imageSrc, setImageSrc] = useState<string>("");
-	const [watermarkType, setWatermarkType] = useState<"text" | "image">("text");
-	const [watermarkText, setWatermarkText] = useState("SopKit");
-	const [watermarkImgSrc, setWatermarkImgSrc] = useState<string>("");
-	const [opacity, setOpacity] = useState(40); // 0-100
-	const [size, setSize] = useState(30); // scale percentage or font size
-	const [position, setPosition] = useState("center"); // center, top-left, top-right, bottom-left, bottom-right, tile
-	const [textColor, setTextColor] = useState("#ffffff");
+	const [files, setFiles] = useState<File[]>([]);
+	const [shownIndex, setShownIndex] = useState(0);
+	const [look, setLook] = useState<Look>(START);
+	const [choice, setChoice] = useState<SaveChoice>("same");
+	const [quality, setQuality] = useState(92);
+	const [status, setStatus] = useState("");
+	const [failure, setFailure] = useState("");
+	const [isSaving, setIsSaving] = useState(false);
+	const isGone = useRef(false);
 
-	const canvasRef = useRef<HTMLCanvasElement>(null);
-	const mainImgRef = useRef<HTMLImageElement | null>(null);
-	const wmImgRef = useRef<HTMLImageElement | null>(null);
+	const shown = usePhoto();
+	const logo = usePhoto();
+	const index = Math.min(shownIndex, files.length - 1);
+	const shownFile = files[index];
+	// While the next photo is being opened, or could not be, the last one stays loaded but is not shown.
+	const photo = shown.photo && shown.photo.file === shownFile ? shown.photo : null;
 
-	const handleMainImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		const file = e.target.files?.[0];
-		if (!file) return;
-
-		const reader = new FileReader();
-		reader.onload = () => {
-			setImageSrc(reader.result as string);
-			toast.success("Main image loaded successfully!");
+	const { open: openShown, remove: closeShown } = shown;
+	useEffect(() => {
+		if (shownFile) void openShown([shownFile]);
+		else closeShown();
+	}, [shownFile, openShown, closeShown]);
+	useEffect(() => {
+		isGone.current = false;
+		return () => {
+			isGone.current = true;
 		};
-		reader.readAsDataURL(file);
+	}, []);
+
+	const change = (changes: Partial<Look>) => {
+		setLook((current) => ({ ...current, ...changes }));
+		setStatus("");
 	};
 
-	const handleWmImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		const file = e.target.files?.[0];
-		if (!file) return;
+	const logoPhoto = logo.photo;
+	const paint = useCallback(
+		(ctx: CanvasRenderingContext2D, scale: number) => {
+			if (!photo) return;
+			ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+			ctx.save();
+			ctx.scale(scale, scale);
+			ctx.drawImage(photo.image, 0, 0, photo.width, photo.height);
+			stamp(ctx, photo, look, logoPhoto);
+			ctx.restore();
+		},
+		[photo, look, logoPhoto],
+	);
 
-		const reader = new FileReader();
-		reader.onload = () => {
-			setWatermarkImgSrc(reader.result as string);
-			toast.success("Watermark image loaded!");
-		};
-		reader.readAsDataURL(file);
+	const addFiles = (incoming: File[]) => {
+		const usable = incoming.filter(looksLikeImage);
+		setFailure(usable.length < incoming.length ? `${incoming.length - usable.length} of the files are not pictures and were left out.` : "");
+		setFiles((current) => [...current, ...usable]);
+		setStatus("");
 	};
 
-	// Draw watermark on preview canvas
-	const drawWatermark = () => {
-		const canvas = canvasRef.current;
-		if (!canvas || !imageSrc || !mainImgRef.current) return;
+	const isReady = look.kind === "text" ? look.text.trim() !== "" : logoPhoto !== null;
 
-		const ctx = canvas.getContext("2d");
-		if (!ctx) return;
-
-		const img = mainImgRef.current;
-		canvas.width = img.naturalWidth;
-		canvas.height = img.naturalHeight;
-
-		// Draw base image
-		ctx.drawImage(img, 0, 0);
-
-		// Configure opacity
-		ctx.globalAlpha = opacity / 100;
-
-		if (watermarkType === "text") {
-			// Configure text settings
-			const fontSize = Math.round((canvas.width * size) / 600);
-			ctx.font = `bold ${fontSize}px sans-serif`;
-			ctx.fillStyle = textColor;
-			ctx.textBaseline = "middle";
-			ctx.textAlign = "center";
-
-			const metrics = ctx.measureText(watermarkText);
-			const textWidth = metrics.width;
-			const textHeight = fontSize;
-
-			const margin = canvas.width * 0.05;
-
-			if (position === "center") {
-				ctx.fillText(watermarkText, canvas.width / 2, canvas.height / 2);
-			} else if (position === "top-left") {
-				ctx.textAlign = "left";
-				ctx.fillText(watermarkText, margin, margin + textHeight / 2);
-			} else if (position === "top-right") {
-				ctx.textAlign = "right";
-				ctx.fillText(watermarkText, canvas.width - margin, margin + textHeight / 2);
-			} else if (position === "bottom-left") {
-				ctx.textAlign = "left";
-				ctx.fillText(watermarkText, margin, canvas.height - margin - textHeight / 2);
-			} else if (position === "bottom-right") {
-				ctx.textAlign = "right";
-				ctx.fillText(watermarkText, canvas.width - margin, canvas.height - margin - textHeight / 2);
-			} else if (position === "tile") {
-				ctx.textAlign = "left";
-				const stepX = textWidth * 2;
-				const stepY = textHeight * 3;
-				for (let x = 0; x < canvas.width + stepX; x += stepX) {
-					for (let y = 0; y < canvas.height + stepY; y += stepY) {
-						ctx.save();
-						ctx.translate(x, y);
-						ctx.rotate(-Math.PI / 6); // slanted pattern
-						ctx.fillText(watermarkText, 0, 0);
-						ctx.restore();
+	const save = async () => {
+		if (files.length === 0 || !isReady) return;
+		setIsSaving(true);
+		setFailure("");
+		setStatus("");
+		trackToolAction("image-watermark", "start");
+		const results: Saved[] = [];
+		const failed: string[] = [];
+		let lastSize = "";
+		try {
+			for (const [position, file] of files.entries()) {
+				if (isGone.current) return;
+				if (files.length > 1) setStatus(`Photo ${position + 1} of ${files.length}`);
+				try {
+					const picture = await readPhoto(file);
+					try {
+						const { canvas, ctx } = makeCanvas(picture);
+						ctx.drawImage(picture.image, 0, 0, picture.width, picture.height);
+						stamp(ctx, picture, look, logoPhoto);
+						results.push(await encodePicture(canvas, editedName(file, "watermarked"), chosenFormat(choice, file), quality));
+						lastSize = sizeText(canvas);
+					} finally {
+						releaseDrawable(picture.image);
 					}
+				} catch (reason) {
+					failed.push(errorMessage(reason));
 				}
 			}
-		} else if (watermarkType === "image" && wmImgRef.current) {
-			const wmImg = wmImgRef.current;
-			// Scale watermark image proportional to canvas
-			const baseScale = (canvas.width * (size / 100)) / wmImg.naturalWidth;
-			const wmWidth = wmImg.naturalWidth * baseScale;
-			const wmHeight = wmImg.naturalHeight * baseScale;
-
-			const margin = canvas.width * 0.05;
-
-			if (position === "center") {
-				ctx.drawImage(wmImg, (canvas.width - wmWidth) / 2, (canvas.height - wmHeight) / 2, wmWidth, wmHeight);
-			} else if (position === "top-left") {
-				ctx.drawImage(wmImg, margin, margin, wmWidth, wmHeight);
-			} else if (position === "top-right") {
-				ctx.drawImage(wmImg, canvas.width - wmWidth - margin, margin, wmWidth, wmHeight);
-			} else if (position === "bottom-left") {
-				ctx.drawImage(wmImg, margin, canvas.height - wmHeight - margin, wmWidth, wmHeight);
-			} else if (position === "bottom-right") {
-				ctx.drawImage(wmImg, canvas.width - wmWidth - margin, canvas.height - wmHeight - margin, wmWidth, wmHeight);
-			} else if (position === "tile") {
-				const stepX = wmWidth * 2;
-				const stepY = wmHeight * 2;
-				for (let x = 0; x < canvas.width; x += stepX) {
-					for (let y = 0; y < canvas.height; y += stepY) {
-						ctx.drawImage(wmImg, x, y, wmWidth, wmHeight);
-					}
+			if (results.length === 1) {
+				saveBlob(results[0].blob, results[0].name);
+				setStatus(`Saved ${results[0].name}: ${lastSize}, ${formatBytes(results[0].blob.size)}.`);
+			} else if (results.length > 1) {
+				const JSZip = (await import("jszip")).default;
+				const zip = new JSZip();
+				const used = new Set<string>();
+				for (const { blob, name } of results) {
+					let unique = name;
+					for (let copy = 2; used.has(unique); copy++) unique = name.replace(/(\.\w+)$/, `-${copy}$1`);
+					used.add(unique);
+					zip.file(unique, blob);
 				}
+				const archive = await zip.generateAsync({ type: "blob" });
+				saveBlob(archive, "watermarked-photos.zip");
+				setStatus(`Saved ${results.length} photos in watermarked-photos.zip, ${formatBytes(archive.size)}.`);
+			} else {
+				setStatus("");
 			}
+			if (failed.length > 0) setFailure(failed.join(" "));
+			trackToolAction("image-watermark", results.length > 0 ? "download" : "error");
+		} catch (reason) {
+			setStatus("");
+			setFailure(errorMessage(reason));
+			trackToolAction("image-watermark", "error");
+		} finally {
+			setIsSaving(false);
 		}
-
-		ctx.globalAlpha = 1.0; // Reset
-	};
-
-	useEffect(() => {
-		if (imageSrc) {
-			const img = new Image();
-			img.onload = () => {
-				mainImgRef.current = img;
-				drawWatermark();
-			};
-			img.src = imageSrc;
-		}
-	}, [imageSrc, watermarkType, watermarkText, watermarkImgSrc, opacity, size, position, textColor]);
-
-	const handleWmImageLoad = () => {
-		if (watermarkImgSrc) {
-			const img = new Image();
-			img.onload = () => {
-				wmImgRef.current = img;
-				drawWatermark();
-			};
-			img.src = watermarkImgSrc;
-		}
-	};
-
-	useEffect(() => {
-		handleWmImageLoad();
-	}, [watermarkImgSrc]);
-
-	const handleDownload = () => {
-		const canvas = canvasRef.current;
-		if (!canvas || !imageSrc) return;
-
-		const link = document.createElement("a");
-		link.download = "watermarked-image.png";
-		link.href = canvas.toDataURL("image/png");
-		link.click();
-		toast.success("Watermarked image downloaded!");
 	};
 
 	return (
-		<div className="space-y-6">
-			<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 min-h-[400px]">
-				{/* Settings Controls */}
-				<GlassCard className="p-6 space-y-6">
-					<div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-						<Settings2Icon className="h-4 w-4" />
-						<span>Watermark Settings</span>
-					</div>
-
-					<div className="space-y-4">
-						{/* Step 1: Base Image */}
-						<div className="space-y-2">
-							<span className="text-xs font-bold text-muted-foreground">1. Upload Image to Protect</span>
-							<Button variant="outline" className="relative cursor-pointer w-full">
-								<UploadIcon className="h-4 w-4 mr-2" />
-								{imageSrc ? "Change Image" : "Upload Main Image"}
-								<input 
-									type="file" 
-									accept="image/*" 
-									onChange={handleMainImageChange}
-									className="absolute inset-0 opacity-0 cursor-pointer"
-								/>
-							</Button>
-						</div>
-
-						{imageSrc && (
-							<>
-								{/* Step 2: Type Selection */}
-								<div className="space-y-2">
-									<span className="text-xs font-bold text-muted-foreground">2. Watermark Type</span>
-									<div className="flex gap-2">
-										<Button 
-											variant={watermarkType === "text" ? "default" : "outline"} 
-											className="flex-1 font-semibold"
-											onClick={() => setWatermarkType("text")}
-										>
-											<TypeIcon className="h-4 w-4 mr-2" /> Text
-										</Button>
-										<Button 
-											variant={watermarkType === "image" ? "default" : "outline"} 
-											className="flex-1 font-semibold"
-											onClick={() => setWatermarkType("image")}
-										>
-											<FileImageIcon className="h-4 w-4 mr-2" /> Image Logo
-										</Button>
-									</div>
-								</div>
-
-								{/* Step 3: Type details */}
-								{watermarkType === "text" ? (
-									<div className="space-y-3">
-										<div className="space-y-1">
-											<span className="text-xs font-semibold text-muted-foreground">Watermark Text</span>
-											<input
-												type="text"
-												value={watermarkText}
-												onChange={(e) => setWatermarkText(e.target.value)}
-												className="w-full p-2 bg-muted/40 border border-border/40 rounded-xl text-sm focus:outline-none"
-											/>
-										</div>
-										<div className="flex gap-2 items-center">
-											<span className="text-xs font-semibold text-muted-foreground">Text Color</span>
-											<input
-												type="color"
-												value={textColor}
-												onChange={(e) => setTextColor(e.target.value)}
-												className="w-8 h-8 p-0.5 border-0 rounded cursor-pointer"
-											/>
-										</div>
-									</div>
-								) : (
-									<div className="space-y-2">
-										<span className="text-xs font-semibold text-muted-foreground">Watermark Logo Image</span>
-										<Button variant="outline" className="relative cursor-pointer w-full">
-											<UploadIcon className="h-4 w-4 mr-2" />
-											Upload Logo / Watermark
-											<input 
-												type="file" 
-												accept="image/*" 
-												onChange={handleWmImageChange}
-												className="absolute inset-0 opacity-0 cursor-pointer"
-											/>
-										</Button>
-									</div>
-								)}
-
-								{/* Opacity */}
-								<div className="space-y-2">
-									<div className="flex justify-between items-center text-xs font-semibold text-muted-foreground">
-										<span>Opacity</span>
-										<span>{opacity}%</span>
-									</div>
-									<input
-										type="range"
-										min="10"
-										max="100"
-										value={opacity}
-										onChange={(e) => setOpacity(Number(e.target.value))}
-										className="w-full h-1 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
-									/>
-								</div>
-
-								{/* Size / Scale */}
-								<div className="space-y-2">
-									<div className="flex justify-between items-center text-xs font-semibold text-muted-foreground">
-										<span>{watermarkType === "text" ? "Font Size Scale" : "Logo Size Scale"}</span>
-										<span>{size}%</span>
-									</div>
-									<input
-										type="range"
-										min="5"
-										max="80"
-										value={size}
-										onChange={(e) => setSize(Number(e.target.value))}
-										className="w-full h-1 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
-									/>
-								</div>
-
-								{/* Position */}
-								<div className="space-y-2">
-									<span className="text-xs font-bold text-muted-foreground">Placement</span>
-									<div className="grid grid-cols-3 gap-2">
-										{["top-left", "top-right", "center", "bottom-left", "bottom-right", "tile"].map((pos) => (
-											<Button
-												key={pos}
-												variant={position === pos ? "default" : "outline"}
-												size="sm"
-												className="capitalize font-semibold text-xs h-8"
-												onClick={() => setPosition(pos)}
-											>
-												{pos.replace("-", " ")}
-											</Button>
-										))}
-									</div>
-								</div>
-							</>
+		<ToolShell>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						{photo && (
+							<PictureStage size={photo} paint={paint} boxes={[]} label="Photo with watermark" help={`${photo.file.name}, ${sizeText(photo)}`} />
 						)}
-					</div>
-
-					<Button 
-						onClick={handleDownload} 
-						disabled={!imageSrc}
-						className="w-full font-bold"
-					>
-						<DownloadIcon className="h-4 w-4 mr-2" />
-						Download Watermarked Image
-					</Button>
-				</GlassCard>
-
-				{/* Preview Canvas */}
-				<GlassCard className="p-6 flex flex-col items-center justify-center min-h-[350px]">
-					<div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground mb-4">
-						<EyeIcon className="h-4 w-4" />
-						<span>Live Preview</span>
-					</div>
-
-					{imageSrc ? (
-						<div className="max-w-full overflow-auto max-h-[350px] border border-border/40 rounded-xl shadow-inner bg-muted/10">
-							<canvas ref={canvasRef} className="max-w-full h-auto object-contain rounded" />
+						{files.length > 1 && (
+							<div className="flex items-center justify-center gap-3 text-sm">
+								<Button type="button" size="icon" variant="outline" aria-label="Previous photo" disabled={index <= 0} onClick={() => setShownIndex(index - 1)}>
+									<ChevronLeft aria-hidden="true" className="h-4 w-4" />
+								</Button>
+								<span className="tabular-nums">
+									{index + 1} of {files.length}
+								</span>
+								<Button type="button" size="icon" variant="outline" aria-label="Next photo" disabled={index >= files.length - 1} onClick={() => setShownIndex(index + 1)}>
+									<ChevronRight aria-hidden="true" className="h-4 w-4" />
+								</Button>
+							</div>
+						)}
+						<ToolDropzone
+							title={files.length === 0 ? "Choose photos to watermark" : "Add more photos"}
+							subtitle="One or many, in JPG, PNG, WebP or HEIC"
+							accept="image/*,.heic,.heif"
+							multiple
+							disabled={isSaving}
+							onFiles={addFiles}
+						/>
+						<ToolFileList files={files} disabled={isSaving} onChange={setFiles} />
+						<ErrorText>{shown.error || failure}</ErrorText>
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<ToolPanel>
+						<ToolSectionTitle icon={<Stamp aria-hidden="true" className="h-4 w-4" />} title="Watermark" />
+						<ToolModeTabs
+							ariaLabel="Kind of watermark"
+							tabs={[
+								{ value: "text", label: "Text" },
+								{ value: "logo", label: "Logo" },
+							]}
+							value={look.kind}
+							onChange={(kind) => change({ kind: kind as Look["kind"] })}
+						/>
+						{look.kind === "text" ? (
+							<div className="space-y-4">
+								<ToolField label="Text" value={look.text} onChange={(event) => change({ text: event.target.value })} />
+								<div className="grid grid-cols-2 gap-3">
+									<SelectField label="Font" value={look.font} options={FONT_OPTIONS} onChange={(font) => change({ font })} />
+									<ToolField label="Color" type="color" value={look.color} onChange={(event) => change({ color: event.target.value })} />
+								</div>
+							</div>
+						) : (
+							<div className="space-y-2">
+								<ToolDropzone
+									title={logoPhoto ? "Choose another logo" : "Choose your logo"}
+									subtitle={logoPhoto ? `${logoPhoto.file.name}, ${sizeText(logoPhoto)}` : "A PNG with a transparent background works best"}
+									accept="image/*"
+									enablePaste={false}
+									className="p-5 md:p-5"
+									onFiles={(incoming) => {
+										void logo.open(incoming);
+										setStatus("");
+									}}
+								/>
+								<ErrorText>{logo.error}</ErrorText>
+							</div>
+						)}
+						<div className={cn("space-y-3", DS.panel.divider)}>
+							<SelectField label="Position" value={look.place} options={PLACE_OPTIONS} onChange={(place) => change({ place, ...(place === "tile" && look.angle === 0 ? { angle: -30 } : {}) })} />
+							<RangeField label="Size, share of the photo's width" value={look.share} min={5} max={100} unit="%" onChange={(share) => change({ share })} />
+							<RangeField label="Opacity" value={look.opacity} min={5} max={100} unit="%" onChange={(opacity) => change({ opacity })} />
+							<RangeField label="Angle" value={look.angle} min={-90} max={90} unit="°" onChange={(angle) => change({ angle })} />
+							{look.place === "tile" ? (
+								<RangeField label="Space between copies" value={look.gap} min={10} max={300} unit="%" onChange={(gap) => change({ gap })} />
+							) : (
+								look.place !== "center" && <RangeField label="Distance from the edge" value={look.margin} min={0} max={25} unit="%" onChange={(margin) => change({ margin })} />
+							)}
 						</div>
-					) : (
-						<div className="w-60 h-60 border-2 border-dashed border-border flex flex-col items-center justify-center text-center p-4 bg-muted/10 text-muted-foreground rounded-2xl">
-							<UploadIcon className="h-8 w-8 mb-2 opacity-50" />
-							<p className="text-xs font-semibold">Upload an image to see preview</p>
+						<div className={cn("space-y-4", DS.panel.divider)}>
+							<SaveOptions file={shownFile ?? null} choice={choice} quality={quality} onChoice={setChoice} onQuality={setQuality} />
 						</div>
-					)}
-				</GlassCard>
-			</div>
-		</div>
+						<Button type="button" size="lg" className="w-full" disabled={files.length === 0 || !isReady || isSaving} onClick={() => void save()}>
+							<Download aria-hidden="true" className="h-4 w-4" />
+							{isSaving ? "Working" : files.length > 1 ? `Download ${files.length} photos` : "Download photo"}
+						</Button>
+						{files.length > 0 && !isReady && (
+							<p className="text-sm text-(--color-text-secondary)">{look.kind === "text" ? "Type the watermark text first." : "Choose a logo first."}</p>
+						)}
+						<p role="status" className="break-words text-sm text-(--color-text-secondary) empty:hidden">
+							{status}
+						</p>
+					</ToolPanel>
+				</ToolGridSide>
+			</ToolGrid>
+		</ToolShell>
 	);
 }

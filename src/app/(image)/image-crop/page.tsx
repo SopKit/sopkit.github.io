@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Image Cropper",
-	description: "Crop to any aspect ratio, then export. Free Image Cropper on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Crop a picture by dragging a frame or typing exact pixels. Fixed shapes from 1:1 to 16:9, full resolution, and the file type stays the same.",
 	route: "/image-crop",
 	category: "image",
 });

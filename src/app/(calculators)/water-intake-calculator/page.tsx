@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Daily Water Intake Calculator",
-	description: "Enter your weight in kg and daily exercise minutes to get your recommended daily water intake in litres and fluid ounces, adjusted for exercise. Free, no signup.",
+	description: "How much water to drink a day by US, EU and Indian guidelines, in litres, ounces and glasses. Includes a sweat check for exercise and what the rules mean.",
 	route: "/water-intake-calculator",
 	category: "calculators",
 });

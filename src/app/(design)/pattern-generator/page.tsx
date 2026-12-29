@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Pattern Generator",
-	description: "Dots, grids, stripes, waves, checks and geometric patterns. Free Pattern Generator on SopKit. Runs locally in your browser, with no signup or install.",
+	description: "Make dots, grids, stripes, checks, waves, honeycomb and more. Copy the pattern as CSS without an image file, or save it as SVG or PNG up to 4096 px.",
 	route: "/pattern-generator",
 	category: "design",
 });

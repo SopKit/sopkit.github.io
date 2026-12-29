@@ -41,10 +41,6 @@ describe("Icon-only controls carry an accessible name", () => {
       // Aspect-ratio lock is a Switch named after what it controls; its
       // checked state carries on/off.
       ["src/components/tools/image/ImageResizerTool.tsx", 'aria-label="Lock aspect ratio"'],
-      // Logo undo/redo match their tooltip text (a tooltip alone does
-      // not give a button an accessible name).
-      ["src/components/tools/image/LogoGeneratorTool.tsx", 'aria-label="Undo"'],
-      ["src/components/tools/image/LogoGeneratorTool.tsx", 'aria-label="Redo"'],
       // Shared code block copy button: Astryx CodeBlock names it
       // ("Copy code", localized) when hasCopyButton is set.
       ["src/components/ui/code-block.tsx", "hasCopyButton"],

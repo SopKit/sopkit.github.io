@@ -236,17 +236,6 @@ export const structuredData = {
     stats.uniqueObjectKeys = keys.size;
     return jsonFile('statistics', stats);
   }),
-  'json-paths-list': jsonDocument((value, { isLosslessNumber, mode }) => {
-    const paths = [];
-    let size = 0;
-    for (const { type, path, depth } of jsonNodes(value, isLosslessNumber, true)) {
-      if (mode === 'Leaf values only' && (type === 'object' || type === 'array')) continue;
-      size += path.length;
-      if (paths.length >= 100000 || size > 5_000_000) throw new Error('The path report is too large. Try a smaller document or use Leaf values only.');
-      paths.push({ pointer: path, type, depth });
-    }
-    return jsonFile('paths', paths);
-  }, [pick('mode', 'Include', ['All values', 'Leaf values only'])]),
   'json-redactor': jsonDocument((value, { paths, keys, replacement, stringify, isLosslessNumber }) => {
     const pointers = stringList(paths, 'JSON Pointers');
     const names = stringList(keys, 'property names');

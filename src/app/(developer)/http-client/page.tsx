@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "HTTP Client",
-	description: "Build and optionally send GET, POST, PUT, PATCH, and DELETE HTTP requests directly from your browser (subject to CORS). Runs in your browser and sends reques...",
+	description: "Send GET, POST, PUT or DELETE requests from the browser and read status, headers and body. Works with APIs that allow CORS and explains blocked ones.",
 	route: "/http-client",
 	category: "developer",
 });

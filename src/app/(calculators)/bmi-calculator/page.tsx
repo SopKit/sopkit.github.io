@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "BMI Calculator",
-	description: "Enter your weight and height to calculate your BMI instantly, with a category result from underweight to obese. Free BMI calculator that runs fully in your browser, no signup.",
+	description: "Find your adult BMI in kg and cm or in pounds and feet. See the WHO class, the lower cut-offs used in India, and the normal weight for your height.",
 	route: "/bmi-calculator",
 	category: "calculators",
 });

@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Image to Base64 Converter",
-	description: "Private Image to Base64 Converter: privately convert images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Encode a PNG, JPG, SVG or WebP as Base64 and copy it as a data URI, plain text, an img tag or CSS. See how much bigger the text is than the file.",
 	route: "/image-to-base64",
 	category: "image",
 });

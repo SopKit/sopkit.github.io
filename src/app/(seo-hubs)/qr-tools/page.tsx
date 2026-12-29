@@ -13,7 +13,7 @@ const groups = [
 	{
 		heading: "Make a QR code",
 		blurb: "The type decides what the phone offers to do: open a page, join a network or start a payment.",
-		tools: pickTools(["qr-code-generator", "qr-code-for-wifi", "qr-code-for-upi-payment", "vcard-qr"]),
+		tools: pickTools(["qr-code-generator", "wifi-qr", "qr-code-for-upi-payment", "vcard-qr"]),
 	},
 	{
 		heading: "Read and check",
@@ -23,7 +23,7 @@ const groups = [
 	{
 		heading: "Barcodes",
 		blurb: "For products, stock and labels.",
-		tools: pickTools(["barcode-generator"]),
+		tools: pickTools(["barcode-generator", "upc-barcode"]),
 	},
 ];
 

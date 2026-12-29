@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Binary to Text Converter",
-	description: "Private Binary to Text Converter: privately convert code and data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Decode binary to readable text. Paste 8-bit groups or one long row. ASCII, accents, Hindi and emoji work, and a missing bit is reported.",
 	route: "/binary-to-text-converter",
 	category: "developer",
 });

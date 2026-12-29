@@ -6,7 +6,7 @@ import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
 	name: "Email Subject Line Tester",
-	description: "Score email subject lines for open rate potential, spam risk, length, and clarity.",
+	description: "See how a subject line and preview text look in a phone and desktop inbox, and get notes on length, capitals, false Re: and merge fields. No invented score.",
 	route: "/email-subject-line-tester",
 	category: "privacy-tools",
 });

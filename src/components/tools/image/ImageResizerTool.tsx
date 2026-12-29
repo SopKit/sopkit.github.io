@@ -47,6 +47,7 @@ import {
 	formatPercentChange,
 	heightForWidth,
 	isEncodable,
+	isHeic,
 	isLossy,
 	isSupportedImage,
 	MAX_FILE_BYTES,
@@ -61,12 +62,14 @@ import {
 } from "@/lib/image/resize-math";
 import {
 	errorMessage,
+	type Decoder,
 	readImageSize,
 	type RenderOptions,
 	type RenderResult,
 	renderResized,
 	triggerDownload,
 } from "@/lib/image/resize-canvas";
+import { decodePhoto } from "@/lib/image/print-render";
 
 type FileStatus = "pending" | "processing" | "done" | "error";
 
@@ -89,6 +92,8 @@ interface ResizeSettings {
 	fit: FitMode;
 	format: OutputChoice;
 	quality: number;
+	/** Leaves a picture at its own size when the box is larger. */
+	noEnlarge: boolean;
 }
 
 const INITIAL_SETTINGS: ResizeSettings = {
@@ -99,7 +104,11 @@ const INITIAL_SETTINGS: ResizeSettings = {
 	fit: "contain",
 	format: "keep",
 	quality: 90,
+	noEnlarge: false,
 };
+
+/** Reads what the browser reads, plus iPhone photos (HEIC). */
+const decode: Decoder = (file) => decodePhoto(file);
 
 const MODE_TABS = [
 	{ value: "pixels", label: "Pixels" },
@@ -125,8 +134,22 @@ function revokeEntry(entry: ResizeFile): void {
 	if (entry.result) URL.revokeObjectURL(entry.result.url);
 }
 
-function toRenderOptions(settings: ResizeSettings): RenderOptions {
+/** Saving a picture again at its own size only costs quality, unless the file gets smaller. */
+function keepIfBetter({ file, width, height }: ResizeFile, result: RenderResult): RenderResult {
+	const isSame = result.width === width && result.height === height && result.blob.type === file.type && result.blob.size >= file.size;
+	if (!isSame) return result;
+	URL.revokeObjectURL(result.url);
+	return { ...result, blob: file, url: URL.createObjectURL(file) };
+}
+
+function toRenderOptions(settings: ResizeSettings, picture: Size): RenderOptions {
 	const dims = settings.mode === "pixels" ? settings.pixel : settings.percent;
+	if (settings.noEnlarge) {
+		const size = computeOutputSize({ ...settings, ...dims, sourceWidth: picture.width, sourceHeight: picture.height });
+		if (size.width > picture.width || size.height > picture.height) {
+			return { ...settings, mode: "percent", width: 100, height: 100, lockAspect: true };
+		}
+	}
 	return {
 		mode: settings.mode,
 		width: dims.width,
@@ -143,6 +166,12 @@ export default function ImageResizerTool() {
 	const [settings, setSettings] = useState<ResizeSettings>(INITIAL_SETTINGS);
 	const [isProcessing, setIsProcessing] = useState(false);
 	const [progress, setProgress] = useState(0);
+	/** Files that could not be added, one line each. */
+	const [refused, setRefused] = useState<string[]>([]);
+	/** The settings the shown results were made with. */
+	const [usedSettings, setUsedSettings] = useState<ResizeSettings | null>(null);
+	/** True once the visitor typed a size, so opening a picture no longer replaces it. */
+	const sizeChosen = useRef(false);
 	const filesRef = useRef<ResizeFile[]>([]);
 
 	useEffect(() => {
@@ -158,15 +187,7 @@ export default function ImageResizerTool() {
 	const unit = settings.mode === "pixels" ? "px" : "%";
 
 	const previewSize: Size | null = firstFile
-		? computeOutputSize({
-				sourceWidth: firstFile.width,
-				sourceHeight: firstFile.height,
-				mode: settings.mode,
-				width: dims.width,
-				height: dims.height,
-				lockAspect: settings.lockAspect,
-				fit: settings.fit,
-			})
+		? computeOutputSize({ sourceWidth: firstFile.width, sourceHeight: firstFile.height, ...toRenderOptions(settings, firstFile) })
 		: null;
 
 	const effectiveMimes = files.map((entry) => resolveOutputMime(entry.file.type, settings.format));
@@ -175,7 +196,7 @@ export default function ImageResizerTool() {
 		settings.format === "image/webp" ||
 		(settings.format === "keep" && effectiveMimes.some(isLossy));
 	const nonEncodableNames = files
-		.filter((entry) => !isEncodable(entry.file.type.toLowerCase()))
+		.filter((entry) => !isEncodable(entry.file.type.toLowerCase()) && !isHeic(entry.file.type, entry.file.name))
 		.map((entry) => entry.file.name);
 	const keepHint =
 		settings.format === "keep" && nonEncodableNames.length > 0
@@ -185,6 +206,7 @@ export default function ImageResizerTool() {
 	const doneFiles = files.filter((entry) => entry.status === "done" && entry.result);
 
 	const updateDims = useCallback((next: Size) => {
+		sizeChosen.current = true;
 		setSettings((prev) =>
 			prev.mode === "pixels" ? { ...prev, pixel: next } : { ...prev, percent: next },
 		);
@@ -218,7 +240,8 @@ export default function ImageResizerTool() {
 
 	const handleLockChange = (lockAspect: boolean) => {
 		setSettings((prev) => {
-			if (!lockAspect) return { ...prev, lockAspect };
+			// Unlocked, "contain" would give the same size as the lock, so start with the crop.
+			if (!lockAspect) return { ...prev, lockAspect, fit: prev.fit === "contain" ? "cover" : prev.fit };
 			if (prev.mode === "percent") {
 				return { ...prev, lockAspect, percent: { ...prev.percent, height: prev.percent.width } };
 			}
@@ -232,6 +255,7 @@ export default function ImageResizerTool() {
 	};
 
 	const applyPreset = (preset: ResizePreset) => {
+		sizeChosen.current = true;
 		setSettings((prev) => ({
 			...prev,
 			mode: "pixels",
@@ -244,18 +268,22 @@ export default function ImageResizerTool() {
 
 	const handleFiles = useCallback(async (incoming: File[]) => {
 		const accepted: ResizeFile[] = [];
-		for (const file of incoming) {
-			if (!isSupportedImage(file.type, file.name)) {
-				toast.error(`${file.name}: unsupported format. Use JPEG, PNG, WebP, GIF, BMP, AVIF or SVG.`);
+		const problems: string[] = [];
+		for (const chosen of incoming) {
+			const heic = isHeic(chosen.type, chosen.name);
+			if (!heic && !isSupportedImage(chosen.type, chosen.name)) {
+				problems.push(`${chosen.name}: this file type is not supported. Use JPG, PNG, WebP, HEIC, GIF, BMP, AVIF or SVG.`);
 				continue;
 			}
-			if (file.size > MAX_FILE_BYTES) {
-				toast.error(`${file.name}: larger than ${formatBytes(MAX_FILE_BYTES, 0)}.`);
+			if (chosen.size > MAX_FILE_BYTES) {
+				problems.push(`${chosen.name}: larger than ${formatBytes(MAX_FILE_BYTES, 0)}.`);
 				continue;
 			}
+			// Most browsers give a HEIC file no type at all; the output format is chosen by it.
+			const file = heic && !/^image\/hei[cf]/.test(chosen.type) ? new File([chosen], chosen.name, { type: "image/heic" }) : chosen;
 			const previewUrl = URL.createObjectURL(file);
 			try {
-				const size = await readImageSize(file, previewUrl);
+				const size = await readImageSize(file, previewUrl, decode);
 				accepted.push({
 					id: makeId(),
 					file,
@@ -267,14 +295,16 @@ export default function ImageResizerTool() {
 				});
 			} catch (error: unknown) {
 				URL.revokeObjectURL(previewUrl);
-				toast.error(`${file.name}: ${errorMessage(error)}`);
+				problems.push(errorMessage(error).includes(file.name) ? errorMessage(error) : `${file.name}: ${errorMessage(error)}`);
 			}
 		}
+		setRefused(problems);
 		if (accepted.length === 0) return;
 		setFiles((prev) => [...prev, ...accepted]);
 		setSettings((prev) => {
 			if (prev.mode !== "pixels" || !prev.lockAspect || filesRef.current.length > 0) return prev;
 			const lead = accepted[0];
+			if (!sizeChosen.current) return { ...prev, pixel: { width: lead.width, height: lead.height } };
 			return { ...prev, pixel: { ...prev.pixel, height: heightForWidth(prev.pixel.width, lead.width / lead.height) } };
 		});
 	}, []);
@@ -293,6 +323,7 @@ export default function ImageResizerTool() {
 			return [];
 		});
 		setProgress(0);
+		setRefused([]);
 	};
 
 	const patchFile = (id: string, patch: Partial<ResizeFile>) =>
@@ -300,9 +331,9 @@ export default function ImageResizerTool() {
 
 	const resizeAll = async () => {
 		if (files.length === 0 || isProcessing) return;
-		const snapshot = toRenderOptions(settings);
 		const queue = filesRef.current;
 		setIsProcessing(true);
+		setUsedSettings(settings);
 		setProgress(0);
 		let failures = 0;
 
@@ -311,8 +342,8 @@ export default function ImageResizerTool() {
 			if (entry.result) URL.revokeObjectURL(entry.result.url);
 			patchFile(entry.id, { status: "processing", result: null, error: undefined });
 			try {
-				const result = await renderResized(entry.file, entry.previewUrl, snapshot);
-				patchFile(entry.id, { status: "done", result });
+				const result = await renderResized(entry.file, entry.previewUrl, toRenderOptions(settings, entry), decode);
+				patchFile(entry.id, { status: "done", result: keepIfBetter(entry, result) });
 			} catch (error: unknown) {
 				failures += 1;
 				patchFile(entry.id, { status: "error", error: errorMessage(error) });
@@ -363,13 +394,24 @@ export default function ImageResizerTool() {
 		<ToolShell>
 			<ToolDropzone
 				title={files.length === 0 ? "Click or drag images here" : "Add more images"}
-				subtitle="JPEG, PNG, WebP, GIF, BMP, AVIF or SVG · up to 50 MB each · processed in your browser"
-				accept="image/*"
+				subtitle="JPG, PNG, WebP, HEIC, GIF, BMP, AVIF or SVG, up to 50 MB each. One picture, several, or a whole folder."
+				accept="image/*,.heic,.heif"
 				multiple
+				directory
 				onFiles={handleFiles}
 				disabled={isProcessing}
 				icon={<ImageIcon aria-hidden="true" className="h-7 w-7 text-(--color-text-primary)" />}
 			/>
+
+			{refused.length > 0 && (
+				<div role="alert" className="space-y-1 text-sm [overflow-wrap:anywhere]">
+					{refused.map((line) => (
+						<p key={line} className="text-(--color-text-error)">
+							{line}
+						</p>
+					))}
+				</div>
+			)}
 
 			<ToolGrid>
 				<ToolGridMain>
@@ -442,6 +484,11 @@ export default function ImageResizerTool() {
 										{doneFiles.length > 1 ? `Download all (${doneFiles.length}) as ZIP` : "Download"}
 									</Button>
 								</div>
+								{!isProcessing && doneFiles.length > 0 && usedSettings !== null && usedSettings !== settings && (
+									<p role="status" className="mt-3 text-xs text-(--color-text-secondary)">
+										You changed the settings. The results above still have the earlier size: press {files.length === 1 ? "Resize image" : "Resize all"} again.
+									</p>
+								)}
 							</div>
 						)}
 					</ToolPanel>
@@ -499,21 +546,38 @@ export default function ImageResizerTool() {
 							/>
 						</div>
 
-						<ToolField label="Fit" fieldId="resize-fit">
-							<Select
-								value={settings.fit}
-								onValueChange={(value) => setSettings((prev) => ({ ...prev, fit: value as FitMode }))}
-							>
-								<SelectTrigger id="resize-fit" className="w-full" aria-label="Fit mode">
-									<SelectValue />
-								</SelectTrigger>
-								<SelectContent>
-									<SelectItem value="stretch">Exact size (stretch)</SelectItem>
-									<SelectItem value="contain">Fit inside (keep ratio)</SelectItem>
-									<SelectItem value="cover">Fill and crop (cover)</SelectItem>
-								</SelectContent>
-							</Select>
-						</ToolField>
+						{settings.lockAspect ? (
+							<p className="text-xs text-(--color-text-secondary)">
+								The whole picture is kept and fits inside this width and height. Unlock it to get an exact size.
+							</p>
+						) : (
+							<ToolField label="To reach the exact size" fieldId="resize-fit">
+								<Select
+									value={settings.fit}
+									onValueChange={(value) => setSettings((prev) => ({ ...prev, fit: value as FitMode }))}
+								>
+									<SelectTrigger id="resize-fit" className="w-full" aria-label="To reach the exact size">
+										<SelectValue />
+									</SelectTrigger>
+									<SelectContent>
+										<SelectItem value="cover">Crop the edges</SelectItem>
+										<SelectItem value="stretch">Stretch the picture</SelectItem>
+									</SelectContent>
+								</Select>
+							</ToolField>
+						)}
+
+						<div className="flex items-center justify-between gap-3">
+							<label htmlFor="resize-no-enlarge" className="text-sm text-(--color-text-primary)">
+								Do not enlarge small pictures
+							</label>
+							<Switch
+								id="resize-no-enlarge"
+								checked={settings.noEnlarge}
+								onCheckedChange={(noEnlarge) => setSettings((prev) => ({ ...prev, noEnlarge }))}
+								aria-label="Do not enlarge small pictures"
+							/>
+						</div>
 
 						<ToolField label="Output format" fieldId="resize-format" hint={keepHint}>
 							<Select
@@ -572,7 +636,7 @@ export default function ImageResizerTool() {
 					<ToolPanel>
 						<ToolSectionTitle
 							title="Social and web presets"
-							description="Sets pixel mode and the exact size. Use “Fill and crop” to avoid distortion."
+							description="Sets the exact size. The edges are cropped, so nothing is distorted."
 						/>
 						<div className="space-y-3">
 							{RESIZE_PRESET_GROUPS.map((group) => (
@@ -620,6 +684,9 @@ function FileRow({ entry, disabled, onRemove }: FileRowProps) {
 					<img
 						src={entry.result?.url ?? entry.previewUrl}
 						alt=""
+						// A browser without HEIC support shows nothing here until the result is ready.
+						onError={(event) => event.currentTarget.classList.add("invisible")}
+						onLoad={(event) => event.currentTarget.classList.remove("invisible")}
 						width={56}
 						height={56}
 						className={`h-14 w-14 object-cover ${DS.radius.lg} border border-(--color-border) bg-(--color-background-card)`}
@@ -646,6 +713,9 @@ function FileRow({ entry, disabled, onRemove }: FileRowProps) {
 							</span>
 						</p>
 					)}
+					{entry.result && (entry.result.width > entry.width || entry.result.height > entry.height) && (
+						<p className="text-xs text-(--color-text-secondary)">Enlarged, so it looks softer than the original.</p>
+					)}
 					{entry.status === "error" && entry.error && (
 						<p className="flex items-center gap-1 text-xs text-(--color-text-error)">
 							<AlertCircle aria-hidden="true" className="h-3 w-3 shrink-0" />
@@ -655,7 +725,10 @@ function FileRow({ entry, disabled, onRemove }: FileRowProps) {
 				</div>
 
 				<div className="flex items-center gap-1.5 shrink-0">
-					<Badge variant={badge.variant}>{badge.label}</Badge>
+					{/* A finished row shows its result, so a phone can use this space for the text. */}
+					<Badge variant={badge.variant} className={entry.status === "done" ? "hidden sm:inline-flex" : undefined}>
+						{badge.label}
+					</Badge>
 					{entry.result && (
 						<Button asChild variant="outline" size="icon" aria-label={`Download ${entry.result.name}`}>
 							<a href={entry.result.url} download={entry.result.name}>

@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "X / Twitter Post Image (1600×900)",
-	description: "In-feed images that don’t get cropped. Free X / Twitter Post Image (1600×900) on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "X (Twitter) Post Image Maker",
+	description: "Make an X (Twitter) post image in 16:9, square or 3:4. All three are shown uncropped as a single picture. Checks the 5 MB upload limit.",
 	route: "/x-post-image",
 	category: "social",
 });

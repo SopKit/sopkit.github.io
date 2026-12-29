@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF to CBZ",
-	description: "Render selected PDF pages into an ordered comic book archive. Free PDF to CBZ on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Convert a PDF comic to CBZ for your tablet or e-reader. Choose JPEG or PNG, DPI and page range. Pages are named so that every reader keeps the order.",
 	route: "/pdf-to-cbz",
 	category: "pdf",
 });

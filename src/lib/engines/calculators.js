@@ -1,7 +1,6 @@
 "use client";
 
-import { createElement, useEffect, useRef, useState } from 'react';
-import { choiceInput, numberInput, textInput, useWorkspaceWebMcp } from './webmcp-shim.ts';
+import { lazy } from 'react';
 
 const field = (name, label, value, type = 'number', options) => ({
   name,
@@ -12,27 +11,17 @@ const field = (name, label, value, type = 'number', options) => ({
 });
 const text = (name, label, value) => field(name, label, value, 'text');
 const choice = (name, label, options, value = options[0]) => field(name, label, value, 'select', options);
-const multiline = (name, label, value) => field(name, label, value, 'textarea');
 const check = (name, label, value = false) => field(name, label, value, 'checkbox');
-const rate = (value) => value / 100;
 
 function format(value, digits = 8) {
   if (!Number.isFinite(value)) return String(value);
   if (digits >= 4 && value !== 0 && Math.abs(value) < 10 ** -digits) return value.toExponential(digits - 1);
   return value.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
-
-const amount = (value) => format(value, 2);
 const lines = (values) => Object.entries(values).map(([label, value]) => `${label}: ${value}`).join('\n');
-const asFile = (name, data, type) => [{ name, blob: new Blob([data], { type }) }];
 
 function requireValue(valid, message) {
   if (!valid) throw new Error(message);
-}
-
-function nonzero(value, label) {
-  requireValue(value !== 0, `${label} must be nonzero.`);
-  return value;
 }
 
 function positive(value, label) {
@@ -46,16 +35,6 @@ function integer(value, label, min = 1, max = 10_000) {
     `${label} must be a whole number between ${min} and ${max}.`,
   );
   return value;
-}
-
-function numericList(raw) {
-  const numbers = raw
-    .trim()
-    .split(/[\s,;]+/)
-    .filter(Boolean)
-    .map(Number);
-  requireValue(numbers.length && numbers.every(Number.isFinite), 'Enter a list of valid numbers.');
-  return numbers;
 }
 
 function define(fields, run) {
@@ -76,196 +55,20 @@ function define(fields, run) {
   };
 }
 
-const day = 86400;
-const gregorianYear = day * 365.2425;
-const usGallonLiters = 3.785411784;
-const imperialGallonLiters = 4.54609;
-const fuelEconomy = {
-  'Kilometers per liter': 1,
-  'Miles per liter': 1.609344,
-  'Kilometers per US gallon': 1 / usGallonLiters,
-  'Kilometers per imperial gallon': 1 / imperialGallonLiters,
-  'Miles per US gallon (MPG)': 1.609344 / usGallonLiters,
-  'Miles per imperial gallon (MPG)': 1.609344 / imperialGallonLiters,
-  'Liters per 100 kilometers': (value) => 100 / value,
-};
-
-const units = {
-  Length: {
-    Millimeter: 0.001,
-    Centimeter: 0.01,
-    Meter: 1,
-    Kilometer: 1000,
-    Inch: 0.0254,
-    Foot: 0.3048,
-    Yard: 0.9144,
-    Mile: 1609.344,
-    'Nautical mile': 1852,
-  },
-  Weight: {
-    Milligram: 0.000001,
-    Gram: 0.001,
-    Kilogram: 1,
-    Tonne: 1000,
-    Ounce: 0.028349523125,
-    Pound: 0.45359237,
-    Stone: 6.35029318,
-    'US ton': 907.18474,
-  },
-  Temperature: {
-    Celsius: (v) => v,
-    Fahrenheit: (v, reverse) => (reverse ? (v * 9) / 5 + 32 : ((v - 32) * 5) / 9),
-    Kelvin: (v, reverse) => (reverse ? v + 273.15 : v - 273.15),
-  },
-  Speed: {
-    'Meters per second': 1,
-    'Kilometers per hour': 1 / 3.6,
-    'Miles per hour': 0.44704,
-    Knot: 1852 / 3600,
-    'Feet per second': 0.3048,
-  },
-  Area: {
-    'Square meter': 1,
-    'Square centimeter': 0.0001,
-    'Square kilometer': 1e6,
-    'Square inch': 0.00064516,
-    'Square foot': 0.09290304,
-    'Square yard': 0.83612736,
-    Acre: 4046.8564224,
-    Hectare: 10000,
-  },
-  Volume: {
-    Milliliter: 0.001,
-    Liter: 1,
-    'Cubic meter': 1000,
-    'US gallon': 3.785411784,
-    'US quart': 0.946352946,
-    'US pint': 0.473176473,
-    'US cup': 0.2365882365,
-    'US fluid ounce': 0.0295735295625,
-    'UK gallon': 4.54609,
-  },
-  Data: {
-    Bit: 0.125,
-    Nibble: 0.5,
-    Byte: 1,
-    Kilobit: 1e3 / 8,
-    Kilobyte: 1e3,
-    Megabit: 1e6 / 8,
-    Megabyte: 1e6,
-    Gigabit: 1e9 / 8,
-    Gigabyte: 1e9,
-    Terabit: 1e12 / 8,
-    Terabyte: 1e12,
-    Petabit: 1e15 / 8,
-    Petabyte: 1e15,
-    Kibibit: 1024 / 8,
-    Kibibyte: 1024,
-    Mebibit: 1024 ** 2 / 8,
-    Mebibyte: 1024 ** 2,
-    Gibibit: 1024 ** 3 / 8,
-    Gibibyte: 1024 ** 3,
-    Tebibit: 1024 ** 4 / 8,
-    Tebibyte: 1024 ** 4,
-    Pebibit: 1024 ** 5 / 8,
-    Pebibyte: 1024 ** 5,
-  },
-  Time: {
-    Nanosecond: 1e-9,
-    Microsecond: 1e-6,
-    Millisecond: 0.001,
-    Second: 1,
-    Minute: 60,
-    Hour: 3600,
-    Day: day,
-    Week: day * 7,
-    Fortnight: day * 14,
-    'Month (average)': gregorianYear / 12,
-    'Year (average)': gregorianYear,
-    'Decade (average)': gregorianYear * 10,
-    'Century (average)': gregorianYear * 100,
-  },
-  'Fuel economy': fuelEconomy,
-  Energy: {
-    Joule: 1,
-    Kilojoule: 1000,
-    Calorie: 4.184,
-    Kilocalorie: 4184,
-    'Watt-hour': 3600,
-    'Kilowatt-hour': 3600000,
-    BTU: 1055.05585262,
-  },
-  Pressure: {
-    Pascal: 1,
-    Kilopascal: 1000,
-    Bar: 100000,
-    Atmosphere: 101325,
-    PSI: 6894.757293168,
-    mmHg: 133.322387415,
-  },
-};
-
-function convertUnit(source, target, value) {
-  const group = Object.values(units).find((unit) => Object.hasOwn(unit, source) && Object.hasOwn(unit, target));
-  requireValue(group, 'Choose two units that measure the same quantity.');
-  if (group === fuelEconomy) positive(value, 'Fuel economy');
-  const base = typeof group[source] === 'function' ? group[source](value, false) : group[source] * value;
-  const result = typeof group[target] === 'function' ? group[target](base, true) : base / group[target];
-  requireValue(Number.isFinite(result), 'The converted number exceeds the supported range.');
-  return `${format(value)} ${source} = ${format(result, 10)} ${target}`;
-}
-
-function converter(group, from, to) {
-  const options = group ? Object.keys(units[group]) : Object.values(units).flatMap(Object.keys);
-  return define(
-    [field('value', 'Value', 1), choice('from', 'From', options, from), choice('to', 'To', options, to)],
-    ({ value, from: source, to: target }) => convertUnit(source, target, value),
-  );
-}
-
-function gcd(a, b) {
-  a = a < 0n ? -a : a;
-  b = b < 0n ? -b : b;
-  while (b !== 0n) [a, b] = [b, a % b];
-  return a;
-}
-
-function decimalInteger(value) {
-  const [coefficient, exponent] = value.toExponential().split('e');
-  const [whole, fractionPart = ''] = coefficient.split('.');
-  return [BigInt(whole + fractionPart), Number(exponent) - fractionPart.length];
-}
-
-function billSplit() {
-  return define(
-    [field('bill', 'Bill amount', 84.5), field('tip', 'Tip (%)', 20), field('people', 'People', 4)],
-    ({ bill, tip, people }) => {
-      integer(people, 'People');
-      const gratuity = bill * rate(tip);
-      return lines({
-        Tip: amount(gratuity),
-        Total: amount(bill + gratuity),
-        'Each person pays': amount((bill + gratuity) / people),
-      });
-    },
-  );
-}
-
 function ratioSolver() {
-  return define([field('a', 'A', 6), field('b', 'B', 8), field('c', 'C', 15)], ({ a, b, c }) => {
-    nonzero(a, 'A');
-    nonzero(b, 'B');
-    const [digitsA, exponentA] = decimalInteger(a);
-    const [digitsB, exponentB] = decimalInteger(b);
-    const commonExponent = Math.min(exponentA, exponentB);
-    const first = digitsA * 10n ** BigInt(exponentA - commonExponent);
-    const second = digitsB * 10n ** BigInt(exponentB - commonExponent);
-    const divisor = gcd(first, second) * (second < 0n ? -1n : 1n);
-    return lines({
-      'A : B': `${first / divisor} : ${second / divisor}`,
-      'X in A : B = C : X': format((b * c) / a),
-    });
-  });
+  return {
+    ...define(
+      [
+        text('a', 'First number (A)', '6'),
+        text('b', 'Second number (B)', '8'),
+        text('known', 'New number to scale to', '15'),
+        choice('side', 'The new number replaces', ['A', 'B']),
+        text('amount', 'Amount to split in this ratio (optional)', ''),
+      ],
+      async (values) => (await import('../calculators/ratio')).ratioReport(values),
+    ),
+    action: 'Calculate ratio',
+  };
 }
 
 const numbers = {
@@ -276,76 +79,7 @@ const numbers = {
     action: 'Calculate change',
   },
   'ratio-calculator': ratioSolver(),
-  'split-bill': billSplit(),
-  'aspect-ratio': define(
-    [
-      field('width', 'Width', 1920),
-      field('height', 'Height', 1080),
-      field('target', 'Target dimension', 1280),
-      choice('axis', 'Scale by', ['Width', 'Height']),
-    ],
-    ({ width, height, target, axis }) => {
-      integer(width, 'Width', 1, 1000000);
-      integer(height, 'Height', 1, 1000000);
-      positive(target, 'Target dimension');
-      const common = Number(gcd(BigInt(width), BigInt(height)));
-      const scale = target / (axis === 'Width' ? width : height);
-      return lines({
-        Ratio: `${width / common}:${height / common}`,
-        'Scaled dimensions': `${format(Math.round(width * scale))} × ${format(Math.round(height * scale))}`,
-      });
-    },
-  ),
-  'dpi-calculator': define(
-    [field('pixels', 'Pixels', 3000), field('inches', 'Inches', 10), field('dpi', 'Target DPI', 300)],
-    ({ pixels, inches, dpi }) =>
-      lines({
-        'Actual DPI': format(positive(pixels, 'Pixels') / positive(inches, 'Inches')),
-        'Print inches at target DPI': format(pixels / positive(dpi, 'Target DPI')),
-        'Pixels required at target DPI': format(inches * dpi),
-      }),
-  ),
-  'resolution-calculator': define(
-    [
-      field('width', 'Width (pixels)', 3840),
-      field('height', 'Height (pixels)', 2160),
-      field('diagonal', 'Diagonal (inches)', 27),
-    ],
-    ({ width, height, diagonal }) => {
-      integer(width, 'Width', 1, 1000000);
-      integer(height, 'Height', 1, 1000000);
-      const common = Number(gcd(BigInt(width), BigInt(height)));
-      return lines({
-        Megapixels: format((width * height) / 1e6, 4),
-        'Aspect ratio': `${width / common}:${height / common}`,
-        'Pixels per inch': format(Math.hypot(width, height) / positive(diagonal, 'Diagonal'), 2),
-      });
-    },
-  ),
-  'scientific-calculator': define(
-    [text('expression', 'Expression', 'sin(30) + 2^3 + 5!'), choice('angle', 'Angles in', ['Degrees', 'Radians'])],
-    async ({ expression, angle }) => {
-      const { evaluate, formatAnswer } = await import('../calculators/scientific');
-      return formatAnswer(evaluate(expression, { angle: angle === 'Radians' ? 'rad' : 'deg' }));
-    },
-  ),
-  'weighted-average': define(
-    [multiline('values', 'Values', '85, 90, 92'), multiline('weights', 'Weights', '20, 30, 50')],
-    ({ values, weights }) => {
-      const list = numericList(values);
-      const factors = numericList(weights);
-      requireValue(
-        list.length === factors.length && factors.every((v) => v >= 0),
-        'Enter one nonnegative weight per value.',
-      );
-      const total = factors.reduce((sum, v) => sum + v, 0);
-      return lines({
-        'Weighted average': format(
-          list.reduce((sum, v, i) => sum + v * factors[i], 0) / positive(total, 'Sum of weights'),
-        ),
-      });
-    },
-  ),
+  'weighted-average': { Component: lazy(() => import('@/components/tools/calculators/WeightedAverageCalculator')) },
   'gcd-lcm': {
     ...define([text('numbers', 'Whole numbers, separated by commas or spaces', '84, 126')], async ({ numbers: list }) =>
       (await import('../calculators/integers')).gcdLcmReport(list),
@@ -396,42 +130,6 @@ const numbers = {
   },
 };
 
-const dayMs = 86400000;
-
-function yearStart(year) {
-  const date = new Date(0);
-  date.setUTCFullYear(year, 0, 1);
-  return +date;
-}
-
-function dateOnly(raw) {
-  requireValue(/^\d{4}-\d{2}-\d{2}$/.test(raw), 'Use the date format YYYY-MM-DD.');
-  const date = new Date(`${raw}T00:00:00Z`);
-  requireValue(Number.isFinite(+date) && date.toISOString().slice(0, 10) === raw, 'Enter a valid calendar date.');
-  return date;
-}
-
-function timedate(date, timeZone) {
-  return Intl.DateTimeFormat('en-US', { timeZone, dateStyle: 'medium', timeStyle: 'long' }).format(date);
-}
-
-const exampleStart = '2026-04-15';
-const zones = [
-  'UTC',
-  'America/New_York',
-  'America/Los_Angeles',
-  'America/Chicago',
-  'America/Sao_Paulo',
-  'Europe/London',
-  'Europe/Paris',
-  'Africa/Johannesburg',
-  'Asia/Dubai',
-  'Asia/Kolkata',
-  'Asia/Tokyo',
-  'Australia/Sydney',
-  'Pacific/Auckland',
-];
-
 function durationSeconds(raw) {
   const value = raw.trim();
   const colon = value.match(/^(\d+):(\d{1,2})(?::(\d{1,2}(?:\.\d+)?))?$/);
@@ -449,507 +147,17 @@ function durationSeconds(raw) {
   return parts.reduce((sum, [, count, unit]) => sum + +count * { d: 86400, h: 3600, m: 60, s: 1 }[unit.toLowerCase()], 0);
 }
 
-function clockTime(seconds, fraction = false) {
-  const sign = seconds < 0 ? '−' : '';
-  const total = Math.abs(seconds);
-  const sec = Math.floor(total % 60);
-  return `${sign}${[Math.floor(total / 3600), Math.floor((total / 60) % 60), sec]
-    .map((v) => String(v).padStart(2, '0'))
-    .join(':')}${fraction ? `.${String(Math.floor(total * 10) % 10)}` : ''}`;
-}
-
 const dates = {
-  'week-number': define([text('value', 'Date (YYYY-MM-DD)', exampleStart)], ({ value }) => {
-    const date = dateOnly(value);
-    const weekday = date.getUTCDay() || 7;
-    const monday = new Date(+date - (weekday - 1) * dayMs);
-    const thursday = new Date(+monday + 3 * dayMs);
-    const year = thursday.getUTCFullYear();
-    const week = Math.ceil(((+thursday - yearStart(year)) / dayMs + 1) / 7);
-    const dayOfYear = (+date - yearStart(date.getUTCFullYear())) / dayMs + 1;
-    return lines({
-      'ISO week': `${year}-W${String(week).padStart(2, '0')}`,
-      'Day of year': dayOfYear,
-      Monday: monday.toISOString().slice(0, 10),
-      Sunday: new Date(+monday + 6 * dayMs).toISOString().slice(0, 10),
-    });
-  }),
 };
-
-function secureRandomInteger(low, high) {
-  requireValue(
-    Number.isSafeInteger(low) && Number.isSafeInteger(high) && low <= high,
-    'Enter a valid whole-number range.',
-  );
-  const base = BigInt(low);
-  const span = BigInt(high) - base + 1n;
-  const ceiling = (2n ** 64n / span) * span;
-  const draw = new BigUint64Array(1);
-  do {
-    crypto.getRandomValues(draw);
-  } while (draw[0] >= ceiling);
-  return Number(base + (draw[0] % span));
-}
-
-function sampleWithoutReplacement(count, low, high) {
-  const span = BigInt(high) - BigInt(low) + 1n;
-  requireValue(
-    span <= BigInt(Number.MAX_SAFE_INTEGER) && span >= count,
-    'The range must contain enough distinct values and span at most 2⁵³ − 1 values.',
-  );
-  const assigned = new Map();
-  const result = [];
-  for (let i = 0; i < count; i++) {
-    const next = secureRandomInteger(i, Number(span) - 1);
-    result.push((assigned.get(next) ?? next) + low);
-    assigned.set(next, assigned.get(i) ?? i);
-  }
-  return result;
-}
-
-const smallWords =
-  'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(
-    ' ',
-  );
-const tensWords = 'zero ten twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
-const magnitudes = [
-  '',
-  'thousand',
-  'million',
-  'billion',
-  'trillion',
-  'quadrillion',
-  'quintillion',
-  'sextillion',
-  'septillion',
-  'octillion',
-  'nonillion',
-  'decillion',
-];
-
-function asEnglishInteger(raw) {
-  const value = raw.replace(/^0+(?=\d)/, '');
-  if (value === '0') return 'zero';
-  requireValue(value.length <= 3 * magnitudes.length, 'Enter up to 36 digits before the decimal.');
-  const blocks = [];
-  for (let end = value.length, magnitude = 0; end > 0; end -= 3, magnitude++) {
-    const block = Number(value.slice(Math.max(0, end - 3), end));
-    if (block === 0) continue;
-    const hundreds = Math.floor(block / 100);
-    const rest = block % 100;
-    let words = hundreds ? `${smallWords[hundreds]} hundred` : '';
-    if (rest) {
-      const phrase =
-        rest < 20 ? smallWords[rest] : tensWords[Math.floor(rest / 10)] + (rest % 10 ? `-${smallWords[rest % 10]}` : '');
-      words += (words ? ' ' : '') + phrase;
-    }
-    blocks.unshift(words + (magnitude ? ` ${magnitudes[magnitude]}` : ''));
-  }
-  return blocks.join(' ');
-}
 
 const numberTools = {
   'prime-checker': {
     ...define([text('number', 'Whole number', '97')], async ({ number }) => (await import('../calculators/integers')).primeReport(number)),
     action: 'Check number',
   },
-  'random-picker': define(
-    [multiline('items', 'One entry per line', 'Ada\nLin\nMo'), choice('mode', 'Operation', ['Pick winners', 'Shuffle']), field('count', 'Winners', 1)],
-    ({ items, mode, count }) => {
-      const entries = items
-        .split(/\r?\n/)
-        .map((v) => v.trim())
-        .filter(Boolean);
-      requireValue(entries.length, 'Enter at least one entry.');
-      const pickCount = mode === 'Shuffle' ? entries.length : integer(count, 'Winners', 1, entries.length);
-      return sampleWithoutReplacement(pickCount, 0, entries.length - 1)
-        .map((i) => entries[i])
-        .join('\n');
-    },
-  ),
-  'amount-in-words': define(
-    [text('value', 'Amount', '1234.56'), choice('currency', 'Currency', ['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'INR'])],
-    ({ value, currency }) => {
-      const raw = value.replace(/,/g, '').trim();
-      requireValue(/^[+-]?\d+(?:\.\d{1,2})?$/.test(raw), 'Enter a monetary amount with up to two decimal places.');
-      const [main, fractional = ''] = raw.replace(/^[+-]/, '').split('.');
-      const unitNames = {
-        USD: ['US dollar', 'US dollars', 'cent', 'cents'],
-        EUR: ['euro', 'euros', 'cent', 'cents'],
-        GBP: ['pound', 'pounds', 'penny', 'pence'],
-        CAD: ['Canadian dollar', 'Canadian dollars', 'cent', 'cents'],
-        AUD: ['Australian dollar', 'Australian dollars', 'cent', 'cents'],
-        INR: ['rupee', 'rupees', 'paisa', 'paise'],
-      }[currency];
-      const subunit = fractional.padEnd(2, '0');
-      return `${raw.startsWith('-') ? 'minus ' : ''}${asEnglishInteger(main)} ${unitNames[BigInt(main) === 1n ? 0 : 1]} and ${asEnglishInteger(subunit)} ${unitNames[Number(subunit) === 1 ? 2 : 3]}`;
-    },
-  ),
 };
 
-function notifyTimer(audio) {
-  if (!audio || audio.state !== 'running') return;
-  const tone = audio.createOscillator();
-  const volume = audio.createGain();
-  tone.frequency.value = 660;
-  volume.gain.setValueAtTime(0.15, audio.currentTime);
-  volume.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.5);
-  tone.connect(volume).connect(audio.destination);
-  tone.start();
-  tone.stop(audio.currentTime + 0.5);
-  tone.onended = () => {
-    tone.disconnect();
-    volume.disconnect();
-  };
-}
-
-function Control({ children, onClick, disabled }) {
-  return createElement(
-    'button',
-    {
-      type: 'button',
-      className:
-        'inline-flex items-center justify-center rounded-xl border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground hover:bg-muted disabled:opacity-50',
-      onClick,
-      disabled,
-    },
-    children,
-  );
-}
-
-function Workspace({ children }) {
-  return createElement('div', { className: 'space-y-4' }, children);
-}
-
-function TimerPanel({ tool }) {
-  const mode = tool.slug;
-  const stopwatch = mode === 'stopwatch';
-  const pomodoro = mode === 'pomodoro-timer';
-  const [minutes, setMinutes] = useState(pomodoro ? 25 : 5);
-  const [seconds, setSeconds] = useState(0);
-  const [shortBreak, setShortBreak] = useState(5);
-  const [longBreak, setLongBreak] = useState(15);
-  const [round, setRound] = useState(0);
-  const [phase, setPhase] = useState('Focus');
-  const [running, setRunning] = useState(false);
-  const [elapsed, setElapsed] = useState(0);
-  const [laps, setLaps] = useState([]);
-  const [sound, setSound] = useState(true);
-  const starting = useRef(0);
-  const before = useRef(0);
-  const audio = useRef(null);
-
-  useEffect(
-    () => () => {
-      if (audio.current?.state && audio.current.state !== 'closed') void audio.current.close().catch(() => {});
-    },
-    [],
-  );
-
-  const duration = stopwatch
-    ? Infinity
-    : Math.max(0, 60 * (phase === 'Short break' ? +shortBreak : phase === 'Long break' ? +longBreak : +minutes) + (pomodoro ? 0 : +seconds));
-  const done = !stopwatch && elapsed >= duration;
-
-  useEffect(() => {
-    if (!running) return undefined;
-    const id = setInterval(() => {
-      const current = before.current + (performance.now() - starting.current) / 1000;
-      if (current >= duration) {
-        setRunning(false);
-        setElapsed(duration);
-        before.current = duration;
-        if (sound) notifyTimer(audio.current);
-      } else {
-        setElapsed(current);
-      }
-    }, 40);
-    return () => clearInterval(id);
-  }, [running, duration, sound]);
-
-  function toggle() {
-    if (running) {
-      before.current += (performance.now() - starting.current) / 1000;
-      setElapsed(Math.min(before.current, duration));
-    } else {
-      const Audio = window.AudioContext ?? window.webkitAudioContext;
-      if (!stopwatch && sound && Audio) {
-        try {
-          audio.current ??= new Audio();
-          if (audio.current.state === 'suspended') void audio.current.resume().catch(() => {});
-        } catch {
-          audio.current = null;
-        }
-      }
-      starting.current = performance.now();
-    }
-    setRunning(!running);
-  }
-
-  function reset() {
-    setRunning(false);
-    setElapsed(0);
-    setLaps([]);
-    before.current = 0;
-  }
-
-  function advance() {
-    reset();
-    if (phase === 'Focus') {
-      const completed = round + Number(done && duration > 0);
-      setRound(completed);
-      setPhase(completed > round && completed % 4 === 0 ? 'Long break' : 'Short break');
-    } else {
-      setPhase('Focus');
-    }
-  }
-
-  const input = (label, value, setter, max = 1440) =>
-    createElement(
-      'label',
-      { key: label, className: 'flex flex-col gap-1.5 text-sm font-medium text-foreground' },
-      createElement('span', null, label),
-      createElement('input', {
-        type: 'number',
-        min: 0,
-        max,
-        step: 1,
-        value,
-        disabled: running || elapsed > 0,
-        className:
-          'w-28 bg-background border border-border rounded-xl px-3 py-2 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50',
-        onChange: (event) => {
-          const next = event.target.value;
-          setter(next === '' ? '' : Math.min(max, Math.max(0, Math.trunc(Number(next)))));
-        },
-      }),
-    );
-
-  const actions = ['status', 'start', 'pause', 'reset', ...(stopwatch ? ['lap'] : []), ...(pomodoro ? ['next_phase'] : [])];
-  useWorkspaceWebMcp(
-    tool,
-    {
-      action: choiceInput('Timer action, defaults to status.', actions),
-      ...(!stopwatch ? { minutes: numberInput(pomodoro ? 'Focus minutes.' : 'Minutes.', 0, 1440) } : {}),
-      ...(!stopwatch && !pomodoro ? { seconds: numberInput('Additional seconds.', 0, 59) } : {}),
-      ...(pomodoro
-        ? {
-            short_break: numberInput('Short break minutes.', 0, 1440),
-            long_break: numberInput('Long break minutes.', 0, 1440),
-          }
-        : {}),
-    },
-    {
-      description:
-        'Control this timer or read its current state. Duration settings can be updated while the timer is stopped and reset.',
-    },
-    (args) => {
-      const action = args.action ?? 'status';
-      const configuring = [args.minutes, args.seconds, args.short_break, args.long_break].some((value) => value != null);
-      if (configuring) {
-        if (running || elapsed > 0) throw new Error('Reset the timer before changing its duration.');
-        if (action !== 'status') throw new Error('Set the duration first, then start the timer in a separate call.');
-        if (args.minutes != null) setMinutes(args.minutes);
-        if (args.seconds != null) setSeconds(args.seconds);
-        if (args.short_break != null) setShortBreak(args.short_break);
-        if (args.long_break != null) setLongBreak(args.long_break);
-        return { status: 'ok', message: 'Duration updated.' };
-      }
-      if (action === 'start') {
-        if (done) throw new Error('Reset the timer before starting it.');
-        if (!running) toggle();
-      }
-      if (action === 'pause' && running) toggle();
-      if (action === 'reset') reset();
-      if (action === 'lap') {
-        if (!running) throw new Error('Start the stopwatch before recording a lap.');
-        setLaps((current) => [...current, elapsed]);
-      }
-      if (action === 'next_phase') advance();
-      return action === 'status'
-        ? {
-            status: 'ok',
-            running,
-            elapsedSeconds: elapsed,
-            ...(stopwatch ? { lapCount: laps.length } : { remainingSeconds: Math.max(0, duration - elapsed) }),
-            ...(pomodoro ? { phase } : {}),
-          }
-        : { status: 'ok', action };
-    },
-  );
-
-  const shown = stopwatch ? elapsed : Math.max(0, Math.ceil(duration - elapsed));
-  return createElement(
-    Workspace,
-    { tool },
-    pomodoro &&
-      createElement(
-        'p',
-        { className: 'text-sm font-medium text-muted-foreground' },
-        `${phase} · ${round} focus ${round === 1 ? 'round' : 'rounds'} complete`,
-      ),
-    !stopwatch &&
-      createElement(
-        'div',
-        { className: 'flex flex-wrap items-end gap-4' },
-        input(pomodoro ? 'Focus minutes' : 'Minutes', minutes, setMinutes),
-        pomodoro ? input('Short break minutes', shortBreak, setShortBreak) : input('Seconds', seconds, setSeconds, 59),
-        pomodoro && input('Long break minutes', longBreak, setLongBreak),
-        createElement(
-          'label',
-          {
-            className:
-              'inline-flex items-center gap-2 bg-background border border-border rounded-xl px-3 py-2 text-sm font-medium text-foreground cursor-pointer select-none',
-          },
-          createElement('input', {
-            type: 'checkbox',
-            checked: sound,
-            className: 'h-4 w-4 accent-primary',
-            onChange: (event) => setSound(event.target.checked),
-          }),
-          'Sound',
-        ),
-      ),
-    createElement(
-      'p',
-      {
-        className: 'font-mono text-4xl sm:text-6xl font-extrabold tracking-tight tabular-nums text-foreground my-4',
-        'aria-label': 'Elapsed or remaining time',
-      },
-      clockTime(shown, stopwatch),
-    ),
-    createElement(
-      'div',
-      { className: 'flex flex-wrap gap-2.5' },
-      createElement(Control, { onClick: toggle, disabled: done }, running ? 'Pause' : elapsed > 0 ? 'Resume' : 'Start'),
-      createElement(Control, { onClick: reset, disabled: !running && elapsed === 0 }, 'Reset'),
-      stopwatch && createElement(Control, { onClick: () => setLaps([...laps, elapsed]), disabled: !running }, 'Lap'),
-      pomodoro && createElement(Control, { onClick: advance }, 'Next phase'),
-    ),
-    done &&
-      duration > 0 &&
-      createElement(
-        'p',
-        {
-          role: 'status',
-          className: 'rounded-xl border border-border bg-muted px-3 py-2 text-sm font-medium text-foreground',
-        },
-        'Time is up.',
-      ),
-    laps.length > 0 &&
-      createElement(
-        'ol',
-        {
-          className:
-            'space-y-1.5 rounded-xl border border-border bg-background p-3 font-mono text-sm text-foreground list-decimal list-inside',
-        },
-        laps.map((lap, index) =>
-          createElement(
-            'li',
-            { key: index },
-            `${clockTime(lap - (laps[index - 1] ?? 0), true)} split · ${clockTime(lap, true)} total`,
-          ),
-        ),
-      ),
-  );
-}
-
-function ClockPanel({ tool }) {
-  const countdown = tool.slug === 'countdown-timer';
-  const [now, setNow] = useState(Date.now);
-  const [target, setTarget] = useState(() => {
-    const local = new Date(Date.now() + dayMs);
-    return new Date(+local - local.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-  });
-
-  useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 250);
-    return () => clearInterval(id);
-  }, []);
-
-  useWorkspaceWebMcp(
-    tool,
-    countdown
-      ? {
-          target: {
-            ...textInput('Target date and time in the browser’s local time zone.', 16),
-            pattern: '^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$',
-          },
-        }
-      : {
-          zone: choiceInput('Optional time zone. Omit for all displayed zones.', zones),
-        },
-    {
-      description: countdown
-        ? 'Set the local countdown target or read its remaining seconds.'
-        : 'Read the current times shown in the world clock.',
-      readOnly: !countdown,
-    },
-    (args) => {
-      if (!countdown) {
-        return {
-          status: 'ok',
-          times: (args.zone ? [args.zone] : zones).map((zone) => ({ zone, time: timedate(now, zone) })),
-        };
-      }
-      const when = args.target ?? target;
-      const timestamp = +new Date(when);
-      if (!Number.isFinite(timestamp)) throw new Error('Enter a valid local date and time.');
-      if (args.target) setTarget(args.target);
-      return { status: 'ok', target: when, secondsToTarget: Math.ceil((timestamp - now) / 1000) };
-    },
-  );
-
-  if (countdown) {
-    const delta = Math.ceil((+new Date(target) - now) / 1000);
-    const days = Math.floor(Math.abs(delta) / 86400);
-    const display = `${days ? `${days}d ` : ''}${clockTime(Math.abs(delta) % 86400)}`;
-    return createElement(
-      Workspace,
-      { tool },
-      createElement(
-        'label',
-        { className: 'flex flex-col gap-1.5 max-w-xs text-sm font-medium text-foreground' },
-        createElement('span', null, 'Target date and time'),
-        createElement('input', {
-          type: 'datetime-local',
-          value: target,
-          className:
-            'bg-background border border-border rounded-xl px-3 py-2 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring',
-          onChange: (event) => setTarget(event.target.value),
-        }),
-      ),
-      createElement(
-        'p',
-        { className: 'font-mono text-4xl sm:text-6xl font-extrabold tracking-tight tabular-nums text-foreground my-4' },
-        target ? display : 'Choose a date',
-      ),
-      target && createElement('p', { className: 'text-sm font-medium text-muted-foreground' }, delta >= 0 ? 'Remaining' : 'Since target'),
-    );
-  }
-
-  return createElement(
-    Workspace,
-    { tool },
-    createElement(
-      'dl',
-      { className: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3' },
-      zones.map((zone) =>
-        createElement(
-          'div',
-          { key: zone, className: 'rounded-xl border border-border bg-background p-3.5 space-y-1' },
-          createElement('dt', { className: 'text-xs font-mono uppercase tracking-wider text-muted-foreground' }, zone.replaceAll('_', ' ')),
-          createElement('dd', { className: 'm-0 text-sm font-semibold text-foreground' }, timedate(now, zone)),
-        ),
-      ),
-    ),
-  );
-}
-
 const clocks = {
-  stopwatch: { Component: TimerPanel },
-  timer: { Component: TimerPanel },
-  'world-clock': { Component: ClockPanel },
 };
 
 const health = {
@@ -1025,54 +233,44 @@ const health = {
 const qrStyling = [
   choice('format', 'Output format', ['PNG', 'SVG']),
   choice('correction', 'Error correction', ['L', 'M', 'Q', 'H'], 'M'),
-  field('size', 'Image size (px)', 384),
+  field('size', 'Image size (px)', 512),
   field('dark', 'Foreground color', '#101010', 'color'),
   field('light', 'Background color', '#ffffff', 'color'),
 ];
 
-const wifiEscape = (value) => value.replace(/[\\;,:"]/g, '\\$&');
-
-function wifiPayload({ ssid, security, password, hidden }) {
-  requireValue(ssid.trim(), 'Enter the network name.');
-  const encryption = { WPA: 'WPA', WEP: 'WEP', Open: 'nopass' }[security];
-  requireValue(encryption === 'nopass' || password, 'Enter the network password.');
-  return `WIFI:T:${encryption};S:${wifiEscape(ssid)};${encryption === 'nopass' ? '' : `P:${wifiEscape(password)};`}H:${hidden ? 'true' : 'false'};;`;
-}
-
-function contactPayload({ first, last, organization, phone, email, web }) {
-  const clean = (value) => value.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[;,]/g, '\\$&');
-  const name = `${first} ${last}`.trim();
-  requireValue(name, 'Enter a contact name.');
-  const details = {
-    ORG: organization,
-    'TEL;TYPE=VOICE': phone,
-    'EMAIL;TYPE=INTERNET': email,
-    URL: web,
-  };
-  return [
-    'BEGIN:VCARD',
-    'VERSION:3.0',
-    `N:${clean(last)};${clean(first)};;;`,
-    `FN:${clean(name)}`,
-    ...Object.entries(details)
-      .filter(([, value]) => value.trim())
-      .map(([label, value]) => `${label}:${clean(value)}`),
-    'END:VCARD',
-  ].join('\r\n');
-}
-
-async function makeQr(payload, { format: fileFormat, correction, size, dark, light }) {
-  requireValue(payload.trim(), 'Enter some content to encode.');
+async function makeQr(payload, { format: fileFormat, correction, size, dark, light }, notes = []) {
   integer(size, 'Image size', 64, 4096);
-  const { default: qr } = await import('qrcode');
-  const options = { errorCorrectionLevel: correction, margin: 4, width: size, color: { dark, light } };
-  if (fileFormat === 'SVG') {
-    const svg = await qr.toString(payload, { ...options, type: 'svg' });
-    return [{ name: 'qr-code.svg', text: svg, blob: new Blob([svg], { type: 'image/svg+xml' }), preview: true }];
+  const [{ default: qr }, { hexRgb, qrWarnings, drawnText }, { qrPixels, qrPng }] = await Promise.all([
+    import('qrcode'), import('../utilities/qr-make'), import('../utilities/qr-picture'),
+  ]);
+  const [front, back] = [hexRgb(dark), hexRgb(light)];
+  requireValue(front && back, 'Write both colors as hex codes, for example #101010.');
+  const margin = 4;
+  let code;
+  try {
+    code = qr.create(payload, { errorCorrectionLevel: correction }).modules;
+  } catch (error) {
+    throw new Error('That is too much text for one QR code. Shorten it, or choose error correction L.', { cause: error });
   }
-  const encoded = await qr.toDataURL(payload, options);
-  const decoded = Uint8Array.from(atob(encoded.split(',')[1]), (value) => value.charCodeAt(0));
-  return asFile('qr-code.png', decoded, 'image/png');
+  // Read a copy back with a second library before calling it finished. 4 pixels per square are enough and
+  // much faster than the full picture, which is only tried when the small copy fails.
+  const isReadAt = async (width) => (await drawnText(qrPixels(code, width, margin, front, back))) === payload;
+  const isRead = (await isReadAt(Math.min(size, (code.size + 2 * margin) * 4))) || (await isReadAt(Math.min(size, 1000)));
+  const report = [
+    isRead ? 'Read back: yes. A separate decoder got exactly the text below.' : 'Read back: NO. A decoder could not read this code, so do not print it. Change the colors or the size.',
+    ...qrWarnings({ dark, light, margin, size, modules: code.size }),
+    ...notes,
+    `Text in the code (${code.size} x ${code.size} squares):`,
+    payload.replace(/\r/g, ''),
+  ].join('\n');
+  let file;
+  if (fileFormat === 'SVG') {
+    const svg = await qr.toString(payload, { errorCorrectionLevel: correction, margin, width: size, color: { dark, light }, type: 'svg' });
+    file = { name: 'qr-code.svg', blob: new Blob([svg], { type: 'image/svg+xml' }), preview: true };
+  } else {
+    file = { name: 'qr-code.png', blob: new Blob([qrPng(code, size, margin, front, back)], { type: 'image/png' }), preview: true };
+  }
+  return [file, { name: 'Check before you print', text: report }];
 }
 
 function retailBarcode(payload, digits) {
@@ -1157,35 +355,83 @@ function barcode(formats, initial) {
 }
 
 const codes = {
-  'wifi-qr': define(
-    [
-      text('ssid', 'Network name', 'Guest Wi-Fi'),
-      choice('security', 'Security', ['WPA', 'WEP', 'Open']),
-      text('password', 'Password', 'sample-guest-pass'),
-      check('hidden', 'Hidden network'),
-      ...qrStyling,
-    ],
-    (values) => makeQr(wifiPayload(values), values),
-  ),
-  'vcard-qr': define(
-    [
-      text('first', 'First name', 'Ada'),
-      text('last', 'Last name', 'Lovelace'),
-      text('organization', 'Organization', 'Example Studio'),
-      text('phone', 'Phone', '+1 555 0100'),
-      text('email', 'Email', 'ada@example.com'),
-      text('web', 'Website', 'https://example.com'),
-      ...qrStyling,
-    ],
-    (values) => makeQr(contactPayload(values), values),
-  ),
+  'wifi-qr': {
+    ...define(
+      [
+        text('ssid', 'Network name', 'Guest Wi-Fi'),
+        choice('security', 'Security', ['WPA / WPA2 / WPA3', 'WPA3 only', 'WEP (old)', 'Open, no password']),
+        text('password', 'Password', 'sample-guest-pass'),
+        check('hidden', 'Hidden network'),
+        ...qrStyling,
+      ],
+      async (values) => {
+        const { wifiPayload, wifiNotes } = await import('../utilities/qr-make');
+        return makeQr(wifiPayload(values), values, wifiNotes(values));
+      },
+    ),
+    action: 'Make QR code',
+    live: true,
+  },
+  'vcard-qr': {
+    ...define(
+      [
+        text('first', 'First name', 'Ada'),
+        // Fields that start empty are optional in the workspace, so only the sample's name and phone are filled in.
+        { ...text('last', 'Last name', ''), placeholder: 'Lovelace' },
+        text('phone', 'Phone', '+1 555 0100'),
+        { ...text('email', 'Email', ''), placeholder: 'ada@example.com' },
+        { ...text('title', 'Job title', ''), placeholder: 'Designer' },
+        { ...text('organization', 'Organization', ''), placeholder: 'Example Studio' },
+        { ...text('web', 'Website', ''), placeholder: 'https://example.com' },
+        { ...text('address', 'Address', ''), placeholder: '12 High Street, Leeds' },
+        ...qrStyling,
+      ],
+      async (values) => makeQr((await import('../utilities/qr-make')).contactPayload(values), values),
+    ),
+    action: 'Make QR code',
+    live: true,
+  },
   'barcode-generator': { ...barcode(['Code 128', 'EAN-13', 'UPC-A', 'EAN-8', 'Code 39'], 'SOPKIT-123'), action: 'Make barcode' },
-  'upc-barcode': barcode(['UPC-A'], '03600029145'),
+  'upc-barcode': {
+    ...define(
+      [
+        text('value', 'UPC number (11 or 12 digits)', '036000291452'),
+        choice('size', 'Printed size', ['100%: 37.3 mm wide', '80%: 29.8 mm wide (smallest)', '150%: 55.9 mm wide', '200%: 74.6 mm wide (largest)']),
+        check('caption', 'Print the digits', true),
+      ],
+      async ({ value, size, caption }) => {
+        const { upcDigits, upcScale, upcSize, upcSvg, upcPng } = await import('../utilities/upc');
+        const digits = upcDigits(value);
+        const scale = upcScale(size);
+        const { widthMm, heightMm, moduleMm } = upcSize(scale, caption);
+        const svg = upcSvg(digits, scale, caption);
+        const perModule = 10;
+        const png = await upcPng(digits, perModule, caption);
+        return [
+          { name: `upc-${digits}.svg`, blob: new Blob([svg], { type: 'image/svg+xml' }), preview: true },
+          ...(png ? [{ name: `upc-${digits}.png`, blob: png.blob, preview: true }] : []),
+          {
+            name: 'Numbers',
+            text: lines({
+              'UPC-A': `${digits[0]} ${digits.slice(1, 6)} ${digits.slice(6, 11)} ${digits[11]}`,
+              'Check digit': `${digits[11]}${value.replace(/\D/g, '').length === 11 ? ' (added for you)' : ' (correct)'}`,
+              'Same product as EAN-13': `0${digits}`,
+              'Same product as GTIN-14': `00${digits}`,
+              'Printed size': `${widthMm} x ${heightMm} mm, thinnest bar ${moduleMm} mm`,
+              'PNG at this size': png
+                ? `${png.width} x ${png.height} pixels, ${Math.round(perModule / (moduleMm / 25.4))} dpi`
+                : 'This browser cannot draw the picture. Use the SVG file instead.',
+            }),
+          },
+        ];
+      },
+    ),
+    action: 'Make UPC barcode',
+    live: true,
+  },
 };
 
 export const calculators = {
-  'unit-converter': converter(null, 'Kilometer', 'Mile'),
-  'time-unit-converter': converter('Time', 'Day', 'Hour'),
   'fuel-economy-converter': {
     ...define(
       [

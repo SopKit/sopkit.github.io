@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "File Hash / Checksum",
-	description: "SHA-256, SHA-384, SHA-512 and SHA-1 of any file, verify downloads. Free File Hash / Checksum on SopKit. Runs locally in your browser, with no signup or install.",
+	name: "File Checksum",
+	description: "Verify a download: paste the published checksum and get MATCH or NO MATCH. SHA-256, SHA-512, SHA-1, MD5 and SHA-3, for files of any size.",
 	route: "/file-hash",
 	category: "security",
 });

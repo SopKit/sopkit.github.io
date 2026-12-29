@@ -202,9 +202,9 @@ const NETWORK_TOOLS: Record<string, DataProcessingInfo> = {
   "what-is-my-ip-address": {
     type: "NO_FILE_UPLOAD",
     label: "Asks a lookup service",
-    badgeText: "Asks api.ipify.org",
+    badgeText: "Asks ipify.org",
     description:
-      "This page asks api.ipify.org for your public IP address as soon as it opens. A website can only learn that address from a server that you contact.",
+      "As soon as it opens, this page asks api.ipify.org for your public IPv4 address and api6.ipify.org for your IPv6 address. A website can only learn them from a server that you contact.",
   },
   "internet-speed-test": {
     type: "NO_FILE_UPLOAD",
@@ -246,7 +246,7 @@ const NETWORK_TOOLS: Record<string, DataProcessingInfo> = {
     label: "Our server opens the page",
     badgeText: "Sends the Page Address",
     description:
-      "\"Check Headers\" sends the address to SopKit's server (sopkit-api.campusloop.space), which opens the page and returns its response headers.",
+      "\"Check Headers\" sends the address to SopKit's server (sopkit-api.campusloop.space), which opens the page and returns its response headers. Headers that you paste stay in your browser.",
   },
   "ssl-certificate-checker": {
     type: "NO_FILE_UPLOAD",
@@ -257,10 +257,17 @@ const NETWORK_TOOLS: Record<string, DataProcessingInfo> = {
   },
   "domain-reputation-checker": {
     type: "NO_FILE_UPLOAD",
-    label: "Our server looks up the domain",
+    label: "Two servers look up the domain",
     badgeText: "Sends the Domain Name",
     description:
-      "\"Check Domain\" sends the domain name to SopKit's server (sopkit-api.campusloop.space), which looks it up.",
+      "\"Check Domain\" sends the domain name to SopKit's server (sopkit-api.campusloop.space), which looks it up, and to Cloudflare's malware filter (security.cloudflare-dns.com).",
+  },
+  "phishing-url-checker": {
+    type: "NO_FILE_UPLOAD",
+    label: "Reads the link, can ask a list",
+    badgeText: "Local, Optional DNS Check",
+    description:
+      "The link is read in your browser and never opened. \"Check Malware List\" sends only its host name to Cloudflare's malware filter (security.cloudflare-dns.com).",
   },
   "youtube-thumbnail-downloader": {
     type: "NO_FILE_UPLOAD",
@@ -274,7 +281,7 @@ const NETWORK_TOOLS: Record<string, DataProcessingInfo> = {
     label: "Shows a YouTube player",
     badgeText: "Preview From YouTube",
     description:
-      "The code is written in your browser. The preview player loads from www.youtube-nocookie.com when the page opens, or from www.youtube.com if you turn privacy mode off.",
+      "The code is written in your browser. Only \"Show the player\" contacts YouTube: the player loads from www.youtube-nocookie.com, or from www.youtube.com if you turn privacy mode off.",
   },
   "text-to-handwriting": {
     type: "NO_FILE_UPLOAD",
@@ -292,10 +299,10 @@ const NETWORK_TOOLS: Record<string, DataProcessingInfo> = {
   },
   "text-to-speech": {
     type: "MIXED",
-    label: "Local, or OpenAI if you choose it",
-    badgeText: "Local or OpenAI",
+    label: "Local after a model download",
+    badgeText: "Local, Downloads a Model",
     description:
-      "\"Download and prepare\" gets a voice model from huggingface.co and cdn.jsdelivr.net. It then runs on your device. In OpenAI mode, your text and key go to api.openai.com. Some system voices are online services of your browser.",
+      "\"Download and prepare\" gets a voice model from huggingface.co and cdn.jsdelivr.net. It then runs on your device. In \"Read aloud now\", voices marked online are services of your browser and get the text.",
   },
   "speech-to-text": {
     type: "MIXED",
@@ -309,7 +316,7 @@ const NETWORK_TOOLS: Record<string, DataProcessingInfo> = {
     label: "Made by an outside service",
     badgeText: "Sends Your Prompt",
     description:
-      "\"Generate image\" sends your prompt to Pollinations (image.pollinations.ai), which makes the picture. Do not enter private information.",
+      "\"Make the picture\" sends your prompt to Pollinations (image.pollinations.ai), which makes the picture. Do not enter private information.",
   },
   "terabox-downloader": {
     type: "REMOTE",
@@ -335,8 +342,16 @@ const API_KEY_TEST: DataProcessingInfo = {
     "\"Run Connection Diagnostics\" sends the key from your browser straight to the provider's API address shown on the page, not to SopKit. Nothing is sent for providers that cannot be tested with one key.",
 };
 
+const MARKDOWN_PICTURES =
+  "Your text stays in your browser. Pictures that it names by a web address load from there only if you turn on \"Load pictures from the web\".";
+
 /** Tools that run in the browser but whose general description would leave something out. */
 const LOCAL_NOTES: Record<string, string> = {
+  "email-preview-generator":
+    "Your email code stays in your browser. Its remote pictures load from the addresses in the email only if you turn on \"Load remote pictures\", and their servers can see that.",
+  "markdown-to-html": MARKDOWN_PICTURES,
+  "markdown-to-pdf": MARKDOWN_PICTURES,
+  "online-markdown-editor": MARKDOWN_PICTURES,
   "nato-phonetic-alphabet":
     "This tool processes your text in your browser. \"Read aloud\" uses your browser's own voices, and some of those are online services of the browser maker.",
   "javascript-notebook":

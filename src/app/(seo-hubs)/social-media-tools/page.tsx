@@ -17,7 +17,7 @@ const groups = [
 	},
 	{
 		heading: "Pictures",
-		blurb: "Each page opens at the size its name says.",
+		blurb: "Each page opens in a size the app shows without cropping, with the covered areas marked where there are any.",
 		tools: pickTools(["instagram-post-image", "instagram-story-image", "x-post-image", "x-header-image", "linkedin-post-image", "linkedin-banner-image", "social-image-resizer", "profile-picture-maker"]),
 	},
 	{
@@ -51,7 +51,7 @@ export default function SocialMediaToolsHub() {
 			faqs={[
 				{ question: "Do these generators use AI?", answer: "No. The caption, bio, hashtag and title pages fill your words into fixed patterns. That makes them quick and predictable, and the result needs your own editing." },
 				{ question: "Can these tools post for me?", answer: "No. You copy the text or download the picture and post it yourself. No page here asks for your social media password." },
-				{ question: "Why do my line breaks disappear?", answer: "Some apps remove empty lines when you paste. The Line Break Formatter puts an invisible character in them so that they stay." },
+				{ question: "Why do my line breaks disappear?", answer: "Some apps remove empty lines when you paste. The Instagram Line Break Generator puts an invisible character in them so that they stay." },
 			]}
 		/>
 	);

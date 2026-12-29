@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Octal to HEX Converter",
-	description: "Private Octal to HEX Converter: privately convert code and data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert octal to hexadecimal and see the bits regrouped from threes into fours. Works for lists, escape codes such as \\033 and 16-bit words like 177777.",
 	route: "/octal-to-hex-converter",
 	category: "developer",
 });

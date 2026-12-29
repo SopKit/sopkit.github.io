@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Salary Hike Calculator",
-	description: "Calculate new CTC after a salary hike percentage, extra monthly pay, and multi-year compounding at the same increment rate. Free, no signup.",
+	description: "Find your new salary after a hike, or the hike percentage between two salaries. Shows the monthly gain before and after 2026-27 tax, and five years ahead.",
 	route: "/salary-hike-calculator",
 	category: "calculators",
 });

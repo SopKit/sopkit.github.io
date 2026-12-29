@@ -17,7 +17,7 @@ export interface PrivacyHubGroup {
 export const PRIVACY_HUB_GROUPS: PrivacyHubGroup[] = [
 	{
 		heading: "Detect & check",
-		blurb: "Spot AI-written content, risky links and weak site security.",
+		blurb: "Risky links, weak passwords, a site's headers and certificate, and labels or habits that point to AI.",
 		toolIds: [
 			"ai-text-detector",
 			"ai-image-detector",
@@ -31,7 +31,7 @@ export const PRIVACY_HUB_GROUPS: PrivacyHubGroup[] = [
 	},
 	{
 		heading: "Email safety & deliverability",
-		blurb: "Validate addresses, inspect headers and test spam scores.",
+		blurb: "Check addresses and sender records, read the header of a mail you received, and see which wording rules a draft breaks.",
 		toolIds: [
 			"email-validator",
 			"email-deliverability-checker",
@@ -39,18 +39,15 @@ export const PRIVACY_HUB_GROUPS: PrivacyHubGroup[] = [
 			"email-subject-line-tester",
 			"email-preview-generator",
 			"spam-word-checker",
-			"spam-score-checker",
 		],
 	},
 	{
 		heading: "Compliance & policies",
-		blurb: "Consent banners, policy audits and breach paperwork.",
+		blurb: "Take personal data out of a text, and draft banners, checklists, records and notices.",
 		toolIds: [
 			"pii-scrubber",
 			"cookie-consent-generator",
-			"consent-management-generator",
 			"gdpr-compliance-checker",
-			"privacy-policy-auditor",
 			"data-retention-policy-generator",
 			"breach-notification-generator",
 			"data-anonymization-report-generator",

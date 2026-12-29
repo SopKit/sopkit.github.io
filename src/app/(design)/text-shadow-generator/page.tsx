@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Text Shadow Generator",
-	description: "Layered, 3D and neo-brutal text shadows. Free Text Shadow Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Stack text shadows for soft, hard, neon, outline or 3D letters and copy the CSS. Checks whether the letters can be read without the shadow.",
 	route: "/text-shadow-generator",
 	category: "design",
 });

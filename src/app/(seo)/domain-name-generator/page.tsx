@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { getToolByRoute } from "@/lib/tools";
-import WebTools from "@/components/tools/impl/WebTools";
+import DomainNameGenerator from "@/components/tools/generators/DomainNameGenerator";
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Domain Name Generator",
-	description: "Private Domain Name: privately generate website data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Turn one to three words into valid domain names: joined, swapped, hyphenated or with a short word added, across 12 endings. Copy the list to a registrar.",
 	route: "/domain-name-generator",
 	category: "seo",
 });
@@ -20,7 +20,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<WebTools defaultTab="domain" />
+			<DomainNameGenerator />
 		</ToolLayout>
 	);
 }

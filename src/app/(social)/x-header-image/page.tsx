@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "X / Twitter Header (1500×500)",
-	description: "Profile header with avatar overlap guide. Free X / Twitter Header (1500×500) on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "X (Twitter) Header Maker",
+	description: "Make a 1500 × 500 X (Twitter) header. Shows the 60 px that can be cut off and the area behind your profile photo, and keeps text clear of both.",
 	route: "/x-header-image",
 	category: "social",
 });

@@ -1,512 +1,247 @@
 "use client";
 
-import * as React from "react";
-import { AlertTriangle, Box, Camera, Download, FolderOpen, Loader2 } from "lucide-react";
-import {
-	Color,
-	DirectionalLight,
-	Group,
-	HemisphereLight,
-	type Material,
-	type Object3D,
-	PerspectiveCamera,
-	Scene,
-	Vector3,
-	WebGLRenderer,
-} from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import {
-	ToolDropzone,
-	ToolPanel,
-	ToolPreviewFrame,
-	ToolSectionTitle,
-	ToolShell,
-} from "@/components/tools/shared/design-system";
+import { Camera, Play, Square } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { AnimationClip, Object3D } from "three";
+import { ErrorNote, NoteList, ResultHeader, saveFile, SelectField, SwitchRow } from "@/components/tools/developer/dev-ui";
+import { ToolDropzone, ToolPanel, ToolShell } from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
-import { bytes } from "@/lib/engines/common.js";
-import { loadModelPreview } from "@/lib/engines/model-preview.js";
+import type { Look, Viewport, ViewName } from "@/lib/model/viewport";
 
-const VIEWS = {
-	Perspective: [1, 0.7, 1],
-	Front: [0, 0, 1],
-	Top: [0, 1, 0.0001],
-	Right: [1, 0, 0],
-} as const;
-
-type ViewName = keyof typeof VIEWS;
-type ShadingMode = "Solid" | "Wireframe";
-
-const MODEL_ACCEPT = ".glb,.obj,.stl,model/gltf-binary,model/obj,model/stl";
-const compact = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 5 });
-
-function triggerDownload(name: string, blob: Blob) {
-	const url = URL.createObjectURL(blob);
-	const link = document.createElement("a");
-	link.href = url;
-	link.download = name;
-	document.body.appendChild(link);
-	link.click();
-	link.remove();
-	setTimeout(() => URL.revokeObjectURL(url), 15_000);
-}
-
-interface ModelStats {
+interface Stats {
 	format: string;
 	fileBytes: number;
 	meshCount: number;
 	vertexCount: number;
 	triangleCount: number;
-	bounds: {
-		min: number[];
-		max: number[];
-		size: number[];
-		center: number[];
-	};
-	units: string;
+	materialCount: number;
+	textureCount: number;
+	area: number | null;
+	volume: number | null;
+	/** False when the surface has holes; null when it was not checked. */
+	closed: boolean | null;
+	bounds: { size: number[]; center: number[] };
+	units: "meters" | "millimeters" | "unspecified";
 	warnings: string[];
 }
 
-interface LoadedModel {
+interface Model {
 	name: string;
 	object: Object3D;
-	stats: ModelStats;
-	dispose: () => void;
-}
-
-interface ViewportController {
-	setView: (view: ViewName) => void;
-	setShading: (shading: ShadingMode) => void;
-	snapshot: () => Promise<Blob | null>;
+	stats: Stats;
+	animations: AnimationClip[];
 	dispose: () => void;
 }
 
 export interface ModelWorkspaceProps {
-	tool?: {
-		id?: string;
-		slug?: string;
-		name?: string;
-		description?: string;
-		category?: string;
-	};
 	incoming?: File[];
 	remember?: (files: File[]) => void;
 }
 
-function createViewport(canvas: HTMLCanvasElement, model: LoadedModel): ViewportController {
-	const viewport = canvas.parentElement;
-	if (!viewport) {
-		throw new Error("Missing model viewport container.");
-	}
+const VIEW_NAMES: ViewName[] = ["Perspective", "Front", "Back", "Top", "Right"];
+const ACCEPT = ".glb,.gltf,.stl,.obj,.ply,.3mf,.bin,.mtl,.png,.jpg,.jpeg,.webp,model/*";
+const START: Look = { wireframe: false, grid: false, light: false, zUp: false, turning: false };
 
-	const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: false });
-	const scene = new Scene();
-	scene.background = new Color("#20252c");
-	scene.add(new HemisphereLight(0xfff9ef, 0x7d8fa8, 2.45));
-	const sun = new DirectionalLight(0xfff4e3, 2.7);
-	sun.position.set(3, 5, 4);
-	scene.add(sun);
-
-	const camera = new PerspectiveCamera(38, 1, 0.005, 60);
-	const controls = new OrbitControls(camera, canvas);
-	controls.minDistance = 0.45;
-	controls.maxDistance = 25;
-	controls.listenToKeyEvents(canvas);
-
-	const { center, size } = model.stats.bounds;
-	const normalization = 2 / (Math.hypot(...size) || 1);
-	const display = new Group();
-	display.scale.setScalar(normalization);
-	display.position
-		.set(center[0] ?? 0, center[1] ?? 0, center[2] ?? 0)
-		.multiplyScalar(-normalization);
-	display.add(model.object);
-	scene.add(display);
-
-	const materials = new Map<Material & { wireframe: boolean }, boolean>();
-	display.traverse((item) => {
-		const mesh = item as Object3D & { isMesh?: boolean; material?: Material | Material[] };
-		if (!mesh.isMesh || !mesh.material) return;
-		const list = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-		for (const material of list) {
-			if (material && "wireframe" in material && typeof material.wireframe === "boolean") {
-				materials.set(material as Material & { wireframe: boolean }, material.wireframe);
-			}
-		}
-	});
-
-	const render = () => renderer.render(scene, camera);
-
-	function resize() {
-		const { clientWidth, clientHeight } = viewport!;
-		if (!clientWidth || !clientHeight) return;
-		renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-		renderer.setSize(clientWidth, clientHeight, false);
-		camera.aspect = clientWidth / clientHeight;
-		camera.updateProjectionMatrix();
-		render();
-	}
-
-	const observer = new ResizeObserver(resize);
-	observer.observe(viewport);
-	controls.addEventListener("change", render);
-	resize();
-
-	function setView(view: ViewName) {
-		const vertical = (camera.fov * Math.PI) / 360;
-		const spread = Math.min(vertical, Math.atan(Math.tan(vertical) * camera.aspect));
-		const distance = Math.min(24, 1.18 / Math.sin(spread));
-		controls.target.set(0, 0, 0);
-		const [vx, vy, vz] = VIEWS[view];
-		camera.position.copy(new Vector3(vx, vy, vz).setLength(distance));
-		controls.update();
-		render();
-	}
-
-	function setShading(shading: ShadingMode) {
-		for (const [material, original] of materials) {
-			material.wireframe = shading === "Wireframe" || original;
-		}
-		render();
-	}
-
-	return {
-		setView,
-		setShading,
-		snapshot() {
-			render();
-			return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-		},
-		dispose() {
-			observer.disconnect();
-			controls.dispose();
-			for (const [material, original] of materials) {
-				material.wireframe = original;
-			}
-			display.remove(model.object);
-			renderer.dispose();
-		},
-	};
-}
+const digits = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 5 });
+const whole = (value: number) => value.toLocaleString("en-US");
+const showBytes = (bytes: number) => (bytes < 1024 ? `${bytes} bytes` : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`);
 
 export function ModelWorkspace({ incoming, remember }: ModelWorkspaceProps) {
-	const [model, setModel] = React.useState<LoadedModel | null>(null);
-	const [busy, setBusy] = React.useState(false);
-	const [view, setView] = React.useState<ViewName>("Perspective");
-	const [shading, setShading] = React.useState<ShadingMode>("Solid");
-	const [error, setError] = React.useState("");
-	const [renderError, setRenderError] = React.useState("");
-	const [download, setDownload] = React.useState<{ blob: Blob; name: string } | null>(null);
-	const [ready, setReady] = React.useState(false);
+	const [model, setModel] = useState<Model | null>(null);
+	const [busy, setBusy] = useState(false);
+	const [view, setView] = useState<ViewName>("Perspective");
+	const [look, setLook] = useState<Look>(START);
+	const [clip, setClip] = useState(0);
+	const [playing, setPlaying] = useState(false);
+	const [problem, setProblem] = useState("");
+	const [noPreview, setNoPreview] = useState(false);
 
-	const taskRef = React.useRef<AbortController | null>(null);
-	const viewportRef = React.useRef<ViewportController | null>(null);
-	const canvasRef = React.useRef<HTMLCanvasElement>(null);
-	const fileInputRef = React.useRef<HTMLInputElement>(null);
-	const wireframeId = React.useId();
+	const canvas = useRef<HTMLCanvasElement>(null);
+	const viewport = useRef<Viewport | null>(null);
+	const task = useRef<AbortController | null>(null);
 
-	React.useEffect(() => () => taskRef.current?.abort(), []);
+	useEffect(() => () => task.current?.abort(), []);
 
-	const open = React.useCallback(
-		async (file: File) => {
-			if (!file) return;
-			taskRef.current?.abort();
+	const show = (next: Model, zUp: boolean) => {
+		setView("Perspective");
+		setLook((current) => ({ ...current, wireframe: false, turning: false, zUp }));
+		setClip(0);
+		setPlaying(false);
+		setNoPreview(false);
+		setModel(next);
+	};
+
+	const open = useCallback(
+		async (files: File[]) => {
+			if (files.length === 0) return;
+			task.current?.abort();
 			const controller = new AbortController();
-			taskRef.current = controller;
+			task.current = controller;
 			setBusy(true);
-			setError("");
+			setProblem("");
 			try {
-				const next = (await loadModelPreview(file, {
-					signal: controller.signal,
-				})) as Omit<LoadedModel, "name">;
+				const { loadModelPreview } = await import("@/lib/engines/model-preview.js");
+				const next = (await loadModelPreview(files, { signal: controller.signal })) as Model;
 				if (controller.signal.aborted) {
 					next.dispose();
 					return;
 				}
-				setModel({ ...next, name: file.name });
-				setView("Perspective");
-				setShading("Solid");
-				setDownload(null);
-				remember?.([file]);
-			} catch (issue: any) {
-				if (!controller.signal.aborted) {
-					setError(issue?.message || "Could not load 3D model.");
-				}
+				show(next, next.stats.format === "STL" || next.stats.format === "3MF");
+				remember?.(files);
+			} catch (error) {
+				if (!controller.signal.aborted) setProblem(error instanceof Error ? error.message : String(error));
 			} finally {
-				if (!controller.signal.aborted) {
-					setBusy(false);
-				}
+				if (!controller.signal.aborted) setBusy(false);
 			}
 		},
 		[remember],
 	);
 
-	React.useEffect(() => {
-		if (incoming?.length) {
-			void open(incoming[0]);
-		}
+	useEffect(() => {
+		if (incoming?.length) void open(incoming);
 	}, [incoming, open]);
 
-	React.useEffect(() => {
-		if (!model || !canvasRef.current) return;
-		setRenderError("");
-		setReady(false);
+	const openSample = async () => {
+		setBusy(true);
+		setProblem("");
 		try {
-			viewportRef.current = createViewport(canvasRef.current, model);
-			viewportRef.current.setView("Perspective");
-			setReady(true);
-		} catch {
-			setRenderError("3D preview needs WebGL 2. Model details are available alongside.");
+			const [{ sampleModel }, { inspectModel }] = await Promise.all([import("@/lib/model/viewport"), import("@/lib/engines/model-preview.js")]);
+			const object = sampleModel();
+			const stats = inspectModel(object, "Sample", 0, []) as Stats;
+			show({ name: "Sample vase", object, stats, animations: [], dispose: () => {} }, false);
+		} finally {
+			setBusy(false);
 		}
+	};
+
+	useEffect(() => {
+		if (!model) return;
+		let gone = false;
+		void import("@/lib/model/viewport").then(({ Viewport }) => {
+			if (gone || !canvas.current) return;
+			try {
+				viewport.current = new Viewport(canvas.current, model.object, model.stats.bounds, model.animations);
+				viewport.current.setLook(look);
+				viewport.current.setView("Perspective");
+			} catch {
+				setNoPreview(true);
+			}
+		});
 		return () => {
-			viewportRef.current?.dispose();
-			viewportRef.current = null;
+			gone = true;
+			viewport.current?.dispose();
+			viewport.current = null;
 			model.dispose();
 		};
+		// Changes of the look go straight to the viewport.
 	}, [model]);
 
-	const changeView = (next: ViewName) => {
-		viewportRef.current?.setView(next);
-		setView(next);
-	};
-
-	const changeShading = (next: ShadingMode) => {
-		viewportRef.current?.setShading(next);
-		setShading(next);
-	};
-
-	const snapshot = async () => {
-		const current = viewportRef.current;
-		if (!current || !model) {
-			setError("A WebGL 2 preview is needed to export an image.");
-			return;
-		}
-		const blob = await current.snapshot();
-		if (current !== viewportRef.current) return;
-		if (!blob) {
-			setError("The browser could not capture the 3D preview.");
-			return;
-		}
-		setDownload({
-			blob,
-			name: `${model.name.replace(/\.[^.]+$/, "")}-preview.png`,
-		});
-	};
+	useEffect(() => viewport.current?.setLook(look), [look]);
+	useEffect(() => viewport.current?.play(playing ? clip : -1), [playing, clip]);
 
 	const stats = model?.stats;
+	const unit = stats?.units === "meters" ? " m" : stats?.units === "millimeters" ? " mm" : "";
+	const change = (part: Partial<Look>) => setLook((current) => ({ ...current, ...part }));
+
+	const details: [string, string][] = stats
+		? [
+				["File", stats.fileBytes ? `${stats.format}, ${showBytes(stats.fileBytes)}` : "Made in the browser"],
+				["Size (X × Y × Z)", `${stats.bounds.size.map((value) => digits.format(value)).join(" × ")}${unit || " units"}`],
+				["Triangles", whole(stats.triangleCount)],
+				["Vertices", whole(stats.vertexCount)],
+				["Parts", whole(stats.meshCount)],
+				["Materials, textures", `${stats.materialCount}, ${stats.textureCount}`],
+				...(stats.area === null ? [] : ([["Surface area", `${digits.format(stats.area)}${unit ? `${unit}²` : " square units"}`]] as [string, string][])),
+				...(stats.volume === null || stats.closed === false ? [] : ([["Volume", `${digits.format(stats.volume)}${unit ? `${unit}³` : " cubic units"}`]] as [string, string][])),
+				...(stats.closed === null ? [] : ([["Closed surface", stats.closed ? "Yes" : "No, it has open edges, so there is no volume"]] as [string, string][])),
+			]
+		: [];
 
 	return (
 		<ToolShell>
-			<input
-				ref={fileInputRef}
-				type="file"
-				accept={MODEL_ACCEPT}
-				aria-label="Select 3D model"
-				className="hidden"
-				tabIndex={-1}
-				onChange={(event) => {
-					const [file] = Array.from(event.currentTarget.files ?? []);
-					event.currentTarget.value = "";
-					if (file) void open(file);
-				}}
-			/>
-
 			<ToolPanel>
-				<div className="flex flex-wrap items-center gap-2">
-					<Button
-						type="button"
-						disabled={busy}
-						onClick={() => fileInputRef.current?.click()}
-						className="gap-1.5 rounded-xl"
-					>
-						<FolderOpen className="h-4 w-4" aria-hidden="true" />
-						Open model
-					</Button>
-
-					<div className="flex flex-wrap items-center gap-1.5" aria-label="Camera view">
-						{(Object.keys(VIEWS) as ViewName[]).map((name) => (
-							<Button
-								key={name}
-								type="button"
-								size="sm"
-								variant={name === view ? "default" : "outline"}
-								disabled={!ready || busy}
-								aria-pressed={name === view}
-								onClick={() => changeView(name)}
-								className="rounded-xl"
-							>
-								{name}
-							</Button>
-						))}
-					</div>
-
-					<div className="flex items-center gap-2 rounded-xl border border-border bg-background/60 px-3 py-1.5">
-						<Switch
-							id={wireframeId}
-							disabled={!ready || busy}
-							checked={shading === "Wireframe"}
-							onCheckedChange={(checked) =>
-								changeShading(checked ? "Wireframe" : "Solid")
-							}
-						/>
-						<Label htmlFor={wireframeId} className="cursor-pointer text-xs">
-							Wireframe
-						</Label>
-					</div>
-
-					<Button
-						type="button"
-						variant="secondary"
-						disabled={!ready || busy}
-						onClick={() => void snapshot()}
-						className="gap-1.5 rounded-xl sm:ml-auto"
-					>
-						<Camera className="h-4 w-4" aria-hidden="true" />
-						Export PNG
-					</Button>
+				<ToolDropzone title={model ? "Drop another model here, or click to choose" : "Drop a 3D model here, or click to choose"} subtitle="GLB, glTF, STL, OBJ, PLY or 3MF. Select .bin, .mtl and texture files together with the model." accept={ACCEPT} multiple disabled={busy} className={model ? "p-4" : undefined} onFiles={(files) => void open(files)} />
+				{problem && <ErrorNote>{problem}</ErrorNote>}
+				<div role="status" className="text-sm text-(--color-text-secondary)">
+					{busy ? "Reading the model…" : ""}
 				</div>
+				{!model && !busy && (
+					<Button type="button" size="sm" variant="outline" onClick={() => void openSample()}>
+						Show a sample model
+					</Button>
+				)}
 			</ToolPanel>
 
-			{error && (
-				<div
-					role="alert"
-					className="flex items-start gap-2.5 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
-				>
-					<AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-					<span>{error}</span>
-				</div>
-			)}
-
-			{busy && (
-				<div role="status" className="flex items-center gap-2 text-xs text-muted-foreground">
-					<Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-					<span>Reading the local model…</span>
-				</div>
-			)}
-
-			{!model ? (
-				<ToolPanel>
-					<ToolDropzone
-						title="Drop a GLB, OBJ, or STL file to inspect it"
-						subtitle="Self-contained .glb, .stl, and .obj files up to 64 MiB processed locally"
-						accept={MODEL_ACCEPT}
-						disabled={busy}
-						onFiles={(files) => {
-							if (files[0]) void open(files[0]);
-						}}
-					/>
-				</ToolPanel>
-			) : (
-				<div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-					<div className={stats ? "lg:col-span-8" : "lg:col-span-12"}>
-						<ToolPanel>
-							<ToolPreviewFrame className="relative flex h-[clamp(300px,60dvh,640px)] items-center justify-center border-0 bg-[#20252c] p-0">
-								<canvas
-									ref={canvasRef}
-									hidden={Boolean(renderError)}
-									tabIndex={0}
-									role="img"
-									aria-label="Interactive 3D model"
-									aria-describedby={ready ? "model-controls-help" : undefined}
-									className="absolute inset-0 block h-full w-full touch-none focus-visible:outline-2 focus-visible:outline-offset-[-4px]"
-								/>
-								{ready && (
-									<span
-										id="model-controls-help"
-										className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#20252c]/90 px-2.5 py-1 text-xs text-[#eceef1]"
-									>
-										Drag to orbit. Scroll or pinch to zoom.
-									</span>
-								)}
-								{renderError && (
-									<p className="max-w-xs p-4 text-center text-sm text-[#eceef1]">
-										{renderError}
-									</p>
-								)}
-							</ToolPreviewFrame>
-						</ToolPanel>
-					</div>
-
-					{stats && (
-						<aside className="lg:col-span-4" aria-label="Model details">
-							<ToolPanel>
-								<ToolSectionTitle
-									icon={<Box className="h-3.5 w-3.5" aria-hidden="true" />}
-									title="Model Details"
-								/>
-								<p className="text-sm font-semibold text-foreground break-all">
-									{model.name}
-								</p>
-
-								<dl className="divide-y divide-border text-sm">
-									<div className="py-2.5">
-										<dt className="text-xs text-muted-foreground">File</dt>
-										<dd className="mt-1 font-mono text-xs text-foreground">
-											{stats.format} · {bytes(stats.fileBytes)}
-										</dd>
-									</div>
-									<div className="py-2.5">
-										<dt className="text-xs text-muted-foreground">Meshes</dt>
-										<dd className="mt-1 font-mono text-xs text-foreground">
-											{stats.meshCount.toLocaleString()}
-										</dd>
-									</div>
-									<div className="py-2.5">
-										<dt className="text-xs text-muted-foreground">Vertices</dt>
-										<dd className="mt-1 font-mono text-xs text-foreground">
-											{stats.vertexCount.toLocaleString()}
-										</dd>
-									</div>
-									<div className="py-2.5">
-										<dt className="text-xs text-muted-foreground">Triangles</dt>
-										<dd className="mt-1 font-mono text-xs text-foreground">
-											{stats.triangleCount.toLocaleString()}
-										</dd>
-									</div>
-									<div className="py-2.5">
-										<dt className="text-xs text-muted-foreground">Size (X × Y × Z)</dt>
-										<dd className="mt-1 font-mono text-xs text-foreground break-words">
-											{stats.bounds.size
-												.map((value) => compact.format(value))
-												.join(" × ")}
-											{stats.units === "meters" ? " m" : ""}
-										</dd>
-									</div>
-								</dl>
-
-								{stats.warnings?.length > 0 && (
-									<ul className="space-y-1.5 border-t border-border pt-3 text-xs text-muted-foreground">
-										{stats.warnings.map((note) => (
-											<li key={note}>{note}</li>
-										))}
-									</ul>
-								)}
-							</ToolPanel>
-						</aside>
-					)}
-				</div>
-			)}
-
-			{download && (
-				<ToolPanel>
-					<div role="status" className="flex flex-wrap items-center justify-between gap-3">
-						<div className="flex items-center gap-2 text-sm">
-							<span className="font-semibold text-foreground">{download.name}</span>
-							<span className="rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground">
-								{bytes(download.blob.size)}
-							</span>
+			{model && stats && (
+				<>
+					<ToolPanel>
+						<ResultHeader title={model.name}>
+							<Button
+								type="button"
+								size="sm"
+								variant="outline"
+								disabled={noPreview}
+								onClick={() => viewport.current?.snapshot().then((blob) => saveFile(blob, `${model.name.replace(/\.[^.]+$/, "")}.png`, "image/png"), (error: Error) => setProblem(error.message))}
+							>
+								<Camera className="h-3.5 w-3.5" aria-hidden="true" />
+								Save picture
+							</Button>
+						</ResultHeader>
+						<div className="relative h-[clamp(300px,60dvh,640px)] overflow-hidden rounded-(--radius-container) border border-(--color-border)" style={{ backgroundColor: look.light ? "#f3f4f6" : "#20252c" }}>
+							<canvas ref={canvas} hidden={noPreview} tabIndex={0} role="img" aria-label={`3D view of ${model.name}`} aria-describedby="model-help" className="absolute inset-0 block h-full w-full touch-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-(--color-accent)" />
+							{noPreview && <div className="p-6 text-sm text-white">This browser cannot draw 3D because WebGL is off or missing. The details below still come from your file.</div>}
 						</div>
-						<Button
-							type="button"
-							onClick={() => triggerDownload(download.name, download.blob)}
-							className="gap-1.5 rounded-xl"
-						>
-							<Download className="h-4 w-4" aria-hidden="true" />
-							Download {download.name}
-						</Button>
-					</div>
-				</ToolPanel>
+						<div id="model-help" className="text-xs text-(--color-text-secondary)">
+							Drag to turn, scroll or pinch to zoom, drag with the right button or two fingers to move. With the keyboard, arrow keys move the view.
+						</div>
+						<div role="group" aria-label="View from" className="flex flex-wrap gap-1.5">
+							{VIEW_NAMES.map((name) => (
+								<Button
+									key={name}
+									type="button"
+									size="sm"
+									variant={name === view ? "default" : "outline"}
+									aria-pressed={name === view}
+									onClick={() => {
+										setView(name);
+										viewport.current?.setView(name);
+									}}
+								>
+									{name}
+								</Button>
+							))}
+						</div>
+						<div className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
+							<SwitchRow id="model-wire" label="Wireframe" checked={look.wireframe} onChange={(wireframe) => change({ wireframe })} />
+							<SwitchRow id="model-zup" label="Z points up" checked={look.zUp} onChange={(zUp) => change({ zUp })} />
+							<SwitchRow id="model-grid" label="Grid and axes" checked={look.grid} onChange={(grid) => change({ grid })} />
+							<SwitchRow id="model-light" label="Light background" checked={look.light} onChange={(light) => change({ light })} />
+							<SwitchRow id="model-turn" label="Turn slowly" checked={look.turning} onChange={(turning) => change({ turning })} />
+						</div>
+						{model.animations.length > 0 && (
+							<div className="flex flex-wrap items-end gap-3">
+								<SelectField label="Animation" value={String(clip)} onChange={(value) => setClip(Number(value))} options={model.animations.map((entry, index) => ({ value: String(index), label: `${entry.name || `Animation ${index + 1}`} (${entry.duration.toFixed(1)} s)` }))} className="w-64" />
+								<Button type="button" size="sm" variant="outline" onClick={() => setPlaying(!playing)}>
+									{playing ? <Square className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
+									{playing ? "Stop" : "Play"}
+								</Button>
+							</div>
+						)}
+					</ToolPanel>
+
+					<ToolPanel>
+						<ResultHeader title="Details" />
+						<dl className="grid grid-cols-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+							{details.map(([term, detail]) => (
+								<div key={term} className="min-w-0">
+									<dt className="text-xs text-(--color-text-secondary)">{term}</dt>
+									<dd className="break-words text-(--color-text-primary)">{detail}</dd>
+								</div>
+							))}
+						</dl>
+						<NoteList notes={[...(stats.units === "unspecified" && stats.fileBytes ? [`${stats.format} files do not name a unit. Slicers and most CAD programs read the numbers as millimeters.`] : []), ...stats.warnings]} />
+					</ToolPanel>
+				</>
 			)}
 		</ToolShell>
 	);

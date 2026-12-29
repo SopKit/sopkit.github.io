@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "UTM Builder",
-	description: "Private UTM Builder: privately process web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Build UTM campaign links for one or many pages, with a QR code. Shows the Google Analytics 4 channel your medium leads to and keeps existing parameters.",
 	route: "/utm-builder",
 	category: "utilities",
 });

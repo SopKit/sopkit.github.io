@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
-	name: "AI Text Detector",
-	description: "Detect AI-generated text with a free browser-based analyzer. Check if content was written by ChatGPT, Claude, or other AI models.",
+	name: "AI Phrase and Rhythm Counter",
+	description: "Counts stock phrases and sentence lengths in your own draft. It cannot tell whether a person or an AI wrote a text, and it explains why.",
 	route: "/ai-text-detector",
 	category: "privacy-tools",
 });

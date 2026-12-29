@@ -1,251 +1,307 @@
 "use client";
 
-import * as React from "react";
-import type JSZip from "jszip";
-import { AlertTriangle, Download, FileText, Folder, Trash2 } from "lucide-react";
-import {
-	ToolDropzone,
-	ToolField,
-	ToolModeTabs,
-	ToolPanel,
-	ToolSectionTitle,
-	ToolShell,
-} from "@/components/tools/shared/design-system";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Download, FileText, FolderDown, Loader2, Lock } from "lucide-react";
+import { ToolDropzone, ToolField, ToolFileList, ToolModeTabs, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { count, Pick, Problem, saveBlob } from "@/components/tools/workspaces/csv/parts";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { plainSize } from "@/lib/files/same-content";
+import { entryProblem, extractBlob, NAME_SETS, openEntry, readZip, type ZipEntry, type ZipListing } from "@/lib/files/zip-read";
 
-interface ZipEntryInfo {
-	name: string;
-	dir: boolean;
-	date: Date;
+const SHOWN = 300;
+/** Larger downloads would have to be built in memory. Saving to a folder has no such limit. */
+const DOWNLOAD_LIMIT = 2_000_000_000;
+
+type FolderPicker = (options: { mode: "readwrite" }) => Promise<FileSystemDirectoryHandle>;
+const folderPicker = () => (typeof window === "undefined" ? undefined : (window as unknown as { showDirectoryPicker?: FolderPicker }).showDirectoryPicker);
+const messageOf = (error: unknown) => (error instanceof Error && error.message ? error.message : "The archive could not be read.");
+const fileName = (path: string) => path.slice(path.lastIndexOf("/") + 1);
+
+function Extract() {
+	const [archive, setArchive] = useState<File | null>(null);
+	const [listing, setListing] = useState<ZipListing | null>(null);
+	const [nameSet, setNameSet] = useState("cp437");
+	const [chosen, setChosen] = useState<Set<number>>(new Set());
+	const [filter, setFilter] = useState("");
+	const [password, setPassword] = useState("");
+	const [busy, setBusy] = useState("");
+	const [error, setError] = useState("");
+	const [done, setDone] = useState("");
+	const [canSaveFolder, setCanSaveFolder] = useState(false);
+	const turn = useRef(0);
+	useEffect(() => {
+		setCanSaveFolder(Boolean(folderPicker()));
+		return () => {
+			turn.current = -1;
+		};
+	}, []);
+
+	const files = useMemo(() => (listing?.entries ?? []).flatMap((entry, index) => (entry.folder ? [] : [{ entry, index }])), [listing]);
+	const visible = filter.trim() ? files.filter(({ entry }) => entry.path.toLowerCase().includes(filter.trim().toLowerCase())) : files;
+	const isLocked = files.some(({ entry }) => entry.encrypted && entry.method !== 99);
+	const cleaned = files.filter(({ entry }) => entry.cleaned).length;
+	const total = files.reduce((sum, { entry }) => sum + entry.bytes, 0);
+	const picked = files.filter(({ index }) => chosen.has(index)).map(({ entry }) => entry);
+	const wanted = picked.length ? picked : files.map(({ entry }) => entry);
+
+	const load = async (file: File, set: string) => {
+		const mine = ++turn.current;
+		setError("");
+		setDone("");
+		setBusy("Reading the archive");
+		try {
+			const next = await readZip(file, set);
+			if (turn.current !== mine) return;
+			setListing(next);
+		} catch (cause) {
+			if (turn.current !== mine) return;
+			setListing(null);
+			setError(messageOf(cause));
+		} finally {
+			if (turn.current === mine) setBusy("");
+		}
+	};
+	const work = async (label: string, action: (alive: () => boolean) => Promise<string>) => {
+		const mine = ++turn.current;
+		const alive = () => turn.current === mine;
+		setError("");
+		setDone("");
+		setBusy(label);
+		try {
+			const text = await action(alive);
+			if (alive()) setDone(text);
+		} catch (cause) {
+			if (alive() && !(cause instanceof DOMException && cause.name === "AbortError")) setError(messageOf(cause));
+		} finally {
+			if (alive()) setBusy("");
+		}
+	};
+
+	const download = (entry: ZipEntry) =>
+		work(`Unpacking ${fileName(entry.path)}`, async () => {
+			if (entry.bytes > DOWNLOAD_LIMIT) throw new Error(`"${entry.path}" is ${plainSize(entry.bytes)}, too large for a download from this page.${canSaveFolder ? " Use Save to a folder." : " Open this page in Chrome or Edge on a computer and use Save to a folder."}`);
+			saveBlob(await extractBlob(archive as File, entry, password), fileName(entry.path));
+			return `${fileName(entry.path)} was handed to your browser's downloads.`;
+		});
+
+	const saveToFolder = () =>
+		work("Waiting for a folder", async (alive) => {
+			const root = await (folderPicker() as FolderPicker).call(window, { mode: "readwrite" });
+			const { uniquePaths } = await import("@/lib/files/zip-write");
+			const paths = uniquePaths(wanted.map(({ path }) => path));
+			const failed: string[] = [];
+			for (const [index, entry] of wanted.entries()) {
+				if (!alive()) return "";
+				setBusy(`Saving ${index + 1} of ${wanted.length}`);
+				try {
+					const parts = paths[index].split("/");
+					let folder = root;
+					for (const part of parts.slice(0, -1)) folder = await folder.getDirectoryHandle(part, { create: true });
+					const content = await openEntry(archive as File, entry, password);
+					const name = parts[parts.length - 1];
+					const handle = await folder.getFileHandle(name, { create: true });
+					try {
+						await content.pipeTo(await handle.createWritable());
+					} catch (cause) {
+						// Opening the target created an empty file, which would look like a result.
+						if ((await handle.getFile()).size === 0) await folder.removeEntry(name).catch(() => {});
+						throw cause;
+					}
+				} catch (cause) {
+					// A wrong password fails for every file, so there is no point in going on.
+					if (entry.encrypted) throw cause;
+					failed.push(messageOf(cause));
+				}
+			}
+			if (failed.length) throw new Error(`${wanted.length - failed.length} of ${wanted.length} files were saved. ${failed.slice(0, 3).join(" ")}${failed.length > 3 ? ` And ${failed.length - 3} more.` : ""}`);
+			return `${count(wanted.length, "file")} saved in the folder "${root.name}".`;
+		});
+
+	const downloadPicked = () =>
+		work("Unpacking", async (alive) => {
+			if (wanted.reduce((sum, entry) => sum + entry.bytes, 0) > DOWNLOAD_LIMIT) throw new Error("These files are larger than 2 GB together. Choose fewer files.");
+			for (const [index, entry] of wanted.entries()) {
+				if (!alive()) return "";
+				setBusy(`Unpacking ${index + 1} of ${wanted.length}`);
+				saveBlob(await extractBlob(archive as File, entry, password), fileName(entry.path));
+				// Browsers drop downloads that are started in the same moment.
+				await new Promise((resolve) => setTimeout(resolve, 250));
+			}
+			return `${count(wanted.length, "file")} handed to your browser's downloads. If only one arrived, allow this page to download several files.`;
+		});
+
+	const toggle = (index: number) =>
+		setChosen((old) => {
+			const next = new Set(old);
+			if (!next.delete(index)) next.add(index);
+			return next;
+		});
+	const allVisible = visible.length > 0 && visible.every(({ index }) => chosen.has(index));
+
+	return (
+		<>
+			<ToolPanel>
+				<ToolSectionTitle title="ZIP archive" />
+				<ToolDropzone
+					title="Drop a ZIP here or click to choose"
+					subtitle=".zip, also with a password. The size hardly matters."
+					accept=".zip,.jar,.cbz,.epub,.docx,.xlsx,.pptx,.apk,application/zip"
+					onFiles={([file]) => {
+						setArchive(file);
+						setListing(null);
+						setChosen(new Set());
+						setFilter("");
+						setPassword("");
+						setNameSet("cp437");
+						void load(file, "cp437");
+					}}
+				/>
+				{error && <Problem>{error}</Problem>}
+			</ToolPanel>
+			<p role="status" className={busy || done ? "flex items-center gap-2 text-sm" : "sr-only"}>
+				{busy && <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />}
+				{busy ? `${busy}…` : done}
+			</p>
+			{listing && archive && (
+				<ToolPanel>
+					<ToolSectionTitle title={<span className="break-all normal-case">{archive.name}</span>} subtitle={files.length ? `${count(files.length, "file")}, ${plainSize(archive.size)} packed and ${plainSize(total)} unpacked` : undefined} />
+					{files.length === 0 && <p className="text-sm">This archive holds no files{listing.entries.length ? ", only empty folders" : ""}.</p>}
+					{cleaned > 0 && <p className="text-sm">{count(cleaned, "file")} {cleaned === 1 ? "has a path that points" : "have paths that point"} outside the target folder. {cleaned === 1 ? "It is" : "They are"} shown and saved with a corrected path.</p>}
+					{listing.oldNames && (
+						<Pick
+							id="zip-names"
+							label="Language of the file names"
+							hint="This archive does not say how its names are written. If they look wrong, try another setting."
+							value={nameSet}
+							options={NAME_SETS}
+							onChange={(set) => {
+								setNameSet(set);
+								void load(archive, set);
+							}}
+						/>
+					)}
+					{isLocked && <ToolField label="Password of the archive" type="password" autoComplete="off" value={password} onChange={(event) => setPassword(event.target.value)} hint="Needed to open the files. The names are readable without it." className="sm:w-80" />}
+					{files.length > 0 && (
+						<>
+							<div className="flex flex-wrap items-center gap-3">
+								{canSaveFolder && (
+									<Button type="button" size="lg" disabled={Boolean(busy)} onClick={() => void saveToFolder()}>
+										<FolderDown className="h-4 w-4" aria-hidden="true" /> Save {picked.length ? count(picked.length, "file") : "all"} to a folder
+									</Button>
+								)}
+								<Button type="button" size="lg" variant={canSaveFolder ? "outline" : "default"} disabled={Boolean(busy)} onClick={() => void downloadPicked()}>
+									<Download className="h-4 w-4" aria-hidden="true" /> {wanted.length === 1 ? "Download the file" : `Download ${picked.length || `all ${wanted.length}`} one by one`}
+								</Button>
+								{busy && (
+									<Button type="button" variant="ghost" onClick={() => { turn.current++; setBusy(""); }}>
+										Cancel
+									</Button>
+								)}
+							</div>
+							{files.length > 12 && <ToolField label="Find a file" type="search" value={filter} onChange={(event) => setFilter(event.target.value)} />}
+							<div className="flex min-h-9 items-center gap-3 text-sm">
+								<Checkbox
+									id="zip-all"
+									checked={allVisible}
+									onCheckedChange={() =>
+										setChosen((old) => {
+											const next = new Set(old);
+											for (const { index } of visible) allVisible ? next.delete(index) : next.add(index);
+											return next;
+										})
+									}
+								/>
+								<label htmlFor="zip-all">Select {filter.trim() ? `the ${visible.length} found` : "all"}</label>
+							</div>
+							<ul aria-label="Files in the archive" className="max-h-[32rem] divide-y divide-(--color-border) overflow-y-auto rounded-(--radius-container) border border-(--color-border)">
+								{visible.slice(0, SHOWN).map(({ entry, index }) => (
+									<li key={index} className="flex items-center gap-3 px-3 py-2 text-sm">
+										<Checkbox id={`zip-${index}`} checked={chosen.has(index)} onCheckedChange={() => toggle(index)} aria-label={`Select ${entry.path}`} />
+										{entry.encrypted ? <Lock className="h-4 w-4 shrink-0 text-(--color-text-secondary)" aria-label="Protected with a password" /> : <FileText className="h-4 w-4 shrink-0 text-(--color-text-secondary)" aria-hidden="true" />}
+										<span className="min-w-0 flex-1">
+											<span className="block break-all">{entry.path}</span>
+											<span className="block text-xs text-(--color-text-secondary)">
+												{plainSize(entry.bytes)}
+												{entry.modified && `, ${entry.modified.toLocaleString()}`}
+												{entryProblem(entry) && ", cannot be opened here"}
+											</span>
+										</span>
+										<Button type="button" variant="outline" size="sm" disabled={Boolean(busy)} onClick={() => void download(entry)} aria-label={`Download ${entry.path}`}>
+											<Download className="h-3.5 w-3.5" aria-hidden="true" />
+											<span className="hidden sm:inline">Download</span>
+										</Button>
+									</li>
+								))}
+							</ul>
+							{visible.length > SHOWN && <p className="text-xs text-(--color-text-secondary)">Showing {SHOWN} of {visible.length.toLocaleString("en-US")}. Search to see others; the buttons above cover all of them.</p>}
+							{visible.length === 0 && <p className="text-sm">No file name contains "{filter.trim()}".</p>}
+						</>
+					)}
+				</ToolPanel>
+			)}
+		</>
+	);
 }
 
-function formatBytes(bytes: number, decimals = 2): string {
-	if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
-	const k = 1024;
-	const sizes = ["B", "KB", "MB", "GB", "TB"];
-	const i = Math.min(Math.floor(Math.log(bytes) / Math.log(k)), sizes.length - 1);
-	const val = bytes / Math.pow(k, i);
-	return `${val.toFixed(i === 0 ? 0 : decimals)} ${sizes[i]}`;
-}
-
-function downloadBlob(blob: Blob, filename: string): void {
-	const url = URL.createObjectURL(blob);
-	const anchor = document.createElement("a");
-	anchor.href = url;
-	anchor.download = filename;
-	document.body.appendChild(anchor);
-	anchor.click();
-	anchor.remove();
-	setTimeout(() => URL.revokeObjectURL(url), 1000);
+function Create() {
+	const [files, setFiles] = useState<File[]>([]);
+	const [name, setName] = useState("archive.zip");
+	const [progress, setProgress] = useState<number | null>(null);
+	const [error, setError] = useState("");
+	const [done, setDone] = useState("");
+	const job = useRef<AbortController | null>(null);
+	useEffect(() => () => job.current?.abort(), []);
+	const change = (next: File[]) => {
+		setFiles(next);
+		setDone("");
+		setError("");
+	};
+	const pack = async () => {
+		const controller = new AbortController();
+		job.current = controller;
+		setError("");
+		setDone("");
+		setProgress(0);
+		try {
+			const { makeZip, zipName } = await import("@/lib/files/zip-write");
+			const blob = await makeZip(files.map((file) => ({ path: file.webkitRelativePath || file.name, file, modified: file.lastModified })), { signal: controller.signal, onProgress: (percent) => !controller.signal.aborted && setProgress(Math.round(percent)) });
+			if (controller.signal.aborted) return;
+			saveBlob(blob, zipName(name, "archive"));
+			setDone(`${zipName(name, "archive")} with ${count(files.length, "file")}, ${plainSize(blob.size)}.`);
+		} catch (cause) {
+			if (!controller.signal.aborted) setError(messageOf(cause));
+		} finally {
+			setProgress(null);
+		}
+	};
+	return (
+		<ToolPanel>
+			<ToolSectionTitle title="Files to pack" />
+			<ToolDropzone title="Drop files or a folder here" subtitle="Folders keep their structure" directory onFiles={(next) => change([...files, ...next])} />
+			<ToolFileList files={files} onChange={change} disabled={progress !== null} />
+			{files.length > 0 && (
+				<div className="flex flex-wrap items-end gap-3">
+					<ToolField label="Name of the ZIP" value={name} onChange={(event) => setName(event.target.value)} className="w-full sm:w-72" />
+					<Button type="button" size="lg" disabled={progress !== null} onClick={() => void pack()}>
+						{progress === null ? <Download className="h-4 w-4" aria-hidden="true" /> : <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />}
+						{progress === null ? "Create ZIP" : `Packing, ${progress}%`}
+					</Button>
+					{progress !== null && <Button type="button" variant="outline" onClick={() => job.current?.abort()}>Cancel</Button>}
+				</div>
+			)}
+			<p role="status" className="text-sm">{done}</p>
+			{error && <Problem>{error}</Problem>}
+		</ToolPanel>
+	);
 }
 
 export default function JellyZipStudioTool() {
-	const [tab, setTab] = React.useState<"inspect" | "create">("inspect");
-	const [loadedZip, setLoadedZip] = React.useState<JSZip | null>(null);
-	const [entries, setEntries] = React.useState<ZipEntryInfo[]>([]);
-	const [zipName, setZipName] = React.useState("");
-	const [packFiles, setPackFiles] = React.useState<File[]>([]);
-	const [archiveName, setArchiveName] = React.useState("archive.zip");
-	const [busy, setBusy] = React.useState(false);
-	const [error, setError] = React.useState("");
-
-	const inspectZip = React.useCallback(async (files: File[]) => {
-		const file = files[0];
-		if (!file) return;
-		setError("");
-		setBusy(true);
-		try {
-			const JSZipLib = (await import("jszip")).default;
-			const zip = await JSZipLib.loadAsync(await file.arrayBuffer());
-			const list: ZipEntryInfo[] = [];
-			zip.forEach((relativePath, fileObj) => {
-				list.push({ name: relativePath, dir: fileObj.dir, date: fileObj.date });
-			});
-			setLoadedZip(zip);
-			setZipName(file.name);
-			setEntries(list);
-		} catch {
-			setError("Invalid or unsupported ZIP archive.");
-		} finally {
-			setBusy(false);
-		}
-	}, []);
-
-	const extractSingle = async (path: string) => {
-		if (!loadedZip) return;
-		const entry = loadedZip.file(path);
-		if (!entry) return;
-		const blob = await entry.async("blob");
-		const cleanName = path.split("/").pop() || "file";
-		downloadBlob(blob, cleanName);
-	};
-
-	const buildZip = async () => {
-		if (packFiles.length === 0) return;
-		setBusy(true);
-		setError("");
-		try {
-			const JSZipLib = (await import("jszip")).default;
-			const zip = new JSZipLib();
-			for (const file of packFiles) {
-				zip.file(file.name, await file.arrayBuffer());
-			}
-			const blob = await zip.generateAsync({ type: "blob", compression: "DEFLATE" });
-			const finalName = archiveName.trim().endsWith(".zip")
-				? archiveName.trim()
-				: `${archiveName.trim() || "archive"}.zip`;
-			downloadBlob(blob, finalName);
-		} catch (e) {
-			setError(e instanceof Error ? e.message : String(e));
-		} finally {
-			setBusy(false);
-		}
-	};
-
+	const [tab, setTab] = useState("extract");
 	return (
 		<ToolShell>
-			<ToolPanel className="space-y-5">
-				<ToolModeTabs
-					ariaLabel="ZIP studio mode"
-					value={tab}
-					onChange={(val) => {
-						setTab(val as "inspect" | "create");
-						setError("");
-					}}
-					tabs={[
-						{ value: "inspect", label: "Inspect & Extract ZIP" },
-						{ value: "create", label: "Create ZIP Archive" },
-					]}
-				/>
-
-				{error && (
-					<div
-						role="alert"
-						className="flex items-start gap-2.5 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
-					>
-						<AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
-						<span>{error}</span>
-					</div>
-				)}
-
-				{tab === "inspect" ? (
-					<div className="space-y-4">
-						<ToolDropzone
-							title="Drop a ZIP archive here or click to browse"
-							subtitle="Inspect archive contents and extract individual files locally"
-							accept=".zip,application/zip"
-							disabled={busy}
-							onFiles={inspectZip}
-						/>
-
-						{entries.length > 0 && (
-							<div className="space-y-3">
-								<ToolSectionTitle
-									title={`${zipName} — ${entries.filter((entry) => !entry.dir).length} files`}
-								/>
-								<div className="max-h-96 space-y-2 overflow-y-auto pr-1">
-									{entries.map((entry) => (
-										<div
-											key={entry.name}
-											className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background/70 px-3.5 py-2.5"
-										>
-											<div className="flex items-center gap-2.5 min-w-0 flex-1">
-												{entry.dir ? (
-													<Folder className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-												) : (
-													<FileText className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-												)}
-												<div className="min-w-0 flex-1">
-													<div className="truncate font-mono text-xs font-semibold text-foreground">
-														{entry.name}
-													</div>
-													<div className="font-mono text-[11px] text-muted-foreground">
-														{entry.date.toLocaleString()}
-													</div>
-												</div>
-											</div>
-											{!entry.dir && (
-												<Button
-													type="button"
-													variant="outline"
-													size="sm"
-													onClick={() => void extractSingle(entry.name)}
-													className="shrink-0 rounded-xl"
-												>
-													<Download className="h-3.5 w-3.5" />
-													<span>Download</span>
-												</Button>
-											)}
-										</div>
-									))}
-								</div>
-							</div>
-						)}
-					</div>
-				) : (
-					<div className="space-y-4">
-						<ToolDropzone
-							title="Drop files to pack into a ZIP archive"
-							subtitle="Select multiple files to compress locally using DEFLATE"
-							multiple
-							disabled={busy}
-							onFiles={(files) => setPackFiles((prev) => [...prev, ...files])}
-						/>
-
-						{packFiles.length > 0 && (
-							<div className="space-y-4">
-								<ToolSectionTitle title={`Selected Files (${packFiles.length})`} />
-								<div className="max-h-72 space-y-2 overflow-y-auto pr-1">
-									{packFiles.map((file, idx) => (
-										<div
-											key={`${file.name}-${idx}`}
-											className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background/70 px-3.5 py-2"
-										>
-											<span className="truncate text-xs font-semibold text-foreground">
-												{file.name}{" "}
-												<span className="font-mono font-normal text-muted-foreground">
-													({formatBytes(file.size)})
-												</span>
-											</span>
-											<Button
-												type="button"
-												variant="ghost"
-												size="icon"
-												aria-label={`Remove ${file.name}`}
-												onClick={() => setPackFiles((prev) => prev.filter((_, i) => i !== idx))}
-												className="h-8 w-8 shrink-0 rounded-full"
-											>
-												<Trash2 className="h-3.5 w-3.5" />
-											</Button>
-										</div>
-									))}
-								</div>
-
-								<div className="flex flex-wrap items-end gap-3">
-									<ToolField
-										label="Archive filename"
-										htmlFor="jelly-zip-archive-name"
-										type="text"
-										value={archiveName}
-										onChange={(e) => setArchiveName(e.target.value)}
-										className="w-full sm:w-64 font-mono"
-									/>
-									<Button
-										type="button"
-										size="lg"
-										onClick={() => void buildZip()}
-										disabled={busy}
-										className="rounded-xl"
-									>
-										<Download className="h-4 w-4" />
-										<span>{busy ? "Processing..." : "Pack & Download ZIP"}</span>
-									</Button>
-								</div>
-							</div>
-						)}
-					</div>
-				)}
-			</ToolPanel>
+			<ToolModeTabs ariaLabel="What to do" value={tab} onChange={setTab} tabs={[{ value: "extract", label: "Open a ZIP" }, { value: "create", label: "Create a ZIP" }]} />
+			{tab === "extract" ? <Extract /> : <Create />}
 		</ToolShell>
 	);
 }

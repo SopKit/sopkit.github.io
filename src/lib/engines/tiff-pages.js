@@ -317,7 +317,10 @@ function undoPredictor(data, plan, rows) {
 function pixels(data, plan, rows, utif) {
   const { segmentWidth: width, channels, rowBytes, bits, photo, le, alpha, palette } = plan;
   if (bits === 8 && (photo === 2 && channels === 3 || photo === 5)) {
-    return utif.toRGBA8({ width, height: rows, data, t262: [photo], t258: Array(channels).fill(8) });
+    const rgba = utif.toRGBA8({ width, height: rows, data, t262: [photo], t258: Array(channels).fill(8) });
+    // CMYK without transparency: UTIF reads past the end of the data and leaves the last pixel see-through.
+    if (photo === 5 && channels === 4) for (let i = 3; i < rgba.length; i += 4) rgba[i] = 255;
+    return rgba;
   }
   const rgba = new Uint8ClampedArray(width * rows * 4);
   const view = new DataView(data.buffer, data.byteOffset, data.byteLength);

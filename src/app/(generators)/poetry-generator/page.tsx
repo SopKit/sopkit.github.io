@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Poetry Generator",
-	description: "Privacy-friendly, browser-based poetry generation. Runs in your browser with no signup and no data selling. No AI training on your data. Free to use.",
+	description: "Fill one of three rhyming verse patterns with nature, feeling and time words to get a short poem to edit. No AI is used and nothing is sent.",
 	route: "/poetry-generator",
 	category: "generators",
 });

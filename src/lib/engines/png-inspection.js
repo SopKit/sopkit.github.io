@@ -1,4 +1,5 @@
-import { files, number, output, pretty } from './common.js';
+import { files, pretty } from './common.js';
+import { auditPng, describeChunk, describeHeader, explainSignature, listChunks } from './png-report.js';
 
 const signature = [137, 80, 78, 71, 13, 10, 26, 10];
 const crcTable = Uint32Array.from({ length: 256 }, (_, byte) => {
@@ -94,52 +95,53 @@ export function inspect(data) {
 }
 
 const fields = [files('files', 'Open PNG', '.png,image/png')];
-function densityChunk(x, y) {
-  const bytes = new Uint8Array(9), view = new DataView(bytes.buffer);
-  view.setUint32(0, x);
-  view.setUint32(4, y);
-  bytes[8] = 1;
-  return pngChunk('pHYs', bytes);
-}
 
-async function report({ files }) {
-  if (!files.length) throw new Error('Choose a PNG.');
-  return inspect(await files[0].arrayBuffer());
+function open(buffer) {
+  const bytes = new Uint8Array(buffer);
+  try {
+    return { bytes, info: inspect(buffer) };
+  } catch {
+    throw new Error(explainSignature(bytes));
+  }
 }
 
 export const pngInspection = {
   'png-chunk-inspector': {
+    action: 'List the chunks',
     fields,
-    async run(values) {
-      return output('png-chunks.json', pretty(await report(values)), 'application/json');
+    async run({ files }) {
+      if (!files.length) throw new Error('Choose a PNG.');
+      const { bytes, info } = open(await files[0].arrayBuffer());
+      const { unzlibSync } = await import('fflate');
+      const notes = info.chunks.map(chunk => describeChunk(chunk, bytes, info, unzlibSync));
+      const report = { ...info, chunks: info.chunks.map((chunk, index) => ({ ...chunk, contents: notes[index] })) };
+      const text = files[0].name + ', ' + bytes.length.toLocaleString('en-US') + ' bytes, ' + info.chunks.length + ' chunks\n\n' + listChunks(info, notes) +
+        (info.errors.length ? '\n\nProblems:\n' + info.errors.map(error => '- ' + error).join('\n') : '');
+      return [{ name: 'png-chunks.json', text, blob: new Blob([pretty(report)], { type: 'application/json' }) }];
     },
   },
   'png-validator': {
-    fields,
-    async run(values) {
-      const { errors, chunks } = await report(values);
-      if (errors.length) throw new Error(errors.join('\n'));
-      return 'Valid PNG chunk structure · ' + chunks.length + ' chunks checked';
-    },
-  },
-  'png-dpi-editor': {
-    fields: [...fields, number('dpi', 'Resolution (dots per inch)', 300, 1, 20000)],
-    async run({ files, dpi }) {
+    action: 'Check the PNG',
+    fields: [files('files', 'PNG files to check', '.png,image/png', true)],
+    async run({ files }) {
       if (!files.length) throw new Error('Choose a PNG.');
-      const density = Math.round(Number(dpi) / .0254);
-      if (dpi === '' || !Number.isInteger(density) || Number(dpi) < 1 || Number(dpi) > 20000) throw new Error('Use a resolution from 1 to 20,000 DPI.');
-      const file = files[0];
-      const bytes = await file.arrayBuffer();
-      const { chunks, errors } = inspect(bytes);
-      if (errors.length) throw new Error(errors.join('\n'));
-      const parts = [bytes.slice(0, 8)];
-      for (const { type, offset, length } of chunks) {
-        if (type !== 'pHYs') parts.push(bytes.slice(offset, offset + length + 12));
-        if (type === 'IHDR') parts.push(densityChunk(density, density));
+      const reports = [];
+      for (const file of files) {
+        let verdict;
+        try {
+          const { bytes, info } = open(await file.arrayBuffer());
+          const problems = auditPng(bytes, info);
+          const checked = info.chunks.length + (info.chunks.length === 1 ? ' chunk' : ' chunks') + ' read';
+          verdict = problems.length
+            ? 'NOT VALID: ' + problems.length + (problems.length === 1 ? ' problem' : ' problems') + ', ' + checked + '\n' + problems.map(problem => '- ' + problem).join('\n')
+            : 'VALID: ' + checked + ', every CRC matches, and the image data unpacks to the size in the header\n' + describeHeader(info, bytes) +
+              (info.chunks.some(({ type }) => type === 'acTL') ? '\nThis is an animated PNG. The still picture was checked, the pixels of the other frames were not.' : '');
+        } catch (error) {
+          verdict = 'NOT VALID\n- ' + error.message;
+        }
+        reports.push(file.name + '\n' + verdict);
       }
-      const blob = new Blob(parts, { type: 'image/png' });
-      return [{ name: file.name.replace(/\.png$/i, '') + '-density.png', blob, preview: true,
-        text: 'Effective resolution: ' + (density * .0254).toFixed(2) + ' DPI' }];
+      return reports.join('\n\n');
     },
   },
 };

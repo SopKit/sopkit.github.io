@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Indian Number Formatter",
-	description: "Format any number with Indian digit grouping like 1,23,45,678 and see lakh and crore shorthand plus western format. Free, no signup.",
+	description: "Write any number with Indian commas and see it in lakh, crore, million and billion. Reads 35 lakh or 2.4 million and keeps every digit of long numbers.",
 	route: "/indian-number-formatter",
 	category: "utilities",
 });

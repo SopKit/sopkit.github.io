@@ -1,108 +1,81 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Shuffle } from "lucide-react";
+import { useMemo, useState } from "react";
+import { ColorField } from "@/components/tools/design/ColorField";
+import { CopyButton, PRE_CLASS, ResultHeader, SaveButton, SelectField } from "@/components/tools/developer/dev-ui";
+import { ToolModeTabs, ToolPanel, ToolShell } from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
+import { cleanHex, HARMONIES, type Harmony, hslToHex, makePalette, type PaletteFormat, writePalette } from "@/lib/css/palette";
 
-type Harmony = "complementary" | "analogous" | "triadic" | "tetradic" | "split-complementary";
-
-function hslToHex(h: number, s: number, l: number): string {
-  s /= 100; l /= 100;
-  const a = s * Math.min(l, 1 - l);
-  const f = (n: number) => {
-    const k = (n + h / 30) % 12;
-    const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
-    return Math.round(255 * color).toString(16).padStart(2, "0");
-  };
-  return "#" + f(0) + f(8) + f(4);
-}
-
-function hexToHSL(hex: string): [number, number, number] {
-  let r = 0, g = 0, b = 0;
-  const h = hex.replace("#", "");
-  if (h.length === 3) {
-    r = parseInt(h[0] + h[0], 16);
-    g = parseInt(h[1] + h[1], 16);
-    b = parseInt(h[2] + h[2], 16);
-  } else {
-    r = parseInt(h.slice(0, 2), 16);
-    g = parseInt(h.slice(2, 4), 16);
-    b = parseInt(h.slice(4, 6), 16);
-  }
-  r /= 255; g /= 255; b /= 255;
-  const max = Math.max(r, g, b), min = Math.min(r, g, b);
-  let hh = 0, s = 0, l = (max + min) / 2;
-  if (max !== min) {
-    const d = max - min;
-    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-    switch (max) {
-      case r: hh = ((g - b) / d + (g < b ? 6 : 0)) * 60; break;
-      case g: hh = ((b - r) / d + 2) * 60; break;
-      case b: hh = ((r - g) / d + 4) * 60; break;
-    }
-  }
-  return [Math.round(hh), Math.round(s * 100), Math.round(l * 100)];
-}
-
-function generatePalette(baseColor: string, harmony: Harmony): string[] {
-  const [h, s, l] = hexToHSL(baseColor);
-  switch (harmony) {
-    case "complementary": return [hslToHex(h, s, l), hslToHex((h + 180) % 360, s, l)];
-    case "analogous": return [hslToHex(h, s, l), hslToHex((h + 30) % 360, s, l), hslToHex((h + 60) % 360, s, l)];
-    case "triadic": return [hslToHex(h, s, l), hslToHex((h + 120) % 360, s, l), hslToHex((h + 240) % 360, s, l)];
-    case "tetradic": return [hslToHex(h, s, l), hslToHex((h + 90) % 360, s, l), hslToHex((h + 180) % 360, s, l), hslToHex((h + 270) % 360, s, l)];
-    case "split-complementary": return [hslToHex(h, s, l), hslToHex((h + 150) % 360, s, l), hslToHex((h + 210) % 360, s, l)];
-    default: return [baseColor];
-  }
-}
-
-const RANDOM_COLORS = ["#FF6B6B", "#4ECDC4", "#45B7D1", "#96CEB4", "#FFEAA7", "#DDA0DD", "#98D8C8", "#F7DC6F", "#BB8FCE", "#85C1E9"];
+const FORMATS: { value: PaletteFormat; label: string; file: string }[] = [
+	{ value: "css", label: "CSS variables", file: "palette.css" },
+	{ value: "tailwind", label: "Tailwind CSS 4 theme", file: "palette.css" },
+	{ value: "scss", label: "SCSS variables", file: "palette.scss" },
+	{ value: "json", label: "JSON", file: "palette.json" },
+	{ value: "list", label: "HEX codes, separated by commas", file: "palette.txt" },
+];
 
 export default function ColorPaletteGenerator() {
-  const [baseColor, setBaseColor] = useState("#6366F1");
-  const [harmony, setHarmony] = useState<Harmony>("analogous");
-  const palette = generatePalette(baseColor, harmony);
+	const [text, setText] = useState("#6366f1");
+	const [base, setBase] = useState("#6366f1");
+	const [harmony, setHarmony] = useState<Harmony>("analogous");
+	const [format, setFormat] = useState<PaletteFormat>("css");
+	const palette = useMemo(() => makePalette(base, harmony), [base, harmony]);
+	const code = writePalette(palette, format);
+	const isComplete = cleanHex(text) !== null;
 
-  const randomize = useCallback(() => {
-    setBaseColor(RANDOM_COLORS[Math.floor(Math.random() * RANDOM_COLORS.length)]);
-  }, []);
+	const change = (value: string) => {
+		setText(value);
+		const hex = cleanHex(value);
+		if (hex) setBase(hex);
+	};
+	// Middle lightness and a clear saturation, so that every random start gives usable colors.
+	const random = () => change(hslToHex(Math.random() * 360, 0.5 + Math.random() * 0.4, 0.42 + Math.random() * 0.2));
 
-  const copyAll = useCallback(() => {
-    const css = palette.map((c, i) => `  --color-${i + 1}: ${c};`).join("\n");
-    navigator.clipboard.writeText(`:root {\n${css}\n}`);
-    toast.success("CSS variables copied!");
-  }, [palette]);
+	return (
+		<ToolShell>
+			<ToolPanel>
+				<div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+					<div className="min-w-0 flex-1">
+						<ColorField label="Start color (HEX)" fieldId="palette-base" value={text} swatch={base} onChange={change} error={isComplete ? undefined : "Enter 3 or 6 HEX digits, for example #6366f1. The palette below still uses the last complete color."} />
+					</div>
+					<Button type="button" variant="outline" onClick={random} className="sm:mt-6">
+						<Shuffle className="h-4 w-4" aria-hidden="true" />
+						Random color
+					</Button>
+				</div>
+				<div className="overflow-x-auto">
+					<ToolModeTabs ariaLabel="Color scheme" value={harmony} onChange={(value) => setHarmony(value as Harmony)} tabs={HARMONIES} className="min-w-[34rem]" />
+				</div>
+				<p className="text-sm text-(--color-text-secondary)">{HARMONIES.find((item) => item.value === harmony)?.about}</p>
+			</ToolPanel>
 
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-lg">Color Palette Generator</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="flex items-center gap-3 flex-wrap">
-          <input type="color" value={baseColor} onChange={e => setBaseColor(e.target.value)} className="h-10 w-16 rounded border cursor-pointer" />
-          <input type="text" value={baseColor} onChange={e => /^#[0-9a-fA-F]{0,6}$/.test(e.target.value) && setBaseColor(e.target.value)} className="border rounded px-2 py-1 text-xs font-mono w-24" />
-          <Button variant="outline" size="sm" onClick={randomize}>Random</Button>
-        </div>
-        <div className="flex gap-2 flex-wrap">
-          {(["analogous", "complementary", "triadic", "tetradic", "split-complementary"] as Harmony[]).map(h => (
-            <button key={h} onClick={() => setHarmony(h)} className={`px-3 py-1 text-xs rounded-full border ${harmony === h ? "bg-primary text-primary-foreground" : ""}`}>{h.replace("-", " ")}</button>
-          ))}
-        </div>
-        <div className="flex gap-2 flex-wrap">
-          {palette.map((color, i) => (
-            <div key={i} className="flex flex-col items-center gap-1">
-              <div className="w-16 h-16 rounded-lg border shadow-sm cursor-pointer" style={{ background: color }} onClick={() => { navigator.clipboard.writeText(color); toast.success("Copied " + color); }} title="Click to copy" />
-              <span className="text-[10px] font-mono text-muted-foreground">{color}</span>
-            </div>
-          ))}
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={copyAll}>Copy as CSS</Button>
-          <Button variant="outline" size="sm" onClick={() => { navigator.clipboard.writeText(palette.join(", ")); toast.success("Copied as comma-separated"); }}>Copy as CSV</Button>
-        </div>
-      </CardContent>
-    </Card>
-  );
+			<ToolPanel>
+				<ResultHeader title="Palette" />
+				<ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+					{palette.map((swatch) => (
+						<li key={swatch.name} className="overflow-hidden rounded-(--radius-container) border border-(--color-border)">
+							<div className="h-24" style={{ backgroundColor: swatch.hex }} aria-hidden="true" />
+							<div className="flex items-center justify-between gap-1 px-3 py-2">
+								<span className="font-mono text-sm text-(--color-text-primary)">{swatch.hex}</span>
+								<CopyButton text={swatch.hex} ariaLabel={`Copy ${swatch.hex}`} iconOnly variant="ghost" />
+							</div>
+						</li>
+					))}
+				</ul>
+			</ToolPanel>
+
+			<ToolPanel>
+				<SelectField label="Copy as" value={format} onChange={setFormat} options={FORMATS} />
+				<pre className={PRE_CLASS} tabIndex={0} aria-label="Palette code">
+					{code}
+				</pre>
+				<div className="flex flex-wrap gap-2">
+					<CopyButton text={code} label="Copy palette" variant="default" />
+					<SaveButton content={code} name={FORMATS.find((item) => item.value === format)?.file ?? "palette.txt"} type="text/plain;charset=utf-8" />
+				</div>
+			</ToolPanel>
+		</ToolShell>
+	);
 }

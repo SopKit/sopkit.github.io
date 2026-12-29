@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "PDF Layers",
-	description: "Inspect optional-content groups and save new default layer visibility. Free PDF Layers on SopKit. Runs locally in your browser, with no signup or install.",
+	name: "Show or Hide PDF Layers",
+	description: "See the layers of a PDF plan, map or leaflet and choose which ones show when it opens. Hidden layers stay in the file and can be switched on again.",
 	route: "/pdf-layers",
 	category: "pdf",
 });

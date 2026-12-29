@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CBZ to PDF",
-	description: "Put comic book archive images into a PDF in natural filename order. Free CBZ to PDF on SopKit. Runs locally in your browser, with no signup or install.",
+	description: "Convert CBZ comics to PDF with pages in the right order. JPEG pages keep their quality, double pages stay whole, and you can fit pages to A4 for printing.",
 	route: "/cbz-to-pdf",
 	category: "pdf",
 });

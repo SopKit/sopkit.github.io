@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "HEX to Text Converter",
-	description: "Private HEX to Text Converter: privately convert code and data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Decode hex to readable text. Accepts spaces, colons, hyphens, 0x, \\x and % formats, reads UTF-8, and tells you when a digit is missing.",
 	route: "/hex-to-text-converter",
 	category: "developer",
 });

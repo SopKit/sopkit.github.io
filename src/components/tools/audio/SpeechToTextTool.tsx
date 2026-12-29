@@ -1,10 +1,18 @@
 "use client";
 
-import { Check, Clipboard, Download, Mic, MicOff, Sparkles, Trash2, Waves } from "lucide-react";
+import { Check, Clipboard, Download, Mic, MicOff, Sparkles, Square, Trash2, Waves } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { pageHref } from "@/seo/canonical";
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { LocalModelPicker } from "@/components/tools/shared/LocalModelPicker";
 import type { LocalModelStatus } from "@/components/tools/shared/LocalModelPicker";
@@ -21,50 +29,26 @@ import {
 } from "@/components/tools/shared/design-system";
 import { LOCAL_STT_MODELS } from "@/features/local-models/catalog";
 
-type Transcriber = (
-	audio: Float32Array,
-	options?: Record<string, unknown>,
-) => Promise<{ text?: string } | Array<{ text?: string }> | string>;
+import { inspectSound, openSound } from "@/lib/audio/decode";
+import { toMono } from "@/lib/audio/dsp";
+import { type ModelWorker, connectWorker, downloadPercent, modelLoadError } from "@/lib/audio/model-worker";
+import { speechWindows } from "@/lib/audio/speech";
+import { WHISPER_LANGUAGES } from "@/lib/audio/whisper-languages";
 
-const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
-const MAX_AUDIO_SECONDS = 5 * 60;
+const MAX_MINUTES = 60;
+const MAX_AUDIO_SECONDS = MAX_MINUTES * 60;
+/** Whisper listens to sound at this rate. */
+const WHISPER_RATE = 16_000;
 
-async function hasSupportedAudioSignature(file: File): Promise<boolean> {
-	const bytes = new Uint8Array(await file.slice(0, 16).arrayBuffer());
-	const ascii = (offset: number, value: string) =>
-		value.split("").every((character, index) => bytes[offset + index] === character.charCodeAt(0));
-	const isMpegFrame = bytes.length >= 2 && bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0;
+/** Languages that are written without spaces, so the parts of a transcript are joined without one. */
+const NO_SPACES = ["zh", "ja", "th", "lo", "my", "km"];
 
-	return (
-		(ascii(0, "RIFF") && ascii(8, "WAVE")) ||
-		ascii(0, "OggS") ||
-		ascii(0, "fLaC") ||
-		ascii(0, "ID3") ||
-		ascii(4, "ftyp") ||
-		(bytes[0] === 0x1a && bytes[1] === 0x45 && bytes[2] === 0xdf && bytes[3] === 0xa3) ||
-		isMpegFrame
-	);
-}
-
-function percentFromProgress(progress: unknown): number | null {
-	if (!progress || typeof progress !== "object") return null;
-	const event = progress as { progress?: unknown; loaded?: unknown; total?: unknown };
-	let value = typeof event.progress === "number" ? event.progress : null;
-	if (value === null && typeof event.loaded === "number" && typeof event.total === "number" && event.total > 0) {
-		value = (event.loaded / event.total) * 100;
-	}
-	if (value === null || !Number.isFinite(value)) return null;
-	return Math.max(0, Math.min(100, value <= 1 ? value * 100 : value));
-}
-
-function formatModelLoadError(cause: unknown): string {
-	if (cause instanceof Error) {
-		if (/failed to fetch|networkerror|load failed/i.test(cause.message)) {
-			return "Could not download the model from Hugging Face. Check your connection and try again.";
-		}
-		if (cause.message.trim()) return cause.message;
-	}
-	return "The model could not be downloaded. Check your connection and try again.";
+function microphoneError(cause: unknown): string {
+	const name = cause instanceof DOMException ? cause.name : "";
+	if (name === "NotAllowedError") return "The browser did not allow the microphone. Open the site settings next to the address, allow the microphone for this page, and press Start recording again. You can also choose a file.";
+	if (name === "NotFoundError") return "No microphone was found. Connect one, or choose an audio file.";
+	if (name === "NotReadableError") return "The microphone is in use by another program, such as a video call. Close it and press Start recording again.";
+	return cause instanceof Error && cause.message ? cause.message : "The microphone could not be started. Check the browser permissions.";
 }
 
 function formatTime(seconds: number): string {
@@ -83,15 +67,15 @@ export default function SpeechToTextTool() {
 	const [isStartingRecording, setIsStartingRecording] = useState(false);
 	const [elapsed, setElapsed] = useState(0);
 	const [audioDuration, setAudioDuration] = useState<number | null>(null);
-	const [audioMetadataError, setAudioMetadataError] = useState(false);
+	const [language, setLanguage] = useState("en");
+	const [listening, setListening] = useState<{ done: number; total: number } | null>(null);
+	const [isStopping, setIsStopping] = useState(false);
 	const [recordingUrl, setRecordingUrl] = useState("");
-	const [recordingBlob, setRecordingBlob] = useState<Blob | null>(null);
+	const [recordingBlob, setRecordingBlob] = useState<File | null>(null);
 	const [audioSourceName, setAudioSourceName] = useState("");
-	const [audioSourceType, setAudioSourceType] = useState<"file" | "microphone" | null>(null);
 	const [audioRevision, setAudioRevision] = useState(0);
 	const [transcript, setTranscript] = useState("");
 	const [transcriptRevision, setTranscriptRevision] = useState(0);
-	const [isTranscribing, setIsTranscribing] = useState(false);
 	const [error, setError] = useState("");
 	const [transcriptionAnnouncement, setTranscriptionAnnouncement] = useState("");
 	const [copyError, setCopyError] = useState("");
@@ -102,8 +86,8 @@ export default function SpeechToTextTool() {
 	const mediaRecorderRef = useRef<MediaRecorder | null>(null);
 	const mediaStreamRef = useRef<MediaStream | null>(null);
 	const recordingChunksRef = useRef<Blob[]>([]);
-	const transcriberRef = useRef<Transcriber | null>(null);
-	const transcriberModelKeyRef = useRef("");
+	const workerRef = useRef<ModelWorker | null>(null);
+	const stopRef = useRef(false);
 
 	const selectedModel = useMemo(
 		() => LOCAL_STT_MODELS.find((model) => model.key === modelKey) ?? LOCAL_STT_MODELS[0],
@@ -112,10 +96,22 @@ export default function SpeechToTextTool() {
 	const localModelStatus: LocalModelStatus =
 		modelLoading ? "loading" : modelError ? "error" : readyModelKey === modelKey ? "ready" : "idle";
 
+	const isMultilingual = selectedModel.key.endsWith("multilingual");
+	const isTranscribing = listening !== null;
+
+	useEffect(() => {
+		const code = navigator.language.slice(0, 2).toLowerCase();
+		// The page is rendered without a browser, so its language is only known here.
+		// eslint-disable-next-line react-hooks/set-state-in-effect
+		if (WHISPER_LANGUAGES.some(([known]) => known === code)) setLanguage(code);
+	}, []);
+
 	useEffect(() => {
 		mountedRef.current = true;
 		return () => {
 			mountedRef.current = false;
+			stopRef.current = true;
+			workerRef.current?.close();
 			const recorder = mediaRecorderRef.current;
 			if (recorder && recorder.state !== "inactive") recorder.stop();
 			mediaStreamRef.current?.getTracks().forEach((track) => track.stop());
@@ -146,25 +142,19 @@ export default function SpeechToTextTool() {
 		setModelError("");
 		setError("");
 		try {
-			if (!transcriberRef.current || transcriberModelKeyRef.current !== modelKey) {
-				const { pipeline } = await import("@huggingface/transformers");
-				const transcriber = await pipeline(
-					"automatic-speech-recognition",
-					selectedModel.modelId,
-					{
-						device: "wasm",
-						dtype: selectedModel.dtype ?? "q8",
-						progress_callback: (event) => setModelProgress(percentFromProgress(event)),
-					},
-				);
-				transcriberRef.current = transcriber as unknown as Transcriber;
-				transcriberModelKeyRef.current = modelKey;
-			}
+			workerRef.current?.close();
+			setReadyModelKey("");
+			const worker = connectWorker(
+				new Worker(new URL("../../../lib/audio/whisper-worker.js", import.meta.url), { type: "module" }),
+				(event) => setModelProgress(downloadPercent(event)),
+			);
+			workerRef.current = worker;
+			await worker.ask({ load: { modelId: selectedModel.modelId, dtype: selectedModel.dtype ?? "q8" } });
 			if (!mountedRef.current) return;
 			setReadyModelKey(modelKey);
 			setModelProgress(100);
 		} catch (cause) {
-			if (mountedRef.current) setModelError(formatModelLoadError(cause));
+			if (mountedRef.current) setModelError(modelLoadError(cause));
 		} finally {
 			if (mountedRef.current) setModelLoading(false);
 		}
@@ -178,10 +168,8 @@ export default function SpeechToTextTool() {
 		setRecordingBlob(null);
 		setRecordingUrl("");
 		setAudioSourceName("Microphone recording");
-		setAudioSourceType("microphone");
 		setAudioRevision((value) => value + 1);
 		setAudioDuration(null);
-		setAudioMetadataError(false);
 		setElapsed(0);
 		try {
 			if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
@@ -201,7 +189,7 @@ export default function SpeechToTextTool() {
 				if (event.data.size > 0) recordingChunksRef.current.push(event.data);
 			});
 			recorder.addEventListener("stop", () => {
-				const blob = new Blob(recordingChunksRef.current, { type: recorder.mimeType || "audio/webm" });
+				const blob = new File(recordingChunksRef.current, "Microphone recording", { type: recorder.mimeType || "audio/webm" });
 				const duration = Math.min(MAX_AUDIO_SECONDS, (Date.now() - recordingStartedAtRef.current) / 1000);
 				recordingStartedAtRef.current = 0;
 				mediaStreamRef.current?.getTracks().forEach((track) => track.stop());
@@ -209,7 +197,6 @@ export default function SpeechToTextTool() {
 				if (!mountedRef.current) return;
 				setRecordingBlob(blob);
 				setAudioDuration(duration);
-				setAudioMetadataError(false);
 				setElapsed(Math.ceil(duration));
 				setRecordingUrl(URL.createObjectURL(blob));
 				setRecording(false);
@@ -222,10 +209,9 @@ export default function SpeechToTextTool() {
 		} catch (cause) {
 			mediaStreamRef.current?.getTracks().forEach((track) => track.stop());
 			mediaStreamRef.current = null;
-			setAudioSourceType(null);
-			setAudioSourceName("");
+				setAudioSourceName("");
 			if (mountedRef.current) {
-				setError(cause instanceof Error ? cause.message : "The microphone could not be started. Check browser permissions.");
+				setError(microphoneError(cause));
 			}
 		} finally {
 			startRecordingGuardRef.current = false;
@@ -240,24 +226,23 @@ export default function SpeechToTextTool() {
 		setRecordingBlob(null);
 		setRecordingUrl("");
 		setAudioSourceName("");
-		setAudioSourceType(null);
 		setAudioRevision((value) => value + 1);
 		setAudioDuration(null);
-		setAudioMetadataError(false);
-		if (file.size === 0 || file.size > MAX_AUDIO_BYTES) {
-			setError("Choose an audio file up to 25 MB.");
-			return;
-		}
-		if (!(await hasSupportedAudioSignature(file))) {
-			setError("This file does not look like supported audio. Choose an MP3, WAV, M4A, OGG, WebM, FLAC, or AAC file.");
+		let seconds: number | undefined;
+		try {
+			const info = await inspectSound(file);
+			if (!info.container) throw new Error(`${file.name} is not an audio or video file this page can recognise. Choose an MP3, WAV, M4A, OGG, WebM, FLAC, AAC or MP4 file.`);
+			seconds = info.seconds;
+		} catch (cause) {
+			if (mountedRef.current) setError(cause instanceof Error ? cause.message : "This file could not be read.");
 			return;
 		}
 		if (!mountedRef.current) return;
+		if (seconds && seconds > MAX_AUDIO_SECONDS) setError(`This recording is longer than ${MAX_MINUTES} minutes. Cut it into shorter files first.`);
 		setRecordingBlob(file);
 		setAudioSourceName(file.name);
-		setAudioSourceType("file");
-		setElapsed(0);
-		setAudioDuration(null);
+		setAudioDuration(seconds ?? null);
+		setElapsed(Math.ceil(seconds ?? 0));
 		setRecordingUrl(URL.createObjectURL(file));
 	};
 
@@ -265,11 +250,9 @@ export default function SpeechToTextTool() {
 		setRecordingBlob(null);
 		setRecordingUrl("");
 		setAudioSourceName("");
-		setAudioSourceType(null);
 		setAudioRevision((value) => value + 1);
 		setElapsed(0);
 		setAudioDuration(null);
-		setAudioMetadataError(false);
 		setError("");
 	};
 
@@ -279,59 +262,46 @@ export default function SpeechToTextTool() {
 	};
 
 	const transcribeRecording = async () => {
-		if (!recordingBlob) {
-			setError("Record a short clip before transcribing.");
-			return;
-		}
-		if (!transcriberRef.current || transcriberModelKeyRef.current !== modelKey) {
-			setError("Download and prepare the selected model first.");
-			return;
-		}
-		if (audioDuration === null) {
-			setError("Wait for the audio duration to finish checking before transcribing.");
-			return;
-		}
-		if (audioDuration > MAX_AUDIO_SECONDS) {
-			setError("Audio must be five minutes or shorter. Trim it and try again.");
-			return;
-		}
+		const worker = workerRef.current;
+		if (!recordingBlob || !worker || localModelStatus !== "ready") return;
 		setError("");
 		setTranscriptionAnnouncement("Transcription started.");
-		setIsTranscribing(true);
-		let audioContext: AudioContext | undefined;
+		setIsStopping(false);
+		stopRef.current = false;
+		setListening({ done: 0, total: 0 });
 		try {
-			const decodedContext = new AudioContext();
-			audioContext = decodedContext;
-			const decoded = await decodedContext.decodeAudioData(await recordingBlob.arrayBuffer());
+			const sound = toMono(await openSound(recordingBlob, { rate: WHISPER_RATE }));
+			const [samples] = sound.channels;
+			const seconds = samples.length / sound.rate;
 			if (!mountedRef.current) return;
-			if (decoded.duration > MAX_AUDIO_SECONDS) {
-				setError("Audio must be five minutes or shorter. Trim it and try again.");
-				setTranscriptionAnnouncement("Audio is longer than five minutes.");
-				return;
-			}
-			const targetRate = 16_000;
-			const outputLength = Math.ceil(decoded.duration * targetRate);
-			const offlineContext = new OfflineAudioContext(1, outputLength, targetRate);
-			const source = offlineContext.createBufferSource();
-			source.buffer = decoded;
-			source.connect(offlineContext.destination);
-			source.start();
-			const resampled = await offlineContext.startRendering();
-			const samples = resampled.getChannelData(0).slice();
-			const result = await transcriberRef.current(samples, { sampling_rate: targetRate, chunk_length_s: 30, stride_length_s: 5 });
-			if (!mountedRef.current) return;
-			const text = typeof result === "string" ? result : Array.isArray(result) ? result.map((part) => part.text ?? "").join(" ") : result.text ?? "";
-			setTranscript(text.trim());
+			setAudioDuration(seconds);
+			setElapsed(Math.ceil(seconds));
+			if (seconds > MAX_AUDIO_SECONDS) throw new Error(`This recording is longer than ${MAX_MINUTES} minutes. Cut it into shorter files first.`);
+			setTranscript("");
 			setTranscriptRevision(audioRevision);
-			setTranscriptionAnnouncement(text.trim() ? "Transcription complete. The editable transcript is ready." : "No speech was detected. Try a clearer or longer recording.");
-			if (!text.trim()) setError("No speech was detected. Try a clearer or longer recording.");
-		} catch {
+			let text = "";
+			for (const { start, end, silent } of speechWindows(samples, sound.rate)) {
+				setListening({ done: start / sound.rate, total: seconds });
+				if (!silent) {
+					const part = samples.slice(start, end);
+					const heard = await worker.ask<string>({ listen: { samples: part, language: isMultilingual ? language : undefined } }, [part.buffer]);
+					if (!mountedRef.current) return;
+					if (heard) text += (text && !(isMultilingual && NO_SPACES.includes(language)) ? " " : "") + heard;
+					setTranscript(text);
+				}
+				if (stopRef.current) break;
+			}
+			setTranscriptionAnnouncement(!text ? "No speech was found." : stopRef.current ? "Stopped. The text so far is ready." : "Transcription complete. The editable transcript is ready.");
+			if (!text) setError("No speech was found in this recording. Check that it is not silent, or try Whisper Small.");
+		} catch (cause) {
 			if (!mountedRef.current) return;
-			setError("This audio could not be transcribed. Try a shorter clip, a different supported format, or another model.");
+			setError(cause instanceof Error && cause.message ? cause.message : "This audio could not be transcribed. Try another file or model.");
 			setTranscriptionAnnouncement("Transcription failed.");
 		} finally {
-			await audioContext?.close().catch(() => undefined);
-			if (mountedRef.current) setIsTranscribing(false);
+			if (mountedRef.current) {
+				setListening(null);
+				setIsStopping(false);
+			}
 		}
 	};
 
@@ -360,7 +330,7 @@ export default function SpeechToTextTool() {
 			<div className="space-y-2">
 				<h2 className="text-xl font-semibold tracking-tight text-(--color-text-primary)">Transcribe speech on your device</h2>
 				<p className="max-w-2xl text-sm leading-relaxed text-(--color-text-secondary)">
-					Choose a Whisper model, then record or add audio and edit the transcript in your browser.
+					Whisper turns a recording into text inside your browser. Download a model once, add up to an hour of audio, and correct the text here.
 				</p>
 			</div>
 
@@ -378,11 +348,9 @@ export default function SpeechToTextTool() {
 								</div>
 								<p className="text-sm font-medium text-(--color-text-primary)">
 									{recording
-										? `Recording · ${formatTime(elapsed)} / 05:00`
+										? `Recording · ${formatTime(elapsed)} / ${formatTime(MAX_AUDIO_SECONDS)}`
 										: recordingBlob
-											? audioMetadataError
-												? "Could not check clip duration"
-												: audioDuration === null ? "Checking clip duration…" : `Audio ready · ${formatTime(elapsed)}`
+											? audioDuration === null ? "Audio ready" : `Audio ready · ${formatTime(elapsed)}`
 											: "Record or add an audio file"}
 								</p>
 								<p className="max-w-sm text-xs leading-relaxed text-(--color-text-secondary)">
@@ -391,8 +359,8 @@ export default function SpeechToTextTool() {
 							</div>
 							<ToolDropzone
 								title="Choose an audio file"
-								subtitle="MP3, WAV, M4A, OGG, WebM, FLAC, or AAC · up to 25 MB and 5 minutes"
-								accept="audio/*,.m4a,.mp3,.wav,.ogg,.webm,.flac,.aac"
+								subtitle={`MP3, WAV, M4A, OGG, WebM, FLAC, AAC, or the sound of an MP4 video · up to ${MAX_MINUTES} minutes`}
+								accept="audio/*,video/mp4,video/webm,.m4a,.mp3,.wav,.ogg,.opus,.webm,.flac,.aac,.mp4"
 								onFiles={chooseAudioFile}
 								disabled={recording || isTranscribing}
 							/>
@@ -409,7 +377,7 @@ export default function SpeechToTextTool() {
 									</Button>
 								)}
 								{recordingBlob && !recording && (
-									<Button type="button" variant="outline" onClick={transcribeRecording} disabled={isTranscribing || localModelStatus !== "ready" || audioDuration === null || audioDuration > MAX_AUDIO_SECONDS}>
+									<Button type="button" variant="outline" onClick={transcribeRecording} disabled={isTranscribing || localModelStatus !== "ready" || (audioDuration !== null && audioDuration > MAX_AUDIO_SECONDS)}>
 										{isTranscribing ? "Transcribing…" : "Transcribe audio"}
 									</Button>
 								)}
@@ -426,31 +394,31 @@ export default function SpeechToTextTool() {
 									src={recordingUrl}
 									className="mx-auto w-full max-w-md"
 									aria-label="Audio to transcribe"
-									onLoadedMetadata={(event) => {
-										const duration = event.currentTarget.duration;
-										if (!Number.isFinite(duration)) {
-											if (audioSourceType === "file") {
-												setAudioMetadataError(true);
-												setError("Could not check this file’s duration. Try saving it as MP3 or WAV and choose it again.");
-											}
-											return;
-										}
-										setAudioMetadataError(false);
-										setAudioDuration(duration);
-										setElapsed(Math.min(MAX_AUDIO_SECONDS, Math.ceil(duration)));
-										if (duration > MAX_AUDIO_SECONDS) setError("Audio is longer than five minutes. Trim it before transcribing.");
-									}}
-									onError={() => {
-										setAudioMetadataError(true);
-										setError("Could not read this audio clip in the browser. Try another file or format.");
-									}}
 								/>
 							)}
 							{error && <p className="text-left text-sm text-destructive" role="alert">{error}</p>}
-							{isTranscribing && <p className="text-sm text-(--color-text-secondary)">Transcribing on this device. Longer clips can take a little while.</p>}
+							{recordingBlob && !recording && localModelStatus !== "ready" && (
+								<p className="text-sm text-(--color-text-secondary)">Press “Download and prepare” in the model box, then Transcribe audio.</p>
+							)}
+							{listening && (
+								<div className="space-y-3">
+									<Progress value={listening.total ? (listening.done / listening.total) * 100 : null} aria-label="Transcription progress" />
+									<p className="text-sm text-(--color-text-secondary)">
+										{isStopping
+											? "Stopping after this part."
+											: listening.total
+												? `Heard ${formatTime(Math.floor(listening.done))} of ${formatTime(Math.ceil(listening.total))}. The text appears below as it is ready.`
+												: "Reading the audio file…"}
+									</p>
+									<Button type="button" variant="outline" disabled={isStopping} onClick={() => { stopRef.current = true; setIsStopping(true); }}>
+										<Square aria-hidden="true" className="size-4" />
+										Stop and keep the text so far
+									</Button>
+								</div>
+							)}
 						</ToolPreviewFrame>
 						<p className="sr-only" role="status">{transcriptionAnnouncement}</p>
-						<p className="text-xs text-(--color-text-secondary)">Microphone permission is requested only when you start recording. Imported files are checked before the browser decodes them.</p>
+						<p className="text-xs text-(--color-text-secondary)">The browser asks for the microphone only when you press Start recording. The recording stays in this tab and is gone when you close it.</p>
 					</ToolPanel>
 
 					<ToolPanel>
@@ -462,6 +430,7 @@ export default function SpeechToTextTool() {
 							<Textarea
 								id="stt-transcript"
 								value={transcript}
+								readOnly={isTranscribing}
 								onChange={(event) => {
 									setTranscript(event.target.value);
 									setCopyError("");
@@ -515,12 +484,26 @@ export default function SpeechToTextTool() {
 							readyLabel="Model ready for transcription"
 							disabled={recording || isTranscribing}
 						/>
+						{isMultilingual && (
+							<ToolField label="Language spoken in the recording" fieldId="stt-language" hint="Whisper writes what it hears in this language. With the wrong one, the text is wrong too.">
+								<Select value={language} onValueChange={setLanguage} disabled={isTranscribing}>
+									<SelectTrigger id="stt-language" className="w-full">
+										<SelectValue />
+									</SelectTrigger>
+									<SelectContent>
+										{WHISPER_LANGUAGES.map(([code, name]) => (
+											<SelectItem key={code} value={code}>{name}</SelectItem>
+										))}
+									</SelectContent>
+								</Select>
+							</ToolField>
+						)}
 						<div className="space-y-3 border-t border-(--color-border) pt-4">
 							<ToolSectionTitle>How it works</ToolSectionTitle>
 							<ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-(--color-text-secondary)">
-								<li>Choose a model for speed or language coverage.</li>
+								<li>Choose a model. Base suits most recordings; Small makes fewer mistakes but is slower.</li>
 								<li>Download it once. Your browser caches the model.</li>
-								<li>Record or add a clip, then transcribe locally—even after the model is cached.</li>
+								<li>Record or add a file, then press Transcribe audio. Your recording is not uploaded.</li>
 							</ol>
 						</div>
 					</ToolPanel>

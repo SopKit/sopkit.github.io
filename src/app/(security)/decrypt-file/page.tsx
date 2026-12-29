@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Decrypt File",
-	description: "Open a .enc file encrypted with Encrypt File. Free Decrypt File on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Open files locked with SopKit's Encrypt File: choose the .encrypted.json file, enter the password and get the original back. Runs on your device.",
 	route: "/decrypt-file",
 	category: "security",
 });

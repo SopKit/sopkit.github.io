@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Laptop Mockup",
-	description: "Screenshot on a laptop screen. Free Laptop Mockup on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Laptop Mockup Generator",
+	description: "Show a website screenshot on a laptop. Keeps your picture at full size, crops long pages to the first screen, silver or dark gray, transparent PNG.",
 	route: "/laptop-mockup",
 	category: "image",
 });

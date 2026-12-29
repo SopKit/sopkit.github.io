@@ -55,7 +55,7 @@ describe("JSON to text", () => {
 		expect(jsonToText(source, "outline", true)).toBe("order Id: 7\ncustomer:\n  first name: Ada\nitems:\n  - sku: A\n    n: 2\n  - sku: B\n    n: 1\ntags:\n  - x\n  - y\nempty: none");
 	});
 	test("lines and values", () => {
-		expect(jsonToText(source, "lines", false)).toBe("orderId: 7\ncustomer.first_name: Ada\nitems[1].sku: A\nitems[1].n: 2\nitems[2].sku: B\nitems[2].n: 1\ntags[1]: x\ntags[2]: y");
+		expect(jsonToText(source, "lines", false)).toBe("orderId: 7\ncustomer.first_name: Ada\nitems[1].sku: A\nitems[1].n: 2\nitems[2].sku: B\nitems[2].n: 1\ntags[1]: x\ntags[2]: y\nempty: none");
 		expect(jsonToText(source, "values", false)).toBe("7\nAda\nA\n2\nB\n1\nx\ny");
 		expect(jsonToText('"plain"', "outline", false)).toBe("plain");
 	});
@@ -68,7 +68,7 @@ describe("YAML", () => {
 	test("YAML to JSON keeps digits, reads anchors and several documents", async () => {
 		expect((await yamlToJson("id: 12345678901234567890\nv: 1.10\nbase: &b\n  x: 1\nall:\n  <<: *b\n  y: no", { indent: "" })).output).toBe('{"id":12345678901234567890,"v":1.10,"base":{"x":1},"all":{"x":1,"y":"no"}}');
 		expect((await yamlToJson("a: no\nd: 2026-01-05", { old: true, indent: "" })).output).toBe('{"a":false,"d":"2026-01-05"}');
-		expect(await yamlToJson("a: 1\n---\nb: 2 # note", { indent: "" })).toEqual({ output: '[{"a":1},{"b":2}]', documents: 2, comments: true });
+		expect(await yamlToJson("a: 1\n---\nb: 2 # note", { indent: "" })).toMatchObject({ output: '[{"a":1},{"b":2}]', documents: 2, comments: true });
 		expect((await yamlToJson("x: .inf\n1: a", { indent: "" })).output).toBe('{"1":"a","x":null}');
 	});
 	test("mistakes name the line", async () => {

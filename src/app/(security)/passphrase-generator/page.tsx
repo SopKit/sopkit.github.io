@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Passphrase Generator",
-	description: "Memorable multi-word passphrases. Free Passphrase Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Make a passphrase from the EFF list of 7,776 words. Choose 3 to 20 words and the separator, and see how long it would take to guess it.",
 	route: "/passphrase-generator",
 	category: "security",
 });

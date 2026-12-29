@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Open Graph Image (1200×630)",
-	description: "Link-preview images for websites and blogs. Free Open Graph Image (1200×630) on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "OG Image Maker (1200 × 630)",
+	description: "Make a 1200 × 630 Open Graph image with a title, site name, colors or photo. Explains the og tags and the 5 MB and 8 MB limits. Saves JPEG or PNG.",
 	route: "/og-image-maker",
 	category: "social",
 });

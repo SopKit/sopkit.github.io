@@ -14,10 +14,7 @@ import EmailHeaderAnalyzerTool from "./EmailHeaderAnalyzer";
 import EmailValidatorTool from "./EmailValidator";
 import SpamWordCheckerTool from "./SpamWordChecker";
 import EmailDeliverabilityCheckerTool from "./EmailDeliverabilityChecker";
-import PrivacyPolicyAuditorTool from "./PrivacyPolicyAuditor";
 import EmailPreviewGeneratorTool from "./EmailPreviewGenerator";
-import SpamScoreCheckerTool from "./SpamScoreChecker";
-import ConsentManagementGeneratorTool from "./ConsentManagementGenerator";
 import BreachNotificationGeneratorTool from "./BreachNotificationGenerator";
 import DataAnonymizationReportGeneratorTool from "./DataAnonymizationReportGenerator";
 import DataBreachCheckerTool from "./DataBreachChecker";
@@ -39,10 +36,7 @@ const PRIVACY_TOOL_REGISTRY = {
   "email-validator": { component: EmailValidatorTool, props: {} },
   "spam-word-checker": { component: SpamWordCheckerTool, props: {} },
   "email-deliverability-checker": { component: EmailDeliverabilityCheckerTool, props: {} },
-  "privacy-policy-auditor": { component: PrivacyPolicyAuditorTool, props: {} },
   "email-preview-generator": { component: EmailPreviewGeneratorTool, props: {} },
-  "spam-score-checker": { component: SpamScoreCheckerTool, props: {} },
-  "consent-management-generator": { component: ConsentManagementGeneratorTool, props: {} },
   "breach-notification-generator": { component: BreachNotificationGeneratorTool, props: {} },
   "data-anonymization-report-generator": { component: DataAnonymizationReportGeneratorTool, props: {} },
   "data-breach-checker": { component: DataBreachCheckerTool, props: {} },

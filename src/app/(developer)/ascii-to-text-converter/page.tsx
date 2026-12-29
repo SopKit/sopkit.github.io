@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "ASCII to Text Converter",
-	description: "Private ASCII to Text Converter: privately convert code and data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Turn ASCII codes such as 72 101 108 108 111 into text. Reads spaces, commas, HTML codes and joined digits, and handles Unicode numbers above 127.",
 	route: "/ascii-to-text-converter",
 	category: "developer",
 });

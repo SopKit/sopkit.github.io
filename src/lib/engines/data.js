@@ -420,10 +420,6 @@ export const data = {
     pick('join', 'Join type', ['Inner', 'Left', 'Full outer']),
     flag('loose', 'Ignore spaces and letter case in the keys', false),
   ]),
-  'csv-compare-by-key': { Component: lazy(() => import('@/components/tools/workspaces/csv/CsvCompare')) },
-  'csv-append-by-header': { Component: lazy(() => import('@/components/tools/workspaces/csv/CsvAppend')) },
-  'csv-split-by-value': { Component: lazy(() => import('@/components/tools/workspaces/csv/CsvSplit')) },
-  'csv-dedupe-by-column': { Component: lazy(() => import('@/components/tools/workspaces/csv/CsvDedupe')) },
   'csv-to-markdown': csvRecords(async (rows, { align }, sheet) => {
     const { typedColumns } = await import('../csv/typed');
     return markdownTable(rows, align ? typedColumns(sheet.rows, sheet.header.length).map(type => type === 'number') : []);
@@ -603,7 +599,6 @@ export const data = {
       ...await table([header, ...unique], sheet, { name: 'without-duplicates' }),
       ...(repeated.length ? await table([['row in the file', ...header], ...repeated], sheet, { name: 'duplicates' }) : [])];
   }, [], 'id,name,city\n1,Ada,Oslo\n2,Lin,Paris\n1,Ada,Oslo'),
-  'csv-missing': { Component: lazy(() => import('@/components/tools/workspaces/csv/CsvMissing')) },
   'csv-split-column': csv(async ([header, ...records], { column, separator, other, most, keep }, sheet) => {
     const mark = separator === 'Other' ? other : parts[separator];
     if (!mark) throw new Error('Enter the text to split at.');
@@ -635,7 +630,6 @@ export const data = {
     })], sheet, { name: 'merged' });
   }, [area('columns', 'Columns to join, in order, one per line', 'first\nlast'), text('separator', 'Text between them', ' '), text('label', 'New column name', 'full name'),
     flag('skipEmpty', 'Skip empty cells', true), flag('remove', 'Remove the original columns', false)], 'id,first,last\n1,Ada,Lovelace\n2,Lin,\n3,Mary,Smith'),
-  'csv-sort-filter': { Component: lazy(() => import('@/components/tools/workspaces/csv/CsvSortFilter')) },
   'tsv-to-csv': { fields: [{ ...csvInput[0], label: 'Open TSV' }, { ...csvInput[1], default: csvExample.replaceAll(',', '\t') }, flag('bom', 'Mark the file as UTF-8 for Excel', false)],
     async run({ files, input, bom }) {
       const sheet = await openTable(files[0], input, '\t');

@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "HEX to Binary Converter",
-	description: "Private HEX to Binary Converter: privately convert code and data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert hex to binary, four bits per digit, in groups of eight. See which bits of a mask or register are set, with 0x, lists and long values accepted.",
 	route: "/hex-to-binary-converter",
 	category: "developer",
 });

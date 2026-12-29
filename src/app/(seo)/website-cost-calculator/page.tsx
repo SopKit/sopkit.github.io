@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Website Cost Calculator",
-	description: "Private Website Cost Calculator: privately calculate website data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Budget for a website from your own hourly rate and hours for pages, design, content or a shop. Shows a build range and what it costs in the first year.",
 	route: "/website-cost-calculator",
 	category: "seo",
 });

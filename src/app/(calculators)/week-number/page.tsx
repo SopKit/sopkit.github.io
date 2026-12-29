@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
+import WeekNumberCalculator from "@/components/tools/calculators/WeekNumberCalculator";
 
 export const metadata = generateToolMetadata({
-	name: "Week Number",
-	description: "ISO week number, day of year and week date ranges. Free Week Number on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Week Number Calculator",
+	description: "Find the ISO week number of today or any date, the US number next to it, and the first and last day of any week. Shows which years have 53 weeks.",
 	route: "/week-number",
 	category: "calculators",
 });
@@ -17,7 +17,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId="week-number" />
+			<WeekNumberCalculator />
 		</ToolLayout>
 	);
 }

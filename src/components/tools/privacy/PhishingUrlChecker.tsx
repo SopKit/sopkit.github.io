@@ -1,68 +1,117 @@
 "use client";
 
-import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { useMemo, useState } from "react";
+import { Link2 } from "lucide-react";
+import { ToolField, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { ErrorText, Facts } from "@/components/tools/shared/small-tool-kit";
 import { Button } from "@/components/ui/button";
+import { askMalwareFilter, type FilterVerdict } from "@/lib/privacy/dns-filter";
+import { readUrl } from "@/lib/privacy/url-signals";
+import { Finding, Findings, useRequest } from "./parts";
+
+const EXAMPLE = "http://amazon.com.account-verify.example/signin?user=you";
+
+const FILTER_WORDS: Record<FilterVerdict, { tone: "bad" | "info" | "warn"; tag: string; title: string; detail: string }> = {
+	listed: { tone: "bad", tag: "Listed", title: "Cloudflare lists this name as malware or phishing", detail: "Do not open the link and do not enter anything there." },
+	"not-listed": { tone: "info", tag: "Not listed", title: "Cloudflare's list does not contain this name", detail: "That is not a clean bill. Phishing sites often live for a few hours, before any list knows them." },
+	"no-such-name": { tone: "warn", tag: "Gone", title: "This name does not exist in DNS", detail: "The site may have been taken down already, or the link has a typing error." },
+	unclear: { tone: "warn", tag: "Unclear", title: "No usable answer for this name", detail: "Its name servers returned an error. Try again later." },
+};
 
 export default function PhishingUrlChecker() {
-  const [url, setUrl] = useState("");
-  const [result, setResult] = useState<{ risk: number; flags: string[] } | null>(null);
+	const [input, setInput] = useState("");
+	const [answer, setAnswer] = useState<{ host: string; verdict: FilterVerdict } | null>(null);
+	const [failure, setFailure] = useState<string | null>(null);
+	const { busy, run, cancel } = useRequest(12);
+	const report = useMemo(() => (input.trim() ? readUrl(input) : null), [input]);
 
-  const check = () => {
-    const flags: string[] = [];
-    let risk = 0;
-    const lower = url.toLowerCase();
+	const change = (value: string) => {
+		setInput(value);
+		setAnswer(null);
+		setFailure(null);
+		cancel();
+	};
+	const askFilter = (host: string) => {
+		setAnswer(null);
+		setFailure(null);
+		void run(
+			(signal) => askMalwareFilter(host, signal),
+			(verdict) => setAnswer({ host, verdict }),
+			(reason, e) => setFailure(reason === "slow" ? "Cloudflare did not answer within 12 seconds. Try again." : e instanceof TypeError ? "Cloudflare's filter could not be reached from your network. The notes above still hold." : e.message),
+		);
+	};
+	const url = report && !("error" in report) ? report : null;
+	const strong = url?.signals.filter((s) => s.level === "strong").length ?? 0;
 
-    if (!url.startsWith("http")) flags.push("Missing protocol (http/https)");
-    if (lower.includes("@")) { risk += 20; flags.push("Contains '@' (URL confusing)");
-    } if (/\d{4,}/.test(lower.split("/")[2] || "")) { risk += 10; flags.push("IP address instead of domain name");
-    } if ((lower.match(/https?:\/\//g) || []).length > 1) { risk += 15; flags.push("Multiple protocols detected");
-    } if ((lower.match(/-/g) || []).length > 3) { risk += 10; flags.push("Excessive hyphens in domain");
-    } if (/[^\x00-\x7f]/.test(url)) { risk += 15; flags.push("Unicode characters (homograph attack risk)");
-    } if (/\.(tk|ml|ga|cf|gq|xyz|top|work|bid|trade|webcam|science|date|racing|review|stream|download|myftpupload|fastly|firebaseapp|netlify|vercel|pages\.dev)/i.test(url)) { risk += 15; flags.push("Suspicious TLD");
-    } try {
-      const hostname = new URL(url.startsWith("http") ? url : "http://" + url).hostname;
-      const parts = hostname.split(".");
-      const knownSuffix = ["com", "org", "net", "gov", "edu", "io", "co", "ai", "app", "dev"];
-      if (parts.length > 3 && !knownSuffix.includes(parts[parts.length - 1])) { risk += 10; flags.push("Unusually deep subdomain structure");
-      }
-      const legitDomains = ["google", "facebook", "amazon", "apple", "microsoft", "paypal", "netflix", "instagram", "twitter", "linkedin", "whatsapp", "dropbox", "adobe", "spotify"];
-      const found = legitDomains.find(d => hostname.includes(d));
-      if (found) {
-        const hostLower = hostname.toLowerCase();
-        const legitTld = hostLower.endsWith("." + found + ".com") || hostLower.endsWith("." + found + ".org") || hostLower === found + ".com" || hostLower === found + ".org";
-        if (!legitTld) { risk += 25; flags.push(`Suspicious: contains "${found}" but may not be the real domain`); }
-      }
-    } catch { flags.push("Invalid URL format"); risk += 5; }
-
-    setResult({ risk: Math.min(100, risk), flags });
-  };
-
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-lg">Phishing URL Checker</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        <Input placeholder="Paste a URL to check..." value={url} onChange={e => setUrl(e.target.value)} />
-        <Button onClick={check} disabled={!url}>Check</Button>
-        {result && (
-          <div className="space-y-2">
-            <div className="flex gap-2 items-center">
-              <div className={`text-xl font-bold ${result.risk >= 40 ? "text-red-500" : result.risk >= 15 ? "text-yellow-500" : "text-green-500"}`}>
-                {result.risk >= 40 ? "Suspicious" : result.risk >= 15 ? "Caution" : "Looks safe"}
-              </div>
-              <span className="text-sm text-muted-foreground">Risk score: {result.risk}/100</span>
-            </div>
-            {result.flags.length > 0 && (
-              <ul className="list-disc pl-4 text-xs text-muted-foreground space-y-1">
-                {result.flags.map((f, i) => <li key={i}>{f}</li>)}
-              </ul>
-            )}
-          </div>
-        )}
-      </CardContent>
-    </Card>
-  );
+	return (
+		<ToolShell>
+			<ToolPanel>
+				<ToolSectionTitle icon={<Link2 className="h-4 w-4" aria-hidden="true" />} title="Suspicious link" subtitle="Copy the link without opening it: long press on a phone, right click on a computer. This page reads the address and never opens it." />
+				<ToolField label="Web address" value={input} onChange={(e) => change(e.target.value)} placeholder="https://..." inputMode="url" autoComplete="off" autoCapitalize="none" spellCheck={false} />
+				<div className="flex flex-wrap gap-2">
+					<Button type="button" variant="outline" size="lg" className="min-h-11" onClick={() => change(EXAMPLE)}>
+						Load example
+					</Button>
+					<Button type="button" variant="ghost" size="lg" className="min-h-11" disabled={!input} onClick={() => change("")}>
+						Clear
+					</Button>
+				</div>
+				{report && "error" in report && <ErrorText>{report.error}</ErrorText>}
+			</ToolPanel>
+			{url && (
+				<ToolPanel>
+					<div aria-live="polite" className="space-y-4">
+						<div>
+							<p className="text-sm text-(--color-text-secondary)">This link goes to</p>
+							<p className="text-lg font-semibold [overflow-wrap:anywhere]">{url.registered}</p>
+							<p className="text-sm text-(--color-text-secondary)">Ask yourself whether the sender owns this name.{url.host !== url.registered ? " Whatever stands in front of it was chosen by its owner." : ""}</p>
+						</div>
+						<Facts
+							rows={[
+								["Full host name", url.host],
+								url.shown !== url.host ? ["Shown in a browser as", url.shown] : null,
+								["Page", url.path || "/"],
+							]}
+						/>
+						<p className="text-sm font-medium">
+							{url.signals.length === 0
+								? "No warning sign in the address. That does not make it safe: a good-looking name can belong to anybody."
+								: strong > 0
+									? `${strong} strong warning ${strong === 1 ? "sign" : "signs"}. Do not enter a password or card number there.`
+									: `${url.signals.length} ${url.signals.length === 1 ? "point" : "points"} to check.`}
+						</p>
+						{url.signals.length > 0 && (
+							<Findings>
+								{url.signals.map((s) => (
+									<Finding key={s.title} tone={s.level === "strong" ? "bad" : "warn"} tag={s.level === "strong" ? "Warning" : "Check"} title={s.title}>
+										<p>{s.detail}</p>
+									</Finding>
+								))}
+							</Findings>
+						)}
+						{url.inFavour && <p className="text-sm">{url.inFavour}</p>}
+					</div>
+				</ToolPanel>
+			)}
+			{url && (
+				<ToolPanel>
+					<ToolSectionTitle title="Known bad sites" subtitle={`Asks Cloudflare's malware filter (security.cloudflare-dns.com) about ${url.host}. Only that name is sent, not the rest of the link.`} />
+					<Button type="button" size="lg" className="min-h-11" disabled={busy} onClick={() => askFilter(url.host)}>
+						Check Malware List
+					</Button>
+					<div role="status">
+						{busy && <p className="text-sm">Asking Cloudflare</p>}
+						{answer && (
+							<Findings>
+								<Finding tone={FILTER_WORDS[answer.verdict].tone} tag={FILTER_WORDS[answer.verdict].tag} title={FILTER_WORDS[answer.verdict].title}>
+									<p>{FILTER_WORDS[answer.verdict].detail}</p>
+								</Finding>
+							</Findings>
+						)}
+					</div>
+					{failure && <ErrorText>{failure}</ErrorText>}
+				</ToolPanel>
+			)}
+		</ToolShell>
+	);
 }

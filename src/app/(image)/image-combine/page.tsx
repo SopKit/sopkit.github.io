@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Image Combiner",
-	description: "Join images side by side or stacked. Free Image Combiner on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Join two or more pictures side by side or in a column. Sizes are matched without stretching, with an optional gap in any color.",
 	route: "/image-combine",
 	category: "image",
 });

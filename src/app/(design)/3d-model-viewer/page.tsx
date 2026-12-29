@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "3D Model Viewer",
-	description: "Preview GLB, OBJ, or STL models and inspect their geometry in your browser. Free 3D Model Viewer on SopKit. Runs locally in your browser, no signup.",
+	description: "Open GLB, glTF, STL, OBJ, PLY and 3MF files in the browser. Turn the model, play animations, and read its size, surface area, volume and triangles.",
 	route: "/3d-model-viewer",
 	category: "design",
 });

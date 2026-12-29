@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Decimal to Octal Converter",
-	description: "Private Decimal to Octal Converter: privately convert code and data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert decimal to octal with each division by 8 shown. Reads file modes such as 33188 or 420 as 100644 and 644, and pads to 8, 16, 32 or 64 bits.",
 	route: "/decimal-to-octal-converter",
 	category: "developer",
 });

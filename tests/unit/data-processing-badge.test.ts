@@ -13,9 +13,7 @@ const root = path.resolve(import.meta.dir, "../..");
 
 /** Files that contact another host, and the hosts. Checked against the code below. */
 const NETWORK_FILES: Record<string, string[]> = {
-	"src/components/tools/audio/SpeechToTextTool.tsx": ["huggingface.co", "cdn.jsdelivr.net"],
-	"src/components/tools/audio/TextToSpeechTool.tsx": ["huggingface.co", "cdn.jsdelivr.net", "api.openai.com"],
-	"src/components/tools/built-ins/PublicIpTool.tsx": ["api.ipify.org"],
+	"src/components/tools/built-ins/PublicIpTool.tsx": ["api.ipify.org", "api6.ipify.org"],
 	"src/components/tools/calculators/CurrencyConverter.tsx": ["api.frankfurter.dev"],
 	"src/components/tools/developer/ApiKeyTester.tsx": [],
 	"src/components/tools/generators/AIImageGeneratorTool.tsx": ["image.pollinations.ai"],
@@ -30,9 +28,12 @@ const NETWORK_FILES: Record<string, string[]> = {
 	"src/components/tools/video/SimpleTeraboxPlayer.tsx": ["terabox.beer"],
 	"src/components/tools/youtube/YouTubeEmbedGeneratorTool.tsx": ["www.youtube-nocookie.com", "www.youtube.com"],
 	"src/components/tools/youtube/YoutubeThumbnailDownloader.tsx": ["img.youtube.com"],
+	"src/lib/audio/kokoro-worker.js": ["huggingface.co", "cdn.jsdelivr.net"],
+	"src/lib/audio/whisper-worker.js": ["huggingface.co", "cdn.jsdelivr.net"],
 	"src/lib/network/dns.ts": ["dns.google", "cloudflare-dns.com"],
 	"src/lib/network/ip.ts": ["ipapi.co"],
 	"src/lib/network/speed.ts": ["speed.cloudflare.com"],
+	"src/lib/privacy/dns-filter.ts": ["security.cloudflare-dns.com"],
 };
 
 /** Files with a fetch() or a web address that stay on the visitor's device, and why. */
@@ -46,6 +47,8 @@ const LOCAL_FILES: Record<string, string> = {
 /** The engine bundles hold hundreds of tools, so their network calls are listed by tool. */
 const ENGINE_NETWORK_CALLS: Record<string, { calls: number; tools: string[] }> = {
 	"src/lib/engines/developer.js": { calls: 1, tools: ["http-client"] },
+	// Loads the text recognition files from this site.
+	"src/lib/engines/ocr.js": { calls: 1, tools: [] },
 	// Loads the TIFF decoder from this site.
 	"src/lib/engines/tiff-pages.js": { calls: 1, tools: [] },
 };
@@ -84,6 +87,8 @@ function readFacts(file: string, sourceText: string): FileFacts {
 				if (callee.name.text === "sendBeacon" || (callee.name.text === "fetch" && ["window", "globalThis", "self"].includes(owner))) calls++;
 			}
 		}
+		// new URL("./worker.js", import.meta.url) loads a worker, which can contact another host as well.
+		if (ts.isNewExpression(node) && node.expression.getText(source) === "URL" && node.arguments?.[1]?.getText(source) === "import.meta.url" && ts.isStringLiteral(node.arguments[0])) imports.push(node.arguments[0].text);
 		if (ts.isNewExpression(node) && ts.isIdentifier(node.expression) && NETWORK_CONSTRUCTORS.has(node.expression.text)) calls++;
 		if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && LOADING_ELEMENTS.has(node.tagName.getText(source))) loadsElement = true;
 		if (ts.isStringLiteralLike(node) || ts.isTemplateHead(node)) {
@@ -115,12 +120,12 @@ function resolveImport(from: string, specifier: string): string | null {
 	return null;
 }
 
-/** Every file a component can load. The engine bundles are left out: see ENGINE_NETWORK_CALLS. */
+/** Every file a component can load. The engine bundles are left out, except as the start: see ENGINE_NETWORK_CALLS. */
 function reachable(entry: string): Set<string> {
 	const seen = new Set<string>();
 	const queue = [entry];
 	for (let file = queue.pop(); file; file = queue.pop()) {
-		if (seen.has(file) || file.startsWith("src/lib/engines/") || file.startsWith("src/data/") || file.startsWith("src/constants/")) continue;
+		if (seen.has(file) || (file !== entry && file.startsWith("src/lib/engines/")) || file.startsWith("src/data/") || file.startsWith("src/constants/")) continue;
 		seen.add(file);
 		for (const name of factsOf(file).imports) {
 			const next = resolveImport(file, name);
@@ -133,6 +138,7 @@ function reachable(entry: string): Set<string> {
 const { entries } = readDispatcher(root);
 const registry = readRegistry(root);
 const tools = registry.filter((tool) => entries.has(tool.id));
+const engineFiles = fs.readdirSync(path.join(root, "src/lib/engines")).filter((name) => /\.[jt]sx?$/.test(name)).map((name) => `src/lib/engines/${name}`);
 const engineTools = new Set(Object.values(ENGINE_NETWORK_CALLS).flatMap((entry) => entry.tools));
 
 /** The files of a tool that contact another host. */
@@ -162,13 +168,17 @@ describe("data processing badge", () => {
 	});
 
 	it("knows every network call in the engine bundles", () => {
-		const dir = path.join(root, "src/lib/engines");
 		const found: Record<string, number> = {};
-		for (const name of fs.readdirSync(dir)) {
-			if (!/\.[jt]sx?$/.test(name)) continue;
-			const { calls } = factsOf(`src/lib/engines/${name}`);
-			if (calls) found[`src/lib/engines/${name}`] = calls;
+		const libraries = new Set<string>();
+		for (const engine of engineFiles) {
+			const { calls } = factsOf(engine);
+			if (calls) found[engine] = calls;
+			for (const file of reachable(engine)) {
+				// The components that an engine opens are checked with their own tool above.
+				if (file !== engine && !file.startsWith("src/components/") && factsOf(file).contacts && !(file in NETWORK_FILES) && !(file in LOCAL_FILES)) libraries.add(`${file} (${engine})`);
+			}
 		}
+		expect([...libraries]).toEqual([]);
 		expect(found).toEqual(Object.fromEntries(Object.entries(ENGINE_NETWORK_CALLS).map(([file, entry]) => [file, entry.calls])));
 	});
 
@@ -198,9 +208,10 @@ describe("data processing badge", () => {
 
 	it("uses the button names that are on the page", () => {
 		const wrong: string[] = [];
-		for (const id of [...NETWORK_TOOL_IDS, "api-key-tester"]) {
+		for (const { id } of tools) {
+			if (!resolveDataProcessing({ id }).description.includes('"')) continue;
 			const entry = entries.get(id)!;
-			const files = id === "http-client" ? ["src/lib/engines/developer.js"] : [...reachable(entry.file)].filter((file) => file.startsWith("src/components/tools/"));
+			const files = [...(entry.file === ENGINE_WORKSPACE ? engineFiles.flatMap((file) => [...reachable(file)]) : reachable(entry.file))].filter((file) => /^src\/(components\/tools|lib\/engines)\//.test(file));
 			const code = files.map((file) => fs.readFileSync(path.join(root, file), "utf8")).join("\n");
 			for (const [, name] of resolveDataProcessing({ id }).description.matchAll(/"([^"]+)"/g)) {
 				if (!code.includes(name)) wrong.push(`${id}: "${name}"`);

@@ -1,82 +1,87 @@
+// Search landing pages that show a registry tool under their own address.
+// The texts describe the tool that `parentToolId` names, so check them against
+// that tool's page when it changes.
 export const intentData: Record<string, any> = {
-    "compress-image-to-50kb": {
-        parentToolId: "image-compressor",
-        title: "Compress Image to 50KB Online - Free & No Signup",
-        description: "Need to upload a photo to a form that requires exactly 50KB or less? Use our specialized compressor to hit your target size perfectly.",
-        keywords: "compress image to 50kb, reduce image size to 50kb online, 50kb photo compressor",
-        article: `
-## How to Compress Images to Exactly 50KB
-Many government and university application portals (like UPSC, SSC, or college forms) require photos to be under a strict 50KB limit. Our tool makes this easy.
-
-### Why 50KB?
-The 50KB limit is a standard threshold for database optimization on legacy systems. It ensures fast processing of millions of applications while maintaining just enough detail for identification.
-
-### Maintaining Quality at Small Sizes
-Compressing an image down to 50KB can often lead to blurring. Our algorithm uses "Smart Quantization" to preserve facial features and text clarity even at high compression ratios.
-        `,
-        faqs: [
-            { question: "Will my photo be blurry at 50KB?", answer: "Our tool optimized for clarity, ensuring that even at 50KB, faces and text remain legible for official forms." },
-            { question: "Can I compress multiple images to 50KB?", answer: "Yes, you can upload a batch of photos and set the same 50KB target for all of them." }
-        ]
-    },
     "resize-image-for-instagram": {
         parentToolId: "image-resizer",
-        title: "Resize Image for Instagram Posts & Stories",
-        description: "Instantly resize your photos for Instagram Posts, Stories, and Reels with perfect 1080x1920 or 1080x1080 dimensions.",
-        keywords: "resize for instagram, instagram story size, 1080x1920 resizer, instagram post dimensions",
+        title: "Resize an Image for Instagram Posts and Stories",
+        description: "Resize a photo to 1080 × 1080, 1080 × 1350 or 1080 × 1920 pixels for Instagram. Press a preset, then crop the edges or keep the whole picture.",
+        keywords: "resize image for instagram, instagram story size, 1080x1920 resizer, instagram post dimensions",
         article: `
-## The Perfect Dimensions for Instagram Growth
-To avoid awkward cropping and blurry uploads, you must use the correct aspect ratios for Instagram. Our tool provides one-click presets for every format.
+## Which size to pick
 
-### Instagram Story & Reels (9:16)
-The standard for stories is 1080x1920 pixels. Using this exact size ensures that Instagram doesn't compress your file further, maintaining maximum sharpness for your followers.
+Instagram shows posts up to 1080 pixels wide, so more pixels than that do not reach the reader. The preset buttons hold three sizes:
 
-### Instagram Square Post (1:1)
-Classic square posts work best at 1080x1080 pixels. Our resizer handles the padding or cropping automatically to keep your subject centered.
+- Square, 1080 × 1080: the classic post.
+- Portrait, 1080 × 1350: the same width but taller, so the post fills more of a phone screen.
+- Story, 1080 × 1920: a full upright screen, for stories and reels.
+
+## What happens to the rest of the picture
+
+A camera photo is usually 4 to 3 or 3 to 2, and none of the three sizes is. Pressing a preset therefore turns the ratio lock off and crops the edges evenly on two sides. Check the result if a face or some text sits near the border.
+
+To keep the whole picture, turn the lock on again. The photo then fits inside the size you typed, and one side comes out shorter.
+
+## Small originals
+
+A picture of 600 pixels blown up to 1080 gets larger but not sharper. Turn on "Do not enlarge small pictures" to leave such files alone, or look for the original instead of a copy from a chat.
         `,
         faqs: [
-            { question: "What is the best resolution for Instagram?", answer: "1080 pixels wide is the standard. For stories, use 1080x1920. For posts, use 1080x1080 or 1080x1350." },
-            { question: "Does resizing affect image quality?", answer: "We use Lanczos resampling to ensure that your resized images stay crisp and professional." }
+            { question: "What size is an Instagram story?", answer: "1080 × 1920 pixels, a shape of 9 to 16. Keep text away from the top and bottom, where the app draws its own buttons." },
+            { question: "Can I post a landscape photo without cropping it?", answer: "Yes, as long as it is no wider than 1.91 to 1. At a width of 1080 that is a height of 566 pixels, which you can type into the boxes." },
+            { question: "Can I resize several photos at once?", answer: "Yes. Add all of them or a folder, press the preset once and save the results as one ZIP file." }
         ]
     },
     "pdf-to-word-without-email": {
         parentToolId: "pdf-to-word",
-        title: "Convert PDF to Word Online Free - No Email Required",
-        description: "Convert your PDF documents to editable DOCX files instantly. 100% free, no email signup, and no registration. Secure browser-based conversion.",
-        keywords: "pdf to word no email, free pdf to word converter without registration, convert pdf to docx no signup",
+        title: "Convert PDF to Word Without an Email Address",
+        description: "Turn a PDF into an editable DOCX file and download it straight from the page. The conversion runs in your browser, so there is no address to type in.",
+        keywords: "pdf to word no email, pdf to word converter without registration, convert pdf to docx no signup",
         article: `
-## Convert PDF to Word Without Giving Your Email
-Most online PDF converters ask for your email address to send you the converted file. This often leads to unwanted marketing emails and spam. SopKit is different.
+## Why no address is needed
 
-### 100% Private Conversion
-Our PDF to Word converter works directly in your browser or on our secure servers without storing your personal data. You download the file directly from the interface—no email inbox required.
+Some converters work on a server, put your file in a queue and mail you a link when it is done. Here the PDF is read by your own browser, and the Word file is written on your device. When it is ready, a download button appears on the page.
 
-### Retain Formatting and Layout
-We use advanced OCR and layout analysis to ensure that your Word document looks exactly like your original PDF, preserving fonts, tables, and images.
+## What you get
+
+The Word file has real paragraphs, headings, simple tables and the pictures of the PDF. The report under the button counts them, so you can see at once if something is missing.
+
+It is not a copy of the look. Fonts are set to Calibri, columns become one long text, and links lose the address behind them. For letters, contracts and CVs that is rarely a problem; a newsletter needs work afterwards.
+
+## Scanned pages
+
+A scan is a picture and holds no letters to convert. Such pages are placed in the Word file as pictures, and the report names them. Run the PDF through the OCR tool first if you want to edit their text.
         `,
         faqs: [
-            { question: "Is it really free without an email?", answer: "Yes, SopKit provides professional-grade conversion tools completely free of charge with no signup or email barriers." },
-            { question: "What file formats are supported?", answer: "We support all standard PDF files and convert them to the latest .docx format compatible with Microsoft Word and Google Docs." }
+            { question: "Where does the finished file go?", answer: "Into the download folder of your browser. Nobody mails it to you, and no copy is kept elsewhere." },
+            { question: "Will the Word file look like my PDF?", answer: "The order of the text, the headings and the paper size stay. Columns, colors and exact positions do not." },
+            { question: "Does the DOCX file open in Google Docs?", answer: "Yes. Google Docs, LibreOffice and Word all open it." }
         ]
     },
     "online-twitter-card-generator-free": {
         parentToolId: "twitter-card-generator",
-        title: "Twitter Card Generator - Preview & Meta Tags",
-        description: "Create and preview Twitter Card meta tags (Summary, Large Image) for your website. 100% free, instant, and browser-based with no registration.",
+        title: "Twitter Card Generator - Preview and Meta Tags",
+        description: "Write the twitter:card tags for a page, see which text and picture each tag feeds, and copy them into the head of your HTML. For large image and summary cards.",
         keywords: "online twitter card generator free, twitter card generator tool, preview twitter cards, twitter cards meta tags",
         article: `
-## Optimize Your Social Media Preview Tags
-Twitter Cards make it possible to attach rich photos, videos, and media experiences to Tweets, helping to drive traffic to your website.
+## What the tags do
 
-### Why Twitter Cards Matter
-Tweets with rich media previews receive significantly higher click-through rates (CTR) and user engagement compared to plain text links.
+When someone posts a link on X, the site reads the page behind it and looks for tags whose names begin with twitter:. They name the layout, the title, the description and the picture of the box under the post.
 
-### How to Use the Generator
-Simply enter your site title, description, image URL, and select the card format (e.g., Summary Card or Summary Card with Large Image). Our tool will output the exact meta tag lines to paste into your website's HTML head.
+## Fill in the form
+
+1. Choose Large image for a wide picture, or Summary for a small square one beside the text.
+2. Enter the title and description that should appear with the link.
+3. Give the full address of the picture. An address without https:// is flagged, because X cannot load it.
+4. Copy the tags into the head of the page and publish it.
+
+## See the real card
+
+The preview shows which field each tag fills. X has changed the design of link cards several times, so paste the live address into a new post to see today's version, then delete the draft.
         `,
         faqs: [
-            { question: "Is the Twitter Card Generator completely free?", answer: "Yes, our generator tool is completely free with no usage limits or sign-ups required." },
-            { question: "What are the types of Twitter Cards?", answer: "The most popular card types are Summary Card (small thumbnail image) and Summary Card with Large Image." }
+            { question: "Which picture size does the large card need?", answer: "A shape of 2 to 1, for example 1200 × 600 pixels, at least 300 × 157 and under 5 MB. JPG, PNG, WebP and GIF work, SVG does not." },
+            { question: "Do I need these tags if I already have Open Graph tags?", answer: "Only twitter:card, which picks the layout. X takes the title, description and picture from the og: tags when the twitter: ones are missing." }
         ]
     }
 };

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Annotator",
-	description: "Highlight, underline, draw and comment. Free PDF Annotator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Highlight, underline, strike out, draw and add notes to a PDF. Marks snap to text lines and are saved as real comments others can answer or delete.",
 	route: "/pdf-annotate",
 	category: "pdf",
 });

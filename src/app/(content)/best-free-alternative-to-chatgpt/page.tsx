@@ -23,7 +23,7 @@ export default function Page() {
 					heading: "Counting words and letters",
 					paragraphs: [
 						"A language model reads text in pieces called tokens, not letter by letter. That is why it can be wrong about how many words a paragraph has. If an application form allows 150 words, check the text with the [word counter](/word-counter), which counts instead of estimating.",
-						"If you want to know how much of a chatbot's memory a long text will use, the [AI token counter](/ai-token-counter) gives an estimate before you paste it.",
+						"If you want to know how much of a chatbot's memory a long text will use, the [AI token counter](/ai-token-counter) counts it before you paste it: exactly for OpenAI models, as an estimate for Claude and Gemini.",
 					],
 				},
 				{
@@ -48,7 +48,7 @@ export default function Page() {
 				{
 					heading: "Dictation and reading aloud",
 					paragraphs: [
-						"[Speech to Text](/speech-to-text) writes down a recording with the Whisper model, and [Text to Speech](/text-to-speech) reads a script with the Kokoro model or with the voices of your system. Both models are downloaded once and then run on your device. The first download is between 40 and 330 MB, so do it on Wi-Fi.",
+						"[Speech to Text](/speech-to-text) writes down a recording of up to an hour with the Whisper model, and [Text to Speech](/text-to-speech) reads a script with the Kokoro model, in English, or with the voices of your system. Both models are downloaded once and then run on your device. The first download is between 40 and 330 MB, so do it on Wi-Fi. Some voices of your system are online services; the page marks them.",
 					],
 				},
 				{
@@ -66,7 +66,7 @@ export default function Page() {
 						"You will check the facts afterwards. A model can invent a source, a date or a quotation.",
 					],
 					after: [
-						"The [prompt improver](/ai-prompt-improver) helps you state such a task clearly, and the [output cleaner](/llm-output-cleaner) removes leftover formatting from the reply.",
+						"The [prompt checklist](/ai-prompt-improver) shows what your description of such a task still lacks, and the [output cleaner](/llm-output-cleaner) removes leftover formatting from the reply.",
 					],
 				},
 			]}

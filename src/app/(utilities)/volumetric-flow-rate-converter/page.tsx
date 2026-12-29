@@ -5,8 +5,8 @@ import UniversalUnitConverter from "@/components/tools/built-ins/UniversalUnitCo
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
-	name: "Volumetric Flow Rate Converter",
-	description: "Private Volumetric Flow Rate Converter: privately convert web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	name: "Flow Rate Converter",
+	description: "Convert gpm to L/min, m³/h, CFM, cusec and MLD for pumps, showers, fans and dams. US and imperial gallons are kept apart. No SCFM correction.",
 	route: "/volumetric-flow-rate-converter",
 	category: "utilities",
 });

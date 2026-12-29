@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Text to PDF",
-	description: "Turn plain text into a clean, paginated PDF. Free Text to PDF on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Turn plain text or a .txt file into a PDF with real pages. Keeps tabs and indentation, sets font, paper and margins, and says how other scripts are handled.",
 	route: "/text-to-pdf",
 	category: "pdf",
 });

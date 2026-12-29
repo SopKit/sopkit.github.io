@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSS Flexbox Generator",
-	description: "Preview and generate CSS for a flex layout. Free CSS Flexbox Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Try flex-direction, justify-content, align-items, wrap and gap on boxes of different sizes, then copy the CSS. Shows why vertical centring needs a height.",
 	route: "/flexbox-generator",
 	category: "design",
 });

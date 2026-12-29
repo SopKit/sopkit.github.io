@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Image Channel Histogram",
-	description: "Count red, green, blue and alpha values by intensity. Free Image Channel Histogram on SopKit. Runs locally in your browser, with no signup or install.",
+	name: "Image Histogram",
+	description: "Draw the histogram of an image for brightness, red, green and blue. Shows average, median and clipping, with counts for all 256 values as CSV.",
 	route: "/image-histogram",
 	category: "image",
 });

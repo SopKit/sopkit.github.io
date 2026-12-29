@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Profile Picture Maker",
-	description: "Square or round avatars from any photo. Free Profile Picture Maker on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Make a profile picture from a photo or initials. See it round at 96 and 40 px, then save 800 × 800 or 400 × 400, square or with clear corners.",
 	route: "/profile-picture-maker",
 	category: "social",
 });

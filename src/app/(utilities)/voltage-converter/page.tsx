@@ -5,8 +5,8 @@ import UniversalUnitConverter from "@/components/tools/built-ins/UniversalUnitCo
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
-	name: "Voltage Converter",
-	description: "Private Voltage Converter: privately convert web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	name: "Voltage Unit Converter",
+	description: "Convert mV to V, V to kV and µV to mV. A unit converter for readings and datasheets: it cannot turn 110 V into 220 V, which takes a transformer.",
 	route: "/voltage-converter",
 	category: "utilities",
 });

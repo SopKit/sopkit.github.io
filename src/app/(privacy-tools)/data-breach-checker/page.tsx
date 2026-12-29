@@ -6,7 +6,7 @@ import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
 	name: "Data Breach Checker",
-	description: "Check a password against Have I Been Pwned with k-anonymity (only a hash prefix leaves your device) and an email against the XposedOrNot breach database.",
+	description: "Check whether a password is in the Have I Been Pwned list by sending 5 characters of its hash, and which known breaches contain your email address.",
 	route: "/data-breach-checker",
 	category: "privacy-tools",
 });

@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Story Idea Generator",
-	description: "Generate creative plot outlines, character concepts, and writing prompts across multiple fiction genres. Free writing inspiration tool.",
+	description: "Get story ideas with a character, place, problem, obstacle and turn in eight genres. Keep the parts you like and change the rest. 18,432 mixes per genre.",
 	route: "/story-idea-generator",
 	category: "generators",
 });

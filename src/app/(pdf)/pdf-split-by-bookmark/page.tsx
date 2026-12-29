@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Split PDF by Bookmark",
-	description: "Create one PDF per top-level bookmark page range. Free Split PDF by Bookmark on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Split a PDF into one file per chapter using its bookmarks. Files are named after the titles and listed with page ranges. A PDF without bookmarks is refused.",
 	route: "/pdf-split-by-bookmark",
 	category: "pdf",
 });

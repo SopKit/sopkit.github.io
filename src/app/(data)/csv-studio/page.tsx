@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "CSV Studio",
-	description: "Explore, profile, clean, chart and export tabular data. Free CSV Studio on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "CSV Viewer and Editor",
+	description: "Open a CSV or TSV file as a table. Edit cells, search, sort, see column statistics and charts, and save it with leading zeros and long numbers intact.",
 	route: "/csv-studio",
 	category: "data",
 });

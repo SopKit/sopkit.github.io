@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Image OCR to Text",
-	description: "Extract printed English text from images locally inside your browser using Tesseract WASM. Free Image OCR to Text on SopKit. Runs in your browser.",
+	name: "Image to Text (OCR)",
+	description: "Copy printed English text out of photos, scans and screenshots. The OCR runs in your browser after a 4.5 MB download. No Hindi or handwriting.",
 	route: "/image-ocr",
 	category: "image",
 });

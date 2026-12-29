@@ -307,7 +307,7 @@ if (verifyFormat(myToken)) {
 		npmLink: "https://www.npmjs.com/package/@sopkit/hash",
 		githubLink: `${GITHUB_REPO_URL}/tree/main/packages/hash`,
 		installCmd: "npm install @sopkit/hash",
-		toolLink: "/sha256-hash-generator/",
+		toolLink: "/hash-generator/",
 		detailedDesc: "Zero-dependency cryptographic hashing for modern runtimes. Built on the Web Crypto API with a fast synchronous pure-JS MD5 engine and timing-safe hash comparison.",
 		rivals: {
 			title: "Rivals Comparison",

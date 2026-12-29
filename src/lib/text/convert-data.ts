@@ -155,13 +155,24 @@ export interface JsonToXmlOptions {
 	indent: string;
 }
 
-export function jsonToXml(source: string, { root, item, attributePrefix, indent }: JsonToXmlOptions): { output: string; renamed: string[] } {
+export function jsonToXml(source: string, { root, item, attributePrefix, indent }: JsonToXmlOptions): { output: string; renamed: string[]; undeclared: string[] } {
 	const value = readJson(source);
 	const renamed = new Set<string>();
+	const [used, declared] = [new Set<string>(), new Set(["xml", "xmlns"])];
+	const prefixOf = (name: string) => {
+		if (name.includes(":")) used.add(name.split(":")[0]);
+		return name;
+	};
 	const tag = (key: string) => {
 		const name = elementName(key);
 		if (name !== key) renamed.add(`${key || "(empty)"} → ${name}`);
-		return name;
+		return prefixOf(name);
+	};
+	// A namespace is declared with an attribute that starts with xmlns, which no element may be called.
+	const attributeName = (key: string) => {
+		if (key !== "xmlns" && !/^xmlns:[\p{L}_][\p{L}\p{M}\p{N}_.-]*$/u.test(key)) return tag(key);
+		if (key.includes(":")) declared.add(key.slice(6));
+		return key;
 	};
 	const line = indent ? "\n" : "";
 	const write = (key: string, node: unknown, level: number): string => {
@@ -180,7 +191,7 @@ export function jsonToXml(source: string, { root, item, attributePrefix, indent 
 		let text = "";
 		const children: string[] = [];
 		for (const [childKey, child] of Object.entries(node)) {
-			if (attributePrefix && childKey.startsWith(attributePrefix) && childKey.length > attributePrefix.length && !isBranch(child)) attributes += ` ${tag(childKey.slice(attributePrefix.length))}="${escapeAttribute(cellText(child))}"`;
+			if (attributePrefix && childKey.startsWith(attributePrefix) && childKey.length > attributePrefix.length && !isBranch(child)) attributes += ` ${attributeName(childKey.slice(attributePrefix.length))}="${escapeAttribute(cellText(child))}"`;
 			else if (childKey === "#text" && !isBranch(child)) text = escapeXml(cellText(child));
 			else children.push(write(childKey, child, level + 1));
 		}
@@ -193,7 +204,7 @@ export function jsonToXml(source: string, { root, item, attributePrefix, indent 
 	// {"order": {...}} already names its root element.
 	const own = keys.length === 1 && !Array.isArray((value as Row)[keys[0]]) && !keys[0].startsWith("#") && !(attributePrefix && keys[0].startsWith(attributePrefix));
 	const body = own ? write(keys[0], (value as Row)[keys[0]], 0) : Array.isArray(value) ? write(root || "root", { [item || "item"]: value }, 0) : write(root || "root", value, 0);
-	return { output: `<?xml version="1.0" encoding="UTF-8"?>${line || "\n"}${body}`, renamed: [...renamed] };
+	return { output: `<?xml version="1.0" encoding="UTF-8"?>${line || "\n"}${body}`, renamed: [...renamed], undeclared: [...used].filter((prefix) => !declared.has(prefix)) };
 }
 
 export const xmlToJson = (source: string, options: ValueOptions, indent: string) => writeJson(xmlValue(parseXml(source).root, options), indent || undefined);
@@ -219,7 +230,9 @@ export function jsonToText(source: string, style: TextStyle, tidyNames: boolean)
 		const isList = Array.isArray(node);
 		for (const [key, child] of Object.entries(node)) {
 			if (style !== "outline") {
-				walk(child, 0, isList ? `${path}[${Number(key) + 1}]` : path ? `${path}.${name(key)}` : name(key));
+				const at = isList ? `${path}[${Number(key) + 1}]` : path ? `${path}.${name(key)}` : name(key);
+				if (style === "lines" && isBranch(child) && !Object.keys(child).length) lines.push(`${at}: none`);
+				else walk(child, 0, at);
 				continue;
 			}
 			const mark = isList ? "- " : "";
@@ -237,7 +250,9 @@ export function jsonToText(source: string, style: TextStyle, tidyNames: boolean)
 		}
 	};
 	walk(value, 0, "");
-	return lines.join("\n");
+	const output = lines.join("\n");
+	if (!output.trim()) throw new Error("This JSON holds no values, so there is no text to show.");
+	return output;
 }
 
 /* ------------------------------------------------------------------- YAML */
@@ -260,34 +275,72 @@ export async function jsonToYaml(source: string, { indent = 2, quoteAll = false 
 	return stringify(prepare(readJson(source)), { indent, lineWidth: 0, compat: "yaml-1.1", ...(quoteAll ? { defaultStringType: "QUOTE_DOUBLE" as const, defaultKeyType: "PLAIN" as const } : {}) });
 }
 
-export async function yamlToJson(source: string, { indent = "  ", old = false }: { indent?: string; old?: boolean } = {}): Promise<{ output: string; documents: number; comments: boolean }> {
+/** Values that older YAML 1.1 parsers, such as PyYAML, read in another way than YAML 1.2 does. */
+const DIFFERS = /^(?:yes|no|on|off|[-+]?0[0-7_]+|[-+]?0b[01_]+|0o[0-7]+|[-+]?\d[\d_]*_[\d_]*|[-+]?[1-9]\d*(?::[0-5]?\d)+)$/i;
+
+export interface YamlJson {
+	output: string;
+	documents: number;
+	comments: boolean;
+	/** Tags that JSON cannot hold, such as !Ref in CloudFormation. */
+	tags: string[];
+	/** Plain values with another meaning in YAML 1.1, with their line. */
+	differs: string[];
+	/** .inf and .nan became null. */
+	notFinite: boolean;
+}
+
+export async function yamlToJson(source: string, { indent = "  ", old = false }: { indent?: string; old?: boolean } = {}): Promise<YamlJson> {
 	const [{ isScalar, parseAllDocuments, visit }, { LosslessNumber }] = await Promise.all([import("yaml"), import("lossless-json")]);
 	if (!source.trim()) throw new Error("Enter some YAML first.");
 	const parsed = parseAllDocuments(source, { version: old ? "1.1" : "1.2", merge: true, prettyErrors: false });
 	const documents = Array.isArray(parsed) ? parsed : [];
+	if (!documents.length) throw new Error("There is no data in this YAML, only comments or empty lines.");
+	const lineOf = (offset: number) => source.slice(0, offset).split("\n").length;
+	const [tags, differs] = [new Set<string>(), new Set<string>()];
+	let [comments, notFinite] = [false, false];
+	const look = (node: { comment?: string | null; commentBefore?: string | null; tag?: string }) => {
+		if (node.comment || node.commentBefore) comments = true;
+		if (node.tag?.startsWith("!") || (node.tag && !node.tag.startsWith("tag:yaml.org,2002:"))) tags.add(node.tag);
+	};
 	const values = documents.map((document) => {
 		const problem = document.errors[0];
 		if (problem) {
 			const before = source.slice(0, problem.pos[0]);
 			throw new Error(`Line ${before.split("\n").length}, column ${problem.pos[0] - before.lastIndexOf("\n")}: ${problem.message}`);
 		}
+		look(document);
 		visit(document, {
+			Node: (_key, node) => look(node),
 			Scalar(_key, node) {
-				if (typeof node.value === "number" && !Number.isFinite(node.value)) node.value = null;
+				look(node);
+				if (!old && node.type === "PLAIN" && node.source && DIFFERS.test(node.source)) differs.add(`${node.source} (line ${lineOf(node.range?.[0] ?? 0)})`);
+				if (typeof node.value === "number" && !Number.isFinite(node.value)) {
+					node.value = null;
+					notFinite = true;
+				}
 				// Digits that JavaScript would round, if JSON can write them as they are.
 				else if (typeof node.value === "number" && node.source && /^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(node.source) && String(node.value) !== node.source) node.value = new LosslessNumber(node.source);
 				else if (node.value instanceof Date) node.value = node.source ?? node.value.toISOString();
 				else if (typeof node.value === "bigint") node.value = new LosslessNumber(String(node.value));
+				// !!binary is base64 text already.
+				else if (node.value instanceof Uint8Array) node.value = node.source?.replace(/\s+/g, "") ?? "";
 			},
 			Pair(_key, pair) {
 				if (isScalar(pair.key) && isLosslessNumber(pair.key.value)) pair.key.value = String(pair.key.value);
 			},
 		});
-		return document.toJS({ maxAliasCount: 1000 }) as unknown;
+		return withoutMaps(document.toJS({ maxAliasCount: 1000 }), []);
 	});
-	return {
-		output: writeJson(values.length === 1 ? values[0] : values, indent || undefined),
-		documents: values.length,
-		comments: documents.some((document) => document.comment || document.commentBefore) || /(?:^|\s)#/.test(source),
-	};
+	return { output: writeJson(values.length === 1 ? values[0] : values, indent || undefined), documents: values.length, comments, tags: [...tags], differs: [...differs], notFinite };
+}
+
+/** !!set and !!omap come out as a Set and a Map, which JSON would write as {}. */
+function withoutMaps(value: unknown, above: unknown[]): unknown {
+	if (typeof value !== "object" || value === null || isLosslessNumber(value)) return value;
+	if (above.includes(value)) throw new Error("An anchor in this YAML refers to itself. JSON cannot hold a value that contains itself.");
+	const inside = [...above, value];
+	if (Array.isArray(value)) return value.map((entry) => withoutMaps(entry, inside));
+	const entries = value instanceof Set ? [...value].map((key) => [String(key), null]) : value instanceof Map ? [...value].map(([key, entry]) => [String(key), entry]) : Object.entries(value);
+	return Object.fromEntries(entries.map(([key, entry]) => [key, withoutMaps(entry, inside)]));
 }

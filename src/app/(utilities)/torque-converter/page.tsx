@@ -5,8 +5,8 @@ import UniversalUnitConverter from "@/components/tools/built-ins/UniversalUnitCo
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
-	name: "Torque Converter",
-	description: "Private Torque Converter: privately convert web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	name: "Torque Unit Converter",
+	description: "Convert N·m to ft-lb, in-lb, kg-cm and kg-m for wrench settings, servos and motors. 100 N·m is 73.8 ft-lb. Not about automatic gearbox parts.",
 	route: "/torque-converter",
 	category: "utilities",
 });

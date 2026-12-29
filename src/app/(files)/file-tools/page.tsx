@@ -4,8 +4,8 @@ import HubPage from "@/components/seo/HubPage";
 import { getAllToolsByCategory } from "@/lib/tools";
 
 export const metadata: Metadata = constructPageMetadata({
-	title: "File & Archive Tools — ZIP, Hex Viewer & Inspector | SopKit",
-	description: "Pack and extract ZIP archives, inspect raw hex bytes, detect magic-byte signatures, find duplicate files, and batch rename files locally.",
+	title: "File Tools: ZIP, Hex Viewer, Rename, Duplicates | SopKit",
+	description: "Pack and open ZIP files, read a file as hex, find out what type it really is, spot duplicates and give many files new names. Nothing is uploaded.",
 	pathname: "/file-tools",
 });
 
@@ -13,23 +13,23 @@ export default function FileToolsHub() {
 	return (
 		<HubPage
 			title="File & Archive Tools"
-			description="Create or inspect ZIP archives, view raw hexadecimal bytes, verify true file signatures beyond extensions, compare binary files, and batch rename."
+			description="Open or pack a ZIP, see the bytes of a file, check whether its extension is right, find copies and rename a whole folder of files."
 			route="/file-tools"
 			tools={getAllToolsByCategory("files")}
-			guideTitle="Local File & Archive Utilities"
+			guideTitle="What each page answers"
 			guidePoints={[
-				"Detect binary file headers (PNG, PDF, ZIP, ELF, PE, Wasm) by reading leading magic bytes locally.",
-				"Inspect ZIP archive contents before extracting or pack multiple folders into a compressed archive.",
-				"Find exact duplicate files by cryptographic SHA-256 digest and compare two files byte-for-byte.",
+				"What is this file? The type detector reads the content, so a PDF that somebody named .jpg is still called a PDF.",
+				"What is in this ZIP? Look at the list first and save single files, also from an archive with a password.",
+				"Is this the same file? Compare two files byte by byte, or let the duplicate finder go through a folder.",
 			]}
 			faqs={[
 				{
-					question: "Does Zip Studio or File Inspector upload files?",
-					answer: "No. ZIP compression, extraction, binary inspection, and deduplication run locally inside your browser.",
+					question: "Do the ZIP pages or the type detector upload my files?",
+					answer: "No. Your browser reads the files, and new ZIP files are written on your device.",
 				},
 				{
 					question: "How does duplicate detection work?",
-					answer: "Files are compared using full-file SHA-256 hashes computed locally so byte-identical files are flagged accurately regardless of filename.",
+					answer: "By content. Files with the same SHA-256 hash hold the same bytes, whatever they are called. Two photos that only look alike are not duplicates in this sense.",
 				},
 			]}
 		/>

@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "NPS Calculator",
-	description: "Estimate your NPS retirement corpus, tax-free lump sum and monthly annuity pension from monthly contributions, age and expected returns. Free, no signup.",
+	description: "Estimate your NPS corpus and monthly pension under the exit rules of December 2025: 20% annuity for private accounts, 40% for government, and the tax on each.",
 	route: "/nps-calculator",
 	category: "calculators",
 });

@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "GIF Generator",
-	description: "Private GIF: privately generate images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Make an animated GIF from JPG, PNG or WebP pictures. Set speed, size, order and loop, with a clear or colored background. Up to 2048 px, no watermark.",
 	route: "/gif-generator",
 	category: "image",
 });

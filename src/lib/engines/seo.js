@@ -1,5 +1,8 @@
-import { area, escapeHtml, output, pick, pretty, text, transform } from './common.js';
+import { lazy } from 'react';
+import { area, escapeHtml, files, output, pick, pretty, text, transform } from './common.js';
 import { robots } from './robots.js';
+import { buildSitemaps, checkSitemap, FREQUENCIES, MAX_BYTES, SITEMAP_NAMESPACE } from '../seo-tools/sitemap';
+import { structuredDataReport } from '../seo-tools/structured-data-rules';
 
 const htmlNamespace = 'http://www.w3.org/1999/xhtml';
 const parserNamespace = 'http://www.mozilla.org/newlayout/xml/parsererror.xml';
@@ -21,13 +24,10 @@ function parseLocalXml(input) {
   return document;
 }
 
-const sitemapNamespace = 'http://www.sitemaps.org/schemas/sitemap/0.9';
-const exampleUrl = 'https://example.com/guides';
 const sampleHtml =
   '<h1>Sourdough bread for beginners</h1>\n<h2>What you need</h2>\n<h4>Choosing a flour</h4>\n<h2>Method</h2>\n<h3>Mix and rest</h3>\n<h3>Shape and bake</h3>';
 const sampleMeta =
   '<meta property="og:title" content="Guides">\n<meta property="og:description" content="Documentation for the app.">\n<meta property="og:image" content="https://example.com/cover.png">';
-const siteXml = `<urlset xmlns="${sitemapNamespace}"><url><loc>${exampleUrl}</loc></url></urlset>`;
 const breadcrumbSample = pretty({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -37,25 +37,6 @@ const breadcrumbSample = pretty({
     { '@type': 'ListItem', position: 3, name: 'Sourdough for beginners' },
   ],
 });
-const jsonLdSample = '{"@type":"Article","headline":"A local browser toolbox","author":{"@type":"Person","name":"Ada Example"}}';
-const jsonLdTypes = {
-  Article: ['headline', 'author'],
-  WebSite: ['name', 'url'],
-  Organization: ['name'],
-  Product: ['name'],
-  BreadcrumbList: ['itemListElement'],
-  WebApplication: ['name', 'url'],
-};
-const nonemptyText = (value) => typeof value === 'string' && value.trim().length > 0;
-const objectValue = (value) =>
-  Boolean(value) && typeof value === 'object' && [Object.prototype, null].includes(Object.getPrototypeOf(value));
-const validAuthor = (value) => nonemptyText(value) || objectValue(value);
-const jsonLdFieldShape = {
-  author: (value) => (Array.isArray(value) ? value.length > 0 && value.every(validAuthor) : validAuthor(value)),
-  itemListElement: (value) => Array.isArray(value) && value.length > 0 && value.every(objectValue),
-};
-const frequencies = ['always', 'hourly', 'daily', 'weekly', 'monthly', 'yearly', 'never'];
-
 function httpUrl(raw) {
   if (typeof raw !== 'string' || !/^https?:\/\/[^/\\]/i.test(raw)) {
     throw new Error('Use an absolute HTTP or HTTPS URL with a host.');
@@ -67,108 +48,52 @@ function httpUrl(raw) {
   return parsed;
 }
 
-function sitemapUrl(raw) {
-  const parsed = httpUrl(raw);
-  if (parsed.hash) throw new Error(`Remove the URL fragment from ${parsed.href}.`);
-  if (parsed.href.length >= 2048) throw new Error('Each sitemap URL must be shorter than 2,048 characters.');
-  return parsed;
-}
+const sitemapSample = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="${SITEMAP_NAMESPACE}">
+  <url>
+    <loc>https://example.com/</loc>
+    <lastmod>2026-03-15</lastmod>
+  </url>
+  <url>
+    <loc>/guides/</loc>
+    <lastmod>15-03-2026</lastmod>
+  </url>
+</urlset>`;
 
-function checkSitemapSize(count, file) {
-  if (count === 0 || count > 50000) throw new Error('A sitemap must contain between 1 and 50,000 entries.');
-  if (new Blob([file]).size > 52428800) throw new Error('A sitemap must be at most 50 MiB uncompressed.');
-}
-
-function lastmodDate(date) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('Enter last modified as YYYY-MM-DD.');
-  const parsed = new Date(date);
-  if (!Number.isFinite(parsed.valueOf()) || parsed.toISOString().slice(0, 10) !== date) {
-    throw new Error('Enter a valid last-modified date.');
-  }
-  return date;
-}
-
-function validateLastmod(value) {
-  const parsed = value.match(
-    /^(\d{4}-\d{2}-\d{2})(?:T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00)))?$/,
-  );
-  if (!parsed) throw new Error(`Invalid sitemap lastmod: ${value}`);
-  lastmodDate(parsed[1]);
-}
-
-const validPriority = (value) => /^(?:(?:0+(?:\.\d+)?|\.\d+)|0*1(?:\.0+)?)$/.test(value);
-
-function sitemap(input, { lastmod, changefreq, priority }) {
-  const urls = [...new Set(input.split(/\r?\n/).map((x) => x.trim()).filter(Boolean).map((url) => sitemapUrl(url).href))];
-  if (!urls.length) throw new Error('Enter at least one URL.');
-  if (urls.some((url) => new URL(url).origin !== new URL(urls[0]).origin)) {
-    throw new Error('Use URLs from one origin per sitemap.');
-  }
-  const attributes = [];
-  if (lastmod) attributes.push(`<lastmod>${lastmodDate(lastmod)}</lastmod>`);
-  if (changefreq !== 'Omit') attributes.push(`<changefreq>${changefreq}</changefreq>`);
-  if (priority.trim()) {
-    const value = Number(priority);
-    if (!validPriority(priority.trim())) {
-      throw new Error('Enter priority from 0 to 1 or leave it blank.');
+async function validateSitemap({ files: [file] = [], input = '' }) {
+  let source = input;
+  if (file) {
+    const head = new Uint8Array(await file.slice(0, 2).arrayBuffer());
+    const zipped = head[0] === 0x1f && head[1] === 0x8b;
+    try {
+      const stream = zipped ? file.stream().pipeThrough(new DecompressionStream('gzip')) : file.stream();
+      const reader = stream.getReader();
+      const decoder = new TextDecoder('utf-8', { fatal: true });
+      let size = 0;
+      source = '';
+      for (let part = await reader.read(); !part.done; part = await reader.read()) {
+        size += part.value.length;
+        if (size > 2 * MAX_BYTES) {
+          await reader.cancel();
+          throw new RangeError('This sitemap is over 100 MB once unpacked. The limit is 50 MB.');
+        }
+        source += decoder.decode(part.value, { stream: true });
+      }
+      source += decoder.decode();
+    } catch (error) {
+      if (error instanceof RangeError) throw error;
+      throw new Error(zipped ? 'This .gz file could not be unpacked. It may be damaged or cut short.' : 'This file is not UTF-8 text. A sitemap must be saved as UTF-8.');
     }
-    attributes.push(`<priority>${value}</priority>`);
   }
-  const body = urls.map((url) => `  <url><loc>${escapeHtml(url)}</loc>${attributes.join('')}</url>`);
-  const xml = ['<?xml version="1.0" encoding="UTF-8"?>', `<urlset xmlns="${sitemapNamespace}">`, ...body, '</urlset>', ''].join('\n');
-  checkSitemapSize(urls.length, xml);
-  return output('sitemap.xml', xml, 'application/xml');
-}
-
-function validateSitemap(xml) {
-  const doc = parseLocalXml(xml);
-  const root = doc.documentElement;
-  const entryTag = { urlset: 'url', sitemapindex: 'sitemap' }[root.localName];
-  if (!entryTag || root.namespaceURI !== sitemapNamespace) {
-    throw new Error('Use a sitemap urlset or sitemapindex in the sitemap XML namespace.');
+  if (!source.trim()) throw new Error('Open a sitemap file or paste its XML.');
+  let doc;
+  try {
+    doc = parseLocalXml(source.replace(/^\uFEFF/, '').trimStart());
+  } catch (error) {
+    const hint = /&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[\da-f]+);)/i.test(source) ? ' There is an & that is not written as &amp;, which is the usual cause.' : '';
+    throw new Error(`The XML cannot be read.${hint} ${error.message}`);
   }
-  checkSitemapSize(root.children.length, xml);
-  let origin;
-  const seen = new Set();
-  for (const [index, node] of [...root.children].entries()) {
-    const children = [...node.children];
-    if (
-      node.localName !== entryTag ||
-      node.namespaceURI !== sitemapNamespace ||
-      children[0]?.localName !== 'loc' ||
-      children[0]?.namespaceURI !== sitemapNamespace
-    ) {
-      throw new Error(`Entry ${index + 1} must be a ${entryTag} element with exactly one plain-text loc.`);
-    }
-    const allowed = entryTag === 'url' ? ['loc', 'lastmod', 'changefreq', 'priority'] : ['loc', 'lastmod'];
-    let order = -1;
-    for (const child of children) {
-      if (child.namespaceURI !== sitemapNamespace) {
-        order = allowed.length;
-        if (!child.namespaceURI) throw new Error('Sitemap extensions require a namespace.');
-        continue;
-      }
-      const step = allowed.indexOf(child.localName);
-      if (step <= order || child.children.length) {
-        throw new Error(`Invalid or out-of-order ${child.localName} in entry ${index + 1}.`);
-      }
-      order = step;
-      const value = child.textContent.trim();
-      if (child.localName === 'lastmod') validateLastmod(value);
-      if (child.localName === 'changefreq' && !frequencies.includes(value)) {
-        throw new Error(`Invalid sitemap changefreq: ${value}`);
-      }
-      if (child.localName === 'priority' && !validPriority(value)) {
-        throw new Error(`Invalid sitemap priority: ${value}`);
-      }
-    }
-    const url = sitemapUrl(children[0].textContent.trim());
-    origin ??= url.origin;
-    if (url.origin !== origin) throw new Error(`Entry ${index + 1} uses a different origin.`);
-    if (seen.has(url.href)) throw new Error(`Duplicate URL in entry ${index + 1}.`);
-    seen.add(url.href);
-  }
-  return `Valid ${entryTag === 'url' ? 'URL sitemap' : 'sitemap index'} · ${seen.size} entries`;
+  return checkSitemap(doc, source, new Date().toISOString().slice(0, 10));
 }
 
 function parseHtml(html) {
@@ -300,6 +225,34 @@ function jsonLdBlocks(input) {
   });
 }
 
+const productSample = pretty({
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'Stoneware mug, 350 ml',
+  image: '/photos/mug.jpg',
+  offers: { '@type': 'Offer', price: '₹499', priceCurrency: 'INR' },
+});
+
+function structuredDataBlocks(input) {
+  if (!input.trim()) throw new Error('Paste JSON-LD, or the HTML of a page that contains it.');
+  if (!input.trimStart().startsWith('<')) {
+    try {
+      return [JSON.parse(input)];
+    } catch (error) {
+      throw new Error(`This is not valid JSON. ${error.message}`);
+    }
+  }
+  const scripts = [...parseHtml(input).querySelectorAll('script[type="application/ld+json" i]')];
+  if (!scripts.length) throw new Error('This HTML has no <script type="application/ld+json"> block. Microdata and RDFa are not checked here, and neither is markup that a script adds later.');
+  return scripts.map((script, index) => {
+    try {
+      return JSON.parse(script.textContent);
+    } catch (error) {
+      throw new Error(`JSON-LD block ${index + 1} is not valid JSON. ${error.message}`);
+    }
+  });
+}
+
 const isBreadcrumbType = (entity) =>
   [entity['@type']].flat().some((type) => typeof type === 'string' && /^(?:https?:\/\/schema\.org\/|schema:)?BreadcrumbList$/.test(type));
 
@@ -358,44 +311,6 @@ function breadcrumbAudit(input) {
       ].join('\n');
     })
     .join('\n\n');
-}
-
-function validateJsonLdTypes(data) {
-  if (!data || typeof data !== 'object') throw new Error('Enter a JSON-LD object or array of objects.');
-  const entries = Array.isArray(data) ? data : Object.hasOwn(data, '@graph') ? data['@graph'] : [data];
-  if (!Array.isArray(entries) || !entries.length || entries.some((entry) => !objectValue(entry))) {
-    throw new Error('The JSON-LD graph must contain one or more objects.');
-  }
-  const issues = [];
-  const checked = [];
-  for (const [index, entry] of entries.entries()) {
-    const position = index + 1;
-    const types = [entry['@type']]
-      .flat()
-      .filter(nonemptyText)
-      .map((type) => type.trim().replace(/^https?:\/\/schema\.org\//, '').replace(/^schema:/, ''));
-    if (!types.length) issues.push(`Entry ${position} needs @type.`);
-    for (const type of types) {
-      if (!Object.hasOwn(jsonLdTypes, type)) continue;
-      checked.push(type);
-      for (const property of jsonLdTypes[type]) {
-        const value = entry[property];
-        if (!(jsonLdFieldShape[property] ?? nonemptyText)(value)) {
-          issues.push(`${type} entry ${position} needs a valid ${property}.`);
-        }
-      }
-    }
-    for (const key of ['url', 'sameAs']) {
-      for (const value of [entry[key]].flat().filter((item) => item != null)) {
-        try {
-          httpUrl(value);
-        } catch {
-          issues.push(`Entry ${position} has an invalid ${key} URL.`);
-        }
-      }
-    }
-  }
-  return { entries: entries.length, checked: [...new Set(checked)], issues };
 }
 
 const fontTypes = { woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf', otf: 'font/otf' };
@@ -497,51 +412,33 @@ function llmsTxt(input, { name, summary }) {
 
 export const seo = {
   ...robots,
-  'json-ld-builder': transform(
-    async (input, { type }) => {
-      const { parse, stringify } = await import('lossless-json');
-      const values = parse(input);
-      if (!objectValue(values)) throw new Error('Enter a JSON object of properties.');
-      const properties = Object.fromEntries(
-        Object.entries(values).filter(([key]) => !['@context', '@type', '@graph'].includes(key)),
-      );
-      const data = { '@context': 'https://schema.org', '@type': type, ...properties };
-      const check = validateJsonLdTypes(data);
-      if (check.issues.length) throw new Error(check.issues.join('\n'));
-      return output(
-        'structured-data.jsonld',
-        `${stringify(data, null, 2).replace(/</g, '\\u003c')}\n`,
-        'application/ld+json',
-      );
+  'json-ld-builder': { Component: lazy(() => import('@/components/tools/seo/JsonLdBuilder')) },
+  'json-ld-checker': {
+    action: 'Check structured data',
+    fields: [area('input', 'JSON-LD, or the HTML of a page that holds it', productSample)],
+    run: ({ input }) => structuredDataReport(structuredDataBlocks(input)),
+  },
+  'sitemap-generator': {
+    action: 'Create sitemap',
+    fields: [
+      area('input', 'Page addresses, one per line. A date may follow the address.', 'https://example.com/ 2026-03-15\nhttps://example.com/guides/ 2026-02-28\nhttps://example.com/search?type=tea&page=2'),
+      text('lastmod', 'Last-modified date for lines without one (optional)', ''),
+      pick('changefreq', 'Change frequency (Google ignores it)', ['Leave out', ...FREQUENCIES]),
+      text('priority', 'Priority from 0 to 1 (Google ignores it)', ''),
+    ],
+    run: ({ input, ...options }) => {
+      const { files, notes } = buildSitemaps(input, options);
+      return [
+        ...files.map(({ name, xml, count }) => ({ name, text: files.length > 1 ? `${count.toLocaleString('en-US')} entries. Download the file to see them.` : xml, blob: new Blob([xml], { type: 'application/xml' }) })),
+        { name: 'About this sitemap', text: notes.map((note) => `- ${note}`).join('\n') },
+      ];
     },
-    '{"headline":"Local browser tools","author":{"@type":"Person","name":"Ada Example"}}',
-    [pick('type', 'Schema.org type', Object.keys(jsonLdTypes))],
-  ),
-  'json-ld-checker': transform((input) => {
-    const data = JSON.parse(input);
-    const check = validateJsonLdTypes(data);
-    const entries = Array.isArray(data) ? data : data['@graph'];
-    const contexts = [data, ...(Array.isArray(entries) ? entries : [])].filter((entry) =>
-      Object.hasOwn(entry, '@context'),
-    );
-    const validContextEntry = (value) => value === null || nonemptyText(value) || objectValue(value);
-    if (!contexts.length) check.issues.unshift('No @context was supplied.');
-    else {
-      for (const entry of contexts) {
-        const context = entry['@context'];
-        if (!(Array.isArray(context) ? context.every(validContextEntry) : validContextEntry(context))) {
-          check.issues.push('@context must contain valid context strings, objects, or null.');
-        }
-      }
-    }
-    return pretty({ syntax: 'Valid JSON', ...check });
-  }, jsonLdSample.replace('{"@type"', '{"@context":"https://schema.org","@type"')),
-  'sitemap-generator': transform(sitemap, `${exampleUrl}\nhttps://example.com/about`, [
-    text('lastmod', 'Last modified date for all pages (optional)', ''),
-    pick('changefreq', 'Change frequency', ['Omit', ...frequencies]),
-    text('priority', 'Priority from 0 to 1 (optional)', ''),
-  ]),
-  'xml-sitemap-validator': transform(validateSitemap, siteXml),
+  },
+  'xml-sitemap-validator': {
+    action: 'Check sitemap',
+    fields: [files('files', 'Open sitemap.xml or sitemap.xml.gz (optional)', '.xml,.gz,application/xml,text/xml,application/gzip', false, false), area('input', 'Or paste the sitemap', sitemapSample)],
+    run: validateSitemap,
+  },
   'heading-hierarchy': { ...transform(headings, sampleHtml), action: 'Check headings' },
   'social-meta-validator': { ...transform(socialMeta, sampleMeta), action: 'Check tags' },
   'breadcrumb-schema-auditor': { ...transform(breadcrumbAudit, breadcrumbSample), action: 'Check breadcrumbs' },

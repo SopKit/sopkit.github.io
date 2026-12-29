@@ -5,8 +5,8 @@ import AvatarGenerator from "@/components/tools/generators/AvatarGenerator";
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
-	name: "Avatar Generator",
-	description: "Generate custom SVG and vector avatars for user profiles, forums, and developer placeholders. Choose styles, colors, and features with instant download.",
+	name: "Identicon and Initials Avatar Generator",
+	description: "Turn names, emails or IDs into identicon patterns or initials. The same text always gives the same avatar. SVG and PNG, up to 200 at once in a ZIP.",
 	route: "/avatar-generator",
 	category: "generators",
 });

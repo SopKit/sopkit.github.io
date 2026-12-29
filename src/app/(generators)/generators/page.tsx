@@ -1,37 +1,79 @@
-import { getAllToolsByCategory } from "@/lib/tools";
-import HubPage, { HubParagraph, HubProse } from "@/components/seo/HubPage";
-import { generateToolMetadata } from "@/lib/seo";
 import CollectionPageJsonLd from "@/components/seo/CollectionPageJsonLd";
+import HubPage, { HubParagraph, HubProse } from "@/components/seo/HubPage";
+import { type HubGroupPlan, groupHubTools } from "@/components/seo/hub-groups";
+import { generateToolMetadata } from "@/lib/seo";
+import { getAllToolsByCategory } from "@/lib/tools";
+
+const DESCRIPTION =
+	"Fill in a few details and get a draft to finish: leave letters, rent receipts, biodata, bios, business texts, names and pictures.";
 
 export const metadata = generateToolMetadata({
-	name: "Fun Generators",
-	description: "Free generators for names, bios, captions, letters, QR codes and passwords. Create and copy results in your browser, with no signup.",
+	name: "Generators",
+	description: DESCRIPTION,
 	route: "/generators",
 	category: "others",
 });
+
+const GROUPS: HubGroupPlan[] = [
+	{
+		heading: "Letters and papers",
+		blurb: "Fill in the names and dates, read it through, print it.",
+		routes: ["/leave-application-generator", "/resignation-letter-generator", "/rent-receipt-generator", "/bio-data-maker", "/signature-generator"],
+	},
+	{
+		heading: "Small business",
+		blurb: "First drafts for customers. Check prices, promises and local law yourself.",
+		routes: ["/client-proposal-generator", "/payment-reminder-generator", "/refund-policy-generator", "/review-reply-generator", "/google-business-profile-description-generator", "/product-description-generator", "/restaurant-menu-description-generator", "/business-name-generator", "/slogan-generator", "/logo-generator"],
+	},
+	{
+		heading: "Social profiles",
+		blurb: "Short texts that fit the limit of the network.",
+		routes: ["/bio-generator", "/instagram-caption-generator", "/hashtag-generator", "/fancy-text-generator"],
+	},
+	{
+		heading: "Pictures and colors",
+		blurb: "Draw, combine or describe.",
+		routes: ["/ai-image-generator", "/meme-generator", "/avatar-generator", "/pixel-art-maker", "/ascii-art-generator", "/color-palette-generator"],
+	},
+	{
+		heading: "For fun",
+		blurb: "Not to be taken seriously.",
+		routes: ["/story-idea-generator", "/poetry-generator", "/excuse-generator", "/fake-chat-generator", "/love-calculator"],
+	},
+];
 
 export default function GeneratorsHub() {
 	const tools = getAllToolsByCategory("generators");
 
 	return (
 		<>
-			<CollectionPageJsonLd groupKey="generators" name="AI Generator Tools Collection" description="Suite of powerful free AI generator tools for images and voice." />
+			<CollectionPageJsonLd groupKey="generators" name="Generators" description={DESCRIPTION} />
 			<HubPage
-				title="Generators — Bios, Captions, Letters and Creative Tools"
-				description="Free generators for social bios and captions, business names, letters and receipts, colour palettes, memes, avatars and pixel art."
+				title="Generators — Letters, Bios, Names and Pictures"
+				description="Give a few details and get a draft to finish: a letter, a receipt, a caption, a name list or a picture."
 				route="/generators"
 				tools={tools}
+				groups={groupHubTools(tools, GROUPS, "More generators")}
 				badge="Generators"
 				includeSiteSchema={false}
 				includeItemList={false}
 				inLayoutMain
 			>
-				<HubProse title="About the generators">
+				<HubProse title="Templates, not a chatbot">
 					<HubParagraph>
-						Most generators build text or images from templates and the details you enter, entirely in your browser. Review and edit the output before you use it; it is a starting point, not finished copy.
+						The text generators put your words into sentences that were written before. That makes them quick and private,
+						and it means that two people with the same details can get the same text. Change at least the opening and add one
+						thing only you know.
 					</HubParagraph>
 					<HubParagraph>
-						The AI image and AI voice generators send your prompt to an outside AI service to produce a result. Those pages say so before you start, and you should not include personal information in a prompt.
+						The AI Image Generator is the exception. It sends your description to an outside service, Pollinations, so leave
+						out names and other private details.
+					</HubParagraph>
+				</HubProse>
+				<HubProse title="Letters that have consequences">
+					<HubParagraph>
+						A resignation, a refund policy or a rent receipt can bind you. Compare the dates and amounts with your contract,
+						and ask somebody who knows the law where you live before you publish a policy.
 					</HubParagraph>
 				</HubProse>
 			</HubPage>

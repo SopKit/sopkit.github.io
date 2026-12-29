@@ -236,6 +236,8 @@ export function constructToolMetadata(props: ToolMetadataInput): Metadata {
     cleanRoute === "/generators" ||
     cleanRoute === "/converters";
   const isCuratedTool = isCategoryHubRoute || isCuratedContent(resolvedId);
+  // The same test as generateStaticParams in src/app/tool-markdown: hubs have no file there.
+  const hasMarkdownFile = Boolean(toolFromRegistry) && isCuratedContent(resolvedId);
 
   // 6. Assemble complete Next.js Metadata
   return {
@@ -245,7 +247,7 @@ export function constructToolMetadata(props: ToolMetadataInput): Metadata {
       canonical,
       // The markdown mirror is noindexed and only carries prose for curated
       // tools, so only those pages advertise it as an alternate representation.
-      ...(isCuratedTool
+      ...(hasMarkdownFile
         ? {
             types: {
               "text/markdown": `${SEO_CONFIG.siteUrl}/tool-markdown/${resolvedId}.md`,

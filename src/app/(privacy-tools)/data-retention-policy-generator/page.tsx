@@ -6,7 +6,7 @@ import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
 	name: "Data Retention Policy Generator",
-	description: "Generate a data retention policy for your business. Customize by industry, data types, and jurisdiction.",
+	description: "Draft a data retention policy with legal periods for India, the UK and the US and their sources. Your own decisions stay in brackets. A draft, not legal advice.",
 	route: "/data-retention-policy-generator",
 	category: "privacy-tools",
 });

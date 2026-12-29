@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Weighted Average",
-	description: "Average where each value has a weight. Free Weighted Average on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Weighted Average Calculator",
+	description: "Get the weighted average of any values and weights, typed in rows or pasted from a sheet. Shows the working, the sum of weights and the plain average.",
 	route: "/weighted-average",
 	category: "calculators",
 });

@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Negative Prompt Generator",
-	description: "Compose effective negative prompts for Stable Diffusion, Midjourney, and Flux from categorized lists covering artifacts, anatomy, quality, and style terms.",
+	description: "Build a negative prompt from 34 common terms for hands, blur, text and framing. Copy it for Stable Diffusion, as Midjourney --no, or as positive words for FLUX.",
 	route: "/negative-prompt-generator",
 	category: "ai-tools",
 });

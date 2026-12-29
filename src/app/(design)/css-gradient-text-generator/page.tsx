@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSS Gradient Text Generator",
-	description: "Preview gradient text and export CSS with a solid-color fallback. Free CSS Gradient Text Generator on SopKit. Runs locally in your browser, no signup.",
+	description: "Make gradient text with a fallback colour that also prints. Shows the lowest contrast along the gradient, so you see which letters would be hard to read.",
 	route: "/css-gradient-text-generator",
 	category: "design",
 });

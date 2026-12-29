@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Posterize Image",
-	description: "Reduce to a few color levels. Free Posterize Image on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Posterize a photo to 2 to 32 levels per channel, in color or in gray steps for stencils. See how many colors to expect and save a clean PNG.",
 	route: "/posterize-image",
 	category: "image",
 });

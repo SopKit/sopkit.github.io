@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
-	name: "AI Image Detector",
-	description: "Detect AI-generated images and deepfakes. Analyze image metadata and patterns to identify synthetic media.",
+	name: "AI Image Label Checker",
+	description: "Read the AI labels inside an image file: C2PA Content Credentials, IPTC source type and Stable Diffusion prompts. A missing label does not prove a real photo.",
 	route: "/ai-image-detector",
 	category: "privacy-tools",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Neumorphism Generator",
-	description: "Soft UI surfaces: flat, concave, convex, pressed. Free Neumorphism Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Get both soft UI shadows from one colour: flat, convex, concave or pressed. Shows the real contrast, often 1.4:1, and adds an edge that reaches 3:1.",
 	route: "/neumorphism-generator",
 	category: "design",
 });

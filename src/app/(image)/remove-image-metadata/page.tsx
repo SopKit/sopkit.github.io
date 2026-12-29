@@ -7,7 +7,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Image Metadata (EXIF) Remover",
-	description: "Private Image Metadata (EXIF) Remover: privately process images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Remove EXIF, GPS location, XMP and IPTC from photos. JPG, PNG, WebP and GIF keep every pixel; HEIC and AVIF are saved as JPG. Nothing is uploaded.",
 	route: "/remove-image-metadata",
 	category: "image",
 });

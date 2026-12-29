@@ -23,7 +23,7 @@ export default function Page() {
 					items: [
 						"[JSON formatter](/json-formatter): indent it, fold it as a tree, or see it as a table.",
 						"[JSON validator](/json-validator): the line and column where it stops being JSON.",
-						"[JSON diff checker](/json-diff-checker): what differs between the answer of staging and that of production. Lists are compared by position, so one item inserted at the top marks everything below it.",
+						"[JSON diff checker](/json-diff-checker): what differs between the answer of staging and that of production. Lists are compared by position, so one item inserted at the top marks everything below it. For items with an ID, enter the name of that field to avoid this.",
 						"[JSON to TypeScript](/json-to-typescript): interfaces from a real answer. A field that is missing in your sample is missing in the types too, so use a complete one.",
 						"More of these are on the page [Top 10 JSON tools](/top-10-json-tools-online).",
 					],
@@ -34,13 +34,13 @@ export default function Page() {
 						"[JWT decoder](/jwt-decoder): header, claims and expiry of a token. Decoding is not checking. It also checks the signature (HS, RS, PS, ES and EdDSA) when you enter the secret or the public key.",
 						"[Base64](/base64-tool): encode and decode, with the URL-safe alphabet and missing padding handled. Base64 hides nothing, so never treat it as encryption.",
 						"[URL encoder](/url-encoder-decoder): find the `&` or space that broke a redirect address.",
-						"[Timestamp converter](/timestamp-converter): what `1767052800` means in your time zone.",
+						"[Timestamp converter](/timestamp-converter): what `1798588800` means in your time zone.",
 					],
 				},
 				{
 					heading: "Code somebody else formatted",
 					items: [
-						"[Code formatter](/code-formatter): HTML, CSS, JavaScript, JSON and SQL.",
+						"[Code formatter](/code-formatter): nine languages, among them HTML, CSS, JavaScript, TypeScript, SQL, XML and YAML.",
 						"[SQL formatter](/sql-formatter): with the dialect set, because MySQL and PostgreSQL quote names differently.",
 						"For a whole project, add Prettier to the repository instead. A formatter that runs on every commit ends the discussion.",
 					],

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Ratio Calculator",
-	description: "Simplify ratios and solve a : b = c : x. Free Ratio Calculator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Simplify a ratio, find the missing number of a proportion, or split an amount in a ratio. Takes decimals and fractions, and shows the working.",
 	route: "/ratio-calculator",
 	category: "calculators",
 });

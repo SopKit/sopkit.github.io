@@ -11,7 +11,7 @@ import ToolIdExplorer, { ToolSummary } from "./ToolIdExplorer";
 export async function generateMetadata(): Promise<Metadata> {
 	return baseGenerateMetadata({
 		title: "Tool IDs & Embed Directory — SopKit Developer Reference",
-		description: `Lookup tool IDs, copy customizable iframe embed codes, and integrate ${SITE_CONFIG.toolCountString} free client-side utilities directly into your website or web app.`,
+		description: `Look up the ID of any of the ${SITE_CONFIG.toolCountString} tools on SopKit and copy the iframe code that shows it on your own website, with your theme and accent color.`,
 		path: "/tool-id",
 		// Developer reference that mirrors the registry; crawlable, not indexed.
 		noIndex: true,
@@ -47,7 +47,7 @@ export default async function ToolIdPage() {
 				"@id": `${SITE_URL}/tool-id/#webpage`,
 				"url": buildCanonicalUrl("/tool-id"),
 				"name": "Tool IDs & Embed Directory — SopKit Developer Reference",
-				"description": `Developer directory to lookup tool IDs, generate iframe embed codes, and integrate ${SITE_CONFIG.toolCountString} free tools into your site.`,
+				"description": `IDs of the ${SITE_CONFIG.toolCountString} tools on SopKit, with iframe code to show each of them on another website.`,
 				"breadcrumb": {
 					"@type": "BreadcrumbList",
 					"itemListElement": [
@@ -70,7 +70,7 @@ export default async function ToolIdPage() {
 				"@type": "TechArticle",
 				"@id": `${SITE_URL}/tool-id/#article`,
 				"headline": "Embedding SopKit Client-Side Tools: Developer Integration Guide",
-				"description": "Comprehensive reference guide on embedding SopKit browser-based tools using responsive, privacy-compliant iframes.",
+				"description": "How to show a SopKit tool on another website with an iframe, and what the theme and accent parameters do.",
 				"author": {
 					"@type": "Organization",
 					"name": "SopKit Engineering"
@@ -100,9 +100,8 @@ export default async function ToolIdPage() {
 						Tool IDs & Embed Directory
 					</h1>
 					<p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl">
-						Explore complete tool IDs, direct routes, and responsive iframe embed snippets for every
-						utility on SopKit. Embed ad-free, browser-based converters, generators, and privacy tools
-						directly into your blog, documentation, or SaaS application.
+						Every tool on SopKit with its ID, its address and the iframe code that shows it on your
+						own blog, documentation or web app. The embedded version has no ads, menu or footer.
 					</p>
 				</div>
 

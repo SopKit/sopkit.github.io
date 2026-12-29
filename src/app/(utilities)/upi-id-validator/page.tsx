@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "UPI ID Validator & Pay Link",
-	description: "Validate a UPI ID format, split handle and bank suffix, and build a upi://pay link with amount for sharing or QR codes. Free, no signup.",
+	description: "Check the format of a UPI ID and make a payment link or QR code with name, amount and note. It checks the pattern only, not whether the ID exists.",
 	route: "/upi-id-validator",
 	category: "utilities",
 });

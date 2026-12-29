@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Social Image Maker",
-	description: "Post images for every platform, photo, background, headline. Free Social Image Maker on SopKit. Runs locally in your browser, with no signup or install.",
+	name: "Social Media Image Maker",
+	description: "Make post images, banners and thumbnails in 22 sizes from one headline and photo. Shows what a profile photo or button will cover. No watermark.",
 	route: "/social-image-maker",
 	category: "social",
 });

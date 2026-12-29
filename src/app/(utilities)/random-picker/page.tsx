@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
+import NameWheel from "@/components/tools/utilities/NameWheel";
 
 export const metadata = generateToolMetadata({
-	name: "Random Picker",
-	description: "Pick winners or shuffle a list fairly. Free Random Picker on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Random Name Picker Wheel",
+	description: "Spin a wheel of names, make a yes or no wheel, or draw several winners from a list. Every line has the same chance. Up to 500 names on the wheel.",
 	route: "/random-picker",
 	category: "utilities",
 });
@@ -17,7 +17,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId="random-picker" />
+			<NameWheel />
 		</ToolLayout>
 	);
 }

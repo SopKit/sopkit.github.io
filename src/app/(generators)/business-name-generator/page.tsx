@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { getToolByRoute } from "@/lib/tools";
-import TextGeneratorTool from "@/components/tools/generators/TextGeneratorTool";
+import BusinessNameGenerator from "@/components/tools/generators/BusinessNameGenerator";
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Business Name Generator",
-	description: "Privacy-friendly, browser-based business name generation. Runs in your browser with no signup and no data selling. No AI training on your data. Free to use.",
+	description: "Get business name ideas from the word for what you sell, in four to six styles, with a letter limit and a shortlist. Built from word lists, no AI claims.",
 	route: "/business-name-generator",
 	category: "generators",
 });
@@ -20,7 +20,7 @@ export default async function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<TextGeneratorTool toolId="business-name-generator" />
+			<BusinessNameGenerator />
 		</ToolLayout>
 	);
 }

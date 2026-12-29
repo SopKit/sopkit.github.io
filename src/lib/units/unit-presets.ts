@@ -33,7 +33,8 @@ export type UnitPreset =
 	| "dimensionless"
 	| "typography"
 	| "reactivePower"
-	| "apparentPower";
+	| "apparentPower"
+	| "fuelEconomy";
 
 /** How a unit's value is typed and shown when plain decimals are not the habit. */
 export type UnitStyle = "clock";
@@ -58,6 +59,8 @@ export interface PresetDef {
 	from: string;
 	to: string;
 	value: string;
+	/** Amounts for the short table under the result. `any` serves units without a list of their own. */
+	common?: { any: string[] } & Record<string, string[]>;
 }
 
 type Extra = Pick<UnitDef, "basis" | "approximate" | "style">;
@@ -90,6 +93,10 @@ const US_GALLON = mul(rat(231), mul(INCH, mul(INCH, INCH)));
 const UK_GALLON = dec("0.00454609");
 const CUBIC_FOOT = mul(FOOT, mul(FOOT, FOOT));
 const MMHG = dec("133.322387415");
+const ACRE = mul(rat(43560), mul(FOOT, FOOT));
+/** Mean year of the Gregorian calendar: 146,097 days in 400 years. */
+const MEAN_YEAR = mul(dec("365.2425"), rat(86400));
+const ROUND_AMOUNTS = ["1", "2", "5", "10", "20", "50", "100"];
 const square = (v: Rational) => mul(v, v);
 const per = (v: Rational, divisor: number) => div(v, rat(divisor));
 
@@ -118,15 +125,28 @@ export const UNIT_PRESETS: Record<UnitPreset, PresetDef> = {
 		from: "kg",
 		to: "lb",
 		value: "1",
+		common: {
+			any: ROUND_AMOUNTS,
+			kg: ["1", "5", "10", "20", "23", "32", "50", "60", "70", "80", "100"],
+			lb: ["1", "5", "10", "25", "45", "50", "70", "100", "150", "200"],
+			g: ["1", "5", "10", "50", "100", "250", "500", "1000"],
+			oz: ["1", "2", "4", "6", "8", "12", "16"],
+			st: ["8", "9", "10", "11", "12", "13", "14", "15"],
+		},
 		units: [
+			linear("ug", "Microgram", "µg", "1e-9"),
 			linear("mg", "Milligram", "mg", "1e-6"),
 			linear("g", "Gram", "g", "0.001"),
 			linear("kg", "Kilogram", "kg", "1"),
+			linear("q", "Quintal", "q", "100", { basis: "1 quintal is 100 kg" }),
 			linear("t", "Tonne (metric ton)", "t", "1000"),
 			linear("oz", "Ounce", "oz", per(POUND, 16), { basis: "1 oz is 1/16 lb, 28.349523125 g" }),
 			linear("lb", "Pound", "lb", POUND, { basis: "1 lb is defined as 0.45359237 kg" }),
 			linear("st", "Stone", "st", mul(POUND, rat(14)), { basis: "1 st is 14 lb" }),
 			linear("ton_us", "US ton (short ton)", "US ton", mul(POUND, rat(2000)), { basis: "1 US ton is 2,000 lb" }),
+			linear("ton_uk", "UK ton (long ton)", "UK ton", mul(POUND, rat(2240)), { basis: "1 UK ton is 2,240 lb" }),
+			linear("ozt", "Troy ounce", "oz t", per(mul(POUND, rat(480)), 7000), { basis: "1 oz t is 480 grains, 31.1034768 g, and 1 lb is 7,000 grains" }),
+			linear("ct", "Carat (gems)", "ct", "0.0002", { basis: "1 ct is 0.2 g" }),
 		],
 	},
 	temperature: {
@@ -134,6 +154,13 @@ export const UNIT_PRESETS: Record<UnitPreset, PresetDef> = {
 		from: "C",
 		to: "F",
 		value: "37",
+		common: {
+			any: ["-40", "0", "10", "20", "30", "37", "100"],
+			C: ["-40", "-18", "0", "10", "20", "25", "37", "38", "100", "180", "200", "220"],
+			F: ["-40", "0", "32", "50", "68", "77", "98.6", "100.4", "212", "350", "400", "450"],
+			K: ["0", "77", "273.15", "293.15", "298.15", "300", "310.15", "373.15"],
+			R: ["0", "459.67", "491.67", "527.67", "671.67"],
+		},
 		units: [
 			{ id: "C", label: "Celsius", symbol: "°C", toBase: (v) => v, fromBase: (v) => v, basis: "°F = °C × 9/5 + 32" },
 			{
@@ -152,6 +179,14 @@ export const UNIT_PRESETS: Record<UnitPreset, PresetDef> = {
 				fromBase: (v) => add(v, dec("273.15")),
 				basis: "K = °C + 273.15",
 			},
+			{
+				id: "R",
+				label: "Rankine",
+				symbol: "°R",
+				toBase: (v) => sub(mul(v, rat(5, 9)), dec("273.15")),
+				fromBase: (v) => mul(add(v, dec("273.15")), rat(9, 5)),
+				basis: "°R = °F + 459.67",
+			},
 		],
 	},
 	area: {
@@ -159,6 +194,12 @@ export const UNIT_PRESETS: Record<UnitPreset, PresetDef> = {
 		from: "ft2",
 		to: "m2",
 		value: "100",
+		common: {
+			any: ROUND_AMOUNTS,
+			ft2: ["100", "250", "500", "750", "1000", "1200", "1500", "2000", "2400"],
+			m2: ["10", "25", "50", "75", "100", "150", "200", "500", "1000"],
+			yd2: ["50", "100", "150", "200", "250", "300", "500"],
+		},
 		units: [
 			linear("mm2", "Square millimeter", "mm²", "1e-6"),
 			linear("cm2", "Square centimeter", "cm²", "1e-4"),
@@ -168,8 +209,13 @@ export const UNIT_PRESETS: Record<UnitPreset, PresetDef> = {
 			linear("in2", "Square inch", "in²", square(INCH)),
 			linear("ft2", "Square foot", "ft²", square(FOOT), { basis: "1 ft² is 0.3048² m², 0.09290304 m²" }),
 			linear("yd2", "Square yard", "yd²", square(dec("0.9144")), { basis: "1 yd² is 9 ft²" }),
-			linear("ac", "Acre", "ac", mul(rat(43560), square(FOOT)), { basis: "1 ac is 43,560 ft²" }),
+			linear("ac", "Acre", "ac", ACRE, { basis: "1 ac is 43,560 ft²" }),
 			linear("mi2", "Square mile", "mi²", square(MILE), { basis: "1 mi² is 640 ac" }),
+			linear("cent", "Cent or decimal", "cent", per(ACRE, 100), { basis: "1 cent, also called a decimal, is 1/100 ac, 435.6 ft²" }),
+			linear("guntha", "Guntha (gunta)", "guntha", per(ACRE, 40), { basis: "1 guntha is 1/40 ac, 1,089 ft²" }),
+			linear("kanal", "Kanal, Haryana", "kanal", per(ACRE, 8), { basis: "1 kanal in Haryana is 605 yd², 1/8 ac" }),
+			linear("bigha_as", "Bigha, Assam", "bigha", mul(rat(14400), square(FOOT)), { basis: "1 bigha in Assam is 14,400 ft². Other states use other sizes" }),
+			linear("bigha_rj", "Bigha, Rajasthan", "bigha", mul(rat(27225), square(FOOT)), { basis: "1 bigha in Rajasthan land rules is 5/8 ac, 27,225 ft². Other states use other sizes" }),
 		],
 	},
 	volume: {
@@ -177,8 +223,15 @@ export const UNIT_PRESETS: Record<UnitPreset, PresetDef> = {
 		from: "gal_us",
 		to: "l",
 		value: "1",
+		common: {
+			any: ROUND_AMOUNTS,
+			ml: ["5", "15", "30", "50", "100", "250", "500", "750", "1000"],
+			cup_us: ["0.25", "0.5", "0.75", "1", "1.5", "2", "3", "4"],
+			gal_us: ["1", "2", "5", "10", "15", "20", "50", "100"],
+		},
 		units: [
 			linear("ml", "Milliliter", "mL", "1e-6"),
+			linear("cm3", "Cubic centimeter (cc)", "cm³", "1e-6", { basis: "1 cm³ is 1 mL" }),
 			linear("l", "Liter", "L", "0.001"),
 			linear("m3", "Cubic meter", "m³", "1"),
 			linear("tsp_us", "US teaspoon", "US tsp", per(US_GALLON, 768), { basis: "1 US tsp is 1/768 US gal" }),
@@ -188,10 +241,14 @@ export const UNIT_PRESETS: Record<UnitPreset, PresetDef> = {
 			linear("pt_us", "US pint", "US pt", per(US_GALLON, 8), { basis: "1 US pt is 16 US fl oz" }),
 			linear("qt_us", "US quart", "US qt", per(US_GALLON, 4), { basis: "1 US qt is 1/4 US gal" }),
 			linear("gal_us", "US gallon", "US gal", US_GALLON, { basis: "1 US gal is defined as 231 in³, 3.785411784 L" }),
+			linear("cup_m", "Metric cup", "metric cup", "0.00025", { basis: "1 metric cup is 250 mL" }),
+			linear("floz_uk", "Imperial fluid ounce", "UK fl oz", per(UK_GALLON, 160), { basis: "1 UK fl oz is 1/160 UK gal, 28.4130625 mL" }),
 			linear("pt_uk", "Imperial pint", "UK pt", per(UK_GALLON, 8), { basis: "1 UK pt is 1/8 UK gal, 568.26125 mL" }),
 			linear("gal_uk", "Imperial gallon", "UK gal", UK_GALLON, { basis: "1 UK gal is defined as 4.54609 L" }),
 			linear("in3", "Cubic inch", "in³", mul(INCH, square(INCH))),
 			linear("ft3", "Cubic foot", "ft³", CUBIC_FOOT, { basis: "1 ft³ is 1,728 in³" }),
+			linear("yd3", "Cubic yard", "yd³", mul(rat(27), CUBIC_FOOT), { basis: "1 yd³ is 27 ft³" }),
+			linear("bbl", "Oil barrel", "bbl", mul(rat(42), US_GALLON), { basis: "1 oil barrel is 42 US gal" }),
 		],
 	},
 	speed: {
@@ -199,12 +256,20 @@ export const UNIT_PRESETS: Record<UnitPreset, PresetDef> = {
 		from: "kmh",
 		to: "mph",
 		value: "100",
+		common: {
+			any: ROUND_AMOUNTS,
+			kmh: ["10", "20", "30", "40", "50", "60", "80", "100", "120", "130"],
+			mph: ["10", "20", "25", "30", "40", "50", "60", "65", "70", "80"],
+			kn: ["5", "10", "15", "20", "34", "48", "64", "100"],
+			mps: ["1", "2", "5", "10", "15", "20", "30"],
+		},
 		units: [
 			linear("mps", "Meter per second", "m/s", "1"),
 			linear("kmh", "Kilometer per hour", "km/h", rat(1000, 3600), { basis: "1 m/s is 3.6 km/h" }),
 			linear("mph", "Mile per hour", "mph", per(MILE, 3600), { basis: "1 mph is 1.609344 km/h" }),
 			linear("kn", "Knot", "kn", rat(1852, 3600), { basis: "1 kn is 1 nautical mile per hour, 1.852 km/h" }),
 			linear("fts", "Foot per second", "ft/s", FOOT),
+			linear("fpm", "Foot per minute", "ft/min", per(FOOT, 60), { basis: "1 ft/min is 0.3048 m in 60 s, 0.00508 m/s" }),
 		],
 	},
 	time: {
@@ -212,6 +277,14 @@ export const UNIT_PRESETS: Record<UnitPreset, PresetDef> = {
 		from: "min",
 		to: "h",
 		value: "90",
+		common: {
+			any: ROUND_AMOUNTS,
+			s: ["30", "60", "90", "300", "600", "1800", "3600", "86400"],
+			min: ["5", "10", "15", "20", "30", "45", "60", "90", "120", "480"],
+			h: ["1", "8", "12", "24", "40", "48", "72", "100", "168"],
+			d: ["1", "7", "14", "30", "45", "60", "90", "100", "365"],
+			wk: ["1", "2", "4", "8", "12", "26", "40", "52"],
+		},
 		units: [
 			linear("ns", "Nanosecond", "ns", "1e-9"),
 			linear("us", "Microsecond", "µs", "1e-6"),
@@ -221,7 +294,12 @@ export const UNIT_PRESETS: Record<UnitPreset, PresetDef> = {
 			linear("h", "Hour", "h", "3600"),
 			linear("d", "Day", "d", "86400", { basis: "1 d is 24 h" }),
 			linear("wk", "Week", "wk", "604800"),
+			linear("fn", "Fortnight", "fortnight", "1209600", { basis: "1 fortnight is 14 d" }),
+			linear("mo", "Average month", "mo", per(MEAN_YEAR, 12), { basis: "1 average month is 365.2425 d ÷ 12, 30.436875 d" }),
 			linear("yr", "Year of 365 days", "yr", "31536000", { basis: "1 yr is counted as 365 d, without leap days" }),
+			linear("yr_avg", "Average year", "yr (avg)", MEAN_YEAR, { basis: "1 average year is 365.2425 d, the mean of the Gregorian calendar with its leap days" }),
+			linear("dec", "Decade", "decade", mul(rat(10), MEAN_YEAR), { basis: "1 decade is 10 average years" }),
+			linear("cen", "Century", "century", mul(rat(100), MEAN_YEAR), { basis: "1 century is 100 average years, 36,524.25 d" }),
 		],
 	},
 	angle: {
@@ -284,14 +362,29 @@ export const UNIT_PRESETS: Record<UnitPreset, PresetDef> = {
 		from: "hp",
 		to: "kW",
 		value: "1",
+		common: {
+			any: ROUND_AMOUNTS,
+			hp: ["0.5", "1", "2", "5", "10", "50", "100", "150", "200", "300"],
+			PS: ["50", "75", "100", "120", "150", "200", "300"],
+			kW: ["1", "2", "5", "10", "50", "75", "100", "150", "200"],
+			W: ["25", "60", "100", "500", "746", "1000", "1500", "2000"],
+			BTUh: ["5000", "8000", "9000", "12000", "18000", "24000"],
+			TR: ["0.75", "1", "1.5", "2", "2.5", "3", "5"],
+		},
 		units: [
 			linear("mW", "Milliwatt", "mW", "0.001"),
 			linear("W", "Watt", "W", "1"),
 			linear("kW", "Kilowatt", "kW", "1000"),
 			linear("MW", "Megawatt", "MW", "1e6"),
+			linear("GW", "Gigawatt", "GW", "1e9"),
 			linear("hp", "Mechanical horsepower", "hp", mul(rat(550), FOOT_POUND), { basis: "1 hp is 550 ft·lbf/s, about 745.7 W" }),
 			linear("PS", "Metric horsepower (PS)", "PS", mul(rat(75), GRAVITY), { basis: "1 PS is 75 kgf·m/s, 735.49875 W" }),
+			linear("hpe", "Electric horsepower", "hp (electric)", "746", { basis: "1 electric hp is defined as 746 W" }),
+			linear("hpb", "Boiler horsepower", "hp (boiler)", "9809.5", { basis: "1 boiler hp is 9,809.5 W, a rounded value from NIST", approximate: true }),
 			linear("BTUh", "BTU per hour", "BTU/h", per(BTU_IT, 3600), { basis: "1 BTU/h is 1,055.05585262 J ÷ 3,600 s" }),
+			linear("TR", "Ton of refrigeration", "TR", mul(rat(12000), per(BTU_IT, 3600)), { basis: "1 TR is 12,000 BTU/h" }),
+			linear("kcalh", "Kilocalorie per hour", "kcal/h", per(rat(4184), 3600), { basis: "1 kcal/h is 4,184 J ÷ 3,600 s" }),
+			linear("ftlbs", "Foot-pound per second", "ft·lbf/s", FOOT_POUND, { basis: "550 ft·lbf/s make 1 mechanical hp" }),
 		],
 	},
 	reactivePower: {
@@ -345,6 +438,9 @@ export const UNIT_PRESETS: Record<UnitPreset, PresetDef> = {
 		value: "1",
 		units: [
 			linear("b", "Bit", "bit", rat(1, 8)),
+			linear("kbit", "Kilobit", "kbit", "125"),
+			linear("Mbit", "Megabit", "Mbit", "125000"),
+			linear("Gbit", "Gigabit", "Gbit", "125000000"),
 			linear("B", "Byte", "B", "1", { basis: "1 B is 8 bits" }),
 			linear("kB", "Kilobyte (1000)", "kB", "1e3"),
 			linear("MB", "Megabyte (1000²)", "MB", "1e6"),
@@ -361,12 +457,22 @@ export const UNIT_PRESETS: Record<UnitPreset, PresetDef> = {
 		from: "Nm",
 		to: "lbfft",
 		value: "100",
+		common: {
+			any: ROUND_AMOUNTS,
+			Nm: ["5", "10", "25", "40", "80", "100", "120", "150", "200"],
+			lbfft: ["5", "10", "25", "50", "80", "100", "150", "200"],
+			lbfin: ["10", "25", "50", "80", "100", "120", "200", "250"],
+			kgfcm: ["1", "2", "5", "10", "15", "20", "25"],
+		},
 		units: [
+			linear("Ncm", "Newton centimeter", "N·cm", "0.01"),
 			linear("Nm", "Newton meter", "N·m", "1"),
+			linear("kNm", "Kilonewton meter", "kN·m", "1000"),
 			linear("lbfft", "Pound-foot", "lbf·ft", FOOT_POUND, { basis: "1 lbf·ft is 0.3048 m × 4.4482216152605 N" }),
 			linear("lbfin", "Pound-inch", "lbf·in", per(FOOT_POUND, 12), { basis: "1 lbf·ft is 12 lbf·in" }),
 			linear("kgfm", "Kilogram-force meter", "kgf·m", GRAVITY, { basis: "1 kgf·m is 9.80665 N·m" }),
 			linear("kgfcm", "Kilogram-force centimeter", "kgf·cm", per(GRAVITY, 100)),
+			linear("ozfin", "Ounce-inch", "ozf·in", per(mul(POUND_FORCE, INCH), 16), { basis: "16 ozf·in make 1 lbf·in" }),
 		],
 	},
 	current: {
@@ -387,6 +493,12 @@ export const UNIT_PRESETS: Record<UnitPreset, PresetDef> = {
 		from: "mV",
 		to: "V",
 		value: "500",
+		common: {
+			any: ROUND_AMOUNTS,
+			mV: ["1", "10", "50", "100", "500", "1000", "1500", "3300", "5000"],
+			V: ["0.7", "1.5", "3.3", "5", "12", "24", "120", "230"],
+			kV: ["0.4", "1", "11", "33", "66", "132", "400"],
+		},
 		units: [
 			linear("uV", "Microvolt", "µV", "1e-6"),
 			linear("mV", "Millivolt", "mV", "0.001"),
@@ -426,13 +538,26 @@ export const UNIT_PRESETS: Record<UnitPreset, PresetDef> = {
 		from: "gpm",
 		to: "Lmin",
 		value: "10",
+		common: {
+			any: ROUND_AMOUNTS,
+			gpm: ["1", "1.5", "2", "2.5", "5", "10", "20", "50", "100"],
+			Lmin: ["1", "5", "6", "9.5", "10", "20", "50", "100"],
+			cfm: ["50", "80", "100", "150", "200", "350", "400", "1000"],
+		},
 		units: [
+			linear("mLmin", "Milliliter per minute", "mL/min", rat(1, 60000000)),
 			linear("Ls", "Liter per second", "L/s", "0.001"),
 			linear("Lmin", "Liter per minute", "L/min", rat(1, 60000)),
-			linear("m3s", "Cubic meter per second", "m³/s", "1"),
+			linear("Lh", "Liter per hour", "L/h", rat(1, 3600000)),
+			linear("m3s", "Cubic meter per second (cumec)", "m³/s", "1"),
 			linear("m3h", "Cubic meter per hour", "m³/h", rat(1, 3600)),
+			linear("MLD", "Million liters per day", "MLD", rat(1000, 86400), { basis: "1 MLD is 1,000 m³ in 24 h" }),
 			linear("gpm", "US gallon per minute", "gpm", per(US_GALLON, 60), { basis: "1 US gal is 3.785411784 L" }),
+			linear("gph", "US gallon per hour", "gph", per(US_GALLON, 3600), { basis: "60 gph make 1 gpm" }),
+			linear("MGD", "Million US gallons per day", "MGD", per(mul(rat(1000000), US_GALLON), 86400), { basis: "1 MGD is 1,000,000 US gal in 24 h" }),
+			linear("gpm_uk", "Imperial gallon per minute", "UK gpm", per(UK_GALLON, 60), { basis: "1 UK gal is 4.54609 L" }),
 			linear("cfm", "Cubic foot per minute", "CFM", per(CUBIC_FOOT, 60), { basis: "1 ft³ is 28.316846592 L" }),
+			linear("cfs", "Cubic foot per second (cusec)", "ft³/s", CUBIC_FOOT, { basis: "1 cusec is 1 ft³ per second, 28.316846592 L/s" }),
 		],
 	},
 	pace: {
@@ -448,6 +573,20 @@ export const UNIT_PRESETS: Record<UnitPreset, PresetDef> = {
 			inverse("kmh", "Kilometers per hour", "km/h", "3.6", { basis: "km/h = 60 ÷ minutes per km" }),
 			inverse("mph", "Miles per hour", "mph", div(rat(3600), MILE), { basis: "mph = 60 ÷ minutes per mile" }),
 			linear("spm", "Seconds per meter", "s/m", "1"),
+		],
+	},
+	fuelEconomy: {
+		title: "Fuel economy converter",
+		from: "mpg_us",
+		to: "l100",
+		value: "30",
+		// Base unit: kilometers per liter.
+		units: [
+			linear("kml", "Kilometers per liter", "km/L", "1"),
+			inverse("l100", "Liters per 100 km", "L/100 km", "100", { basis: "L/100 km = 100 ÷ km per liter" }),
+			linear("mpg_us", "Miles per US gallon", "mpg (US)", div(dec("1.609344"), mul(rat(1000), US_GALLON)), { basis: "1 US gal is 3.785411784 L" }),
+			linear("mpg_uk", "Miles per imperial gallon", "mpg (UK)", div(dec("1.609344"), mul(rat(1000), UK_GALLON)), { basis: "1 UK gal is 4.54609 L" }),
+			linear("mil", "Miles per liter", "mi/L", "1.609344"),
 		],
 	},
 	dimensionless: {

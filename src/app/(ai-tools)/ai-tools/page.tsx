@@ -1,30 +1,13 @@
-import { SITE_URL } from "@/constants/config";
 import { getAllToolsByCategory } from "@/lib/tools";
 import HubPage, { HubParagraph, HubProse } from "@/components/seo/HubPage";
+import { constructPageMetadata } from "@/seo/metadata";
 
-export const metadata = {
-	title: "Free AI Prompt Tools & Persona Generators - SopKit",
-	description: "Optimize your AI workflows. Build Midjourney prompts, generate custom system personas for ChatGPT and Claude, and optimize your prompts online.",
-	keywords: "ai tools, midjourney prompt builder, system prompt generator, chatgpt persona creator, ai prompt optimizer, free online prompt helper, SopKit, ai-tools, free ai-tools, ai tools online, prompt tools, free prompt tool",
-	alternates: {
-		canonical: `${SITE_URL}/ai-tools`,
-	},
-	openGraph: {
-		title: "Free AI Prompt Tools & Persona Generators - SopKit",
-		description: "Optimize your AI workflows. Build Midjourney prompts, generate custom system personas for ChatGPT and Claude, and optimize your prompts online.",
-		url: `${SITE_URL}/ai-tools`,
-		siteName: "SopKit",
-		images: [{ url: "/og-image.jpg" }],
-		type: "website",
-	},
-	twitter: {
-		card: "summary_large_image",
-		title: "Free AI Prompt Tools & Persona Generators - SopKit",
-		description: "Optimize your AI workflows. Build Midjourney prompts, generate custom system personas for ChatGPT and Claude, and optimize your prompts online.",
-		images: ["/og-image.jpg"],
-	},
-	robots: { index: true, follow: true },
-};
+export const metadata = constructPageMetadata({
+	title: "AI Prompt Tools: Templates, Tokens, Cleanup | SopKit",
+	description:
+		"Build a prompt from a template, find the parts it lacks, count its tokens, split a long text into chunks and clean the markup out of an AI answer.",
+	pathname: "/ai-tools",
+});
 
 export default function AiToolsHub() {
 	const tools = getAllToolsByCategory("ai-tools");
@@ -45,7 +28,7 @@ export default function AiToolsHub() {
 						These tools work on the text you type or paste: they build prompt templates, add structure such as XML tags or few-shot examples, split long documents into chunks, count tokens and clean up model output.
 					</HubParagraph>
 					<HubParagraph>
-						They do not call an AI model for you. Paste the result into the chat or image tool you already use. Token counts and cost estimates are approximations, so check your provider&apos;s pricing page before budgeting.
+						They do not call an AI model for you. Paste the result into the chat or image tool you already use. Token counts are exact for OpenAI models and an estimate for Claude and Gemini. The cost is worked out from a price you enter, so take it from your provider&apos;s pricing page.
 					</HubParagraph>
 				</HubProse>
 			</HubPage>

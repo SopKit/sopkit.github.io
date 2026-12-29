@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Halftone Generator",
-	description: "Comic-style dot screens. Free Halftone Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Turn a photo into a halftone with your own dot spacing, angle and ink color, or four CMYK screens like a color comic. Transparent PNG for shirts and layouts.",
 	route: "/halftone-generator",
 	category: "image",
 });

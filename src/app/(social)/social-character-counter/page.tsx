@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import SocialCharacterCounter from "@/components/tools/social/SocialCharacterCounter";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Social Character Counter",
-	description: "Live limits for X, Instagram, LinkedIn, TikTok, YouTube, SEO and SMS. Free Social Character Counter on SopKit. Runs locally in your browser, no signup.",
+	name: "Social Media Character Counter",
+	description: "Count one post for X, Instagram, Threads, TikTok, YouTube, LinkedIn and Bluesky, each by its own rules for links and emoji.",
 	route: "/social-character-counter",
 	category: "social",
 });
@@ -17,7 +17,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId="social-character-counter" />
+			<SocialCharacterCounter />
 		</ToolLayout>
 	);
 }

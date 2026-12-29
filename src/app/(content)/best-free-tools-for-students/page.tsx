@@ -58,14 +58,14 @@ export default function Page() {
 				{
 					heading: "Studying",
 					paragraphs: [
-						"The [Pomodoro timer](/pomodoro-timer) alternates 25 minutes of work with short breaks. [Speech to Text](/speech-to-text) writes down a recorded lecture on your own computer; ask the teacher before you record.",
+						"The [Pomodoro timer](/pomodoro-timer) alternates 25 minutes of work with short breaks. [Speech to Text](/speech-to-text) writes down a recorded lecture of up to an hour on your own computer; ask the teacher before you record. The [online notepad](/online-notepad) keeps your notes in the browser of one device, so download anything you want to keep.",
 					],
 				},
 			]}
 			faqs={[
 				{ question: "Will an exam portal accept a photo made with these tools?", answer: "The file will have the size and format in the notice we read, and each page names that notice. Whether the picture is accepted also depends on the face, the background and the date, so read the photo rules of your exam as well." },
 				{ question: "Is 75% attendance the rule everywhere?", answer: "No. Many universities use it, some allow less with a medical certificate, and some departments ask for more. Your ordinance or handbook decides." },
-				{ question: "Do the pages work on a phone?", answer: "Yes, and without an app or an account. For a long recording or a large PDF, a computer is faster." },
+				{ question: "Do the pages work on a phone?", answer: "Yes, and without an app or an account. For a long recording or a large PDF, use a computer: a phone is slower and can run out of memory." },
 			]}
 		/>
 	);

@@ -1,13 +1,12 @@
-import { area, number, text, pick, flag, output, transform } from './common.js';
+import { area, number, pick, flag, output, transform } from './common.js';
 import { subtitleTools } from './subtitles.js';
 import { lineTools } from './text-lines.js';
 import { textPanels } from './text-panels.js';
 import { countText, formatSeconds, READING_WPM, secondsFor, SPEAKING_WPM } from '../text/count';
 import { dedupeLines, isBlank, sortLines, splitLines, squeezeSpaces } from '../text/line-tools';
-import { splitGraphemes, X_LIMIT, xLength } from '../text/platform-length';
+import { splitGraphemes } from '../text/platform-length';
 import { analyseText, readingEaseBand } from '../text/readability';
 import { splitSentences } from '../text/sentences';
-import { splitThread } from '../text/thread';
 import { toHashtag } from '../writers/hashtags';
 import { findNumbers } from '../text/find-numbers';
 import { showWhitespace } from '../text/invisible';
@@ -49,13 +48,6 @@ const replaceEach = (value, pairs) => {
 const smallest = values => values.reduce((a, b) => Math.min(a, b), Infinity);
 const largest = values => values.reduce((a, b) => Math.max(a, b), -Infinity);
 const averageWords = (words, sentences) => sentences ? (words / sentences).toFixed(1) : '0';
-const platforms = [
-  ['X (free account)', xLength, X_LIMIT], ['Bluesky', value => splitGraphemes(value).length, 300], ['Threads', value => splitGraphemes(value).length, 500],
-  ['Mastodon (default)', value => splitGraphemes(value.replace(/https?:\/\/\S+/g, 'x'.repeat(23))).length, 500],
-  ['Instagram caption', value => splitGraphemes(value).length, 2200], ['LinkedIn post', value => splitGraphemes(value).length, 3000],
-];
-/** Spaces at line ends go, and three or more line breaks become one empty line. */
-const tidyCaption = value => value.replace(/\r\n?/g, '\n').split('\n').map(line => line.trim()).join('\n').replace(/\n{3,}/g, '\n\n').trim();
 
 export const textTools = {
   ...subtitleTools,
@@ -285,44 +277,27 @@ export const textTools = {
       return [{ text: turned }, ...(unchanged.length ? [note('No upside-down form exists for', unchanged.slice(0, 40).join(' '))] : [])];
     },
   },
-  'social-character-counter': {
-    action: 'Count characters',
-    fields: [area('input', 'Post', 'Our new guide is out: how to scan a document with your phone and keep the file under 200 KB. 📄 https://example.com/guide')],
-    run: ({ input }) => {
-      const rows = platforms.map(([name, measure, limit]) => { const used = measure(input); return [name, `${count(used)} of ${count(limit)}, ${used > limit ? count(used - limit) + ' too many' : count(limit - used) + ' left'}`]; });
-      return [note('Length on each platform', list(rows))];
-    },
-  },
-  'caption-formatter': transform(value => output('caption.txt', tidyCaption(need(value))), 'Our latest project!  \n\n\n  Built in the browser.  \n  #SopKit'),
-  'line-break-formatter': {
-    action: 'Format line breaks',
-    fields: [area('input', 'Post or caption', 'Line one\n\n\n Line two '), flag('fill', 'Put an invisible character on empty lines, for apps that drop them', false)],
-    run: ({ input, fill }) => { const result = tidyCaption(need(input)); return output('post.txt', fill ? result.replace(/\n(?=\n)/g, '\n\u2800') : result); },
-  },
   'hashtag-formatter': {
     action: 'Format hashtags',
-    fields: [area('input', 'Words, phrases or old hashtags, separated by commas or lines', 'open source, WebDev, #browser, हिन्दी साहित्य'), pick('style', 'Capitals', ['#OpenSource', '#opensource']), pick('separator', 'Separate with', ['Spaces', 'Line breaks'])],
-    run: ({ input, style, separator }) => {
-      const phrases = need(input).split(/[,;\n]+/).flatMap(part => part.includes('#') ? part.split(/(?=#)|\s+(?=#)/) : [part]);
-      const tags = new Map();
-      for (const phrase of phrases) { const tag = toHashtag(phrase, style === '#opensource' ? 'lower' : 'capitals'); if (tag && !tags.has(tag.toLowerCase())) tags.set(tag.toLowerCase(), tag); }
+    fields: [area('input', 'Words, phrases or old hashtags, separated by commas or lines', 'open source, WebDev, #browser, हिन्दी साहित्य'), pick('style', 'Capitals', ['#OpenSource', '#opensource']), pick('separator', 'Separate with', ['Spaces', 'Line breaks', 'Commas']), flag('bare', 'Leave out the # sign, for apps that add it', false)],
+    run: ({ input, style, separator, bare }) => {
+      const phrases = need(input).split(/[,;\n]+/).flatMap(part => part.includes('#') ? part.split(/(?=#)|\s+(?=#)/) : [part]).filter(phrase => phrase.replace(/#/g, '').trim());
+      const tags = new Map(), dropped = [];
+      let repeated = 0;
+      for (const phrase of phrases) {
+        const tag = toHashtag(phrase, style === '#opensource' ? 'lower' : 'capitals');
+        if (!tag) dropped.push(phrase.trim());
+        else if (tags.has(tag.toLowerCase())) repeated++;
+        else tags.set(tag.toLowerCase(), tag);
+      }
       if (!tags.size) throw new Error('No hashtags could be made. A hashtag needs at least one letter.');
-      return [...output('hashtags.txt', [...tags.values()].join(separator === 'Spaces' ? ' ' : '\n')), note('Hashtags', count(tags.size))];
-    },
-  },
-  'thread-splitter': {
-    action: 'Split into posts',
-    fields: [
-      area('input', 'Long text', 'Scanning a document with a phone works better with three small habits. Put the page on a dark table, so its edges are easy to find.\n\nTurn off the flash and stand near a window: a flash leaves a white spot in the middle of the page. Hold the phone level above the paper and let the camera focus before you press the button.\n\nCrop to the page, switch to black and white for plain text, and check the smallest line at full size before you send the file.'),
-      pick('platform', 'Platform', ['X (280)', 'Bluesky (300)', 'Threads or Mastodon (500)', 'Own limit']),
-      number('limit', 'Own limit, in characters', 280, 20, 25000, 1),
-      pick('numbering', 'Numbers', ['1/5', '(1/5)', '1.', 'none']),
-    ],
-    run: ({ input, platform, limit, numbering }) => {
-      const maximum = platform === 'Own limit' ? Number(limit) : Number(/\((\d+)\)/.exec(platform)[1]);
-      if (!Number.isInteger(maximum) || maximum < 20 || maximum > 25000) throw new Error('Choose a limit from 20 to 25,000 characters.');
-      const posts = splitThread(need(input), { limit: maximum, rule: platform.startsWith('X') ? 'x' : 'visible', numbering });
-      return posts.map((post, index) => note(`Post ${index + 1}, ${count(post.length)} characters`, post.text));
+      const joint = { Spaces: ' ', 'Line breaks': '\n', Commas: ', ' }[separator] ?? ' ';
+      return [
+        ...output('hashtags.txt', [...tags.values()].map(tag => bare ? tag.slice(1) : tag).join(joint)),
+        note('Hashtags', `${count(tags.size)}${tags.size > 5 ? '. Instagram takes 5 in a post since December 2025.' : ''}`),
+        ...(repeated ? [note('Repeats taken out', count(repeated))] : []),
+        ...(dropped.length ? [note('Left out, because a hashtag needs a letter', dropped.join(', '))] : []),
+      ];
     },
   },
 };

@@ -5,8 +5,8 @@ import { getToolByRoute } from "@/lib/tools";
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
-	name: "Bio Data Maker",
-	description: "Create elegant marriage biodata sheets and personal resumes with photos, family details, and career summaries. Print or save instant PDFs securely in browser.",
+	name: "Biodata Maker",
+	description: "Fill in a marriage or job biodata, add a photo and print one A4 page or save a PDF. Empty fields vanish, and drafts are saved to a file on your device.",
 	route: "/bio-data-maker",
 	category: "generators",
 });

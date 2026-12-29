@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
+import WorldClock from "@/components/tools/utilities/WorldClock";
 
 export const metadata = generateToolMetadata({
 	name: "World Clock",
-	description: "Current time across cities and time zones. Free World Clock on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "See the time now in cities around the world, how many hours ahead or behind you they are, and when their clocks change next. Uses your device's clock.",
 	route: "/world-clock",
 	category: "utilities",
 });
@@ -17,7 +17,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId="world-clock" />
+			<WorldClock />
 		</ToolLayout>
 	);
 }

@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "QR Code Generator",
-	description: "Private QR Code: privately generate web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Make a QR code for a link or text in your colours, with a logo and error correction. Each code is decoded again to prove it scans. PNG to 2,048 px, or SVG.",
 	route: "/qr-code-generator",
 	category: "utilities",
 });

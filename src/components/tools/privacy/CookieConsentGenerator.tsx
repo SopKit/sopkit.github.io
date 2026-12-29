@@ -1,93 +1,99 @@
 "use client";
 
-import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useMemo, useState } from "react";
+import { Cookie } from "lucide-react";
+import { ToolField, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { Choice, ErrorText, SwitchRow } from "@/components/tools/shared/small-tool-kit";
 import { Button } from "@/components/ui/button";
-
-const STYLES = ["dark", "light", "colorful"];
-const POSITIONS = ["bottom", "top", "bottom-left", "bottom-right", "top-left", "top-right"];
+import { bannerCode, CATEGORIES, checkOptions, DEFAULT_OPTIONS, exampleTags, type BannerOptions } from "@/lib/privacy/consent-snippet";
+import { TextField, TextOutput } from "./parts";
 
 export default function CookieConsentGenerator() {
-  const [style, setStyle] = useState("dark");
-  const [position, setPosition] = useState("bottom");
-  const [code, setCode] = useState("");
+	const [options, setOptions] = useState<BannerOptions>(DEFAULT_OPTIONS);
+	const [round, setRound] = useState(0);
+	const set = <K extends keyof BannerOptions>(key: K, value: BannerOptions[K]) => setOptions((o) => ({ ...o, [key]: value }));
+	const problem = checkOptions(options);
+	const code = useMemo(() => (problem ? "" : bannerCode(options)), [options, problem]);
+	const preview = useMemo(() => `<!doctype html><html><head><meta name="viewport" content="width=device-width">${code}</head><body style="margin:0;padding:20px;font:15px/1.6 system-ui,sans-serif;background:#f3f4f6;color:#374151"><p>Your page is here.</p><p><a href="#cookie-settings">Cookie settings</a></p></body></html>`, [code]);
 
-  const generate = () => {
-    setCode(`<!-- Cookie Consent Banner by SopKit -->
-<style>
-  .sopkit-cookie-banner {
-    position: fixed;
-    ${position.includes("top") ? "top: 0;" : "bottom: 0;"}
-    ${position.includes("left") ? "left: 0;" : position.includes("right") ? "right: 0;" : "left: 0; right: 0;"}
-    ${position === "bottom" || position === "top" ? "left: 0; right: 0;" : ""}
-    ${style === "dark" ? "background: #1a1a2e; color: #fff;" : style === "light" ? "background: #fff; color: #333; border-top: 1px solid #ddd;" : "background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff;"}
-    padding: 16px 24px;
-    z-index: 9999;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: 14px;
-    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
-  }
-  .sopkit-cookie-banner p { margin: 0; flex: 1; min-width: 200px; }
-  .sopkit-cookie-banner a { color: ${style === "dark" ? "#90caf9" : "#667eea"}; }
-  .sopkit-cookie-btn {
-    padding: 8px 20px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 500;
-    ${style === "dark" ? "background: #0f3460; color: #fff;" : style === "light" ? "background: #1a1a2e; color: #fff;" : "background: rgba(255,255,255,0.25); color: #fff; border: 1px solid rgba(255,255,255,0.4);"}
-  }
-  .sopkit-cookie-btn:hover { opacity: 0.9; }
-  .sopkit-cookie-btn-accept { ${style === "colorful" ? "background: #fff; color: #667eea;" : "background: #4caf50; color: #fff;"} }
-</style>
-<div class="sopkit-cookie-banner" id="sopkit-cookie-banner">
-  <p>We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies. <a href="/privacy/">Learn more</a></p>
-  <div style="display: flex; gap: 8px;">
-    <button class="sopkit-cookie-btn sopkit-cookie-btn-accept" onclick="document.getElementById('sopkit-cookie-banner').style.display='none'; localStorage.setItem('cookies-accepted','true');">Accept</button>
-    <button class="sopkit-cookie-btn" onclick="document.getElementById('sopkit-cookie-banner').style.display='none';">Decline</button>
-  </div>
-</div>
-<script>
-  if (localStorage.getItem('cookies-accepted') !== 'true') {
-    document.getElementById('sopkit-cookie-banner').style.display = 'flex';
-  }
-</script>`);
-  };
-
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-lg">Cookie Consent Generator</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        <div className="flex flex-wrap gap-3">
-          <div className="space-y-1">
-            <label className="text-xs text-muted-foreground">Style</label>
-            <div className="flex gap-2">
-              {STYLES.map(s => <button key={s} onClick={() => setStyle(s)} className={`px-3 py-1 text-xs rounded-full border ${style === s ? "bg-primary text-primary-foreground" : ""}`}>{s}</button>)}
-            </div>
-          </div>
-          <div className="space-y-1">
-            <label className="text-xs text-muted-foreground">Position</label>
-            <div className="flex gap-2 flex-wrap">
-              {POSITIONS.map(p => <button key={p} onClick={() => setPosition(p)} className={`px-3 py-1 text-xs rounded-full border ${position === p ? "bg-primary text-primary-foreground" : ""}`}>{p}</button>)}
-            </div>
-          </div>
-        </div>
-        <Button onClick={generate}>Generate Code</Button>
-        {code && (
-          <div className="space-y-2">
-            <div className="p-3 border rounded bg-muted/50 text-xs font-mono whitespace-pre-wrap max-h-60 overflow-auto">{code}</div>
-            <Button variant="outline" size="sm" onClick={() => navigator.clipboard.writeText(code)}>Copy Code</Button>
-          </div>
-        )}
-      </CardContent>
-    </Card>
-  );
+	return (
+		<ToolShell>
+			<ToolPanel>
+				<ToolSectionTitle icon={<Cookie className="h-4 w-4" aria-hidden="true" />} title="Banner" />
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+					<ToolField label="Website or company name" value={options.company} onChange={(e) => set("company", e.target.value)} autoComplete="off" />
+					<ToolField label="Address of your privacy policy" value={options.policyUrl} onChange={(e) => set("policyUrl", e.target.value)} autoComplete="off" autoCapitalize="none" spellCheck={false} />
+				</div>
+				<TextField id="consent-message" label="Text" value={options.message} onChange={(v) => set("message", v)} />
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+					<Choice
+						id="consent-layout"
+						label="Position"
+						value={options.layout}
+						onChange={(v) => set("layout", v)}
+						options={[
+							{ value: "bottom", label: "Bar at the bottom" },
+							{ value: "top", label: "Bar at the top" },
+							{ value: "corner", label: "Box in the corner" },
+							{ value: "center", label: "Box in the middle" },
+						]}
+					/>
+					<Choice
+						id="consent-theme"
+						label="Colours"
+						value={options.theme}
+						onChange={(v) => set("theme", v)}
+						options={[
+							{ value: "auto", label: "Same as the visitor's system" },
+							{ value: "light", label: "Light" },
+							{ value: "dark", label: "Dark" },
+						]}
+					/>
+					<ToolField label="Button colour" value={options.accent} onChange={(e) => set("accent", e.target.value.trim())} autoComplete="off" spellCheck={false} hint="As # and six hex digits. The label turns black or white by itself." />
+					<Choice
+						id="consent-months"
+						label="Ask again after"
+						value={String(options.months)}
+						onChange={(v) => set("months", Number(v))}
+						options={["3", "6", "12"].map((m) => ({ value: m, label: `${m} months` }))}
+					/>
+				</div>
+			</ToolPanel>
+			<ToolPanel>
+				<ToolSectionTitle title="What needs permission" subtitle="List only what your site really uses. Each one starts switched off for the visitor." />
+				{CATEGORIES.map((c) => (
+					<SwitchRow
+						key={c.id}
+						id={`consent-${c.id}`}
+						label={c.label}
+						hint={`To ${c.purpose}.`}
+						checked={options.categories.includes(c.id)}
+						onChange={(on) => set("categories", CATEGORIES.filter((x) => (x.id === c.id ? on : options.categories.includes(x.id))).map((x) => x.id))}
+					/>
+				))}
+				<SwitchRow id="consent-gpc" label="Respect Global Privacy Control" hint="Keeps marketing off for returning visitors whose browser sends this signal. Privacy laws in California and some other US states require it." checked={options.gpc} onChange={(v) => set("gpc", v)} />
+				<SwitchRow id="consent-google" label="Google Consent Mode v2" hint="Also tells Google tags whether they may use cookies. Switch it on only if you use Google Analytics or Google Ads." checked={options.googleConsentMode} onChange={(v) => set("googleConsentMode", v)} />
+				{problem && <ErrorText>{problem}</ErrorText>}
+			</ToolPanel>
+			{!problem && (
+				<>
+					<ToolPanel>
+						<div className="flex flex-wrap items-start justify-between gap-2">
+							<ToolSectionTitle title="Try it" subtitle="This is the generated code at work. Press its buttons, then Cookie settings." />
+							<Button type="button" variant="outline" size="sm" className="min-h-9" onClick={() => setRound((n) => n + 1)}>
+								Show banner again
+							</Button>
+						</div>
+						{/* Without allow-same-origin the code cannot reach this page or its storage. */}
+						<iframe key={round} title="Banner preview" srcDoc={preview} sandbox="allow-scripts" className="block h-[420px] w-full rounded-(--radius-container) border border-(--color-border) bg-white" />
+					</ToolPanel>
+					<ToolPanel>
+						<TextOutput label="1. Banner code for the start of head" text={code} fileName="cookie-banner.html" what="the banner code" mono />
+						<TextOutput label="2. Changes to your own page" text={exampleTags(options.categories)} fileName="cookie-tags.html" what="the example tags" mono />
+						<p className="text-sm text-(--color-text-secondary)">The banner cannot stop code that it does not know. Every statistics, advertising, video or map script must be changed as in step 2, or it runs before anybody has agreed.</p>
+					</ToolPanel>
+				</>
+			)}
+		</ToolShell>
+	);
 }

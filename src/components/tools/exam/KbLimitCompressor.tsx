@@ -22,7 +22,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { jpegIsComplete } from "@/lib/exam/check-file";
-import { closePhoto, encodeCanvas, jpegBlob, openPhoto, renderUpload, shrinkPhoto } from "@/lib/exam/exam-canvas";
+import { closePhoto, encodeCanvas, hasTransparency, jpegBlob, openPhoto, renderUpload, shrinkPhoto } from "@/lib/exam/exam-canvas";
 import { byteRange, formatKb, pixelProblem, rangeProblem } from "@/lib/exam/file-size";
 import { CENTRED } from "@/lib/exam/frame";
 import { isJpeg } from "@/lib/image/jpeg-pad";
@@ -64,6 +64,10 @@ interface Item {
 		untouched: boolean;
 		/** The visitor set the pixel size, so it was not chosen to suit the limit. */
 		exact: boolean;
+		/** The original is inside the limit too, but is not a JPEG. */
+		originalFits: boolean;
+		/** See-through parts were filled with white. */
+		flattened: boolean;
 	};
 }
 
@@ -88,6 +92,8 @@ async function compress(file: File, settings: Settings): Promise<NonNullable<Ite
 					over: false,
 					untouched: true,
 					exact: false,
+					originalFits: true,
+					flattened: false,
 				};
 			}
 		}
@@ -107,6 +113,8 @@ async function compress(file: File, settings: Settings): Promise<NonNullable<Ite
 			over: made.status === "over",
 			untouched: false,
 			exact: exact !== null,
+			originalFits: !photo.jpeg && file.size <= range.maxBytes && file.size >= range.minBytes,
+			flattened: !photo.jpeg && hasTransparency(photo.canvas),
 		};
 	} finally {
 		closePhoto(photo);
@@ -333,7 +341,7 @@ function Row({ item, limits, onRemove }: { item: Item; limits: { minKb: number; 
 			) : (
 				<div aria-hidden="true" className="h-20 w-20 shrink-0 bg-(--color-background-muted)" />
 			)}
-			<div className="min-w-0 flex-1 space-y-1 text-sm">
+			<div className="min-w-0 flex-1 basis-40 space-y-1 text-sm">
 				<p className="font-medium text-(--color-text-primary) [overflow-wrap:anywhere]">{item.file.name}</p>
 				{(item.state === "waiting" || item.state === "working") && <p className="text-(--color-text-secondary)">Compressing…</p>}
 				{item.state === "failed" && (
@@ -353,6 +361,12 @@ function Row({ item, limits, onRemove }: { item: Item; limits: { minKb: number; 
 								Made smaller from {result.from.width} × {result.from.height} px. At full size it would show blocks at {limits.maxKb} KB.
 							</p>
 						)}
+						{result.originalFits && !result.untouched && !result.exact && (
+							<p className="text-xs text-(--color-text-secondary)">
+								The file you chose is already under {limits.maxKb} KB, but it is not a JPG. If the form takes it as it is, upload that one: it is sharper.
+							</p>
+						)}
+						{result.flattened && <p className="text-xs text-(--color-text-secondary)">See-through parts are now white, because JPG has no transparency.</p>}
 						{result.exact && !result.over && fixedSizeNote(result, limits.maxKb) && (
 							<p className="text-xs text-(--color-text-warning)">{fixedSizeNote(result, limits.maxKb)}</p>
 						)}

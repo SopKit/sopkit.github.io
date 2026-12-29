@@ -6,7 +6,7 @@ import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
 	name: "Email Validator",
-	description: "Validate email addresses for format, domain, and deliverability. Check if an email is valid, disposable, or from a free provider.",
+	description: "Check up to 50 email addresses for spelling and for a mail server that takes mail. Shows typos such as gmial.com. Cannot see whether a mailbox exists.",
 	route: "/email-validator",
 	category: "privacy-tools",
 });

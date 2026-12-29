@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PowerPoint to PDF",
-	description: "Convert PowerPoint slides (PPTX) to a PDF, one slide per page. Free PowerPoint to PDF on SopKit. Runs locally in your browser, with no signup or install.",
+	description: "Convert PowerPoint slides to a PDF with real, searchable text. Tables, shapes and backgrounds are kept. Charts are marked, and lost items are listed.",
 	route: "/pptx-to-pdf",
 	category: "pdf",
 });

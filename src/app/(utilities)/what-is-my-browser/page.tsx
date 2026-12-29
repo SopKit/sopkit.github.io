@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "What Is My Browser",
-	description: "Private What Is My Browser: privately process web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "See your browser name, full version, engine and operating system, ready to copy for support. Also says what browsers hide, such as the macOS version.",
 	route: "/what-is-my-browser",
 	category: "utilities",
 });

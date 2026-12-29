@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "LinkedIn Banner (1584×396)",
-	description: "Profile background banner. Free LinkedIn Banner (1584×396) on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "LinkedIn Banner Maker",
+	description: "Make a 1584 × 396 LinkedIn banner or a 1512 × 256 page cover. Shows the corner behind your profile photo and keeps your text to the right of it.",
 	route: "/linkedin-banner-image",
 	category: "social",
 });

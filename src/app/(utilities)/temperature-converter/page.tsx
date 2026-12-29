@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Temperature Converter",
-	description: "Private Temperature Converter: privately convert web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert °C to °F and back, plus Kelvin and Rankine. Shows the formula, a table of oven and body temperatures, and refuses anything below absolute zero.",
 	route: "/temperature-converter",
 	category: "utilities",
 });

@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Text to Speech",
-	description: "Write a script, choose a Kokoro or OpenAI voice, adjust the pace, then generate and download WAV or MP3 audio. Local generation runs privately in your browser.",
+	description: "Turn text into an MP3 or WAV with 28 English voices that run on your device, or have it read aloud in any language your phone or computer speaks.",
 	route: "/text-to-speech",
 	category: "audio",
 });

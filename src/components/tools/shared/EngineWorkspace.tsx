@@ -35,7 +35,9 @@ import { trackToolAction } from "@/lib/analytics";
 import { loadEngineTool, type EngineBundleKey } from "@/lib/engines/engine-loader";
 import type { EngineOutputItem, EngineToolDefinition } from "@/lib/engines/types";
 import {
+	doneText,
 	isOrdered,
+	isShown,
 	missingField,
 	runsLive,
 	sameValues,
@@ -77,6 +79,11 @@ interface RunProgress {
 const LIVE_DELAY_MS = 300;
 /** A run shorter than this finishes before a progress panel would be readable. */
 const PROGRESS_AFTER_S = 2;
+/**
+ * Any of these inputs may get a password, a key or private text. Some browsers send text to an online spell
+ * checker, and autocomplete keeps what was typed on a shared computer.
+ */
+const KEEP_PRIVATE = { autoComplete: "off", spellCheck: false } as const;
 /** Single-line inputs where Enter runs the tool. */
 const ENTER_TYPES = new Set(["text", "number", "password", "datetime-local", "search", "email", "url", "tel"]);
 
@@ -307,7 +314,7 @@ export default function EngineWorkspace({
 			setOutputs(normalizeResults(result));
 			setResultValues(values);
 			setRunError("");
-			setStatusMsg(isLiveRun ? "Updates as you change the values." : "Completed locally in your browser.");
+			setStatusMsg(isLiveRun ? "Updates as you change the values." : doneText(engineDef ?? {}, values));
 			if (isTracked) trackToolAction(toolId, "complete", { durationMs: Math.round(performance.now() - startedAt) });
 		} catch (err: any) {
 			if (controller.signal.aborted) return;
@@ -340,7 +347,7 @@ export default function EngineWorkspace({
 
 	const computeLive = React.useEffectEvent(() => {
 		if (attemptedRef.current === values) return;
-		const missing = missingField(engineDef?.fields || [], values);
+		const missing = missingField((engineDef?.fields || []).filter((field) => isShown(field, values)), values);
 		if (!missing) {
 			void runOperation(undefined, "live");
 			return;
@@ -433,7 +440,7 @@ export default function EngineWorkspace({
 		);
 	}
 
-	const fields: WorkspaceField[] = engineDef.fields || [];
+	const fields: WorkspaceField[] = (engineDef.fields || []).filter((field) => isShown(field, values));
 	const fileFields = fields.filter((f) => f.type === "file");
 	const otherFields = fields.filter((f) => f.type !== "file");
 	const downloadableCount = outputs.filter((o) => Boolean(o.blob)).length;
@@ -501,6 +508,7 @@ export default function EngineWorkspace({
 											onChange={(e) => handleFieldChange(field.name, e.target.value)}
 											rows={7}
 											placeholder={field.placeholder}
+											{...KEEP_PRIVATE}
 											className="font-mono text-sm rounded-xl bg-background"
 										/>
 									</div>
@@ -560,6 +568,7 @@ export default function EngineWorkspace({
 												value={String(val ?? "")}
 												onChange={(e) => handleFieldChange(field.name, e.target.value)}
 												className="font-mono"
+												{...KEEP_PRIVATE}
 												enterKeyHint="go"
 												aria-label={`${field.label} hex value`}
 											/>
@@ -588,6 +597,7 @@ export default function EngineWorkspace({
 										max={field.max}
 										step={field.step}
 										placeholder={field.placeholder}
+										{...KEEP_PRIVATE}
 										enterKeyHint="go"
 									/>
 								</div>
@@ -779,11 +789,12 @@ export default function EngineWorkspace({
 
 							{item.kind === "image" && item.objectUrl && (
 								<ToolPreviewFrame className="sopkit-checker flex items-center justify-center p-4 overflow-hidden">
+									{/* Square corners: rounded ones would look like a part of the file. */}
 									{/* eslint-disable-next-line @next/next/no-img-element */}
 									<img
 										src={item.objectUrl}
 										alt={item.name || "Processed preview"}
-										className="max-h-[26rem] max-w-full rounded-lg object-contain"
+										className="max-h-[26rem] max-w-full object-contain"
 									/>
 								</ToolPreviewFrame>
 							)}

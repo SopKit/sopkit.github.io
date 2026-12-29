@@ -20,8 +20,8 @@ export const metadata = {
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "SopKit Trust & Safety Center - Local Utilities",
-		description: "Verify how SopKit processes your PDFs, images, and developer data inside your browser. No files are uploaded, 100% local, sandboxed WebAssembly execution.",
+		title: "SopKit Trust & Safety Center — Processing & Privacy",
+		description: "Learn how SopKit distinguishes local browser processing from external-service workflows and how to verify the applicable data flow on each tool page.",
 		images: ["/og-image.jpg"],
 	},
 	robots: { index: true, follow: true },

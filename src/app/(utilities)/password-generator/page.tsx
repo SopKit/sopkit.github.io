@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Password Generator",
-	description: "Private Password: privately generate web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Make a random password of 4 to 128 characters. Every type you choose is included, and you see the real strength in bits and the time to guess it.",
 	route: "/password-generator",
 	category: "utilities",
 });

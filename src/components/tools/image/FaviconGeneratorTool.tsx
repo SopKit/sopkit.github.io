@@ -1,421 +1,364 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { 
-    Download, 
-    Image as ImageIcon, 
-    Smile, 
-    Type,
-    ShieldCheck,
-    Settings,
-    Grid,
-    Sparkles,
-    Loader2
-} from "lucide-react";
+import { Check, Copy, Download, FolderArchive } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+	ToolDropzone,
+	ToolField,
+	ToolFileBar,
+	ToolGrid,
+	ToolGridMain,
+	ToolGridSide,
+	ToolModeTabs,
+	ToolPanel,
+	ToolPreviewFrame,
+	ToolSectionTitle,
+	ToolShell,
+} from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { toast } from "sonner";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Slider } from "@/components/ui/slider";
+import { Switch } from "@/components/ui/switch";
+import { trackToolAction } from "@/lib/analytics";
+import { buildIco, firstCharacters, fitInside, headTags, ICO_SIZES, PNG_FILES, webManifest } from "@/lib/image/favicon";
+import { decodePhoto, saveBlob } from "@/lib/image/print-render";
+import { drawableSize, releaseDrawable } from "@/lib/image/resize-canvas";
+
+const TOOL_ID = "favicon-generator";
+type Mode = "image" | "text" | "emoji";
+interface Logo {
+	name: string;
+	canvas: HTMLCanvasElement;
+	/** The original bytes when the logo is an SVG, so the set can include it unchanged. */
+	svg: File | null;
+}
+interface Look {
+	mode: Mode;
+	text: string;
+	emoji: string;
+	logo: Logo | null;
+	background: string;
+	foreground: string;
+	filled: boolean;
+	corners: number;
+	scale: number;
+	padding: number;
+}
+
+const EMOJI = ["🚀", "🔥", "⚡", "💡", "🎨", "📚", "🍕", "🌱"];
+
+/** Draws the icon at its final size. A home-screen icon is always filled to the corners: the phone cuts its own shape. */
+function draw(canvas: HTMLCanvasElement, side: number, look: Look, forHomeScreen = false): void {
+	canvas.width = side;
+	canvas.height = side;
+	const ctx = canvas.getContext("2d");
+	if (!ctx) return;
+	ctx.imageSmoothingQuality = "high";
+	if (look.filled || forHomeScreen) {
+		ctx.fillStyle = look.filled ? look.background : "#ffffff";
+		ctx.beginPath();
+		ctx.roundRect(0, 0, side, side, forHomeScreen ? 0 : (look.corners / 100) * side);
+		ctx.fill();
+	}
+	if (look.mode === "image") {
+		if (!look.logo) return;
+		const { canvas: source } = look.logo;
+		const box = fitInside(source.width, source.height, side, forHomeScreen ? Math.max(8, look.padding) : look.padding);
+		if (!look.filled && !forHomeScreen && look.corners > 0) {
+			ctx.beginPath();
+			ctx.roundRect(box.x, box.y, box.width, box.height, (look.corners / 100) * Math.min(box.width, box.height));
+			ctx.clip();
+		}
+		// Halving first keeps a large logo smooth at 16 pixels.
+		let from = source;
+		while (from.width > box.width * 2 && from.height > box.height * 2 && from.width > 2 && from.height > 2) {
+			const half = document.createElement("canvas");
+			half.width = Math.ceil(from.width / 2);
+			half.height = Math.ceil(from.height / 2);
+			const step = half.getContext("2d");
+			if (!step) break;
+			step.imageSmoothingQuality = "high";
+			step.drawImage(from, 0, 0, half.width, half.height);
+			from = half;
+		}
+		ctx.drawImage(from, box.x, box.y, box.width, box.height);
+		return;
+	}
+	const label = look.mode === "emoji" ? firstCharacters(look.emoji, 1) : firstCharacters(look.text, 3);
+	if (!label) return;
+	const height = (look.scale / 100) * side;
+	ctx.font = look.mode === "emoji" ? `${height}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif` : `bold ${height}px system-ui, sans-serif`;
+	ctx.fillStyle = look.foreground;
+	ctx.textAlign = "center";
+	ctx.textBaseline = "alphabetic";
+	// Centre the ink itself: line metrics leave most letters and emoji too low or too high.
+	const { actualBoundingBoxAscent: up, actualBoundingBoxDescent: down, width } = ctx.measureText(label);
+	const squeeze = Math.min(1, (side * 0.92) / Math.max(1, width));
+	ctx.translate(side / 2, side / 2);
+	ctx.scale(squeeze, squeeze);
+	ctx.fillText(label, 0, (up - down) / 2);
+}
+
+async function pngBytes(side: number, look: Look, forHomeScreen = false): Promise<Uint8Array> {
+	const canvas = document.createElement("canvas");
+	draw(canvas, side, look, forHomeScreen);
+	const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+	if (!blob) throw new Error("The browser could not save the icon.");
+	return new Uint8Array(await blob.arrayBuffer());
+}
+
+function IconPreview({ side, look, label, forHomeScreen = false }: { side: number; look: Look; label: string; forHomeScreen?: boolean }) {
+	const ref = useRef<HTMLCanvasElement>(null);
+	useEffect(() => {
+		if (ref.current) draw(ref.current, side, look, forHomeScreen);
+	}, [side, look, forHomeScreen]);
+	return <canvas ref={ref} role="img" aria-label={label} className="shrink-0" />;
+}
+
+function ColorField({ id, label, value, onChange }: { id: string; label: string; value: string; onChange: (value: string) => void }) {
+	return (
+		<ToolField label={label} htmlFor={id}>
+			<div id={`${id}-group`} className="flex items-center gap-2">
+				<input
+					id={id}
+					type="color"
+					value={value}
+					onChange={(event) => onChange(event.target.value)}
+					className="h-11 w-14 shrink-0 cursor-pointer rounded-(--radius-element) border border-(--color-border) bg-(--color-background-surface) p-1"
+				/>
+				<span className="font-mono text-sm">{value}</span>
+			</div>
+		</ToolField>
+	);
+}
 
 export default function FaviconGeneratorTool() {
-    const [mode, setMode] = useState<"text" | "emoji" | "image">("text");
-    const [text, setText] = useState("S");
-    const [emoji, setEmoji] = useState("🚀");
-    const [uploadedImage, setUploadedImage] = useState<string | null>(null);
-    const [textColor, setTextColor] = useState("#FFFFFF");
-    const [backgroundColor, setBackgroundColor] = useState("#2563EB");
-    const [borderRadius, setBorderRadius] = useState<number>(16); // percentage
-    const [fontSize, setFontSize] = useState<number>(65); // percentage
-    const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-    const [isExporting, setIsExporting] = useState(false);
+	const [look, setLook] = useState<Look>({
+		mode: "text",
+		text: "S",
+		emoji: "🚀",
+		logo: null,
+		background: "#2563eb",
+		foreground: "#ffffff",
+		filled: true,
+		corners: 20,
+		scale: 68,
+		padding: 0,
+	});
+	const [siteName, setSiteName] = useState("My site");
+	const [error, setError] = useState("");
+	const [working, setWorking] = useState(false);
+	const [copied, setCopied] = useState(false);
+	const change = (patch: Partial<Look>) => setLook((old) => ({ ...old, ...patch }));
 
-    const canvasRef = useRef<HTMLCanvasElement>(null);
-    const fileInputRef = useRef<HTMLInputElement>(null);
+	const isReady = look.mode === "image" ? look.logo !== null : (look.mode === "text" ? look.text : look.emoji).trim() !== "";
+	const svg = look.mode === "image" && !look.filled && look.corners === 0 && look.padding === 0 ? (look.logo?.svg ?? null) : null;
+	const tags = headTags({ svg: svg !== null });
 
-    const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0];
-        if (file && file.type.startsWith("image/")) {
-            const url = URL.createObjectURL(file);
-            setUploadedImage(url);
-            setMode("image");
-            toast.success("Image uploaded. Custom rounded borders can now be applied.");
-        }
-        e.target.value = "";
-    };
+	const openLogo = async (file: File) => {
+		setError("");
+		try {
+			const picture = await decodePhoto(file);
+			const size = drawableSize(picture);
+			const isSvg = file.type === "image/svg+xml";
+			// An SVG has no pixels of its own: draw it large, once, and scale down from there.
+			const side = Math.max(size.width, size.height) || 512;
+			const scale = isSvg ? 1024 / side : Math.min(1, 1024 / side);
+			const canvas = document.createElement("canvas");
+			canvas.width = Math.max(1, Math.round((size.width || 512) * scale));
+			canvas.height = Math.max(1, Math.round((size.height || 512) * scale));
+			const ctx = canvas.getContext("2d");
+			if (!ctx) throw new Error("The browser could not open a drawing surface.");
+			ctx.imageSmoothingQuality = "high";
+			ctx.drawImage(picture, 0, 0, canvas.width, canvas.height);
+			releaseDrawable(picture);
+			change({ mode: "image", logo: { name: file.name, canvas, svg: isSvg ? file : null }, filled: false, corners: 0 });
+			if (!isSvg && side < 180) setError(`${file.name} is only ${size.width} × ${size.height} px, so the larger icons will look soft. Use a logo of 512 px or an SVG if you have one.`);
+		} catch (reason) {
+			setError(reason instanceof Error ? reason.message : String(reason));
+		}
+	};
 
-    const drawFaviconOnCanvas = (canvas: HTMLCanvasElement, renderSize: number) => {
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
+	const makeIco = async () => buildIco(await Promise.all(ICO_SIZES.map(async (size) => ({ size, png: await pngBytes(size, look) }))));
 
-        canvas.width = renderSize;
-        canvas.height = renderSize;
-        ctx.clearRect(0, 0, renderSize, renderSize);
+	const run = async (job: () => Promise<void>) => {
+		setWorking(true);
+		setError("");
+		try {
+			await job();
+		} catch (reason) {
+			setError(reason instanceof Error ? reason.message : String(reason));
+		}
+		setWorking(false);
+	};
 
-        const radius = (borderRadius / 100) * renderSize;
+	const downloadIco = () =>
+		run(async () => {
+			saveBlob(new Blob([(await makeIco()) as BlobPart], { type: "image/x-icon" }), "favicon.ico");
+			trackToolAction(TOOL_ID, "download", { format: "ico" });
+		});
 
-        // Background (only for text & emoji, or for image if desired)
-        if (mode !== "image" || !uploadedImage) {
-            ctx.fillStyle = backgroundColor;
-            ctx.beginPath();
-            ctx.roundRect(0, 0, renderSize, renderSize, radius);
-            ctx.fill();
-        }
+	const downloadSet = () =>
+		run(async () => {
+			const { default: JSZip } = await import("jszip");
+			const zip = new JSZip();
+			zip.file("favicon.ico", await makeIco());
+			for (const { name, size } of PNG_FILES) zip.file(name, await pngBytes(size, look, name === "apple-touch-icon.png"));
+			if (svg) zip.file("favicon.svg", await svg.arrayBuffer());
+			zip.file("site.webmanifest", webManifest(siteName, look.filled ? look.background : "#ffffff"));
+			zip.file("head-tags.html", `${tags}\n`);
+			saveBlob(await zip.generateAsync({ type: "blob" }), "favicon-set.zip");
+			trackToolAction(TOOL_ID, "download", { format: "zip" });
+		});
 
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
+	const copyTags = async () => {
+		try {
+			await navigator.clipboard.writeText(tags);
+			setCopied(true);
+			setTimeout(() => setCopied(false), 1800);
+			trackToolAction(TOOL_ID, "copy");
+		} catch {
+			setError("The browser blocked the clipboard. Select the tags and copy them by hand.");
+		}
+	};
 
-        if (mode === "text") {
-            ctx.fillStyle = textColor;
-            ctx.font = `bold ${(fontSize / 100) * renderSize}px sans-serif`;
-            ctx.fillText(text.substring(0, 2), renderSize / 2, renderSize / 2);
-        } else if (mode === "emoji") {
-            ctx.font = `${(fontSize / 100) * renderSize * 0.9}px serif`;
-            // Adjust emoji baseline slightly
-            ctx.fillText(emoji, renderSize / 2, renderSize / 2 + renderSize * 0.05);
-        } else if (mode === "image" && uploadedImage) {
-            const img = new Image();
-            img.src = uploadedImage;
-            // Draw synchronously if already cached, otherwise we assume loaded in preview
-            ctx.save();
-            ctx.beginPath();
-            ctx.roundRect(0, 0, renderSize, renderSize, radius);
-            ctx.clip();
-            ctx.drawImage(img, 0, 0, renderSize, renderSize);
-            ctx.restore();
-        }
-    };
+	return (
+		<ToolShell>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolModeTabs
+							ariaLabel="Make the icon from"
+							value={look.mode}
+							onChange={(value) => change({ mode: value as Mode, ...(value !== "image" && look.mode === "image" ? { filled: true, corners: 20 } : {}) })}
+							tabs={[
+								{ value: "text", label: "Letters" },
+								{ value: "emoji", label: "Emoji" },
+								{ value: "image", label: "Image" },
+							]}
+						/>
+						{look.mode === "text" && (
+							<ToolField label="Letters (up to 3)" value={look.text} maxLength={12} onChange={(event) => change({ text: event.target.value })} hint="One letter stays readable at 16 pixels. Three rarely do." />
+						)}
+						{look.mode === "emoji" && (
+							<div className="space-y-3">
+								<ToolField label="Emoji" value={look.emoji} onChange={(event) => change({ emoji: event.target.value })} hint="It is drawn with this device's own emoji, and the picture is saved, so it looks the same for every visitor." />
+								<div className="flex flex-wrap gap-2">
+									{EMOJI.map((item) => (
+										<Button key={item} type="button" variant="outline" size="sm" aria-label={`Use ${item}`} aria-pressed={look.emoji === item} onClick={() => change({ emoji: item })}>
+											{item}
+										</Button>
+									))}
+								</div>
+							</div>
+						)}
+						{look.mode === "image" && (
+							<div className="space-y-3">
+								<ToolDropzone
+									title={look.logo ? "Drop another logo or click to browse" : "Drop your logo or click to browse"}
+									subtitle="SVG, or a PNG, JPG or WebP of 512 px or more"
+									accept="image/*"
+									onFiles={([file]) => void openLogo(file)}
+								/>
+								{look.logo && (
+									<ToolFileBar>
+										<span className="min-w-0 truncate text-sm">{look.logo.name}</span>
+									</ToolFileBar>
+								)}
+							</div>
+						)}
+						<div className="flex items-center justify-between gap-3">
+							<Label htmlFor="fav-filled">Coloured background</Label>
+							<Switch id="fav-filled" checked={look.filled} onCheckedChange={(filled) => change({ filled })} />
+						</div>
+						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+							{look.filled && <ColorField id="fav-back" label="Background" value={look.background} onChange={(background) => change({ background })} />}
+							{look.mode === "text" && <ColorField id="fav-front" label="Letter colour" value={look.foreground} onChange={(foreground) => change({ foreground })} />}
+						</div>
+						<div className="space-y-2">
+							<Label htmlFor="fav-corners">Rounded corners: {look.corners}%</Label>
+							<Slider id="fav-corners" aria-label="Rounded corners" min={0} max={50} value={[look.corners]} onValueChange={([corners]) => change({ corners })} />
+						</div>
+						{look.mode === "image" ? (
+							<div className="space-y-2">
+								<Label htmlFor="fav-padding">Space around the logo: {look.padding}%</Label>
+								<Slider id="fav-padding" aria-label="Space around the logo" min={0} max={30} value={[look.padding]} onValueChange={([padding]) => change({ padding })} />
+							</div>
+						) : (
+							<div className="space-y-2">
+								<Label htmlFor="fav-scale">Size: {look.scale}%</Label>
+								<Slider id="fav-scale" aria-label="Size" min={30} max={100} value={[look.scale]} onValueChange={([scale]) => change({ scale })} />
+							</div>
+						)}
+						<ToolField label="Site name (for the manifest)" value={siteName} maxLength={60} onChange={(event) => setSiteName(event.target.value)} />
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<ToolPanel>
+						<ToolSectionTitle title="Preview at real size" />
+						{isReady ? (
+							<>
+								{[
+									["bg-white text-neutral-900", "light"],
+									["bg-neutral-800 text-white", "dark"],
+								].map(([colors, name]) => (
+									<div key={name} className={`flex items-center gap-2 rounded-(--radius-element) border border-(--color-border) px-3 py-2 text-xs ${colors}`}>
+										<IconPreview side={16} look={look} label={`Icon in a ${name} browser tab`} />
+										<span className="truncate">{siteName || "My site"}</span>
+									</div>
+								))}
+								<ToolPreviewFrame className="sopkit-checker flex flex-wrap items-end justify-center gap-4 p-4">
+									{[16, 32, 48, 96].map((side) => (
+										<IconPreview key={side} side={side} look={look} label={`${side} pixel icon`} />
+									))}
+								</ToolPreviewFrame>
+								<div className="flex items-center gap-3">
+									<div className="shrink-0 overflow-hidden rounded-[22%] border border-(--color-border) [&>canvas]:h-16 [&>canvas]:w-16">
+										<IconPreview side={180} look={look} label="Home screen icon" forHomeScreen />
+									</div>
+									<p className="text-xs text-(--color-text-secondary)">Home screen icon. It has no see-through parts or round corners of its own, because the phone cuts the shape.</p>
+								</div>
+							</>
+						) : (
+							<p className="text-sm text-(--color-text-secondary)">{look.mode === "image" ? "Add a logo to see it at every size." : "Type something to see the icon."}</p>
+						)}
+						{error && (
+							<div role="alert" className="rounded-(--radius-element) border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+								{error}
+							</div>
+						)}
+						<div className="flex flex-wrap gap-2">
+							<Button type="button" disabled={!isReady || working} onClick={() => void downloadSet()}>
+								<FolderArchive aria-hidden="true" className="h-4 w-4" />
+								Download set (ZIP)
+							</Button>
+							<Button type="button" variant="outline" disabled={!isReady || working} onClick={() => void downloadIco()}>
+								<Download aria-hidden="true" className="h-4 w-4" />
+								favicon.ico only
+							</Button>
+						</div>
+					</ToolPanel>
+				</ToolGridSide>
+			</ToolGrid>
 
-    const updatePreview = () => {
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-        
-        if (mode === "image" && uploadedImage) {
-            const img = new Image();
-            img.onload = () => {
-                drawFaviconOnCanvas(canvas, 128);
-                setPreviewUrl(canvas.toDataURL("image/png"));
-            };
-            img.src = uploadedImage;
-        } else {
-            drawFaviconOnCanvas(canvas, 128);
-            setPreviewUrl(canvas.toDataURL("image/png"));
-        }
-    };
-
-    useEffect(() => {
-        updatePreview();
-    }, [mode, text, emoji, uploadedImage, textColor, backgroundColor, borderRadius, fontSize]);
-
-    const generateFaviconPackage = async () => {
-        setIsExporting(true);
-        try {
-            const JSZip = (await import("jszip")).default;
-            const zip = new JSZip();
-
-            const tempCanvas = document.createElement("canvas");
-            
-            // Sizes required for modern webapps
-            const sizes = [
-                { name: "favicon-16x16.png", size: 16 },
-                { name: "favicon-32x32.png", size: 32 },
-                { name: "apple-touch-icon.png", size: 180 },
-                { name: "android-chrome-192x192.png", size: 192 },
-                { name: "android-chrome-512x512.png", size: 512 },
-            ];
-
-            // Wait briefly for image renders
-            if (mode === "image" && uploadedImage) {
-                const img = new Image();
-                img.src = uploadedImage;
-                await new Promise((resolve) => { img.onload = resolve; });
-            }
-
-            for (const item of sizes) {
-                drawFaviconOnCanvas(tempCanvas, item.size);
-                const dataUrl = tempCanvas.toDataURL("image/png");
-                const base64Data = dataUrl.split(",")[1];
-                zip.file(item.name, base64Data, { base64: true });
-            }
-
-            // Generate raw favicon.ico (fallback 32x32 size)
-            drawFaviconOnCanvas(tempCanvas, 32);
-            const icoDataUrl = tempCanvas.toDataURL("image/png");
-            zip.file("favicon.ico", icoDataUrl.split(",")[1], { base64: true });
-
-            // Generate webmanifest JSON
-            const manifest = {
-                name: "My Web App",
-                short_name: "App",
-                icons: [
-                    { src: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
-                    { src: "/android-chrome-512x512.png", sizes: "512x512", type: "image/png" }
-                ],
-                theme_color: backgroundColor,
-                background_color: backgroundColor,
-                display: "standalone"
-            };
-            zip.file("site.webmanifest", JSON.stringify(manifest, null, 2));
-
-            // Generate HTML integration snippet helper
-            const htmlSnippet = `<!-- Favicon configuration -->\n<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">\n<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">\n<link rel="manifest" href="/site.webmanifest">`;
-            zip.file("readme-html.txt", htmlSnippet);
-
-            const content = await zip.generateAsync({ type: "blob" });
-            const url = URL.createObjectURL(content);
-
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = "favicons_package.zip";
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-
-            toast.success("Successfully generated and downloaded Favicon Zip package!");
-        } catch (error) {
-            console.error(error);
-            toast.error("Failed to generate Favicon package.");
-        } finally {
-            setIsExporting(false);
-        }
-    };
-
-    return (
-        <div className="space-y-8 max-w-5xl mx-auto">
-            {/* Privacy Badge */}
-            <div className="flex items-center gap-2 p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-sm backdrop-blur-sm">
-                <ShieldCheck className="h-4.5 w-4.5 text-emerald-500 shrink-0" />
-                <span>🔒 Browser-Based Sandbox: Favicon generation runs locally in your browser. No files are uploaded to any server.</span>
-            </div>
-
-            {/* Header Section */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card/20 p-6 border border-border/40 backdrop-blur-sm rounded-2xl">
-                <div className="flex items-center gap-4">
-                    <div className="p-3 bg-primary/10 text-primary rounded-xl">
-                        <Sparkles className="h-6 w-6" />
-                    </div>
-                    <div>
-                        <h2 className="text-xl font-bold">Favicon Package Generator</h2>
-                        <p className="text-xs text-muted-foreground">Create text, emoji, or image favicons and compile a ready-to-use HTML asset package locally</p>
-                    </div>
-                </div>
-                <div className="flex items-center gap-2">
-                    <Button 
-                        disabled={isExporting}
-                        onClick={generateFaviconPackage}
-                        className="bg-primary hover:bg-primary/95 text-xs font-bold text-white shadow-md shadow-primary/10 animate-in"
-                    >
-                        {isExporting ? (
-                            <><Loader2 className="mr-2 h-4 w-4 animate-spin text-white" /> Packing...</>
-                        ) : (
-                            <><Download className="mr-2 h-4 w-4" /> Download Favicon Package</>
-                        )}
-                    </Button>
-                </div>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-                {/* Configuration controls */}
-                <div className="lg:col-span-3 space-y-6">
-                    <Card className="p-6 border border-border/40 bg-card/10 rounded-2xl space-y-6 shadow-sm">
-                        <h3 className="font-bold text-xs uppercase tracking-widest text-muted-foreground flex items-center gap-1.5">
-                            <Settings className="w-3.5 h-3.5" /> Configurations
-                        </h3>
-
-                        {/* Mode selectors */}
-                        <div className="flex gap-2 p-1 bg-muted/20 border border-border/20 rounded-lg">
-                            {[
-                                { id: "text", label: "Text", icon: Type },
-                                { id: "emoji", label: "Emoji", icon: Smile },
-                                { id: "image", label: "Image", icon: ImageIcon }
-                            ].map((tab) => (
-                                <button
-                                    key={tab.id}
-                                    type="button"
-                                    onClick={() => setMode(tab.id as any)}
-                                    className={`flex-1 flex items-center justify-center h-8 rounded-xl text-xs font-bold gap-1 transition-all ${mode === tab.id ? "bg-card text-foreground border border-border/20 shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
-                                >
-                                    <tab.icon className="w-3.5 h-3.5" />
-                                    {tab.label}
-                                </button>
-                            ))}
-                        </div>
-
-                        <div className="space-y-4">
-                            {mode === "text" && (
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div className="space-y-2">
-                                        <Label htmlFor="text-input" className="text-xs font-bold text-foreground">Letters (Max 2)</Label>
-                                        <Input 
-                                            id="text-input"
-                                            value={text}
-                                            maxLength={2}
-                                            onChange={(e) => setText(e.target.value)}
-                                            className="h-10 border-border/30 bg-background/50 text-sm font-bold"
-                                        />
-                                    </div>
-                                    <div className="space-y-2">
-                                        <Label htmlFor="text-color" className="text-xs font-bold text-foreground">Text Color</Label>
-                                        <div className="flex gap-2">
-                                            <Input 
-                                                id="text-color"
-                                                type="color"
-                                                value={textColor}
-                                                onChange={(e) => setTextColor(e.target.value)}
-                                                className="w-12 h-10 p-1 border-border/30 bg-transparent rounded-lg shrink-0 cursor-pointer"
-                                            />
-                                            <Input 
-                                                type="text"
-                                                value={textColor}
-                                                onChange={(e) => setTextColor(e.target.value)}
-                                                className="h-10 border-border/30 bg-background/50 text-xs font-mono"
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                            )}
-
-                            {mode === "emoji" && (
-                                <div className="space-y-2">
-                                    <Label htmlFor="emoji-input" className="text-xs font-bold text-foreground">Select Emoji</Label>
-                                    <div className="flex gap-2">
-                                        <Input 
-                                            id="emoji-input"
-                                            value={emoji}
-                                            onChange={(e) => setEmoji(e.target.value)}
-                                            className="h-10 border-border/30 bg-background/50 text-sm"
-                                        />
-                                        <div className="flex gap-2 overflow-x-auto py-1">
-                                            {["🚀", "🔥", "⚡", "💻", "🎨", "📦", "🔒", "📈"].map(e => (
-                                                <button
-                                                    key={e}
-                                                    type="button"
-                                                    onClick={() => setEmoji(e)}
-                                                    className="w-8 h-8 rounded-lg bg-muted/40 hover:bg-muted border border-border/20 text-sm shrink-0"
-                                                >
-                                                    {e}
-                                                </button>
-                                            ))}
-                                        </div>
-                                    </div>
-                                </div>
-                            )}
-
-                            {mode === "image" && (
-                                <div className="space-y-2">
-                                    <Label className="text-xs font-bold text-foreground">Upload Image</Label>
-                                    <div className="flex gap-2">
-                                        <Button 
-                                            variant="outline" 
-                                            onClick={() => fileInputRef.current?.click()}
-                                            className="flex-1 border-border text-xs font-bold"
-                                        >
-                                            Select PNG / JPG / SVG
-                                        </Button>
-                                        <input 
-                                            type="file" 
-                                            accept="image/*" 
-                                            className="hidden" 
-                                            ref={fileInputRef}
-                                            onChange={handleFileUpload}
-                                        />
-                                    </div>
-                                </div>
-                            )}
-
-                            {/* Global style parameters */}
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-                                {mode !== "image" && (
-                                    <div className="space-y-2">
-                                        <Label htmlFor="bg-color" className="text-xs font-bold text-foreground">Background Color</Label>
-                                        <div className="flex gap-2">
-                                            <Input 
-                                                id="bg-color"
-                                                type="color"
-                                                value={backgroundColor}
-                                                onChange={(e) => setBackgroundColor(e.target.value)}
-                                                className="w-12 h-10 p-1 border-border/30 bg-transparent rounded-lg shrink-0 cursor-pointer"
-                                            />
-                                            <Input 
-                                                type="text"
-                                                value={backgroundColor}
-                                                onChange={(e) => setBackgroundColor(e.target.value)}
-                                                className="h-10 border-border/30 bg-background/50 text-xs font-mono"
-                                            />
-                                        </div>
-                                    </div>
-                                )}
-                                <div className="space-y-2">
-                                    <Label htmlFor="radius-input" className="text-xs font-bold text-foreground">Rounded Corners ({borderRadius}%)</Label>
-                                    <input 
-                                        id="radius-input"
-                                        type="range"
-                                        min="0"
-                                        max="50"
-                                        value={borderRadius}
-                                        onChange={(e) => setBorderRadius(parseInt(e.target.value))}
-                                        className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
-                                    />
-                                </div>
-                                {mode !== "image" && (
-                                    <div className="space-y-2 col-span-1 md:col-span-2">
-                                        <Label htmlFor="font-scale" className="text-xs font-bold text-foreground">Content Scale ({fontSize}%)</Label>
-                                        <input 
-                                            id="font-scale"
-                                            type="range"
-                                            min="30"
-                                            max="90"
-                                            value={fontSize}
-                                            onChange={(e) => setFontSize(parseInt(e.target.value))}
-                                            className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
-                                        />
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-                    </Card>
-                </div>
-
-                {/* Preview viewport */}
-                <div className="lg:col-span-2 space-y-6">
-                    <Card className="p-6 border border-border/40 bg-card/25 backdrop-blur-sm rounded-2xl space-y-6 text-center shadow-sm">
-                        <h3 className="font-bold text-sm text-foreground flex items-center justify-center gap-1.5">
-                            <Grid className="w-4 h-4 text-primary" /> Favicon Preview
-                        </h3>
-
-                        <div className="flex flex-col items-center gap-6 justify-center">
-                            {previewUrl ? (
-                                <div className="p-8 border border-border/20 bg-background/40 rounded-2xl flex items-center justify-center shadow-inner">
-                                    <img 
-                                        src={previewUrl} 
-                                        alt="Favicon preview" 
-                                        className="w-24 h-24 object-contain" 
-                                    />
-                                </div>
-                            ) : (
-                                <div className="w-24 h-24 rounded-2xl bg-muted/20 animate-pulse border border-border/10" />
-                            )}
-
-                            <div className="space-y-2.5 w-full">
-                                <h4 className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Browser Tab Simulation</h4>
-                                <div className="p-2.5 border border-border/20 bg-background rounded-xl flex items-center gap-2 max-w-xs mx-auto text-left shadow-sm">
-                                    {previewUrl && (
-                                        <img 
-                                            src={previewUrl} 
-                                            alt="Icon" 
-                                            className="w-4 h-4 rounded-xl object-contain" 
-                                        />
-                                    )}
-                                    <span className="text-[10px] font-bold truncate text-foreground flex-1">My Premium Website</span>
-                                    <span className="text-muted-foreground text-[8px] font-bold shrink-0">✕</span>
-                                </div>
-                            </div>
-                        </div>
-                    </Card>
-                    <canvas ref={canvasRef} className="hidden" />
-                </div>
-            </div>
-        </div>
-    );
+			<ToolPanel>
+				<div className="flex flex-wrap items-center justify-between gap-2">
+					<ToolSectionTitle title="Paste this into the head of your page" subtitle="Unzip the set into the top folder of your site first." />
+					<Button type="button" variant="outline" size="sm" onClick={() => void copyTags()}>
+						{copied ? <Check aria-hidden="true" className="h-4 w-4" /> : <Copy aria-hidden="true" className="h-4 w-4" />}
+						{copied ? "Copied" : "Copy tags"}
+					</Button>
+				</div>
+				<pre className="overflow-x-auto rounded-(--radius-element) border border-(--color-border) bg-(--color-background-muted) p-3 font-mono text-xs leading-relaxed">{tags}</pre>
+				<ul className="grid grid-cols-1 gap-x-6 gap-y-1 text-xs text-(--color-text-secondary) sm:grid-cols-2">
+					<li>favicon.ico: {ICO_SIZES.join(", ")} px in one file</li>
+					{svg && <li>favicon.svg: your own file, unchanged</li>}
+					{PNG_FILES.map((file) => (
+						<li key={file.name}>{`${file.name}: ${file.use.toLowerCase()}`}</li>
+					))}
+					<li>site.webmanifest: name and icons for an installed app</li>
+				</ul>
+			</ToolPanel>
+		</ToolShell>
+	);
 }

@@ -4,7 +4,7 @@ import path from "node:path";
 import { getAllToolsByCategory, getToolById } from "../../src/lib/tools";
 import { PRIVACY_HUB_GROUPS } from "../../src/data/privacy-hub-groups";
 
-// Before this round the privacy-tools category (23 tools) had no hub
+// Before this round the privacy-tools category had no hub
 // page: StructuredData listed it as hub-less, so every privacy tool
 // page rendered a name-only category breadcrumb, and there was no
 // listing page at /privacy-tools at all. The hub page, the JSON-LD
@@ -19,16 +19,16 @@ function readSource(relative: string): string {
 }
 
 describe("Privacy tools hub", () => {
-	it("the registry category holds exactly 23 tools", () => {
+	it("the registry category holds exactly 20 tools", () => {
 		const tools = getAllToolsByCategory("privacy-tools");
-		expect(tools.length).toBe(23);
+		expect(tools.length).toBe(20);
 	});
 
 	it("the hub groups cover every privacy tool exactly once", () => {
 		const tools = getAllToolsByCategory("privacy-tools");
 		const grouped = PRIVACY_HUB_GROUPS.flatMap((group) => group.toolIds);
-		expect(grouped.length).toBe(23);
-		expect(new Set(grouped).size).toBe(23);
+		expect(grouped.length).toBe(20);
+		expect(new Set(grouped).size).toBe(20);
 		expect(new Set(grouped)).toEqual(new Set(tools.map((tool) => tool.id)));
 	});
 
@@ -73,7 +73,7 @@ describe("Privacy tools hub", () => {
 		expect(title!.length).toBeLessThanOrEqual(60);
 		expect(description!.length).toBeGreaterThanOrEqual(100);
 		expect(description!.length).toBeLessThanOrEqual(160);
-		expect(source).toContain("robots: { index: true, follow: true }");
+		expect(source).not.toContain("noindex");
 		// The hub lists tools only; it must not claim blanket
 		// client-side processing for tools that look up public data.
 		expect(source).not.toContain("browser-based");

@@ -120,6 +120,6 @@ export function detectDocumentEdges(pixels) {
       }
     }
   }
-  if (!best) throw new Error('Could not find four clear page edges. Try a contrasting background or use Document Perspective Crop to enter the corners.');
+  if (!best) throw new Error('Could not find four clear page edges. Try a contrasting background or use Perspective Crop to set the corners yourself.');
   return best.map(([x, y]) => [x * 100 / (width - 1), y * 100 / (height - 1)]);
 }

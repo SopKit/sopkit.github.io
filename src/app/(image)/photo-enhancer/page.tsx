@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Photo Enhancer",
-	description: "Private Photo Enhancer: privately process images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Fix a dull or soft photo with Auto fix or six sliders, from brightness to real edge sharpening. Compare with the original and save at full size.",
 	route: "/photo-enhancer",
 	category: "image",
 });

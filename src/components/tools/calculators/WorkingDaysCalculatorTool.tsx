@@ -1,243 +1,203 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { 
-	CalendarIcon, 
-	CopyIcon, 
-	CheckCircleIcon,
-	ClockIcon,
-	SettingsIcon
-} from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { CalendarDays, CalendarOff } from "lucide-react";
+import { ToolField, ToolGrid, ToolGridMain, ToolGridSide, ToolModeTabs, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { CopyButton, ErrorText, Facts } from "@/components/tools/shared/small-tool-kit";
 import { Button } from "@/components/ui/button";
-import { GlassCard } from "../shared/WorkspaceComponents";
-import { Switch } from "@/components/ui/switch";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import { toast } from "sonner";
+import { Textarea } from "@/components/ui/textarea";
+import { localToday } from "@/lib/datetime/age";
+import { addMonths, fromDay, isoDate, longDate, parseDate, toDay, WEEKDAYS } from "@/lib/datetime/calendar";
+import { countText } from "@/lib/datetime/date-gap";
+import { addWorkingDays, countWorkingDays, holidayLine, OFFICIAL_LISTS, parseHolidays } from "@/lib/datetime/working-days";
 
-interface WorkingDaysResult {
-	totalDays: number;
-	saturdaysExcluded: number;
-	sundaysExcluded: number;
-	totalSaturdays: number;
-	totalSundays: number;
-	customHolidaysExcluded: number;
-	workingDays: number;
-	isSwapped: boolean;
-}
+type Mode = "count" | "find";
+const MAX_COUNT = 100_000;
+/** Monday first, as on most wall calendars. */
+const WEEK = [1, 2, 3, 4, 5, 6, 0];
 
 export default function WorkingDaysCalculatorTool() {
-	const todayStr = new Date().toISOString().split("T")[0];
-	const [startDate, setStartDate] = useState(todayStr);
-	const [endDate, setEndDate] = useState(todayStr);
-	const [excludeSat, setExcludeSat] = useState(true);
-	const [excludeSun, setExcludeSun] = useState(true);
-	const [customHolidays, setCustomHolidays] = useState(0);
+	const [mode, setMode] = useState<Mode>("count");
+	const [startText, setStartText] = useState("");
+	const [endText, setEndText] = useState("");
+	const [amount, setAmount] = useState("10");
+	const [daysOff, setDaysOff] = useState<ReadonlySet<number>>(new Set([0, 6]));
+	const [holidayText, setHolidayText] = useState("");
+	const [ready, setReady] = useState(false);
 
-	const [result, setResult] = useState<WorkingDaysResult | null>(null);
-	const [copied, setCopied] = useState(false);
-
-	const calculateWorkingDays = () => {
-		if (!startDate || !endDate) return;
-
-		const start = new Date(startDate);
-		const end = new Date(endDate);
-
-		const isSwapped = start > end;
-		const date1 = new Date(isSwapped ? end : start);
-		const date2 = new Date(isSwapped ? start : end);
-
-		// Calculate total calendar days
-		const diffTime = Math.abs(date2.getTime() - date1.getTime());
-		const totalDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1; // inclusive of start and end
-
-		let workingDays = 0;
-		let Saturdays = 0;
-		let Sundays = 0;
-
-		const current = new Date(date1);
-		while (current <= date2) {
-			const day = current.getDay(); // 0 is Sunday, 6 is Saturday
-			const isSat = day === 6;
-			const isSun = day === 0;
-
-			if (isSat) Saturdays++;
-			if (isSun) Sundays++;
-
-			let isWorking = true;
-			if (excludeSat && isSat) isWorking = false;
-			if (excludeSun && isSun) isWorking = false;
-
-			if (isWorking) {
-				workingDays++;
-			}
-
-			current.setDate(current.getDate() + 1);
-		}
-
-		// Deduct custom public holidays
-		const finalWorkingDays = Math.max(0, workingDays - Number(customHolidays));
-
-		setResult({
-			totalDays,
-			saturdaysExcluded: excludeSat ? Saturdays : 0,
-			sundaysExcluded: excludeSun ? Sundays : 0,
-			totalSaturdays: Saturdays,
-			totalSundays: Sundays,
-			customHolidaysExcluded: Number(customHolidays),
-			workingDays: finalWorkingDays,
-			isSwapped
-		});
-	};
-
+	// Opens on the current month, on the visitor's own calendar.
 	useEffect(() => {
-		calculateWorkingDays();
-	}, [startDate, endDate, excludeSat, excludeSun, customHolidays]);
+		const { year, month } = fromDay(localToday());
+		const first = toDay(year, month, 1);
+		setStartText(isoDate(first));
+		setEndText(isoDate(addMonths(first, 1) - 1));
+		setReady(true);
+	}, []);
 
-	const copySummary = () => {
-		if (!result) return;
-		const summary = `Working Days Calculation:\n- Total Period: ${result.totalDays} calendar days\n- Excluded Weekends: Saturdays: ${result.saturdaysExcluded}, Sundays: ${result.sundaysExcluded}\n- Excluded Holidays: ${result.customHolidaysExcluded}\n- Net Working Days: ${result.workingDays} business days`;
-		navigator.clipboard.writeText(summary);
-		setCopied(true);
-		toast.success("Working days summary copied!");
-		setTimeout(() => setCopied(false), 2000);
+	const { holidays, bad } = useMemo(() => parseHolidays(holidayText), [holidayText]);
+	const start = parseDate(startText);
+	const end = parseDate(endText);
+	const reversed = start !== null && end !== null && end < start;
+	const count = start !== null && end !== null ? countWorkingDays(Math.min(start, end), Math.max(start, end), daysOff, holidays) : null;
+
+	const steps = /^-?\d+$/.test(amount.trim()) && Math.abs(Number(amount)) <= MAX_COUNT ? Number(amount) : null;
+	const found = mode === "find" && start !== null && steps !== null ? addWorkingDays(start, steps, daysOff, holidays) : null;
+	const between = found !== null && start !== null ? holidays.filter((h) => h.day > Math.min(start, found) && h.day < Math.max(start, found) && !daysOff.has(fromDay(h.day).weekday)) : [];
+
+	const addList = (days: string[]) => {
+		const kept = holidayText.trim();
+		const existing = new Set(holidays.map((h) => h.day));
+		const extra = parseHolidays(days.join("\n")).holidays.filter((h) => !existing.has(h.day)).map(holidayLine);
+		setHolidayText([kept, ...extra].filter(Boolean).join("\n"));
 	};
+	const toggle = (day: number) => {
+		const next = new Set(daysOff);
+		if (!next.delete(day)) next.add(day);
+		setDaysOff(next);
+	};
+
+	const offNames = WEEK.filter((d) => daysOff.has(d)).map((d) => WEEKDAYS[d]);
+	const copyText =
+		mode === "count"
+			? count && start !== null && end !== null
+				? `${countText(count.workingDays, "working day")} from ${longDate(Math.min(start, end))} to ${longDate(Math.max(start, end))}, both included (${count.calendarDays} calendar days, ${count.daysOff} weekly days off, ${countText(count.holidays.length, "holiday")})`
+				: ""
+			: found !== null && start !== null && steps !== null
+				? `${countText(Math.abs(steps), "working day")} ${steps < 0 ? "before" : "after"} ${longDate(start)}: ${longDate(found)}`
+				: "";
 
 	return (
-		<div className="w-full max-w-5xl mx-auto space-y-12 pb-24 animate-in">
-			<div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-				{/* Settings & Inputs */}
-				<div className="lg:col-span-7 space-y-6">
-					<GlassCard className="p-8 space-y-6">
-						<h3 className="text-2xl font-bold flex items-center gap-2 mb-4">
-							<CalendarIcon className="text-primary w-6 h-6" />
-							Date Selection
-						</h3>
-
-						<div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-							<div className="space-y-2">
-								<label className="text-sm font-bold">Start Date</label>
-								<input
-									type="date"
-									value={startDate}
-									onChange={(e: React.ChangeEvent<HTMLInputElement>) => setStartDate(e.target.value)}
-									className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-								/>
-							</div>
-
-							<div className="space-y-2">
-								<label className="text-sm font-bold">End Date (Inclusive)</label>
-								<input
-									type="date"
-									value={endDate}
-									onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEndDate(e.target.value)}
-									className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-								/>
-							</div>
-						</div>
-					</GlassCard>
-
-					<GlassCard className="p-8 space-y-6">
-						<h3 className="text-xl font-bold flex items-center gap-2 mb-4">
-							<SettingsIcon className="text-primary w-5 h-5" />
-							Weekend & Holiday Filters
-						</h3>
-
-						<div className="space-y-4">
-							<div className="flex items-center justify-between p-4 rounded-xl bg-muted/10 border border-border/40">
-								<Label htmlFor="exclude-sat" className="font-bold text-base">Exclude Saturdays</Label>
-								<Switch 
-									id="exclude-sat" 
-									checked={excludeSat} 
-									onCheckedChange={setExcludeSat}
-									className="scale-110"
-								/>
-							</div>
-
-							<div className="flex items-center justify-between p-4 rounded-xl bg-muted/10 border border-border/40">
-								<Label htmlFor="exclude-sun" className="font-bold text-base">Exclude Sundays</Label>
-								<Switch 
-									id="exclude-sun" 
-									checked={excludeSun} 
-									onCheckedChange={setExcludeSun}
-									className="scale-110"
-								/>
-							</div>
-
-							<div className="space-y-2">
-								<label className="text-sm font-bold">Custom Holidays to Deduct (Days)</label>
-								<input
-									type="number"
-									min="0"
-									max="365"
-									value={customHolidays}
-									onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCustomHolidays(Math.max(0, parseInt(e.target.value, 10) || 0))}
-									className="h-14 w-full rounded-2xl bg-muted/20 border border-border/40 px-6 font-bold focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-lg"
-								/>
-							</div>
-						</div>
-					</GlassCard>
-				</div>
-
-				{/* Display Results */}
-				<div className="lg:col-span-5 space-y-8">
-					<GlassCard className="p-8 flex flex-col h-full justify-between">
-						<div className="space-y-6">
-							<div className="flex justify-between items-center">
-								<span className="font-bold text-2xl">Working Days</span>
-								<ClockIcon className="text-muted-foreground w-6 h-6" />
-							</div>
-
-							{result && (
-								<div className="space-y-6">
-									<div className="p-6 bg-primary/10 border border-primary/20 rounded-2xl text-center">
-										<div className="text-5xl font-black text-primary font-mono">{result.workingDays}</div>
-										<div className="text-sm text-muted-foreground font-bold mt-2">Net Business Days</div>
-									</div>
-
-									<div className="border-t border-border/40 pt-6 space-y-4">
-										<div className="flex justify-between text-sm">
-											<span className="text-muted-foreground font-medium">Total Calendar Days:</span>
-											<span className="font-bold text-foreground font-mono">{result.totalDays}</span>
-										</div>
-										<div className="flex justify-between text-sm">
-											<span className="text-muted-foreground font-medium">Saturdays Excluded:</span>
-											<span className="font-bold text-foreground font-mono">{result.saturdaysExcluded}</span>
-										</div>
-										<div className="flex justify-between text-sm">
-											<span className="text-muted-foreground font-medium">Sundays Excluded:</span>
-											<span className="font-bold text-foreground font-mono">{result.sundaysExcluded}</span>
-										</div>
-										<div className="flex justify-between text-sm">
-											<span className="text-muted-foreground font-medium">Public Holidays Excluded:</span>
-											<span className="font-bold text-foreground font-mono">{result.customHolidaysExcluded}</span>
-										</div>
-									</div>
-								</div>
+		<ToolShell>
+			<ToolModeTabs
+				ariaLabel="What to work out"
+				value={mode}
+				onValueChange={(v) => setMode(v as Mode)}
+				tabs={[
+					{ value: "count", label: "Count working days" },
+					{ value: "find", label: "Find a date" },
+				]}
+			/>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle icon={<CalendarDays className="h-4 w-4" aria-hidden="true" />} title={mode === "count" ? "Period" : "Start and number of days"} />
+						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+							<ToolField label="Start date" type="date" min="0001-01-01" max="9999-12-31" value={startText} onChange={(e) => setStartText(e.target.value)} hint={mode === "find" ? "Counting starts on the next day." : undefined} />
+							{mode === "count" ? (
+								<ToolField label="End date" type="date" min="0001-01-01" max="9999-12-31" value={endText} onChange={(e) => setEndText(e.target.value)} hint="Both dates are counted." />
+							) : (
+								<ToolField label="Working days" type="number" step="1" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} hint="A negative number goes back in time." />
 							)}
 						</div>
-
-						<div className="mt-8">
-							<Button
-								onClick={copySummary}
-								disabled={!result}
-								className="w-full h-16 rounded-[1.5rem] font-bold bg-primary hover:scale-[1.01] active:scale-[0.99] transition-all shadow-xl shadow-primary/20 flex items-center justify-center gap-2"
-							>
-								{copied ? (
-									<>
-										<CheckCircleIcon className="w-5 h-5" />
-										COPIED RESULTS!
-									</>
-								) : (
-									<>
-										<CopyIcon className="w-5 h-5" />
-										COPY WORKING DAYS
-									</>
-								)}
+						{ready && start === null && <ErrorText>Enter a start date that exists.</ErrorText>}
+						{ready && mode === "count" && end === null && <ErrorText>Enter an end date that exists.</ErrorText>}
+						{mode === "find" && steps === null && <ErrorText>Enter a whole number of working days, up to 100,000.</ErrorText>}
+						{mode === "count" && reversed && <p className="text-sm">The end date is before the start date, so the two were swapped.</p>}
+						<fieldset className="space-y-2">
+							<legend className="text-sm font-medium">Days off every week</legend>
+							<div className="flex flex-wrap gap-x-4 gap-y-2">
+								{WEEK.map((d) => (
+									<span key={d} className="flex min-h-9 items-center gap-2">
+										<Checkbox id={`off-${d}`} checked={daysOff.has(d)} onCheckedChange={() => toggle(d)} />
+										<Label htmlFor={`off-${d}`}>{WEEKDAYS[d].slice(0, 3)}</Label>
+									</span>
+								))}
+							</div>
+						</fieldset>
+					</ToolPanel>
+					<ToolPanel>
+						<div className="flex items-start justify-between gap-3">
+							<ToolSectionTitle icon={<CalendarOff className="h-4 w-4" aria-hidden="true" />} title="Holidays" subtitle="Nothing is taken off until you add dates here." />
+							<Button type="button" variant="outline" size="sm" className="shrink-0" disabled={!holidayText} onClick={() => setHolidayText("")}>
+								Clear
 							</Button>
 						</div>
-					</GlassCard>
-				</div>
-			</div>
+						<div className="space-y-1.5">
+							<Label htmlFor="holiday-list">One date per line, with a name if you like</Label>
+							<Textarea id="holiday-list" rows={6} value={holidayText} spellCheck={false} onChange={(e) => setHolidayText(e.target.value)} placeholder={"2027-01-26 Republic Day\n26 March 2027"} />
+						</div>
+						{bad.length > 0 && <ErrorText>{`Not read as a date: ${bad.slice(0, 3).join("; ")}${bad.length > 3 ? ` and ${bad.length - 3} more` : ""}. Write it as 2027-01-26 or 26 January 2027.`}</ErrorText>}
+						<div className="space-y-2">
+							<p className="text-sm font-medium">Add an official list</p>
+							{OFFICIAL_LISTS.map((list) => (
+								<details key={list.id} className="text-sm">
+									<summary className="cursor-pointer py-1">
+										{list.label}, {list.years}
+									</summary>
+									<div className="space-y-2 pb-2">
+										<p className="text-xs text-(--color-text-secondary)">Source: {list.source}</p>
+										<Button type="button" variant="outline" size="sm" aria-label={`Add ${list.label}, ${list.years}`} onClick={() => addList(list.days)}>
+											Add {list.days.length} dates
+										</Button>
+									</div>
+								</details>
+							))}
+						</div>
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<ToolPanel>
+						<div className="flex items-start justify-between gap-3">
+							<ToolSectionTitle title={mode === "count" ? "Working days" : "Date"} />
+							<CopyButton text={copyText} what="the result" />
+						</div>
+						<div role="status" className="min-h-20">
+							{mode === "count" && count && start !== null && end !== null && (
+								<>
+									<p className="text-5xl font-bold tabular-nums">{count.workingDays.toLocaleString("en-US")}</p>
+									<p className="mt-1 text-sm text-(--color-text-secondary)">
+										{longDate(Math.min(start, end))} to {longDate(Math.max(start, end))}
+									</p>
+								</>
+							)}
+							{mode === "find" && start !== null && steps !== null && (
+								found !== null ? (
+									<>
+										<p className="text-2xl font-bold leading-tight">{longDate(found)}</p>
+										<p className="mt-1 text-sm text-(--color-text-secondary)">
+											{countText(Math.abs(steps), "working day")} {steps < 0 ? "before" : "after"} {longDate(start)}
+										</p>
+									</>
+								) : (
+									<p className="text-sm font-medium">{daysOff.size === 7 ? "Every day is ticked as a day off, so no working day can be found." : "That is outside the years 1 to 9999."}</p>
+								)
+							)}
+						</div>
+						{mode === "count" && count && (
+							<Facts
+								rows={[
+									["Calendar days", count.calendarDays.toLocaleString("en-US")],
+									[offNames.length ? `Days off (${offNames.map((n) => n.slice(0, 3)).join(", ")})` : "Days off", `− ${count.daysOff.toLocaleString("en-US")}`],
+									["Holidays on working days", `− ${count.holidays.length}`],
+								]}
+							/>
+						)}
+						{mode === "count" && count && count.holidays.length > 0 && <HolidayNames title="Taken off" days={count.holidays} />}
+						{mode === "count" && count && count.holidaysOnDaysOff.length > 0 && <HolidayNames title="Already on a day off" days={count.holidaysOnDaysOff} />}
+						{mode === "find" && between.length > 0 && <HolidayNames title="Skipped holidays" days={between} />}
+					</ToolPanel>
+				</ToolGridSide>
+			</ToolGrid>
+		</ToolShell>
+	);
+}
+
+function HolidayNames({ title, days }: { title: string; days: { day: number; name: string }[] }) {
+	const shown = days.slice(0, 20);
+	return (
+		<div className="space-y-1 text-sm">
+			<p className="font-medium">{title}</p>
+			<ul className="space-y-0.5 text-(--color-text-secondary)">
+				{shown.map((h) => (
+					<li key={h.day} className="[overflow-wrap:anywhere]">
+						{isoDate(h.day)} {WEEKDAYS[fromDay(h.day).weekday].slice(0, 3)}
+						{h.name ? `, ${h.name}` : ""}
+					</li>
+				))}
+				{days.length > shown.length && <li>and {days.length - shown.length} more</li>}
+			</ul>
 		</div>
 	);
 }

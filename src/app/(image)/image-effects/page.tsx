@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Image Effects",
-	description: "21 effects: duotone, halftone, sketch, emboss, edges, posterize and more. Free Image Effects on SopKit. Runs locally in your browser, with no signup or install.",
+	name: "Photo Effects",
+	description: "Try 20 photo effects on one page: sketch, halftone, duotone, emboss, solarize, tint, pixel art and more. Each setting is explained with what it changes.",
 	route: "/image-effects",
 	category: "image",
 });

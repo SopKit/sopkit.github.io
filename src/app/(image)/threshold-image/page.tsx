@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Black & White Threshold",
-	description: "Pure black and white, adjustable cutoff. Free Black & White Threshold on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Image Threshold (Pure Black and White)",
+	description: "Turn an image into pure black and white with your own cutoff from 0 to 255 or an automatic one. Made for engraving, stencils, stamps and scans. Saves PNG.",
 	route: "/threshold-image",
 	category: "image",
 });

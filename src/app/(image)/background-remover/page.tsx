@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Background Remover",
-	description: "Private Background Remover: privately process images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Remove a plain backdrop or cut out a person, and save a transparent PNG. The AI model for people is a 3.6 MB download and runs on your device.",
 	route: "/background-remover",
 	category: "image",
 });

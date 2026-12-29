@@ -1,4 +1,3 @@
-import { lazy } from 'react';
 import { compareNumber, LosslessNumber, stringify } from 'lossless-json';
 import { area, files, output, pick } from './common.js';
 import { parseLocalXml } from './local-xml.js';
@@ -261,10 +260,8 @@ async function wktToGeojson(source, { format }) {
 }
 
 export const geoConverters = {
-  'gpx-to-geojson': { Component: lazy(() => import('@/components/tools/workspaces/geo/GpxToGeojson')) },
   'kml-to-geojson': converter('KML', '.kml,.xml,application/vnd.google-earth.kml+xml', kmlExample, kmlToGeojson),
   'wkt-to-geojson': converter('WKT', '.wkt,.txt,text/plain', wktExample, wktToGeojson, [
     pick('format', 'Output shape', ['FeatureCollection', 'GeometryCollection', 'Geometry']),
   ], 'Or paste WKT in EPSG:4326 (longitude then latitude)'),
-  'geojson-to-wkt': { Component: lazy(() => import('@/components/tools/workspaces/geo/GeojsonToWkt')) },
 };

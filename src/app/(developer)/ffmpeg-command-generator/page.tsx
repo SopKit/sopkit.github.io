@@ -7,7 +7,7 @@ import { generateToolMetadata } from "@/lib/seo";
 export const metadata = generateToolMetadata({
 	name: "FFmpeg Command Generator",
 	description:
-		"Generate FFmpeg commands for video conversion, compression, trimming, GIF creation, audio extraction, and common encoding workflows with codec, bitrate, resolution, and filter controls.",
+		"Get a ready FFmpeg command to compress, trim, convert, join or resize video, extract audio or make a GIF. Every flag explained, tested with FFmpeg 8.",
 	route: "/ffmpeg-command-generator",
 	category: "developer",
 });

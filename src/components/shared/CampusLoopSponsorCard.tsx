@@ -11,7 +11,8 @@ interface CampusLoopSponsorCardProps {
 }
 
 /**
- * Exclusive sponsor showcase for CampusLoop (https://campusloop.space/).
+ * Card for CampusLoop (https://campusloop.space/). It belongs to the maintainer of this site, as the about
+ * page says, so the card must not call it a sponsor.
  * Uses static sizing on the local logo asset to guarantee zero CLS.
  */
 export function CampusLoopSponsorCard({
@@ -26,8 +27,8 @@ export function CampusLoopSponsorCard({
 				href={url}
 				target="_blank"
 				rel="noopener noreferrer"
-				title={`${name} — Official Sponsor`}
-				aria-label={`Visit ${name}, Official Sponsor`}
+				title={`${name}: our other project`}
+				aria-label={`Visit ${name}, our other project`}
 				className={cn(
 					"flex h-9 w-9 items-center justify-center rounded-xl border-2 border-primary/40 bg-primary/10 hover:border-primary transition-colors",
 					className,
@@ -49,7 +50,7 @@ export function CampusLoopSponsorCard({
 	if (variant === "banner") {
 		return (
 			<aside
-				aria-label={`Sponsored by ${name}`}
+				aria-label={`Our other project: ${name}`}
 				className={cn(
 					"rounded-2xl border-2 border-primary/35 bg-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs",
 					className,
@@ -69,7 +70,7 @@ export function CampusLoopSponsorCard({
 						<div className="flex flex-wrap items-center gap-2">
 							<span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary">
 								<Sparkles className="h-3 w-3" aria-hidden="true" />
-								Official Sponsor
+								Our other project
 							</span>
 							<span className="text-base font-extrabold text-foreground">
 								{name}

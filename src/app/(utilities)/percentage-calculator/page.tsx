@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Percentage Calculator",
-	description: "Private Percentage Calculator: privately calculate web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Four percentage sums in one place: X% of a number, what percent one number is of another, increase or decrease, and the price before or after a discount.",
 	route: "/percentage-calculator",
 	category: "utilities",
 });

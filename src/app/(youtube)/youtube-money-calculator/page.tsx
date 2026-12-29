@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "YouTube Money Calculator",
-	description: "Private YouTube Money Calculator: privately generate YouTube content entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Turn views into a range of YouTube earnings from a low and a high RPM or CPM. Shorts have their own rates, and every assumption is shown.",
 	route: "/youtube-money-calculator",
 	category: "youtube",
 });

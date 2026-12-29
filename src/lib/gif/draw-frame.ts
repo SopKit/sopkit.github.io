@@ -77,14 +77,17 @@ export function drawFrameToImageData(
 	width: number,
 	height: number,
 	mode: FitMode,
-	backgroundHex: string,
+	/** Null leaves the canvas see-through. */
+	backgroundHex: string | null,
 ): ImageData {
 	canvas.width = width;
 	canvas.height = height;
 	const ctx = canvas.getContext("2d", { willReadFrequently: true });
 	if (!ctx) throw new Error("Canvas 2D context unavailable");
-	ctx.fillStyle = backgroundHex;
-	ctx.fillRect(0, 0, width, height);
+	if (backgroundHex !== null) {
+		ctx.fillStyle = backgroundHex;
+		ctx.fillRect(0, 0, width, height);
+	}
 	ctx.imageSmoothingEnabled = true;
 	ctx.imageSmoothingQuality = "high";
 	const rect = computeFitRect(image.naturalWidth, image.naturalHeight, width, height, mode);

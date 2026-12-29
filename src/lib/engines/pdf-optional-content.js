@@ -1,5 +1,5 @@
 import {
-  EncryptedPDFError, PDFArray, PDFContext, PDFDict, PDFDocument, PDFHexString,
+  PDFArray, PDFContext, PDFDict, PDFDocument, PDFHexString,
   PDFName, PDFNumber, PDFObjectParser, PDFRawStream, PDFRef, PDFString,
 } from 'pdf-lib';
 import { output, pretty } from './common.js';
@@ -12,6 +12,8 @@ const maxXrefObject = 8_388_607;
 const syntax = new TextDecoder('windows-1252');
 const encode = new TextEncoder();
 const key = PDFName.of;
+// pdf-lib's EncryptedPDFError is compiled to ES5, so instanceof does not recognise it.
+const isEncryptedError = error => /is encrypted/i.test(error?.message ?? '');
 const raw = (dictionary, name) => dictionary instanceof PDFDict ? dictionary.get(key(name)) : undefined;
 const lookup = (dictionary, name) => dictionary instanceof PDFDict ? dictionary.lookup(key(name)) : undefined;
 const pdfName = value => value instanceof PDFName ? value.decodeText() : null;
@@ -336,7 +338,7 @@ export async function pdfOptionalContent(file, { operation = 'Inspect', visibili
     pdf = await PDFDocument.load(bytes, { updateMetadata: false, throwOnInvalidObject: true });
     pdf.getPageCount();
   } catch (error) {
-    if (error instanceof EncryptedPDFError) throw new Error('Unlock this PDF before inspecting or editing its layers.');
+    if (isEncryptedError(error)) throw new Error('Unlock this PDF before inspecting or editing its layers.');
     throw new Error('The PDF could not be opened.');
   }
   signal?.throwIfAborted();

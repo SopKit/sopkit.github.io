@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Random Hex Generator",
-	description: "Secure random hexadecimal strings. Free Random Hex Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Generate random hex by bytes or by digits, up to 500 values, with capitals or 0x if needed. 32 bytes give a 64-digit, 256-bit key.",
 	route: "/random-hex",
 	category: "security",
 });

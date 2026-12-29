@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Fuel Cost Calculator",
-	description: "Enter trip distance, your vehicle's fuel economy and the fuel price per litre to see how many litres you'll need and the estimated total trip cost.",
+	description: "Work out the fuel and money for a drive from distance, mileage and price. For km and litres or miles and gallons, with return trip and a split by person.",
 	route: "/fuel-cost-calculator",
 	category: "calculators",
 });

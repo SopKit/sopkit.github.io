@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "CGPA to Percentage Calculator",
-	description: "Enter your CGPA and pick a conversion factor to get its equivalent percentage instantly, with the standard 9.5 factor as the default. Free, no signup, and nothing to install.",
+	description: "Convert CGPA to percentage with your own university's rule: 9.5, VTU's minus 0.75, or any other. See how the rules differ, or work back to a CGPA.",
 	route: "/cgpa-to-percentage-calculator",
 	category: "calculators",
 });

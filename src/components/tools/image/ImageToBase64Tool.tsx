@@ -1,228 +1,156 @@
 "use client";
 
-import { useState, useCallback, useRef } from "react";
-import { 
-    Upload, 
-    Copy, 
-    ImageIcon,
-    ShieldCheck,
-    Check,
-    FileText,
-    Settings,
-    Code
-} from "lucide-react";
+import { Check, Copy, FileText } from "lucide-react";
+import { useState } from "react";
+import {
+	ToolDropzone,
+	ToolFileBar,
+	ToolGrid,
+	ToolGridMain,
+	ToolGridSide,
+	ToolPanel,
+	ToolPreviewFrame,
+	ToolSectionTitle,
+	ToolShell,
+} from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { toast } from "sonner";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import { trackToolAction } from "@/lib/analytics";
+import { imageKind } from "@/lib/image/base64-image";
+import { baseName, saveBlob } from "@/lib/image/print-render";
+
+const TOOL_ID = "image-to-base64";
+/** Showing megabytes of text freezes a page, so only the start is shown. Copy and Save always use all of it. */
+const SHOWN = 1200;
+
+interface Encoded {
+	name: string;
+	mime: string;
+	bytes: number;
+	uri: string;
+}
+
+const FORMS: { id: string; label: string; make: (uri: string) => string }[] = [
+	{ id: "uri", label: "Data URI", make: (uri) => uri },
+	{ id: "raw", label: "Base64 only", make: (uri) => uri.slice(uri.indexOf(",") + 1) },
+	{ id: "html", label: "HTML img tag", make: (uri) => `<img src="${uri}" alt="">` },
+	{ id: "css", label: "CSS background", make: (uri) => `background-image: url("${uri}");` },
+];
+
+/** A green tick on a transparent square, so the page shows the four forms before a file is added. */
+const SAMPLE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path fill="none" stroke="#16a34a" stroke-width="3" d="m4 12 5 5L20 6"/></svg>';
+const SAMPLE: Encoded = { name: "tick.svg (example)", mime: "image/svg+xml", bytes: SAMPLE_SVG.length, uri: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMxNmEzNGEiIHN0cm9rZS13aWR0aD0iMyIgZD0ibTQgMTIgNSA1TDIwIDYiLz48L3N2Zz4=" };
+
+const formatSize = (bytes: number) => (bytes < 1024 ? `${bytes} bytes` : bytes < 1_048_576 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1_048_576).toFixed(2)} MB`);
+
+function readAsUri(blob: Blob): Promise<string> {
+	return new Promise((resolve, reject) => {
+		const reader = new FileReader();
+		reader.onload = () => resolve(String(reader.result));
+		reader.onerror = () => reject(new Error("The browser could not read this file."));
+		reader.readAsDataURL(blob);
+	});
+}
 
 export default function ImageToBase64Tool() {
-    const [file, setFile] = useState<File | null>(null);
-    const [base64, setBase64] = useState<string>("");
-    const [copiedFormat, setCopiedFormat] = useState<string | null>(null);
-    const fileInputRef = useRef<HTMLInputElement>(null);
+	const [image, setImage] = useState<Encoded>(SAMPLE);
+	const [error, setError] = useState("");
+	const [copied, setCopied] = useState("");
 
-    const onFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-        const selectedFile = e.target.files?.[0];
-        if (selectedFile && selectedFile.type.startsWith("image/")) {
-            setFile(selectedFile);
-            setBase64("");
-            setCopiedFormat(null);
+	const open = async (file: File) => {
+		setError("");
+		try {
+			const bytes = new Uint8Array(await file.arrayBuffer());
+			const kind = imageKind(bytes);
+			if (!kind) throw new Error(`${file.name} is not a picture this page knows. Use PNG, JPG, GIF, WebP, AVIF, SVG, ICO or BMP.`);
+			// The type comes from the bytes: a wrong file extension would otherwise put a wrong label in the data URI.
+			const uri = await readAsUri(new Blob([bytes], { type: kind.mime }));
+			setImage({ name: file.name, mime: kind.mime, bytes: bytes.length, uri });
+			trackToolAction(TOOL_ID, "complete");
+		} catch (reason) {
+			setError(reason instanceof Error ? reason.message : String(reason));
+		}
+	};
 
-            const reader = new FileReader();
-            reader.onload = () => {
-                setBase64(reader.result as string);
-                toast.success("Image converted to Base64 string successfully.");
-            };
-            reader.readAsDataURL(selectedFile);
-        } else if (selectedFile) {
-            toast.error("Please select a valid image file");
-        }
-        e.target.value = "";
-    }, []);
+	const copy = async (id: string, text: string) => {
+		try {
+			await navigator.clipboard.writeText(text);
+			setCopied(id);
+			setTimeout(() => setCopied((old) => (old === id ? "" : old)), 1800);
+			trackToolAction(TOOL_ID, "copy");
+		} catch {
+			setError("The browser blocked the clipboard. Use Save .txt instead.");
+		}
+	};
 
-    const formatSize = (bytes: number) => {
-        if (bytes === 0) return "0 Bytes";
-        const k = 1024;
-        const sizes = ["Bytes", "KB", "MB"];
-        const i = Math.floor(Math.log(bytes) / Math.log(k));
-        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
-    };
+	const text = FORMS[1].make(image.uri);
 
-    const getSnippet = (format: string) => {
-        if (!base64) return "";
-        switch (format) {
-            case "raw":
-                return base64.split(",")[1] || base64;
-            case "datauri":
-                return base64;
-            case "html":
-                return `<img src="${base64}" alt="Base64 Image" />`;
-            case "css":
-                return `background-image: url("${base64}");`;
-            default:
-                return base64;
-        }
-    };
-
-    const copySnippet = (format: string) => {
-        const text = getSnippet(format);
-        if (!text) return;
-        navigator.clipboard.writeText(text);
-        setCopiedFormat(format);
-        setTimeout(() => setCopiedFormat(null), 1500);
-        toast.success(`Copied ${format.toUpperCase()} snippet!`);
-    };
-
-    return (
-        <div className="space-y-8 max-w-4xl mx-auto">
-            {/* Privacy Badge */}
-            <div className="flex items-center gap-2 p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-sm backdrop-blur-sm">
-                <ShieldCheck className="h-4.5 w-4.5 text-emerald-500 shrink-0" />
-                <span>🔒 Browser-Based Sandbox: Base64 encoding is performed entirely inside browser memory. Your image never leaves your device.</span>
-            </div>
-
-            {/* Header Section */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card/20 p-6 border border-border/40 backdrop-blur-sm rounded-2xl">
-                <div className="flex items-center gap-4">
-                    <div className="p-3 bg-primary/10 text-primary rounded-xl">
-                        <Code className="h-6 w-6" />
-                    </div>
-                    <div>
-                        <h2 className="text-xl font-bold">Image to Base64 Encoder</h2>
-                        <p className="text-xs text-muted-foreground">Convert images into standard Base64 data URIs, HTML image tags, or CSS attributes locally</p>
-                    </div>
-                </div>
-                <div className="flex items-center gap-2">
-                    <Button 
-                        variant="outline" 
-                        onClick={() => fileInputRef.current?.click()}
-                        className="border-border hover:bg-muted/40 text-xs font-bold"
-                    >
-                        <Upload className="mr-2 h-4 w-4" /> {file ? "Change Image" : "Select Image"}
-                    </Button>
-                </div>
-                <input 
-                    type="file" 
-                    accept="image/*" 
-                    className="hidden" 
-                    ref={fileInputRef}
-                    onChange={onFileChange}
-                />
-            </div>
-
-            {/* Main Content & Formats Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-                <div className="lg:col-span-3 space-y-6">
-                    {!file ? (
-                        <div 
-                            onClick={() => fileInputRef.current?.click()}
-                            className="group cursor-pointer flex flex-col items-center justify-center p-12 md:p-24 border-2 border-dashed border-border/40 hover:border-primary/40 bg-card/25 hover:bg-card/40 transition-all rounded-2xl text-center"
-                        >
-                            <div className="p-6 bg-primary/5 rounded-2xl group-hover:scale-115 transition-all shadow-sm">
-                                <ImageIcon className="h-12 w-12 text-primary/40 group-hover:text-primary/60" />
-                            </div>
-                            <h3 className="mt-6 text-lg font-bold">Upload Image to Encode</h3>
-                            <p className="mt-2 text-xs text-muted-foreground max-w-xs leading-relaxed">
-                                Upload a PNG, JPG, WebP, or SVG. We encode it locally to produce copy-paste ready data representations.
-                            </p>
-                        </div>
-                    ) : (
-                        <div className="space-y-6">
-                            <Card className="border border-border/40 bg-white overflow-hidden shadow-lg rounded-2xl">
-                                <div className="bg-muted/15 border-b border-border/20 py-4 px-6 flex flex-row items-center justify-between">
-                                    <div className="flex items-center gap-2 text-foreground">
-                                        <ImageIcon className="h-4 w-4 text-primary" />
-                                        <span className="text-xs font-bold uppercase tracking-wider truncate max-w-xs">{file.name}</span>
-                                    </div>
-                                    <Badge variant="outline" className="border-primary/20 text-primary uppercase text-[9px] font-bold">Base64 Encoded</Badge>
-                                </div>
-                                <div className="p-8 flex items-center justify-center bg-muted/5 min-h-[220px]">
-                                    {base64 && (
-                                        <img 
-                                            src={base64} 
-                                            alt="Preview" 
-                                            className="max-h-[200px] object-contain rounded-xl border shadow" 
-                                        />
-                                    )}
-                                </div>
-                            </Card>
-
-                            {/* Snippets Area */}
-                            {base64 && (
-                                <div className="space-y-4">
-                                    {[
-                                        { id: "datauri", label: "Data URI (Source URL)" },
-                                        { id: "raw", label: "Raw Base64 String" },
-                                        { id: "html", label: "HTML Image Tag" },
-                                        { id: "css", label: "CSS Background-Image" }
-                                    ].map((fmt) => (
-                                        <div key={fmt.id} className="space-y-1.5">
-                                            <div className="flex justify-between items-center px-1">
-                                                <Label className="text-[10px] font-bold text-muted-foreground uppercase">{fmt.label}</Label>
-                                                <Button 
-                                                    variant="ghost" 
-                                                    size="sm" 
-                                                    onClick={() => copySnippet(fmt.id)}
-                                                    className="h-7 text-[10px] font-bold gap-1 px-2.5 rounded-lg border hover:bg-muted"
-                                                >
-                                                    {copiedFormat === fmt.id ? (
-                                                        <><Check className="w-3 h-3 text-emerald-500" /> Copied</>
-                                                    ) : (
-                                                        <><Copy className="w-3 h-3 text-primary" /> Copy</>
-                                                    )}
-                                                </Button>
-                                            </div>
-                                            <Textarea 
-                                                readOnly 
-                                                value={getSnippet(fmt.id)} 
-                                                className="font-mono text-xs leading-normal bg-background/50 h-20 resize-none border-border/30 rounded-xl" 
-                                            />
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-                    )}
-                </div>
-
-                {/* Right Side Stats Panel */}
-                <div className="space-y-4">
-                    {file && (
-                        <Card className="p-5 border border-border/40 bg-card/20 backdrop-blur-sm rounded-2xl space-y-4 text-xs leading-relaxed">
-                            <h4 className="font-bold text-sm text-foreground flex items-center gap-1.5">
-                                <FileText className="w-4 h-4 text-primary" /> Properties
-                            </h4>
-                            
-                            <div className="space-y-2 text-muted-foreground">
-                                <div className="flex justify-between py-1 border-b border-border/10">
-                                    <span>File size:</span>
-                                    <span className="font-bold text-foreground">{formatSize(file.size)}</span>
-                                </div>
-                                <div className="flex justify-between py-1 border-b border-border/10">
-                                    <span>Format:</span>
-                                    <span className="font-bold text-foreground uppercase">{file.type.split("/")[1] || "Image"}</span>
-                                </div>
-                                <div className="flex justify-between py-1">
-                                    <span>String length:</span>
-                                    <span className="font-bold text-foreground font-mono">{base64.length.toLocaleString()} chars</span>
-                                </div>
-                            </div>
-                        </Card>
-                    )}
-
-                    <Card className="p-5 border border-border/40 bg-card/20 backdrop-blur-sm rounded-2xl space-y-4 text-xs leading-relaxed">
-                        <h4 className="font-bold text-sm text-foreground flex items-center gap-1.5">
-                            <Settings className="w-4 h-4 text-primary" /> Use cases
-                        </h4>
-                        <p className="text-muted-foreground">
-                            Use Base64 data URIs to inline small icons and vector assets directly in HTML templates or CSS stylesheets, reducing HTTP network overhead.
-                        </p>
-                    </Card>
-                </div>
-            </div>
-        </div>
-    );
+	return (
+		<ToolShell>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolDropzone
+							title="Drop a picture here or click to browse"
+							subtitle="PNG, JPG, GIF, WebP, AVIF, SVG, ICO or BMP. The file is encoded byte for byte."
+							accept="image/*,.svg,.ico"
+							onFiles={([file]) => void open(file)}
+						/>
+						{error && (
+							<div role="alert" className="rounded-(--radius-element) border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+								{error}
+							</div>
+						)}
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<ToolPanel>
+						<ToolSectionTitle title="Picture" />
+						<ToolPreviewFrame className="sopkit-checker flex min-h-32 items-center justify-center p-3">
+							{/* eslint-disable-next-line @next/next/no-img-element */}
+							<img src={image.uri} alt={image.name} className="max-h-40 max-w-full object-contain" />
+						</ToolPreviewFrame>
+						<ToolFileBar>
+							<span className="min-w-0 truncate text-sm">{image.name}</span>
+						</ToolFileBar>
+						<div role="status">
+						<dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
+							<dt className="text-(--color-text-secondary)">Type</dt>
+							<dd className="text-right">{image.mime}</dd>
+							<dt className="text-(--color-text-secondary)">File</dt>
+							<dd className="text-right">{formatSize(image.bytes)}</dd>
+							<dt className="text-(--color-text-secondary)">As Base64</dt>
+							<dd className="text-right">{`${formatSize(text.length)} (+${Math.round((text.length / image.bytes - 1) * 100)}%)`}</dd>
+						</dl>
+						</div>
+					</ToolPanel>
+				</ToolGridSide>
+			</ToolGrid>
+			<ToolPanel>
+				{FORMS.map(({ id, label, make }) => {
+					const full = make(image.uri);
+					return (
+						<section key={id} aria-label={label} className="space-y-2">
+							<div className="flex flex-wrap items-center justify-between gap-2">
+								<h2 className="text-sm font-semibold">{label}</h2>
+								<div className="flex gap-2">
+									<Button type="button" size="sm" variant="outline" aria-label={`Copy ${label}`} onClick={() => void copy(id, full)}>
+										{copied === id ? <Check aria-hidden="true" className="h-4 w-4" /> : <Copy aria-hidden="true" className="h-4 w-4" />}
+										{copied === id ? "Copied" : "Copy"}
+									</Button>
+									<Button type="button" size="sm" variant="outline" aria-label={`Save ${label} as a text file`} onClick={() => saveBlob(new Blob([full], { type: "text/plain" }), `${baseName(image.name)}-${id}.txt`)}>
+										<FileText aria-hidden="true" className="h-4 w-4" />
+										Save .txt
+									</Button>
+								</div>
+							</div>
+							<pre className="max-h-32 overflow-y-auto whitespace-pre-wrap break-all rounded-(--radius-element) border border-(--color-border) bg-(--color-background-muted) p-3 font-mono text-xs">
+								{full.slice(0, SHOWN)}
+							</pre>
+							{full.length > SHOWN && <p className="text-xs text-(--color-text-secondary)">{`First ${SHOWN.toLocaleString("en-US")} of ${full.length.toLocaleString("en-US")} characters shown. Copy takes all of them.`}</p>}
+						</section>
+					);
+				})}
+			</ToolPanel>
+		</ToolShell>
+	);
 }

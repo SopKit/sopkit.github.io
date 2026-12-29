@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "PDF Structure Inspector",
-	description: "Version, pages, fonts, attachments, color spaces and annotations. Free PDF Structure Inspector on SopKit. Runs locally in your browser, no signup.",
+	name: "PDF Inspector",
+	description: "See a PDF's version, fonts, colors, image resolution, protection, scripts and what makes it large. It reports only and does not validate PDF/A.",
 	route: "/pdf-structure",
 	category: "pdf",
 });

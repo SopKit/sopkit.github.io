@@ -15,7 +15,7 @@ export function buildSecurityHeaders(): Record<string, string> {
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob: https:",
     "media-src 'self' blob:",
-    "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://pagead2.googlesyndication.com https://api.openai.com https://huggingface.co https://cdn-lfs.huggingface.co https://cdn-lfs.hf.co https://*.hf.co",
+    "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://pagead2.googlesyndication.com https://api.openai.com https://image.pollinations.ai https://huggingface.co https://cdn-lfs.huggingface.co https://cdn-lfs.hf.co https://*.hf.co",
     "worker-src 'self' blob:",
     "frame-src 'self' https://googleads.g.doubleclick.net",
     "object-src 'none'",

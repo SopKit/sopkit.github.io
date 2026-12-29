@@ -6,7 +6,7 @@ import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
 	name: "Security Headers Checker",
-	description: "Analyze website security headers like CSP, HSTS, X-Frame-Options, and more. Get a security score and recommendations.",
+	description: "Check HSTS, Content-Security-Policy, framing and nosniff on a live site or in pasted headers. Shows values that browsers ignore. No letter grade.",
 	route: "/security-headers-checker",
 	category: "privacy-tools",
 });

@@ -23,38 +23,38 @@ export interface BlogArticle {
 export const blogs: BlogArticle[] = [
 	{
 		slug: "how-to-master-ai-image-generation-2026-guide",
-		title: "How to Master AI Image Generation: A Guide for Creators",
-		description: "Master the art of AI image generation with this guide. Learn prompt engineering, style mixing, and how to use free online generators without signup.",
+		title: "How to Write Prompts for AI Image Generators",
+		description: "How to describe a picture so that an AI model draws what you mean: subject, place and light, the right shape, a seed to repeat it, and what the free limit is.",
 		date: "2026-06-04",
-		dateModified: "2026-11-12",
+		dateModified: "2026-12-30",
 		readTimeMinutes: 12,
 		featuredToolRoutes: ["/ai-image-generator"],
-		intro: "AI image generation has evolved from a novelty to an everyday design aid for bloggers, marketers, and indie teams. In practice, getting usable images from text prompts requires clear visual direction rather than random buzzwords. This guide breaks down how to write reliable prompts, adjust aspect ratios, and stay transparent about privacy when using cloud-backed image APIs.",
+		intro: "An image model draws what you describe, and fills every gap with a guess. This guide shows how to describe a picture so that fewer gaps remain, which shape to ask for, how to repeat a result, and what happens to your words when the drawing is done by an outside service.",
 		sections: [
 			{
 				heading: "Structuring Prompts That Produce Consistent Results",
 				paragraphs: [
 					"Effective image prompts describe five concrete elements in order: subject, action or pose, lighting, composition/framing, and surface texture. Instead of stacking vague adjectives like 'ultra realistic 8k masterpiece', specify concrete camera and lighting cues such as 'soft overcast window light, shallow depth of field, 50mm lens framing'.",
-					"Testing one variable at a time—holding the subject constant while swapping lighting or palette—makes iterative refinement far faster. The AI Image Generator lets you save local history and favorite prompt seeds inside browser storage so you can revisit variations without losing earlier drafts."
+					"Change one thing at a time. Keep the subject and swap the light or the style, and you can see what each word does. In the AI Image Generator, Use these settings again brings back the words, shape and seed of an earlier picture on the page. Nothing is stored after you close the page, so save the pictures you want to keep."
 				],
 				toolRoutes: ["/ai-image-generator"]
 			},
 			{
-				heading: "Practical Aspects: Aspect Ratios, Seeds & External API Behavior",
+				heading: "Shape, seed and the outside service",
 				paragraphs: [
-					"Match your aspect ratio before generating rather than cropping later: 16:9 fits wide hero headers, 1:1 works cleanly for avatars and social tiles, and 9:16 suits mobile stories. Keeping a consistent numeric seed helps reproduce compositions cleanly across a series.",
-					"Unlike pure local Canvas or WebAssembly filters on SopKit, cloud image generation forwards your text prompt to the third-party Pollinations inference service to synthesize pixels. Avoid placing confidential client names, unreleased product blueprints, or personal data inside prompts sent to any remote image API."
+					"Choose the shape before you generate, because cropping later throws pixels away: 16:9 for a wide header, 1:1 for an avatar, 9:16 for a phone story. The free service delivers small pictures. The square is 768 by 768 pixels and the wide shape 1,024 by 576, which is enough for a web page and too little for a poster. The same words, shape and seed number gave us the same picture twice.",
+					"Most tools on SopKit work on your own device. This one does not: your description goes to Pollinations, an outside service, which draws the picture and allows one free picture every 45 seconds. Leave out client names, unreleased products and personal details."
 				]
 			}
 		],
 		faqs: [
 			{
 				question: "Does AI image generation run locally or on a remote server?",
-				answer: "Prompts entered in the AI Image Generator are sent to the external Pollinations image synthesis API rather than generated offline on your CPU. Your prompt history and favorites list, however, are stored only in your browser's local storage."
+				answer: "On a remote server. The AI Image Generator sends your description to Pollinations and shows the picture that comes back. SopKit does not store the description or the picture."
 			},
 			{
 				question: "How can I keep a consistent visual style across multiple images?",
-				answer: "Reuse the exact lighting phrases, medium keywords (such as editorial watercolor or flat vector illustration), and fixed seed number between generations."
+				answer: "Reuse the same words for light and medium, such as \"flat vector illustration\", and the same style setting. A fixed seed keeps the composition close when you change a single word."
 			},
 			{
 				question: "Can I use generated images commercially?",
@@ -168,9 +168,9 @@ export const blogs: BlogArticle[] = [
 			{
 				heading: "Choose the voice",
 				paragraphs: [
-					"Our Text to Speech page has three tabs. Local model runs Kokoro, a voice model with American and British English voices. It downloads once, then works on your device, and you can save the result as a WAV file.",
-					"System voice uses the voices your phone or computer already has, which may include Hindi and other languages. It starts at once, but a browser cannot save that sound as a file.",
-					"OpenAI API uses your own key and sends the script to OpenAI, which may charge for it. For anything confidential, stay with the first two.",
+					"Our Text to Speech page has two tabs. Make an audio file runs Kokoro, a voice model with 28 American and British English voices. It downloads once, about 90 MB, then works on your device, and you can save the result as MP3 or WAV.",
+					"Read aloud now uses the voices your phone or computer already has, which may include Hindi and other languages. It starts at once, but a browser cannot save that sound as a file.",
+					"Your script stays on your device in the first tab. In the second, a voice with \"online\" in its name is spoken by a server of the browser maker, so choose another one for anything confidential.",
 					"Try the same three sentences with several voices before you decide. A voice that is pleasant for ten seconds can tire a listener after ten minutes.",
 				],
 				toolRoutes: ["/text-to-speech"],
@@ -180,15 +180,15 @@ export const blogs: BlogArticle[] = [
 				paragraphs: [
 					"Paste two or three sentences first and listen for names, numbers and pauses. Correct the script, not the audio. When the sample is right, do the whole text, up to 4,096 characters at a time.",
 					"Speaking pace is worth a small change. Instructions are easier to follow a little slower than normal, around 0.9.",
-					"Make long scripts in parts, one per section. If a sentence is wrong later, you replace one part and not the whole recording.",
+					"Make long scripts in parts, one per section. If a sentence is wrong later, you replace one part and not the whole recording. Plan some time as well: on a computer without a graphics card, 91 seconds of speech took us about five and a half minutes.",
 				],
 				toolRoutes: ["/text-to-speech"],
 			},
 			{
 				heading: "Finish the clip",
 				paragraphs: [
-					"Join the parts with the Audio Joiner, shorten long pauses with Remove Silence from Audio, or cut a section with the Audio Trimmer. All three work on your device and save WAV.",
-					"WAV is large. For a website, a message or a video editor that wants something smaller, MP4 to MP3 Converter also accepts WAV files.",
+					"Join the parts with the Audio Joiner, shorten long pauses with Remove Silence from Audio, or cut a section with the Audio Trimmer. All three work on your device and save MP3 or WAV.",
+					"Keep WAV while you are still editing, and save MP3 at the end. If you already have a finished WAV, MP4 to MP3 Converter accepts it too.",
 					"Never use a synthetic voice to make a real person appear to say something they did not say. YouTube requires creators to disclose that kind of content, and in most other places it is a bad idea with or without a label.",
 				],
 				toolRoutes: ["/audio-joiner", "/remove-silence", "/audio-trimmer", "/audio-to-mp3"],
@@ -223,7 +223,7 @@ export const blogs: BlogArticle[] = [
 				heading: "Exact SI Anchors vs Rounded Thumb Rules",
 				paragraphs: [
 					"Modern non-SI units are defined explicitly in exact SI equivalents: 1 international inch equals 25.4 millimetres by definition (not ~25.4001), 1 foot equals 0.3048 metres exactly, and 1 avoirdupois pound equals 0.45359237 kilograms.",
-					"Always keep intermediate calculations in exact base units—metres, kilograms, pascals, and kelvin—and round only once at display time. Check single values cleanly with SopKit's Length, Weight, Temperature, and Unit Converter tools."
+					"Always keep intermediate calculations in exact base units—metres, kilograms, pascals, and kelvin—and round only once at display time. To check a single value, use the Length Converter, or the Unit Converter for 17 other quantities."
 				],
 				toolRoutes: ["/length-converter", "/unit-converter"]
 			},
@@ -231,7 +231,7 @@ export const blogs: BlogArticle[] = [
 				heading: "Avoiding Ambiguous Labels in Engineering Documentation",
 				paragraphs: [
 					"Specify whether ounces refer to mass (avoirdupois oz) or fluid volume (US vs UK fl oz), distinguish metric tonnes (1,000 kg) from US short tons (907.185 kg), and separate gauge pressure from absolute pressure in fluid specs.",
-					"If a spreadsheet mixes units, convert the values first and put the unit in the column name, for example length_mm. CSV Studio does not convert units, but its Profile view helps you find columns where text such as \"12 in\" sits among the numbers."
+					"If a spreadsheet mixes units, convert the values first and put the unit in the column name, for example length_mm. The CSV Viewer and Editor does not convert units, but its Columns view shows what each column holds, so a column where text such as \"12 in\" sits among the numbers stands out."
 				],
 				toolRoutes: ["/csv-studio"]
 			}
@@ -265,7 +265,7 @@ export const blogs: BlogArticle[] = [
 				heading: "Titles that still make sense when they are cut",
 				paragraphs: [
 					"YouTube accepts up to 100 characters, but a phone or a sidebar shows only part of a long title, and where it is cut depends on the screen. Put the subject or the result first, so that the part which is always visible makes sense.",
-					"The YouTube Title Length Checker counts your characters and warns above 60. It does not show the exact cut on a phone. The YouTube Title Generator fills your topic into six fixed patterns, which can help when you are stuck."
+					"The YouTube Title Length Checker counts your characters and estimates which words are cut off in the phone feed and three other places. The YouTube Title Generator puts your topic into up to twenty fixed sentence patterns, which can help when you are stuck."
 				],
 				toolRoutes: ["/youtube-title-generator", "/youtube-title-length-checker"]
 			},
@@ -680,9 +680,9 @@ export const blogs: BlogArticle[] = [
       "heading": "Diagnosing Why a PDF Exceeds 1 MB",
       "paragraphs": [
         "Vector PDFs exported cleanly from word processors rarely exceed 200–400 KB unless they bundle unsubsetted fonts or uncompressed high-resolution photos. By contrast, scanner apps that store full-page 300–600 DPI RGB bitmaps routinely balloon past 5–15 MB for just five pages.",
-        "Check your document inside PDF Size Analyzer or Extract Images from PDF first to spot whether one oversized cover photo or high-DPI scan pages account for the bulk."
+        "Open the document in the PDF Inspector first. It shows how many of the bytes are pictures, fonts, text or attached files, and the resolution of each picture. If pictures take most of the space, Extract Images from PDF shows you which ones they are."
       ],
-      "toolRoutes": ["/pdf-size-analyzer", "/pdf-images"]
+      "toolRoutes": ["/pdf-structure", "/pdf-images"]
     },
     {
       "heading": "How to Compress Under 1 MB Cleanly",
@@ -1360,7 +1360,7 @@ export const blogs: BlogArticle[] = [
 	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 9,
 	  "featuredToolRoutes": [
-	    "/favicon-generator-pro"
+	    "/favicon-generator"
 	  ],
 	  "intro": "A favicon looks small, but it appears in browser tabs, bookmarks, shortcuts, and other parts of the web platform. A common mistake is to export one tiny square and assume the job is done. Modern sites can use several icon sizes and formats depending on the destination. This guide explains how to prepare a clean favicon system from one source image.",
 	  "sections": [
@@ -1371,7 +1371,7 @@ export const blogs: BlogArticle[] = [
 	        "A square source with enough resolution gives you room to create several smaller derivatives. Keep the master source separate from the generated files so you can update the icon later without starting over."
 	      ],
 	      "toolRoutes": [
-	        "/favicon-generator-pro"
+	        "/favicon-generator"
 	      ]
 	    },
 	    {
@@ -1381,7 +1381,7 @@ export const blogs: BlogArticle[] = [
 	        "Generating a complete set from one source reduces the chance that a platform receives an undersized image and has to scale it poorly. It also keeps the visual mark consistent across contexts."
 	      ],
 	      "toolRoutes": [
-	        "/favicon-generator-pro"
+	        "/favicon-generator"
 	      ]
 	    },
 	    {
@@ -1822,7 +1822,7 @@ export const blogs: BlogArticle[] = [
 	  "dateModified": "2026-09-20",
 	  "readTimeMinutes": 9,
 	  "featuredToolRoutes": [
-	    "/sha256-hash-generator"
+	    "/hash-generator"
 	  ],
 	  "intro": "A SHA-256 hash is a fixed-length digest generated from input data. Developers use hashes to compare files, verify downloads, create fingerprints, and detect unexpected changes. A hash is not a reversible copy of the original file, but it is still useful for integrity checks because even a small change in the input produces a different digest.",
 	  "sections": [
@@ -1833,7 +1833,7 @@ export const blogs: BlogArticle[] = [
 	        "The important property for everyday workflows is consistency: the same input produces the same digest, while a changed input should normally produce a different one."
 	      ],
 	      "toolRoutes": [
-	        "/sha256-hash-generator"
+	        "/hash-generator"
 	      ]
 	    },
 	    {
@@ -1857,7 +1857,7 @@ export const blogs: BlogArticle[] = [
 	        "Keep a record of which algorithm was used. Comparing a SHA-256 value to an MD5 value is not meaningful just because both are hexadecimal strings."
 	      ],
 	      "toolRoutes": [
-	        "/sha256-hash-generator"
+	        "/hash-generator"
 	      ]
 	    }
 	  ],
@@ -2670,7 +2670,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "JPG vs PNG vs WebP: Which Image Format to Use",
 	  "description": "What JPG, PNG and WebP each do well, how transparency and compression differ, which format to pick for websites, forms and print, and how to convert safely.",
 	  "date": "2026-09-20",
-	  "dateModified": "2026-11-15",
+	  "dateModified": "2026-12-30",
 	  "readTimeMinutes": 6,
 	  "featuredToolRoutes": [
 	    "/image-converter",
@@ -2694,7 +2694,7 @@ export const blogs: BlogArticle[] = [
 	      "paragraphs": [
 	        "JPG, also written JPEG, uses lossy compression. It divides the image into small blocks and throws away fine detail the eye is unlikely to notice in natural scenes. The quality setting controls how much is discarded: at 90% most photos look unchanged, while at 40% you start seeing blocky patches in skies and smudged edges.",
 	        "That approach suits photographs and suits them well. It fails on sharp, flat graphics. Text, line art and screenshots develop a halo of speckles around every edge because those hard transitions are exactly the detail JPG discards.",
-	        "JPG also has no transparency. When a transparent image is saved as JPG, the transparent areas have to be filled with a colour. The SopKit Image Converter fills them with white so you do not get black boxes behind logos.",
+	        "JPG also has no transparency. When a transparent image is saved as JPG, the transparent areas have to be filled with a colour. The SopKit Image Converter fills them with white, or with another color you pick, so you do not get black boxes behind logos.",
 	        "Every time a JPG is edited and saved again, it is compressed again and loses a little more. Edit from the original, not from a JPG that has already been saved several times."
 	      ]
 	    },
@@ -2722,10 +2722,10 @@ export const blogs: BlogArticle[] = [
 	    {
 	      "heading": "How to convert between formats",
 	      "paragraphs": [
-	        "The SopKit Image Converter reads any image your browser can open, draws it onto a canvas and saves it in the format you choose: PNG, JPG or WebP. You can add several files at once and convert them in a batch, and the files are processed on your device rather than uploaded.",
-	        "For JPG and WebP output a quality slider sets the compression, and it starts at 90%. For PNG the slider is disabled, because PNG is lossless and has no quality setting.",
-	        "The converter also lists BMP. Browsers are only required to encode PNG from a canvas, and most can also produce JPG and WebP, but few can write BMP, so a BMP request may come back as a PNG. If you truly need BMP, check the downloaded file's type.",
-	        "Format conversion also removes camera metadata such as GPS location and the camera model, because the new file is rebuilt from pixels. That is usually welcome before sharing a photo publicly."
+	        "The SopKit Image Converter reads JPG, PNG, WebP, HEIC, AVIF, TIFF, SVG, GIF and four more formats, and saves JPG, PNG, WebP or BMP. You can add a mixed batch, and every file comes out in the format you choose. The files are processed on your device rather than uploaded.",
+	        "For JPG and WebP a quality slider sets the compression. It starts at 90 for JPG and at 80 for WebP. PNG and BMP have no quality setting, because they lose nothing.",
+	        "BMP is the largest of the four, because it is not compressed. A photo that took 1.56 MB as JPG came out at 15.50 MB as BMP. Choose it only if a machine or an old program asks for it.",
+	        "A converted picture also loses camera data such as the GPS location and the camera model, because the new file is built from the pixels. That is usually welcome before sharing a photo publicly. If you want to keep the data, there is a switch for it. A JPG that stays a JPG is copied unchanged by default, so its data remains."
 	      ],
 	      "toolRoutes": [
 	        "/image-converter"
@@ -2734,7 +2734,7 @@ export const blogs: BlogArticle[] = [
 	    {
 	      "heading": "Converting and compressing to a size limit",
 	      "paragraphs": [
-	        "Choosing the format is often step one of two. If a form says 'JPG under 200 KB', convert to JPG first if needed, then compress. The Image Compressor offers a Target KB Size mode that searches for the highest quality that still fits the limit, and it reports clearly when a target cannot be reached without reducing the image's dimensions.",
+	        "Choosing the format is often step one of two. If a form says 'JPG under 200 KB', convert to JPG first if needed, then compress. In the Image Compressor, the tab Under a KB limit lowers the quality until the file fits, and then the number of pixels if you allow it. The list says when pixels were removed.",
 	        "A practical order for website images is: resize to the largest size the page actually displays, convert to WebP, then compress with the quality slider around 75 to 85 percent while watching the preview. Resizing first matters most; a 4000-pixel photo shown in an 800-pixel column wastes far more bytes than any format choice."
 	      ],
 	      "toolRoutes": [
@@ -2764,7 +2764,7 @@ export const blogs: BlogArticle[] = [
 	    },
 	    {
 	      "question": "Why is my image black behind the logo after converting to JPG?",
-	      "answer": "JPG cannot store transparency, so transparent areas must be filled. The SopKit converter fills them with white. If you need the transparency, save as PNG or WebP instead."
+	      "answer": "JPG cannot store transparency, so transparent areas must be filled. The SopKit converter fills them with white unless you pick another color. If you need the transparency, save as PNG or WebP instead."
 	    },
 	    {
 	      "question": "Does converting JPG to PNG improve quality?",
@@ -2772,7 +2772,7 @@ export const blogs: BlogArticle[] = [
 	    },
 	    {
 	      "question": "Are my images uploaded when I convert them?",
-	      "answer": "No. Conversion happens on a canvas in your browser and the new files are downloaded directly to your device."
+	      "answer": "No. The browser on your device converts them and saves the new files directly."
 	    }
 	  ]
 	},
@@ -3204,7 +3204,7 @@ export const blogs: BlogArticle[] = [
 	    "/json-formatter",
 	    "/url-encoder-decoder",
 	    "/xml-formatter",
-	    "/sha256-hash-generator"
+	    "/hash-generator"
 	  ],
 	  "intro": "Developers often waste time on tiny transformations: pretty-printing JSON, decoding a URL, checking a hash, formatting XML, or converting a value into a transport-safe form. These tasks are simple enough to be annoying and common enough to interrupt focus. A compact browser-based toolbox can reduce that friction when you need a one-off operation without installing another package.",
 	  "sections": [
@@ -3236,7 +3236,7 @@ export const blogs: BlogArticle[] = [
 	      ],
 	      "toolRoutes": [
 	        "/xml-formatter",
-	        "/sha256-hash-generator"
+	        "/hash-generator"
 	      ]
 	    },
 	    {
@@ -3285,7 +3285,7 @@ export const blogs: BlogArticle[] = [
 	        "When you know the taxable value, the price before GST, the calculation has two steps. GST amount = taxable value x rate / 100. Invoice total = taxable value + GST amount.",
 	        "Example 1: a service billed at Rs 2,500 at 18% GST. The tax is 2,500 x 18 / 100 = Rs 450, so the total is Rs 2,950.",
 	        "Example 2: goods worth Rs 12,000 taxed at 5%. The tax is Rs 600, and the total is Rs 12,600.",
-	        "The SopKit GST calculator does this under Mode, with Add GST to base amount (exclusive). Type the amount and the rate, and it shows the base, the tax and the total to two decimal places."
+	        "In the SopKit GST calculator, choose Add GST. Type the price and the rate, and it shows the price before GST, the tax and the price with GST to the paisa."
 	      ],
 	      "toolRoutes": [
 	        "/gst-calculator"
@@ -3315,7 +3315,7 @@ export const blogs: BlogArticle[] = [
 	        "Within one state: the tax is split equally between Central GST and State GST. An 18% supply shows CGST at 9% and SGST at 9%. On the Rs 2,500 service from Example 1, that is Rs 225 CGST plus Rs 225 SGST.",
 	        "Union territories: in a union territory without its own legislature, UTGST replaces SGST, with the same half-and-half split.",
 	        "Between two states: the whole tax is charged as Integrated GST. The same Rs 2,500 service sold to a client in another state carries Rs 450 IGST at 18%.",
-	        "The total tax is the same in every case. Only the split, and which government receives it, changes. Getting the label wrong does not change what the buyer pays, but it does create filing problems, so check where the supply is made before preparing the invoice. In the calculator, Supply type switches between Intra-state (CGST + SGST) and Inter-state (IGST)."
+	        "The total tax is the same in every case. Only the split, and which government receives it, changes. Getting the label wrong does not change what the buyer pays, but it does create filing problems, so check where the supply is made before preparing the invoice. In the calculator, the menu Buyer and seller are switches between In the same state (CGST + SGST) and In different states (IGST)."
 	      ]
 	    },
 	    {
@@ -3352,7 +3352,7 @@ export const blogs: BlogArticle[] = [
 	    {
 	      "heading": "Rounding",
 	      "paragraphs": [
-	        "GST amounts are worked out to the paisa and invoices commonly round the final total to the nearest rupee. The SopKit calculator rounds each figure to two decimals once. Accounting software that rounds tax line by line can differ from a single calculation by a few paise on a long invoice; neither is wrong, but be consistent within one invoice."
+	        "GST amounts are worked out to the paisa and invoices commonly round the final total to the nearest rupee. The SopKit calculator rounds CGST and SGST to the paisa each, so that the lines add up to the total. Accounting software that rounds tax line by line can differ from a single calculation by a few paise on a long invoice; neither is wrong, but be consistent within one invoice."
 	      ]
 	    }
 	  ],
@@ -3384,7 +3384,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How EMI Is Calculated and What Prepayment Saves",
 	  "description": "The reducing-balance EMI formula worked through on a Rs 30 lakh home loan, with the real effect of a part-prepayment, a shorter tenure and a rate change.",
 	  "date": "2026-11-15",
-	  "dateModified": "2026-11-15",
+	  "dateModified": "2026-12-30",
 	  "readTimeMinutes": 7,
 	  "featuredToolRoutes": [
 	    "/emi-calculator",
@@ -3398,7 +3398,7 @@ export const blogs: BlogArticle[] = [
 	        "Banks in India and most lenders elsewhere use the reducing-balance method. Interest is charged each month only on the principal still outstanding, and the EMI is set so that the loan reaches zero exactly at the end of the tenure.",
 	        "EMI = P x r x (1 + r)^n / ((1 + r)^n - 1)",
 	        "P is the amount borrowed. r is the monthly interest rate, which is the annual rate divided by 12 and then by 100. n is the number of monthly payments, so a 20-year loan has n = 240.",
-	        "The SopKit EMI calculator applies exactly this formula. You enter the principal, the annual rate in percent and the tenure in years, and it returns the monthly payment to two decimals. If the rate is zero it simply divides the principal by the number of months."
+	        "The SopKit EMI calculator applies exactly this formula. You enter the loan amount, the annual rate in percent and the tenure in years or months, and it returns the monthly payment to two decimals, with a table for each year. If the rate is zero it simply divides the principal by the number of months."
 	      ],
 	      "toolRoutes": [
 	        "/emi-calculator"
@@ -3429,7 +3429,7 @@ export const blogs: BlogArticle[] = [
 	        "15 years: EMI about Rs 29,542, total interest about Rs 23.18 lakh.",
 	        "20 years: EMI about Rs 26,035, total interest about Rs 32.48 lakh.",
 	        "25 years: EMI about Rs 24,157, total interest about Rs 42.47 lakh.",
-	        "Going from 20 to 25 years lowers the EMI by under Rs 1,900 a month but adds about Rs 10 lakh of interest. Going from 20 to 15 years costs about Rs 3,500 more a month and saves more than Rs 9 lakh. Try your own figures in the calculator by changing only the Years field."
+	        "Going from 20 to 25 years lowers the EMI by under Rs 1,900 a month but adds about Rs 10 lakh of interest. Going from 20 to 15 years costs about Rs 3,500 more a month and saves more than Rs 9 lakh. Try your own figures in the calculator by changing only the Tenure field."
 	      ],
 	      "toolRoutes": [
 	        "/emi-calculator"
@@ -3623,8 +3623,8 @@ export const blogs: BlogArticle[] = [
 	    {
 	      "heading": "Using the SopKit calculator",
 	      "paragraphs": [
-	        "The CGPA to Percentage calculator multiplies your CGPA by the factor you pick and shows the result to one decimal place, with the formula printed underneath so you can quote it. It offers three factors: CBSE / Standard (9.5x), Direct Ratio (10.0x) and Custom University (9.0x).",
-	        "If your university uses one of those multipliers, the calculator gives the answer directly. VTU's 2022 scheme is the 10.0x option. If your rule subtracts a number, such as the one for VTU's older schemes, or uses a table, do the calculation by hand from the published rule; the multiplier options will not match it.",
+	        "The CGPA to Percentage calculator has a menu named Conversion rule with three published rules: CGPA × 9.5, CGPA × 10 and (CGPA − 0.75) × 10, each with a note on who uses it. A table under the result shows what the other rules would give for the same CGPA.",
+	        "VTU's 2022 scheme is CGPA × 10, and its 2015, 2017 and 2018 schemes are (CGPA − 0.75) × 10. For any other formula choose Another rule and type the number to multiply by and the number to add or subtract. If your university prints a table of bands instead, use the table, because no formula will match it. Convert can also be switched to Percentage to CGPA.",
 	        "The page also has tabs named SGPA, CGPA and Marks needed, so you can compute a semester figure, the cumulative CGPA and the percentage in one place. Nothing you type is stored."
 	      ],
 	      "toolRoutes": [
@@ -3679,7 +3679,7 @@ export const blogs: BlogArticle[] = [
 	  "title": "How to Create a Strong Password You Can Remember",
 	  "description": "What actually makes a password strong, entropy worked out in bits, why random passphrases beat clever substitutions, and a simple setup you can remember.",
 	  "date": "2026-11-15",
-	  "dateModified": "2026-11-15",
+	  "dateModified": "2026-12-30",
 	  "readTimeMinutes": 7,
 	  "featuredToolRoutes": [
 	    "/password-generator",
@@ -3699,7 +3699,7 @@ export const blogs: BlogArticle[] = [
 	      "paragraphs": [
 	        "8 random lowercase letters: 26 symbols, 8 x 4.7 = about 37.6 bits.",
 	        "8 random characters from letters and digits: 62 symbols, about 47.6 bits.",
-	        "12 random characters from the SopKit generator's full set: 88 symbols, about 77.5 bits.",
+	        "12 random characters from the SopKit generator's full set: 88 symbols, about 77.5 bits. The page itself shows 77.0, because it throws away draws that miss one of the chosen types.",
 	        "16 random characters from the same set: about 103 bits.",
 	        "To make those bits concrete, assume an attacker testing ten billion guesses per second, a deliberately pessimistic figure for fast hashes. On average they find the answer after searching half the possibilities. The 37.6-bit password falls in about ten seconds. The 47.6-bit one lasts about three hours. The 77.5-bit one would take on the order of 340,000 years, and the 103-bit one far longer than the age of the universe.",
 	        "These figures only hold for passwords that are truly random. A human-chosen password of the same length has far less entropy, because people pick from a much smaller set of likely patterns."
@@ -3726,7 +3726,7 @@ export const blogs: BlogArticle[] = [
 	      "paragraphs": [
 	        "The Password Generator builds passwords from up to four character sets: uppercase letters, lowercase letters, digits and 26 symbols, 88 characters in all when every box is ticked. Length can be set anywhere from 4 to 128 characters, and the default is 16.",
 	        "Each character is picked using the browser's crypto.getRandomValues, the cryptographically secure random source built into every modern browser, rather than the predictable Math.random. The password is generated on your device and is never sent anywhere.",
-	        "The strength bar under the password is a quick guide based on length and character variety. It cannot know whether you are about to reuse the password elsewhere, which matters more than any score."
+	        "The line under the password gives its strength in bits and the time to guess it at 10 billion tries a second. It cannot know whether you are about to reuse the password elsewhere, which matters more than any score."
 	      ],
 	      "toolRoutes": [
 	        "/password-generator"
@@ -4312,6 +4312,7 @@ export const blogs: BlogArticle[] = [
 		"title": "Open HEIC Files on Windows and Android, or Convert Them",
 		"description": "Open iPhone HEIC photos on Windows 11, Windows 10, Android and Mac, make the iPhone send JPG instead, and see what is lost when you convert.",
 		"date": "2026-12-29",
+		"dateModified": "2026-12-30",
 		"readTimeMinutes": 7,
 		"featuredToolRoutes": [
 			"/heic-converter",
@@ -4359,7 +4360,7 @@ export const blogs: BlogArticle[] = [
 					"Some quality goes, usually too little to notice. JPG is a lossy format, so the picture is compressed a second time. Convert once from the original rather than from a copy that has already been converted. The JPG will not necessarily be smaller, and at high quality it can be larger than the HEIC.",
 					"Portrait mode control goes too. An iPhone can store a depth map with the photo, which is what lets you change the background blur later. A converter that redraws the picture, as SopKit's does, keeps only the blur you can see now. The extra brightness data that iPhones store for HDR screens is dropped in the same way.",
 					"Motion and sound were never in the HEIC. A Live Photo is a still picture plus a separate video file, so converting the still gives you one frame.",
-					"Date, location and camera details depend on the tool. SopKit's converter removes them, which is good for privacy but means the new file no longer records when and where it was taken. For all these reasons, keep the original HEIC and treat the JPG as a copy for sharing."
+					"Date, location and camera details depend on the tool. SopKit's converter leaves them out unless you turn on Keep date, camera and place. That is good for privacy but means the new file does not record when and where it was taken. For all these reasons, keep the original HEIC and treat the JPG as a copy for sharing."
 				],
 				"toolRoutes": [
 					"/exif-reader"
@@ -4368,7 +4369,7 @@ export const blogs: BlogArticle[] = [
 			{
 				"heading": "Convert HEIC to JPG in the browser",
 				"paragraphs": [
-					"The SopKit HEIC Converter includes its own decoder, so it does not need the Windows extensions. Add one or more photos, leave Output format on JPEG, and run it. Quality starts at 85 percent, and you can raise it for photos you plan to print. Several results can be downloaded together as a ZIP.",
+					"The HEIC to JPG Converter on SopKit brings its own decoder, so it does not need the Windows extensions. Add one or more photos and leave Save as on JPG; the conversion starts by itself. Quality starts at 90. The JPG can be larger than the HEIC, so lower the slider to about 75 if a form has a size limit. Several results can be downloaded together as a ZIP.",
 					"The width and height in pixels stay the same. Conversion happens on your device, so the photos are not uploaded. Large photos need a lot of memory, so on an older phone work in small batches."
 				],
 				"toolRoutes": [

@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Signature Resizer Under 20KB",
-	description: "Private Signature Resizer Under 20KB: privately compress exam documents entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Turn a photo of your signature into a white-background JPG under 20 KB. Starts at 350 × 150 pixels, with tabs for the SSC and IBPS range of 10 to 20 KB.",
 	route: "/signature-resizer-under-20kb",
 	category: "exam-tools",
 });

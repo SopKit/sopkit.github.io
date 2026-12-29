@@ -87,7 +87,7 @@ export function Footer() {
 										/>
 										<div className="min-w-0">
 											<div className="text-[11px] font-semibold uppercase tracking-wider text-primary">
-												Official Sponsor
+												Our other project
 											</div>
 											<div className="text-sm font-bold text-foreground truncate">
 												{SITE_CONFIG.sponsor.name}

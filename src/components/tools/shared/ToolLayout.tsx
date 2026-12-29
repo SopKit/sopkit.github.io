@@ -118,12 +118,9 @@ export interface ToolLayoutProps {
 	showHireMe?: boolean;
 }
 
+/** Pages whose heading says more than the tool's name in tools.json. Every other page uses the name. */
 const ROUTE_H1_OVERRIDES: Record<string, string> = {
-	"/image-tools": "Free Image Tools — Compress, Resize, Convert & Edit",
-	"/image-compressor": "Free Image Compressor — Reduce JPG, PNG & WebP File Size",
-	"/seo-tools": "Free SEO Tools — Audit, Analyze & Optimize Your Website",
-	"/pdf-tools": "Free PDF Tools — Merge, Split, Compress & Edit",
-	"/ai-image-generator": "Free AI Image Generator — Create Art from Text Prompts",
+	"/image-compressor": "Image Compressor for JPG, PNG, WebP and HEIC",
 };
 
 export default function ToolLayout({
@@ -220,7 +217,6 @@ export default function ToolLayout({
 	const resolvedArchetype = explicitArchetype || resolveToolArchetype(enrichedTool);
 	const workspaceClass = getArchetypeWorkspaceClass(resolvedArchetype);
 	const dataProcessing = resolveDataProcessing(enrichedTool);
-	const isDenseWorkspace = tool.id === "ai-image-generator";
 
 	const curatedArticle = hasCuratedContent ? enrichedTool.article : undefined;
 	const curatedFeatures = hasCuratedContent ? enrichedTool.features : undefined;
@@ -248,7 +244,7 @@ export default function ToolLayout({
 
 			<div className="container mx-auto px-4 pb-16 space-y-6">
 				{/* Concise, Task-First Tool Header */}
-				<header className="max-w-5xl mx-auto space-y-3 pt-1 text-left">
+				<header className="max-w-5xl mx-auto space-y-3 pt-1 text-left [overflow-wrap:anywhere]">
 					<div className="flex min-w-0 items-start justify-between gap-3">
 						<h1 className="min-w-0 font-sans text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
 							{enrichedTool.name}
@@ -291,7 +287,8 @@ export default function ToolLayout({
 				{/* Primary Tool Workspace (Visually Dominant) */}
 				{!isHubPage && (
 					<section id="tool-workspace" aria-label={`${enrichedTool.name} workspace`} className={`w-full ${workspaceClass} mx-auto transition-all scroll-mt-24 min-h-[28rem]`}>
-						<div className={`rounded-2xl border border-border/70 bg-card/60 shadow-xs overflow-hidden ${isDenseWorkspace ? "p-2.5 sm:p-3 lg:p-4" : "p-3 sm:p-5 lg:p-7"}`}>
+						{/* overflow-clip, not hidden: hidden would stop a preview inside the tool from sticking to the window. */}
+						<div className="rounded-2xl border border-border/70 bg-card/60 shadow-xs overflow-clip p-3 sm:p-5 lg:p-7">
 							{children}
 						</div>
 					</section>
@@ -323,18 +320,23 @@ export default function ToolLayout({
 
 						<AdPlacement placement="after-tool" category={tool.category} slug={tool.id} />
 
-						{/* Curated editorial documentation; each component returns null when its input is empty */}
-						<ToolArticle content={curatedArticle} title={enrichedTool.name} />
+						{/* Curated editorial documentation; each component returns null when its input is empty.
+						    A hash or a long address in the text must not make the page wider than a phone. */}
+						{showsReference && (
+							<div className="space-y-10 [overflow-wrap:anywhere]">
+								<ToolArticle content={curatedArticle} title={enrichedTool.name} />
 
-						{curatedOpportunity && (
-							<SeoOpportunityContent opportunity={curatedOpportunity} />
+								{curatedOpportunity && (
+									<SeoOpportunityContent opportunity={curatedOpportunity} />
+								)}
+
+								<ToolFeatures features={curatedFeatures} toolName={enrichedTool.name} />
+
+								<ToolSteps steps={curatedSteps} toolName={enrichedTool.name} />
+
+								<ToolFAQ faqs={curatedFaqs} toolName={enrichedTool.name} />
+							</div>
 						)}
-
-						<ToolFeatures features={curatedFeatures} toolName={enrichedTool.name} />
-
-						<ToolSteps steps={curatedSteps} toolName={enrichedTool.name} />
-
-						<ToolFAQ faqs={curatedFaqs} toolName={enrichedTool.name} />
 
 						{/* Contextual Related Tools (Compact 4-6 list) */}
 						{finalRelatedTools.length > 0 && (

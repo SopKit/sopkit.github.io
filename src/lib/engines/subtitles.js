@@ -1,11 +1,10 @@
-import { area, escapeHtml, files, number, output } from './common.js';
+import { area, files, number, output } from './common.js';
 
 const timePattern = /^(?:(\d{2,}):)?([0-5]\d):([0-5]\d)([,.])(\d{3})$/;
 const timingLine = /^(\S+)([ \t]+-->[ \t]+)(\S+)([ \t].*)?$/;
 const inlineTimestamp = /<((?:\d{2,}:)?[0-5]\d:[0-5]\d\.\d{3})>/g;
 const captionTags = /<\/?(?:font|b|i|u|s|v|c|lang|ruby|rt)(?=[.\s/>])(?:[^<>"']|"[^"]*"|'[^']*')*>|<(?:\d{2,}:)?[0-5]\d:[0-5]\d\.\d{3}>/gi;
 const srtExample = '1\n00:00:01,000 --> 00:00:03,000\nHello!\n';
-const vttExample = 'WEBVTT\n\n00:01.000 --> 00:03.000 align:start\nHello!\n';
 const sourceName = name => name ? name.replace(/\.[^.]+$/, '') : 'subtitles';
 
 function timestamp(input, vtt) {
@@ -93,28 +92,6 @@ function remapSubtitles(source, mapTime) {
   return bom + (shifted.join('\n\n') + '\n').replaceAll('\n', newline);
 }
 
-async function convertSubtitles(source, toVtt) {
-  if (source.vtt === toVtt) throw new Error('Open a ' + (toVtt ? 'SubRip (SRT)' : 'WebVTT') + ' subtitle document.');
-  const cues = source.parsed.filter(part => part.start !== undefined);
-  const { decode } = await import('he');
-  const clean = line => {
-    let cursor = 0, text = '';
-    for (const match of line.matchAll(captionTags)) {
-      text += escapeHtml(decode(line.slice(cursor, match.index)));
-      const [tag] = match;
-      if (/^<\/?[biu]>$/i.test(tag)) text += tag.toLowerCase();
-      cursor = match.index + tag.length;
-    }
-    return text + escapeHtml(decode(line.slice(cursor)));
-  };
-  const blocks = cues.map(({ start, end, captions }, index) => {
-    const timing = formatTime(start, toVtt, false) + ' --> ' + formatTime(end, toVtt, false);
-    return [...(toVtt ? [] : [String(index + 1)]), timing, ...captions.map(clean)].join('\n');
-  });
-  if (toVtt) blocks.unshift('WEBVTT');
-  return (blocks.join('\n\n') + '\n').replaceAll('\n', source.newline);
-}
-
 function tool(run, fields = [], sample = srtExample) {
   return {
     fields: [files('files', 'Open SRT or WebVTT subtitles', '.srt,.vtt,text/vtt,application/x-subrip', true, false),
@@ -139,8 +116,6 @@ export const subtitleTools = {
     if (seconds === '' || !Number.isSafeInteger(offset)) throw new Error('Enter a valid offset in seconds.');
     return { suffix: '-shifted', format: source.vtt ? 'vtt' : 'srt', content: remapSubtitles(source, time => time + offset) };
   }, [number('seconds', 'Shift by seconds', 1, undefined, undefined, 0.001)]),
-  'srt-to-vtt': tool(async source => ({ suffix: '', format: 'vtt', content: await convertSubtitles(source, true) })),
-  'vtt-to-srt': tool(async source => ({ suffix: '', format: 'srt', content: await convertSubtitles(source, false) }), [], vttExample),
   'subtitle-to-text': tool(async source => {
     const captions = (await plainSubtitleCues(source)).map(cue => cue.lines.join('\n'));
     return { suffix: '', format: 'txt', content: captions.join('\n\n') + '\n' };

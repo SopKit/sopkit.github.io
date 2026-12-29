@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PIN Generator",
-	description: "Random numeric PINs. Free PIN Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Random PINs of 3 to 32 digits, single or as a list of up to 500. Leaves out 1234, 1111, years and other codes that thieves try first.",
 	route: "/pin-generator",
 	category: "security",
 });

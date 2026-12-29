@@ -36,20 +36,11 @@ export const LOCAL_TTS_MODELS: LocalSpeechModel[] = [
 
 export const LOCAL_STT_MODELS: LocalSpeechModel[] = [
 	{
-		key: "whisper-tiny-en",
-		task: "speech-to-text",
-		modelId: "Xenova/whisper-tiny.en",
-		label: "Whisper Tiny · English",
-		description: "Smallest and quickest option for English recordings.",
-		estimatedDownload: "about 40 MB",
-		dtype: "q8",
-	},
-	{
 		key: "whisper-base-multilingual",
 		task: "speech-to-text",
 		modelId: "Xenova/whisper-base",
-		label: "Whisper Base · multilingual",
-		description: "A balanced choice for English and other supported languages.",
+		label: "Whisper Base · 99 languages",
+		description: "The best first choice for English and other widely spoken European languages.",
 		estimatedDownload: "about 80 MB",
 		dtype: "q8",
 	},
@@ -57,9 +48,18 @@ export const LOCAL_STT_MODELS: LocalSpeechModel[] = [
 		key: "whisper-small-multilingual",
 		task: "speech-to-text",
 		modelId: "Xenova/whisper-small",
-		label: "Whisper Small · multilingual",
-		description: "Larger model for stronger multilingual transcription on capable devices.",
+		label: "Whisper Small · 99 languages",
+		description: "Makes fewer mistakes, above all in Hindi and other languages Base struggles with. Takes three to four times as long.",
 		estimatedDownload: "about 250 MB",
+		dtype: "q8",
+	},
+	{
+		key: "whisper-tiny-en",
+		task: "speech-to-text",
+		modelId: "Xenova/whisper-tiny.en",
+		label: "Whisper Tiny · English",
+		description: "The smallest download. Fine for a short, clear English note; it can invent sentences when the sound is unclear.",
+		estimatedDownload: "about 40 MB",
 		dtype: "q8",
 	},
 ];

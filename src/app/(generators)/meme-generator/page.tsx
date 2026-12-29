@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Meme Generator",
-	description: "Create viral memes online with popular templates or custom image uploads. Add top and bottom text with custom fonts and colors. 100% free and private.",
+	description: "Caption your own photo with classic outlined text or a white bar on top. Keeps the picture's shape and size, wraps long lines, adds no watermark.",
 	route: "/meme-generator",
 	category: "generators",
 });

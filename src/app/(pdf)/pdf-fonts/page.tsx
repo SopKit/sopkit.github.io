@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "PDF Font Inspector",
-	description: "Which fonts are used, embedded or substituted. Free PDF Font Inspector on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "PDF Font Checker",
+	description: "List the fonts in a PDF and see which are embedded, which are subsets and which will be replaced on other devices, with the pages that use them.",
 	route: "/pdf-fonts",
 	category: "pdf",
 });

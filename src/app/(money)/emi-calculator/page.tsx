@@ -1,33 +1,15 @@
-import { SITE_URL } from "@/constants/config";
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
+import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 import BuiltInCalculators from "@/components/tools/built-ins/BuiltInCalculators";
 
-
-export const metadata = {
-	title: "Free EMI Calculator India — No Signup | SopKit",
-	description: "Enter your loan principal, interest rate and tenure to calculate the monthly EMI and see the total interest over the loan's life. Free, no signup.",
-	keywords: "emi calculator, emi calculator for loans, loan emi calculator, monthly loan payment calculator, SopKit",
-	alternates: {
-		canonical: `${SITE_URL}/emi-calculator`,
-	},
-	openGraph: {
-		title: "Free EMI Calculator India — No Signup | SopKit",
-		description: "Enter your loan principal, interest rate and tenure to calculate the monthly EMI and see the total interest over the loan's life. Free, no signup.",
-		url: `${SITE_URL}/emi-calculator`,
-		siteName: "SopKit",
-		images: [{ url: "/og-image.jpg" }],
-		type: "website",
-	},
-	twitter: {
-		card: "summary_large_image",
-		title: "Free EMI Calculator India — No Signup | SopKit",
-		description: "Enter your loan principal, interest rate and tenure to calculate the monthly EMI and see the total interest over the loan's life. Free, no signup.",
-		images: ["/og-image.jpg"],
-	},
-	robots: { index: true, follow: true },
-};
+export const metadata = generateToolMetadata({
+	name: "EMI Calculator for Loans",
+	description: "Work out the EMI on a home, car or personal loan, with total interest and the balance left after each year. Example: ₹10 lakh at 9% for 20 years is ₹8,997.",
+	route: "/emi-calculator",
+	category: "calculators",
+});
 
 export default function ToolPage() {
 	const tool = getToolByRoute("/emi-calculator");

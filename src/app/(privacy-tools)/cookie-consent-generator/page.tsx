@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
-	name: "Cookie Consent Generator",
-	description: "Generate GDPR-compliant cookie consent banners and privacy notices for your website. Customize styles and export code.",
+	name: "Cookie Consent Banner Generator",
+	description: "Generate a cookie banner that keeps analytics and ad scripts off until visitors agree, with equal accept and reject buttons. You must mark your own scripts.",
 	route: "/cookie-consent-generator",
 	category: "privacy-tools",
 });

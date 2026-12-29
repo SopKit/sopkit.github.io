@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Add Text to Image",
-	description: "Place text with outline, font and position on a photo. Free Add Text to Image on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Write text on a photo and drag it into place. Several texts, five font styles, outline, shadow or box, saved at the full size of the photo.",
 	route: "/add-text-to-image",
 	category: "image",
 });

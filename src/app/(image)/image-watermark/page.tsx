@@ -5,8 +5,8 @@ import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
-	name: "Image Watermark Adder",
-	description: "Private Image Watermark Adder: privately process images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	name: "Add Watermark to Photos",
+	description: "Put your name or logo on one photo or a whole set. Nine positions or a repeated pattern, with size, opacity and angle. Sets download as a zip.",
 	route: "/image-watermark",
 	category: "image",
 });

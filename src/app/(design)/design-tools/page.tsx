@@ -13,23 +13,23 @@ export default function DesignToolsHub() {
 	return (
 		<HubPage
 			title="Design & Diagram Tools"
-			description="Create modern CSS layouts, inspect fonts and SVGs, verify WCAG color contrast, render Mermaid diagrams, and view GLB, OBJ, and STL 3D models locally."
+			description="Set up a grid, a shadow or a type scale and copy the CSS. Check the contrast of two colors, clean an SVG, draw a Mermaid diagram or turn a 3D model."
 			route="/design-tools"
 			tools={getAllToolsByCategory("design")}
-			guideTitle="Design System & Visual Utilities"
+			guideTitle="Three places to start"
 			guidePoints={[
-				"Preview OKLCH/HSL/HEX palettes, simulate color blindness, and check WCAG AA/AAA text contrast ratios.",
-				"Generate clean CSS Grid, Flexbox, clamp() typography, shadows, filters, and seamless SVG patterns.",
-				"Render Mermaid flowcharts and sequence diagrams or inspect GLB/OBJ/STL meshes offline.",
+				"Colors: read one color in ten notations, OKLCH and CMYK included, then check it against its background. The contrast page also suggests the nearest color that passes.",
+				"Layout and type: draw a CSS grid, try flexbox settings, or let one clamp() line handle a font size between phone and desktop.",
+				"Files: the 3D viewer opens GLB, glTF, STL, OBJ, PLY and 3MF and measures the model. The font viewer shows weight, license and missing characters.",
 			]}
 			faqs={[
 				{
 					question: "Do Mermaid diagrams or 3D models leave my computer?",
-					answer: "No. Mermaid runs inside a strict isolated browser sandbox iframe and Three.js renders local 3D meshes directly in WebGL.",
+					answer: "No. A diagram is drawn in a locked frame inside the page, and a 3D model is read and shown by your own graphics card.",
 				},
 				{
-					question: "Can I export clean SVG or PNG files?",
-					answer: "Yes. Diagram editors, SVG optimizers, mesh gradients, and pattern generators provide direct PNG and sanitized SVG downloads.",
+					question: "Which pages save a picture and not only CSS?",
+					answer: "The Mermaid and sequence diagram pages and the pattern generator save SVG or PNG. Mesh gradients and noise textures are saved as PNG, and the SVG pages return a cleaned SVG.",
 				},
 			]}
 		/>

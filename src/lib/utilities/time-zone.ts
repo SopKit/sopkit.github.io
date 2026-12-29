@@ -293,17 +293,170 @@ export const FALLBACK_TIME_ZONES: string[] = [
 	"Pacific/Auckland",
 ];
 
+/** Names that browsers still list although the tz database renamed them. */
+const RENAMED: Record<string, string> = {
+	"Africa/Asmera": "Africa/Asmara",
+	"America/Buenos_Aires": "America/Argentina/Buenos_Aires",
+	"America/Catamarca": "America/Argentina/Catamarca",
+	"America/Coral_Harbour": "America/Atikokan",
+	"America/Cordoba": "America/Argentina/Cordoba",
+	"America/Godthab": "America/Nuuk",
+	"America/Indianapolis": "America/Indiana/Indianapolis",
+	"America/Jujuy": "America/Argentina/Jujuy",
+	"America/Louisville": "America/Kentucky/Louisville",
+	"America/Mendoza": "America/Argentina/Mendoza",
+	"Asia/Calcutta": "Asia/Kolkata",
+	"Asia/Katmandu": "Asia/Kathmandu",
+	"Asia/Rangoon": "Asia/Yangon",
+	"Asia/Saigon": "Asia/Ho_Chi_Minh",
+	"Atlantic/Faeroe": "Atlantic/Faroe",
+	"Europe/Kiev": "Europe/Kyiv",
+	"Pacific/Enderbury": "Pacific/Kanton",
+	"Pacific/Ponape": "Pacific/Pohnpei",
+	"Pacific/Truk": "Pacific/Chuuk",
+};
+
+/** The current name of a zone, as long as this browser knows it. */
+export function currentZoneName(zone: string): string {
+	const renamed = RENAMED[zone];
+	return renamed && isValidTimeZone(renamed) ? renamed : zone;
+}
+
 export function listTimeZones(): string[] {
 	const intl = Intl as typeof Intl & { supportedValuesOf?: (key: string) => string[] };
 	try {
 		const zones = intl.supportedValuesOf?.("timeZone");
 		if (zones && zones.length > 0) {
-			return zones.includes("UTC") ? zones : ["UTC", ...zones];
+			const named = [...new Set(zones.map(currentZoneName))].sort();
+			return named.includes("UTC") ? named : ["UTC", ...named];
 		}
 	} catch {
 		// fall through
 	}
 	return FALLBACK_TIME_ZONES;
+}
+
+/** Large cities that do not have a zone of their own name, and the zone whose clock they keep. */
+export const CITY_ZONES: Record<string, string> = {
+	"Abu Dhabi": "Asia/Dubai",
+	Ankara: "Europe/Istanbul",
+	Atlanta: "America/New_York",
+	Austin: "America/Chicago",
+	Bangalore: "Asia/Kolkata",
+	Barcelona: "Europe/Madrid",
+	Beijing: "Asia/Shanghai",
+	Bengaluru: "Asia/Kolkata",
+	Birmingham: "Europe/London",
+	Boston: "America/New_York",
+	Brasilia: "America/Sao_Paulo",
+	Calgary: "America/Edmonton",
+	Canberra: "Australia/Sydney",
+	"Cape Town": "Africa/Johannesburg",
+	Chennai: "Asia/Kolkata",
+	Dallas: "America/Chicago",
+	Delhi: "Asia/Kolkata",
+	Doha: "Asia/Qatar",
+	Durban: "Africa/Johannesburg",
+	Edinburgh: "Europe/London",
+	Frankfurt: "Europe/Berlin",
+	Geneva: "Europe/Zurich",
+	Guangzhou: "Asia/Shanghai",
+	Hamburg: "Europe/Berlin",
+	Hanoi: "Asia/Ho_Chi_Minh",
+	Houston: "America/Chicago",
+	Hyderabad: "Asia/Kolkata",
+	Islamabad: "Asia/Karachi",
+	Jeddah: "Asia/Riyadh",
+	Lahore: "Asia/Karachi",
+	"Las Vegas": "America/Los_Angeles",
+	Manchester: "Europe/London",
+	Mecca: "Asia/Riyadh",
+	Miami: "America/New_York",
+	Milan: "Europe/Rome",
+	Montreal: "America/Toronto",
+	Mumbai: "Asia/Kolkata",
+	Munich: "Europe/Berlin",
+	"New Delhi": "Asia/Kolkata",
+	Osaka: "Asia/Tokyo",
+	Ottawa: "America/Toronto",
+	Philadelphia: "America/New_York",
+	Pretoria: "Africa/Johannesburg",
+	Pune: "Asia/Kolkata",
+	"Rio de Janeiro": "America/Sao_Paulo",
+	"Salt Lake City": "America/Denver",
+	"San Diego": "America/Los_Angeles",
+	"San Francisco": "America/Los_Angeles",
+	Seattle: "America/Los_Angeles",
+	Shenzhen: "Asia/Shanghai",
+	"St Petersburg": "Europe/Moscow",
+	"Tel Aviv": "Asia/Jerusalem",
+	"Washington DC": "America/New_York",
+	Wellington: "Pacific/Auckland",
+};
+
+const plain = (text: string) =>
+	text
+		.normalize("NFD")
+		.replace(/[\u0300-\u036f.]/g, "")
+		.replace(/[_\s]+/g, " ")
+		.trim()
+		.toLowerCase();
+
+export interface FoundZone {
+	zone: string;
+	/** The place to show, for example "Mumbai" for Asia/Kolkata. */
+	city: string;
+}
+
+const cityOf = (zone: string) => zone.slice(zone.lastIndexOf("/") + 1).replace(/_/g, " ");
+
+/**
+ * Finds a zone from what people type: a zone name, a city, or the start of a
+ * city when only one fits. Abbreviations such as IST or CST are not accepted,
+ * because each is used by several countries.
+ */
+export function findZone(query: string, zones: readonly string[] = listTimeZones()): FoundZone | null {
+	const text = query.trim();
+	const wanted = plain(text.replace(/\s*\(.*\)$/, ""));
+	if (!wanted) return null;
+	if (wanted === "utc" || wanted === "gmt") return { zone: "UTC", city: "UTC" };
+	if (text.includes("/")) {
+		if (!isValidTimeZone(text)) return null;
+		const known = zones.find((z) => z.toLowerCase() === text.toLowerCase()) ?? currentZoneName(text);
+		return { zone: known, city: cityOf(known) };
+	}
+	const cities: FoundZone[] = [
+		...zones.filter((z) => z.includes("/")).map((zone) => ({ zone, city: cityOf(zone) })),
+		...Object.entries(CITY_ZONES).map(([city, zone]) => ({ zone, city })),
+	];
+	const exact = cities.find((c) => plain(c.city) === wanted);
+	if (exact) return exact;
+	const starts = wanted.length >= 4 ? cities.filter((c) => plain(c.city).startsWith(wanted)) : [];
+	return new Set(starts.map((c) => c.zone)).size === 1 ? starts[0] : null;
+}
+
+export interface OffsetChange {
+	/** First moment with the new offset. */
+	instant: number;
+	/** Minutes the clock is moved; negative when it goes back. */
+	byMinutes: number;
+}
+
+/** The next time the clocks change in a zone, looking a little over a year ahead. Null when they stay. */
+export function nextOffsetChange(from: number, zone: string): OffsetChange | null {
+	const before = offsetMinutesAt(from, zone);
+	for (let at = from + 7 * DAY; at <= from + 378 * DAY; at += 7 * DAY) {
+		if (offsetMinutesAt(at, zone) === before) continue;
+		let low = Math.floor((at - 7 * DAY) / MINUTE);
+		let high = Math.ceil(at / MINUTE);
+		while (high - low > 1) {
+			const middle = Math.floor((low + high) / 2);
+			if (offsetMinutesAt(middle * MINUTE, zone) === before) low = middle;
+			else high = middle;
+		}
+		return { instant: high * MINUTE, byMinutes: offsetMinutesAt(high * MINUTE, zone) - before };
+	}
+	return null;
 }
 
 /** Readable label: "Asia/Kolkata" becomes "Kolkata (Asia)". */

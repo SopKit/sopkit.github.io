@@ -42,6 +42,7 @@ export function EmbedWidgetGiver({ toolId, toolName }: EmbedWidgetGiverProps) {
 				<Button
 					variant={isOpen ? "outline" : "default"}
 					size="sm"
+					className="shrink-0"
 					onClick={() => setIsOpen(!isOpen)}
 				>
 					{isOpen ? "Hide Code" : "Get Embed Code"}

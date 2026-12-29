@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Image Filters",
-	description: "Apply film looks like Noir, Warm and Matte. Free Image Filters on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Photo Filters",
+	description: "Apply Noir, Warm, Cool, Matte or Vintage to your photos, or mix brightness, contrast, saturation and sepia yourself. The recipe of every look is listed.",
 	route: "/image-filters",
 	category: "image",
 });

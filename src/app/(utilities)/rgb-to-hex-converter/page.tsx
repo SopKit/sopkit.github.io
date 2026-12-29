@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "RGB to HEX Converter",
-	description: "Private RGB to HEX Converter: privately convert web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert RGB to a HEX color code. Paste rgb() or rgba(), or type three numbers. Adds opacity as a fourth pair and flags anything outside 0 to 255.",
 	route: "/rgb-to-hex-converter",
 	category: "utilities",
 });

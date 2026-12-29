@@ -60,10 +60,13 @@ async function pngAlpha({ files: input, mode, background }, { signal } = {}) {
   const color = [1, 3, 5].map(offset => parseInt(background.slice(offset, offset + 2), 16) * max / 255);
   const read = readers(bytes, info);
   const rgba = [0, 0, 0, 0];
+  let clear = 0, partial = 0;
   for (const { line, x, y, dx, across } of pngScanlines(decoded, passes, Math.ceil(bitsPerPixel / 8))) {
     for (let column = 0; column < across; column++) {
       read(line, column, rgba);
       const alpha = rgba[3];
+      if (alpha === 0) clear++;
+      else if (alpha < max) partial++;
       let target = y * stride + 1 + (x + column * dx) * samples * bytesPerSample;
       for (let i = 0; i < samples; i++) {
         const value = samples === 1 ? alpha : i === 3 ? max - alpha : samples === 3
@@ -85,7 +88,10 @@ async function pngAlpha({ files: input, mode, background }, { signal } = {}) {
   if (density?.length === 9) rendered.push(pngChunk('pHYs', density));
   rendered.push(pngChunk('IDAT', zlibSync(output)), pngChunk('IEND', new Uint8Array()));
   return [{ name: file.name.replace(/\.png$/i, '') + '-' + mode.toLowerCase().replaceAll(' ', '-') + '.png',
-    blob: new Blob(rendered, { type: 'image/png' }) }];
+    blob: new Blob(rendered, { type: 'image/png' }),
+    text: clear + partial === 0 ? 'The original has no transparency: every pixel is fully opaque.' :
+      'In the original, ' + clear.toLocaleString('en-US') + ' of ' + (width * height).toLocaleString('en-US') + ' pixels are fully transparent and ' +
+        partial.toLocaleString('en-US') + ' are partly transparent.' }];
 }
 
 export const pngAlphaTool = {

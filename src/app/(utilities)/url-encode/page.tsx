@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "URL Encode",
-	description: "Private URL Encode: privately process web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Percent-encode text or a whole address. Choose encodeURIComponent, encodeURI or form data, with spaces as %20 or +, and keep codes that are already there.",
 	route: "/url-encode",
 	category: "utilities",
 });

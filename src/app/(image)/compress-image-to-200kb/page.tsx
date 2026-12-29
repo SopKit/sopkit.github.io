@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Compress Image to 200KB",
-	description: "Private Compress Image to 200KB: privately compress images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Compress scans and photos to 200 KB or less as JPG. An A4 certificate stayed readable at 964 × 1363 pixels in our test. Range and exact pixels possible.",
 	route: "/compress-image-to-200kb",
 	category: "image",
 });

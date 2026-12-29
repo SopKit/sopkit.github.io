@@ -492,7 +492,7 @@
 		"seoDescription": "Benchmark Comparison (/benchmark-comparison): Compare medians, means and percentile timings from two sets of runs with Benchmark Comparison client formulas...."
 	},
 	"background-generator": {
-		"whatItIs": "Background Generator on SopKit (/background-generator) lets you wallpapers: mesh, gradients, noise and patterns at any size interactively using live DOM style evaluation.\n\n## How Background Generator handles WCAG contrast & geometry math\n\nBuilt around live DOM style evaluation, Background Generator works over WCAG contrast & geometry math to deliver copy-ready CSS/SVG output strictly in browser RAM.\nInputs in Background Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Background Generator output\n\nInside Background Generator, adjust workspace options and preview Background Generator output prior to saving.\nVery large binaries or deeply nested payloads in Background Generator depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Background Generator on SopKit (/mesh-gradient-generator) lets you wallpapers: mesh, gradients, noise and patterns at any size interactively using live DOM style evaluation.\n\n## How Background Generator handles WCAG contrast & geometry math\n\nBuilt around live DOM style evaluation, Background Generator works over WCAG contrast & geometry math to deliver copy-ready CSS/SVG output strictly in browser RAM.\nInputs in Background Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Background Generator output\n\nInside Background Generator, adjust workspace options and preview Background Generator output prior to saving.\nVery large binaries or deeply nested payloads in Background Generator depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Background Generator evaluates pasted content locally at /background-generator",
 			"Powered by live DOM style evaluation for Background Generator workflows",
@@ -530,7 +530,7 @@
 				"answer": "No. Background Generator reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Background Generator (/background-generator): Wallpapers: mesh, gradients, noise and patterns at any size with live DOM style evaluation. Runs offline cleanly."
+		"seoDescription": "Background Generator (/mesh-gradient-generator): Wallpapers: mesh, gradients, noise and patterns at any size with live DOM style evaluation. Runs offline cleanly."
 	},
 	"decrypt-file": {
 		"whatItIs": "Decrypt File on SopKit (/decrypt-file) lets you open a .enc file encrypted with Encrypt File interactively using WebCrypto SubtleCrypto API.\n\n## How Decrypt File handles digest and key routines\n\nBuilt around WebCrypto SubtleCrypto API, Decrypt File works over digest and key routines to deliver client memory isolation strictly in browser RAM.\nInputs in Decrypt File—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Decrypt File output\n\nInside Decrypt File, adjust workspace options and preview Decrypt File output prior to saving.\nVery large binaries or deeply nested payloads in Decrypt File depend on tab memory, so verify downloaded copies first.",
@@ -1148,7 +1148,7 @@
 		"seoDescription": "CSV Analyzer (/csv-analyzer): Column types, statistics, distributions and outliers with PapaParse RFC 4180 parser. Runs offline cleanly."
 	},
 	"clamp-generator": {
-		"whatItIs": "CSS clamp() Generator on SopKit (/clamp-generator) lets you fluid font sizes and spacing between two viewport widths interactively using Prettier/Terser browser AST.\n\n## How CSS clamp() Generator handles token formatting rules\n\nBuilt around Prettier/Terser browser AST, CSS clamp() Generator works over token formatting rules to deliver clean syntax trees strictly in browser RAM.\nInputs in CSS clamp() Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking CSS clamp() Generator output\n\nInside CSS clamp() Generator, adjust workspace options and preview CSS clamp() Generator output prior to saving.\nVery large binaries or deeply nested payloads in CSS clamp() Generator depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "CSS clamp() Generator on SopKit (/responsive-font-calculator) lets you fluid font sizes and spacing between two viewport widths interactively using Prettier/Terser browser AST.\n\n## How CSS clamp() Generator handles token formatting rules\n\nBuilt around Prettier/Terser browser AST, CSS clamp() Generator works over token formatting rules to deliver clean syntax trees strictly in browser RAM.\nInputs in CSS clamp() Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking CSS clamp() Generator output\n\nInside CSS clamp() Generator, adjust workspace options and preview CSS clamp() Generator output prior to saving.\nVery large binaries or deeply nested payloads in CSS clamp() Generator depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"CSS clamp() Generator evaluates pasted content locally at /clamp-generator",
 			"Powered by Prettier/Terser browser AST for CSS clamp() Generator workflows",
@@ -1186,7 +1186,7 @@
 				"answer": "No. CSS clamp() Generator reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "CSS clamp() Generator (/clamp-generator): Fluid font sizes and spacing between two viewport widths with Prettier/Terser browser AST. Runs offline cleanly."
+		"seoDescription": "CSS clamp() Generator (/responsive-font-calculator): Fluid font sizes and spacing between two viewport widths with Prettier/Terser browser AST. Runs offline cleanly."
 	},
 	"decrypt-text": {
 		"whatItIs": "Decrypt Text on SopKit (/decrypt-text) lets you read a message encrypted with Encrypt Text interactively using WebCrypto SubtleCrypto API.\n\n## How Decrypt Text handles digest and key routines\n\nBuilt around WebCrypto SubtleCrypto API, Decrypt Text works over digest and key routines to deliver client memory isolation strictly in browser RAM.\nInputs in Decrypt Text—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Decrypt Text output\n\nInside Decrypt Text, adjust workspace options and preview Decrypt Text output prior to saving.\nVery large binaries or deeply nested payloads in Decrypt Text depend on tab memory, so verify downloaded copies first.",
@@ -3198,7 +3198,7 @@
 		"seoDescription": "File Hash / Checksum (/file-hash): SHA-256, SHA-384, SHA-512 and SHA-1 of any file, verify downloads with WebCrypto SubtleCrypto API. Runs offline cleanly."
 	},
 	"file-size-analyzer": {
-		"whatItIs": "File Size Analyzer on SopKit (/file-size-analyzer) lets you see what takes up space in a folder interactively using ArrayBuffer byte readers.\n\n## How File Size Analyzer handles magic-byte signatures & DEFLATE\n\nBuilt around ArrayBuffer byte readers, File Size Analyzer works over magic-byte signatures & DEFLATE to deliver local-first processing for most tools strictly in browser RAM.\nInputs in File Size Analyzer—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking File Size Analyzer output\n\nInside File Size Analyzer, adjust workspace options and preview File Size Analyzer output prior to saving.\nVery large binaries or deeply nested payloads in File Size Analyzer depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "File Size Analyzer on SopKit (/folder-inspector) lets you see what takes up space in a folder interactively using ArrayBuffer byte readers.\n\n## How File Size Analyzer handles magic-byte signatures & DEFLATE\n\nBuilt around ArrayBuffer byte readers, File Size Analyzer works over magic-byte signatures & DEFLATE to deliver local-first processing for most tools strictly in browser RAM.\nInputs in File Size Analyzer—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking File Size Analyzer output\n\nInside File Size Analyzer, adjust workspace options and preview File Size Analyzer output prior to saving.\nVery large binaries or deeply nested payloads in File Size Analyzer depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"File Size Analyzer evaluates pasted content locally at /file-size-analyzer",
 			"Powered by ArrayBuffer byte readers for File Size Analyzer workflows",
@@ -3236,7 +3236,7 @@
 				"answer": "No. File Size Analyzer reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "File Size Analyzer (/file-size-analyzer): See what takes up space in a folder with ArrayBuffer byte readers. Runs offline cleanly."
+		"seoDescription": "File Size Analyzer (/folder-inspector): See what takes up space in a folder with ArrayBuffer byte readers. Runs offline cleanly."
 	},
 	"credit-note": {
 		"whatItIs": "Credit Note on SopKit (/credit-note) lets you credit notes for refunds and invoice corrections interactively using Credit Note client formulas.\n\n## How Credit Note handles browser state evaluation\n\nBuilt around Credit Note client formulas, Credit Note works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Credit Note—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Credit Note output\n\nInside Credit Note, adjust workspace options and preview Credit Note output prior to saving.\nVery large binaries or deeply nested payloads in Credit Note depend on tab memory, so verify downloaded copies first.",
@@ -4551,7 +4551,7 @@
 		"seoDescription": "Resignation Letter Generator (/resignation-letter-generator): Generate professional resignation letters in seconds. Choose between formal, polite, or..."
 	},
 	"batch-compress": {
-		"whatItIs": "Batch Compressor on SopKit (/batch-compress) lets you compress a whole folder of images interactively using offscreen Canvas 2D buffers.\n\n## How Batch Compressor handles per-pixel RGBA passes\n\nBuilt around offscreen Canvas 2D buffers, Batch Compressor works over per-pixel RGBA passes to deliver local image re-encoding strictly in browser RAM.\nInputs in Batch Compressor—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Batch Compressor output\n\nInside Batch Compressor, adjust workspace options and preview Batch Compressor output prior to saving.\nVery large binaries or deeply nested payloads in Batch Compressor depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Batch Compressor on SopKit (/image-compressor) lets you compress a whole folder of images interactively using offscreen Canvas 2D buffers.\n\n## How Batch Compressor handles per-pixel RGBA passes\n\nBuilt around offscreen Canvas 2D buffers, Batch Compressor works over per-pixel RGBA passes to deliver local image re-encoding strictly in browser RAM.\nInputs in Batch Compressor—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Batch Compressor output\n\nInside Batch Compressor, adjust workspace options and preview Batch Compressor output prior to saving.\nVery large binaries or deeply nested payloads in Batch Compressor depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Batch Compressor evaluates pasted content locally at /batch-compress",
 			"Powered by offscreen Canvas 2D buffers for Batch Compressor workflows",
@@ -4589,7 +4589,7 @@
 				"answer": "No. Batch Compressor reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Batch Compressor (/batch-compress): Compress a whole folder of images with offscreen Canvas 2D buffers. Runs offline cleanly."
+		"seoDescription": "Batch Compressor (/image-compressor): Compress a whole folder of images with offscreen Canvas 2D buffers. Runs offline cleanly."
 	},
 	"cursive-text-generator": {
 		"whatItIs": "Cursive Text Generator on SopKit (/cursive-text-generator) lets you 𝒮𝒸𝓇𝒾𝓅𝓉 and cursive Unicode letters interactively using Cursive Text Generator client formulas.\n\n## How Cursive Text Generator handles browser state evaluation\n\nBuilt around Cursive Text Generator client formulas, Cursive Text Generator works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Cursive Text Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Cursive Text Generator output\n\nInside Cursive Text Generator, adjust workspace options and preview Cursive Text Generator output prior to saving.\nVery large binaries or deeply nested payloads in Cursive Text Generator depend on tab memory, so verify downloaded copies first.",
@@ -5166,7 +5166,7 @@
 		"seoDescription": "Menu Description Generator (/restaurant-menu-description-generator): Write mouth-watering menu descriptions for dishes, cafes and restaurants. Sensory words..."
 	},
 	"batch-convert": {
-		"whatItIs": "Batch Converter on SopKit (/batch-convert) lets you convert many images to one format interactively using offscreen Canvas 2D buffers.\n\n## How Batch Converter handles per-pixel RGBA passes\n\nBuilt around offscreen Canvas 2D buffers, Batch Converter works over per-pixel RGBA passes to deliver local image re-encoding strictly in browser RAM.\nInputs in Batch Converter—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Batch Converter output\n\nInside Batch Converter, adjust workspace options and preview Batch Converter output prior to saving.\nVery large binaries or deeply nested payloads in Batch Converter depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Batch Converter on SopKit (/image-converter) lets you convert many images to one format interactively using offscreen Canvas 2D buffers.\n\n## How Batch Converter handles per-pixel RGBA passes\n\nBuilt around offscreen Canvas 2D buffers, Batch Converter works over per-pixel RGBA passes to deliver local image re-encoding strictly in browser RAM.\nInputs in Batch Converter—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Batch Converter output\n\nInside Batch Converter, adjust workspace options and preview Batch Converter output prior to saving.\nVery large binaries or deeply nested payloads in Batch Converter depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Batch Converter evaluates pasted content locally at /batch-convert",
 			"Powered by offscreen Canvas 2D buffers for Batch Converter workflows",
@@ -5204,7 +5204,7 @@
 				"answer": "No. Batch Converter reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Batch Converter (/batch-convert): Convert many images to one format with offscreen Canvas 2D buffers. Runs offline cleanly."
+		"seoDescription": "Batch Converter (/image-converter): Convert many images to one format with offscreen Canvas 2D buffers. Runs offline cleanly."
 	},
 	"dot-case": {
 		"whatItIs": "dot.case on SopKit (/case-converter) lets you convert text to dot.case interactively using dot.case client formulas.\n\n## How dot.case handles browser state evaluation\n\nBuilt around dot.case client formulas, dot.case works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in dot.case—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking dot.case output\n\nInside dot.case, adjust workspace options and preview dot.case output prior to saving.\nVery large binaries or deeply nested payloads in dot.case depend on tab memory, so verify downloaded copies first.",
@@ -5617,7 +5617,7 @@
 		"seoDescription": "CSS Filter Generator (/css-filter-generator): Preview CSS color and blur filters and download the generated stylesheet with Prettier/Terser browser AST...."
 	},
 	"random-base64": {
-		"whatItIs": "Random Base64 / Key Generator on SopKit (/random-base64) lets you secure random bytes as hex, Base64 and Base64URL interactively using WebCrypto SubtleCrypto API.\n\n## How Random Base64 / Key Generator handles digest and key routines\n\nBuilt around WebCrypto SubtleCrypto API, Random Base64 / Key Generator works over digest and key routines to deliver client memory isolation strictly in browser RAM.\nInputs in Random Base64 / Key Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Random Base64 / Key Generator output\n\nInside Random Base64 / Key Generator, adjust workspace options and preview Random Base64 / Key Generator output prior to saving.\nVery large binaries or deeply nested payloads in Random Base64 / Key Generator depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Random Base64 / Key Generator on SopKit (/secret-generator) lets you secure random bytes as hex, Base64 and Base64URL interactively using WebCrypto SubtleCrypto API.\n\n## How Random Base64 / Key Generator handles digest and key routines\n\nBuilt around WebCrypto SubtleCrypto API, Random Base64 / Key Generator works over digest and key routines to deliver client memory isolation strictly in browser RAM.\nInputs in Random Base64 / Key Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Random Base64 / Key Generator output\n\nInside Random Base64 / Key Generator, adjust workspace options and preview Random Base64 / Key Generator output prior to saving.\nVery large binaries or deeply nested payloads in Random Base64 / Key Generator depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Random Base64 / Key Generator evaluates pasted content locally at /random-base64",
 			"Powered by WebCrypto SubtleCrypto API for Random Base64 / Key Generator workflows",
@@ -5655,7 +5655,7 @@
 				"answer": "No. Random Base64 / Key Generator reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Random Base64 / Key Generator (/random-base64): Secure random bytes as hex, Base64 and Base64URL with WebCrypto SubtleCrypto API. Runs offline cleanly."
+		"seoDescription": "Random Base64 / Key Generator (/secret-generator): Secure random bytes as hex, Base64 and Base64URL with WebCrypto SubtleCrypto API. Runs offline cleanly."
 	},
 	"zip-create": {
 		"whatItIs": "ZIP Creator on SopKit (/zip-create) lets you bundle files and folders into a ZIP interactively using ArrayBuffer byte readers.\n\n## How ZIP Creator handles magic-byte signatures & DEFLATE\n\nBuilt around ArrayBuffer byte readers, ZIP Creator works over magic-byte signatures & DEFLATE to deliver local-first processing for most tools strictly in browser RAM.\nInputs in ZIP Creator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking ZIP Creator output\n\nInside ZIP Creator, adjust workspace options and preview ZIP Creator output prior to saving.\nVery large binaries or deeply nested payloads in ZIP Creator depend on tab memory, so verify downloaded copies first.",
@@ -6355,7 +6355,7 @@
 		"seoDescription": "Slogan Generator (/slogan-generator): Matches your brand name against eight familiar slogan patterns to produce taglines like Simply the Best or Built for..."
 	},
 	"batch-resize": {
-		"whatItIs": "Batch Resize on SopKit (/batch-resize) lets you resize dozens of images at once interactively using offscreen Canvas 2D buffers.\n\n## How Batch Resize handles per-pixel RGBA passes\n\nBuilt around offscreen Canvas 2D buffers, Batch Resize works over per-pixel RGBA passes to deliver local image re-encoding strictly in browser RAM.\nInputs in Batch Resize—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Batch Resize output\n\nInside Batch Resize, adjust workspace options and preview Batch Resize output prior to saving.\nVery large binaries or deeply nested payloads in Batch Resize depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Batch Resize on SopKit (/image-resizer) lets you resize dozens of images at once interactively using offscreen Canvas 2D buffers.\n\n## How Batch Resize handles per-pixel RGBA passes\n\nBuilt around offscreen Canvas 2D buffers, Batch Resize works over per-pixel RGBA passes to deliver local image re-encoding strictly in browser RAM.\nInputs in Batch Resize—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Batch Resize output\n\nInside Batch Resize, adjust workspace options and preview Batch Resize output prior to saving.\nVery large binaries or deeply nested payloads in Batch Resize depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Batch Resize evaluates pasted content locally at /batch-resize",
 			"Powered by offscreen Canvas 2D buffers for Batch Resize workflows",
@@ -6393,7 +6393,7 @@
 				"answer": "No. Batch Resize reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Batch Resize (/batch-resize): Resize dozens of images at once with offscreen Canvas 2D buffers. Runs offline cleanly."
+		"seoDescription": "Batch Resize (/image-resizer): Resize dozens of images at once with offscreen Canvas 2D buffers. Runs offline cleanly."
 	},
 	"extract-hashtags": {
 		"whatItIs": "Extract Hashtags on SopKit (/extract-hashtags) lets you collect #hashtags from posts interactively using WebCrypto SubtleCrypto API.\n\n## How Extract Hashtags handles digest and key routines\n\nBuilt around WebCrypto SubtleCrypto API, Extract Hashtags works over digest and key routines to deliver client memory isolation strictly in browser RAM.\nInputs in Extract Hashtags—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Extract Hashtags output\n\nInside Extract Hashtags, adjust workspace options and preview Extract Hashtags output prior to saving.\nVery large binaries or deeply nested payloads in Extract Hashtags depend on tab memory, so verify downloaded copies first.",
@@ -7831,7 +7831,7 @@
 		"seoDescription": "Column Merger (/csv-merge-columns): Join columns into one with a separator with PapaParse RFC 4180 parser. Runs offline cleanly."
 	},
 	"css-pattern-generator": {
-		"whatItIs": "CSS Pattern Generator on SopKit (/css-pattern-generator) lets you patterns you can copy as pure CSS backgrounds interactively using Prettier/Terser browser AST.\n\n## How CSS Pattern Generator handles token formatting rules\n\nBuilt around Prettier/Terser browser AST, CSS Pattern Generator works over token formatting rules to deliver clean syntax trees strictly in browser RAM.\nInputs in CSS Pattern Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking CSS Pattern Generator output\n\nInside CSS Pattern Generator, adjust workspace options and preview CSS Pattern Generator output prior to saving.\nVery large binaries or deeply nested payloads in CSS Pattern Generator depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "CSS Pattern Generator on SopKit (/pattern-generator) lets you patterns you can copy as pure CSS backgrounds interactively using Prettier/Terser browser AST.\n\n## How CSS Pattern Generator handles token formatting rules\n\nBuilt around Prettier/Terser browser AST, CSS Pattern Generator works over token formatting rules to deliver clean syntax trees strictly in browser RAM.\nInputs in CSS Pattern Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking CSS Pattern Generator output\n\nInside CSS Pattern Generator, adjust workspace options and preview CSS Pattern Generator output prior to saving.\nVery large binaries or deeply nested payloads in CSS Pattern Generator depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"CSS Pattern Generator evaluates pasted content locally at /css-pattern-generator",
 			"Powered by Prettier/Terser browser AST for CSS Pattern Generator workflows",
@@ -7869,7 +7869,7 @@
 				"answer": "No. CSS Pattern Generator reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "CSS Pattern Generator (/css-pattern-generator): Patterns you can copy as pure CSS backgrounds with Prettier/Terser browser AST. Runs offline cleanly."
+		"seoDescription": "CSS Pattern Generator (/pattern-generator): Patterns you can copy as pure CSS backgrounds with Prettier/Terser browser AST. Runs offline cleanly."
 	},
 	"secret-generator": {
 		"whatItIs": "Secret Key Generator on SopKit (/secret-generator) lets you 256-bit keys as hex, Base64 or Base64URL interactively using WebCrypto SubtleCrypto API.\n\n## How Secret Key Generator handles digest and key routines\n\nBuilt around WebCrypto SubtleCrypto API, Secret Key Generator works over digest and key routines to deliver client memory isolation strictly in browser RAM.\nInputs in Secret Key Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Secret Key Generator output\n\nInside Secret Key Generator, adjust workspace options and preview Secret Key Generator output prior to saving.\nVery large binaries or deeply nested payloads in Secret Key Generator depend on tab memory, so verify downloaded copies first.",
@@ -9430,7 +9430,7 @@
 		"seoDescription": "Revenue Calculator (/revenue-calculator): Revenue now and projected with monthly growth with Revenue Calculator client formulas. Runs offline cleanly."
 	},
 	"colorize-image": {
-		"whatItIs": "Colorize Image on SopKit (/colorize-image) lets you tint a whole image with one color interactively using offscreen Canvas 2D buffers.\n\n## How Colorize Image handles per-pixel RGBA passes\n\nBuilt around offscreen Canvas 2D buffers, Colorize Image works over per-pixel RGBA passes to deliver local image re-encoding strictly in browser RAM.\nInputs in Colorize Image—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Colorize Image output\n\nInside Colorize Image, adjust workspace options and preview Colorize Image output prior to saving.\nVery large binaries or deeply nested payloads in Colorize Image depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Colorize Image on SopKit (/image-effects) lets you tint a whole image with one color interactively using offscreen Canvas 2D buffers.\n\n## How Colorize Image handles per-pixel RGBA passes\n\nBuilt around offscreen Canvas 2D buffers, Colorize Image works over per-pixel RGBA passes to deliver local image re-encoding strictly in browser RAM.\nInputs in Colorize Image—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Colorize Image output\n\nInside Colorize Image, adjust workspace options and preview Colorize Image output prior to saving.\nVery large binaries or deeply nested payloads in Colorize Image depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Colorize Image evaluates pasted content locally at /colorize-image",
 			"Powered by offscreen Canvas 2D buffers for Colorize Image workflows",
@@ -9468,7 +9468,7 @@
 				"answer": "No. Colorize Image reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Colorize Image (/colorize-image): Tint a whole image with one color with offscreen Canvas 2D buffers. Runs offline cleanly."
+		"seoDescription": "Colorize Image (/image-effects): Tint a whole image with one color with offscreen Canvas 2D buffers. Runs offline cleanly."
 	},
 	"hindi-typing-tool": {
 		"whatItIs": "Hindi Typing Tool on SopKit (/hindi-typing-tool) lets you type in English and get it transliterated to Hindi in real-time. Free online Devanagari phonetic Hindi typing utility interactively using Hindi Typing Tool client formulas.\n\n## How Hindi Typing Tool handles browser state evaluation\n\nBuilt around Hindi Typing Tool client formulas, Hindi Typing Tool works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Hindi Typing Tool—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Hindi Typing Tool output\n\nInside Hindi Typing Tool, adjust workspace options and preview Hindi Typing Tool output prior to saving.\nVery large binaries or deeply nested payloads in Hindi Typing Tool depend on tab memory, so verify downloaded copies first.",
@@ -13407,7 +13407,7 @@
 		"seoDescription": "Sequence Diagram Generator (/sequence-diagram-generator): Render Mermaid sequence interactions and export SVG or PNG with live DOM style evaluation. Runs..."
 	},
 	"emboss-image": {
-		"whatItIs": "Emboss Effect on SopKit (/emboss-image) lets you raised relief look interactively using offscreen Canvas 2D buffers.\n\n## How Emboss Effect handles per-pixel RGBA passes\n\nBuilt around offscreen Canvas 2D buffers, Emboss Effect works over per-pixel RGBA passes to deliver local image re-encoding strictly in browser RAM.\nInputs in Emboss Effect—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Emboss Effect output\n\nInside Emboss Effect, adjust workspace options and preview Emboss Effect output prior to saving.\nVery large binaries or deeply nested payloads in Emboss Effect depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Emboss Effect on SopKit (/image-effects) lets you raised relief look interactively using offscreen Canvas 2D buffers.\n\n## How Emboss Effect handles per-pixel RGBA passes\n\nBuilt around offscreen Canvas 2D buffers, Emboss Effect works over per-pixel RGBA passes to deliver local image re-encoding strictly in browser RAM.\nInputs in Emboss Effect—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Emboss Effect output\n\nInside Emboss Effect, adjust workspace options and preview Emboss Effect output prior to saving.\nVery large binaries or deeply nested payloads in Emboss Effect depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Emboss Effect evaluates pasted content locally at /emboss-image",
 			"Powered by offscreen Canvas 2D buffers for Emboss Effect workflows",
@@ -13445,7 +13445,7 @@
 				"answer": "No. Emboss Effect reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Emboss Effect (/emboss-image): Raised relief look with offscreen Canvas 2D buffers. Runs offline cleanly."
+		"seoDescription": "Emboss Effect (/image-effects): Raised relief look with offscreen Canvas 2D buffers. Runs offline cleanly."
 	},
 	"linkedin-headline-generator": {
 		"whatItIs": "LinkedIn Headline Generator on SopKit (/linkedin-headline-generator) lets you create professional LinkedIn headlines that stand out. Generate multiple variations for developers, students, freelancers, and marketers interactively using LinkedIn Headline Generator client formulas.\n\n## How LinkedIn Headline Generator handles browser state evaluation\n\nBuilt around LinkedIn Headline Generator client formulas, LinkedIn Headline Generator works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in LinkedIn Headline Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking LinkedIn Headline Generator output\n\nInside LinkedIn Headline Generator, adjust workspace options and preview LinkedIn Headline Generator output prior to saving.\nVery large binaries or deeply nested payloads in LinkedIn Headline Generator depend on tab memory, so verify downloaded copies first.",
@@ -14104,7 +14104,7 @@
 		"seoDescription": "CSV to YAML (/csv-to-yaml): Convert CSV records to a YAML sequence of maps with PapaParse RFC 4180 parser. Runs offline cleanly."
 	},
 	"svg-inspector": {
-		"whatItIs": "SVG Inspector on SopKit (/svg-inspector) lets you viewBox, dimensions, elements and safety report interactively using DOMParser vector inspection.\n\n## How SVG Inspector handles path/viewBox attributes\n\nBuilt around DOMParser vector inspection, SVG Inspector works over path/viewBox attributes to deliver clean SVG XML strictly in browser RAM.\nInputs in SVG Inspector—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking SVG Inspector output\n\nInside SVG Inspector, adjust workspace options and preview SVG Inspector output prior to saving.\nVery large binaries or deeply nested payloads in SVG Inspector depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "SVG Inspector on SopKit (/svg-viewer) lets you viewBox, dimensions, elements and safety report interactively using DOMParser vector inspection.\n\n## How SVG Inspector handles path/viewBox attributes\n\nBuilt around DOMParser vector inspection, SVG Inspector works over path/viewBox attributes to deliver clean SVG XML strictly in browser RAM.\nInputs in SVG Inspector—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking SVG Inspector output\n\nInside SVG Inspector, adjust workspace options and preview SVG Inspector output prior to saving.\nVery large binaries or deeply nested payloads in SVG Inspector depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"SVG Inspector evaluates pasted content locally at /svg-inspector",
 			"Powered by DOMParser vector inspection for SVG Inspector workflows",
@@ -14142,7 +14142,7 @@
 				"answer": "No. SVG Inspector reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "SVG Inspector (/svg-inspector): viewBox, dimensions, elements and safety report with DOMParser vector inspection. Runs offline cleanly."
+		"seoDescription": "SVG Inspector (/svg-viewer): viewBox, dimensions, elements and safety report with DOMParser vector inspection. Runs offline cleanly."
 	},
 	"favicon-generator": {
 		"whatItIs": "Favicon Generator on SopKit (/favicon-generator) lets you generate favicons from text, images, or emojis for websites interactively using offscreen Canvas 2D buffers.\n\n## How Favicon Generator handles per-pixel RGBA passes\n\nBuilt around offscreen Canvas 2D buffers, Favicon Generator works over per-pixel RGBA passes to deliver local image re-encoding strictly in browser RAM.\nInputs in Favicon Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Favicon Generator output\n\nInside Favicon Generator, adjust workspace options and preview Favicon Generator output prior to saving.\nVery large binaries or deeply nested payloads in Favicon Generator depend on tab memory, so verify downloaded copies first.",
@@ -14473,7 +14473,7 @@
 		"seoDescription": "SVG Optimizer (/svg-optimizer): Minify SVG and strip editor metadata with DOMParser vector inspection. Runs offline cleanly."
 	},
 	"favicon-generator-pro": {
-		"whatItIs": "Advanced Favicon Generator on SopKit (/favicon-generator-pro) lets you create all required favicon sizes and formats (ICO, PNG, SVG) for modern web projects from one image interactively using offscreen Canvas 2D buffers.\n\n## How Advanced Favicon Generator handles per-pixel RGBA passes\n\nBuilt around offscreen Canvas 2D buffers, Advanced Favicon Generator works over per-pixel RGBA passes to deliver local image re-encoding strictly in browser RAM.\nInputs in Advanced Favicon Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Advanced Favicon Generator output\n\nInside Advanced Favicon Generator, adjust workspace options and preview Advanced Favicon Generator output prior to saving.\nVery large binaries or deeply nested payloads in Advanced Favicon Generator depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Advanced Favicon Generator on SopKit (/favicon-generator) lets you create all required favicon sizes and formats (ICO, PNG, SVG) for modern web projects from one image interactively using offscreen Canvas 2D buffers.\n\n## How Advanced Favicon Generator handles per-pixel RGBA passes\n\nBuilt around offscreen Canvas 2D buffers, Advanced Favicon Generator works over per-pixel RGBA passes to deliver local image re-encoding strictly in browser RAM.\nInputs in Advanced Favicon Generator—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Advanced Favicon Generator output\n\nInside Advanced Favicon Generator, adjust workspace options and preview Advanced Favicon Generator output prior to saving.\nVery large binaries or deeply nested payloads in Advanced Favicon Generator depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Advanced Favicon Generator evaluates pasted content locally at /favicon-generator-pro",
 			"Powered by offscreen Canvas 2D buffers for Advanced Favicon Generator workflows",
@@ -14511,7 +14511,7 @@
 				"answer": "No. Advanced Favicon Generator reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Advanced Favicon Generator (/favicon-generator-pro): Create all required favicon sizes and formats (ICO, PNG, SVG) for modern web projects from one image..."
+		"seoDescription": "Advanced Favicon Generator (/favicon-generator): Create all required favicon sizes and formats (ICO, PNG, SVG) for modern web projects from one image..."
 	},
 	"online-markdown-editor": {
 		"whatItIs": "Markdown Editor on SopKit (/online-markdown-editor) lets you write Markdown with a live, sanitized preview interactively using Markdown Editor client formulas.\n\n## How Markdown Editor handles browser state evaluation\n\nBuilt around Markdown Editor client formulas, Markdown Editor works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Markdown Editor—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Markdown Editor output\n\nInside Markdown Editor, adjust workspace options and preview Markdown Editor output prior to saving.\nVery large binaries or deeply nested payloads in Markdown Editor depend on tab memory, so verify downloaded copies first.",
@@ -18655,7 +18655,7 @@
 		"seoDescription": "JSON Pointer (/json-pointer): Select a value using an RFC 6901 JSON Pointer with strict ECMAScript JSON parser. Runs offline cleanly."
 	},
 	"image-color-background-remover": {
-		"whatItIs": "Remove Solid Image Background on SopKit (/image-color-background-remover) lets you remove connected background color starting at the edges interactively using offscreen Canvas 2D buffers.\n\n## How Remove Solid Image Background handles per-pixel RGBA passes\n\nBuilt around offscreen Canvas 2D buffers, Remove Solid Image Background works over per-pixel RGBA passes to deliver local image re-encoding strictly in browser RAM.\nInputs in Remove Solid Image Background—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Remove Solid Image Background output\n\nInside Remove Solid Image Background, adjust workspace options and preview Remove Solid Image Background output prior to saving.\nVery large binaries or deeply nested payloads in Remove Solid Image Background depend on tab memory, so verify downloaded copies first.",
+		"whatItIs": "Remove Solid Image Background on SopKit (/background-remover) lets you remove connected background color starting at the edges interactively using offscreen Canvas 2D buffers.\n\n## How Remove Solid Image Background handles per-pixel RGBA passes\n\nBuilt around offscreen Canvas 2D buffers, Remove Solid Image Background works over per-pixel RGBA passes to deliver local image re-encoding strictly in browser RAM.\nInputs in Remove Solid Image Background—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Remove Solid Image Background output\n\nInside Remove Solid Image Background, adjust workspace options and preview Remove Solid Image Background output prior to saving.\nVery large binaries or deeply nested payloads in Remove Solid Image Background depend on tab memory, so verify downloaded copies first.",
 		"features": [
 			"Remove Solid Image Background evaluates pasted content locally at /image-color-background-remover",
 			"Powered by offscreen Canvas 2D buffers for Remove Solid Image Background workflows",
@@ -18693,7 +18693,7 @@
 				"answer": "No. Remove Solid Image Background reads copied bytes in your tab and saves a fresh output artifact."
 			}
 		],
-		"seoDescription": "Remove Solid Image Background (/image-color-background-remover): Remove connected background color starting at the edges with offscreen Canvas 2D buffers...."
+		"seoDescription": "Remove Solid Image Background (/background-remover): Remove connected background color starting at the edges with offscreen Canvas 2D buffers...."
 	},
 	"remove-extra-spaces": {
 		"whatItIs": "Remove Extra Spaces on SopKit (/remove-extra-spaces) lets you collapse runs of spaces into one interactively using Remove Extra Spaces client formulas.\n\n## How Remove Extra Spaces handles browser state evaluation\n\nBuilt around Remove Extra Spaces client formulas, Remove Extra Spaces works over browser state evaluation to deliver direct copy and export strictly in browser RAM.\nInputs in Remove Extra Spaces—whether pasted content—remain on your hardware rather than passing through remote server queues.\n\n## Tuning mode settings and checking Remove Extra Spaces output\n\nInside Remove Extra Spaces, adjust workspace options and preview Remove Extra Spaces output prior to saving.\nVery large binaries or deeply nested payloads in Remove Extra Spaces depend on tab memory, so verify downloaded copies first.",

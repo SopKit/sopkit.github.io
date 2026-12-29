@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Image Resizer",
-	description: "Private Image Resizer: privately process images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Resize one picture or a folder to exact pixels or a percentage. Lock the shape, crop or stretch, and stop small pictures from being enlarged. 50 MB per file.",
 	route: "/image-resizer",
 	category: "image",
 });

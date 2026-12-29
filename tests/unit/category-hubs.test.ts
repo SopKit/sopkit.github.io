@@ -44,23 +44,23 @@ describe("Category hub lookup", () => {
 
 	it("returns every hub page's tools (no empty hub grids)", () => {
 		const expected: Record<string, number> = {
-			"ai-tools": 12,
+			"ai-tools": 9,
 			audio: 31,
 			business: 16,
 			calculators: 77,
-			data: 69,
-			design: 34,
-			developer: 179,
+			data: 68,
+			design: 30,
+			developer: 175,
 			extraction: 11,
-			files: 11,
-			generators: 32,
-			security: 16,
+			files: 9,
+			generators: 29,
+			security: 14,
 			seo: 20,
-			social: 17,
+			social: 16,
 			text: 74,
-			utilities: 106,
+			utilities: 103,
 			video: 21,
-			youtube: 10,
+			youtube: 8,
 		};
 		for (const [arg, count] of Object.entries(expected)) {
 			const tools = getAllToolsByCategory(arg);
@@ -106,9 +106,9 @@ describe("YouTube hub groups", () => {
 
 	it("has the four documented groups", () => {
 		expect(YOUTUBE_HUB_GROUPS.map((group) => group.heading)).toEqual([
-			"Download & save",
-			"Channel research",
-			"Titles, tags & descriptions",
+			"Thumbnails",
+			"Earnings",
+			"Titles & descriptions",
 			"Links & embeds",
 		]);
 	});

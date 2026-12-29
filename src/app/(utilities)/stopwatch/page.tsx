@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
+import Stopwatch from "@/components/tools/utilities/Stopwatch";
 
 export const metadata = generateToolMetadata({
 	name: "Stopwatch",
-	description: "Precise stopwatch with lap times. Free Stopwatch on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Online stopwatch with laps, keyboard keys and hundredths of a second. Marks the fastest and slowest lap, survives a reload and saves laps as CSV.",
 	route: "/stopwatch",
 	category: "utilities",
 });
@@ -17,7 +17,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId="stopwatch" />
+			<Stopwatch />
 		</ToolLayout>
 	);
 }

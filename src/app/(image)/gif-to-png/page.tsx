@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import ImageConverterTool from "@/components/tools/image/ImageConverterTool";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "GIF to PNG",
-	description: "Convert GIF images to PNG, one or many. Free GIF to PNG on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "GIF to PNG Converter",
+	description: "Convert GIF to PNG: save the first frame as a still picture, or every frame as a numbered PNG in a ZIP. Transparency is kept. Up to 500 frames.",
 	route: "/gif-to-png",
 	category: "image",
 });
@@ -17,7 +17,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId="gif-to-png" />
+			<ImageConverterTool preset="gif-to-png" />
 		</ToolLayout>
 	);
 }

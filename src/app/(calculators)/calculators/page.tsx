@@ -1,13 +1,12 @@
 import { getAllToolsByCategory } from "@/lib/tools";
 import HubPage, { HubParagraph, HubProse } from "@/components/seo/HubPage";
-import { generateToolMetadata } from "@/lib/seo";
+import { constructPageMetadata } from "@/seo/metadata";
 import CollectionPageJsonLd from "@/components/seo/CollectionPageJsonLd";
 
-export const metadata = generateToolMetadata({
-	name: "Calculators",
-	description: "Free online calculators for loans, GPA, percentages, dates, science and construction. Runs in your browser, with no signup or install.",
-	route: "/calculators",
-	category: "calculators",
+export const metadata = constructPageMetadata({
+	title: "Calculators: Loans, Tax, Grades, Health and Home",
+	description: "EMI, SIP, income tax and salary calculators for India, CGPA and attendance, BMI, percentages, and estimates for bricks, paint and tiles.",
+	pathname: "/calculators",
 });
 
 export default function CalculatorsHub() {
@@ -15,7 +14,7 @@ export default function CalculatorsHub() {
 
 	return (
 		<>
-			<CollectionPageJsonLd groupKey="calculators" name="Free Online Calculators Collection" description="A comprehensive collection of free online calculators for finance, health, math, and everyday needs." />
+			<CollectionPageJsonLd groupKey="calculators" name="Free Online Calculators Collection" description="Calculators for loans, savings, tax, grades, health, percentages and building materials." />
 			<HubPage
 				title="Calculators — Finance, Study, Health and Home"
 				description="EMI, SIP, FD, tax and salary calculators, CGPA and attendance calculators, and estimates for bricks, paint, tiles and everyday budgets."

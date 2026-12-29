@@ -5,8 +5,8 @@ import BuiltInCalculators from "@/components/tools/built-ins/BuiltInCalculators"
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
-	name: "Adsense Calculator",
-	description: "Private Adsense Calculator: privately calculate web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	name: "AdSense Calculator",
+	description: "Estimate AdSense income from page views and your page RPM, or from clicks if you have no ads yet. See the month, the year and the traffic you need.",
 	route: "/adsense-calculator",
 	category: "utilities",
 });

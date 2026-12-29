@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "JSON-LD Builder",
-	description: "Build a Schema.org entity from JSON properties. Free JSON-LD Builder on SopKit. Works in your browser, with no signup and nothing to install.",
+	description: "Fill in a form and copy ready JSON-LD for articles, products, local businesses, events, recipes, videos and jobs, checked against Google's required fields.",
 	route: "/json-ld-builder",
 	category: "seo",
 });

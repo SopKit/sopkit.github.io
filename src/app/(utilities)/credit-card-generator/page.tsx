@@ -5,8 +5,8 @@ import CreditCardGeneratorTool from "@/components/tools/security/CreditCardGener
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
-	name: "Credit Card Generator",
-	description: "Private Credit Card: privately generate web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	name: "Test Card Numbers",
+	description: "Card numbers for testing payment forms: the list Stripe publishes, plus made-up numbers with a right or wrong check digit. They cannot pay for anything.",
 	route: "/credit-card-generator",
 	category: "utilities",
 });

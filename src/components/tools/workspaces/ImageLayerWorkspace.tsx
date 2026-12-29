@@ -192,7 +192,10 @@ export function ImageLayerWorkspace({ incoming, remember }: ImageLayerWorkspaceP
 	const [download, setDownload] = React.useState<{ name: string; blob: Blob } | null>(null);
 	const [error, setError] = React.useState("");
 	const [busy, setBusy] = React.useState(false);
+	/** How far the selected layer has been dragged; becomes one undo step when it is let go. */
+	const [nudge, setNudge] = React.useState({ x: 0, y: 0 });
 
+	const dragRef = React.useRef<{ x: number; y: number } | null>(null);
 	const jobRef = React.useRef(false);
 	const canvasRef = React.useRef<HTMLCanvasElement>(null);
 	const pickImagesRef = React.useRef<HTMLInputElement>(null);
@@ -288,10 +291,18 @@ export function ImageLayerWorkspace({ incoming, remember }: ImageLayerWorkspaceP
 		}
 	}, [incoming, openFiles]);
 
+	const shownProject = React.useMemo(
+		() =>
+			project && layer && (nudge.x !== 0 || nudge.y !== 0)
+				? layerEdit(project, layer, { x: layer.x + nudge.x, y: layer.y + nudge.y })
+				: project,
+		[project, layer, nudge],
+	);
+
 	React.useEffect(() => {
-		if (!project || !canvasRef.current) return;
+		if (!shownProject || !canvasRef.current) return;
 		try {
-			const preview = composeLayerDocument(project);
+			const preview = composeLayerDocument(shownProject);
 			const view = canvasRef.current;
 			view.width = preview.width;
 			view.height = preview.height;
@@ -301,7 +312,7 @@ export function ImageLayerWorkspace({ incoming, remember }: ImageLayerWorkspaceP
 		} catch (issue: any) {
 			setError(issue?.message || "Could not render layer preview.");
 		}
-	}, [project]);
+	}, [shownProject]);
 
 	const exportImage = async (format: "PNG" | "PSD") => {
 		if (!project) return;
@@ -316,6 +327,26 @@ export function ImageLayerWorkspace({ incoming, remember }: ImageLayerWorkspaceP
 		} catch (issue: any) {
 			setError(issue?.message || "Could not update layer.");
 		}
+	};
+
+	const dropLayer = () => {
+		dragRef.current = null;
+		if (layer && (nudge.x !== 0 || nudge.y !== 0)) update({ x: layer.x + nudge.x, y: layer.y + nudge.y });
+		setNudge({ x: 0, y: 0 });
+	};
+
+	const moveWithKeys = (event: React.KeyboardEvent) => {
+		const directions: Record<string, [number, number]> = {
+			ArrowLeft: [-1, 0],
+			ArrowRight: [1, 0],
+			ArrowUp: [0, -1],
+			ArrowDown: [0, 1],
+		};
+		const direction = directions[event.key];
+		if (!direction || !layer || busy) return;
+		event.preventDefault();
+		const step = event.shiftKey ? 10 : 1;
+		setNudge((current) => ({ x: current.x + direction[0] * step, y: current.y + direction[1] * step }));
 	};
 
 	const resize = (width: number, height: number) => {
@@ -474,14 +505,35 @@ export function ImageLayerWorkspace({ incoming, remember }: ImageLayerWorkspaceP
 							<ToolSectionTitle
 								icon={<Layers className="h-3.5 w-3.5" aria-hidden="true" />}
 								title="Composite Canvas"
-								description="Layers compose top-to-bottom from the stack on the right."
+								description="Drag the picture to move the selected layer. With the keyboard: arrow keys, or Shift and an arrow key for 10 px."
 							/>
 							<ToolPreviewFrame className="sopkit-checker flex min-h-[22rem] items-center justify-center p-4">
 								<canvas
 									ref={canvasRef}
-									aria-label="Layered image preview"
-									role="img"
-									className="max-h-[65dvh] max-w-full w-auto h-auto rounded-lg object-contain shadow-sm"
+									aria-label={`Layered picture. The arrow keys move the selected layer${layer ? `, ${layer.name || "unnamed layer"}` : ""}.`}
+									role="application"
+									tabIndex={0}
+									onPointerDown={(event) => {
+										if (!layer || busy || event.button !== 0) return;
+										event.currentTarget.setPointerCapture(event.pointerId);
+										dragRef.current = { x: event.clientX, y: event.clientY };
+									}}
+									onPointerMove={(event) => {
+										if (!dragRef.current || !project) return;
+										const perPixel = project.width / event.currentTarget.getBoundingClientRect().width;
+										setNudge({
+											x: Math.round((event.clientX - dragRef.current.x) * perPixel),
+											y: Math.round((event.clientY - dragRef.current.y) * perPixel),
+										});
+									}}
+									onPointerUp={dropLayer}
+									onPointerCancel={dropLayer}
+									onKeyDown={moveWithKeys}
+									onKeyUp={(event) => {
+										if (event.key.startsWith("Arrow")) dropLayer();
+									}}
+									onBlur={dropLayer}
+									className="max-h-[65dvh] max-w-full w-auto h-auto cursor-move touch-none rounded-lg object-contain shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
 								/>
 							</ToolPreviewFrame>
 						</ToolPanel>

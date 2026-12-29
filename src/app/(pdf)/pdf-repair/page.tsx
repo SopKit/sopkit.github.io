@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Repair",
-	description: "Private PDF Repair: privately process PDF documents entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Repair a PDF that will not open: rebuilds the broken table, saves the pages left in a cut-off download and names any page that is lost or damaged.",
 	route: "/pdf-repair",
 	category: "pdf",
 });

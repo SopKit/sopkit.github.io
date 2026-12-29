@@ -35,13 +35,6 @@ describe("Hardcoded site URLs resolve and carry the trailing slash", () => {
 		expect(result.violations).toEqual([]);
 	});
 
-	it("the DevSpeed share text uses the canonical trailing-slash URL", () => {
-		const source = readSource(
-			"src/components/features/DevSpeedChallenge.tsx",
-		);
-		expect(source).toContain("${SITE_URL}/dev-speed/");
-	});
-
 	it("the roast copy text claims no dead route", () => {
 		const source = readSource(
 			"src/components/tools/generators/ProductivityRoastGeneratorTool.tsx",

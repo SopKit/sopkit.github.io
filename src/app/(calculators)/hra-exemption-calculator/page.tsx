@@ -6,7 +6,7 @@ import HraExemptionCalculator from "@/components/tools/calculators/HraExemptionC
 
 export const metadata = generateToolMetadata({
 	name: "HRA Exemption Calculator",
-	description: "Work out how much of your house rent allowance is tax-exempt under the old regime, using the least-of-three rule and the FY 2026-27 city list.",
+	description: "Find how much of your HRA is tax-free under the old regime. Uses the three-limit rule and the eight cities at 50% from 2026-27, with each limit shown.",
 	route: "/hra-exemption-calculator",
 	category: "calculators",
 });

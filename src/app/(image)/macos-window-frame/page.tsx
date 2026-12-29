@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "macOS Window Frame",
-	description: "Screenshot in a macOS window with traffic lights. Free macOS Window Frame on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Mac Window Frame for Screenshots",
+	description: "Put a screenshot in a Mac style window with red, yellow and green buttons, a title and a shadow. Light or dark bar, transparent background, PNG.",
 	route: "/macos-window-frame",
 	category: "image",
 });

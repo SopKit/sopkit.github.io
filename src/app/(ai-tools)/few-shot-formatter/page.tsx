@@ -7,7 +7,7 @@ import { generateToolMetadata } from "@/lib/seo";
 export const metadata = generateToolMetadata({
 	name: "Few-Shot Prompt Formatter",
 	description:
-		"Convert example input/output pairs into clean few-shot prompt blocks with numbered turns, XML tags, or markdown separators for better model performance.",
+		"Write input and output examples once and copy them as numbered examples, XML tags, Markdown or chat messages in JSON for an AI model.",
 	route: "/few-shot-formatter",
 	category: "ai-tools",
 });

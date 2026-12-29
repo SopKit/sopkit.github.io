@@ -1,40 +1,40 @@
-import { SITE_URL } from "@/constants/config";
-import { pageHref } from "@/seo/canonical";
-import ToolLayout from "@/components/tools/shared/ToolLayout";
-import { Card, CardContent } from "@/components/ui/card";
-import { Code, Globe, Lock, Zap, Users, ShieldAlert, CheckCircle } from "lucide-react";
-import { SITE_CONFIG } from "@/constants/config";
+import type { ReactNode } from "react";
 import { CampusLoopSponsorCard } from "@/components/shared/CampusLoopSponsorCard";
+import ToolLayout from "@/components/tools/shared/ToolLayout";
+import { SITE_CONFIG, SITE_URL } from "@/constants/config";
+import { pageHref } from "@/seo/canonical";
+import { constructPageMetadata } from "@/seo/metadata";
 
-export const metadata = {
-	title: "About SopKit — Privacy-First Free Online Tools Platform",
-	description: `Who builds SopKit, how its ${SITE_CONFIG.toolCountString} free browser-based tools handle your files, and how each tool discloses where processing happens.`,
-	keywords: "about SopKit, client-side tools, private online utility, no upload pdf editor, local image converter, browser sandbox tools, secure developer tools, public-source browser utilities",
-	alternates: {
-		canonical: `${SITE_CONFIG.siteUrl}/about`,
-	},
-	openGraph: {
-		title: "About SopKit — Privacy-First Free Online Tools Platform",
-		description: `Who builds SopKit, how its ${SITE_CONFIG.toolCountString} free browser-based tools handle your files, and how each tool discloses where processing happens.`,
-		url: `${SITE_CONFIG.siteUrl}/about`,
-		siteName: "SopKit",
-		images: [{ url: "/og-image.jpg" }],
-		type: "website",
-	},
-	twitter: {
-		card: "summary_large_image",
-		title: "About SopKit — Privacy-First Free Online Tools Platform",
-		description: `Who builds SopKit, how its ${SITE_CONFIG.toolCountString} free browser-based tools handle your files, and how each tool discloses where processing happens.`,
-		images: ["/og-image.jpg"],
-	},
-	robots: { index: true, follow: true },
-};
+const DESCRIPTION = `Who runs SopKit, how it is paid for, what its ${SITE_CONFIG.toolCountString} free tools do with your files, and how to check that yourself.`;
 
-export default async function AboutPage() {
+export const metadata = constructPageMetadata({
+	title: "About SopKit: Who Runs It and How It Works",
+	description: DESCRIPTION,
+	pathname: "/about",
+});
+
+function InSite({ to, children }: { to: string; children: ReactNode }) {
+	return <a href={pageHref(to)} className="text-primary underline underline-offset-2">{children}</a>;
+}
+
+function Outside({ to, children }: { to: string; children: ReactNode }) {
+	return <a href={to} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">{children}</a>;
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+	return (
+		<section className="space-y-3 leading-7 text-muted-foreground [&_p]:text-base [&_p]:leading-7 [&_p]:text-muted-foreground">
+			<h2 className="text-xl font-bold text-foreground">{title}</h2>
+			{children}
+		</section>
+	);
+}
+
+export default function AboutPage() {
 	const tool = {
 		id: "about",
 		name: "About SopKit",
-		description: `SopKit is a privacy-focused, browser-first utility platform. We offer ${SITE_CONFIG.toolCountString} free tools for PDF, image, text, and code—most of them processed inside your browser, with exceptions disclosed on the tool page.`,
+		description: `SopKit is a free site with ${SITE_CONFIG.toolCountString} small tools for PDFs, pictures, sound, text, code and everyday sums. One person runs it, no tool needs an account, and most of the work happens inside your browser.`,
 		route: "/about",
 		category: "company",
 	};
@@ -57,141 +57,71 @@ export default async function AboutPage() {
 					}),
 				}}
 			/>
-			<ToolLayout breadcrumbs={[]} tool={tool}>
-				<div className="space-y-8 max-w-4xl mx-auto">
-					<Card className="border border-border/40 bg-card/30 backdrop-blur-md overflow-hidden relative">
-						<div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary/50 via-primary to-primary/50" />
-						<CardContent className="pt-10 space-y-8 px-6 md:px-12">
-							<div className="text-center space-y-4">
-								{/* H1 is rendered by ToolLayout above; this tagline stays a paragraph-level heading */}
-								<p className="text-3xl md:text-5xl font-black tracking-tight text-foreground">
-									The <span className="text-primary">Privacy-First</span> Utility Platform
-								</p>
-								<p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-									SopKit was built with a radical idea: you should not have to upload your private files, bank statements, photos, or API credentials to third-party servers just to perform daily utility tasks.
-								</p>
-							</div>
+			<ToolLayout breadcrumbs={[]} tool={tool} relatedTools={[]}>
+				<article className="mx-auto max-w-3xl space-y-10 py-6">
+					<Section title="Who runs it">
+						<p>
+							SopKit is made and maintained by Shaswat Raj (<Outside to="https://github.com/SH20RAJ">SH20RAJ on GitHub</Outside>).
+							It is not a company: there is no office and no support team. The project began in February 2024. A few
+							other people have added code, and every change since the first day can be read in
+							the <Outside to={SITE_CONFIG.githubRepoUrl}>public repository</Outside>.
+						</p>
+					</Section>
 
-							<div className="grid md:grid-cols-2 gap-4 text-center">
-								<div className="p-6 border border-border/30 bg-muted/10 rounded-2xl space-y-1">
-									<Lock className="h-8 w-8 text-emerald-500 mx-auto mb-2" />
-									<div className="text-2xl font-black">Browser-First</div>
-									<div className="text-xs text-muted-foreground">Processed inside your browser memory sandbox</div>
-								</div>
-								<div className="p-6 border border-border/30 bg-muted/10 rounded-2xl space-y-1">
-									<Zap className="h-8 w-8 text-primary mx-auto mb-2" />
-									<div className="text-2xl font-black">Instant Speed</div>
-									<div className="text-xs text-muted-foreground">Local processing where the tool supports it</div>
-								</div>
-							</div>
+					<Section title="What happens to your files">
+						<p>There are three kinds of tools. The label under the title of each tool page says which kind it is.</p>
+						<ul className="ml-5 list-disc space-y-2">
+							<li><strong className="text-foreground">On your device.</strong> Most tools, such as <InSite to="/pdf-merger">joining PDFs</InSite> or <InSite to="/image-compressor">shrinking a photo</InSite>, do all the work in the browser. The file is not uploaded, and we could not read it if we wanted to.</li>
+							<li><strong className="text-foreground">On your device, after a download.</strong> A few tools first fetch a model or a list from another company. <InSite to="/speech-to-text">Speech to Text</InSite> gets its model from Hugging Face, and your recording still stays with you.</li>
+							<li><strong className="text-foreground">With an outside service.</strong> Some jobs cannot be done in a browser. The <InSite to="/ai-image-generator">AI image generator</InSite> sends your description to Pollinations, and the <InSite to="/api-key-tester">API key testers</InSite> send your key to the provider that issued it. A few site checkers, such as the <InSite to="/meta-tag-checker">meta tag checker</InSite>, send the web address you type to a small server of our own, because a browser may not open other sites. These pages name the service before you press the button.</li>
+						</ul>
+						<p>
+							You do not have to believe this. Open the page, press F12, choose the Network tab and use the tool: every
+							request it makes is listed there. The site itself counts page views, which
+							the <InSite to="/privacy">Privacy Policy</InSite> explains together with your choices.
+						</p>
+					</Section>
 
-							<section className="space-y-4">
-								<h2 className="text-2xl font-bold flex items-center gap-2 border-b border-border/20 pb-2">
-									<Users className="h-5 w-5 text-primary" /> Who Builds and Maintains SopKit
-								</h2>
-								<p className="text-sm leading-relaxed text-muted-foreground">
-									SopKit is an independent project started in February 2024 and maintained by Shaswat Raj, who publishes its source code on GitHub under the SopKit Non-Commercial License (<a href="https://github.com/SH20RAJ" target="_blank" rel="noopener noreferrer" className="text-primary underline">@SH20RAJ</a>). It is not backed by an agency or a content network: the tools, the page text and the fixes are made by the maintainer and outside contributors through public pull requests, so every change to a tool or a policy page is visible in the repository history.
-								</p>
-								<p className="text-sm leading-relaxed text-muted-foreground">
-									The project is funded by its maintainer, and may show Google AdSense ads to cover hosting. Ads never sit inside a tool&apos;s working area and are not shown on credential-handling tools. Tool output and page content are never written to favour an advertiser.
-								</p>
-							</section>
+					<Section title="Who pays for it">
+						<p>
+							The maintainer does. All tools are free, and there is no paid version that does more. The site may show Google
+							ads to cover its costs, but not on the pages for passwords, tokens and API keys. Nobody can pay to change a
+							result or a text.
+						</p>
+						<p>
+							The CampusLoop card on this site advertises another project of the same person, a community app for college
+							students. It is not an outside sponsor.
+						</p>
+						<CampusLoopSponsorCard variant="banner" />
+					</Section>
 
-							<section className="space-y-4">
-								<h2 className="text-2xl font-bold flex items-center gap-2 border-b border-border/20 pb-2">
-									<CheckCircle className="h-5 w-5 text-primary" /> How the Catalogue Is Curated
-								</h2>
-								<p className="text-sm leading-relaxed text-muted-foreground">
-									A big tool list is only useful if every entry works. Since November 2026 the catalogue has been cut back rather than grown: tools that depended on servers a static site cannot run, pages whose tool did not do what the title said, and duplicate URLs for the same component were retired and redirected to the page that does the job. Explanatory text is published only where it was written for that specific tool and passes a uniqueness check; the remaining pages show just the tool and a one-line description instead of filler.
-								</p>
-								<p className="text-sm leading-relaxed text-muted-foreground">
-									Read the <a href={pageHref("/how-we-test-tools")} className="text-primary underline">How We Test Tools</a> page for the checks each tool goes through, and the <a href={pageHref("/editorial-policy")} className="text-primary underline">Editorial Policy</a> for how guides and tool notes are written and corrected.
-								</p>
-							</section>
+					<Section title="How far you can rely on a result">
+						<p>
+							The page <InSite to="/how-we-test-tools">How We Test Tools</InSite> describes the checks, and
+							the <InSite to="/editorial-policy">Editorial Policy</InSite> says how texts are written, where AI tools help
+							with drafts, and how mistakes are corrected. Tools that fail are repaired, merged or removed: more than 200
+							old addresses now lead to a page that does the job.
+						</p>
+						<p>
+							Mistakes still get through. Calculators for tax, loans and health give estimates, not advice, and exam rules
+							change every year. Before money or an application depends on a number, compare it with the official source.
+							If a tool is wrong, <InSite to="/contact">tell us what you typed</InSite>.
+						</p>
+					</Section>
 
-							<section className="space-y-4">
-								<h2 className="text-2xl font-bold flex items-center gap-2 border-b border-border/20 pb-2">
-									<ShieldAlert className="h-5 w-5 text-primary" /> Our Core Differentiator
-								</h2>
-								<p className="text-sm leading-relaxed text-muted-foreground">
-									SopKit includes tools that process inputs locally in the browser as well as workflows that use network or external services. For a local-processing tool, modern browser APIs such as WebAssembly, Canvas, and the File API can perform the operation without uploading the working file to SopKit servers. The individual tool page is the source of truth for its processing model.
-								</p>
-							</section>
-
-							<section className="space-y-4">
-								<h2 className="text-2xl font-bold flex items-center gap-2 border-b border-border/20 pb-2">
-									<CheckCircle className="h-5 w-5 text-primary" /> Why Users Trust SopKit
-								</h2>
-								<div className="grid md:grid-cols-2 gap-6">
-									<div className="flex gap-3 p-5 border border-border/30 bg-muted/10 rounded-2xl">
-										<Lock className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-										<div>
-											<h3 className="font-bold text-sm text-foreground">Browser-First Processing</h3>
-											<p className="text-xs text-muted-foreground mt-1">For tools marked as local processing, the core operation runs in your browser. Tools that use external services identify that processing model on the page.</p>
-										</div>
-									</div>
-									<div className="flex gap-3 p-5 border border-border/30 bg-muted/10 rounded-2xl">
-										<Zap className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-										<div>
-											<h3 className="font-bold text-sm text-foreground">Efficient Local Processing</h3>
-											<p className="text-xs text-muted-foreground mt-1">Some local tools can continue processing after the required page assets have loaded, but availability depends on the browser and the individual tool.</p>
-										</div>
-									</div>
-									<div className="flex gap-3 p-5 border border-border/30 bg-muted/10 rounded-2xl">
-										<Code className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-										<div>
-											<h3 className="font-bold text-sm text-foreground">Public-Source Transparency</h3>
-											<p className="text-xs text-muted-foreground mt-1">Every utility's source is public and verifiable. Anyone can open the browser network tab to see exactly what a tool sends.</p>
-										</div>
-									</div>
-									<div className="flex gap-3 p-5 border border-border/30 bg-muted/10 rounded-2xl">
-										<Users className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-										<div>
-											<h3 className="font-bold text-sm text-foreground">No Signup or Limits</h3>
-											<p className="text-xs text-muted-foreground mt-1">Every tool is free to use without an account. Custom API and integration work is offered separately on the Pricing page.</p>
-										</div>
-									</div>
-								</div>
-							</section>
-
-							<section className="space-y-4">
-								<h2 className="text-2xl font-bold flex items-center gap-2 border-b border-border/20 pb-2">
-									<Globe className="h-5 w-5 text-primary" /> Custom Embed Widgets
-								</h2>
-								<p className="text-sm leading-relaxed text-muted-foreground">
-									Every tool on our platform can be embedded directly onto other websites using standard iframe codes. Because most of them run in the visitor's browser, they do not require API configuration and are fully free to distribute.
-								</p>
-							</section>
-
-							<section className="space-y-4 pt-4 border-t border-border/20">
-								<h2 className="text-2xl font-bold text-foreground">Supporting SopKit</h2>
-								<p className="text-sm leading-relaxed text-muted-foreground">
-									SopKit is built in public and welcomes contributions from developers worldwide. Check out our GitHub repository to report bugs, suggest features, or build new tools for our directory, and view our <a href="/THIRD_PARTY_NOTICES.md" className="text-primary underline">third-party open-source license notices</a>.
-								</p>
-								<div className="flex flex-wrap gap-3 pt-2">
-									<a
-										href={SITE_CONFIG.githubRepoUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-										className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-xl text-sm font-bold shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all"
-									>
-										<Code className="h-4.5 w-4.5" />
-										View Project on GitHub
-									</a>
-									<a
-										href="/contact/"
-										className="inline-flex items-center gap-2 px-5 py-2.5 border border-border hover:bg-muted/40 rounded-xl text-sm font-bold transition-all"
-									>
-										Contact Team
-									</a>
-								</div>
-								<div className="pt-2">
-									<CampusLoopSponsorCard variant="banner" />
-								</div>
-							</section>
-						</CardContent>
-					</Card>
-				</div>
+					<Section title="Using the code or a tool on your own site">
+						<p>
+							The source code is public, so you can read what a tool does. The licence allows personal, non-commercial use:
+							you may run and change your own copy, but not sell it or put it on a site that earns money. The full terms are
+							in the <Outside to={`${SITE_CONFIG.githubRepoUrl}/blob/main/LICENSE`}>licence file</Outside>, and the parts
+							made by others are listed in the <a href="/THIRD_PARTY_NOTICES.md" className="text-primary underline underline-offset-2">third-party notices</a>.
+						</p>
+						<p>
+							To show a single tool on your site, copy the embed code on its page. For anything
+							else, <InSite to="/contact">ask</InSite>.
+						</p>
+					</Section>
+				</article>
 			</ToolLayout>
 		</>
 	);

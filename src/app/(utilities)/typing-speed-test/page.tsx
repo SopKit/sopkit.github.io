@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { getToolByRoute } from "@/lib/tools";
-import { TypingSpeedTest } from "@/components/tools/calculators/NewHeroTools";
+import TypingSpeedTest from "@/components/tools/utilities/TypingSpeedTest";
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Typing Speed Test",
-	description: "Test your typing speed in words per minute with live character accuracy on practice paragraphs. Free online WPM test, no signup needed.",
+	description: "English typing test of 1 to 10 minutes: gross and net words per minute, accuracy and key depressions per hour. One slip counts once, not to the end.",
 	route: "/typing-speed-test",
 	category: "utilities",
 });

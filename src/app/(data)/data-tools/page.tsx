@@ -13,19 +13,19 @@ export default function DataToolsHub() {
 	return (
 		<HubPage
 			title="Data & Spreadsheet Tools"
-			description="Explore tables, run local SQLite queries, convert between JSON, CSV, XLSX, YAML, XML, and GeoJSON, and validate datasets without uploading files."
+			description="Look into a CSV, clean it, pivot it or join two of them. Convert between CSV, JSON, Excel, YAML, XML and GeoJSON, and run SQL on a SQLite file."
 			route="/data-tools"
 			tools={getAllToolsByCategory("data")}
-			guideTitle="Browser-Local Data Workflows"
+			guideTitle="Which page to start with"
 			guidePoints={[
-				"Inspect, clean, pivot, and join multi-column CSV or Excel workbooks locally inside memory.",
-				"Query SQLite files interactively with WebAssembly SQLite and export query results cleanly.",
-				"Validate JSON Schema, apply RFC 6902 patches, and convert GeoJSON, GPX, KML, and WKT files offline.",
+				"Cleaning, pivot tables and joins work on CSV. For an Excel workbook, turn the sheet into CSV first and back into Excel at the end.",
+				"The SQLite page opens a database file, lets you edit its tables and run SQL, and saves the changed copy.",
+				"Codes such as 00123 lose their zeros in many programs. The converters here keep them, but check the file after you open it in a spreadsheet.",
 			]}
 			faqs={[
 				{
 					question: "Are my spreadsheets or SQLite databases uploaded?",
-					answer: "No. CSV Studio, Excel converters, JSON tools, and SQLite WASM run strictly in your local browser memory.",
+					answer: "No. Your browser reads the file, and the result is made on your device. That includes the SQLite page, which runs the database engine inside the page.",
 				},
 				{
 					question: "What tabular and spatial formats are supported?",

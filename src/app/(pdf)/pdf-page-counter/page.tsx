@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Page Counter",
-	description: "How many pages: plus paper sizes and orientation. Free PDF Page Counter on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Count the pages of one PDF or a whole batch, with a total and a CSV table. Shows paper sizes and sheets needed; locked files need their password.",
 	route: "/pdf-page-counter",
 	category: "pdf",
 });

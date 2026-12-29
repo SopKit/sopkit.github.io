@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
   name: "HTML Metadata Extractor",
-  description: "Inspect HTML title, description, canonical, robots, Open Graph, Twitter cards, favicon, language, theme color, and heading content in a structured list.",
+  description: "Paste HTML and list its title, meta tags, canonical, robots, Open Graph, JSON-LD types and h1 to h3 headings. Shows what is missing and saves a CSV.",
   route: "/html-meta-extractor",
   category: "extraction",
 });

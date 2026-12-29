@@ -7,7 +7,7 @@ import { generateToolMetadata } from "@/lib/seo";
 export const metadata = generateToolMetadata({
 	name: "Text Chunk Splitter for RAG",
 	description:
-		"Split long documents into overlapping chunks by tokens, words, or characters for RAG pipelines and embedding APIs. Paragraph-aware splitting with instant export.",
+		"Split long text into chunks for RAG or chat limits by exact tokens, words or characters, with overlap. Cuts at paragraphs and sentences. Save as TXT or JSONL.",
 	route: "/text-chunk-splitter",
 	category: "ai-tools",
 });

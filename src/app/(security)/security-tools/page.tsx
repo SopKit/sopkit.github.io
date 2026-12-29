@@ -5,7 +5,7 @@ import { getAllToolsByCategory } from "@/lib/tools";
 
 export const metadata: Metadata = constructPageMetadata({
 	title: "Security Tools — AES-GCM, Keys & Hashing | SopKit",
-	description: "Encrypt files and text with AES-256-GCM, compute SHA file checksums, generate TOTP codes, and create RSA, ECDSA, and Ed25519 keys offline.",
+	description: "Encrypt files and text with AES-256-GCM, check a download against its checksum, get TOTP codes, and make RSA, ECDSA and Ed25519 keys.",
 	pathname: "/security-tools",
 });
 
@@ -13,19 +13,19 @@ export default function SecurityToolsHub() {
 	return (
 		<HubPage
 			title="Security & Encryption Tools"
-			description="Perform local cryptographic operations powered by WebCrypto: AES-256-GCM file and text encryption, SHA checksum verification, TOTP codes, and asymmetric keys."
+			description="Lock a text or a file with a password, check a download against its checksum, read 2FA codes and make key pairs. Everything runs in your browser."
 			route="/security-tools"
 			tools={getAllToolsByCategory("security")}
-			guideTitle="Cryptographic Browser Workflows"
+			guideTitle="Before you rely on them"
 			guidePoints={[
-				"Derive AES-256-GCM encryption keys with PBKDF2 directly in the browser without uploading files or passphrases.",
-				"Verify software downloads with SHA-1, SHA-256, SHA-384, SHA-512, and HMAC digests.",
-				"Generate Ed25519, ECDSA, and RSA key pairs exported cleanly in PEM, OpenSSH, and JWK formats.",
+				"A forgotten password cannot be recovered. Write it down somewhere safe before you delete the original file.",
+				"Compare a download with the checksum on the maker's own website. SHA-256, SHA-512, SHA-3 and MD5 are all read; MD5 and SHA-1 only show accidental damage.",
+				"Keep a private key in one place only. The key pages give you PEM, OpenSSH or JWK files, and you publish nothing but the public half.",
 			]}
 			faqs={[
 				{
 					question: "Are passphrases or private keys transmitted over the network?",
-					answer: "No. All encryption, hashing, and key generation runs inside your browser WebCrypto engine and stays on your device.",
+					answer: "No. Encryption, checksums and new keys are worked out inside your browser and stay on your device.",
 				},
 				{
 					question: "What encryption standard is used?",

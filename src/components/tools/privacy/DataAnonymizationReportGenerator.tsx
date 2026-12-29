@@ -1,94 +1,70 @@
 "use client";
 
-import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useMemo, useState } from "react";
+import { FileLock2, Plus } from "lucide-react";
+import { ToolField, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { Choice } from "@/components/tools/shared/small-tool-kit";
 import { Button } from "@/components/ui/button";
+import { anonymisationRecord, TREATMENTS, type FieldRow } from "@/lib/privacy/anonymisation";
+import { TextOutput } from "./parts";
+
+type Row = FieldRow & { id: number };
+const START: Row[] = [
+	{ id: 1, field: "Name", treatment: "removed" },
+	{ id: 2, field: "Email", treatment: "pseudonymised" },
+	{ id: 3, field: "Date of birth", treatment: "generalised" },
+];
 
 export default function DataAnonymizationReportGenerator() {
-  const [company, setCompany] = useState("Your Company");
-  const [industry, setIndustry] = useState("Technology");
-  const [techniques, setTechniques] = useState<string[]>(["pseudonymization", "aggregation"]);
-  const [code, setCode] = useState("");
+	const [dataset, setDataset] = useState("");
+	const [owner, setOwner] = useState("");
+	const [purpose, setPurpose] = useState("");
+	const [date, setDate] = useState("");
+	const [rows, setRows] = useState<Row[]>(START);
+	const [next, setNext] = useState(4);
+	const text = useMemo(() => anonymisationRecord({ dataset, owner, date, purpose, rows }), [dataset, owner, date, purpose, rows]);
+	const change = (id: number, part: Partial<FieldRow>) => setRows((old) => old.map((r) => (r.id === id ? { ...r, ...part } : r)));
 
-  const toggleTechnique = (t: string) => {
-    setTechniques(prev => prev.includes(t) ? prev.filter(x => x !== t) : [...prev, t]);
-  };
-
-  const generate = () => {
-    setCode(`# Data Anonymization Report
-## ${company}
-**Industry:** ${industry}
-**Date:** ${new Date().toISOString().split("T")[0]}
-**GDPR Article 25 Compliance — Data Protection by Design**
-
----
-
-### 1. Scope
-This report documents the anonymization techniques applied to personal data processed by ${company}, demonstrating compliance with GDPR Article 25 (Data Protection by Design and Default).
-
-### 2. Data Inventory
-| Data Category | Personal Identifiers | Anonymization Applied |
-|---------------|-------------------|---------------------|
-| Customer Records | Name, Email, Phone | ${techniques.includes("pseudonymization") ? "Pseudonymized ✓" : "Under review"} |
-| Usage Analytics | IP, User Agent | ${techniques.includes("aggregation") ? "Aggregated ✓" : "Under review"} |
-| Transaction Data | Payment Info, Address | ${techniques.includes("encryption") ? "Encrypted ✓" : "Under review"} |
-
-### 3. Anonymization Techniques Applied
-${techniques.map(t => `- **${t.charAt(0).toUpperCase() + t.slice(1)}**: Applied to relevant datasets`).join("\n")}
-
-### 4. Re-identification Risk Assessment
-**Overall Risk Level:** Low
-- Data is sufficiently anonymized for the intended processing purposes
-- No reasonable means of re-identification present
-- Technical and organizational measures in place
-
-### 5. Compliance Checklist
-- [x] Data minimization principles applied
-- [x] Purpose limitation documented
-- [x] Storage limitation enforced
-- [x] Integrity and confidentiality ensured
-- [x] Anonymization methodology reviewed
-
-### 6. Review Schedule
-This report will be reviewed and updated: Annually or upon significant processing changes.
-
----
-
-*This report was generated using SopKit's Data Anonymization Report Generator. It is a template and should be reviewed by legal counsel.*`);
-  };
-
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-lg">Data Anonymization Report Generator</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        <div className="grid grid-cols-2 gap-3">
-          <div className="space-y-1">
-            <label className="text-xs text-muted-foreground">Company</label>
-            <input className="w-full border rounded px-2 py-1 text-sm" value={company} onChange={e => setCompany(e.target.value)} />
-          </div>
-          <div className="space-y-1">
-            <label className="text-xs text-muted-foreground">Industry</label>
-            <input className="w-full border rounded px-2 py-1 text-sm" value={industry} onChange={e => setIndustry(e.target.value)} />
-          </div>
-        </div>
-        <div className="space-y-1">
-          <label className="text-xs text-muted-foreground">Anonymization Techniques</label>
-          <div className="flex gap-2 flex-wrap">
-            {["pseudonymization", "aggregation", "encryption", "generalization", "masking", "noise-addition"].map(t => (
-              <button key={t} onClick={() => toggleTechnique(t)} className={`px-3 py-1 text-xs rounded-full border ${techniques.includes(t) ? "bg-primary text-primary-foreground" : ""}`}>{t.replace(/-/g, " ")}</button>
-            ))}
-          </div>
-        </div>
-        <Button onClick={generate}>Generate Report</Button>
-        {code && (
-          <div className="space-y-2">
-            <div className="p-3 border rounded bg-muted/50 text-xs font-mono whitespace-pre-wrap max-h-80 overflow-auto">{code}</div>
-            <Button variant="outline" size="sm" onClick={() => navigator.clipboard.writeText(code)}>Copy</Button>
-          </div>
-        )}
-      </CardContent>
-    </Card>
-  );
+	return (
+		<ToolShell>
+			<ToolPanel>
+				<ToolSectionTitle icon={<FileLock2 className="h-4 w-4" aria-hidden="true" />} title="Data set" subtitle="A form for your own notes. It cannot see your data and cannot confirm that it is anonymous." />
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+					<ToolField label="Data set" value={dataset} onChange={(e) => setDataset(e.target.value)} placeholder="Orders 2026" autoComplete="off" />
+					<ToolField label="Responsible" value={owner} onChange={(e) => setOwner(e.target.value)} autoComplete="off" />
+					<ToolField label="What the new version is for" value={purpose} onChange={(e) => setPurpose(e.target.value)} autoComplete="off" />
+					<ToolField label="Date" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+				</div>
+			</ToolPanel>
+			<ToolPanel>
+				<ToolSectionTitle title="Fields" />
+				<ul className="list-none space-y-4 p-0">
+					{rows.map((r, i) => (
+						<li key={r.id} className="grid grid-cols-1 items-end gap-3 sm:grid-cols-[1fr_1fr_auto]">
+							<ToolField label={`Field ${i + 1}`} value={r.field} onChange={(e) => change(r.id, { field: e.target.value })} autoComplete="off" />
+							<Choice id={`treatment-${r.id}`} label="Treatment" value={r.treatment} onChange={(v) => change(r.id, { treatment: v })} options={TREATMENTS.map((t) => ({ value: t.value, label: t.label }))} />
+							<Button type="button" variant="ghost" className="min-h-11" onClick={() => setRows((old) => old.filter((x) => x.id !== r.id))} aria-label={`Remove field ${i + 1}: ${r.field || "empty"}`}>
+								Remove
+							</Button>
+						</li>
+					))}
+				</ul>
+				<Button
+					type="button"
+					variant="outline"
+					className="min-h-11"
+					onClick={() => {
+						setRows((old) => [...old, { id: next, field: "", treatment: "removed" }]);
+						setNext(next + 1);
+					}}
+				>
+					<Plus className="h-4 w-4" aria-hidden="true" />
+					Add a field
+				</Button>
+			</ToolPanel>
+			<ToolPanel>
+				<TextOutput label="Record" text={text} fileName="anonymisation-record.txt" what="the record" />
+			</ToolPanel>
+		</ToolShell>
+	);
 }

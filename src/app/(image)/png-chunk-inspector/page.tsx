@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PNG Chunk Inspector",
-	description: "Inspect PNG chunks, offsets and CRC checksums. Free PNG Chunk Inspector on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "List all chunks in a PNG with position, length and CRC. Reads hidden text, EXIF, XMP, DPI and APNG chunks, and exports the list as JSON.",
 	route: "/png-chunk-inspector",
 	category: "image",
 });

@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Marks to Percentage Calculator",
-	description: "Convert subject-wise marks into total, percentage and division for board and semester results. Add any number of subjects free, no signup.",
+	description: "Add your subject marks to get the total and percentage. Mix papers out of 100, 80 or 50, and count all subjects or only your best four or five.",
 	route: "/marks-to-percentage-calculator",
 	category: "calculators",
 });

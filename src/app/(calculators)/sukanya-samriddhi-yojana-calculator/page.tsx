@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Sukanya Samriddhi Yojana Calculator",
-	description: "Calculate Sukanya Samriddhi Yojana maturity value, total deposits and interest with the 15-year deposit and 21-year maturity rules. Free, no signup.",
+	description: "Work out the Sukanya Samriddhi maturity amount at 8.2%, with yearly or monthly deposits, the interest for all 21 years and her age when the account matures.",
 	route: "/sukanya-samriddhi-yojana-calculator",
 	category: "calculators",
 });

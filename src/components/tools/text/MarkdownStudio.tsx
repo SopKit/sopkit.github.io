@@ -104,7 +104,7 @@ export default function MarkdownStudio({ target = "html" }: { target?: Target })
 	const body = useMemo(() => (clean ? clean(raw) : ""), [clean, raw]);
 	const title = useMemo(() => documentTitle(settled), [settled]);
 	const words = useMemo(() => countWords(markdownToPlain(settled)), [settled]);
-	const removed = clean !== null && /<(script|iframe|object|embed|form|style)\b|\son\w+\s*=|javascript:/i.test(raw);
+	const removed = clean !== null && /<(script|iframe|object|embed|form|style)\b|<[^>]*\s(?:on\w+\s*=|(?:href|src)\s*=\s*["']?\s*javascript:)/i.test(raw);
 	const hasWebImage = /<img\b[^>]*\ssrc="https?:/i.test(body);
 	const html = wholePage ? htmlPage(body, { title }) : body;
 	const name = fileStem(title);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
 	Heart,
 	RefreshCw,
@@ -30,6 +30,7 @@ import {
 } from "@/components/ui/dialog";
 import { SITE_URL } from "@/constants/config";
 import { trackToolExecution } from "@/lib/analytics";
+import { loveScore } from "@/lib/calculators/love-score";
 import { useToolStorage } from "@/hooks/useToolStorage";
 
 interface MetricScore {
@@ -79,18 +80,7 @@ export default function LoveCalculator() {
 		const startTime = performance.now();
 
 		setTimeout(() => {
-			const combined = (n1 + n2).toLowerCase();
-			let sum = 0;
-			for (let i = 0; i < combined.length; i++) {
-				sum += combined.charCodeAt(i) * (i + 1);
-			}
-
-			// Deterministic positive scores
-			const finalScore = (sum % 46) + 55; // 55% to 100% positive spread
-			const romance = ((sum * 3) % 36) + 65;
-			const communication = ((sum * 7) % 36) + 65;
-			const loyalty = ((sum * 11) % 31) + 70;
-			const humor = ((sum * 13) % 41) + 60;
+			const { score: finalScore, romance, communication, loyalty, humor } = loveScore(n1, n2);
 
 			setScore(finalScore);
 			setMetrics([
@@ -115,11 +105,11 @@ export default function LoveCalculator() {
 	};
 
 	const getVerdict = (val: number) => {
-		if (val >= 92) return { emoji: "💖", title: "Twin Flames!", desc: "Extraordinary cosmic chemistry. You two inspire and elevate each other effortlessly." };
-		if (val >= 84) return { emoji: "❤️", title: "Power Couple", desc: "Mutual respect, undeniable passion, and a shared vision for an adventurous life." };
-		if (val >= 74) return { emoji: "✨", title: "Sweet Harmony", desc: "Warmhearted connection with fantastic conversational ease and laughter." };
-		if (val >= 64) return { emoji: "🌟", title: "Exciting Sparks", desc: "Electrifying dynamic with healthy room to learn and grow together." };
-		return { emoji: "💫", title: "Intriguing Alchemy", desc: "Opposites attract! Deeply rewarding connection when grounded in active listening." };
+		if (val >= 92) return { emoji: "💖", title: "Twin Flames!", desc: "The letters could hardly be happier together. Frame this one." };
+		if (val >= 84) return { emoji: "❤️", title: "Power Couple", desc: "A strong score. Time to argue about who picks the film." };
+		if (val >= 74) return { emoji: "✨", title: "Sweet Harmony", desc: "Your names sit nicely side by side." };
+		if (val >= 64) return { emoji: "🌟", title: "Exciting Sparks", desc: "A decent start. Snacks usually help." };
+		return { emoji: "💫", title: "Intriguing Alchemy", desc: "The letters are shy. Try your nicknames." };
 	};
 
 	// Prefills next pair and switches view back to input card
@@ -291,7 +281,7 @@ export default function LoveCalculator() {
 
 		// Score text
 		ctx.fillStyle = "#ffffff";
-		ctx.font = `900 ${isStory ? 120 : 96}px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
+		ctx.font = `900 ${isStory ? 82 : 62}px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
 		ctx.textAlign = "center";
 		ctx.textBaseline = "middle";
 		ctx.fillText(`${score}%`, width / 2, scoreCenterY);
@@ -308,7 +298,7 @@ export default function LoveCalculator() {
 
 		ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
 		ctx.font = `normal ${isStory ? 28 : 22}px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
-		const desc = verdict?.desc || "Extraordinary cosmic chemistry.";
+		const desc = verdict?.desc || "The letters like each other.";
 		const words = desc.split(" ");
 		let line = "";
 		let lineY = verdictY + (isStory ? 55 : 45);
@@ -374,7 +364,7 @@ export default function LoveCalculator() {
 
 		ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
 		ctx.font = `normal ${isStory ? 20 : 16}px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
-		ctx.fillText("100% In-Browser Private Calculation • Free Forever", width / 2, footerY + (isStory ? 35 : 25));
+		ctx.fillText("Just for fun • The number is made from the letters of the names", width / 2, footerY + (isStory ? 35 : 25));
 		ctx.restore();
 
 		return new Promise<Blob>((resolve, reject) => {
@@ -384,6 +374,11 @@ export default function LoveCalculator() {
 			}, "image/png");
 		});
 	};
+
+	// Lets go of the last preview picture when a new one replaces it or the page closes.
+	useEffect(() => () => {
+		if (previewImageUrl) URL.revokeObjectURL(previewImageUrl);
+	}, [previewImageUrl]);
 
 	const openShareModal = async (initialAspect: "story" | "square" = "story") => {
 		setShareAspect(initialAspect);
@@ -475,7 +470,7 @@ export default function LoveCalculator() {
 					{/* Interactive Avatar Connectors */}
 					<div className="flex items-center justify-center gap-4 pt-2">
 						<div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-rose-500/20 to-pink-500/20 border border-rose-500/30 flex items-center justify-center text-xl font-black text-rose-600 dark:text-rose-400 shadow-inner">
-							{name1 ? name1.trim()[0].toUpperCase() : "👩"}
+							{name1.trim().charAt(0).toUpperCase() || "👩"}
 						</div>
 						<div className="relative">
 							<div className="w-10 h-10 rounded-full bg-rose-500/10 flex items-center justify-center text-rose-500 shadow-sm border border-rose-500/20 animate-pulse">
@@ -483,7 +478,7 @@ export default function LoveCalculator() {
 							</div>
 						</div>
 						<div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-500/20 to-indigo-500/20 border border-purple-500/30 flex items-center justify-center text-xl font-black text-purple-600 dark:text-purple-400 shadow-inner">
-							{name2 ? name2.trim()[0].toUpperCase() : "👨"}
+							{name2.trim().charAt(0).toUpperCase() || "👨"}
 						</div>
 					</div>
 
@@ -555,7 +550,7 @@ export default function LoveCalculator() {
 						{isCalculating ? (
 							<>
 								<RefreshCw className="h-5 w-5 animate-spin" />
-								<span>Aligning Stars & Chemistry...</span>
+								<span>Adding up the letters...</span>
 							</>
 						) : (
 							<>
@@ -583,10 +578,10 @@ export default function LoveCalculator() {
 						</div>
 
 						<div className="space-y-1">
-							<h3 className="text-xl font-extrabold text-foreground flex items-center justify-center gap-2">
+							<h2 className="text-xl font-extrabold text-foreground flex items-center justify-center gap-2">
 								<span>{verdict?.emoji}</span>
 								<span>{verdict?.title}</span>
-							</h3>
+							</h2>
 							<p className="text-xs text-muted-foreground max-w-sm mx-auto leading-relaxed">
 								{verdict?.desc}
 							</p>
@@ -692,6 +687,10 @@ export default function LoveCalculator() {
 					</div>
 				</div>
 			)}
+
+			<p className="text-sm text-muted-foreground text-center">
+				Just for fun. The number is made from the letters of the two names, always lands between 55 and 100, and says nothing about real people.
+			</p>
 
 			{/* High-Resolution Story / Status Share Modal */}
 			<Dialog open={shareModalOpen} onOpenChange={setShareModalOpen}>

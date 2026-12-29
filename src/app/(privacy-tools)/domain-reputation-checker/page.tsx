@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
-	name: "Domain Reputation Checker",
-	description: "Check domain reputation, age, and safety status. Analyze if a website is trustworthy, blacklisted, or suspicious.",
+	name: "Domain Age and Reputation Checker",
+	description: "Find a domain's registration date, age, registrar and expiry, and ask Cloudflare's malware list about it. Shows facts and gaps, not a trust score.",
 	route: "/domain-reputation-checker",
 	category: "privacy-tools",
 });

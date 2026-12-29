@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Binary to Decimal Converter",
-	description: "Private Binary to Decimal Converter: privately convert code and data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert binary to decimal and see the sum of place values step by step. Handles lists, two's complement from 8 to 64 bits and numbers of any length.",
 	route: "/binary-to-decimal-converter",
 	category: "developer",
 });

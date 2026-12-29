@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Pad Image to Square",
-	description: "Center an image in a square without rescaling. Free Pad Image to Square on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Turn any photo into a square without cropping. The added space can be transparent, a color or a blurred copy, and the photo keeps its full size.",
 	route: "/image-pad-square",
 	category: "image",
 });

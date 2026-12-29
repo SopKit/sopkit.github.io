@@ -73,12 +73,16 @@ interface Frame {
 	height: number;
 }
 
+type NumberField = "delay" | "width" | "height";
+
 interface GifResult {
 	url: string;
 	bytes: number;
 	frameCount: number;
 	width: number;
 	height: number;
+	/** The settings it was made with, to tell when they have changed since. */
+	settings: string;
 }
 
 const makeId = (): string => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -185,9 +189,12 @@ export default function GifGeneratorTool() {
 	const [delayMs, setDelayMs] = useState(300);
 	const [width, setWidth] = useState(400);
 	const [height, setHeight] = useState(400);
+	/** What is being typed in a number box; the setting changes when it is a usable number or the box is left. */
+	const [draft, setDraft] = useState<{ field: NumberField; text: string } | null>(null);
 	const [lockRatio, setLockRatio] = useState(true);
 	const [fitMode, setFitMode] = useState<FitMode>("contain");
 	const [background, setBackground] = useState("#ffffff");
+	const [isTransparent, setIsTransparent] = useState(false);
 	const [maxColors, setMaxColors] = useState<(typeof COLOR_OPTIONS)[number]>("256");
 	const [dither, setDither] = useState(true);
 	const [loop, setLoop] = useState(true);
@@ -334,11 +341,39 @@ export default function GifGeneratorTool() {
 
 	const handleDelayChange = (value: number) => {
 		if (!Number.isFinite(value)) return;
-		setDelayMs(Math.min(DELAY_MAX_MS, Math.max(DELAY_MIN_MS, Math.round(value))));
+		// GIF stores time in steps of 10 ms.
+		setDelayMs(Math.min(DELAY_MAX_MS, Math.max(DELAY_MIN_MS, Math.round(value / 10) * 10)));
+	};
+
+	/**
+	 * Correcting the number on each key turned "320" into 1620: the 3 became 16
+	 * at once. So a number in range counts while typing, and anything else is
+	 * corrected when the visitor leaves the box or presses Enter.
+	 */
+	const numberBox = (field: NumberField, value: number, min: number, max: number, apply: (value: number) => void) => {
+		const finish = () => {
+			if (draft?.field !== field) return;
+			if (draft.text.trim() !== "") apply(Number(draft.text));
+			setDraft(null);
+		};
+		return {
+			value: draft?.field === field ? draft.text : value,
+			onChange: (event: React.ChangeEvent<HTMLInputElement>) => {
+				const text = event.target.value;
+				setDraft({ field, text });
+				const typed = Number(text);
+				if (text.trim() !== "" && typed >= min && typed <= max) apply(typed);
+			},
+			onBlur: finish,
+			onKeyDown: (event: React.KeyboardEvent) => {
+				if (event.key === "Enter") finish();
+			},
+		};
 	};
 
 	/* ---------------- encode ---------------- */
 
+	const settings = JSON.stringify([delayMs, width, height, fitMode, isTransparent || background, maxColors, dither, loop]);
 	const generate = async () => {
 		if (frames.length < MIN_FRAMES) {
 			toast.error(`Add at least ${MIN_FRAMES} frames to build an animation.`);
@@ -354,11 +389,11 @@ export default function GifGeneratorTool() {
 			const chunks: Uint8Array[] = [];
 			for (let i = 0; i < frames.length; i++) {
 				const image = await loadImageElement(frames[i].url);
-				const pixels = drawFrameToImageData(canvas, image, width, height, fitMode, background);
+				const pixels = drawFrameToImageData(canvas, image, width, height, fitMode, isTransparent ? null : background);
 				chunks.push(
 					encodeGifFrame(
 						{ rgba: pixels.data, width, height },
-						{ delayMs, maxColors: Number(maxColors), dither, background: backgroundRgb },
+						{ delayMs, maxColors: Number(maxColors), dither, background: backgroundRgb, transparent: isTransparent },
 					),
 				);
 				setProgress(Math.round(((i + 1) / frames.length) * 100));
@@ -373,6 +408,7 @@ export default function GifGeneratorTool() {
 				frameCount: frames.length,
 				width,
 				height,
+				settings,
 			});
 			toast.success("GIF ready.");
 		} catch (error) {
@@ -452,7 +488,7 @@ export default function GifGeneratorTool() {
 							<ToolSectionTitle icon={<PlayIcon aria-hidden="true" className="h-3.5 w-3.5" />}>
 								Result
 							</ToolSectionTitle>
-							<ToolPreviewFrame className="flex items-center justify-center">
+							<ToolPreviewFrame className="sopkit-checker flex items-center justify-center">
 								<img
 									src={result.url}
 									alt={`Animated GIF preview, ${result.frameCount} frames`}
@@ -461,6 +497,11 @@ export default function GifGeneratorTool() {
 									className="max-h-[360px] w-auto max-w-full object-contain rounded-lg"
 								/>
 							</ToolPreviewFrame>
+							{result.settings !== settings && (
+								<p role="status" className="text-sm text-(--color-text-warning)">
+									You changed the settings after this GIF was made. Press Generate GIF to update it.
+								</p>
+							)}
 							<div className={DS.actionRow}>
 								<p className="text-xs text-(--color-text-secondary)">
 									{formatKb(result.bytes)} · {result.frameCount} frames · {result.width} × {result.height} px
@@ -482,7 +523,7 @@ export default function GifGeneratorTool() {
 							Timing
 						</ToolSectionTitle>
 						<ToolField label="Frame delay (ms)" fieldId="gif-delay" hint="Time each frame stays on screen.">
-							<div className="flex items-center gap-3">
+							<div id="gif-delay-row" className="flex items-center gap-3">
 								<Slider
 									aria-label="Frame delay in milliseconds"
 									min={DELAY_MIN_MS}
@@ -499,8 +540,7 @@ export default function GifGeneratorTool() {
 									min={DELAY_MIN_MS}
 									max={DELAY_MAX_MS}
 									step={DELAY_STEP_MS}
-									value={delayMs}
-									onChange={(event) => handleDelayChange(Number(event.target.value))}
+									{...numberBox("delay", delayMs, DELAY_MIN_MS, DELAY_MAX_MS, handleDelayChange)}
 									disabled={isGenerating}
 									className="w-24"
 								/>
@@ -519,8 +559,7 @@ export default function GifGeneratorTool() {
 								type="number"
 								min={DIMENSION_MIN}
 								max={DIMENSION_MAX}
-								value={width}
-								onChange={(event) => handleWidthChange(Number(event.target.value))}
+								{...numberBox("width", width, DIMENSION_MIN, DIMENSION_MAX, handleWidthChange)}
 								disabled={isGenerating}
 							/>
 							<ToolField
@@ -529,8 +568,7 @@ export default function GifGeneratorTool() {
 								type="number"
 								min={DIMENSION_MIN}
 								max={DIMENSION_MAX}
-								value={height}
-								onChange={(event) => handleHeightChange(Number(event.target.value))}
+								{...numberBox("height", height, DIMENSION_MIN, DIMENSION_MAX, handleHeightChange)}
 								disabled={isGenerating}
 							/>
 						</div>
@@ -556,39 +594,57 @@ export default function GifGeneratorTool() {
 							/>
 							<p className="text-xs text-(--color-text-secondary)">
 								{fitMode === "contain"
-									? "Whole image visible; empty space filled with the background colour."
+									? `Whole image visible; empty space ${isTransparent ? "stays transparent" : "filled with the background color"}.`
 									: "Image fills the canvas; edges are cropped."}
 							</p>
 						</div>
+						<div className="flex items-center justify-between gap-3">
+							<Label htmlFor="gif-transparent" className="text-sm">
+								Transparent background
+							</Label>
+							<Switch
+								id="gif-transparent"
+								aria-label="Transparent background"
+								checked={isTransparent}
+								onCheckedChange={setIsTransparent}
+								disabled={isGenerating}
+							/>
+						</div>
+						{isTransparent ? (
+							<p className="text-xs text-(--color-text-secondary)">
+								A GIF pixel is either solid or see-through, so soft edges and shadows become hard.
+							</p>
+						) : (
 						<ToolField
-							label="Background colour"
+							label="Background color"
 							fieldId="gif-background"
 							type="color"
 							value={background}
 							onChange={(event) => setBackground(event.target.value)}
 							disabled={isGenerating}
-							hint="Used for letterboxing and under transparent pixels."
+							hint="Fills empty space and shows under transparent pixels."
 							className="[&_input]:h-10 [&_input]:w-full"
 						/>
+						)}
 					</ToolPanel>
 
 					<ToolPanel>
 						<ToolSectionTitle icon={<PaletteIcon aria-hidden="true" className="h-3.5 w-3.5" />}>
 							Palette & playback
 						</ToolSectionTitle>
-						<ToolField label="Colours per frame" fieldId="gif-colors" hint="Fewer colours mean a smaller file.">
+						<ToolField label="Colors per frame" fieldId="gif-colors" hint="Fewer colors mean a smaller file.">
 							<Select
 								value={maxColors}
 								onValueChange={(value) => setMaxColors(value as (typeof COLOR_OPTIONS)[number])}
 								disabled={isGenerating}
 							>
 								<SelectTrigger id="gif-colors" className="w-full">
-									<SelectValue placeholder="Colours" />
+									<SelectValue placeholder="Colors" />
 								</SelectTrigger>
 								<SelectContent>
 									{COLOR_OPTIONS.map((option) => (
 										<SelectItem key={option} value={option}>
-											{option} colours
+											{option} colors
 										</SelectItem>
 									))}
 								</SelectContent>

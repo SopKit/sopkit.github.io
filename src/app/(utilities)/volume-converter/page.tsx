@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Volume Converter",
-	description: "Private Volume Converter: privately convert web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert liters to gallons, cups to mL, pints and fluid ounces. US and British sizes are listed apart, and fractions such as 2 1/2 cups can be typed.",
 	route: "/volume-converter",
 	category: "utilities",
 });

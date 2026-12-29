@@ -30,11 +30,11 @@ const imageTools: PillarGroup[] = [
 		description: "Fewer pixels, fewer kilobytes, or the right measurements for a print.",
 		tools: [
 			{ name: "Image Compressor", icon: Zap, href: "/image-compressor", desc: "Set the quality or a target in KB and compare the result with the original" },
-			{ name: "Image Resizer", icon: Maximize, href: "/image-resizer", desc: "New width and height in pixels, with the proportions kept if you want" },
+			{ name: "Image Resizer", icon: Maximize, href: "/image-resizer", desc: "Exact pixels or a percentage, with the shape kept or the edges cropped" },
 			{ name: "Image Cropper", icon: Crop, href: "/image-crop", desc: "Cut to a fixed shape such as 1:1 or 16:9" },
 			{ name: "Resize Image in CM", icon: Ruler, href: "/resize-image-in-cm", desc: "Type the size on paper; the DPI is written into the file" },
-			{ name: "Image DPI Converter", icon: Printer, href: "/image-dpi-converter", desc: "Change only the DPI value and keep every pixel" },
-			{ name: "Image Metadata Remover", icon: MapPinOff, href: "/image-metadata-remover", desc: "Save a copy without location, date and camera details" },
+			{ name: "Image DPI Converter", icon: Printer, href: "/image-dpi-converter", desc: "Change only the DPI, or resize a picture to a print size" },
+			{ name: "Image Metadata Remover", icon: MapPinOff, href: "/remove-image-metadata", desc: "Save a copy without location, date and camera details" },
 		],
 	},
 	{
@@ -42,7 +42,7 @@ const imageTools: PillarGroup[] = [
 		description: "For a website or program that refuses the file you have.",
 		tools: [
 			{ name: "Image Converter", icon: FileImage, href: "/image-converter", desc: "Many pictures at once to PNG, JPG or WebP, saved as a ZIP" },
-			{ name: "HEIC Converter", icon: FileImage, href: "/heic-converter", desc: "iPhone photos to JPEG, PNG or WebP" },
+			{ name: "HEIC to JPG Converter", icon: FileImage, href: "/heic-converter", desc: "iPhone photos to JPEG, PNG or WebP" },
 			{ name: "SVG to PNG", icon: FileImage, href: "/svg-to-png", desc: "Turn a vector drawing into a picture of the size you need" },
 			{ name: "Favicon Generator", icon: Globe, href: "/favicon-generator", desc: "A site icon from an image, an emoji or one or two letters" },
 			{ name: "GIF Generator", icon: Images, href: "/gif-generator", desc: "Play several pictures as one animated GIF" },
@@ -53,10 +53,10 @@ const imageTools: PillarGroup[] = [
 		title: "Edit the picture",
 		description: "Small jobs that do not need a full photo editor.",
 		tools: [
-			{ name: "Background Remover", icon: Eraser, href: "/background-remover", desc: "Clears a plain white or black background. It does not recognize people or objects" },
+			{ name: "Background Remover", icon: Eraser, href: "/background-remover", desc: "Clears a plain backdrop, or cuts out a person with a small AI model in your browser" },
 			{ name: "Circular Crop", icon: CircleUserRound, href: "/circular-image-crop", desc: "A round picture with transparent corners" },
-			{ name: "Photo Enhancer", icon: SlidersHorizontal, href: "/photo-enhancer", desc: "Sliders for brightness, contrast, saturation and warmth" },
-			{ name: "Image Watermark Adder", icon: Type, href: "/image-watermark", desc: "Your text or logo on top of the picture" },
+			{ name: "Photo Enhancer", icon: SlidersHorizontal, href: "/photo-enhancer", desc: "Auto fix or six sliders for a dull or soft photo" },
+			{ name: "Add Watermark to Photos", icon: Type, href: "/image-watermark", desc: "Your name or logo on one photo or a whole set" },
 			{ name: "Color Picker", icon: Pipette, href: "/image-color-picker", desc: "Read the HEX and RGB value of any pixel" },
 			{ name: "Image to Base64", icon: FileCode, href: "/image-to-base64", desc: "A data URI to paste into HTML, CSS or JSON" },
 		],

@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Power Converter",
-	description: "Private Power Converter: privately convert web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert hp to kW, watts, PS and BTU/h. Lists mechanical, metric, electric and boiler horsepower separately, plus air conditioner tons in kW of cooling.",
 	route: "/power-converter",
 	category: "utilities",
 });

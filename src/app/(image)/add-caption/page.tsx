@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Add Caption to Image",
-	description: "A clean caption bar above or below an image. Free Add Caption to Image on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Write a caption on a bar above or below a photo. Long text wraps and the bar grows to fit, so nothing in the picture is covered.",
 	route: "/add-caption",
 	category: "image",
 });

@@ -1,450 +1,399 @@
 "use client";
 
-import * as React from "react";
-import {
-  Layers, Plus, Trash2, Copy,
-  Check, Play, Activity, Server, Database, Globe, Cpu, Radio, Shield
-} from "lucide-react";
+import { Minus, Plus, Trash2, Undo2 } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { CopyButton, ErrorNote, SaveButton, saveFile, SelectField, SwitchRow } from "@/components/tools/developer/dev-ui";
+import { ToolDropzone, ToolField, ToolGrid, ToolGridMain, ToolGridSide, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { addBox, arrange, type Arrow, BOX, type Box, changeArrow, changeBox, connect, type Diagram, drawing, fromJson, type Kind, KINDS, lineOf, removeArrow, removeBox, sizeOf, snap, TEMPLATES, toJson, toMermaid, toSvg } from "@/lib/diagram/architecture";
+import { toPng } from "@/lib/diagram/png";
 
-export interface ArchNode {
-  id: string;
-  name: string;
-  type: "client" | "edge" | "gateway" | "service" | "cache" | "database" | "queue";
-  latencyMs: number;
-  x: number;
-  y: number;
-}
+const STORE = "sopkit-architecture";
+const KIND_OPTIONS = (Object.keys(KINDS) as Kind[]).map((value) => ({ value, label: KINDS[value].label }));
+const STEPS = [0.25, 0.35, 0.5, 0.65, 0.8, 1, 1.25, 1.5, 2];
+const MOVES: Record<string, [number, number]> = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] };
 
-export interface ArchEdge {
-  id: string;
-  from: string;
-  to: string;
-  label?: string;
-}
-
-const PRESET_TEMPLATES = [
-  {
-    name: "Serverless Edge Stack",
-    desc: "Next.js on Edge with KV Cache and D1 / Neon Postgres",
-    nodes: [
-      { id: "client", name: "Web Browser", type: "client", latencyMs: 5, x: 40, y: 150 },
-      { id: "edge", name: "Cloudflare Worker", type: "edge", latencyMs: 12, x: 260, y: 150 },
-      { id: "cache", name: "KV Edge Cache", type: "cache", latencyMs: 8, x: 480, y: 80 },
-      { id: "db", name: "PostgreSQL Database", type: "database", latencyMs: 35, x: 480, y: 220 },
-    ],
-    edges: [
-      { id: "e1", from: "client", to: "edge", label: "HTTPS / HTTP3" },
-      { id: "e2", from: "edge", to: "cache", label: "Cache Read/Write" },
-      { id: "e3", from: "edge", to: "db", label: "Pooled SQL" },
-    ],
-  },
-  {
-    name: "Microservices E-Commerce",
-    desc: "Event-driven system with API Gateway, Kafka, and Redis",
-    nodes: [
-      { id: "client", name: "React Frontend", type: "client", latencyMs: 5, x: 30, y: 160 },
-      { id: "gw", name: "Kong API Gateway", type: "gateway", latencyMs: 10, x: 220, y: 160 },
-      { id: "auth", name: "Auth Service", type: "service", latencyMs: 18, x: 420, y: 60 },
-      { id: "orders", name: "Order Service", type: "service", latencyMs: 22, x: 420, y: 260 },
-      { id: "redis", name: "Redis Session Cache", type: "cache", latencyMs: 4, x: 620, y: 60 },
-      { id: "kafka", name: "Kafka Event Bus", type: "queue", latencyMs: 15, x: 620, y: 260 },
-      { id: "db", name: "Primary Postgres DB", type: "database", latencyMs: 30, x: 800, y: 260 },
-    ],
-    edges: [
-      { id: "e1", from: "client", to: "gw", label: "REST / GraphQL" },
-      { id: "e2", from: "gw", to: "auth", label: "gRPC" },
-      { id: "e3", from: "gw", to: "orders", label: "gRPC" },
-      { id: "e4", from: "auth", to: "redis", label: "JWT Cache" },
-      { id: "e5", from: "orders", to: "kafka", label: "OrderCreated" },
-      { id: "e6", from: "kafka", to: "db", label: "Async Persistence" },
-    ],
-  },
-  {
-    name: "Real-Time Chat & Collab",
-    desc: "WebSocket cluster with Redis Pub/Sub backplane",
-    nodes: [
-      { id: "client", name: "Mobile & Web Clients", type: "client", latencyMs: 5, x: 40, y: 140 },
-      { id: "lb", name: "Envoy Load Balancer", type: "gateway", latencyMs: 8, x: 250, y: 140 },
-      { id: "ws1", name: "WS Node Server 1", type: "service", latencyMs: 15, x: 460, y: 70 },
-      { id: "ws2", name: "WS Node Server 2", type: "service", latencyMs: 15, x: 460, y: 210 },
-      { id: "pubsub", name: "Redis Pub/Sub Cluster", type: "cache", latencyMs: 6, x: 680, y: 140 },
-    ],
-    edges: [
-      { id: "e1", from: "client", to: "lb", label: "WSS / TLS" },
-      { id: "e2", from: "lb", to: "ws1", label: "Sticky Session" },
-      { id: "e3", from: "lb", to: "ws2", label: "Sticky Session" },
-      { id: "e4", from: "ws1", to: "pubsub", label: "Message Fanout" },
-      { id: "e5", from: "ws2", to: "pubsub", label: "Message Fanout" },
-    ],
-  },
-];
-
-const NODE_COLORS: Record<string, { bg: string; border: string; text: string; icon: any }> = {
-  client: { bg: "bg-blue-500/10", border: "border-blue-500/40", text: "text-blue-400", icon: Globe },
-  edge: { bg: "bg-amber-500/10", border: "border-amber-500/40", text: "text-amber-400", icon: Cpu },
-  gateway: { bg: "bg-purple-500/10", border: "border-purple-500/40", text: "text-purple-400", icon: Shield },
-  service: { bg: "bg-emerald-500/10", border: "border-emerald-500/40", text: "text-emerald-400", icon: Server },
-  cache: { bg: "bg-cyan-500/10", border: "border-cyan-500/40", text: "text-cyan-400", icon: Activity },
-  database: { bg: "bg-rose-500/10", border: "border-rose-500/40", text: "text-rose-400", icon: Database },
-  queue: { bg: "bg-indigo-500/10", border: "border-indigo-500/40", text: "text-indigo-400", icon: Radio },
-};
+type Selected = { what: "box" | "arrow"; id: string } | null;
+type Drag =
+	| { what: "move"; id: string; dx: number; dy: number; before: Diagram; width: number; height: number; moved: boolean }
+	| { what: "link"; id: string; x: number; y: number };
 
 export default function ArchitectureCanvas() {
-  const [nodes, setNodes] = React.useState<ArchNode[]>(PRESET_TEMPLATES[0].nodes as ArchNode[]);
-  const [edges, setEdges] = React.useState<ArchEdge[]>(PRESET_TEMPLATES[0].edges);
-  const [selectedNodeId, setSelectedNodeId] = React.useState<string | null>(null);
-  const [isSimulating, setIsSimulating] = React.useState(false);
-  const [copiedMermaid, setCopiedMermaid] = React.useState(false);
+	const [diagram, setDiagram] = useState<Diagram>(TEMPLATES[0].diagram);
+	const [past, setPast] = useState<Diagram[]>([]);
+	const [selected, setSelected] = useState<Selected>(null);
+	const [kind, setKind] = useState<Kind>("service");
+	const [target, setTarget] = useState("");
+	const [zoom, setZoom] = useState(1);
+	const [room, setRoom] = useState({ width: 600, height: 440 });
+	const [drag, setDrag] = useState<Drag | null>(null);
+	const [problem, setProblem] = useState("");
+	const [message, setMessage] = useState("");
 
-  // Dragging state
-  const [draggingNodeId, setDraggingNodeId] = React.useState<string | null>(null);
-  const [dragOffset, setDragOffset] = React.useState({ x: 0, y: 0 });
+	const area = useRef<HTMLDivElement>(null);
+	const canvas = useRef<SVGSVGElement>(null);
+	const typing = useRef("");
 
-  const canvasRef = React.useRef<HTMLDivElement>(null);
+	const box = selected?.what === "box" ? diagram.boxes.find(({ id }) => id === selected.id) : undefined;
+	const arrow = selected?.what === "arrow" ? diagram.arrows.find(({ id }) => id === selected.id) : undefined;
+	const nameOf = (id: string) => diagram.boxes.find((entry) => entry.id === id)?.name || "Part without a name";
 
-  // Apply template
-  const loadTemplate = (idx: number) => {
-    const t = PRESET_TEMPLATES[idx];
-    setNodes(t.nodes as ArchNode[]);
-    setEdges(t.edges);
-    setSelectedNodeId(null);
-  };
+	/** `key` joins the steps of one action, such as typing a name, into one undo step. */
+	const change = (next: Diagram, key = "") => {
+		if (next === diagram) return;
+		if (!key || typing.current !== key) setPast((list) => [...list.slice(-99), diagram]);
+		typing.current = key;
+		setDiagram(next);
+	};
 
-  // Add new component
-  const addNode = (type: ArchNode["type"]) => {
-    const id = `node_${Date.now().toString().slice(-4)}`;
-    const titles: Record<string, string> = {
-      client: "New Web Client",
-      edge: "Edge Worker",
-      gateway: "API Gateway",
-      service: "Microservice",
-      cache: "In-Memory Cache",
-      database: "SQL Database",
-      queue: "Message Queue",
-    };
-    const latencies: Record<string, number> = {
-      client: 5, edge: 10, gateway: 12, service: 20, cache: 4, database: 30, queue: 15,
-    };
+	const undo = () => {
+		const last = past[past.length - 1];
+		if (!last) return;
+		typing.current = "";
+		setPast(past.slice(0, -1));
+		setDiagram(last);
+		setMessage("Undone");
+	};
 
-    const newNode: ArchNode = {
-      id,
-      name: titles[type] || "Component",
-      type,
-      latencyMs: latencies[type] || 15,
-      x: 100 + (nodes.length * 40) % 500,
-      y: 100 + (nodes.length * 30) % 250,
-    };
+	const fit = useCallback((drawn: Diagram) => {
+		const element = area.current;
+		if (!element) return;
+		const size = sizeOf(drawn);
+		// Below about half size the names cannot be read, so a phone scrolls instead.
+		setZoom(Math.min(1, Math.max(0.55, Math.floor(Math.min(element.clientWidth / size.width, element.clientHeight / size.height) * 100) / 100)));
+		element.scrollTo(0, 0);
+	}, []);
 
-    setNodes((prev) => [...prev, newNode]);
-    setSelectedNodeId(id);
-  };
+	useEffect(() => {
+		let start = TEMPLATES[0].diagram;
+		try {
+			const saved = localStorage.getItem(STORE);
+			if (saved) start = fromJson(saved);
+		} catch {
+			// Damaged or blocked storage: the first template stays.
+		}
+		setDiagram(start);
+		fit(start);
+		const element = area.current;
+		if (!element) return;
+		const watch = new ResizeObserver(() => setRoom({ width: element.clientWidth, height: element.clientHeight }));
+		watch.observe(element);
+		// Browsers do not honour touch-action on shapes inside an SVG, so scrolling is stopped here while a finger holds a part.
+		const hold = (event: TouchEvent) => {
+			if (event.target instanceof Element && event.target.closest("[data-drag]")) event.preventDefault();
+		};
+		element.addEventListener("touchstart", hold, { passive: false });
+		return () => {
+			watch.disconnect();
+			element.removeEventListener("touchstart", hold);
+		};
+	}, [fit]);
 
-  // Connect node
-  const connectNodes = (fromId: string, toId: string) => {
-    if (fromId === toId) return;
-    const exists = edges.some((e) => e.from === fromId && e.to === toId);
-    if (exists) return;
-    setEdges((prev) => [
-      ...prev,
-      { id: `e_${Date.now().toString().slice(-4)}`, from: fromId, to: toId, label: "RPC / HTTP" },
-    ]);
-  };
+	useEffect(() => {
+		if (past.length === 0) return;
+		const timer = setTimeout(() => {
+			try {
+				localStorage.setItem(STORE, toJson(diagram));
+			} catch {
+				// Private windows may refuse to store.
+			}
+		}, 400);
+		return () => clearTimeout(timer);
+	}, [diagram, past.length]);
 
-  // Delete node
-  const deleteNode = (id: string) => {
-    setNodes((prev) => prev.filter((n) => n.id !== id));
-    setEdges((prev) => prev.filter((e) => e.from !== id && e.to !== id));
-    if (selectedNodeId === id) setSelectedNodeId(null);
-  };
+	const load = (next: Diagram) => {
+		change(next);
+		setSelected(null);
+		setProblem("");
+		fit(next);
+	};
 
-  // Drag handlers
-  const handleMouseDown = (e: React.MouseEvent, id: string) => {
-    e.stopPropagation();
-    const node = nodes.find((n) => n.id === id);
-    if (!node) return;
-    setDraggingNodeId(id);
-    setSelectedNodeId(id);
-    setDragOffset({
-      x: e.clientX - node.x,
-      y: e.clientY - node.y,
-    });
-  };
+	const add = () => {
+		const next = addBox(diagram, kind, box ?? diagram.boxes[diagram.boxes.length - 1]);
+		change(next.diagram);
+		setSelected({ what: "box", id: next.box.id });
+		setMessage(`${next.box.name} added`);
+		requestAnimationFrame(() => area.current?.scrollTo({ left: (next.box.x + BOX.width) * zoom - area.current.clientWidth + 40, top: (next.box.y + BOX.height) * zoom - area.current.clientHeight + 40 }));
+	};
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!draggingNodeId || !canvasRef.current) return;
-    const rect = canvasRef.current.getBoundingClientRect();
-    const newX = Math.max(10, Math.min(rect.width - 180, e.clientX - dragOffset.x));
-    const newY = Math.max(10, Math.min(rect.height - 90, e.clientY - dragOffset.y));
+	const remove = () => {
+		if (box) {
+			change(removeBox(diagram, box.id));
+			setMessage(`${box.name} deleted`);
+		} else if (arrow) {
+			change(removeArrow(diagram, arrow.id));
+			setMessage("Arrow deleted");
+		}
+		setSelected(null);
+	};
 
-    setNodes((prev) =>
-      prev.map((n) => (n.id === draggingNodeId ? { ...n, x: Math.round(newX), y: Math.round(newY) } : n))
-    );
-  };
+	const link = (from: string, to: string) => {
+		const next = connect(diagram, from, to);
+		if (next === diagram) return;
+		change(next);
+		setTarget("");
+		setSelected({ what: "arrow", id: next.arrows[next.arrows.length - 1].id });
+		setMessage(`Arrow from ${nameOf(from)} to ${nameOf(to)} added`);
+	};
 
-  const handleMouseUp = () => {
-    setDraggingNodeId(null);
-  };
+	const at = (event: PointerEvent) => {
+		const place = canvas.current?.getBoundingClientRect();
+		return { x: (event.clientX - (place?.left ?? 0)) / zoom, y: (event.clientY - (place?.top ?? 0)) / zoom };
+	};
 
-  // Calculate system theoretical latency
-  const theoreticalLatency = React.useMemo(() => {
-    if (nodes.length === 0) return 0;
-    // Sum unique path hops
-    const totalMs = nodes.reduce((acc, n) => acc + n.latencyMs, 0);
-    return Math.round(totalMs * 0.7); // Accounting for parallel execution
-  }, [nodes]);
+	const move = (event: PointerEvent) => {
+		if (!drag) return;
+		const { x, y } = at(event);
+		if (drag.what === "link") {
+			setDrag({ ...drag, x, y });
+			return;
+		}
+		const next = { x: snap(x - drag.dx), y: snap(y - drag.dy) };
+		const old = diagram.boxes.find(({ id }) => id === drag.id);
+		if (!old || (old.x === next.x && old.y === next.y)) return;
+		setDrag({ ...drag, moved: true });
+		setDiagram(changeBox(diagram, drag.id, next));
+	};
 
-  // Generate Mermaid Diagram
-  const generateMermaid = () => {
-    let code = "graph TD\n";
-    nodes.forEach((n) => {
-      code += `  ${n.id}["${n.name} (${n.latencyMs}ms)"]\n`;
-    });
-    edges.forEach((e) => {
-      code += `  ${e.from} -->|${e.label || "calls"}| ${e.to}\n`;
-    });
-    return code;
-  };
+	const drop = (event: PointerEvent) => {
+		if (!drag) return;
+		if (drag.what === "link") {
+			const { x, y } = at(event);
+			const found = diagram.boxes.find((entry) => x >= entry.x && x <= entry.x + BOX.width && y >= entry.y && y <= entry.y + BOX.height);
+			if (found) link(drag.id, found.id);
+		} else if (drag.moved) {
+			typing.current = "";
+			setPast((list) => [...list.slice(-99), drag.before]);
+		}
+		setDrag(null);
+	};
 
-  const copyMermaid = () => {
-    const code = generateMermaid();
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(code);
-      setCopiedMermaid(true);
-      setTimeout(() => setCopiedMermaid(false), 2000);
-    }
-  };
+	const keys = (event: KeyboardEvent, entry: Box | Arrow, what: "box" | "arrow") => {
+		if (event.key === "Delete" || event.key === "Backspace") {
+			event.preventDefault();
+			remove();
+		} else if (event.key === "Enter" || event.key === " ") {
+			event.preventDefault();
+			document.getElementById(what === "box" ? "part-name" : "arrow-label")?.focus();
+		} else if (what === "box" && MOVES[event.key]) {
+			event.preventDefault();
+			const times = event.shiftKey ? 5 : 1;
+			const [dx, dy] = MOVES[event.key];
+			const { x, y } = entry as Box;
+			change(changeBox(diagram, entry.id, { x: snap(x + dx * times), y: snap(y + dy * times) }), `move ${entry.id}`);
+		}
+	};
 
-  return (
-    <div className="w-full max-w-6xl mx-auto px-4 py-8">
-      {/* Top action bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-card/60 border border-border/70 backdrop-blur-xl mb-6 shadow-sm">
-        {/* Templates */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold text-muted-foreground mr-1 flex items-center gap-1">
-            <Layers className="w-3.5 h-3.5" /> Presets:
-          </span>
-          {PRESET_TEMPLATES.map((t, idx) => (
-            <button
-              key={t.name}
-              onClick={() => loadTemplate(idx)}
-              className="px-3 py-1.5 rounded-xl bg-muted/40 hover:bg-muted text-xs font-medium text-muted-foreground hover:text-foreground transition-all"
-            >
-              {t.name}
-            </button>
-          ))}
-        </div>
+	const markup = useMemo(() => ({ __html: drawing(diagram) }), [diagram]);
+	const size = sizeOf(diagram);
+	const width = Math.max(size.width, room.width / zoom, drag?.what === "move" ? drag.width : 0);
+	const height = Math.max(size.height, room.height / zoom, drag?.what === "move" ? drag.height : 0);
+	const step = (direction: 1 | -1) => {
+		const next = direction > 0 ? STEPS.find((value) => value > zoom) : [...STEPS].reverse().find((value) => value < zoom);
+		if (next) setZoom(next);
+	};
+	const svg = useMemo(() => toSvg(diagram), [diagram]);
+	const mermaid = useMemo(() => toMermaid(diagram), [diagram]);
+	const template = TEMPLATES.find((entry) => entry.diagram === diagram)?.name ?? "";
+	const empty = diagram.boxes.length === 0;
+	const handle = box && drag?.what !== "move" ? { x: box.x + BOX.width, y: box.y + BOX.height / 2 } : null;
 
-        {/* Right action controls */}
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setIsSimulating(!isSimulating)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-              isSimulating
-                ? "bg-emerald-500 text-white shadow-sm animate-pulse"
-                : "bg-muted/60 hover:bg-muted text-foreground"
-            }`}
-          >
-            <Play className="w-3.5 h-3.5" />
-            {isSimulating ? "Simulation Active" : "Simulate Flow"}
-          </button>
+	return (
+		<ToolShell>
+			<ToolPanel>
+				<div className="flex flex-wrap items-end gap-3">
+					<SelectField label="Start from" value={template} onChange={(name) => { const found = TEMPLATES.find((entry) => entry.name === name); if (found) load(found.diagram); }} options={[...(template ? [] : [{ value: "", label: "Your diagram" }]), ...TEMPLATES.map(({ name }) => ({ value: name, label: name }))]} className="w-full sm:w-44" />
+					<SelectField label="New part" value={kind} onChange={setKind} options={KIND_OPTIONS} className="min-w-36 flex-1 sm:max-w-44" />
+					<Button type="button" onClick={add}>
+						<Plus className="h-4 w-4" aria-hidden="true" />
+						Add part
+					</Button>
+				</div>
+				<div className="flex flex-wrap items-center gap-2">
+					<Button type="button" size="sm" variant="outline" aria-label="Zoom out" disabled={zoom <= STEPS[0]} onClick={() => step(-1)}>
+						<Minus className="h-4 w-4" aria-hidden="true" />
+					</Button>
+					<span className="min-w-12 text-center text-sm tabular-nums text-(--color-text-primary)">{Math.round(zoom * 100)}%</span>
+					<Button type="button" size="sm" variant="outline" aria-label="Zoom in" disabled={zoom >= STEPS[STEPS.length - 1]} onClick={() => step(1)}>
+						<Plus className="h-4 w-4" aria-hidden="true" />
+					</Button>
+					<Button type="button" size="sm" variant="outline" disabled={empty} onClick={() => fit(diagram)}>
+						Fit
+					</Button>
+					<Button type="button" size="sm" variant="outline" disabled={empty} onClick={() => load(arrange(diagram))}>
+						Arrange
+					</Button>
+					<Button type="button" size="sm" variant="outline" disabled={past.length === 0} onClick={undo}>
+						<Undo2 className="h-4 w-4" aria-hidden="true" />
+						Undo
+					</Button>
+				</div>
+				<div ref={area} className="relative h-80 overflow-auto sm:h-[28rem] rounded-(--radius-container) border border-(--color-border) bg-white">
+					<svg
+						ref={canvas}
+						width={width * zoom}
+						height={height * zoom}
+						viewBox={`0 0 ${width} ${height}`}
+						role="group"
+						aria-label="Diagram. Tab moves between the parts, the arrow keys move a part, Enter opens its name and Delete removes it."
+						className="block select-none"
+						onPointerDown={(event) => { if (event.target === event.currentTarget) setSelected(null); }}
+						onPointerMove={move}
+						onPointerUp={drop}
+						onPointerCancel={() => { if (drag?.what === "move") setDiagram(drag.before); setDrag(null); }}
+						onKeyDown={(event) => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") { event.preventDefault(); undo(); } }}
+					>
+						<g dangerouslySetInnerHTML={markup} aria-hidden="true" className="pointer-events-none" />
+						{diagram.arrows.map((entry) => {
+							const line = lineOf(diagram, entry);
+							if (!line) return null;
+							const chosen = arrow?.id === entry.id;
+							return (
+								<g key={entry.id} role="button" tabIndex={0} aria-pressed={chosen} aria-label={`Arrow from ${nameOf(entry.from)} to ${nameOf(entry.to)}${entry.label ? `: ${entry.label}` : ""}`} className="cursor-pointer outline-none [&:focus-visible>line]:stroke-[#1d4ed8]/40" onFocus={() => setSelected({ what: "arrow", id: entry.id })} onPointerDown={() => setSelected({ what: "arrow", id: entry.id })} onKeyDown={(event) => keys(event, entry, "arrow")}>
+									<line {...line} stroke={chosen ? "#1d4ed8" : "transparent"} strokeOpacity={chosen ? 0.3 : 1} strokeWidth={18} strokeLinecap="round" />
+								</g>
+							);
+						})}
+						{diagram.boxes.map((entry) => {
+							const chosen = box?.id === entry.id;
+							return (
+								<rect
+									key={entry.id}
+									x={entry.x - 5}
+									y={entry.y - 5}
+									width={BOX.width + 10}
+									height={BOX.height + 10}
+									rx={10}
+									role="button"
+									tabIndex={0}
+									aria-pressed={chosen}
+									aria-label={`${entry.name || "Part without a name"}, ${KINDS[entry.kind].label}`}
+									fill="transparent"
+									stroke={chosen ? "#1d4ed8" : "transparent"}
+									strokeWidth={2.5}
+									data-drag=""
+									className="cursor-move outline-none focus-visible:stroke-[#1d4ed8]"
+									onFocus={() => setSelected({ what: "box", id: entry.id })}
+									onKeyDown={(event) => keys(event, entry, "box")}
+									onPointerDown={(event) => {
+										if (event.button !== 0) return;
+										event.currentTarget.setPointerCapture(event.pointerId);
+										const { x, y } = at(event);
+										setSelected({ what: "box", id: entry.id });
+										setDrag({ what: "move", id: entry.id, dx: x - entry.x, dy: y - entry.y, before: diagram, width, height, moved: false });
+									}}
+								/>
+							);
+						})}
+						{drag?.what === "link" && box && <line x1={box.x + BOX.width} y1={box.y + BOX.height / 2} x2={drag.x} y2={drag.y} stroke="#1d4ed8" strokeWidth={2} strokeDasharray="5 4" className="pointer-events-none" />}
+						{handle && box && (
+							<g
+								data-drag=""
+								className="cursor-crosshair"
+								onPointerDown={(event) => {
+									if (event.button !== 0) return;
+									event.preventDefault();
+									event.currentTarget.setPointerCapture(event.pointerId);
+									setDrag({ what: "link", id: box.id, ...at(event) });
+								}}
+							>
+								<title>Drag to another part to connect</title>
+								<circle cx={handle.x + 5} cy={handle.y} r={20} fill="transparent" />
+								<circle cx={handle.x + 5} cy={handle.y} r={8} fill="#1d4ed8" stroke="#ffffff" strokeWidth={2} />
+							</g>
+						)}
+					</svg>
+					{empty && <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-[#4a525c]">Choose a kind of part and press Add part.</div>}
+				</div>
+				<div role="status" className="sr-only">
+					{message}
+				</div>
+			</ToolPanel>
 
-          <button
-            onClick={copyMermaid}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-muted/60 hover:bg-muted text-xs font-medium text-foreground transition-colors"
-            title="Export Mermaid Diagram syntax"
-          >
-            {copiedMermaid ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
-            {copiedMermaid ? "Copied Mermaid!" : "Copy Mermaid"}
-          </button>
-        </div>
-      </div>
-
-      {/* Palette & Metrics */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-6">
-        {/* Component Palette */}
-        <div className="lg:col-span-3 p-4 rounded-2xl bg-card/50 border border-border/60 backdrop-blur-md flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-muted-foreground mr-2 flex items-center gap-1">
-            <Plus className="w-3.5 h-3.5" /> Add Component:
-          </span>
-          {(["client", "edge", "gateway", "service", "cache", "database", "queue"] as const).map((type) => {
-            const config = NODE_COLORS[type];
-            const Icon = config.icon;
-            return (
-              <button
-                key={type}
-                onClick={() => addNode(type)}
-                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border ${config.border} ${config.bg} ${config.text} text-xs font-medium hover:scale-105 transition-all`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                {type.charAt(0).toUpperCase() + type.slice(1)}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Theoretical System Latency */}
-        <div className="p-4 rounded-2xl bg-card/50 border border-border/60 backdrop-blur-md flex items-center justify-between">
-          <div>
-            <div className="text-xs font-medium text-muted-foreground flex items-center gap-1">
-              <Activity className="w-3.5 h-3.5 text-primary" /> Est. End-to-End Latency
-            </div>
-            <div className="text-2xl font-black text-foreground mt-0.5">
-              ~{theoreticalLatency} <span className="text-xs font-normal text-muted-foreground">ms</span>
-            </div>
-          </div>
-          <div className="text-right">
-            <span className="text-xs text-emerald-500 font-semibold">{nodes.length} nodes</span>
-            <div className="text-[11px] text-muted-foreground">{edges.length} connections</div>
-          </div>
-        </div>
-      </div>
-
-      {/* Interactive Canvas Area */}
-      <div
-        ref={canvasRef}
-        onMouseMove={handleMouseMove}
-        onMouseUp={handleMouseUp}
-        className="relative w-full h-[520px] rounded-3xl border border-border/80 bg-zinc-950/95 overflow-hidden shadow-2xl select-none"
-        style={{
-          backgroundImage: "radial-gradient(#333 1px, transparent 1px)",
-          backgroundSize: "24px 24px",
-        }}
-      >
-        {/* SVG connection lines */}
-        <svg className="absolute inset-0 w-full h-full pointer-events-none">
-          <defs>
-            <marker id="arrow" viewBox="0 0 10 10" refX="15" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="#6366f1" />
-            </marker>
-          </defs>
-          {edges.map((edge) => {
-            const fromNode = nodes.find((n) => n.id === edge.from);
-            const toNode = nodes.find((n) => n.id === edge.to);
-            if (!fromNode || !toNode) return null;
-
-            const startX = fromNode.x + 85;
-            const startY = fromNode.y + 35;
-            const endX = toNode.x + 85;
-            const endY = toNode.y + 35;
-
-            return (
-              <g key={edge.id}>
-                <line
-                  x1={startX}
-                  y1={startY}
-                  x2={endX}
-                  y2={endY}
-                  stroke="#6366f1"
-                  strokeWidth={isSimulating ? "2.5" : "1.8"}
-                  strokeDasharray={isSimulating ? "5,5" : "none"}
-                  className={isSimulating ? "animate-[dash_1s_linear_infinite]" : ""}
-                  markerEnd="url(#arrow)"
-                />
-                {edge.label && (
-                  <text
-                    x={(startX + endX) / 2}
-                    y={(startY + endY) / 2 - 6}
-                    fill="#94a3b8"
-                    fontSize="10"
-                    fontFamily="monospace"
-                    textAnchor="middle"
-                  >
-                    {edge.label}
-                  </text>
-                )}
-              </g>
-            );
-          })}
-        </svg>
-
-        {/* Render draggable nodes */}
-        {nodes.map((node) => {
-          const config = NODE_COLORS[node.type] || NODE_COLORS.service;
-          const Icon = config.icon;
-          const isSelected = selectedNodeId === node.id;
-
-          return (
-            <div
-              key={node.id}
-              onMouseDown={(e) => handleMouseDown(e, node.id)}
-              className={`absolute w-[170px] p-3 rounded-2xl border cursor-grab active:cursor-grabbing backdrop-blur-xl transition-shadow ${config.bg} ${config.border} ${
-                isSelected ? "ring-2 ring-primary shadow-lg shadow-primary/20 scale-105 z-20" : "hover:border-primary/60 z-10"
-              }`}
-              style={{
-                left: `${node.x}px`,
-                top: `${node.y}px`,
-              }}
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <Icon className={`w-4 h-4 ${config.text}`} />
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{node.type}</span>
-                </div>
-                <span className="text-[10px] font-mono text-muted-foreground">{node.latencyMs}ms</span>
-              </div>
-
-              <div className="mt-1 font-bold text-xs text-foreground truncate">{node.name}</div>
-
-              {/* Action buttons on select */}
-              {isSelected && (
-                <div className="mt-2 pt-2 border-t border-border/40 flex items-center justify-between">
-                  <span className="text-[10px] text-muted-foreground">Select to link</span>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      deleteNode(node.id);
-                    }}
-                    className="p-1 rounded-md text-red-400 hover:bg-red-950/50 transition-colors"
-                    title="Remove node"
-                  >
-                    <Trash2 className="w-3 h-3" />
-                  </button>
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Node Inspector / Connect Helper */}
-      {selectedNodeId && (
-        <div className="mt-4 p-4 rounded-2xl bg-card/60 border border-border/60 backdrop-blur-md flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold text-foreground">
-              Selected: <strong>{nodes.find((n) => n.id === selectedNodeId)?.name}</strong>
-            </span>
-            <div className="flex items-center gap-1 text-xs text-muted-foreground">
-              <span>Connect to:</span>
-              <select
-                onChange={(e) => {
-                  if (e.target.value) {
-                    connectNodes(selectedNodeId, e.target.value);
-                    e.target.value = "";
-                  }
-                }}
-                className="px-2 py-1 rounded-lg bg-muted border border-border text-foreground text-xs"
-                defaultValue=""
-              >
-                <option value="" disabled>Choose target node...</option>
-                {nodes
-                  .filter((n) => n.id !== selectedNodeId)
-                  .map((n) => (
-                    <option key={n.id} value={n.id}>
-                      {n.name} ({n.type})
-                    </option>
-                  ))}
-              </select>
-            </div>
-          </div>
-
-          <button
-            onClick={() => deleteNode(selectedNodeId)}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500/20 text-xs font-medium transition-colors"
-          >
-            <Trash2 className="w-3.5 h-3.5" /> Remove Component
-          </button>
-        </div>
-      )}
-    </div>
-  );
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle>{box ? "Selected part" : arrow ? "Selected arrow" : "Edit"}</ToolSectionTitle>
+						{box && (
+							<>
+								<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+									<ToolField label="Name" fieldId="part-name">
+										<Input id="part-name" value={box.name} maxLength={80} onChange={(event) => change(changeBox(diagram, box.id, { name: event.target.value }), `name ${box.id}`)} />
+									</ToolField>
+									<SelectField label="Kind" value={box.kind} onChange={(value) => change(changeBox(diagram, box.id, { kind: value }))} options={KIND_OPTIONS} />
+								</div>
+								<div className="flex flex-wrap items-end gap-3">
+									<SelectField label="Draw an arrow to" value={target} onChange={setTarget} options={[{ value: "", label: "Choose a part" }, ...diagram.boxes.filter((entry) => entry.id !== box.id && !diagram.arrows.some((other) => other.from === box.id && other.to === entry.id)).map((entry) => ({ value: entry.id, label: entry.name || "Part without a name" }))]} className="min-w-44 flex-1" />
+									<Button type="button" variant="outline" disabled={!target} onClick={() => link(box.id, target)}>
+										Connect
+									</Button>
+								</div>
+								<div>
+									<Button type="button" size="sm" variant="outline" onClick={remove}>
+										<Trash2 className="h-4 w-4" aria-hidden="true" />
+										Delete part
+									</Button>
+								</div>
+							</>
+						)}
+						{arrow && (
+							<>
+								<div className="text-sm text-(--color-text-secondary)">
+									From {nameOf(arrow.from)} to {nameOf(arrow.to)}
+								</div>
+								<ToolField label="Text on the arrow" fieldId="arrow-label">
+									<Input id="arrow-label" value={arrow.label} maxLength={60} placeholder="HTTPS, SQL, publish…" onChange={(event) => change(changeArrow(diagram, arrow.id, { label: event.target.value }), `label ${arrow.id}`)} />
+								</ToolField>
+								<SwitchRow id="arrow-dashed" label="Dashed line" hint="Often used for calls that do not wait for an answer" checked={arrow.dashed} onChange={(dashed) => change(changeArrow(diagram, arrow.id, { dashed }))} />
+								<SwitchRow id="arrow-both" label="Arrowheads at both ends" checked={arrow.both} onChange={(both) => change(changeArrow(diagram, arrow.id, { both }))} />
+								<div className="flex flex-wrap gap-2">
+									<Button type="button" size="sm" variant="outline" disabled={diagram.arrows.some((other) => other.from === arrow.to && other.to === arrow.from)} onClick={() => change(changeArrow(diagram, arrow.id, { from: arrow.to, to: arrow.from }))}>
+										Turn around
+									</Button>
+									<Button type="button" size="sm" variant="outline" onClick={remove}>
+										<Trash2 className="h-4 w-4" aria-hidden="true" />
+										Delete arrow
+									</Button>
+								</div>
+							</>
+						)}
+						{!box && !arrow && <div className="text-sm text-(--color-text-secondary)">Select a part or an arrow to change it. Drag a part to move it, and drag its blue dot to another part to connect the two.</div>}
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<ToolPanel>
+						<ToolSectionTitle>Save</ToolSectionTitle>
+						<div className="flex flex-wrap gap-2">
+							<Button
+								type="button"
+								size="sm"
+								variant="outline"
+								disabled={empty}
+								onClick={() => {
+									setProblem("");
+									toPng(svg, size.width * 2, size.height * 2).then((blob) => saveFile(blob, "architecture.png", "image/png"), (error) => setProblem(error instanceof Error ? error.message : String(error)));
+								}}
+							>
+								Download PNG
+							</Button>
+							<SaveButton content={svg} name="architecture.svg" type="image/svg+xml" label="Download SVG" disabled={empty} />
+							<CopyButton text={empty ? "" : mermaid} label="Copy as Mermaid" />
+							<SaveButton content={toJson(diagram)} name="architecture.json" type="application/json" label="Save to edit later" disabled={empty} />
+						</div>
+						<ToolDropzone
+							title="Open a saved diagram"
+							subtitle="The .json file from Save to edit later"
+							accept=".json,application/json"
+							className="p-5"
+							onFiles={([file]) => {
+								file?.text().then((text) => load(fromJson(text))).catch((error) => setProblem(error instanceof Error ? error.message : String(error)));
+							}}
+						/>
+						{problem && <ErrorNote>{problem}</ErrorNote>}
+					</ToolPanel>
+				</ToolGridSide>
+			</ToolGrid>
+		</ToolShell>
+	);
 }

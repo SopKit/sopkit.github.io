@@ -52,34 +52,3 @@ export function perspectiveCrop(source, coordinates, width, height) {
   }
   return output;
 }
-
-export function removeBorderColor(pixels, { shade, tolerance }) {
-  const { width, height, data } = pixels;
-  const size = width * height;
-  if (size > 16000000) throw new Error('Use an image with at most 16 million pixels.');
-  const threshold = Number(tolerance);
-  if (!Number.isFinite(threshold) || threshold < 0 || threshold > 255) throw new Error('Use a tolerance from 0 to 255.');
-  const color = [1, 3, 5].map(offset => parseInt(shade.slice(offset, offset + 2), 16));
-  if (!/^#[a-f\d]{6}$/i.test(shade)) throw new Error('Choose a valid background color.');
-  const seen = new Uint8Array(size);
-  const queue = new Uint32Array(size);
-  let count = 0;
-  function offer(index) {
-    if (seen[index]) return;
-    seen[index] = 1;
-    const start = index * 4;
-    if (data[start + 3] !== 0 && color.some((channel, i) => Math.abs(data[start + i] - channel) > threshold)) return;
-    data[start + 3] = 0;
-    queue[count++] = index;
-  }
-  for (let x = 0; x < width; x++) { offer(x); offer((height - 1) * width + x); }
-  for (let y = 1; y < height - 1; y++) { offer(y * width); offer(y * width + width - 1); }
-  for (let index = 0; index < count; index++) {
-    const current = queue[index], x = current % width;
-    if (x > 0) offer(current - 1);
-    if (x < width - 1) offer(current + 1);
-    if (current >= width) offer(current - width);
-    if (current < size - width) offer(current + width);
-  }
-  return pixels;
-}

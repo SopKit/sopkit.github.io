@@ -5,7 +5,7 @@ import { pickTools } from "../pick-tools";
 
 export const metadata: Metadata = constructPageMetadata({
 	title: "AI Writing Tools: Prompts, Tokens, Cleanup | SopKit",
-	description: "Write a clearer prompt, estimate its tokens and tidy up what an AI model returns. A list of helper pages that says which of them really run a model.",
+	description: "Write a clearer prompt, count its tokens and tidy up what an AI model returns. A list of helper pages that says which of them really run a model.",
 	pathname: "/ai-writing-tools",
 });
 
@@ -13,12 +13,12 @@ const groups = [
 	{
 		heading: "Write a better prompt",
 		blurb: "You fill in the parts, and the page puts them together. Copy the result into the chat you already use.",
-		tools: pickTools(["ai-prompt-improver", "ai-persona-prompt-generator", "prompt-template-generator", "few-shot-formatter", "xml-prompt-formatter", "image-prompt-extender", "midjourney-prompt-builder", "negative-prompt-generator"]),
+		tools: pickTools(["ai-prompt-improver", "prompt-template-generator", "few-shot-formatter", "xml-prompt-formatter", "midjourney-prompt-builder", "negative-prompt-generator"]),
 	},
 	{
 		heading: "Check the length and compare versions",
-		blurb: "For prompts that must fit a context window or a budget.",
-		tools: pickTools(["ai-token-counter", "prompt-a-b-comparator", "text-chunk-splitter"]),
+		blurb: "For prompts that must fit a context window or a budget. Text Compare marks what changed between two versions.",
+		tools: pickTools(["ai-token-counter", "text-chunk-splitter", "text-compare"]),
 	},
 	{
 		heading: "Clean and proofread the reply",
@@ -51,7 +51,7 @@ export default function AiWritingToolsHub() {
 			faqs={[
 				{ question: "Is there a chatbot on this page?", answer: "No. These pages help you prepare a prompt or clean up a reply, and you take the text to ChatGPT, Claude, Gemini or another model yourself." },
 				{ question: "Do the prompt tools send my prompt anywhere?", answer: "No. They put text together in your browser. The AI Image Generator is different: it sends what you type to Pollinations, and its page says so." },
-				{ question: "How exact is the token count?", answer: "It is an estimate. Each model family splits text in its own way, so treat the number as a guide and use the count shown by your provider for billing." },
+				{ question: "How exact is the token count?", answer: "For OpenAI models the count is exact, because their word lists are public. For Claude and Gemini it is an estimate, so use the number your provider shows for billing." },
 			]}
 		/>
 	);

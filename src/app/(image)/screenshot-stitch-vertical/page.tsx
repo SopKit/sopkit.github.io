@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Stitch Screenshots (Vertical)",
-	description: "Combine screenshots into one long image. Free Stitch Screenshots (Vertical) on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Stitch Screenshots Into One Long Image",
+	description: "Join scrolling screenshots into one long image. Finds the overlap, removes repeated headers and shows what it cut. Up to 16,384 px tall.",
 	route: "/screenshot-stitch-vertical",
 	category: "image",
 });

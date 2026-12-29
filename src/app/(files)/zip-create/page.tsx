@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "ZIP Creator",
-	description: "Bundle files and folders into a ZIP. Free ZIP Creator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Zip files or a whole folder in the browser. Keeps folder structure, dates and non-English names. Up to 4 GB; there is no password option.",
 	route: "/zip-create",
 	category: "files",
 });

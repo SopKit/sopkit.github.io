@@ -1,39 +1,56 @@
-import { SITE_URL } from "@/constants/config";
-import { pageHref } from "@/seo/canonical";
+import type { ReactNode } from "react";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
-import { ArrowUpRight } from "lucide-react";
-import { SITE_CONFIG } from "@/constants/config";
-import { CampusLoopSponsorCard } from "@/components/shared/CampusLoopSponsorCard";
+import { SITE_CONFIG, SITE_URL } from "@/constants/config";
+import { buildCanonicalUrl, pageHref } from "@/seo/canonical";
+import { constructPageMetadata } from "@/seo/metadata";
 
-export const metadata = {
-	title: "Contact SopKit — Support & Feedback",
-	description: "Contact the SopKit maintainer by email or GitHub to report a broken tool, correct a guide, ask a privacy question or suggest a new tool.",
-	keywords: "contact SopKit, support, feedback, help, contact, request tool, SopKit support, report bug",
-	alternates: {
-		canonical: `${SITE_URL}/contact`,
-	},
-	openGraph: {
-		title: "Contact SopKit — Support & Feedback",
-		description: "Contact the SopKit maintainer by email or GitHub to report a broken tool, correct a guide, ask a privacy question or suggest a new tool.",
-		url: `${SITE_URL}/contact`,
-		siteName: "SopKit",
-		images: [{ url: "/og-image.jpg" }],
-		type: "website",
-	},
-	twitter: {
-		card: "summary_large_image",
-		title: "Contact SopKit — Support & Feedback",
-		description: "Contact the SopKit maintainer by email or GitHub to report a broken tool, correct a guide, ask a privacy question or suggest a new tool.",
-		images: ["/og-image.jpg"],
-	},
-	robots: { index: true, follow: true },
-};
+export const metadata = constructPageMetadata({
+	title: "Contact SopKit: Report a Problem or Ask",
+	description: "Write to the person who runs SopKit by email or on GitHub. What to include when a tool gives a wrong result, and what not to send.",
+	pathname: "/contact",
+});
 
-export default async function ToolPage() {
+const EMAIL = SITE_CONFIG.contactEmail;
+const ISSUES = `${SITE_CONFIG.githubRepoUrl}/issues`;
+
+const REASONS: { title: string; body: ReactNode }[] = [
+	{
+		title: "A tool is wrong or does not work",
+		body: "Send the address of the page, what you typed or did, what came out and what you expected. Name your browser and device. For a calculator, the exact numbers are enough. For a file, describe it or make a small sample without private content.",
+	},
+	{
+		title: "A text is wrong or out of date",
+		body: (
+			<>
+				Quote the sentence and, if you have it, link the official source, such as this year&apos;s exam notice or the tax
+				rule. The <a href={pageHref("/editorial-policy")} className="text-primary underline underline-offset-2">Editorial Policy</a> says how corrections are made.
+			</>
+		),
+	},
+	{
+		title: "You miss a tool",
+		body: "Say what you want to do and with which kind of file, not only the name of a tool. Jobs that a browser can do on its own have the best chance.",
+	},
+	{
+		title: "Privacy",
+		body: (
+			<>
+				Write by email with the subject “Privacy”. The <a href={pageHref("/privacy")} className="text-primary underline underline-offset-2">Privacy Policy</a> lists
+				what the site measures and which outside services it uses.
+			</>
+		),
+	},
+	{
+		title: "Copyright",
+		body: <>Follow the steps on the <a href={pageHref("/dmca")} className="text-primary underline underline-offset-2">DMCA page</a>.</>,
+	},
+];
+
+export default function ContactPage() {
 	const tool = {
 		id: "contact",
-		name: "Contact Us",
-		description: "Have a question, feedback, or a tool request? Reach out to us directly.",
+		name: "Contact SopKit",
+		description: "SopKit is run by one person, Shaswat Raj, who reads the messages himself.",
 		route: "/contact",
 		category: "company",
 	};
@@ -46,81 +63,58 @@ export default async function ToolPage() {
 					__html: JSON.stringify({
 						"@context": "https://schema.org",
 						"@type": "ContactPage",
-						name: "Contact SopKit",
+						name: tool.name,
 						description: tool.description,
-						url: `${SITE_URL}/contact`,
+						url: buildCanonicalUrl("/contact"),
 						mainEntity: {
-							"@type": "ContactPoint",
-							email: SITE_CONFIG.contactEmail,
-							contactType: "customer support",
-							availableLanguage: ["English"]
-						}
+							"@type": "Organization",
+							name: "SopKit",
+							url: SITE_URL,
+							email: EMAIL,
+						},
 					}),
 				}}
 			/>
 
 			<ToolLayout breadcrumbs={[]} tool={tool} relatedTools={[]}>
-				<div className="max-w-3xl mx-auto space-y-12 py-12">
-					<div className="text-center space-y-4">
-						<h2 className="text-4xl font-bold">How can we help?</h2>
-						<p className="text-xl text-muted-foreground">Choose the best way to get in touch with our team.</p>
-					</div>
-					<div className="grid md:grid-cols-2 gap-8">
-						<div className="p-8 rounded-2xl bg-card border border-border shadow-xl space-y-4">
-							<h2 className="text-2xl font-bold">Email Support</h2>
-							<p className="text-muted-foreground">
-								Ideal for tool requests, feedback, or general inquiries.
+				<div className="mx-auto max-w-3xl space-y-10 py-6">
+					<div className="grid gap-4 md:grid-cols-2">
+						<section className="space-y-3 rounded-2xl border border-border bg-card p-6 [&_p]:text-base [&_p]:leading-7 [&_p]:text-muted-foreground">
+							<h2 className="text-xl font-bold">Email</h2>
+							<p className="leading-7 text-muted-foreground">For anything private, and for everybody without a GitHub account.</p>
+							<a href={`mailto:${EMAIL}?subject=SopKit`} className="inline-block font-semibold break-all text-primary underline underline-offset-4">{EMAIL}</a>
+						</section>
+						<section className="space-y-3 rounded-2xl border border-border bg-card p-6 [&_p]:text-base [&_p]:leading-7 [&_p]:text-muted-foreground">
+							<h2 className="text-xl font-bold">GitHub</h2>
+							<p className="leading-7 text-muted-foreground">For problems and ideas that others may read and add to. You need a free GitHub account to write there.</p>
+							<p className="flex flex-wrap gap-x-5 gap-y-2 font-semibold">
+								<a href={`${ISSUES}/new/choose`} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Report a problem</a>
+								<a href={ISSUES} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Read known problems</a>
 							</p>
-							<p className="text-sm font-semibold">Read by the maintainer; most emails get a reply within a few working days.</p>
-							<a 
-								href={`mailto:${SITE_CONFIG.contactEmail}`} 
-								className="inline-block text-xl font-bold text-primary hover:underline underline-offset-8 transition-all pt-4"
-							>
-								{SITE_CONFIG.contactEmail}
-							</a>
-						</div>
-
-						<div className="p-8 rounded-2xl bg-primary/5 border border-primary/10 shadow-xl space-y-4">
-							<h2 className="text-2xl font-bold text-primary">Public Source</h2>
-							<p className="text-muted-foreground">
-								Ideal for bug reports and code contributions.
-							</p>
-							<p className="text-sm font-semibold text-primary/80">Public, so others can follow and add detail</p>
-							<div className="flex flex-col gap-3 pt-4">
-								<a 
-									href={`${SITE_CONFIG.githubRepoUrl}/issues/new/choose`} 
-									target="_blank" 
-									rel="noreferrer"
-									className="flex items-center gap-2 font-bold hover:text-primary transition-colors"
-								>
-									Report an Issue on GitHub <ArrowUpRight className="h-4 w-4" />
-								</a>
-								<a 
-									href={SITE_CONFIG.githubRepoUrl} 
-									target="_blank" 
-									rel="noopener noreferrer"
-									className="flex items-center gap-2 font-bold hover:text-primary transition-colors"
-								>
-									GitHub Repository <ArrowUpRight className="h-4 w-4" />
-								</a>
-							</div>
-						</div>
+						</section>
 					</div>
-
-					<CampusLoopSponsorCard variant="banner" />
 
 					<section className="space-y-4">
-						<h2 className="text-2xl font-bold">What to send where</h2>
-						<ul className="list-disc ml-5 space-y-2 text-sm leading-relaxed text-muted-foreground">
-							<li><strong className="text-foreground">A tool gives a wrong result or breaks:</strong> open a GitHub issue with the page URL, your browser and device, the exact input (or a sample file with nothing private in it) and what you expected. A calculator report is easiest to fix when it includes the numbers you typed and the answer you believe is right.</li>
-							<li><strong className="text-foreground">A guide or tool note is inaccurate or out of date:</strong> email or open an issue quoting the sentence and, where possible, the official source (for example the current exam notification or tax rule). See the <a href={pageHref("/editorial-policy")} className="text-primary underline">Editorial Policy</a> for how corrections are handled.</li>
-							<li><strong className="text-foreground">Privacy questions and data requests:</strong> email {SITE_CONFIG.contactEmail} with the subject &quot;Privacy&quot;. The <a href={pageHref("/privacy")} className="text-primary underline">Privacy Policy</a> lists every analytics and advertising service the site uses.</li>
-							<li><strong className="text-foreground">Copyright complaints:</strong> follow the steps on the <a href={pageHref("/dmca")} className="text-primary underline">DMCA page</a>.</li>
-							<li><strong className="text-foreground">Tool requests, partnerships and sponsorships:</strong> email with a short description. Sponsored placements, if any are ever accepted, are labelled as such and never change how a tool works.</li>
+						<h2 className="text-xl font-bold">What to write</h2>
+						<dl className="space-y-4">
+							{REASONS.map(({ title, body }) => (
+								<div key={title}>
+									<dt className="font-semibold">{title}</dt>
+									<dd className="mt-1 leading-7 text-muted-foreground">{body}</dd>
+								</div>
+							))}
+						</dl>
+					</section>
+
+					<section className="space-y-3 leading-7 text-muted-foreground [&_p]:text-base [&_p]:leading-7 [&_p]:text-muted-foreground">
+						<h2 className="text-xl font-bold text-foreground">Before you send it</h2>
+						<ul className="ml-5 list-disc space-y-2">
+							<li>Do not send passwords, API keys, identity cards or bank papers. A description, or a screenshot with the private parts covered, is enough.</li>
+							<li>We cannot recover a file or a text you lost in a tool. The tools do not send your files to us, so there is no copy.</li>
+							<li>We cannot fix an application you already sent to an exam or government office. Only that office can.</li>
+							<li>There is no phone line and no postal address, because SopKit is one person and not a company. An answer can take some days.</li>
 						</ul>
-						<p className="text-sm leading-relaxed text-muted-foreground">
-							SopKit is run by an individual maintainer, not a company with an office, so there is no postal address or phone line. Please do not send passwords, ID documents or other private files by email; a description or a redacted screenshot is enough.
-						</p>
+						<p>More about the person and the project is on the <a href={pageHref("/about")} className="text-primary underline underline-offset-2">About page</a>.</p>
 					</section>
 				</div>
 			</ToolLayout>

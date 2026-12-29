@@ -9,7 +9,7 @@ import {
 // Before this guard, 73 of the site's 82 `window.open(url, "_blank")`
 // calls opened a new tab with the opener still attached, so the opened
 // page — a third-party media URL from a downloader tool, or a
-// user-pasted URL in UrlParserTool — could redirect the SopKit tab
+// user-pasted URL — could redirect the SopKit tab
 // (reverse tabnabbing). The repo already guarded the anchor form of
 // the same hole (every `target="_blank"` anchor carries `noopener` or
 // `noreferrer`), and 9 `window.open` calls already passed
@@ -30,7 +30,7 @@ describe("window.open callers sever the opener", () => {
 		const result = findWindowOpenerIssues(rootDir);
 		// Guards against a vacuous pass: after the downloader removal the
 		// tree carries 16 window.open calls and 36 target="_blank" anchors.
-		expect(result.checkedCalls).toBeGreaterThanOrEqual(12);
+		expect(result.checkedCalls).toBeGreaterThanOrEqual(10);
 		expect(result.checkedAnchors).toBeGreaterThanOrEqual(30);
 		expect(result.violations).toEqual([]);
 	}, 30000);
@@ -80,15 +80,6 @@ describe("window.open callers sever the opener", () => {
 		expect(result.calls).toBe(0);
 		expect(result.anchors).toBe(0);
 		expect(result.violations).toEqual([]);
-	});
-
-	it("the UrlParserTool repair opens a user-supplied URL without an opener", () => {
-		const source = readSource(
-			"src/components/tools/built-ins/UrlParserTool.tsx",
-		);
-		expect(source).toContain(
-			`window.open(parsed.href, '_blank', 'noopener,noreferrer')`,
-		);
 	});
 
 	it("the SocialShareButtons repair keeps its popup size and adds noopener", () => {

@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "YouTube Embed Code Generator",
-	description: "Private YouTube Embed Code: privately generate YouTube content entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Make YouTube iframe code with start and stop times, responsive size, captions, loop and privacy mode. Includes the setting that avoids error 153.",
 	route: "/youtube-embed-code-generator",
 	category: "youtube",
 });

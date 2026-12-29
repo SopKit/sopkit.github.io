@@ -78,7 +78,7 @@ export const INTENT_MAP: IntentRule[] = [
 	},
 	{
 		triggers: ["remove background", "transparent background", "cutout image", "erase background", "green screen"],
-		targetSlugs: ["background-remover", "image-color-background-remover", "remove-white-background", "green-screen-remover"],
+		targetSlugs: ["background-remover", "remove-white-background", "green-screen-remover"],
 		explanation: "Best match for isolating subjects and creating transparent backgrounds",
 	},
 	{
@@ -98,8 +98,8 @@ export const INTENT_MAP: IntentRule[] = [
 	},
 	{
 		triggers: ["strong password", "generate password", "random password", "passphrase", "encrypt file", "encrypt text"],
-		targetSlugs: ["password-generator", "passphrase-generator", "aes-encrypt", "encrypt-file"],
-		explanation: "Best match for cryptographic passwords and encryption",
+		targetSlugs: ["password-generator", "passphrase-generator", "encrypt-text", "encrypt-file"],
+		explanation: "Best match for random passwords and for locking text or files",
 	},
 	{
 		triggers: ["ocr", "extract text from image", "scan text", "scanned pdf to text", "searchable pdf"],
@@ -133,7 +133,7 @@ export const INTENT_MAP: IntentRule[] = [
 	},
 	{
 		triggers: ["sqlite", "sql database", "query db", "run sql", "csv studio"],
-		targetSlugs: ["sqlite-playground", "sqlite-viewer", "csv-studio"],
+		targetSlugs: ["sqlite-playground", "csv-studio"],
 		explanation: "Best match for local SQLite database and CSV inspection",
 	},
 	{

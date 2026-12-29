@@ -20,14 +20,14 @@ import { pageHref } from "@/seo/canonical";
 export const metadata = {
 	title: "Tools Archive | SopKit",
 	description:
-		"Browse our complete directory of free online tools. From image editing and PDF management to SEO audit and developer utilities.",
+		"Every SopKit tool on one page, grouped by category: pictures, PDF, text, sound, video, calculators, data, code and more, each with one line on what it does.",
 	alternates: {
 		canonical: buildCanonicalUrl("/archive"),
 	},
 	openGraph: {
 		title: "Tools Archive | SopKit",
 		description:
-			"Browse our complete directory of free online tools. From image editing and PDF management to SEO audit and developer utilities.",
+			"Every SopKit tool on one page, grouped by category: pictures, PDF, text, sound, video, calculators, data, code and more, each with one line on what it does.",
 		url: buildCanonicalUrl("/archive"),
 		siteName: "SopKit",
 		images: [{ url: "/og-image.jpg" }],
@@ -38,7 +38,7 @@ export const metadata = {
 		site: "@sopkit",
 		title: "Tools Archive | SopKit",
 		description:
-			"Browse our complete directory of free online tools. From image editing and PDF management to SEO audit and developer utilities.",
+			"Every SopKit tool on one page, grouped by category: pictures, PDF, text, sound, video, calculators, data, code and more, each with one line on what it does.",
 		images: ["/og-image.jpg"],
 	},
 	// A flat dump of every tool duplicates /tools and the category hubs;
@@ -71,8 +71,8 @@ export default function ArchivePage() {
 						Tools <span className="text-primary">Archive</span>
 					</h1>
 					<p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-						A comprehensive directory of all our processing tools, utilities,
-						and search variants. Quickly find the specific solution you need.
+						Every tool on one page, grouped by category, with one line on what
+						it does.
 					</p>
 				</header>
 

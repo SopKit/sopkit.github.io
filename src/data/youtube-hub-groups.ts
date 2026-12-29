@@ -15,33 +15,31 @@ export interface YoutubeHubGroup {
 
 export const YOUTUBE_HUB_GROUPS: YoutubeHubGroup[] = [
 	{
-		heading: "Download & save",
-		blurb: "Video, Shorts, thumbnail and channel-art downloads.",
+		heading: "Thumbnails",
+		blurb: "Save the picture of a video in the sizes YouTube keeps.",
 		toolIds: [
 			"youtube-thumbnail-downloader",
 		],
 	},
 	{
-		heading: "Channel research",
-		blurb: "Look up channels, check statistics, and compare counts.",
+		heading: "Earnings",
+		blurb: "A low and a high estimate from views, with every assumption shown.",
 		toolIds: [
 			"youtube-money-calculator",
 		],
 	},
 	{
-		heading: "Titles, tags & descriptions",
-		blurb: "Write and measure titles, tags, hashtags and descriptions.",
+		heading: "Titles & descriptions",
+		blurb: "Write them, and see where a long title is cut off.",
 		toolIds: [
 			"youtube-title-generator",
-			"youtube-title-capitalizer",
 			"youtube-title-length-checker",
 			"youtube-description-generator",
-			"youtube-thumbnail-text-generator",
 		],
 	},
 	{
 		heading: "Links & embeds",
-		blurb: "Build share links, embed codes and playlist links.",
+		blurb: "Start a video at any second, ask for a subscription, or put a player on your page.",
 		toolIds: [
 			"youtube-subscribe-link-generator",
 			"youtube-timestamp-link-generator",

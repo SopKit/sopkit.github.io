@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Color Picker",
-	description: "Pick and convert HEX, RGB, HSL, HSV and OKLCH. Free Color Picker on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Color Converter",
+	description: "Convert any color between HEX, RGB, HSL, HWB, LAB, LCH, OKLAB, OKLCH, HSV and CMYK. Paste one value or a CSS name and copy the notation you need.",
 	route: "/color-converter",
 	category: "design",
 });

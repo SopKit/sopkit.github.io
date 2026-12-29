@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Pause, Play, RotateCcw, SkipForward, Timer } from "lucide-react";
+import { Pause, Play, RotateCcw, SkipForward, Timer, Volume2 } from "lucide-react";
 import {
 	ToolShell,
 	ToolGrid,
@@ -17,6 +17,8 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
+import { useTabTitle } from "@/hooks/useTabTitle";
+import { startTicker } from "@/lib/datetime/ticker";
 import { cn } from "@/lib/utils";
 import {
 	addFocusToStats,
@@ -28,6 +30,7 @@ import {
 	PHASE_LABELS,
 	phaseDurationMs,
 	pomodoroReducer,
+	readPomodoro,
 	remainingAt,
 	type DailyStats,
 	type PomodoroSettings,
@@ -36,6 +39,8 @@ import {
 const SETTINGS_KEY = "sopkit_pomodoro_settings";
 const STATS_KEY = "sopkit_pomodoro_stats";
 const PREFS_KEY = "sopkit_pomodoro_prefs";
+/** The running session belongs to this tab and survives a reload. */
+const RUN_KEY = "sopkit_pomodoro_run";
 
 function readJson<T>(key: string): T | null {
 	try {
@@ -63,9 +68,13 @@ export default function PomodoroTimer() {
 	const [notifyNote, setNotifyNote] = React.useState("");
 	const [stats, setStats] = React.useState<DailyStats | null>(null);
 	const [announcement, setAnnouncement] = React.useState("");
+	const [soundNote, setSoundNote] = React.useState("");
 	const audioRef = React.useRef<AudioContext | null>(null);
 	const handledEndRef = React.useRef(0);
-	const originalTitleRef = React.useRef<string | null>(null);
+	/** Focus sessions already added to the daily totals. */
+	const countedFocusRef = React.useRef(0);
+	/** The state of the very first render, which must not overwrite a saved session. */
+	const firstStateRef = React.useRef(state);
 
 	// Load saved settings, preferences and today's totals after mount.
 	React.useEffect(() => {
@@ -83,9 +92,34 @@ export default function PomodoroTimer() {
 		}
 		const savedStats = readJson<DailyStats>(STATS_KEY);
 		setStats(savedStats && savedStats.date === localDateKey(Date.now()) ? savedStats : null);
+		try {
+			const run = readPomodoro(sessionStorage.getItem(RUN_KEY));
+			if (run) {
+				// What was already counted before the reload is not counted again.
+				handledEndRef.current = run.lastEnd?.id ?? 0;
+				countedFocusRef.current = run.focusCompletedTotal;
+				dispatch({ type: "restore", state: run });
+				setNow(Date.now());
+			}
+		} catch {
+			// Storage blocked: start fresh.
+		}
+		return () => {
+			void audioRef.current?.close().catch(() => {});
+			audioRef.current = null;
+		};
 	}, []);
 
-	// Timing comes from Date.now(); the interval only refreshes the display.
+	React.useEffect(() => {
+		if (state === firstStateRef.current) return;
+		try {
+			sessionStorage.setItem(RUN_KEY, JSON.stringify(state));
+		} catch {
+			// A reload would then start fresh.
+		}
+	}, [state]);
+
+	// Timing comes from Date.now(); the ticker only refreshes the display, in a background tab too.
 	React.useEffect(() => {
 		if (state.status !== "running") return;
 		const tick = () => {
@@ -94,12 +128,7 @@ export default function PomodoroTimer() {
 			dispatch({ type: "tick", now: t });
 		};
 		tick();
-		const id = window.setInterval(tick, 250);
-		document.addEventListener("visibilitychange", tick);
-		return () => {
-			window.clearInterval(id);
-			document.removeEventListener("visibilitychange", tick);
-		};
+		return startTicker(tick, 250);
 	}, [state.status]);
 
 	const remaining = remainingAt(state, now);
@@ -108,20 +137,7 @@ export default function PomodoroTimer() {
 	const label = PHASE_LABELS[state.phase];
 
 	// Tab title countdown while a phase is active; restored when idle or unmounted.
-	React.useEffect(() => {
-		if (originalTitleRef.current === null) originalTitleRef.current = document.title;
-		if (state.status === "idle") {
-			document.title = originalTitleRef.current;
-		} else {
-			document.title = `${formatCountdown(remaining)} ${state.status === "paused" ? "(paused) " : ""}· ${label}`;
-		}
-	}, [remaining, state.status, label]);
-	React.useEffect(
-		() => () => {
-			if (originalTitleRef.current !== null) document.title = originalTitleRef.current;
-		},
-		[],
-	);
+	useTabTitle(state.status === "idle" ? null : `${formatCountdown(remaining)} ${state.status === "paused" ? "(paused) " : ""}· ${label}`);
 
 	const beep = React.useCallback(() => {
 		const ctx = audioRef.current;
@@ -161,17 +177,19 @@ export default function PomodoroTimer() {
 				}
 			}
 		}
-		if (end.focusMinutes > 0) {
-			setStats((prev) => {
-				const next = addFocusToStats(prev, end.focusMinutes, Date.now());
-				writeJson(STATS_KEY, next);
-				return next;
-			});
+		// A tab that slept with automatic start on may owe several sessions at once.
+		const finished = state.focusCompletedTotal - countedFocusRef.current;
+		countedFocusRef.current = state.focusCompletedTotal;
+		if (finished > 0) {
+			let next = readJson<DailyStats>(STATS_KEY);
+			for (let i = 0; i < finished; i++) next = addFocusToStats(next, end.focusMinutes || state.settings.focusMinutes, Date.now());
+			writeJson(STATS_KEY, next);
+			setStats(next);
 		}
-	}, [state.lastEnd, sound, notify, beep]);
+	}, [state.lastEnd, state.focusCompletedTotal, state.settings.focusMinutes, sound, notify, beep]);
 
 	const ensureAudio = () => {
-		if (audioRef.current || !sound) return;
+		if (audioRef.current) return;
 		try {
 			const Ctor = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
 			if (Ctor) audioRef.current = new Ctor();
@@ -200,6 +218,16 @@ export default function PomodoroTimer() {
 			e.preventDefault();
 			toggle();
 		}
+	};
+
+	const testBeep = async () => {
+		ensureAudio();
+		const ctx = audioRef.current;
+		if (ctx && ctx.state !== "running") await Promise.race([ctx.resume(), new Promise((done) => setTimeout(done, 300))]);
+		if (ctx?.state === "running") {
+			beep();
+			setSoundNote("Three beeps are playing. If you hear nothing, turn up the device and check that the tab is not muted.");
+		} else setSoundNote("This browser is not letting the page play sound. Allow sound for this site and try again.");
 	};
 
 	const updateDraft = (key: keyof PomodoroSettings, value: number | boolean) => {
@@ -396,10 +424,19 @@ export default function PomodoroTimer() {
 									checked={sound}
 									onCheckedChange={(v) => {
 										setSound(v);
+										if (v) ensureAudio();
 										savePrefs({ sound: v, notify });
 									}}
 								/>
 							</div>
+							<Button type="button" variant="outline" size="sm" onClick={() => void testBeep()}>
+								<Volume2 className="h-4 w-4" aria-hidden="true" /> Test the beep
+							</Button>
+							{soundNote && (
+								<p role="status" className="text-xs text-(--color-text-secondary)">
+									{soundNote}
+								</p>
+							)}
 							<div className="flex items-center justify-between gap-3">
 								<Label htmlFor="pomodoro-notify">Desktop notification</Label>
 								<Switch

@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Credit Card Validator",
-	description: "Private Credit Card Validator: privately validate web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Check a test card number with the Luhn rule while you build a payment form. It shows the network and the fitting digit, never whether a card exists.",
 	route: "/credit-card-validator",
 	category: "utilities",
 });

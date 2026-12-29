@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import ImageConverterTool from "@/components/tools/image/ImageConverterTool";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "TIFF Converter",
-	description: "Convert a selected TIFF page to PNG, JPEG or WebP. Free TIFF Converter on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "TIFF to JPG and PNG Converter",
+	description: "Convert TIFF to JPG or PNG and get every page as its own picture, or pick pages such as 1, 3-5. Opens fax, LZW and JPEG TIFFs and 600 DPI scans.",
 	route: "/tiff-converter",
 	category: "image",
 });
@@ -17,7 +17,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId="tiff-converter" />
+			<ImageConverterTool preset="tiff-converter" />
 		</ToolLayout>
 	);
 }

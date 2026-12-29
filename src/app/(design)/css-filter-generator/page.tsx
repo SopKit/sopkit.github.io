@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSS Filter Generator",
-	description: "Preview CSS color and blur filters and download the generated stylesheet. Free CSS Filter Generator on SopKit. Runs locally in your browser, no signup.",
+	description: "Try brightness, contrast, sepia, hue-rotate, blur and more on your own picture and copy one CSS filter line. Explains why the order changes the colours.",
 	route: "/css-filter-generator",
 	category: "design",
 });

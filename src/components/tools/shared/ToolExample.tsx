@@ -10,7 +10,7 @@ export function ToolExample({ toolId }: { toolId: string }) {
 	return (
 		<section
 			aria-label="Example"
-			className="rounded-2xl border border-border/60 bg-card/40 p-4 sm:p-5 space-y-2"
+			className="rounded-2xl border border-border/60 bg-card/40 p-4 sm:p-5 space-y-2 [overflow-wrap:anywhere]"
 		>
 			<h2 className="text-sm sm:text-base font-semibold tracking-tight text-foreground">
 				Example

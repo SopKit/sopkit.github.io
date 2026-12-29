@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Export PDF Bookmarks",
-	description: "Export nested bookmark titles and target pages as JSON. Free Export PDF Bookmarks on SopKit. Runs locally in your browser, with no signup or install.",
+	description: "Export the bookmarks of a PDF as an indented outline, CSV or JSON with levels and page numbers. Page numbers count from the first page of the file.",
 	route: "/pdf-bookmarks-export",
 	category: "pdf",
 });

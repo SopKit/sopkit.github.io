@@ -5,8 +5,8 @@ import { getToolByRoute } from "@/lib/tools";
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
-	name: "AI Prompt Improver",
-	description: "Score any AI prompt on role, context, constraints, and output format, then rewrite it with proven frameworks like RTF and TAG in one click. Free and 100% browser-based.",
+	name: "AI Prompt Checklist",
+	description: "Check a prompt for a role, background, limits, answer form and example, then copy it with placeholders for whatever part is not there yet.",
 	route: "/ai-prompt-improver",
 	category: "ai-tools",
 });

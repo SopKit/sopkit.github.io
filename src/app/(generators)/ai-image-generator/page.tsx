@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "AI Image Generator",
-	description: "Create AI-generated images from text prompts online. Fast browser-based interface powered by Pollinations.ai with customizable art styles, aspect ratios, and instant downloads.",
+	description: "Turn a description into an AI picture up to 1,024 by 576 pixels, free, by way of Pollinations. One every 45 seconds, with a small logo in the corner.",
 	route: "/ai-image-generator",
 	category: "generators",
 });

@@ -97,7 +97,7 @@ const examTools: PillarGroup[] = [
 		tools: [
 			{ name: "Signature Resizer Under 20KB", icon: Scissors, href: "/signature-resizer-under-20kb", desc: "White paper, dark ink and a small file" },
 			{ name: "Photo Compressor Under 50KB", icon: Scale, href: "/photo-compressor-under-50kb", desc: "Pick between more pixels and a cleaner picture" },
-			{ name: "PDF Compressor Under 200KB", icon: FileText, href: "/pdf-compressor-under-200kb", desc: "Shrinks a certificate and shows what it had to give up" },
+			{ name: "Compress PDF to 200 KB", icon: FileText, href: "/pdf-compressor-under-200kb", desc: "Shrinks a certificate and shows what it had to give up" },
 			{
 				name: "JPG to PDF for Exam Forms",
 				icon: ArrowRightLeft,
@@ -110,14 +110,14 @@ const examTools: PillarGroup[] = [
 		title: "Before you upload",
 		description: "Check a finished file, or make the prints a paper form still needs.",
 		tools: [
-			{ name: "Form Image Size Checker", icon: FileCheck, href: "/form-image-size-checker", desc: "Compares type, KB, pixels and file name with the written rule" },
+			{ name: "Photo and Signature Size Checker", icon: FileCheck, href: "/form-image-size-checker", desc: "Compares type, KB, pixels and file name with the written rule" },
 			{
 				name: "Passport Photo Maker",
 				icon: ImageIcon,
 				href: "/passport-photo-maker",
 				desc: india ? `A ${india.width} × ${india.height} px file or a sheet of ${india.widthMm} × ${india.heightMm} mm prints` : "An upload file or a sheet of prints",
 			},
-			{ name: "Name and Date on Photo", icon: CalendarDays, href: "/photo-name-date-editor", desc: "Adds a strip with name and date, if your notice asks for one" },
+			{ name: "Add Name and Date to Photo", icon: CalendarDays, href: "/photo-name-date-editor", desc: "Adds a strip with name and date, if your notice asks for one" },
 		],
 	},
 ];

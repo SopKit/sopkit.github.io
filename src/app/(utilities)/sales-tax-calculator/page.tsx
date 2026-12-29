@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Sales Tax Calculator",
-	description: "Private Sales Tax Calculator: privately calculate web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Add sales tax to a price, take it out of a total, or find the rate from a receipt. Works with any combined state and local rate, rounded to the cent.",
 	route: "/sales-tax-calculator",
 	category: "utilities",
 });

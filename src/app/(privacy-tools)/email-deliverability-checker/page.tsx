@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
-	name: "Email Deliverability Checker",
-	description: "Check email deliverability by analyzing SPF, DKIM, and DMARC records. Ensure your emails reach the inbox, not spam.",
+	name: "SPF, DKIM and DMARC Checker",
+	description: "Check a domain's SPF, DKIM and DMARC records live, count SPF lookups and see what to fix. Tries 17 common DKIM selectors. Does not predict inbox placement.",
 	route: "/email-deliverability-checker",
 	category: "privacy-tools",
 });

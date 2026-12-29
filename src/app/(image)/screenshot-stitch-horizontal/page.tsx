@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Stitch Images (Side by Side)",
-	description: "Join images left to right. Free Stitch Images (Side by Side) on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Put Images Side by Side",
+	description: "Put two or more photos side by side in one image. Match the heights or keep the sizes, set a gap in any color, and save as PNG, JPEG or WebP.",
 	route: "/screenshot-stitch-horizontal",
 	category: "image",
 });

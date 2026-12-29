@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
-	name: "Email Preview Generator",
-	description: "Generate email previews across desktop, mobile, and dark mode. Test how your email looks in different clients before sending.",
+	name: "HTML Email Preview",
+	description: "Preview HTML email at phone and desktop width, on dark and without pictures, and see which code Gmail removes. It cannot imitate Outlook, so test there too.",
 	route: "/email-preview-generator",
 	category: "privacy-tools",
 });

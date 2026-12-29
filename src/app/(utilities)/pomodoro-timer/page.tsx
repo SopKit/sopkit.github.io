@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Pomodoro Timer",
-	description: "A Pomodoro timer with editable focus and break lengths, long breaks every four sessions, tab-title countdown, optional beep and desktop notifications.",
+	description: "Pomodoro timer with 25 minute focus sessions, short and long breaks you can change, a beep you can test, and today's focus minutes. Survives a reload.",
 	route: "/pomodoro-timer",
 	category: "utilities",
 });

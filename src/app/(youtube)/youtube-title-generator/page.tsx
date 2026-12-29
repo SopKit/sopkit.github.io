@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import YoutubeTitleGeneratorTool from "@/components/tools/generators/YoutubeTitleGeneratorTool";
 import { getToolByRoute } from "@/lib/tools";
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "YouTube Title Generator",
-	description: "Private YouTube Title: privately generate YouTube content entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Turn your topic into up to twenty YouTube titles with matching thumbnail words. Fixed patterns, no AI, each counted against 100 characters.",
 	route: "/youtube-title-generator",
 	category: "youtube",
 });
@@ -21,7 +21,7 @@ export default async function ToolPage() {
 	return (
 		<>
 			<ToolLayout breadcrumbs={[]} tool={tool} showHireMe={true}>
-				<IntentToolDispatcher toolId={tool.id} />
+				<YoutubeTitleGeneratorTool />
 			</ToolLayout>
 		</>
 	);

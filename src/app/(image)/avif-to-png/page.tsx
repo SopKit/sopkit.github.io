@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import ImageConverterTool from "@/components/tools/image/ImageConverterTool";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "AVIF to PNG",
-	description: "Convert AVIF images to PNG, one or many. Free AVIF to PNG on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "AVIF to PNG Converter",
+	description: "Convert AVIF to PNG with the transparent background kept and no further loss. Best for logos and cut-outs: a photo grew 16 times in the test.",
 	route: "/avif-to-png",
 	category: "image",
 });
@@ -17,7 +17,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId="avif-to-png" />
+			<ImageConverterTool preset="avif-to-png" />
 		</ToolLayout>
 	);
 }

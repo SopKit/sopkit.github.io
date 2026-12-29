@@ -20,7 +20,7 @@ const SPONSOR_PRODUCT = {
   imageUrl: SPONSOR_CONFIG.logo,
   link: SPONSOR_CONFIG.url,
   cta: SPONSOR_CONFIG.cta,
-  badge: "Official Sponsor",
+  badge: "Our other project",
   price: "Free Student Access",
 };
 
@@ -108,7 +108,7 @@ export default function AdPlacement({
   return (
     <div className="relative w-full my-8 p-5 sm:p-6 rounded-2xl border border-primary/20 bg-card/60 backdrop-blur-sm shadow-[0_8px_30px_rgb(0,0,0,0.02)] overflow-hidden flex flex-col md:flex-row gap-6 items-center">
       <div className="absolute top-0 right-0 bg-primary/10 text-primary text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-bl-xl border-l border-b border-primary/20 flex items-center gap-1">
-        <Sparkles className="h-3 w-3" /> Sponsor
+        <Sparkles className="h-3 w-3" /> Ad
       </div>
 
       {/* Asset Preview */}

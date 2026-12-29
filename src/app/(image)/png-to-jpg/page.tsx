@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { getToolByRoute } from "@/lib/tools";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import ImageConverterTool from "@/components/tools/image/ImageConverterTool";
 import { generateToolMetadata } from "@/lib/seo";
 
 
 export const metadata = generateToolMetadata({
 	name: "PNG to JPG Converter",
-	description: "Private PNG to JPG Converter: privately convert images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert PNG to JPG with a quality slider and your own color behind transparent areas. A 7.46 MB test photo became 1.40 MB; flat drawings can grow instead.",
 	route: "/png-to-jpg",
 	category: "image",
 });
@@ -21,7 +21,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId={tool.id} />
+			<ImageConverterTool preset="png-to-jpg-converter" />
 		</ToolLayout>
 	);
 }

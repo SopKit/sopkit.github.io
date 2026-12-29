@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "YouTube Banner (2560×1440)",
-	description: "Channel art with the TV/desktop/mobile safe area. Free YouTube Banner (2560×1440) on SopKit. Works in your browser, with no signup and nothing to install.",
+	name: "YouTube Banner Maker",
+	description: "Make a 2560 × 1440 YouTube banner. The 1544 × 422 strip that phones, computers and TVs all show is outlined, and your text is fitted into it.",
 	route: "/youtube-banner-image",
 	category: "social",
 });

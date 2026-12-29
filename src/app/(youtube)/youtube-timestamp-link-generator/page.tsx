@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "YouTube Timestamp Link Generator",
-	description: "Private YouTube Timestamp Link: privately generate YouTube content entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Make a YouTube link that starts at any second. Type 1:30 or 1h2m3s and copy a short link, a full link, a comment time or an embed address.",
 	route: "/youtube-timestamp-link-generator",
 	category: "youtube",
 });

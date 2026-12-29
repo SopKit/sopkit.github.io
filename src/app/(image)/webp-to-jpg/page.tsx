@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { getToolByRoute } from "@/lib/tools";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import ImageConverterTool from "@/components/tools/image/ImageConverterTool";
 import { generateToolMetadata } from "@/lib/seo";
 
 
 export const metadata = generateToolMetadata({
 	name: "WEBP to JPG Converter",
-	description: "Private WEBP to JPG Converter: privately convert images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert WebP pictures to JPG that opens in any program. Set the quality, choose the color behind transparent areas, and convert one file or a full batch.",
 	route: "/webp-to-jpg",
 	category: "image",
 });
@@ -21,7 +21,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId={tool.id} />
+			<ImageConverterTool preset="webp-to-jpg-converter" />
 		</ToolLayout>
 	);
 }

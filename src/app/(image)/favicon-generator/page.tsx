@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Favicon Generator",
-	description: "Private Favicon: privately generate images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Make a favicon from a logo, letters or an emoji: a real multi-size .ico, PNG icons, an Apple touch icon, a manifest and the HTML tags in one ZIP.",
 	route: "/favicon-generator",
 	category: "image",
 });

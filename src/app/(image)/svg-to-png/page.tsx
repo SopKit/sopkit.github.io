@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { getToolByRoute } from "@/lib/tools";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import ImageConverterTool from "@/components/tools/image/ImageConverterTool";
 import { generateToolMetadata } from "@/lib/seo";
 
 
 export const metadata = generateToolMetadata({
 	name: "SVG to PNG Converter",
-	description: "Private SVG to PNG Converter: privately convert images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert SVG to PNG with a transparent background. Pick 2, 4 or 8 times the size or an exact width, and the drawing is rendered fresh, so edges stay sharp.",
 	route: "/svg-to-png",
 	category: "image",
 });
@@ -21,7 +21,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId={tool.id} />
+			<ImageConverterTool preset="svg-to-png-converter" />
 		</ToolLayout>
 	);
 }

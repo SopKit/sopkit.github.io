@@ -1,117 +1,66 @@
 "use client";
 
 import { useState } from "react";
-import { Clock, Copy, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { toast } from "sonner";
+import { ExternalLink } from "lucide-react";
+import { CopyButton, PRE_CLASS } from "@/components/tools/developer/dev-ui";
+import { ToolField, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { formatTime, parseTime, parseVideo, timeLinks } from "@/lib/youtube/links";
 
 export default function YouTubeTimestampLinkGeneratorTool() {
-	const [videoUrl, setVideoUrl] = useState("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
-	const [minutes, setMinutes] = useState("1");
-	const [seconds, setSeconds] = useState("30");
-	const [copied, setCopied] = useState(false);
+	const [address, setAddress] = useState("https://www.youtube.com/watch?v=jNQXAC9IVRw");
+	const [start, setStart] = useState("0:05");
+	const [end, setEnd] = useState("");
 
-	const generateTimestampUrl = () => {
-		if (!videoUrl) return "";
-		let cleanUrl = videoUrl.trim();
-		const totalSeconds = (parseInt(minutes) || 0) * 60 + (parseInt(seconds) || 0);
-		if (totalSeconds <= 0) return cleanUrl;
-
-		// Handle short youtu.be format
-		if (cleanUrl.includes("youtu.be/")) {
-			const parts = cleanUrl.split("youtu.be/");
-			const id = parts[1].split("?")[0];
-			return `https://youtu.be/${id}?t=${totalSeconds}`;
-		}
-		// Handle standard watch?v= format
-		if (cleanUrl.includes("youtube.com/watch")) {
-			const reg = /[?&]v=([^&#]*)/;
-			const match = cleanUrl.match(reg);
-			if (match && match[1]) {
-				return `https://youtube.com/watch?v=${match[1]}&t=${totalSeconds}s`;
-			}
-		}
-		return `${cleanUrl}?t=${totalSeconds}s`;
-	};
-
-	const handleCopy = () => {
-		const link = generateTimestampUrl();
-		if (!link) return;
-		navigator.clipboard.writeText(link);
-		setCopied(true);
-		toast.success("Timestamp link copied!");
-		setTimeout(() => setCopied(false), 2000);
-	};
+	const video = parseVideo(address);
+	const seconds = start.trim() ? parseTime(start) : (video?.start ?? 0);
+	const endSeconds = end.trim() ? parseTime(end) : null;
+	const timeError = seconds === null ? "Write the time as 1:30, 1:02:03, 90 or 1h2m3s." : undefined;
+	const endError = end.trim() && endSeconds === null ? "Write the time as 1:30, 1:02:03, 90 or 1h2m3s." : endSeconds !== null && seconds !== null && endSeconds <= seconds ? "The stop time has to come after the start." : undefined;
+	const links = video && seconds !== null && !endError ? timeLinks(video.id, seconds, endSeconds) : null;
+	const versions = [
+		{ name: "Short link", hint: "For chats and posts.", text: links?.short ?? "" },
+		{ name: "Full link", hint: "The same moment, with the whole address.", text: links?.full ?? "" },
+		{ name: "Time to type in a comment", hint: "YouTube turns it into a link under the same video.", text: links?.written ?? "" },
+		{ name: endSeconds ? "Clip from start to stop" : "Player without the YouTube page", hint: endSeconds ? "For the address in an embed code. Only the embedded player can stop by itself." : "For the address in an embed code.", text: links?.embed ?? "" },
+	];
 
 	return (
-		<div className="w-full max-w-4xl mx-auto space-y-6 animate-in">
-			<Card className="border border-border/40 bg-card/60 backdrop-blur-sm shadow-xl">
-				<CardHeader className="pb-4">
-					<CardTitle className="text-2xl font-bold flex items-center gap-2">
-						<Clock className="w-6 h-6 text-primary" />
-						YouTube Timestamp Link Generator
-					</CardTitle>
-				</CardHeader>
-				<CardContent className="space-y-6">
-					<div className="space-y-2">
-						<label className="text-sm font-semibold">YouTube Video URL</label>
-						<Input
-							value={videoUrl}
-							onChange={(e) => setVideoUrl(e.target.value)}
-							placeholder="https://www.youtube.com/watch?v=..."
-							className="h-12 text-base px-4 bg-muted/20 border-2 border-primary/5 focus:border-primary/20 rounded-xl"
-						/>
-					</div>
-
-					<div className="grid grid-cols-2 gap-4">
-						<div className="space-y-2">
-							<label className="text-sm font-semibold">Minutes</label>
-							<Input
-								type="number"
-								value={minutes}
-								onChange={(e) => setMinutes(e.target.value)}
-								min="0"
-								placeholder="0"
-								className="h-12 text-base px-4 bg-muted/20 border-2 border-primary/5 focus:border-primary/20 rounded-xl"
-							/>
-						</div>
-						<div className="space-y-2">
-							<label className="text-sm font-semibold">Seconds</label>
-							<Input
-								type="number"
-								value={seconds}
-								onChange={(e) => setSeconds(e.target.value)}
-								min="0"
-								max="59"
-								placeholder="30"
-								className="h-12 text-base px-4 bg-muted/20 border-2 border-primary/5 focus:border-primary/20 rounded-xl"
-							/>
-						</div>
-					</div>
-
-					<div className="pt-4 border-t border-border/40 space-y-3">
-						<div className="flex justify-between items-center">
-							<span className="text-sm font-semibold text-muted-foreground">Generated Timestamp Link</span>
-						</div>
-						<div className="p-4 bg-muted/40 border border-border/40 rounded-xl min-h-[50px] flex items-center justify-between gap-4 font-mono text-sm leading-relaxed whitespace-pre-wrap select-all">
-							<span className="text-foreground font-semibold">
-								{generateTimestampUrl() || <span className="italic text-muted-foreground">Input video URL and time parameter...</span>}
-							</span>
-							<Button aria-label="Copy timestamp link"
-								size="icon"
-								variant="ghost"
-								disabled={!generateTimestampUrl()}
-								onClick={handleCopy}
-								className="shrink-0"
-							>
-								{copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
-							</Button>
-						</div>
-					</div>
-				</CardContent>
-			</Card>
-		</div>
+		<ToolShell>
+			<ToolPanel>
+				<ToolField
+					label="YouTube link"
+					value={address}
+					onChange={(event) => setAddress(event.target.value)}
+					autoComplete="off"
+					spellCheck={false}
+					error={address.trim() && !video ? "No video found in this. Paste the address of a video, a Short or a live stream." : undefined}
+				/>
+				<div className="grid grid-cols-2 gap-4">
+					<ToolField label="Start at" value={start} onChange={(event) => setStart(event.target.value)} placeholder={video?.start ? formatTime(video.start) : "1:30"} autoComplete="off" error={timeError} hint={seconds ? `${seconds} seconds` : "From the beginning"} />
+					<ToolField label="Stop at (optional)" value={end} onChange={(event) => setEnd(event.target.value)} placeholder="2:15" autoComplete="off" error={endError} />
+				</div>
+			</ToolPanel>
+			<ToolPanel>
+				<ToolSectionTitle title={links && seconds ? `Links that start at ${formatTime(seconds)}` : "Links"} />
+				<ul className="space-y-4">
+					{versions.map((version) => (
+						<li key={version.name} className="space-y-1.5">
+							<div className="flex flex-wrap items-center justify-between gap-2">
+								<p className="min-w-0 text-sm">
+									<span className="font-semibold">{version.name}</span> <span className="text-(--color-text-secondary)">{version.hint}</span>
+								</p>
+								<CopyButton text={version.text} ariaLabel={`Copy: ${version.name}`} />
+							</div>
+							<pre className={PRE_CLASS}>{version.text || (video ? "Correct the time above." : "Paste a link above.")}</pre>
+						</li>
+					))}
+				</ul>
+				{links && (
+					<a href={links.full} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium underline underline-offset-4">
+						Open the moment in a new tab <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+					</a>
+				)}
+			</ToolPanel>
+		</ToolShell>
 	);
 }

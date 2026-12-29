@@ -52,7 +52,7 @@ function suggestToolsForFile(file: File, allTools: SearchableTool[]): { label: s
 		};
 	}
 	if (ext === "svg") {
-		return { label: `SVG vector (${file.name})`, slugs: ["svg-to-png-converter", "svg-viewer", "svg-optimizer", "svg-inspector"] };
+		return { label: `SVG vector (${file.name})`, slugs: ["svg-to-png-converter", "svg-viewer", "svg-optimizer"] };
 	}
 	if (["csv", "tsv", "xlsx"].includes(ext)) {
 		return { label: `Spreadsheet/CSV (${file.name})`, slugs: ["csv-studio", "csv-to-json-converter", "xlsx-to-csv", "csv-to-xlsx", "csv-chart"] };
@@ -61,15 +61,15 @@ function suggestToolsForFile(file: File, allTools: SearchableTool[]): { label: s
 		return { label: `JSON data (${file.name})`, slugs: ["json-formatter", "json-validator", "json-to-csv-converter", "json-to-typescript", "json-repair"] };
 	}
 	if (["sqlite", "sqlite3", "db"].includes(ext)) {
-		return { label: `SQLite database (${file.name})`, slugs: ["sqlite-playground", "sqlite-viewer"] };
+		return { label: `SQLite database (${file.name})`, slugs: ["sqlite-playground"] };
 	}
 	if (["yaml", "yml", "toml", "xml"].includes(ext)) {
 		return { label: `Config/Markup (${file.name})`, slugs: ["yaml-to-json-converter", "toml-to-json", "xml-formatter", "xml-to-json-converter"] };
 	}
 	if (["zip", "gz"].includes(ext)) {
-		return { label: `Archive (${file.name})`, slugs: ["zip-studio", "file-inspector", "file-hash"] };
+		return { label: `Archive (${file.name})`, slugs: ["zip-studio", "file-type-detector", "file-hash"] };
 	}
-	if (["glb", "obj", "stl"].includes(ext)) {
+	if (["glb", "gltf", "obj", "stl", "ply", "3mf"].includes(ext)) {
 		return { label: `3D model (${file.name})`, slugs: ["3d-model-viewer"] };
 	}
 	if (["mp3", "wav", "ogg", "m4a", "flac", "aac"].includes(ext) || mime.startsWith("audio/")) {
@@ -82,9 +82,9 @@ function suggestToolsForFile(file: File, allTools: SearchableTool[]): { label: s
 		return { label: `Document/Subtitle (${file.name})`, slugs: ["online-markdown-editor", "word-counter", "convert-srt-to-vtt", "subtitle-time-shifter"] };
 	}
 	if (!allTools.length) {
-		return { label: `File (${file.name})`, slugs: ["file-inspector", "file-hash"] };
+		return { label: `File (${file.name})`, slugs: ["file-type-detector", "file-hash"] };
 	}
-	return { label: `File (${file.name})`, slugs: ["file-inspector", "file-type-detector", "file-hash", "hex-viewer", "encrypt-file"] };
+	return { label: `File (${file.name})`, slugs: ["file-type-detector", "file-hash", "hex-viewer", "encrypt-file"] };
 }
 
 export function HomeToolkitSearchHero({ popularSeeds }: HomeToolkitClientProps) {

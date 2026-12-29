@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "IFSC Code Validator",
-	description: "Check whether an IFSC code follows the 11-character bank and branch format before making a NEFT, RTGS or IMPS transfer. Free, runs in your browser.",
+	description: "Check whether an IFSC has the right format: bank letters, the fixed zero and the branch part. Names larger and merged banks. No branch look-up.",
 	route: "/ifsc-code-validator",
 	category: "utilities",
 });

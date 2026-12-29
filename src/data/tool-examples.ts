@@ -15,7 +15,7 @@ export const TOOL_EXAMPLES: Record<string, ToolExample> = {
 	"image-compressor": {
 		input: "Drop in a 2.4 MB JPG photo from your phone.",
 		output:
-			"The old and new size next to each other, a preview to compare them, and a smaller file to download. It is a WebP file unless you select JPEG, PNG or Original.",
+			"The old and new size of each picture, a preview to compare them, and a smaller file in the same format.",
 	},
 	"pdf-merger": {
 		input: "Add invoice-1.pdf, invoice-2.pdf and invoice-3.pdf, then put them in order with the arrow buttons.",
@@ -32,13 +32,13 @@ export const TOOL_EXAMPLES: Record<string, ToolExample> = {
 			"Title Case gives “Hello Sopkit Tools”, UPPER CASE gives “HELLO SOPKIT TOOLS”, and Sentence case gives “Hello sopkit tools”.",
 	},
 	"url-encoder-decoder": {
-		input: "Paste John Doe & sons and select URL Encode.",
+		input: "Paste John Doe & sons and leave the direction on Encode.",
 		output:
 			"John%20Doe%20%26%20sons. The spaces and the ampersand are percent-encoded, so the value stays in one piece inside a URL.",
 	},
 	"word-frequency-counter": {
 		input: "Paste: cat dog cat",
-		output: "“cat” is first with a count of 2 (66.67% of the words), then “dog” with 1 (33.33%).",
+		output: "“cat” is first with a count of 2 (66.7% of the words), then “dog” with 1 (33.3%).",
 	},
 	"string-length-calculator": {
 		input: "Type: Hello world",

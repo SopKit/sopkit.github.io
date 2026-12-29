@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Sepia Filter",
-	description: "Warm vintage brown tones. Free Sepia Filter on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Turn a photo sepia brown at any strength from 0 to 100%. Uses the same formula as CSS sepia(), works on many photos at once and keeps their size.",
 	route: "/sepia-filter",
 	category: "image",
 });

@@ -7,7 +7,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Date Difference Calculator",
-	description: "Pick any two dates to see the gap in years, months and days, plus total days, weeks and hours between them, for age, tenure and deadline checks.",
+	description: "Count the days between two dates, with or without the last day, and see the gap in weeks, months and weekdays. Public holidays are not taken off.",
 	route: "/date-difference-calculator",
 	category: "calculators",
 });

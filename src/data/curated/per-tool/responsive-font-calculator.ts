@@ -1,7 +1,7 @@
 import type { ManualToolContent } from "../../tool-manual-content";
 
 export const content: ManualToolContent = {
-	whatItIs: `Enter the font size you want on a phone and on a desktop screen, and this calculator returns one clamp() line that moves smoothly between them. It also lists the size at common screen widths and checks whether readers can still zoom the text to twice its size.
+	whatItIs: `This CSS clamp() calculator turns two sizes and two screen widths into one line of CSS that moves smoothly between them. Use it for font sizes, or choose padding, gap or a custom property instead. It also lists the size at common screen widths and checks whether readers can still zoom the text to twice its size.
 
 With the values that are loaded, 16px at 360px wide and 32px at 1440px wide, the result is:
 
@@ -35,9 +35,13 @@ Try 16 to 48 pixels on the same two widths. The calculator reports a failure for
 
 The line depends on the browser window and not on the column the text sits in. For a card that can be narrow on a wide screen, replace vw with cqi and make the card a container. Root font size (px) must match your style sheet: leave 16 unless your CSS sets another size on the html element.
 
+## Spacing that grows with the screen
+
+Set CSS property to padding, gap or margin-block to get the same kind of line for space. A section with 24 pixels of padding on a phone and 64 on a desktop needs no media query then. The zoom check is about text, so it is left out for these three. With --fluid-size you get a custom property that several rules can share.
+
 clamp() needs Chrome 79, Firefox 75 or Safari 13.1, all from 2019 and 2020. For older browsers, write a fixed font-size on the line before it.`,
 	features: [
-		"One clamp() line from two font sizes and two screen widths",
+		"One clamp() line from two sizes and two screen widths, for text or for spacing",
 		"Output in rem or px, with a root size you can change",
 		"Table of the resulting size at 320 to 1920 pixels and at your own two widths",
 		"Zoom check against WCAG 1.4.4 with the window widths that fail",
@@ -45,20 +49,20 @@ clamp() needs Chrome 79, Firefox 75 or Safari 13.1, all from 2019 and 2020. For 
 		"Also works for text that should get smaller on wide screens",
 	],
 	howToUse: {
-		name: "How to calculate a responsive font size",
+		name: "How to calculate a clamp() value",
 		steps: [
-			{ name: "Enter the two sizes", text: "Fill in Font size on small screens (px) and Font size on large screens (px)." },
+			{ name: "Enter the two sizes", text: "Fill in Size on small screens (px) and Size on large screens (px)." },
 			{ name: "Enter the two widths", text: "Set Small screen width (px) and Large screen width (px), the points where scaling begins and ends." },
-			{ name: "Calculate", text: "Press Calculate and look through Size at common screen widths." },
+			{ name: "Choose the property", text: "Leave CSS property on font-size, or pick padding, gap, margin-block or --fluid-size. Then look through Size at common screen widths." },
 			{ name: "Read the zoom check", text: "If it fails, lower the large size to the value it suggests or raise the small one." },
-			{ name: "Copy the CSS", text: "Paste the font-size line into the rule for your heading or paragraph." },
+			{ name: "Copy the CSS", text: "Paste the line into the rule for your heading, paragraph or box." },
 		],
 	},
 	faqs: [
 		{ question: "Do I still need media queries for font sizes?", answer: "Usually not, because the size already follows the width between your two limits. You may still want them for other changes such as line length or alignment." },
 		{ question: "Why not just use font-size: 4vw?", answer: "It has no lower or upper limit, so text gets tiny on phones and huge on wide screens, and it does not react to zoom at all." },
 		{ question: "What does the middle value in clamp() do?", answer: "It is the preferred size: a fixed part plus a part that grows with the window. The browser uses it whenever it lies between the first and the last value." },
-		{ question: "Can I use the result for padding or gaps?", answer: "Yes, the clamp() part works for any length. The zoom check only matters for text." },
+		{ question: "Can I use the result for padding or gaps?", answer: "Yes. Choose padding, gap or margin-block under CSS property. The zoom check only matters for text." },
 		{ question: "Why does the table show 22.04 px where the browser says 22.05?", answer: "The CSS is rounded to four decimals, and the table is calculated from the exact values. The difference is far too small to see." },
 	],
 	seoDescription: "Get one clamp() line from a phone and a desktop font size. See the size at common screen widths and check that the text still passes the 200% zoom rule.",

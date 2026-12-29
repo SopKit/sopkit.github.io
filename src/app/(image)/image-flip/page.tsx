@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Image Flipper",
-	description: "Mirror an image horizontally or vertically. Free Image Flipper on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Mirror an image left to right or top to bottom. Pictures open already flipped, keep their size and format, and PNG output is pixel exact.",
 	route: "/image-flip",
 	category: "image",
 });

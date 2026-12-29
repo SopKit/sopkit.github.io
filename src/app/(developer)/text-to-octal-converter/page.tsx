@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Text to Octal Converter",
-	description: "Private Text to Octal Converter: privately convert code and data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Write text as three-digit octal codes, one for each UTF-8 byte. Fits \\ddd escapes in printf and shell scripts, and handles accents and emoji.",
 	route: "/text-to-octal-converter",
 	category: "developer",
 });

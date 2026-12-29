@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Sharpen Image",
-	description: "Crisper detail. Free Sharpen Image on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Sharpen a photo with amount, radius and a limit that protects skin and sky. See what the numbers do to a real edge and what sharpening cannot fix.",
 	route: "/sharpen-image",
 	category: "image",
 });

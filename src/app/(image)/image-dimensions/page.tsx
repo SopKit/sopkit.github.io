@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Image Dimensions",
-	description: "Width, height, aspect ratio and megapixels. Free Image Dimensions on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Check the width and height of an image in pixels, with aspect ratio, megapixels and print size at 300 DPI. Many files at once, with a CSV table.",
 	route: "/image-dimensions",
 	category: "image",
 });

@@ -1,72 +1,106 @@
 "use client";
 
-import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { useEffect, useMemo, useState } from "react";
+import SecretField from "@/components/tools/security/SecretField";
+import { ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { ErrorText, Facts } from "@/components/tools/shared/small-tool-kit";
+import type { StrengthReport } from "@/lib/security/password-strength";
 
-const COMMON = ["password", "123456", "qwerty", "admin", "letmein", "welcome", "monkey", "dragon", "master", "abc123", "passwrd", "iloveyou", "trustno1", "sunshine", "princess"];
+type Checker = (password: string) => StrengthReport;
+
+const BARS = ["bg-rose-500", "bg-orange-500", "bg-amber-500", "bg-lime-500", "bg-emerald-500"];
 
 export default function PasswordStrengthChecker() {
-  const [password, setPassword] = useState("");
+	const [password, setPassword] = useState("");
+	const [checker, setChecker] = useState<Checker | null>(null);
+	const [loadError, setLoadError] = useState("");
+	const hasInput = password !== "";
 
-  const analyze = () => {
-    const result: { score: number; label: string; color: string; tips: string[] } = { score: 0, label: "", color: "bg-gray-300", tips: [] };
-    const tips: string[] = [];
-    let score = 0;
+	// The word lists are about 60 KB compressed, so they load with the first character.
+	useEffect(() => {
+		if (!hasInput || checker) return;
+		let live = true;
+		Promise.all([import("@/lib/security/password-strength"), import("@/lib/security/eff-wordlist")]).then(
+			([{ checkPassword }, { EFF_WORDS }]) => {
+				if (!live) return;
+				const words = new Set(EFF_WORDS);
+				setLoadError("");
+				setChecker(() => (text: string) => checkPassword(text, words));
+			},
+			() => live && setLoadError("The word lists did not load. Check your connection and type one more character."),
+		);
+		return () => {
+			live = false;
+		};
+	}, [hasInput, checker, password]);
 
-    if (password.length >= 8) score += 20; else tips.push("Use at least 8 characters");
-    if (password.length >= 12) score += 10;
-    if (password.length >= 16) score += 10;
+	const report = useMemo(() => (checker && password ? checker(password) : null), [checker, password]);
+	const found = report?.patterns.filter((part) => part.note) ?? [];
 
-    if (/[a-z]/.test(password)) score += 10;
-    if (/[A-Z]/.test(password)) { score += 15; } else tips.push("Add uppercase letters");
-    if (/\d/.test(password)) { score += 15; } else tips.push("Add numbers");
-    if (/[^a-zA-Z0-9]/.test(password)) { score += 20; } else tips.push("Add special characters");
-    if (/[a-z]/.test(password) && /[A-Z]/.test(password) && /\d/.test(password) && /[^a-zA-Z0-9]/.test(password)) score += 10;
-
-    const lower = password.toLowerCase();
-    const common = COMMON.find(c => lower.includes(c));
-    if (common) { score -= 30; tips.push(`Avoid common patterns like "${common}"`); }
-    if (/(.)\1{2,}/.test(password)) { score -= 10; tips.push("Avoid repeated characters"); }
-    if (/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])/.test(password) && password.length >= 8) tips.push("Good variety of character types");
-
-    if (score >= 80) { result.label = "Very Strong"; result.color = "bg-green-500"; }
-    else if (score >= 60) { result.label = "Strong"; result.color = "bg-green-400"; }
-    else if (score >= 40) { result.label = "Moderate"; result.color = "bg-yellow-500"; }
-    else if (score >= 20) { result.label = "Weak"; result.color = "bg-orange-500"; }
-    else { result.label = "Very Weak"; result.color = "bg-red-500"; }
-
-    result.score = Math.max(0, Math.min(100, score));
-    result.tips = tips;
-    return result;
-  };
-
-  const result = password ? analyze() : null;
-
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-lg">Password Strength Checker</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        <Input type="password" placeholder="Enter a password..." value={password} onChange={e => setPassword(e.target.value)} />
-        {result && (
-          <div className="space-y-2">
-            <div className="h-2 rounded-full bg-muted overflow-hidden">
-              <div className={`h-full rounded-full transition-all ${result.color}`} style={{ width: `${result.score}%` }} />
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="font-medium">{result.label}</span>
-              <span className="text-xs text-muted-foreground">{result.score}/100</span>
-            </div>
-            {result.tips.length > 0 && (
-              <ul className="list-disc pl-4 text-xs text-muted-foreground space-y-0.5">
-                {result.tips.map((t, i) => <li key={i}>{t}</li>)}
-              </ul>
-            )}
-          </div>
-        )}
-      </CardContent>
-    </Card>
-  );
+	return (
+		<ToolShell>
+			<ToolPanel>
+				<SecretField
+					id="strength-password"
+					label="Password"
+					value={password}
+					onChange={setPassword}
+					hint="Try one that is built like yours instead of the real one. It is checked in this tab and not sent or kept."
+				/>
+				{loadError && !report && <ErrorText>{loadError}</ErrorText>}
+				{!report && !loadError && (
+					<p className="text-sm text-(--color-text-secondary)">
+						{hasInput ? "Loading the word lists…" : "The result shows how many guesses the password would take, and which parts of it are easy to guess."}
+					</p>
+				)}
+				{report && (
+					<div className="space-y-2">
+						<p role="status" className="text-lg font-semibold">
+							{report.verdict}
+						</p>
+						<div aria-hidden="true" className="grid grid-cols-5 gap-1.5">
+							{BARS.map((bar, index) => (
+								<div key={bar} className={`h-2 rounded-full ${index <= report.score ? BARS[report.score] : "bg-(--color-background-muted)"}`} />
+							))}
+						</div>
+						<p className="text-sm text-(--color-text-secondary)">
+							About 10^{Math.max(0, Math.round(report.log10))} guesses{report.isCut ? ", counting the first 100 characters only" : ""}.
+						</p>
+					</div>
+				)}
+			</ToolPanel>
+			{report && (
+				<>
+					<ToolPanel>
+						<ToolSectionTitle title="Time to guess it" />
+						<Facts rows={report.times.map(({ how, time }) => [how, time] as const)} />
+						{report.asRandom && (
+							<p className="text-sm text-(--color-text-secondary)">
+								No pattern was found, so each character counts as only 10 tries. If a password generator made it, the fastest rate above needs {report.asRandom} instead.
+							</p>
+						)}
+					</ToolPanel>
+					<ToolPanel>
+						<ToolSectionTitle title="What makes it easier to guess" />
+						{found.length > 0 ? (
+							<ul className="list-disc space-y-1 pl-5 text-sm">
+								{found.map((part) => (
+									<li key={`${part.kind}-${part.start}`}>{part.note}</li>
+								))}
+							</ul>
+						) : (
+							<p className="text-sm">No common password, word, date, keyboard line or repetition was found.</p>
+						)}
+						{report.advice.length > 0 && (
+							<ul className="space-y-1 text-sm text-(--color-text-secondary)">
+								{report.advice.map((line) => (
+									<li key={line}>{line}</li>
+								))}
+							</ul>
+						)}
+					</ToolPanel>
+				</>
+			)}
+		</ToolShell>
+	);
 }

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Decrypt Text",
-	description: "Read a message encrypted with Encrypt Text. Free Decrypt Text on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Open a message that was encrypted on SopKit: paste the block, enter the password, read the text. With help when decryption fails.",
 	route: "/decrypt-text",
 	category: "security",
 });

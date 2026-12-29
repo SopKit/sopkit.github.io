@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Responsive Font Calculator",
-	description: "Font size that scales with the viewport, as clamp(). Free Responsive Font Calculator on SopKit. Runs locally in your browser, with no signup or install.",
+	name: "CSS clamp() Calculator",
+	description: "Get one clamp() line from a phone and a desktop font size. See the size at common screen widths and check that the text still passes the 200% zoom rule.",
 	route: "/responsive-font-calculator",
 	category: "design",
 });

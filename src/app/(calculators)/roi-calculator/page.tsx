@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "ROI Calculator",
-	description: "Enter your initial investment, final value and holding period to see net gain, total ROI and annualized ROI for any investment. Free, no signup.",
+	description: "Calculate return on investment with dividends or rent included, and the annualized rate for any holding period. Handles losses and shows the gain in money.",
 	route: "/roi-calculator",
 	category: "calculators",
 });

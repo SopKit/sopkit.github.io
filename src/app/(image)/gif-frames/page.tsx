@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "GIF Frame Extractor",
-	description: "Split an animated GIF into individual frames. Free GIF Frame Extractor on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Split an animated GIF into PNG frames and see the delay of each in milliseconds, plus the loop count. Exports the timing as JSON. Up to 500 frames.",
 	route: "/gif-frames",
 	category: "image",
 });

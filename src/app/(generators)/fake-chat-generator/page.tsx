@@ -4,13 +4,13 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Fake Chat Generator",
-	description: "Privacy-friendly, browser-based fake chat generation. Runs in your browser with no signup and no data selling. No AI training on your data. Free to use.",
+	description: "Draw a made-up chat for a story, a lesson or a design draft and save it as a PNG. Every picture carries a line that says the chat is not real.",
 	route: "/fake-chat-generator",
 	category: "generators",
 });
 
 export default async function ToolPage() {
-	const tool = { id: "fake-chat-generator", name: "Fake Chat Generator", description: "Create realistic fake chat screenshots for social media, presentations, or fun. Our free Fake Chat Generator supports multiple messaging app styles.", route: "/fake-chat-generator", category: "generators" };
+	const tool = { id: "fake-chat-generator", name: "Fake Chat Generator", description: "Draw a made-up chat for a story, a lesson or a design draft. Every picture says that the chat is not real.", route: "/fake-chat-generator", category: "generators" };
 	return (
 		<>
 			<ToolLayout breadcrumbs={[]} tool={tool}><FakeChatGeneratorTool /></ToolLayout>

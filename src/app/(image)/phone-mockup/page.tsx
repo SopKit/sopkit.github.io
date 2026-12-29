@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Phone Mockup",
-	description: "Screenshot inside a modern phone frame. Free Phone Mockup on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Phone Mockup Generator",
+	description: "Put an app or website screenshot in a phone frame that fits its shape. Black or silver, optional camera cut-out, transparent background, sharp PNG.",
 	route: "/phone-mockup",
 	category: "image",
 });

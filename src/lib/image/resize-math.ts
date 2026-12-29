@@ -84,6 +84,10 @@ const SUPPORTED_EXTENSIONS: ReadonlySet<string> = new Set([
 	"svg",
 ]);
 
+/** iPhone photos. Browsers other than Safari need the bundled decoder for them. */
+export const isHeic = (type: string, name: string): boolean =>
+	/^image\/hei[cf]/i.test(type) || ["heic", "heif"].includes(fileExtension(name));
+
 /** Formats a canvas can encode via `toBlob`. Everything else falls back to PNG. */
 const ENCODABLE_MIMES: ReadonlySet<string> = new Set<EncodableMime>([
 	"image/jpeg",
@@ -278,11 +282,12 @@ export function isEncodable(type: string): type is EncodableMime {
 
 /**
  * Output MIME: an explicit choice wins; "keep" returns the input type when the
- * canvas can encode it, otherwise PNG (GIF, BMP, AVIF, SVG inputs).
+ * canvas can encode it, JPEG for HEIC photos, otherwise PNG (GIF, BMP, AVIF, SVG inputs).
  */
 export function resolveOutputMime(inputType: string, choice: OutputChoice): EncodableMime {
 	if (choice !== "keep") return choice;
 	const lower = inputType.toLowerCase();
+	if (/^image\/hei[cf]/.test(lower)) return "image/jpeg";
 	return isEncodable(lower) ? lower : "image/png";
 }
 

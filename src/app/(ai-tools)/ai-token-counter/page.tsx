@@ -5,8 +5,8 @@ import { getToolByRoute } from "@/lib/tools";
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
-	name: "AI Token Counter & Cost Calculator",
-	description: "Estimate tokens and API costs for GPT-5, Claude, Gemini, and Llama before you hit send. Live estimates, model price table, and batch paste support that runs fully in your browser.",
+	name: "AI Token Counter",
+	description: "Count tokens exactly for GPT-5, GPT-4o and GPT-4 with OpenAI's own vocabularies, and estimate for Claude and Gemini. Add a price to see what the text costs.",
 	route: "/ai-token-counter",
 	category: "ai-tools",
 });

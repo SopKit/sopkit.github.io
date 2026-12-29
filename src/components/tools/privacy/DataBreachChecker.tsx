@@ -1,243 +1,170 @@
 "use client";
 
 import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { KeyRound, Mail } from "lucide-react";
+import { ToolField, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { ErrorText } from "@/components/tools/shared/small-tool-kit";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
+import { countInRange } from "@/lib/privacy/pwned-range";
+import { Finding, Findings, useRequest } from "./parts";
 
-// Real checks, honest failure states — never a simulated result.
-// * Password: Have I Been Pwned k-anonymity range API. The password is
-//   SHA-1 hashed locally; only the first 5 hex characters of the hash are
-//   sent to api.pwnedpasswords.com, and the suffix match happens here.
-// * Email: XposedOrNot's public check-email API. The email address itself
-//   is sent to api.xposedornot.com (that is how the lookup works). If the
-//   request fails — including being blocked by CORS — we say so and point
-//   to the providers' own sites instead of inventing a result.
+// Real checks and honest failure states, never a simulated result.
+// * Password: Have I Been Pwned range API. The password is hashed here with SHA-1; only the first 5 of the 40
+//   hex characters are sent to api.pwnedpasswords.com, and the match happens in this browser.
+// * Email: XposedOrNot's public check-email API. The address itself is sent to api.xposedornot.com.
 
-type PasswordResult =
-	| { kind: "found"; count: number }
-	| { kind: "not-found" }
-	| { kind: "error"; message: string };
-
-type EmailResult =
-	| { kind: "found"; breaches: string[] }
-	| { kind: "not-found" }
-	| { kind: "error"; message: string };
+type PasswordResult = { count: number } | { error: string };
+type EmailResult = { breaches: string[] } | { error: string };
 
 async function sha1Hex(text: string): Promise<string> {
-	const digest = await crypto.subtle.digest(
-		"SHA-1",
-		new TextEncoder().encode(text),
-	);
-	return Array.from(new Uint8Array(digest))
-		.map((b) => b.toString(16).padStart(2, "0"))
-		.join("")
-		.toUpperCase();
+	const digest = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(text));
+	return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
 }
 
 export default function DataBreachChecker() {
 	const [password, setPassword] = useState("");
-	const [passwordLoading, setPasswordLoading] = useState(false);
+	const [visible, setVisible] = useState(false);
 	const [passwordResult, setPasswordResult] = useState<PasswordResult | null>(null);
-
 	const [email, setEmail] = useState("");
-	const [emailLoading, setEmailLoading] = useState(false);
 	const [emailResult, setEmailResult] = useState<EmailResult | null>(null);
+	const passwordRequest = useRequest(15);
+	const emailRequest = useRequest(20);
 
-	const checkPassword = async () => {
-		if (!password) return;
-		setPasswordLoading(true);
+	const checkPassword = () => {
 		setPasswordResult(null);
-		try {
-			const hash = await sha1Hex(password);
-			const prefix = hash.slice(0, 5);
-			const suffix = hash.slice(5);
-			const resp = await fetch(`https://api.pwnedpasswords.com/range/${prefix}`, {
-				headers: { "Add-Padding": "true" },
-			});
-			if (!resp.ok) {
-				throw new Error(`Have I Been Pwned returned HTTP ${resp.status}`);
-			}
-			const body = await resp.text();
-			let count = 0;
-			for (const line of body.split("\n")) {
-				const [lineSuffix, lineCount] = line.trim().split(":");
-				if (lineSuffix === suffix) {
-					count = Number.parseInt(lineCount, 10) || 0;
-					break;
-				}
-			}
-			setPasswordResult(
-				count > 0 ? { kind: "found", count } : { kind: "not-found" },
-			);
-		} catch (e) {
-			setPasswordResult({
-				kind: "error",
-				message:
-					e instanceof Error
-						? `Check failed: ${e.message}. No result could be determined — try again, or check directly at haveibeenpwned.com/Passwords.`
-						: "Check failed. No result could be determined.",
-			});
-		} finally {
-			setPasswordLoading(false);
-		}
-	};
-
-	const checkEmail = async () => {
-		const target = email.trim();
-		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(target)) {
-			setEmailResult({
-				kind: "error",
-				message: "Enter a valid email address to check.",
-			});
+		if (!password) {
+			setPasswordResult({ error: "Type a password first." });
 			return;
 		}
-		setEmailLoading(true);
+		void passwordRequest.run(
+			async (signal) => {
+				const hash = await sha1Hex(password);
+				const response = await fetch(`https://api.pwnedpasswords.com/range/${hash.slice(0, 5)}`, { headers: { "Add-Padding": "true" }, signal });
+				if (!response.ok) throw new Error(`Have I Been Pwned answered with HTTP ${response.status}. No result. Try again in a minute.`);
+				return { count: countInRange(await response.text(), hash.slice(5)) };
+			},
+			setPasswordResult,
+			(reason, e) => setPasswordResult({ error: reason === "slow" ? "Have I Been Pwned did not answer within 15 seconds. No result." : e instanceof TypeError ? "Have I Been Pwned could not be reached from your network. No result." : e.message }),
+		);
+	};
+
+	const checkEmail = () => {
 		setEmailResult(null);
-		try {
-			const resp = await fetch(
-				`https://api.xposedornot.com/v1/check-email/${encodeURIComponent(target)}`,
-			);
-			const data = (await resp.json().catch(() => null)) as {
-				breaches?: string[][];
-				Error?: string;
-			} | null;
-			if (data && Array.isArray(data.breaches)) {
-				const breaches = data.breaches.flat().filter(Boolean);
-				setEmailResult(
-					breaches.length
-						? { kind: "found", breaches }
-						: { kind: "not-found" },
-				);
-				return;
-			}
-			if (resp.status === 404 || (data && /not found/i.test(data.Error ?? ""))) {
-				setEmailResult({ kind: "not-found" });
-				return;
-			}
-			throw new Error(`XposedOrNot returned HTTP ${resp.status}`);
-		} catch (e) {
-			setEmailResult({
-				kind: "error",
-				message:
-					`Check failed${e instanceof Error ? `: ${e.message}` : ""}. ` +
-					"The lookup service could not be reached from your browser (it may block cross-site requests), so no result could be determined. " +
-					"You can run the same check directly at xposedornot.com or haveibeenpwned.com.",
-			});
-		} finally {
-			setEmailLoading(false);
+		const target = email.trim();
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(target)) {
+			setEmailResult({ error: "Enter a whole email address, such as name@example.com." });
+			return;
 		}
+		void emailRequest.run(
+			async (signal): Promise<EmailResult> => {
+				const response = await fetch(`https://api.xposedornot.com/v1/check-email/${encodeURIComponent(target)}`, { signal });
+				const data = (await response.json().catch(() => null)) as { breaches?: string[][]; Error?: string } | null;
+				if (data && Array.isArray(data.breaches)) return { breaches: data.breaches.flat().filter(Boolean) };
+				if (response.status === 404 || /not found/i.test(data?.Error ?? "")) return { breaches: [] };
+				throw new Error(`XposedOrNot answered with HTTP ${response.status}. No result. Try again in a minute.`);
+			},
+			setEmailResult,
+			(reason, e) => setEmailResult({ error: reason === "slow" ? "XposedOrNot did not answer within 20 seconds. No result." : e instanceof TypeError ? "XposedOrNot could not be reached from your network. No result. haveibeenpwned.com offers the same kind of check." : e.message }),
+		);
 	};
 
 	return (
-		<Card>
-			<CardHeader>
-				<CardTitle className="text-lg">Data Breach Checker</CardTitle>
-			</CardHeader>
-			<CardContent className="space-y-8">
-				<section className="space-y-3">
-					<div>
-						<h3 className="font-semibold">Check a password</h3>
-						<p className="text-xs text-muted-foreground mt-1">
-							Checked against the Have I Been Pwned password corpus using
-							k-anonymity: your password is hashed in your browser and only
-							the first 5 characters of the hash are sent. The password
-							itself never leaves your device.
-						</p>
+		<ToolShell>
+			<ToolPanel>
+				<form
+					className="space-y-4"
+					onSubmit={(e) => {
+						e.preventDefault();
+						checkPassword();
+					}}
+				>
+					<ToolSectionTitle icon={<KeyRound className="h-4 w-4" aria-hidden="true" />} title="Password" subtitle="Your browser turns the password into a SHA-1 hash of 40 characters and sends only the first 5. The password never leaves this page." />
+					<ToolField
+						label="Password to check"
+						fieldId="breach-password"
+						type={visible ? "text" : "password"}
+						value={password}
+						onChange={(e) => {
+							setPassword(e.target.value);
+							setPasswordResult(null);
+							passwordRequest.cancel();
+						}}
+						autoComplete="off"
+						autoCapitalize="none"
+						spellCheck={false}
+					/>
+					<div className="flex flex-wrap gap-2">
+						<Button type="submit" size="lg" className="min-h-11" disabled={passwordRequest.busy}>
+							Check Password
+						</Button>
+						<Button type="button" size="lg" variant="outline" className="min-h-11" aria-pressed={visible} onClick={() => setVisible((v) => !v)}>
+							{visible ? "Hide" : "Show"}
+						</Button>
 					</div>
-					<div className="space-y-2">
-						<Label htmlFor="breach-password">Password</Label>
-						<Input
-							id="breach-password"
-							type="password"
-							autoComplete="off"
-							placeholder="Password to check"
-							value={password}
-							onChange={(e) => setPassword(e.target.value)}
-						/>
-					</div>
-					<Button onClick={checkPassword} disabled={passwordLoading || !password}>
-						{passwordLoading ? "Checking..." : "Check Password"}
+				</form>
+				<div role="status">
+					{passwordRequest.busy && <p className="text-sm">Asking Have I Been Pwned</p>}
+					{passwordResult && "count" in passwordResult && (
+						<Findings>
+							{passwordResult.count > 0 ? (
+								<Finding tone="bad" tag="Leaked" title={`Seen ${passwordResult.count.toLocaleString("en-US")} ${passwordResult.count === 1 ? "time" : "times"} in leaked data`}>
+									<p>Attackers try such passwords first. Change it everywhere you use it, and use a different one for each account.</p>
+								</Finding>
+							) : (
+								<Finding tone="good" tag="Not listed" title="Not in the Have I Been Pwned list">
+									<p>That does not make it strong. A name with a birth year may be missing from the list and still be easy to guess.</p>
+								</Finding>
+							)}
+						</Findings>
+					)}
+				</div>
+				{passwordResult && "error" in passwordResult && <ErrorText>{passwordResult.error}</ErrorText>}
+			</ToolPanel>
+			<ToolPanel>
+				<form
+					className="space-y-4"
+					onSubmit={(e) => {
+						e.preventDefault();
+						checkEmail();
+					}}
+				>
+					<ToolSectionTitle icon={<Mail className="h-4 w-4" aria-hidden="true" />} title="Email address" subtitle="The address itself is sent to XposedOrNot (api.xposedornot.com), a free breach search service. Check only addresses that are yours." />
+					<ToolField
+						label="Email address to check"
+						fieldId="breach-email"
+						type="email"
+						value={email}
+						onChange={(e) => {
+							setEmail(e.target.value);
+							setEmailResult(null);
+							emailRequest.cancel();
+						}}
+						placeholder="name@example.com"
+						autoComplete="off"
+					/>
+					<Button type="submit" size="lg" className="min-h-11" disabled={emailRequest.busy}>
+						Check Email
 					</Button>
-					{passwordResult?.kind === "found" && (
-						<div className="space-y-1" role="status">
-							<p className="font-medium text-red-600">
-								This password has appeared {passwordResult.count.toLocaleString()}{" "}
-								time(s) in known data breaches.
-							</p>
-							<p className="text-xs text-muted-foreground">
-								Do not use it anywhere. Change it on every account where it is
-								reused and enable two-factor authentication.
-							</p>
-						</div>
+				</form>
+				<div role="status">
+					{emailRequest.busy && <p className="text-sm">Asking XposedOrNot</p>}
+					{emailResult && "breaches" in emailResult && (
+						<Findings>
+							{emailResult.breaches.length > 0 ? (
+								<Finding tone="bad" tag="Found" title={`In ${emailResult.breaches.length} known ${emailResult.breaches.length === 1 ? "breach" : "breaches"}`}>
+									<p>{emailResult.breaches.join(", ")}</p>
+									<p>Change the password of each of these accounts, and of every account with the same password. Turn on two-step sign-in.</p>
+								</Finding>
+							) : (
+								<Finding tone="good" tag="Not found" title="Not in the breaches that XposedOrNot knows">
+									<p>Many leaks never become public, so this is no proof that the address is unknown to spammers.</p>
+								</Finding>
+							)}
+						</Findings>
 					)}
-					{passwordResult?.kind === "not-found" && (
-						<p className="font-medium text-green-600" role="status">
-							This password was not found in the Have I Been Pwned corpus.
-							That does not guarantee it is strong or unused elsewhere.
-						</p>
-					)}
-					{passwordResult?.kind === "error" && (
-						<p className="text-sm text-destructive" role="alert">
-							{passwordResult.message}
-						</p>
-					)}
-				</section>
-
-				<section className="space-y-3">
-					<div>
-						<h3 className="font-semibold">Check an email address</h3>
-						<p className="text-xs text-muted-foreground mt-1">
-							Looked up in XposedOrNot&apos;s breach database. Unlike the
-							password check, the email address itself is sent to
-							api.xposedornot.com to perform the lookup.
-						</p>
-					</div>
-					<div className="space-y-2">
-						<Label htmlFor="breach-email">Email address</Label>
-						<Input
-							id="breach-email"
-							type="email"
-							autoComplete="off"
-							placeholder="your@email.com"
-							value={email}
-							onChange={(e) => setEmail(e.target.value)}
-						/>
-					</div>
-					<Button onClick={checkEmail} disabled={emailLoading || !email.trim()}>
-						{emailLoading ? "Checking..." : "Check Email"}
-					</Button>
-					{emailResult?.kind === "found" && (
-						<div className="space-y-2" role="status">
-							<p className="font-medium text-red-600">
-								Found in {emailResult.breaches.length} known breach(es) in the
-								XposedOrNot database:
-							</p>
-							<ul className="list-disc pl-4 text-xs text-muted-foreground space-y-1">
-								{emailResult.breaches.map((b) => (
-									<li key={b}>{b}</li>
-								))}
-							</ul>
-							<p className="text-xs text-muted-foreground">
-								Change your password on affected services (and anywhere it was
-								reused) and enable two-factor authentication.
-							</p>
-						</div>
-					)}
-					{emailResult?.kind === "not-found" && (
-						<p className="font-medium text-green-600" role="status">
-							No breaches found for this email in the XposedOrNot database.
-							Other databases may hold different records.
-						</p>
-					)}
-					{emailResult?.kind === "error" && (
-						<p className="text-sm text-destructive" role="alert">
-							{emailResult.message}
-						</p>
-					)}
-				</section>
-			</CardContent>
-		</Card>
+				</div>
+				{emailResult && "error" in emailResult && <ErrorText>{emailResult.error}</ErrorText>}
+			</ToolPanel>
+		</ToolShell>
 	);
 }

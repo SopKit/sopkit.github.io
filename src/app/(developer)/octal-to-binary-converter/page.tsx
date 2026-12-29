@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Octal to Binary Converter",
-	description: "Private Octal to Binary Converter: privately convert code and data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert octal to binary, three bits for each digit, shown one by one. See what chmod modes such as 640, 2775 or a umask of 022 mean bit by bit.",
 	route: "/octal-to-binary-converter",
 	category: "developer",
 });

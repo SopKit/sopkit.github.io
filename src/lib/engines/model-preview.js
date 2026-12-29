@@ -1,47 +1,22 @@
-import {
-  Box3, DoubleSide, LinearFilter, LinearMipmapLinearFilter, LinearMipmapNearestFilter,
-  LoadingManager, Mesh, MeshStandardMaterial, MirroredRepeatWrapping, NearestFilter,
-  NearestMipmapLinearFilter, NearestMipmapNearestFilter, ClampToEdgeWrapping, RepeatWrapping,
-  ShapeUtils, Texture, Vector2, Vector3,
-} from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
-import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { Box3, DoubleSide, LoadingManager, Matrix4, Mesh, MeshStandardMaterial, ShapeUtils, Vector2, Vector3 } from 'three';
 
 const MiB = 1024 * 1024;
-export const maxModelBytes = 64 * MiB;
-const maxVertices = 1500000;
-const maxTriangles = 500000;
-const maxMeshes = 1024;
+export const maxModelBytes = 200 * MiB;
+const maxVertices = 12_000_000;
+const maxTriangles = 4_000_000;
+const maxMeshes = 4096;
 const maxDimension = 1e12;
-const maxTexturePixels = 16_000_000;
 const numeric = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
 const integer = /^[+-]?\d+$/;
-const glbExtensions = new Set([
-  'KHR_materials_unlit', 'KHR_texture_transform', 'KHR_mesh_quantization',
-  'KHR_materials_clearcoat', 'KHR_materials_emissive_strength', 'KHR_materials_ior',
-  'KHR_materials_sheen', 'KHR_materials_specular',
-]);
-const componentSizes = { 5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4 };
-const itemSizes = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
-const filters = {
-  9728: NearestFilter, 9729: LinearFilter,
-  9984: NearestMipmapNearestFilter, 9985: LinearMipmapNearestFilter,
-  9986: NearestMipmapLinearFilter, 9987: LinearMipmapLinearFilter,
-};
-const wrapping = { 33071: ClampToEdgeWrapping, 33648: MirroredRepeatWrapping, 10497: RepeatWrapping };
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const bounded = value => Number.isFinite(value) && Math.abs(value) <= maxDimension;
 const whole = (value, min, max) => Number.isSafeInteger(value) && value >= min && value <= max;
 
-function decodeText(bytes) {
-  try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
-  catch { throw new Error('Save the text model as UTF-8.'); }
-}
+const asText = bytes => new TextDecoder().decode(bytes);
 
 function geometryBudget(meshes, vertices, triangles) {
   if (meshes > maxMeshes || vertices > maxVertices || triangles > maxTriangles) {
-    throw new Error('Use up to 1,024 meshes, 1.5 million vertices and 500,000 triangles.');
+    throw new Error('This model is too large for the browser: the limits are 4 million triangles, 12 million vertices and 4,096 parts.');
   }
 }
 
@@ -51,356 +26,84 @@ function numberToken(token, description) {
   return value;
 }
 
-function checkExtensions(json) {
-  const use = json.extensionsUsed ?? [];
-  const required = json.extensionsRequired ?? [];
-  for (const names of [use, required]) {
-    if (!Array.isArray(names) || names.length > 32 || names.some(name => typeof name !== 'string')) {
-      throw new Error('Invalid GLB extension list.');
-    }
-  }
-  const check = name => {
-    if (!glbExtensions.has(name)) throw new Error('Unsupported GLB extension: ' + name.slice(0, 100) + '.');
-  };
-  [...use, ...required].forEach(check);
-  const stack = [json];
-  while (stack.length) {
-    const item = stack.pop();
-    if (!record(item) && !Array.isArray(item)) continue;
-    if (item.extensions !== undefined) {
-      if (!record(item.extensions)) throw new Error('Invalid GLB extension data.');
-      for (const name of Object.keys(item.extensions)) {
-        check(name);
-        if (!use.includes(name)) throw new Error('Declare each GLB extension in extensionsUsed.');
-      }
-    }
-    for (const [key, value] of Object.entries(item)) if (key !== 'extras') stack.push(value);
-  }
-}
+const baseName = path => decodeURIComponent(path).split(/[\\/]/).pop().toLowerCase();
 
-function table(json, name, maximum, optional = true) {
-  const list = json[name];
-  if (list === undefined && optional) return [];
-  if (!Array.isArray(list) || !list.length || list.length > maximum || list.some(item => !record(item))) {
-    throw new Error('Invalid or oversized GLB ' + name + ' list.');
+/** The JSON part of a GLB or glTF file, read only to give clear messages. The loader reads the file again. */
+function gltfJson(bytes, format) {
+  let source = bytes;
+  if (format === 'GLB') {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    if (view.byteLength < 20 || view.getUint32(0, true) !== 0x46546c67) throw new Error('This is not a GLB file.');
+    if (view.getUint32(4, true) !== 2) throw new Error('This GLB is made for glTF 1.0. Export it again as glTF 2.0.');
+    if (view.getUint32(8, true) > view.byteLength) throw new Error('The GLB file is cut off. Download or export it again.');
+    source = bytes.subarray(20, 20 + view.getUint32(12, true));
   }
-  return list;
-}
-
-function item(list, index, label) {
-  if (!whole(index, 0, list.length - 1)) throw new Error('Invalid GLB ' + label + ' index.');
-  return list[index];
-}
-
-function glbContainer(bytes) {
-  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  if (view.byteLength < 20 || view.getUint32(0, true) !== 0x46546c67 || view.getUint32(4, true) !== 2 ||
-      view.getUint32(8, true) !== view.byteLength || view.getUint32(16, true) !== 0x4e4f534a) {
-    throw new Error('Select a complete glTF 2.0 binary GLB file.');
-  }
-  const jsonSize = view.getUint32(12, true);
-  const next = 20 + jsonSize;
-  if (jsonSize < 4 || jsonSize > 4 * MiB || jsonSize % 4 || next > bytes.length) throw new Error('Invalid or oversized GLB JSON chunk.');
   let json;
-  try { json = JSON.parse(decodeText(bytes.subarray(20, next))); }
-  catch { throw new Error('The GLB JSON chunk is invalid.'); }
-  if (!record(json) || json.asset?.version !== '2.0' || (json.asset.minVersion != null && json.asset.minVersion !== '2.0')) {
-    throw new Error('Use a GLB made for glTF 2.0.');
-  }
-  if (next === bytes.length) return { json, binary: new Uint8Array() };
-  if (next + 8 > bytes.length) throw new Error('The GLB binary chunk is incomplete.');
-  const size = view.getUint32(next, true);
-  if (view.getUint32(next + 4, true) !== 0x004e4942 || size % 4 || next + 8 + size !== bytes.length) {
-    throw new Error('Use a GLB with one embedded binary chunk.');
-  }
-  return { json, binary: bytes.subarray(next + 8) };
+  try { json = JSON.parse(asText(source)); } catch { throw new Error('The scene description in this ' + format + ' file is damaged.'); }
+  if (!record(json) || !String(json.asset?.version ?? '').startsWith('2')) throw new Error('Use a file made for glTF 2.0.');
+  return json;
 }
 
-function checkBuffers(json, binary) {
-  const buffers = table(json, 'buffers', 1);
-  if (buffers.some(buffer => Object.hasOwn(buffer, 'uri'))) {
-    throw new Error('GLB buffers must be embedded in the binary chunk. External and data URI resources are unsupported.');
-  }
-  const length = buffers[0]?.byteLength ?? 0;
-  if (!whole(length, 0, binary.length) || binary.length - length > 3) throw new Error('Invalid GLB buffer length.');
-  let copiedBytes = 0;
-  const views = table(json, 'bufferViews', 4096).map(view => {
-    const start = view.byteOffset ?? 0;
-    const stride = view.byteStride;
-    if (!buffers.length || view.buffer !== 0 || !whole(start, 0, length) ||
-        !whole(view.byteLength, 1, length - start) || (stride != null && (!whole(stride, 4, 252) || stride % 4))) {
-      throw new Error('A GLB bufferView reaches outside the binary buffer or has an invalid stride.');
-    }
-    copiedBytes += view.byteLength;
-    if (copiedBytes > 96 * MiB) throw new Error('The GLB buffer views exceed 96 MiB in total.');
-    return { start, length: view.byteLength, stride };
-  });
-  let accessorBytes = 0;
-  const accessors = table(json, 'accessors', 4096).map(accessor => {
-    if (accessor.sparse != null) throw new Error('Sparse GLB accessors are unsupported.');
-    const { componentType, type, count, bufferView } = accessor;
-    const componentSize = typeof componentType === 'number' && Object.hasOwn(componentSizes, componentType) ? componentSizes[componentType] : 0;
-    const width = typeof type === 'string' && Object.hasOwn(itemSizes, type) ? itemSizes[type] : 0;
-    const offset = accessor.byteOffset ?? 0;
-    if (!componentSize || !width || !whole(count, 1, maxVertices) || !whole(offset, 0, length) || offset % componentSize ||
-        (accessor.normalized != null && typeof accessor.normalized !== 'boolean') ||
-        (accessor.normalized && [5125, 5126].includes(componentType))) {
-      throw new Error('Invalid GLB accessor component type, shape, count or offset.');
-    }
-    const size = componentSize * width;
-    accessorBytes += count * size;
-    if (accessorBytes > 96 * MiB) throw new Error('The GLB accessors exceed 96 MiB in total.');
-    if (bufferView === undefined) {
-      if (offset) throw new Error('A GLB accessor byte offset requires a bufferView.');
-      return { accessor, size, offset, width };
-    }
-    const view = item(views, bufferView, 'accessor bufferView');
-    const end = view.stride && view.stride !== size
-      ? (Math.floor(offset / view.stride) + count) * view.stride
-      : offset + count * size;
-    if ((view.start + offset) % componentSize || end > view.length ||
-        (view.stride && (view.stride < size || offset % view.stride + size > view.stride))) {
-      throw new Error('A GLB accessor reaches outside its bufferView or is misaligned.');
-    }
-    return { accessor, view, size, offset, width };
-  });
-  return { views, accessors };
-}
-
-function textureSize(bytes, mime) {
-  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  if (mime === 'image/png' && bytes.length >= 33 && view.getUint32(0) === 0x89504e47 &&
-      view.getUint32(4) === 0x0d0a1a0a && view.getUint32(8) === 13 && view.getUint32(12) === 0x49484452) {
-    return [view.getUint32(16), view.getUint32(20)];
-  }
-  if (mime === 'image/jpeg' && bytes.length >= 10 && view.getUint16(0) === 0xffd8) {
-    for (let offset = 2; offset + 4 < bytes.length;) {
-      if (bytes[offset++] !== 0xff) break;
-      while (offset < bytes.length && bytes[offset] === 0xff) offset++;
-      const marker = bytes[offset++];
-      if (offset + 2 > bytes.length || marker === 0xda || marker === 0xd9) break;
-      const length = view.getUint16(offset);
-      if (length < 2 || offset + length > bytes.length) break;
-      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker) && length >= 8) {
-        return [view.getUint16(offset + 5), view.getUint16(offset + 3)];
-      }
-      offset += length;
-    }
-  }
-  throw new Error('A GLB texture does not match its embedded PNG or JPEG format.');
-}
-
-function checkTextures(json, binary, views) {
-  let totalPixels = 0;
-  const images = table(json, 'images', 32).map(image => {
-    if (Object.hasOwn(image, 'uri')) throw new Error('GLB texture images must be embedded. External and data URI resources are unsupported.');
-    if (!['image/png', 'image/jpeg'].includes(image.mimeType)) throw new Error('Use embedded PNG or JPEG textures.');
-    const { start, length, stride } = item(views, image.bufferView, 'image bufferView');
-    if (stride) throw new Error('A GLB image bufferView cannot have a vertex stride.');
-    const bytes = binary.subarray(start, start + length);
-    const [width, height] = textureSize(bytes, image.mimeType);
-    if (!whole(width, 1, 4096) || !whole(height, 1, 4096) || (totalPixels += width * height) > maxTexturePixels) {
-      throw new Error('Use textures up to 4,096 pixels per side and 16 million pixels in total.');
-    }
-    return { bytes, width, height, mime: image.mimeType, name: image.name };
-  });
-  const samplers = table(json, 'samplers', 128);
-  const textures = table(json, 'textures', 128);
-  let texturePixels = 0;
-  for (const texture of textures) {
-    const image = item(images, texture.source, 'texture source');
-    texturePixels += image.width * image.height;
-    if (texturePixels > maxTexturePixels) throw new Error('The GLB texture references exceed 16 million pixels in total.');
-    if (texture.sampler != null) item(samplers, texture.sampler, 'texture sampler');
-  }
-  const materials = table(json, 'materials', maxMeshes);
-  const pending = materials.slice();
-  while (pending.length) {
-    for (const [name, value] of Object.entries(pending.pop())) {
-      if (name === 'extras') continue;
-      if (name.endsWith('Texture')) {
-        if (!record(value) || (value.texCoord !== undefined && !whole(value.texCoord, 0, 3))) {
-          throw new Error('Invalid GLB material texture coordinates.');
-        }
-        item(textures, value.index, 'material texture');
-      }
-      if (record(value)) pending.push(value);
-    }
-  }
-  return { images, textures, samplers };
-}
-
-function checkPrimitives(json, binary, accessors) {
-  const materials = table(json, 'materials', 1024);
-  const data = new DataView(binary.buffer, binary.byteOffset, binary.byteLength);
-  const checkedIndices = new Map();
-  let totalPrimitives = 0, totalVertices = 0, totalTriangles = 0;
-  return table(json, 'meshes', maxMeshes, false).map(mesh => {
-    if (mesh.weights != null) throw new Error('GLB morph targets are unsupported.');
-    const totals = { meshes: 0, vertices: 0, triangles: 0 };
-    for (const primitive of table(mesh, 'primitives', maxMeshes, false)) {
-      if (++totalPrimitives > maxMeshes) throw new Error('Use a GLB with up to 1,024 mesh primitives.');
-      if (primitive.targets != null) throw new Error('GLB morph targets are unsupported.');
-      if (!record(primitive.attributes) || Object.keys(primitive.attributes).length > 16) {
-        throw new Error('Each GLB primitive needs up to 16 vertex attributes.');
-      }
-      const { accessor: positions } = item(accessors, primitive.attributes.POSITION, 'position accessor');
-      if (positions.type !== 'VEC3') throw new Error('GLB vertex positions must contain three coordinates.');
-      for (const index of Object.values(primitive.attributes)) {
-        if (item(accessors, index, 'vertex attribute').accessor.count !== positions.count) {
-          throw new Error('GLB primitive attributes must match the vertex count.');
-        }
-      }
-      if (primitive.material != null) item(materials, primitive.material, 'material');
-      const mode = primitive.mode ?? 4;
-      if (![4, 5, 6].includes(mode)) throw new Error('Use triangle meshes. GLB points and lines are unsupported.');
-      let drawCount = positions.count;
-      if (primitive.indices != null) {
-        const { accessor, view, offset, size } = item(accessors, primitive.indices, 'index accessor');
-        if (accessor.type !== 'SCALAR' || ![5121, 5123, 5125].includes(accessor.componentType) ||
-            accessor.normalized || !view || view.stride) throw new Error('Invalid GLB triangle indices.');
-        drawCount = accessor.count;
-        let highest = checkedIndices.get(primitive.indices);
-        if (highest === undefined) {
-          highest = 0;
-          for (let i = 0; i < drawCount; i++) {
-            const start = view.start + offset + i * size;
-            const index = size === 1 ? data.getUint8(start) : size === 2 ? data.getUint16(start, true) : data.getUint32(start, true);
-            highest = Math.max(highest, index);
-          }
-          checkedIndices.set(primitive.indices, highest);
-        }
-        if (highest >= positions.count) throw new Error('A GLB triangle index reaches outside its vertices.');
-      }
-      if (drawCount < 3 || (mode === 4 && drawCount % 3)) throw new Error('A GLB primitive has incomplete triangles.');
-      totals.meshes++;
-      totals.vertices += positions.count;
-      const triangleCount = mode === 4 ? drawCount / 3 : drawCount - 2;
-      totals.triangles += triangleCount;
-      totalVertices += positions.count;
-      totalTriangles += triangleCount;
-      geometryBudget(totalPrimitives, totalVertices, totalTriangles);
-    }
-    return totals;
-  });
-}
-
-function checkScenes(json, meshes) {
-  if (json.skins != null || json.animations != null) throw new Error('Use a static GLB without skeletal skinning or animation.');
-  if (json.cameras != null) table(json, 'cameras', 128);
-  const nodes = table(json, 'nodes', 4096, false);
-  const scenes = table(json, 'scenes', 16, false);
-  item(scenes, json.scene ?? 0, 'default scene');
-  const parents = new Set();
-  for (const node of nodes) {
-    if (node.skin != null || node.weights != null) throw new Error('Skeletal skinning and morph targets are unsupported.');
-    if (node.mesh != null) item(meshes, node.mesh, 'node mesh');
-    if (node.camera != null) item(json.cameras ?? [], node.camera, 'node camera');
-    for (const [key, size] of [['matrix', 16], ['rotation', 4], ['translation', 3], ['scale', 3]]) {
-      const value = node[key];
-      if (value !== undefined && (!Array.isArray(value) || value.length !== size || !value.every(bounded))) {
-        throw new Error('Invalid GLB node transform.');
-      }
-    }
-    if (node.matrix && (node.rotation || node.translation || node.scale || node.matrix[3] !== 0 ||
-        node.matrix[7] !== 0 || node.matrix[11] !== 0 || node.matrix[15] !== 1)) {
-      throw new Error('Use valid affine GLB node transforms.');
-    }
-    if (node.children === undefined) continue;
-    if (!Array.isArray(node.children) || node.children.length > nodes.length) throw new Error('Invalid GLB child nodes.');
-    for (const child of node.children) {
-      item(nodes, child, 'child node');
-      if (parents.has(child)) throw new Error('Each GLB node can have only one parent.');
-      parents.add(child);
-    }
-  }
-  const visited = new Uint8Array(nodes.length);
-  function visit(index, depth) {
-    if (depth > 64 || visited[index] === 1) throw new Error('GLB node hierarchy is cyclic or has more than 64 levels.');
-    if (visited[index] === 2) return;
-    visited[index] = 1;
-    for (const child of nodes[index].children ?? []) visit(child, depth + 1);
-    visited[index] = 2;
-  }
-  nodes.forEach((_, index) => {
-    if (!parents.has(index)) visit(index, 1);
-  });
-  if (visited.some(state => state !== 2)) throw new Error('The GLB node hierarchy is cyclic.');
-
-  let meshCount = 0, vertices = 0, triangles = 0;
-  for (const scene of scenes) {
-    if (!Array.isArray(scene.nodes) || !scene.nodes.length || scene.nodes.length > nodes.length ||
-        new Set(scene.nodes).size !== scene.nodes.length) throw new Error('Invalid GLB scene root nodes.');
-    const stack = scene.nodes.slice();
-    for (const root of stack) {
-      item(nodes, root, 'scene root');
-      if (parents.has(root)) throw new Error('A GLB scene root cannot also be a child node.');
-    }
-    let count = 0;
-    while (stack.length) {
-      const node = nodes[stack.pop()];
-      stack.push(...(node.children ?? []));
-      if (node.mesh == null) continue;
-      const mesh = meshes[node.mesh];
-      meshCount += mesh.meshes;
-      vertices += mesh.vertices;
-      triangles += mesh.triangles;
-      count += mesh.meshes;
-      geometryBudget(meshCount, vertices, triangles);
-    }
-    if (!count) throw new Error('Every GLB scene needs at least one triangle mesh.');
-  }
-}
-
-async function parseGlb(bytes, resources, signal) {
-  const { json, binary } = glbContainer(bytes);
-  checkExtensions(json);
-  const { views, accessors } = checkBuffers(json, binary);
-  const { images, textures, samplers } = checkTextures(json, binary, views);
-  checkScenes(json, checkPrimitives(json, binary, accessors));
-  const decoded = [];
-  for (const image of images) {
-    signal?.throwIfAborted();
-    let bitmap;
-    try {
-      bitmap = await createImageBitmap(new Blob([image.bytes], { type: image.mime }),
-        { colorSpaceConversion: 'none', premultiplyAlpha: 'none', imageOrientation: 'none' });
-    } catch { throw new Error('An embedded GLB texture could not be decoded.'); }
-    resources.images.add(bitmap);
-    if (bitmap.width !== image.width || bitmap.height !== image.height) {
-      throw new Error('An embedded GLB texture disagrees with its declared dimensions.');
-    }
-    decoded.push(bitmap);
-  }
-  signal?.throwIfAborted();
+/** Lets a loader read data inside the file and files that were dropped with it, and nothing else. */
+function localManager(others, resources) {
   const manager = new LoadingManager();
-  manager.setURLModifier(() => { throw new Error('The model viewer only loads resources embedded in the file.'); });
-  const loader = new GLTFLoader(manager);
-  loader.register(() => ({
-    name: 'LocalEmbeddedTextures',
-    loadTexture(index) {
-      const def = item(textures, index, 'material texture');
-      const image = images[def.source];
-      const sampler = samplers[def.sampler] ?? {};
-      const texture = new Texture(decoded[def.source]);
-      texture.name = def.name || image.name || '';
-      texture.flipY = false;
-      texture.magFilter = filters[sampler.magFilter] ?? LinearFilter;
-      texture.minFilter = filters[sampler.minFilter] ?? LinearMipmapLinearFilter;
-      texture.wrapS = wrapping[sampler.wrapS] ?? RepeatWrapping;
-      texture.wrapT = wrapping[sampler.wrapT] ?? RepeatWrapping;
-      texture.generateMipmaps = ![NearestFilter, LinearFilter].includes(texture.minFilter);
-      texture.needsUpdate = true;
-      resources.textures.add(texture);
-      return Promise.resolve(texture);
-    },
-  }));
-  const loaded = await loader.parseAsync(bytes.buffer, '');
+  manager.setURLModifier(address => {
+    if (/^(?:blob|data):/.test(address)) return address;
+    const file = others.find(other => other.name.toLowerCase() === baseName(address));
+    if (!file) throw new Error('Missing file: ' + baseName(address));
+    const url = URL.createObjectURL(file);
+    resources.urls.push(url);
+    return url;
+  });
+  return manager;
+}
+
+async function parseGltf(bytes, format, others, resources, warnings) {
+  const json = gltfJson(bytes, format);
+  const required = Array.isArray(json.extensionsRequired) ? json.extensionsRequired : [];
+  if (required.includes('KHR_draco_mesh_compression')) throw new Error('The shapes in this file are packed with Draco, which this viewer does not unpack. Export the model without mesh compression.');
+  if (required.includes('KHR_texture_basisu')) throw new Error('The textures in this file are KTX2, which this viewer does not read. Export the model with PNG, JPEG or WebP textures.');
+  const outside = (json.buffers ?? []).filter(entry => typeof entry.uri === 'string' && !entry.uri.startsWith('data:'));
+  const missing = outside.map(entry => baseName(entry.uri)).filter(name => !others.some(other => other.name.toLowerCase() === name));
+  if (missing.length) throw new Error('This model keeps its shapes in another file. Select ' + missing.slice(0, 3).join(', ') + ' together with it, or export the model as GLB.');
+  const pictures = (json.images ?? []).filter(entry => typeof entry.uri === 'string' && !entry.uri.startsWith('data:')).map(entry => baseName(entry.uri))
+    .filter(name => !others.some(other => other.name.toLowerCase() === name));
+  if (pictures.length) warnings.push('Textures not found: ' + pictures.slice(0, 5).join(', ') + '. Select them together with the model to see them.');
+  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+  const loader = new GLTFLoader(localManager(others, resources));
+  if ([...required, ...(json.extensionsUsed ?? [])].some(name => name.endsWith('meshopt_compression'))) {
+    loader.setMeshoptDecoder((await import('three/addons/libs/meshopt_decoder.module.js')).MeshoptDecoder);
+  }
+  let loaded;
+  try { loaded = await loader.parseAsync(format === 'GLB' ? bytes.buffer : asText(bytes), ''); }
+  catch (error) { throw new Error('The model could not be read: ' + String(error?.message ?? error).replace(/^THREE\.\w+: /, '')); }
   resources.roots.push(...loaded.scenes);
+  resources.animations = loaded.animations;
   return loaded.scene;
 }
 
-function stlGeometry(bytes) {
+async function parsePly(bytes, resources) {
+  const { PLYLoader } = await import('three/addons/loaders/PLYLoader.js');
+  let geometry;
+  try { geometry = new PLYLoader().parse(bytes.buffer); } catch { throw new Error('This PLY file is damaged.'); }
+  if (!geometry.getIndex()) throw new Error('This PLY file holds only points. The viewer shows models with faces.');
+  const colors = geometry.hasAttribute('color');
+  const result = new Mesh(geometry, new MeshStandardMaterial({ color: colors ? 0xffffff : 0xb9c9e8, vertexColors: colors, side: DoubleSide, flatShading: !geometry.hasAttribute('normal') }));
+  resources.roots.push(result);
+  return result;
+}
+
+async function parse3mf(bytes, resources) {
+  const { ThreeMFLoader } = await import('three/addons/loaders/3MFLoader.js');
+  let result;
+  try { result = new ThreeMFLoader().parse(bytes.buffer); } catch { result = null; }
+  if (!result) throw new Error('This 3MF file could not be read.');
+  resources.roots.push(result);
+  return result;
+}
+
+async function stlGeometry(bytes) {
+  const { STLLoader } = await import('three/addons/loaders/STLLoader.js');
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   if (bytes.length >= 84) {
     const faces = view.getUint32(80, true);
@@ -411,9 +114,7 @@ function stlGeometry(bytes) {
     }
   }
 
-  let text;
-  try { text = decodeText(bytes).trim(); }
-  catch { throw new Error('The STL may be truncated or have an invalid binary triangle count. Text STL must use UTF-8.'); }
+  const text = asText(bytes).trim();
   if (/[\x00-\x08\x0b\x0e-\x1f]/.test(text)) {
     throw new Error('The STL binary triangle count does not match the file length.');
   }
@@ -429,7 +130,7 @@ function stlGeometry(bytes) {
     solidHead.lastIndex = cursor;
     const header = solidHead.exec(text);
     if (!header || !/^solid(?:\s|$)/i.test(header[0])) throw new Error('The STL is incomplete or has an invalid solid header.');
-    if (++solids > maxMeshes) throw new Error('Use an STL with up to 1,024 solids.');
+    if (++solids > maxMeshes) throw new Error('The STL has too many solids.');
     cursor = solidHead.lastIndex;
     normalized.push('solid');
     while (cursor < text.length) {
@@ -456,8 +157,8 @@ function stlGeometry(bytes) {
   return new STLLoader().parse(normalized.join('\n') + '\n');
 }
 
-function parseStl(bytes, resources) {
-  const geometry = stlGeometry(bytes);
+async function parseStl(bytes, resources) {
+  const geometry = await stlGeometry(bytes);
   const colors = geometry.hasAttribute('color');
   const opacity = colors ? geometry.alpha : 1;
   const material = new MeshStandardMaterial({
@@ -503,11 +204,12 @@ function polygonTriangles(vertices, references, line) {
   return triangles;
 }
 
-function parseObj(bytes, resources, warnings) {
-  const source = decodeText(bytes).replace(/\\\r?\n/g, ' ');
+async function parseObj(bytes, others, resources, warnings) {
+  const source = asText(bytes).replace(/\\\r?\n/g, ' ');
   const vertices = [], normalized = [];
   const uncolored = [];
   let uvCount = 0, normalCount = 0, triangles = 0, groups = 0, materialCount = 0;
+  const skippedKinds = new Set();
   let externalMaterials = false, skippedNonSurfaces = false, hasColors = false;
   for (const [index, raw] of source.split(/\r?\n/).entries()) {
     const line = index + 1;
@@ -533,10 +235,10 @@ function parseObj(bytes, resources, warnings) {
       }
       const values = parts.map(token => numberToken(token, 'OBJ attribute on line ' + line));
       if (kind === 'vt') {
-        if (++uvCount > maxVertices) throw new Error('Use up to 1.5 million OBJ texture coordinates.');
+        if (++uvCount > maxVertices) throw new Error('The OBJ has too many texture coordinates.');
         normalized.push('vt ' + values[0] + ' ' + (values[1] ?? 0));
       } else {
-        if (++normalCount > maxVertices) throw new Error('Use up to 1.5 million OBJ normals.');
+        if (++normalCount > maxVertices) throw new Error('The OBJ has too many normals.');
         normalized.push('vn ' + values.join(' '));
       }
     } else if (kind === 'f') {
@@ -569,69 +271,108 @@ function parseObj(bytes, resources, warnings) {
     } else if (kind === 'l' || kind === 'p') {
       skippedNonSurfaces = true;
     } else {
-      throw new Error('Unsupported OBJ record on line ' + line + ': ' + kind.slice(0, 40) + '.');
+      skippedKinds.add(kind.slice(0, 20));
     }
   }
   if (!triangles) throw new Error('The OBJ has no polygon faces.');
   if (hasColors) for (const index of uncolored) normalized[index] += ' 1 1 1';
-  if (externalMaterials) warnings.push('External OBJ material libraries and texture references are ignored. Embedded vertex colors are supported.');
-  if (skippedNonSurfaces) warnings.push('OBJ lines and points are skipped.');
-  const result = new OBJLoader().parse(normalized.join('\n'));
+  if (skippedNonSurfaces) warnings.push('Lines and points in the OBJ are not shown.');
+  if (skippedKinds.size) warnings.push('Records that are not shapes were skipped: ' + [...skippedKinds].slice(0, 8).join(', ') + '.');
+  const { OBJLoader } = await import('three/addons/loaders/OBJLoader.js');
+  const loader = new OBJLoader();
+  const library = others.find(file => /\.mtl$/i.test(file.name));
+  if (library) {
+    const { MTLLoader } = await import('three/addons/loaders/MTLLoader.js');
+    const materials = new MTLLoader(localManager(others, resources)).parse(await library.text(), '');
+    const absent = new Set();
+    for (const info of Object.values(materials.materialsInfo)) for (const [key, value] of Object.entries(info)) {
+      if (!/^(?:map_|bump|disp|norm)/i.test(key)) continue;
+      const name = baseName(String(value).trim().split(/\s+/).pop());
+      if (others.some(other => other.name.toLowerCase() === name)) continue;
+      absent.add(name);
+      delete info[key];
+    }
+    if (absent.size) warnings.push('Textures not found: ' + [...absent].slice(0, 5).join(', ') + '.');
+    materials.preload();
+    loader.setMaterials(materials);
+  } else if (externalMaterials) warnings.push('The colors are in a separate .mtl file. Select it and its textures together with the OBJ to see them.');
+  const result = loader.parse(normalized.join('\n'));
+  if (!library && !hasColors) result.traverse(node => { if (node.isMesh) node.material = new MeshStandardMaterial({ color: 0xb9c9e8, side: DoubleSide }); });
   resources.roots.push(result);
   return result;
 }
 
-function verifyAttribute(attribute, size, label) {
-  if (attribute && attribute.itemSize !== size) throw new Error('Invalid model ' + label + ' dimensions.');
+/** Area and enclosed volume, from the corners of every triangle. The volume only means something for a closed shape. */
+function measure(object) {
+  let area = 0, volume = 0;
+  const a = new Vector3(), b = new Vector3(), c = new Vector3(), side = new Vector3(), other = new Vector3();
+  const edges = new Map();
+  let triangles = 0;
+  object.traverse(node => {
+    if (!node.isMesh) return;
+    const position = node.geometry.getAttribute('position'), index = node.geometry.getIndex();
+    const count = index?.count ?? position.count;
+    const matrix = new Matrix4().copy(node.matrixWorld);
+    const flip = matrix.determinant() < 0 ? -1 : 1;
+    for (let i = 0; i + 2 < count; i += 3) {
+      const corners = [a, b, c];
+      corners.forEach((corner, n) => corner.fromBufferAttribute(position, index ? index.getX(i + n) : i + n).applyMatrix4(matrix));
+      area += side.subVectors(b, a).cross(other.subVectors(c, a)).length() / 2;
+      volume += flip * a.dot(side.crossVectors(b, c)) / 6;
+      triangles++;
+      if (triangles > 200_000) continue;
+      // In a closed shape every edge is used once in each direction.
+      const keys = corners.map(corner => corner.x.toPrecision(6) + ' ' + corner.y.toPrecision(6) + ' ' + corner.z.toPrecision(6));
+      for (let n = 0; n < 3; n++) {
+        const [from, to] = [keys[n], keys[(n + 1) % 3]];
+        if (from === to) continue;
+        const forward = from < to, key = forward ? from + '|' + to : to + '|' + from;
+        edges.set(key, (edges.get(key) ?? 0) + (forward ? 1 : -1));
+      }
+    }
+  });
+  let closed = null;
+  if (triangles <= 200_000) {
+    closed = true;
+    for (const balance of edges.values()) if (balance !== 0) { closed = false; break; }
+  }
+  return { area, volume: Math.abs(volume), closed };
 }
 
-function inspectModel(object, format, fileBytes, warnings) {
+export function inspectModel(object, format, fileBytes, warnings) {
   object.updateMatrixWorld(true);
-  let meshCount = 0, vertexCount = 0, triangleCount = 0;
-  const box = new Box3(), point = new Vector3();
-  const checked = new Set();
+  let meshCount = 0, vertexCount = 0, triangleCount = 0, moving = false;
+  const materials = new Set(), textures = new Set();
   object.traverse(node => {
     if (!node.isMesh) return;
     const { geometry } = node;
     const position = geometry.getAttribute('position');
-    const indices = geometry.getIndex();
-    const length = indices?.count ?? position?.count ?? 0;
-    if (!position || position.itemSize !== 3 || !length || length % 3) throw new Error('The model contains an incomplete triangle mesh.');
+    if (!position?.count) return;
     meshCount++;
     vertexCount += position.count;
-    triangleCount += length / 3;
+    triangleCount += Math.floor((geometry.getIndex()?.count ?? position.count) / 3);
     geometryBudget(meshCount, vertexCount, triangleCount);
-    if (!checked.has(geometry)) {
-      for (const [name, attribute] of Object.entries(geometry.attributes)) {
-        if (attribute.count !== position.count) throw new Error('Model vertex attribute counts do not match.');
-        if (name === 'normal') verifyAttribute(attribute, 3, name);
-        if (name === 'tangent') verifyAttribute(attribute, 4, name);
-        if (name === 'uv' || /^uv\d+$/.test(name)) verifyAttribute(attribute, 2, name);
-        if (name === 'color' && ![3, 4].includes(attribute.itemSize)) throw new Error('Invalid model color dimensions.');
-        const values = attribute.isInterleavedBufferAttribute ? attribute.data.array : attribute.array;
-        if (!values.every(bounded)) throw new Error('The model contains nonfinite or excessively large vertex data.');
-      }
-      if (!geometry.hasAttribute('normal')) geometry.computeVertexNormals();
-      geometry.computeBoundingBox();
-      geometry.computeBoundingSphere();
-      checked.add(geometry);
-    }
-    for (let index = 0; index < length; index++) {
-      const vertex = indices ? indices.getX(index) : index;
-      if (!whole(vertex, 0, position.count - 1)) throw new Error('A model triangle references a missing vertex.');
-      point.fromBufferAttribute(position, vertex).applyMatrix4(node.matrixWorld);
-      if (!bounded(point.x) || !bounded(point.y) || !bounded(point.z)) throw new Error('The model contains nonfinite or excessively large coordinates.');
-      box.expandByPoint(point);
+    if (!geometry.hasAttribute('normal')) geometry.computeVertexNormals();
+    moving ||= Boolean(node.isSkinnedMesh || node.morphTargetInfluences?.length);
+    for (const material of Array.isArray(node.material) ? node.material : [node.material]) {
+      if (!material) continue;
+      materials.add(material);
+      for (const value of Object.values(material)) if (value?.isTexture) textures.add(value);
     }
   });
-  if (!meshCount) throw new Error('The selected model has no mesh geometry.');
+  if (!meshCount || !triangleCount) throw new Error('The file has no surfaces to show.');
+  const box = new Box3().setFromObject(object, true);
+  if (![...box.min.toArray(), ...box.max.toArray()].every(bounded)) throw new Error('The model has coordinates that are not usable numbers.');
+  const point = new Vector3();
   return {
     format, fileBytes, meshCount, vertexCount, triangleCount,
+    materialCount: materials.size, textureCount: textures.size,
+    ...(moving ? { area: null, volume: null, closed: null } : measure(object)),
     bounds: {
       min: box.min.toArray(), max: box.max.toArray(),
       size: box.getSize(point).toArray(), center: box.getCenter(point).toArray(),
     },
-    units: format === 'GLB' ? 'meters' : 'unspecified',
+    units: format === 'GLB' || format === 'GLTF' ? 'meters' : format === '3MF' ? 'millimeters' : 'unspecified',
     warnings,
   };
 }
@@ -649,29 +390,35 @@ function disposeResources(resources) {
   }
   for (const geometry of geometries) geometry.dispose();
   for (const texture of resources.textures) texture.dispose();
-  for (const image of resources.images) image.close();
+  for (const url of resources.urls) URL.revokeObjectURL(url);
   resources.roots.length = 0;
   resources.textures.clear();
-  resources.images.clear();
+  resources.urls.length = 0;
 }
 
-export async function loadModelPreview(file, { signal } = {}) {
-  if (!file?.size) throw new Error('Choose a nonempty GLB, STL or OBJ file.');
-  if (file.size > maxModelBytes) throw new Error('Choose a model file up to 64 MiB.');
-  const format = /\.(glb|obj|stl)$/i.exec(file.name)?.[1].toUpperCase();
-  if (!format) throw new Error('Choose a self-contained .glb, .stl or .obj file. Export separate-resource glTF as GLB.');
-  const resources = { roots: [], textures: new Set(), images: new Set() };
+/** Opens the first model among the given files. The others can be its .bin, .mtl and texture files. */
+export async function loadModelPreview(files, { signal } = {}) {
+  const list = Array.isArray(files) ? files : [files];
+  const file = list.find(entry => /\.(?:glb|gltf|obj|stl|ply|3mf)$/i.test(entry.name));
+  if (!file) throw new Error('Choose a GLB, glTF, STL, OBJ, PLY or 3MF file.');
+  if (!file.size) throw new Error('This file is empty.');
+  if (file.size > maxModelBytes) throw new Error('Choose a model file up to 200 MB.');
+  const others = list.filter(entry => entry !== file);
+  const format = /\.(\w+)$/.exec(file.name)[1].toUpperCase();
+  const resources = { roots: [], textures: new Set(), urls: [], animations: [] };
   const dispose = () => disposeResources(resources);
   try {
     signal?.throwIfAborted();
     const bytes = new Uint8Array(await file.arrayBuffer());
     signal?.throwIfAborted();
     const warnings = [];
-    const object = format === 'GLB' ? await parseGlb(bytes, resources, signal)
-      : format === 'STL' ? parseStl(bytes, resources) : parseObj(bytes, resources, warnings);
+    const object = format === 'GLB' || format === 'GLTF' ? await parseGltf(bytes, format, others, resources, warnings)
+      : format === 'STL' ? await parseStl(bytes, resources)
+        : format === 'PLY' ? await parsePly(bytes, resources)
+          : format === '3MF' ? await parse3mf(bytes, resources) : await parseObj(bytes, others, resources, warnings);
     signal?.throwIfAborted();
     const stats = inspectModel(object, format, file.size, warnings);
-    return { object, stats, dispose };
+    return { name: file.name, object, stats, animations: resources.animations, dispose };
   } catch (error) {
     dispose();
     throw error;

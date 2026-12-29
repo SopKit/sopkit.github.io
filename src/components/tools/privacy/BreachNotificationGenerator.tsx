@@ -1,118 +1,83 @@
 "use client";
 
-import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useMemo, useState } from "react";
+import { Siren } from "lucide-react";
+import { ToolField, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { Choice } from "@/components/tools/shared/small-tool-kit";
 import { Button } from "@/components/ui/button";
+import { addHours, breachNotice, dateWords, EMPTY_FACTS, EXAMPLE_FACTS, gaps, NOTICE_KINDS, type BreachFacts, type NoticeKind } from "@/lib/privacy/breach-notice";
+import { TextField, TextOutput } from "./parts";
+
+const OUTSIDE: NoticeKind[] = ["gdpr-authority", "gdpr-people", "dpdp-people", "dpdp-board"];
+/** Which questions matter for which notice. */
+const FIELDS: { key: Exclude<keyof BreachFacts, "aware">; label: string; placeholder: string; long?: boolean; only?: NoticeKind[] }[] = [
+	{ key: "organisation", label: "Organisation", placeholder: "Example Shop Ltd" },
+	{ key: "contact", label: "Contact for questions", placeholder: "Name, email address, phone" },
+	{ key: "occurred", label: "When it happened", placeholder: "27 December 2026, about 22:00", only: OUTSIDE },
+	{ key: "where", label: "Where", placeholder: "Order database on our hosting server", only: ["gdpr-authority", "dpdp-board"] },
+	{ key: "what", label: "What happened", placeholder: "Two or three plain sentences", long: true },
+	{ key: "data", label: "What data", placeholder: "names, delivery addresses, email addresses", long: true },
+	{ key: "people", label: "Number of people", placeholder: "about 1,200", only: ["gdpr-authority", "dpdp-board"] },
+	{ key: "records", label: "Number of records", placeholder: "about 1,600 orders", only: ["gdpr-authority", "dpdp-board"] },
+	{ key: "consequences", label: "Likely consequences", placeholder: "What somebody could do with this data", long: true, only: OUTSIDE },
+	{ key: "cause", label: "Cause and who did it, as far as known", placeholder: "A staff password that was also used elsewhere", long: true, only: ["dpdp-board"] },
+	{ key: "done", label: "What you have done", placeholder: "Only what has really happened", long: true },
+	{ key: "planned", label: "What you will do next", placeholder: "With a date", long: true, only: OUTSIDE },
+	{ key: "advice", label: "What people should do now", placeholder: "Change the password, watch for fake messages", long: true, only: ["gdpr-people", "dpdp-people"] },
+	{ key: "delayReason", label: "Reason, if you report later than 72 hours", placeholder: "Leave empty if you are in time", long: true, only: ["gdpr-authority"] },
+];
 
 export default function BreachNotificationGenerator() {
-  const [company, setCompany] = useState("Your Company");
-  const [breachType, setBreachType] = useState("Data Breach");
-  const [people, setPeople] = useState("affected individuals");
-  const [dataTypes, setDataTypes] = useState("email addresses, passwords, and personal information");
-  const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
-  const [audience, setAudience] = useState("customers");
-  const [code, setCode] = useState("");
+	const [kind, setKind] = useState<NoticeKind>("gdpr-authority");
+	const [facts, setFacts] = useState<BreachFacts>(EMPTY_FACTS);
+	const set = (key: keyof BreachFacts, value: string) => setFacts((old) => ({ ...old, [key]: value }));
+	const text = useMemo(() => breachNotice(kind, facts), [kind, facts]);
+	const open = gaps(text);
+	const info = NOTICE_KINDS.find((k) => k.value === kind);
+	const deadline = addHours(facts.aware, 72);
+	const timed = kind === "gdpr-authority" || kind === "dpdp-board";
 
-  const generate = () => {
-    setCode(audience === "regulators"
-      ? `# Data Breach Notification — Regulatory Authority
-**Date:** ${date}
-**Organization:** ${company}
-
-## Summary
-${company} experienced a ${breachType} incident on ${date}. This notification is submitted in accordance with applicable data protection regulations.
-
-## Incident Details
-- **Type of Incident:** ${breachType}
-- **Date of Discovery:** ${date}
-- **Data Types Involved:** ${dataTypes}
-- **Number of Affected Individuals:** ${people}
-- **Nature of Breach:** Unauthorized access to ${company}'s systems resulting in exposure of ${dataTypes}.
-
-## Action Taken
-1. Immediate containment and securing of systems
-2. Engagement of external cybersecurity experts
-3. Notification of affected individuals
-4. Implementation of enhanced security measures
-5. Cooperation with relevant authorities
-
-## Contact
-For further information, please contact the Data Protection Officer at ${company}.
-
----
-
-*This notification was generated using SopKit's Breach Notification Generator. Please review with legal counsel before submission.*`
-      : `# Data Breach Notification — ${audience === "customers" ? "For Customers" : "Internal Staff"}
-**Date:** ${date}
-**From:** ${company}
-
-## Important Notice Regarding Your Data
-
-Dear ${audience === "customers" ? "Valued Customer" : "Team Member"},
-
-We are writing to inform you of a security incident that may involve your personal information.
-
-## What Happened
-${company} recently discovered a ${breachType} that may have resulted in unauthorized access to ${dataTypes}.
-
-## What We Are Doing
-- We have secured our systems and launched a full investigation
-- We have engaged leading cybersecurity experts
-- We are implementing enhanced security protocols
-- We are cooperating with law enforcement and regulatory authorities
-
-## What You Should Do
-1. Change your password immediately
-2. Enable two-factor authentication
-3. Monitor your accounts for suspicious activity
-4. Be alert for phishing attempts
-
-## Need Help?
-Contact our support team for assistance.
-
----
-
-*This notification was generated using SopKit's Breach Notification Generator. Please review with legal counsel before sending.*`);
-  };
-
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-lg">Breach Notification Generator</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        <div className="grid grid-cols-2 gap-3">
-          <div className="space-y-1">
-            <label className="text-xs text-muted-foreground">Company</label>
-            <input className="w-full border rounded px-2 py-1 text-sm" value={company} onChange={e => setCompany(e.target.value)} />
-          </div>
-          <div className="space-y-1">
-            <label className="text-xs text-muted-foreground">Breach Type</label>
-            <input className="w-full border rounded px-2 py-1 text-sm" value={breachType} onChange={e => setBreachType(e.target.value)} />
-          </div>
-          <div className="space-y-1">
-            <label className="text-xs text-muted-foreground">Data Types</label>
-            <input className="w-full border rounded px-2 py-1 text-sm" value={dataTypes} onChange={e => setDataTypes(e.target.value)} />
-          </div>
-          <div className="space-y-1">
-            <label className="text-xs text-muted-foreground">Date</label>
-            <input className="w-full border rounded px-2 py-1 text-sm" type="date" value={date} onChange={e => setDate(e.target.value)} />
-          </div>
-        </div>
-        <div className="space-y-1">
-          <label className="text-xs text-muted-foreground">Audience</label>
-          <div className="flex gap-2">
-            {["customers", "regulators", "internal"].map(a => <button key={a} onClick={() => setAudience(a)} className={`px-3 py-1 text-xs rounded-full border ${audience === a ? "bg-primary text-primary-foreground" : ""}`}>{a}</button>)}
-          </div>
-        </div>
-        <Button onClick={generate}>Generate Notification</Button>
-        {code && (
-          <div className="space-y-2">
-            <div className="p-3 border rounded bg-muted/50 text-xs font-mono whitespace-pre-wrap max-h-80 overflow-auto">{code}</div>
-            <Button variant="outline" size="sm" onClick={() => navigator.clipboard.writeText(code)}>Copy</Button>
-          </div>
-        )}
-      </CardContent>
-    </Card>
-  );
+	return (
+		<ToolShell>
+			<ToolPanel>
+				<ToolSectionTitle icon={<Siren className="h-4 w-4" aria-hidden="true" />} title="Which notice" />
+				<Choice id="breach-kind" label="Notice" value={kind} onChange={setKind} options={NOTICE_KINDS.map((k) => ({ value: k.value, label: k.label }))} hint={info?.when} />
+				<ToolField label="When you became aware of it" type="datetime-local" value={facts.aware} onChange={(e) => set("aware", e.target.value)} hint="Your local time." />
+				{timed && (
+					<p role="status" className="text-sm font-medium">
+						{deadline ? `72 hours end on ${dateWords(deadline)}. Weekends and holidays count.` : "Enter the time to see when the 72 hours end."}
+					</p>
+				)}
+			</ToolPanel>
+			<ToolPanel>
+				<ToolSectionTitle title="Facts" subtitle="Write only what you know. Anything you leave empty stays visible in the text as a gap." />
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+					{FIELDS.filter((f) => !f.only || f.only.includes(kind)).map((f) =>
+						f.long ? (
+							<div key={f.key} className="sm:col-span-2">
+								<TextField id={`breach-${f.key}`} label={f.label} value={facts[f.key]} onChange={(v) => set(f.key, v)} placeholder={f.placeholder} />
+							</div>
+						) : (
+							<ToolField key={f.key} label={f.label} value={facts[f.key]} onChange={(e) => set(f.key, e.target.value)} placeholder={f.placeholder} autoComplete="off" />
+						),
+					)}
+				</div>
+				<div className="flex flex-wrap gap-2">
+					<Button type="button" variant="outline" size="lg" className="min-h-11" onClick={() => setFacts(EXAMPLE_FACTS)}>
+						Load example
+					</Button>
+					<Button type="button" variant="ghost" size="lg" className="min-h-11" onClick={() => setFacts(EMPTY_FACTS)}>
+						Clear
+					</Button>
+				</div>
+			</ToolPanel>
+			<ToolPanel>
+				<p role="status" className="text-sm font-medium">
+					{open.length === 0 ? "No gaps left." : `${open.length} ${open.length === 1 ? "gap" : "gaps"} left: ${open.join(", ")}`}
+				</p>
+				<TextOutput label="Draft" text={text} fileName={`breach-notice-${kind}.txt`} what="the notice" />
+				<p className="text-xs text-(--color-text-secondary)">A draft and not legal advice. Most authorities have their own online form, which this text helps you fill in. Other rules may apply as well, such as the 6-hour report to CERT-In in India or duties to customers in your contracts.</p>
+			</ToolPanel>
+		</ToolShell>
+	);
 }

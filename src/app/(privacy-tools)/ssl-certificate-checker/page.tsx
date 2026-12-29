@@ -6,7 +6,7 @@ import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
 	name: "SSL Certificate Checker",
-	description: "Check SSL certificate details, validity, and chain for any website. Verify issuer, expiration, and encryption strength.",
+	description: "See when an SSL certificate expires, who issued it and which names it covers. Explains expired, wrong-name and incomplete-chain errors, one name at a time.",
 	route: "/ssl-certificate-checker",
 	category: "privacy-tools",
 });

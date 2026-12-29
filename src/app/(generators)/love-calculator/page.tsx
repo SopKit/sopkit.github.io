@@ -6,7 +6,7 @@ import LoveCalculator from "@/components/tools/calculators/LoveCalculator";
 
 export const metadata = generateToolMetadata({
 	name: "Love Calculator",
-	description: "Privacy-friendly, browser-based love calculation. Runs in your browser with no signup and no data selling. No AI training on your data. Free to use.",
+	description: "A party game: type two names and get a made-up score between 55 and 100, with a picture to share. The number comes from the letters, not from real people.",
 	route: "/love-calculator",
 	category: "generators",
 });

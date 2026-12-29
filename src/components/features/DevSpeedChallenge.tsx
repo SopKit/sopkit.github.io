@@ -1,389 +1,244 @@
 "use client";
 
-import * as React from "react";
-import { RotateCcw, Volume2, VolumeX, Trophy, Sparkles, Zap, Code2, CheckCircle2 } from "lucide-react";
-import { PillButton } from "@/components/ui/pill-button";
-import { SITE_URL } from "@/constants/config";
+import { RotateCcw } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { CopyButton, ResultHeader, SelectField } from "@/components/tools/developer/dev-ui";
+import { ToolField, ToolPanel, ToolShell } from "@/components/tools/shared/design-system";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { cleanCode, LANGUAGES, MOST_CHARACTERS, mostMissed, nameOf, press, type Progress, score, skipIndent, SNIPPETS, START } from "@/lib/typing/code-typing";
 
-interface Snippet {
-  lang: string;
-  name: string;
-  code: string;
-}
+const STORE = "sopkit-code-typing";
+const OWN = "Your own code";
+const one = (value: number) => value.toFixed(1);
 
-const SNIPPETS: Snippet[] = [
-  {
-    lang: "typescript",
-    name: "TypeScript Generics & Guard",
-    code: `export async function fetchRecord<T extends { id: string }>(url: string): Promise<T | null> {
-  const res = await fetch(url, { headers: { "Accept": "application/json" } });
-  if (!res.ok) throw new Error(\`Failed to fetch: \${res.status}\`);
-  const data = (await res.json()) as T;
-  return data?.id ? data : null;
-}`,
-  },
-  {
-    lang: "javascript",
-    name: "Async Retry & Exponential Backoff",
-    code: `async function retryOperation(fn, retries = 3, delay = 1000) {
-  try {
-    return await fn();
-  } catch (err) {
-    if (retries <= 0) throw err;
-    await new Promise((r) => setTimeout(r, delay));
-    return retryOperation(fn, retries - 1, delay * 2);
-  }
-}`,
-  },
-  {
-    lang: "python",
-    name: "Python Decorator & Cache",
-    code: `def memoize(func):
-    cache = {}
-    def wrapper(*args, **kwargs):
-        key = (args, tuple(sorted(kwargs.items())))
-        if key not in cache:
-            cache[key] = func(*args, **kwargs)
-        return cache[key]
-    return wrapper`,
-  },
-  {
-    lang: "rust",
-    name: "Rust Result & Pattern Match",
-    code: `fn process_token(token: &str) -> Result<ParsedClaims, AuthError> {
-    if token.is_empty() {
-        return Err(AuthError::EmptyToken);
-    }
-    let parts: Vec<&str> = token.split('.').collect();
-    match parts.as_slice() {
-        [header, payload, sig] => Ok(ParsedClaims::from_parts(header, payload, sig)?),
-        _ => Err(AuthError::InvalidSegments),
-    }
-}`,
-  },
-  {
-    lang: "sql",
-    name: "SQL Window Functions & Aggregation",
-    code: `SELECT user_id, org_id, amount,
-       ROW_NUMBER() OVER (PARTITION BY org_id ORDER BY amount DESC) as rank,
-       SUM(amount) OVER (PARTITION BY org_id) as total_org_spend
-FROM billing_transactions
-WHERE status = 'succeeded' AND created_at >= NOW() - INTERVAL '30 days'
-ORDER BY org_id, rank;`,
-  },
-];
+const readBest = (): Record<string, number> => {
+	try {
+		const saved = JSON.parse(localStorage.getItem(STORE) ?? "{}");
+		return saved && typeof saved === "object" ? saved : {};
+	} catch {
+		return {};
+	}
+};
 
 export default function DevSpeedChallenge() {
-  const [selectedSnippetIdx, setSelectedSnippetIdx] = React.useState(0);
-  const [timeLimit, setTimeLimit] = React.useState<30 | 60 | 120>(60);
-  const [soundEnabled, setSoundEnabled] = React.useState(true);
+	const [language, setLanguage] = useState("JavaScript");
+	const [name, setName] = useState(SNIPPETS[0].name);
+	const [own, setOwn] = useState("");
+	const [progress, setProgress] = useState<Progress>(START);
+	const [startedAt, setStartedAt] = useState<number | null>(null);
+	const [finishedAt, setFinishedAt] = useState<number | null>(null);
+	const [now, setNow] = useState(0);
+	const [slip, setSlip] = useState(false);
+	const [focused, setFocused] = useState(false);
+	const [best, setBest] = useState<Record<string, number>>({});
+	const [record, setRecord] = useState(false);
 
-  const [inputVal, setInputVal] = React.useState("");
-  const [gameState, setGameState] = React.useState<"idle" | "running" | "finished">("idle");
-  const [timeLeft, setTimeLeft] = React.useState<number>(timeLimit);
-  const [mistakes, setMistakes] = React.useState(0);
-  const [wpmHistory, setWpmHistory] = React.useState<number[]>([]);
+	const field = useRef<HTMLTextAreaElement>(null);
+	const cursor = useRef<HTMLSpanElement>(null);
+	const taken = useRef("");
 
-  const inputRef = React.useRef<HTMLTextAreaElement>(null);
-  const targetCode = SNIPPETS[selectedSnippetIdx].code;
+	const texts = SNIPPETS.filter((snippet) => snippet.language === language);
+	const code = useMemo(() => (language === OWN ? cleanCode(own) : (SNIPPETS.find((snippet) => snippet.language === language && snippet.name === name) ?? SNIPPETS[0]).code), [language, name, own]);
+	const at = progress.at === 0 ? skipIndent(code, 0) : progress.at;
+	const done = finishedAt !== null;
+	const running = startedAt !== null && !done;
 
-  // Sound feedback
-  const playKeySound = React.useCallback(
-    (isError: boolean) => {
-      if (!soundEnabled || typeof window === "undefined") return;
-      try {
-        const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = isError ? "square" : "sine";
-        osc.frequency.setValueAtTime(isError ? 140 : 480, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.08);
-      } catch {
-        // AudioContext not allowed before user interaction
-      }
-    },
-    [soundEnabled]
-  );
+	useEffect(() => setBest(readBest()), []);
+	useEffect(() => {
+		if (!running) return;
+		const timer = setInterval(() => setNow(performance.now()), 500);
+		return () => clearInterval(timer);
+	}, [running]);
+	useEffect(() => {
+		if (running) cursor.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
+	}, [at, running]);
 
-  // Timer tick
-  React.useEffect(() => {
-    let timer: NodeJS.Timeout;
-    if (gameState === "running" && timeLeft > 0) {
-      timer = setInterval(() => {
-        setTimeLeft((prev) => {
-          if (prev <= 1) {
-            setGameState("finished");
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-    }
-    return () => clearInterval(timer);
-  }, [gameState, timeLeft]);
+	const clearField = () => {
+		taken.current = "";
+		if (field.current) field.current.value = "";
+	};
 
-  // Restart function
-  const restart = (snippetIdx = selectedSnippetIdx, limit = timeLimit) => {
-    setSelectedSnippetIdx(snippetIdx);
-    setTimeLimit(limit);
-    setTimeLeft(limit);
-    setInputVal("");
-    setMistakes(0);
-    setGameState("idle");
-    setWpmHistory([]);
-    setTimeout(() => {
-      inputRef.current?.focus();
-    }, 50);
-  };
+	const reset = (focus = true) => {
+		clearField();
+		setProgress(START);
+		setStartedAt(null);
+		setFinishedAt(null);
+		setSlip(false);
+		setRecord(false);
+		if (focus) field.current?.focus();
+	};
 
-  const handleInput = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    const val = e.target.value;
-    if (gameState === "idle" && val.length > 0) {
-      setGameState("running");
-    }
+	const type = (keys: string) => {
+		if (done || !keys || !code) return;
+		const time = performance.now();
+		const start = startedAt ?? time;
+		if (startedAt === null) {
+			setStartedAt(time);
+			setNow(time);
+		}
+		const next = press(code, { ...progress, at }, keys);
+		setProgress(next);
+		setSlip(next.wrong > progress.wrong && next.at === at);
+		if (next.at < code.length) return;
+		setFinishedAt(time);
+		if (language === OWN) return;
+		const { wpm } = score(next, time - start);
+		if (wpm > (best[language] ?? 0)) {
+			const kept = { ...best, [language]: Math.round(wpm * 10) / 10 };
+			setRecord(best[language] !== undefined);
+			setBest(kept);
+			try {
+				localStorage.setItem(STORE, JSON.stringify(kept));
+			} catch {
+				// Private windows may refuse to store.
+			}
+		}
+	};
 
-    if (gameState === "finished") return;
+	const result = score(progress, startedAt === null ? 0 : (finishedAt ?? now) - startedAt);
+	const waiting = code[at];
 
-    // Check if current typed char is mistake
-    const lastCharIdx = val.length - 1;
-    if (lastCharIdx >= 0) {
-      const isMismatch = val[lastCharIdx] !== targetCode[lastCharIdx];
-      if (isMismatch) {
-        setMistakes((m) => m + 1);
-        playKeySound(true);
-      } else {
-        playKeySound(false);
-      }
-    }
+	return (
+		<ToolShell>
+			<ToolPanel>
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+					<SelectField
+						label="Language"
+						value={language}
+						onChange={(value) => {
+							setLanguage(value);
+							setName(SNIPPETS.find((snippet) => snippet.language === value)?.name ?? "");
+							reset(false);
+						}}
+						options={[...LANGUAGES, OWN].map((value) => ({ value, label: value }))}
+					/>
+					{language !== OWN && (
+						<SelectField
+							label="Text"
+							value={name}
+							onChange={(value) => {
+								setName(value);
+								reset(false);
+							}}
+							options={texts.map((snippet) => ({ value: snippet.name, label: snippet.name }))}
+						/>
+					)}
+				</div>
+				{language === OWN && (
+					<ToolField label="Code to type" fieldId="own-code" hint={`Up to ${MOST_CHARACTERS.toLocaleString("en-US")} characters. Tabs become four spaces.`}>
+						<Textarea
+							id="own-code"
+							rows={6}
+							spellCheck={false}
+							autoCapitalize="off"
+							value={own}
+							className="font-mono text-sm"
+							onChange={(event) => {
+								setOwn(event.target.value);
+								reset(false);
+							}}
+						/>
+					</ToolField>
+				)}
+			</ToolPanel>
 
-    setInputVal(val);
+			<ToolPanel>
+				<dl className="flex flex-wrap gap-x-8 gap-y-2 text-(--color-text-primary)">
+					{[
+						["Speed", `${one(result.wpm)} wpm`],
+						["Accuracy", `${one(result.accuracy)}%`],
+						["Time", `${one(result.seconds)} s`],
+						["Best", language !== OWN && best[language] ? `${one(best[language])} wpm` : "–"],
+					].map(([term, value]) => (
+						<div key={term}>
+							<dt className="text-xs text-(--color-text-secondary)">{term}</dt>
+							<dd className="text-lg font-semibold tabular-nums">{value}</dd>
+						</div>
+					))}
+				</dl>
 
-    // If completed snippet
-    if (val.length >= targetCode.length) {
-      setGameState("finished");
-    }
-  };
+				{code && (
+					<div className={`relative rounded-(--radius-container) border bg-(--color-background-muted) ${focused ? "border-(--color-accent) ring-2 ring-(--color-accent)/30" : "border-(--color-border-emphasized)"}`} onPointerDown={(event) => { event.preventDefault(); field.current?.focus(); }}>
+						<pre className="max-h-96 overflow-auto p-4 font-mono text-sm leading-7 text-(--color-text-primary) sm:text-base sm:leading-8" aria-hidden="true">
+							<span className="opacity-45">{code.slice(0, at)}</span>
+							{!done && (
+								<span ref={cursor} className={`rounded-(--radius-element) ${slip ? "bg-red-600 text-white" : focused ? "bg-(--color-accent) text-white" : "outline-1 outline-(--color-border-emphasized)"}`}>
+									{waiting === "\n" ? "↵" : waiting}
+								</span>
+							)}
+							{waiting === "\n" ? "\n" : ""}
+							{code.slice(at + 1)}
+						</pre>
+						<textarea
+							ref={field}
+							rows={1}
+							aria-label={`Type this code: ${code}`}
+							aria-describedby="typing-help"
+							spellCheck={false}
+							autoCapitalize="none"
+							autoCorrect="off"
+							autoComplete="off"
+							readOnly={done}
+							className="absolute bottom-0 left-0 h-px w-px resize-none overflow-hidden text-base opacity-0"
+							onFocus={() => setFocused(true)}
+							onBlur={() => setFocused(false)}
+							onPaste={(event) => event.preventDefault()}
+							onDrop={(event) => event.preventDefault()}
+							onKeyDown={(event) => {
+								if (event.key === "Escape") reset();
+							}}
+							onInput={(event) => {
+								const { value } = event.currentTarget;
+								// Phone keyboards send the word so far with every letter. Only the new part counts.
+								const fresh = value.startsWith(taken.current) ? value.slice(taken.current.length) : value;
+								if ((event.nativeEvent as InputEvent).isComposing) taken.current = value;
+								else clearField();
+								type(fresh);
+							}}
+							onCompositionEnd={clearField}
+						/>
+					</div>
+				)}
 
-  // Metrics
-  const elapsedSec = Math.max(1, timeLimit - timeLeft);
-  const correctChars = inputVal.split("").filter((c, i) => c === targetCode[i]).length;
-  const grossWPM = Math.round((inputVal.length / 5) / (elapsedSec / 60));
-  const netWPM = Math.max(0, Math.round((correctChars / 5) / (elapsedSec / 60)));
-  const accuracy = inputVal.length > 0 ? Math.round((correctChars / inputVal.length) * 100) : 100;
-  const cpm = Math.round(correctChars / (elapsedSec / 60));
+				<div className="flex flex-wrap items-center justify-between gap-3">
+					<div id="typing-help" className="max-w-prose text-sm text-(--color-text-secondary)">
+						{focused || done ? "" : "Click the code and start typing. "}A wrong key does not move on: press the right one, no Backspace needed. Indents are filled in after Enter. Esc starts again.
+					</div>
+					<Button type="button" size="sm" variant="outline" onClick={() => setTimeout(() => reset(), 0)}>
+						<RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+						Start again
+					</Button>
+				</div>
+				<div role="status" className="sr-only">
+					{done ? `Finished: ${one(result.wpm)} words per minute, ${one(result.accuracy)}% accurate` : slip ? `Expected ${nameOf(waiting)}` : ""}
+				</div>
+			</ToolPanel>
 
-  // Determine Developer Title
-  const getDevTier = (wpm: number) => {
-    if (wpm >= 90) return { title: "10x Principal Architect", color: "text-amber-400", badge: "Legendary" };
-    if (wpm >= 70) return { title: "Staff Systems Engineer", color: "text-emerald-400", badge: "Master" };
-    if (wpm >= 50) return { title: "Senior Software Engineer", color: "text-blue-400", badge: "Pro" };
-    if (wpm >= 35) return { title: "Full Stack Engineer", color: "text-indigo-400", badge: "Proficient" };
-    return { title: "Junior Dev in Training", color: "text-zinc-400", badge: "Apprentice" };
-  };
-
-  const devTier = getDevTier(netWPM);
-
-  return (
-    <div className="w-full max-w-5xl mx-auto px-4 py-8">
-      {/* Header controls */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-card/60 border border-border/70 backdrop-blur-xl mb-6 shadow-sm">
-        {/* Language selector */}
-        <div className="flex flex-wrap items-center gap-2">
-          {SNIPPETS.map((snip, idx) => (
-            <button
-              key={snip.lang}
-              onClick={() => restart(idx)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                selectedSnippetIdx === idx
-                  ? "bg-primary text-primary-foreground shadow-sm"
-                  : "bg-muted/40 hover:bg-muted text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {snip.lang.toUpperCase()}
-            </button>
-          ))}
-        </div>
-
-        {/* Time and sound controls */}
-        <div className="flex items-center gap-3">
-          <div className="flex items-center bg-muted/30 p-1 rounded-xl border border-border/50 text-xs">
-            {([30, 60, 120] as const).map((secs) => (
-              <button
-                key={secs}
-                onClick={() => restart(selectedSnippetIdx, secs)}
-                className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${
-                  timeLimit === secs ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {secs}s
-              </button>
-            ))}
-          </div>
-
-          <button
-            onClick={() => setSoundEnabled(!soundEnabled)}
-            className="p-2 rounded-xl border border-border/60 hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-colors"
-            title={soundEnabled ? "Mute audio" : "Enable sound"}
-          >
-            {soundEnabled ? <Volume2 className="w-4 h-4 text-primary" /> : <VolumeX className="w-4 h-4 text-muted-foreground" />}
-          </button>
-
-          <button
-            onClick={() => restart()}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-muted/60 hover:bg-muted text-xs font-medium text-foreground transition-colors"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            Reset
-          </button>
-        </div>
-      </div>
-
-      {/* Live Stats Dashboard */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-        <div className="p-4 rounded-2xl bg-card/60 border border-border/60 backdrop-blur-md">
-          <div className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
-            <Zap className="w-3.5 h-3.5 text-amber-500" />
-            Net Speed
-          </div>
-          <div className="text-3xl font-extrabold tracking-tight mt-1 text-foreground">
-            {gameState === "idle" ? 0 : netWPM} <span className="text-xs font-normal text-muted-foreground">WPM</span>
-          </div>
-          <div className="text-[11px] text-muted-foreground mt-0.5">{cpm} CPM</div>
-        </div>
-
-        <div className="p-4 rounded-2xl bg-card/60 border border-border/60 backdrop-blur-md">
-          <div className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-            Accuracy
-          </div>
-          <div className="text-3xl font-extrabold tracking-tight mt-1 text-foreground">
-            {accuracy}%
-          </div>
-          <div className="text-[11px] text-muted-foreground mt-0.5">{mistakes} mistakes</div>
-        </div>
-
-        <div className="p-4 rounded-2xl bg-card/60 border border-border/60 backdrop-blur-md">
-          <div className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
-            Time Left
-          </div>
-          <div className={`text-3xl font-extrabold tracking-tight mt-1 ${timeLeft <= 10 ? "text-red-500 animate-pulse" : "text-foreground"}`}>
-            {timeLeft}s
-          </div>
-          <div className="text-[11px] text-muted-foreground mt-0.5">Limit: {timeLimit}s</div>
-        </div>
-
-        <div className="p-4 rounded-2xl bg-card/60 border border-border/60 backdrop-blur-md">
-          <div className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
-            <Trophy className="w-3.5 h-3.5 text-purple-500" />
-            Developer Rank
-          </div>
-          <div className={`text-sm font-bold mt-2 truncate ${devTier.color}`}>
-            {devTier.title}
-          </div>
-          <span className="inline-block mt-1 text-[10px] px-2 py-0.5 rounded-full bg-primary/10 text-primary font-medium">
-            {devTier.badge}
-          </span>
-        </div>
-      </div>
-
-      {/* Code Display & Typing Area */}
-      <div
-        className="relative rounded-2xl border border-border/80 bg-zinc-950 p-6 font-mono text-sm leading-relaxed overflow-hidden shadow-2xl transition-all min-h-[300px]"
-        onClick={() => inputRef.current?.focus()}
-      >
-        {/* Hidden active input */}
-        <textarea
-          ref={inputRef}
-          value={inputVal}
-          onChange={handleInput}
-          disabled={gameState === "finished"}
-          className="absolute opacity-0 pointer-events-none w-0 h-0"
-          autoFocus
-          spellCheck={false}
-          autoCapitalize="off"
-          autoComplete="off"
-          autoCorrect="off"
-        />
-
-        {/* Code snippet display */}
-        <div className="select-none tracking-wide text-[15px] leading-7">
-          {targetCode.split("").map((char, index) => {
-            const isTyped = index < inputVal.length;
-            const isCurrent = index === inputVal.length;
-            const isCorrect = isTyped && inputVal[index] === char;
-            const isMismatch = isTyped && inputVal[index] !== char;
-
-            let charClass = "text-zinc-500";
-            if (isCorrect) charClass = "text-emerald-400 font-medium";
-            if (isMismatch) charClass = "text-red-400 bg-red-950/80 rounded underline decoration-red-500";
-
-            return (
-              <span key={index} className="relative inline">
-                {isCurrent && gameState !== "finished" && (
-                  <span className="absolute -left-[1px] top-0 bottom-0 w-[2px] bg-primary animate-pulse z-10" />
-                )}
-                <span className={charClass}>{char}</span>
-              </span>
-            );
-          })}
-        </div>
-
-        {/* Idle Overlay Prompt */}
-        {gameState === "idle" && (
-          <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px] flex items-center justify-center flex-col gap-2 pointer-events-none">
-            <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 border border-primary/40 text-primary-foreground font-sans text-xs font-semibold tracking-wider uppercase animate-bounce">
-              <Code2 className="w-4 h-4" /> Start Typing to Begin Benchmark
-            </div>
-            <p className="text-zinc-400 font-sans text-xs">Tab indentation, symbols, and brackets are all scored.</p>
-          </div>
-        )}
-      </div>
-
-      {/* Finished Result Modal */}
-      {gameState === "finished" && (
-        <div className="mt-6 p-6 rounded-2xl bg-gradient-to-br from-card/90 to-card/50 border border-border shadow-xl backdrop-blur-xl animate-in fade-in zoom-in-95 duration-300">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-              <div className="flex items-center gap-2">
-                <Trophy className="w-6 h-6 text-amber-400" />
-                <h3 className="text-2xl font-black text-foreground">Challenge Complete!</h3>
-              </div>
-              <p className="text-sm text-muted-foreground mt-1">
-                You achieved <strong className="text-foreground">{netWPM} WPM</strong> with <strong className="text-emerald-500">{accuracy}% accuracy</strong> in {SNIPPETS[selectedSnippetIdx].name}.
-              </p>
-              <div className="mt-3 flex items-center gap-2">
-                <span className="text-xs text-muted-foreground">Certified Rank:</span>
-                <span className={`text-sm font-bold ${devTier.color}`}>{devTier.title}</span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <PillButton
-                onClick={() => {
-                  const shareText = `🚀 I clocked ${netWPM} WPM with ${accuracy}% accuracy on SopKit DevSpeed typing benchmark! Can you beat my score? ${SITE_URL}/dev-speed/`;
-                  if (navigator.clipboard) {
-                    navigator.clipboard.writeText(shareText);
-                    alert("Score summary copied to clipboard! Share it with your developer friends.");
-                  }
-                }}
-                variant="outline"
-                className="gap-2"
-              >
-                Share Result
-              </PillButton>
-              <PillButton onClick={() => restart()} className="gap-2">
-                <RotateCcw className="w-4 h-4" /> Try Another Snippet
-              </PillButton>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
+			{done && (
+				<ToolPanel>
+					<ResultHeader title={record ? `New best in ${language}` : "Result"}>
+						<CopyButton text={`Code typing test, ${language}: ${one(result.wpm)} wpm, ${one(result.accuracy)}% accurate, ${one(result.seconds)} s`} label="Copy result" />
+					</ResultHeader>
+					<div className="text-sm text-(--color-text-primary)">
+						{progress.right} right keys ÷ 5 ÷ {one(result.seconds)} s × 60 = <strong>{one(result.wpm)} wpm</strong>, or {Math.round(result.perMinute)} characters a minute. {progress.right} of {progress.right + progress.wrong} key presses were right.
+					</div>
+					{progress.wrong > 0 ? (
+						<div className="space-y-2">
+							<div className="text-sm text-(--color-text-secondary)">Characters you missed most</div>
+							<ul className="flex flex-wrap gap-2">
+								{mostMissed(progress.missed).map(([character, times]) => (
+									<li key={character} className="rounded-full border border-(--color-border) px-3 py-1 text-sm text-(--color-text-primary)">
+										<code className="font-mono font-semibold">{nameOf(character)}</code> {times}×
+									</li>
+								))}
+							</ul>
+						</div>
+					) : (
+						<div className="text-sm text-(--color-text-secondary)">No wrong key at all.</div>
+					)}
+				</ToolPanel>
+			)}
+		</ToolShell>
+	);
 }

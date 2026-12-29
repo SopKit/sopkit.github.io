@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "TIFF to PDF",
-	description: "Convert ordered pages from a TIFF scan into one PDF. Free TIFF to PDF on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Convert TIFF scans and faxes to PDF at their true paper size. Joins several files, keeps all pages of a multipage TIFF and corrects uneven fax resolution.",
 	route: "/tiff-to-pdf",
 	category: "pdf",
 });

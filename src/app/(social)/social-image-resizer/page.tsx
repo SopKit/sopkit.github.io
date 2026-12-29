@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Social Image Resizer",
-	description: "Fit a photo to any platform size with safe areas. Free Social Image Resizer on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Social Media Image Resizer",
+	description: "Resize a photo for Instagram, X, LinkedIn, YouTube, Facebook and Pinterest. Crop it or keep it whole, and save one size or all 22 as a ZIP.",
 	route: "/social-image-resizer",
 	category: "social",
 });

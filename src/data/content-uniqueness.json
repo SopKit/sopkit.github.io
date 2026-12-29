@@ -1,23 +1,26 @@
 {
-	"generated": "2026-12-29T21:35:51.810Z",
+	"generated": "2026-12-29T23:55:36.198Z",
 	"threshold": 0.4,
 	"minWords": 120,
 	"curated": [
 		"3d-model-viewer",
 		"75-attendance-calculator",
-		"about",
+		"add-caption",
 		"add-days",
+		"add-text-to-image",
 		"adsense-calculator",
-		"aes-encrypt",
 		"age-calculator",
-		"ai-tools-alternatives-free",
+		"ai-image-detector",
+		"ai-image-generator",
+		"ai-token-counter",
 		"ai-video-summarizer",
 		"angle-converter",
+		"apng-extract-frames",
+		"apng-maker",
 		"architecture-canvas",
 		"area-converter",
 		"ascii-art-generator",
 		"ascii-table",
-		"ascii-to-binary-converter",
 		"ascii-to-text-converter",
 		"aspect-ratio",
 		"audio-bpm-detector",
@@ -37,18 +40,20 @@
 		"audio-waveform",
 		"avatar-generator",
 		"average-calculator",
+		"avif-to-jpg",
+		"avif-to-png",
 		"axios-generator",
 		"background-remover",
 		"barcode-generator",
 		"base32-encoder",
+		"base64-to-image-converter",
+		"base64-to-pdf",
 		"base64-tool",
 		"batch-crop",
 		"batch-images",
+		"batch-rename",
+		"batch-rotate",
 		"benchmark-comparison",
-		"best-free-alternative-to-chatgpt",
-		"best-free-converters-in-2026",
-		"best-free-tools-for-students",
-		"binary-to-ascii-converter",
 		"binary-to-decimal-converter",
 		"binary-to-hex-converter",
 		"binary-to-octal-converter",
@@ -56,11 +61,13 @@
 		"binaural-beats",
 		"bio-data-maker",
 		"bio-generator",
-		"blog",
+		"blur-image",
 		"bmi-calculator",
+		"bmp-to-png",
 		"bmr-calculator",
 		"body-fat-calculator",
 		"bold-text-generator",
+		"breach-notification-generator",
 		"breadcrumb-schema-auditor",
 		"break-even-calculator",
 		"brick-calculator",
@@ -73,6 +80,7 @@
 		"camel-case",
 		"car-loan-calculator",
 		"case-converter",
+		"cbz-to-pdf",
 		"cgpa-calculator",
 		"cgpa-to-percentage-calculator",
 		"character-counter",
@@ -84,34 +92,48 @@
 		"code-point-converter",
 		"code-to-image",
 		"coin-flip",
+		"color-converter",
 		"color-palette-generator",
 		"comma-separator",
 		"commission-calculator",
 		"compound-interest-calculator",
+		"compress-image-to-100kb",
+		"compress-image-to-10kb",
+		"compress-image-to-200kb",
 		"compress-image-to-20kb",
+		"compress-image-to-30kb",
 		"compress-image-to-50kb",
 		"concrete-calculator",
 		"confidence-interval-calculator",
-		"contact",
 		"contact-sheet",
+		"contrast-checker",
 		"conventional-commit",
 		"conversion-rate",
 		"convert-srt-to-vtt",
 		"convert-vtt-to-srt",
+		"cookie-consent-generator",
 		"countdown-timer",
 		"cover-letter-generator",
 		"cpc-calculator",
 		"cpm-calculator",
 		"cps-test",
+		"credit-card-generator",
+		"credit-card-validator",
 		"credit-note",
 		"cron-next-run-calculator",
 		"crontab-generator",
 		"css-beautifier",
+		"css-blob-generator",
 		"css-border-radius-generator",
+		"css-button-generator",
 		"css-clip-path-generator",
+		"css-filter-generator",
 		"css-glassmorphism-generator",
 		"css-gradient-generator",
+		"css-gradient-text-generator",
+		"css-grid-generator",
 		"css-minifier",
+		"css-noise-generator",
 		"css-playground",
 		"css-shadow-generator",
 		"csv-analyzer",
@@ -154,13 +176,16 @@
 		"currency-converter",
 		"current-converter",
 		"cursive-text-generator",
+		"data-breach-checker",
+		"data-retention-policy-generator",
 		"data-size-converter",
 		"date-difference-calculator",
 		"dead-pixel-test",
 		"decimal-to-binary-converter",
 		"decimal-to-hex-converter",
 		"decimal-to-octal-converter",
-		"decimal-to-text-converter",
+		"decrypt-file",
+		"decrypt-text",
 		"dev-speed",
 		"developer-tools",
 		"dice-roller",
@@ -169,15 +194,26 @@
 		"dns-records-checker",
 		"document-scanner",
 		"domain-extractor",
+		"domain-name-generator",
+		"domain-reputation-checker",
 		"dpi-calculator",
 		"dtmf-generator",
+		"duotone-generator",
+		"duplicate-files",
 		"duplicate-word-finder",
 		"duration-calculator",
 		"edge-detection",
 		"electricity-cost-calculator",
+		"email-deliverability-checker",
 		"email-extractor",
+		"email-header-analyzer",
+		"email-preview-generator",
+		"email-subject-line-tester",
+		"email-validator",
 		"emi-calculator",
 		"emoji-text-generator",
+		"encrypt-file",
+		"encrypt-text",
 		"energy-converter",
 		"env-file-converter",
 		"epf-calculator",
@@ -194,44 +230,58 @@
 		"fancy-text-generator",
 		"fancy-to-plain-text",
 		"faq-schema-generator",
+		"favicon-generator",
 		"fd-calculator-india",
 		"fetch-generator",
 		"ffmpeg-command-generator",
-		"file-inspector",
+		"file-compare",
+		"file-hash",
+		"file-type-detector",
 		"film-grain",
 		"final-grade-calculator",
 		"find-replace",
+		"flexbox-generator",
 		"folder-inspector",
-		"font-generator",
+		"font-inspector",
+		"font-pairing",
 		"food-cost-calculator",
 		"form-image-size-checker",
 		"fraction-calculator",
 		"freelance-hourly-rate-calculator",
 		"frequency-converter",
 		"frequency-sweep",
+		"fuel-cost-calculator",
 		"fuel-economy-converter",
 		"gamepad-tester",
 		"gamma-correction",
 		"gcd-lcm",
+		"gdpr-compliance-checker",
 		"generators",
 		"geojson-bounds",
 		"geojson-precision",
 		"geojson-to-csv",
 		"geojson-to-wkt",
 		"geojson-validator",
+		"gif-frames",
+		"gif-generator",
+		"gif-to-png",
 		"git-branch-name",
 		"git-commands",
 		"github-url-parser",
 		"gitignore-generator",
+		"golden-ratio",
 		"google-business-profile-description-generator",
 		"gpa-to-4-scale-converter",
 		"gpx-to-geojson",
 		"grade-calculator",
 		"gratuity-calculator",
+		"grayscale-image",
 		"green-screen-remover",
 		"gst-calculator",
 		"guitar-tuner",
+		"halftone-generator",
 		"hash-generator",
+		"hashtag-formatter",
 		"hashtag-generator",
 		"heading-hierarchy",
 		"heic-converter",
@@ -244,7 +294,6 @@
 		"hindi-typing-test",
 		"hindi-typing-tool",
 		"home-loan-eligibility-calculator",
-		"how-to-format-json-properly",
 		"hra-exemption-calculator",
 		"htaccess-redirect-generator",
 		"html-beautifier",
@@ -258,6 +307,7 @@
 		"html-to-markdown",
 		"html-to-pdf",
 		"html-to-xml-entities",
+		"http-client",
 		"http-headers-reference",
 		"http-status",
 		"httpie-generator",
@@ -272,19 +322,43 @@
 		"image-border",
 		"image-color-blindness",
 		"image-color-picker-pro",
+		"image-combine",
+		"image-compare",
 		"image-compressor",
 		"image-converter",
+		"image-crop",
+		"image-dimensions",
 		"image-dpi-converter",
+		"image-effects",
+		"image-filters",
+		"image-flip",
+		"image-histogram",
 		"image-layer-editor",
+		"image-metadata-remover",
 		"image-ocr",
+		"image-pad-square",
+		"image-palette-reducer",
+		"image-perspective-crop",
+		"image-pixelate",
+		"image-redact",
 		"image-resizer",
+		"image-rotate",
+		"image-split",
+		"image-to-base64",
 		"image-to-pdf",
+		"image-transform",
+		"image-vectorizer",
+		"image-viewer",
+		"image-watermark",
 		"income-tax-calculator",
 		"indian-number-formatter",
 		"inflation-calculator",
 		"instagram-caption-generator",
+		"instagram-post-image",
+		"instagram-story-image",
 		"internet-speed-test",
 		"internship-message-generator",
+		"invert-image",
 		"invoice-generator-india",
 		"invoice-hours",
 		"ip-address-extractor",
@@ -302,13 +376,18 @@
 		"javascript-obfuscator",
 		"javascript-playground",
 		"jee-photo-resizer",
+		"jpg-converter",
 		"jpg-to-pdf-exam-forms",
+		"jpg-to-png-converter",
+		"jpg-to-webp-converter",
 		"json-canonicalize",
 		"json-code-generator",
 		"json-diff-checker",
 		"json-escape",
 		"json-flatten",
 		"json-formatter",
+		"json-ld-builder",
+		"json-ld-checker",
 		"json-merge-patch",
 		"json-minify",
 		"json-patch",
@@ -342,25 +421,31 @@
 		"jwt-decoder",
 		"jwt-generator",
 		"kebab-case",
+		"key-pair-generator",
 		"keyboard-tester",
 		"keyword-density-checker",
 		"kml-to-geojson",
 		"kruti-dev-to-unicode",
+		"laptop-mockup",
 		"leave-application-generator",
 		"length-converter",
+		"line-break-formatter",
 		"line-counter",
 		"line-numbers",
 		"line-sorter",
+		"linkedin-banner-image",
 		"linkedin-headline-generator",
+		"linkedin-post-image",
+		"llm-output-cleaner",
 		"llms-txt-generator",
 		"logarithm-calculator",
-		"logo-idea-generator",
+		"logo-generator",
 		"lorem-ipsum-generator",
 		"lumpsum-calculator",
 		"mac-address-parser",
+		"macos-window-frame",
 		"macro-calculator",
 		"markdown-diff",
-		"online-markdown-editor",
 		"markdown-formatter",
 		"markdown-link-extractor",
 		"markdown-table-generator",
@@ -373,21 +458,26 @@
 		"meeting-cost-calculator",
 		"meme-generator",
 		"mermaid-diagram-editor",
+		"mesh-gradient-generator",
 		"meta-tag-checker",
 		"meta-tag-generator",
 		"metronome",
 		"mic-test",
+		"midjourney-prompt-builder",
 		"mime-lookup",
 		"mock-data-generator",
 		"modulo-calculator",
 		"morse-code",
 		"mortgage-calculator",
 		"mouse-test",
+		"mozjpeg-optimizer",
 		"mute-video",
 		"nanoid-generator",
 		"nato-phonetic-alphabet",
 		"neet-photo-resizer",
-		"new-tools",
+		"negative-prompt-generator",
+		"neo-brutalism-generator",
+		"neumorphism-generator",
 		"noise-generator",
 		"noise-texture-generator",
 		"normalize-audio",
@@ -399,6 +489,8 @@
 		"octal-to-decimal-converter",
 		"octal-to-hex-converter",
 		"octal-to-text-converter",
+		"og-image-maker",
+		"online-markdown-editor",
 		"online-notepad",
 		"open-graph-generator",
 		"pace-calculator",
@@ -408,73 +500,127 @@
 		"pan-card-photo-resizer",
 		"paper-size-converter",
 		"parts-per-converter",
+		"passphrase-generator",
 		"passport-photo-maker",
 		"password-generator",
+		"password-strength-checker",
+		"pattern-generator",
 		"payment-reminder-generator",
 		"paypal-fee-calculator",
+		"pdf-add-blank-page",
 		"pdf-add-date",
+		"pdf-annotate",
+		"pdf-attach-files",
+		"pdf-attachments",
 		"pdf-bates",
 		"pdf-booklet",
+		"pdf-bookmarks-editor",
+		"pdf-bookmarks-export",
 		"pdf-change-password",
 		"pdf-color-adjust",
+		"pdf-color-space",
 		"pdf-compare",
 		"pdf-compressor",
 		"pdf-compressor-under-200kb",
 		"pdf-crop",
+		"pdf-duplicate",
+		"pdf-editor",
+		"pdf-export-annotations",
 		"pdf-extract",
 		"pdf-extract-odd-even",
 		"pdf-flatten",
+		"pdf-fonts",
+		"pdf-form-creator",
 		"pdf-form-filler",
 		"pdf-grayscale",
 		"pdf-header-footer",
 		"pdf-images",
 		"pdf-interleave",
+		"pdf-layers",
 		"pdf-linearize",
+		"pdf-margins",
 		"pdf-merger",
 		"pdf-metadata-editor",
 		"pdf-n-up",
 		"pdf-ocr-searchable",
+		"pdf-ocr-to-text",
 		"pdf-organizer",
+		"pdf-page-counter",
 		"pdf-page-dimensions",
+		"pdf-page-labels",
 		"pdf-page-numbers",
 		"pdf-presentation",
 		"pdf-protect",
 		"pdf-redact",
+		"pdf-remove-annotations",
+		"pdf-repair",
+		"pdf-resize",
 		"pdf-restrict",
 		"pdf-reverse",
 		"pdf-rotation",
+		"pdf-screenshot",
 		"pdf-sign",
+		"pdf-split-by-bookmark",
 		"pdf-splitter",
+		"pdf-structure",
+		"pdf-to-bmp",
+		"pdf-to-cbz",
+		"pdf-to-csv",
+		"pdf-to-html",
 		"pdf-to-jpg-converter",
+		"pdf-to-markdown",
+		"pdf-to-png",
+		"pdf-to-pptx",
 		"pdf-to-text",
+		"pdf-to-tiff",
+		"pdf-to-webp",
 		"pdf-to-word",
+		"pdf-to-xlsx",
 		"pdf-unlocker",
 		"pdf-verify-signatures",
 		"pdf-viewer",
 		"pdf-watermark",
+		"pdf-word-counter",
 		"percentage-calculator",
 		"percentage-change",
 		"percentile-calculator",
+		"phishing-url-checker",
+		"phone-mockup",
 		"phone-number-extractor",
 		"phone-number-parser",
 		"photo-compressor-under-50kb",
+		"photo-editor",
+		"photo-enhancer",
 		"photo-name-date-editor",
+		"photo-to-sketch",
+		"pii-scrubber",
+		"pin-generator",
 		"pixel-art-maker",
+		"placeholder-image",
+		"png-alpha-channel",
+		"png-chunk-inspector",
+		"png-lossless-optimizer",
+		"png-to-jpg-converter",
+		"png-to-webp-converter",
+		"png-validator",
 		"pomodoro-timer",
+		"posterize-image",
+		"power-converter",
 		"ppf-calculator",
+		"pptx-to-pdf",
 		"pressure-converter",
 		"prime-checker",
-		"privacy",
 		"privacy-policy-generator",
 		"probability-calculator",
+		"profile-picture-maker",
 		"profit-margin-calculator",
 		"proforma-invoice",
+		"prompt-template-generator",
 		"property-roi-calculator",
 		"protein-intake-calculator",
 		"purchase-order",
 		"px-to-rem",
 		"qr-code-for-upi-payment",
-		"qr-code-for-wifi",
 		"qr-code-generator",
 		"qr-code-reader",
 		"quadratic-solver",
@@ -482,10 +628,14 @@
 		"query-string-parser",
 		"quotation-generator",
 		"random-color",
+		"random-hex",
 		"random-name-generator",
 		"random-number",
+		"random-picker",
+		"random-string",
 		"random-team-maker",
 		"random-word-generator",
+		"ratio-calculator",
 		"rd-calculator",
 		"reaction-time-test",
 		"readability-score",
@@ -504,6 +654,7 @@
 		"remove-line-breaks",
 		"remove-pages-from-pdf",
 		"remove-silence",
+		"remove-white-background",
 		"rent-affordability-calculator",
 		"rent-receipt-generator",
 		"repeated-phrase-finder",
@@ -520,49 +671,72 @@
 		"review-reply-generator",
 		"rgb-to-hex-converter",
 		"roas-calculator",
+		"robots-txt-generator",
+		"robots-txt-tester",
+		"roi-calculator",
 		"roman-numerals-converter",
 		"rot13",
+		"rounded-corners",
 		"rrb-group-d-photo-resizer",
+		"rsa-key-generator",
 		"rule-of-72",
 		"salary-calculator-india",
 		"salary-hike-calculator",
+		"sales-tax-calculator",
 		"savings-goal-calculator",
 		"scientific-calculator",
 		"screen-recorder",
-		"search",
+		"screenshot-stitch-horizontal",
+		"screenshot-stitch-vertical",
+		"screenshot-studio",
+		"secret-generator",
+		"security-headers-checker",
 		"semver-calculator",
 		"semver-parser",
 		"sentence-case",
 		"sentence-counter",
 		"seo-title-meta-description-generator",
+		"sepia-filter",
 		"sequence-diagram-generator",
 		"serp-snippet-preview",
 		"sgpa-calculator",
-		"sha256-hash-generator",
+		"sharpen-image",
 		"shuffle-lines",
+		"signature-extractor",
 		"signature-generator",
 		"signature-resizer-under-20kb",
 		"simple-interest",
 		"sip-calculator",
+		"sitemap-generator",
 		"slug-generator",
 		"slug-to-text-converter",
 		"small-caps-text",
 		"smart-quotes",
 		"snake-case",
 		"snowflake-id-decoder",
+		"social-character-counter",
+		"social-image-maker",
+		"social-image-resizer",
 		"social-meta-validator",
+		"spacing-calculator",
+		"spam-word-checker",
 		"speaker-test",
 		"speech-to-text",
+		"speed-converter",
+		"sprite-sheet-generator",
 		"sql-formatter",
 		"sql-in-clause",
 		"sql-minifier",
 		"sqlite-playground",
 		"ssc-photo-resizer",
 		"ssc-signature-resizer",
+		"ssh-key-generator",
+		"ssl-certificate-checker",
 		"standard-deviation",
 		"statistics-calculator",
 		"step-up-sip-calculator",
 		"stereo-to-mono",
+		"stopwatch",
 		"story-idea-generator",
 		"strikethrough-text",
 		"string-length-calculator",
@@ -572,28 +746,38 @@
 		"subtitle-to-text",
 		"sukanya-samriddhi-yojana-calculator",
 		"svg-optimizer",
+		"svg-to-png-converter",
+		"svg-viewer",
 		"swp-calculator",
 		"tdee-calculator",
 		"teleprompter",
+		"temperature-converter",
 		"terabox-downloader",
-		"terms",
 		"terms-and-conditions-generator",
 		"text-analyzer",
+		"text-chunk-splitter",
 		"text-cleaner",
 		"text-compare",
 		"text-repeater",
 		"text-reverser",
+		"text-shadow-generator",
 		"text-to-ascii-converter",
 		"text-to-binary-converter",
-		"text-to-decimal-converter",
 		"text-to-handwriting",
 		"text-to-hex-converter",
 		"text-to-octal-converter",
+		"text-to-pdf",
 		"text-to-speech",
 		"text-to-tags-converter",
+		"thread-splitter",
+		"threshold-image",
+		"tiff-converter",
+		"tiff-to-pdf",
 		"tile-calculator",
 		"time-calculator",
+		"time-unit-converter",
 		"time-zone-converter",
+		"timer",
 		"timestamp-converter",
 		"tip-calculator",
 		"title-case",
@@ -601,8 +785,8 @@
 		"toml-to-json",
 		"toml-validator",
 		"tone-generator",
-		"tools-for-developers",
-		"top-10-json-tools-online",
+		"torque-converter",
+		"totp-generator",
 		"tsv-to-csv",
 		"tsv-to-json-converter",
 		"twitter-card-generator",
@@ -612,19 +796,26 @@
 		"unicode-converter",
 		"unicode-inspector",
 		"unicode-to-kruti-dev",
+		"unit-converter",
 		"unit-price",
+		"upc-barcode",
 		"upi-id-validator",
 		"upsc-photo-resizer",
 		"upsc-signature-resizer",
 		"upside-down-text",
 		"url-cleaner",
+		"url-decode",
+		"url-encode",
 		"url-encoder-decoder",
 		"url-extractor",
 		"url-normalizer",
+		"url-parser",
 		"user-agent-parser",
+		"utm-builder",
 		"uuid-generator",
 		"vat-calculator",
 		"vcard-merge",
+		"vcard-qr",
 		"vcard-split",
 		"vcard-to-csv",
 		"video-burn-subtitles",
@@ -643,63 +834,70 @@
 		"video-to-gif",
 		"video-trim",
 		"viewport-calculator",
+		"vignette-effect",
 		"voice-recorder",
+		"voltage-converter",
+		"volume-converter",
+		"volumetric-flow-rate-converter",
+		"water-intake-calculator",
+		"webcam-photo",
 		"webcam-recorder",
 		"webcam-test",
+		"webp-to-jpg-converter",
+		"webp-to-png-converter",
+		"website-cost-calculator",
+		"week-number",
+		"weight-converter",
+		"weighted-average",
+		"what-is-my-browser",
+		"what-is-my-ip-address",
+		"what-is-my-screen-resolution",
+		"what-is-my-user-agent",
+		"whatsapp-link-generator",
 		"whitespace-visualizer",
+		"wifi-qr",
+		"windows-window-frame",
 		"wkt-to-geojson",
 		"word-counter",
 		"word-frequency-counter",
 		"word-to-number-converter",
 		"word-to-pdf",
+		"working-days-calculator",
+		"world-clock",
+		"x-header-image",
+		"x-post-image",
 		"xlsx-split-sheets",
 		"xlsx-to-csv",
 		"xlsx-to-pdf",
 		"xml-formatter",
+		"xml-prompt-formatter",
+		"xml-sitemap-validator",
 		"xml-to-json-converter",
 		"xml-validator",
 		"xpath-tester",
 		"yaml-formatter",
 		"yaml-to-csv",
 		"yaml-to-json-converter",
+		"youtube-banner-image",
+		"youtube-description-generator",
+		"youtube-embed-code-generator",
+		"youtube-money-calculator",
+		"youtube-subscribe-link-generator",
+		"youtube-thumbnail-image",
+		"youtube-timestamp-link-generator",
+		"youtube-title-generator",
+		"youtube-title-length-checker",
+		"zip-create",
 		"zip-studio"
 	],
 	"stats": {
-		"75-attendance-calculator": {
-			"words": 755,
-			"shared": 0.002
-		},
-		"adsense-calculator": {
-			"words": 471,
-			"shared": 0
-		},
-		"age-calculator": {
-			"words": 650,
-			"shared": 0.008
-		},
-		"ai-image-detector": {
-			"words": 596,
-			"shared": 0.548
-		},
-		"ai-image-generator": {
-			"words": 592,
-			"shared": 0.56
-		},
-		"ai-persona-prompt-generator": {
-			"words": 574,
-			"shared": 0.584
-		},
 		"ai-text-detector": {
 			"words": 585,
-			"shared": 0.566
+			"shared": 0.55
 		},
 		"amazon-ses-api-key-tester": {
 			"words": 366,
 			"shared": 1
-		},
-		"angle-converter": {
-			"words": 631,
-			"shared": 0.013
 		},
 		"anthropic-api-key-tester": {
 			"words": 366,
@@ -713,301 +911,45 @@
 			"words": 292,
 			"shared": 0.914
 		},
-		"area-converter": {
-			"words": 576,
-			"shared": 0.004
-		},
-		"ascii-to-binary-converter": {
-			"words": 632,
-			"shared": 0.092
-		},
-		"ascii-to-text-converter": {
-			"words": 444,
-			"shared": 0.073
-		},
 		"attio-api-key-tester": {
 			"words": 337,
 			"shared": 1
-		},
-		"audio-tools": {
-			"words": 250,
-			"shared": 0.956
-		},
-		"average-calculator": {
-			"words": 684,
-			"shared": 0.022
-		},
-		"background-remover": {
-			"words": 854,
-			"shared": 0.009
-		},
-		"base64-to-image-converter": {
-			"words": 316,
-			"shared": 0.883
-		},
-		"base64-tool": {
-			"words": 844,
-			"shared": 0.013
-		},
-		"binary-to-ascii-converter": {
-			"words": 522,
-			"shared": 0.052
-		},
-		"binary-to-decimal-converter": {
-			"words": 476,
-			"shared": 0.077
-		},
-		"binary-to-hex-converter": {
-			"words": 478,
-			"shared": 0.065
-		},
-		"binary-to-octal-converter": {
-			"words": 457,
-			"shared": 0.096
-		},
-		"binary-to-text-converter": {
-			"words": 440,
-			"shared": 0.073
-		},
-		"bio-data-maker": {
-			"words": 739,
-			"shared": 0.005
-		},
-		"bio-generator": {
-			"words": 403,
-			"shared": 0.005
-		},
-		"bmi-calculator": {
-			"words": 760,
-			"shared": 0.005
-		},
-		"bmr-calculator": {
-			"words": 770,
-			"shared": 0.025
-		},
-		"body-fat-calculator": {
-			"words": 726,
-			"shared": 0.004
-		},
-		"breach-notification-generator": {
-			"words": 576,
-			"shared": 0.569
-		},
-		"break-even-calculator": {
-			"words": 710,
-			"shared": 0.003
 		},
 		"brevo-api-key-tester": {
 			"words": 337,
 			"shared": 1
 		},
-		"brick-calculator": {
-			"words": 895,
-			"shared": 0.002
-		},
-		"business-name-generator": {
-			"words": 422,
-			"shared": 0.01
-		},
-		"calorie-deficit-calculator": {
-			"words": 736,
-			"shared": 0.012
-		},
-		"car-loan-calculator": {
-			"words": 734,
-			"shared": 0
-		},
-		"case-converter": {
-			"words": 747,
-			"shared": 0.008
-		},
-		"cgpa-calculator": {
-			"words": 887,
-			"shared": 0.006
-		},
-		"cgpa-to-percentage-calculator": {
-			"words": 1044,
-			"shared": 0.01
-		},
 		"charge-converter": {
 			"words": 266,
 			"shared": 0.918
-		},
-		"circular-image-crop": {
-			"words": 673,
-			"shared": 0
 		},
 		"clearbit-api-key-tester": {
 			"words": 337,
 			"shared": 1
 		},
-		"client-proposal-generator": {
-			"words": 766,
-			"shared": 0.001
-		},
-		"code-formatter": {
-			"words": 432,
-			"shared": 0.024
-		},
 		"cohere-api-key-tester": {
 			"words": 337,
 			"shared": 1
-		},
-		"color-converter": {
-			"words": 258,
-			"shared": 0.952
-		},
-		"comma-separator": {
-			"words": 665,
-			"shared": 0.005
-		},
-		"compound-interest-calculator": {
-			"words": 707,
-			"shared": 0.016
-		},
-		"compress-image-to-100kb": {
-			"words": 310,
-			"shared": 1
-		},
-		"compress-image-to-10kb": {
-			"words": 310,
-			"shared": 1
-		},
-		"compress-image-to-200kb": {
-			"words": 310,
-			"shared": 1
-		},
-		"compress-image-to-20kb": {
-			"words": 852,
-			"shared": 0.074
-		},
-		"compress-image-to-30kb": {
-			"words": 310,
-			"shared": 1
-		},
-		"confidence-interval-calculator": {
-			"words": 749,
-			"shared": 0.004
-		},
-		"consent-management-generator": {
-			"words": 556,
-			"shared": 0.59
-		},
-		"convert-srt-to-vtt": {
-			"words": 887,
-			"shared": 0.015
-		},
-		"convert-vtt-to-srt": {
-			"words": 774,
-			"shared": 0.005
-		},
-		"cookie-consent-generator": {
-			"words": 577,
-			"shared": 0.568
 		},
 		"coresignal-api-key-tester": {
 			"words": 337,
 			"shared": 1
 		},
-		"cover-letter-generator": {
-			"words": 823,
-			"shared": 0.003
-		},
-		"cpm-calculator": {
-			"words": 623,
-			"shared": 0.01
-		},
-		"credit-card-generator": {
-			"words": 558,
-			"shared": 0.597
-		},
-		"credit-card-validator": {
-			"words": 558,
-			"shared": 0.581
-		},
-		"crontab-generator": {
-			"words": 915,
-			"shared": 0.001
-		},
 		"crunchbase-api-key-tester": {
 			"words": 337,
 			"shared": 1
 		},
-		"css-beautifier": {
-			"words": 410,
-			"shared": 0.029
-		},
-		"css-border-radius-generator": {
-			"words": 750,
-			"shared": 0.005
-		},
-		"css-gradient-generator": {
-			"words": 458,
-			"shared": 0.015
-		},
-		"css-minifier": {
-			"words": 437,
-			"shared": 0.033
-		},
-		"css-shadow-generator": {
-			"words": 442,
-			"shared": 0.016
-		},
-		"csv-to-json-converter": {
-			"words": 482,
-			"shared": 0.021
-		},
-		"cuet-photo-resizer": {
-			"words": 698,
-			"shared": 0.034
-		},
-		"currency-converter": {
-			"words": 770,
-			"shared": 0
-		},
-		"current-converter": {
-			"words": 463,
-			"shared": 0.002
-		},
 		"data-anonymization-report-generator": {
 			"words": 563,
-			"shared": 0.59
+			"shared": 0.509
 		},
 		"data-axle-api-key-tester": {
 			"words": 366,
 			"shared": 1
 		},
-		"data-breach-checker": {
-			"words": 597,
-			"shared": 0.541
-		},
-		"data-retention-policy-generator": {
-			"words": 570,
-			"shared": 0.578
-		},
 		"datanyze-api-key-tester": {
 			"words": 337,
 			"shared": 1
-		},
-		"date-difference-calculator": {
-			"words": 727,
-			"shared": 0.001
-		},
-		"decimal-to-binary-converter": {
-			"words": 436,
-			"shared": 0.195
-		},
-		"decimal-to-hex-converter": {
-			"words": 439,
-			"shared": 0.168
-		},
-		"decimal-to-octal-converter": {
-			"words": 428,
-			"shared": 0.225
-		},
-		"decimal-to-text-converter": {
-			"words": 444,
-			"shared": 0.19
 		},
 		"deepseek-api-key-tester": {
 			"words": 337,
@@ -1017,397 +959,69 @@
 			"words": 337,
 			"shared": 1
 		},
-		"disclaimer-generator": {
-			"words": 743,
-			"shared": 0.01
-		},
-		"discount-calculator": {
-			"words": 644,
-			"shared": 0.019
-		},
-		"dns-records-checker": {
-			"words": 717,
-			"shared": 0
-		},
-		"domain-name-generator": {
-			"words": 288,
-			"shared": 0.933
-		},
-		"domain-reputation-checker": {
-			"words": 571,
-			"shared": 0.568
-		},
-		"email-deliverability-checker": {
-			"words": 576,
-			"shared": 0.556
-		},
-		"email-header-analyzer": {
-			"words": 586,
-			"shared": 0.565
-		},
-		"email-preview-generator": {
-			"words": 572,
-			"shared": 0.568
-		},
-		"email-subject-line-tester": {
-			"words": 574,
-			"shared": 0.567
-		},
-		"email-validator": {
-			"words": 559,
-			"shared": 0.562
-		},
-		"emi-calculator": {
-			"words": 776,
-			"shared": 0.011
-		},
-		"emoji-text-generator": {
-			"words": 681,
-			"shared": 0.003
-		},
-		"energy-converter": {
-			"words": 639,
-			"shared": 0.006
-		},
 		"enrich-api-key-tester": {
 			"words": 337,
 			"shared": 1
 		},
-		"epf-calculator": {
-			"words": 822,
-			"shared": 0.001
-		},
 		"excuse-generator": {
 			"words": 511,
-			"shared": 0.676
-		},
-		"exif-reader": {
-			"words": 929,
-			"shared": 0.007
+			"shared": 0.67
 		},
 		"fake-chat-generator": {
 			"words": 415,
-			"shared": 0.002
-		},
-		"fancy-text-generator": {
-			"words": 570,
 			"shared": 0
-		},
-		"faq-schema-generator": {
-			"words": 730,
-			"shared": 0.003
-		},
-		"favicon-generator": {
-			"words": 252,
-			"shared": 0.952
-		},
-		"favicon-generator-pro": {
-			"words": 284,
-			"shared": 0.916
-		},
-		"fd-calculator-india": {
-			"words": 643,
-			"shared": 0.003
-		},
-		"font-generator": {
-			"words": 698,
-			"shared": 0.006
-		},
-		"food-cost-calculator": {
-			"words": 755,
-			"shared": 0.015
-		},
-		"form-image-size-checker": {
-			"words": 748,
-			"shared": 0.003
-		},
-		"frequency-converter": {
-			"words": 555,
-			"shared": 0.007
 		},
 		"freshdesk-api-key-tester": {
 			"words": 337,
 			"shared": 1
 		},
-		"fuel-cost-calculator": {
-			"words": 296,
-			"shared": 0.901
-		},
 		"fullcontact-api-key-tester": {
 			"words": 337,
 			"shared": 1
-		},
-		"gdpr-compliance-checker": {
-			"words": 566,
-			"shared": 0.559
 		},
 		"gemini-watermark-remover": {
 			"words": 287,
 			"shared": 0.901
 		},
-		"gif-generator": {
-			"words": 246,
-			"shared": 0.905
-		},
-		"google-business-profile-description-generator": {
-			"words": 716,
-			"shared": 0.001
-		},
 		"google-gemini-api-key-tester": {
 			"words": 366,
 			"shared": 1
-		},
-		"gpa-to-4-scale-converter": {
-			"words": 1159,
-			"shared": 0.005
-		},
-		"gratuity-calculator": {
-			"words": 830,
-			"shared": 0
 		},
 		"groq-api-key-tester": {
 			"words": 337,
 			"shared": 1
 		},
-		"gst-calculator": {
-			"words": 794,
-			"shared": 0.012
-		},
-		"guitar-tuner": {
-			"words": 926,
-			"shared": 0.009
-		},
-		"hashtag-generator": {
-			"words": 748,
-			"shared": 0.001
-		},
-		"hex-to-binary-converter": {
-			"words": 436,
-			"shared": 0.187
-		},
-		"hex-to-decimal-converter": {
-			"words": 432,
-			"shared": 0.231
-		},
-		"hex-to-rgb-converter": {
-			"words": 477,
-			"shared": 0.024
-		},
-		"hex-to-text-converter": {
-			"words": 454,
-			"shared": 0.093
-		},
 		"hg-insights-api-key-tester": {
 			"words": 366,
 			"shared": 1
 		},
-		"hindi-typing-tool": {
-			"words": 877,
-			"shared": 0.009
-		},
-		"home-loan-eligibility-calculator": {
-			"words": 806,
-			"shared": 0.008
-		},
-		"htaccess-redirect-generator": {
-			"words": 885,
-			"shared": 0
-		},
-		"html-beautifier": {
-			"words": 465,
-			"shared": 0.03
-		},
-		"html-decoder": {
-			"words": 714,
-			"shared": 0.004
-		},
-		"html-encoder": {
-			"words": 704,
-			"shared": 0.001
-		},
 		"html-minifier": {
 			"words": 298,
-			"shared": 0.031
-		},
-		"html-to-pdf": {
-			"words": 679,
-			"shared": 0.007
-		},
-		"html-to-xml-entities": {
-			"words": 492,
-			"shared": 0.002
+			"shared": 0.021
 		},
 		"hubspot-api-key-tester": {
 			"words": 600,
-			"shared": 0.609
-		},
-		"ibps-photo-resizer": {
-			"words": 677,
-			"shared": 0.016
-		},
-		"ico-to-png-converter": {
-			"words": 716,
-			"shared": 0.003
-		},
-		"ideal-body-weight-calculator": {
-			"words": 728,
-			"shared": 0.009
+			"shared": 0.608
 		},
 		"illuminance-converter": {
 			"words": 257,
 			"shared": 0.946
 		},
-		"image-color-picker-pro": {
-			"words": 851,
-			"shared": 0.004
-		},
-		"image-compressor": {
-			"words": 983,
-			"shared": 0.003
-		},
-		"image-converter": {
-			"words": 884,
-			"shared": 0.01
-		},
-		"image-dpi-converter": {
-			"words": 1187,
-			"shared": 0.025
-		},
-		"image-metadata-remover": {
-			"words": 515,
-			"shared": 0.66
-		},
-		"image-resizer": {
-			"words": 934,
-			"shared": 0.021
-		},
-		"image-to-base64": {
-			"words": 548,
-			"shared": 0.654
-		},
-		"image-to-pdf": {
-			"words": 620,
-			"shared": 0.023
-		},
-		"image-tools": {
-			"words": 540,
-			"shared": 0.622
-		},
-		"image-watermark": {
-			"words": 555,
-			"shared": 0.597
-		},
-		"income-tax-calculator": {
-			"words": 749,
-			"shared": 0.01
-		},
-		"inflation-calculator": {
-			"words": 718,
-			"shared": 0.001
-		},
-		"instagram-bio-generator": {
-			"words": 549,
-			"shared": 0.662
-		},
-		"instagram-caption-generator": {
-			"words": 693,
-			"shared": 0.001
-		},
 		"intercom-api-key-tester": {
 			"words": 577,
 			"shared": 0.594
 		},
-		"internet-speed-test": {
-			"words": 743,
-			"shared": 0.004
-		},
-		"internship-message-generator": {
-			"words": 760,
-			"shared": 0.001
-		},
-		"invoice-generator-india": {
-			"words": 828,
-			"shared": 0.009
-		},
-		"ip-address-lookup": {
-			"words": 630,
-			"shared": 0.008
-		},
-		"javascript-beautifier": {
-			"words": 435,
-			"shared": 0.023
-		},
-		"javascript-deobfuscator": {
-			"words": 469,
-			"shared": 0.002
-		},
-		"javascript-minifier": {
-			"words": 442,
-			"shared": 0.009
-		},
-		"javascript-notebook": {
-			"words": 1108,
-			"shared": 0.035
-		},
-		"javascript-obfuscator": {
-			"words": 473,
-			"shared": 0.007
-		},
-		"jee-photo-resizer": {
-			"words": 911,
-			"shared": 0.101
-		},
-		"jpg-converter": {
-			"words": 546,
-			"shared": 0.65
-		},
-		"jpg-to-pdf-exam-forms": {
-			"words": 783,
-			"shared": 0.012
-		},
-		"jpg-to-png-converter": {
-			"words": 546,
-			"shared": 0.662
-		},
-		"jpg-to-webp-converter": {
-			"words": 538,
-			"shared": 0.671
-		},
 		"json-formatter": {
 			"words": 372,
-			"shared": 0.027
-		},
-		"json-minify": {
-			"words": 431,
-			"shared": 0.033
+			"shared": 0.013
 		},
 		"json-to-csv-converter": {
 			"words": 346,
-			"shared": 0.006
-		},
-		"json-to-json-schema": {
-			"words": 482,
-			"shared": 0.011
-		},
-		"json-to-text-converter": {
-			"words": 293,
-			"shared": 0.01
-		},
-		"json-to-tsv-converter": {
-			"words": 393,
-			"shared": 0.01
-		},
-		"json-to-typescript": {
-			"words": 497,
-			"shared": 0.018
-		},
-		"json-to-xml-converter": {
-			"words": 360,
-			"shared": 0.006
+			"shared": 0.003
 		},
 		"json-to-yaml-converter": {
 			"words": 302,
-			"shared": 0.063
+			"shared": 0.033
 		},
 		"json-validator": {
 			"words": 347,
@@ -1415,787 +1029,123 @@
 		},
 		"json-viewer": {
 			"words": 307,
-			"shared": 0.01
-		},
-		"jwt-decoder": {
-			"words": 593,
-			"shared": 0.009
-		},
-		"keyword-density-checker": {
-			"words": 751,
-			"shared": 0.02
-		},
-		"kruti-dev-to-unicode": {
-			"words": 909,
-			"shared": 0.003
+			"shared": 0
 		},
 		"leadgenius-api-key-tester": {
 			"words": 571,
-			"shared": 0.628
+			"shared": 0.626
 		},
 		"leadspace-api-key-tester": {
 			"words": 571,
 			"shared": 0.627
 		},
-		"leave-application-generator": {
-			"words": 430,
-			"shared": 0.007
-		},
-		"length-converter": {
-			"words": 644,
-			"shared": 0
-		},
-		"line-sorter": {
-			"words": 715,
-			"shared": 0.009
-		},
-		"linkedin-headline-generator": {
-			"words": 670,
-			"shared": 0
-		},
-		"logo-generator": {
-			"words": 530,
-			"shared": 0.599
-		},
-		"logo-idea-generator": {
-			"words": 794,
-			"shared": 0.001
-		},
 		"loops-api-key-tester": {
 			"words": 574,
 			"shared": 0.638
 		},
-		"lorem-ipsum-generator": {
-			"words": 617,
-			"shared": 0.005
-		},
 		"love-calculator": {
 			"words": 608,
-			"shared": 0.537
+			"shared": 0.45
 		},
 		"lusha-api-key-tester": {
 			"words": 580,
 			"shared": 0.629
 		},
-		"macro-calculator": {
-			"words": 699,
-			"shared": 0.003
-		},
 		"mailgun-api-key-tester": {
 			"words": 577,
-			"shared": 0.625
-		},
-		"markdown-to-html": {
-			"words": 392,
-			"shared": 0
-		},
-		"markdown-to-pdf": {
-			"words": 619,
-			"shared": 0.005
-		},
-		"markdown-to-text": {
-			"words": 463,
-			"shared": 0.007
+			"shared": 0.623
 		},
 		"mattermark-api-key-tester": {
 			"words": 563,
 			"shared": 0.634
 		},
-		"sha256-hash-generator": {
-			"words": 465,
-			"shared": 0.006
-		},
 		"melissa-api-key-tester": {
 			"words": 569,
 			"shared": 0.641
 		},
-		"meta-tag-generator": {
-			"words": 789,
-			"shared": 0.003
-		},
-		"midjourney-prompt-builder": {
-			"words": 599,
-			"shared": 0.57
-		},
-		"mortgage-calculator": {
-			"words": 774,
-			"shared": 0.018
-		},
-		"neet-photo-resizer": {
-			"words": 891,
-			"shared": 0.044
-		},
-		"number-to-words-converter": {
-			"words": 792,
-			"shared": 0.003
-		},
-		"octal-to-binary-converter": {
-			"words": 515,
-			"shared": 0.194
-		},
-		"octal-to-decimal-converter": {
-			"words": 457,
-			"shared": 0.337
-		},
-		"octal-to-hex-converter": {
-			"words": 481,
-			"shared": 0.164
-		},
-		"octal-to-text-converter": {
-			"words": 415,
-			"shared": 0.192
-		},
-		"open-graph-generator": {
-			"words": 780,
-			"shared": 0.013
-		},
 		"openai-api-key-tester": {
 			"words": 582,
-			"shared": 0.604
-		},
-		"other-tools": {
-			"words": 253,
-			"shared": 0.95
-		},
-		"pace-converter": {
-			"words": 575,
-			"shared": 0.02
-		},
-		"paint-calculator": {
-			"words": 743,
-			"shared": 0.011
-		},
-		"pan-card-photo-resizer": {
-			"words": 769,
-			"shared": 0.007
-		},
-		"parts-per-converter": {
-			"words": 463,
-			"shared": 0.011
-		},
-		"passport-photo-maker": {
-			"words": 838,
-			"shared": 0.004
-		},
-		"password-generator": {
-			"words": 806,
-			"shared": 0.013
-		},
-		"password-strength-checker": {
-			"words": 574,
-			"shared": 0.574
-		},
-		"payment-reminder-generator": {
-			"words": 830,
-			"shared": 0.002
-		},
-		"paypal-fee-calculator": {
-			"words": 778,
-			"shared": 0.01
-		},
-		"pdf-compressor": {
-			"words": 639,
-			"shared": 0.011
-		},
-		"pdf-compressor-under-200kb": {
-			"words": 746,
-			"shared": 0.007
-		},
-		"pdf-editor": {
-			"words": 267,
-			"shared": 0.887
-		},
-		"pdf-grayscale": {
-			"words": 770,
-			"shared": 0.019
-		},
-		"pdf-merger": {
-			"words": 618,
-			"shared": 0.021
-		},
-		"pdf-metadata-editor": {
-			"words": 617,
-			"shared": 0.012
-		},
-		"pdf-page-numbers": {
-			"words": 789,
-			"shared": 0.019
-		},
-		"pdf-protect": {
-			"words": 916,
-			"shared": 0.008
-		},
-		"pdf-repair": {
-			"words": 263,
-			"shared": 0.861
-		},
-		"pdf-rotation": {
-			"words": 595,
-			"shared": 0.01
-		},
-		"pdf-splitter": {
-			"words": 647,
-			"shared": 0.017
-		},
-		"pdf-to-jpg-converter": {
-			"words": 612,
-			"shared": 0.023
-		},
-		"pdf-to-word": {
-			"words": 570,
-			"shared": 0.016
-		},
-		"pdf-tools": {
-			"words": 567,
-			"shared": 0.436
-		},
-		"pdf-unlocker": {
-			"words": 865,
-			"shared": 0.009
-		},
-		"pdf-watermark": {
-			"words": 643,
-			"shared": 0.022
+			"shared": 0.606
 		},
 		"people-data-labs-api-key-tester": {
 			"words": 584,
-			"shared": 0.566
-		},
-		"percentage-calculator": {
-			"words": 768,
-			"shared": 0.015
-		},
-		"phishing-url-checker": {
-			"words": 576,
-			"shared": 0.562
-		},
-		"photo-compressor-under-50kb": {
-			"words": 747,
-			"shared": 0.01
-		},
-		"photo-enhancer": {
-			"words": 512,
-			"shared": 0.648
-		},
-		"photo-name-date-editor": {
-			"words": 747,
-			"shared": 0.003
-		},
-		"pii-scrubber": {
-			"words": 566,
-			"shared": 0.568
+			"shared": 0.556
 		},
 		"pipedrive-api-key-tester": {
 			"words": 576,
-			"shared": 0.619
+			"shared": 0.615
 		},
 		"pipl-api-key-tester": {
 			"words": 569,
-			"shared": 0.626
-		},
-		"png-to-jpg-converter": {
-			"words": 561,
-			"shared": 0.657
-		},
-		"png-to-webp-converter": {
-			"words": 534,
-			"shared": 0.699
+			"shared": 0.623
 		},
 		"poetry-generator": {
 			"words": 559,
-			"shared": 0.591
+			"shared": 0.584
 		},
 		"postmark-api-key-tester": {
 			"words": 569,
-			"shared": 0.611
-		},
-		"power-converter": {
-			"words": 267,
-			"shared": 0.888
-		},
-		"pressure-converter": {
-			"words": 638,
-			"shared": 0
-		},
-		"privacy-policy-auditor": {
-			"words": 562,
-			"shared": 0.541
-		},
-		"privacy-policy-generator": {
-			"words": 862,
-			"shared": 0.006
-		},
-		"probability-calculator": {
-			"words": 751,
-			"shared": 0
+			"shared": 0.608
 		},
 		"product-description-generator": {
 			"words": 291,
 			"shared": 0.904
 		},
-		"profit-margin-calculator": {
-			"words": 669,
-			"shared": 0.02
-		},
-		"property-roi-calculator": {
-			"words": 706,
-			"shared": 0.003
-		},
-		"protein-intake-calculator": {
-			"words": 707,
-			"shared": 0.004
-		},
-		"qr-code-generator": {
-			"words": 822,
-			"shared": 0.004
-		},
-		"qr-code-reader": {
-			"words": 845,
-			"shared": 0.005
-		},
-		"random-name-generator": {
-			"words": 459,
-			"shared": 0.002
-		},
-		"random-word-generator": {
-			"words": 638,
-			"shared": 0
-		},
-		"rd-calculator": {
-			"words": 697,
-			"shared": 0.022
-		},
 		"reactive-power-converter": {
 			"words": 286,
 			"shared": 0.946
 		},
-		"refund-policy-generator": {
-			"words": 850,
-			"shared": 0.004
-		},
-		"remove-duplicate-lines": {
-			"words": 709,
-			"shared": 0.011
-		},
-		"remove-line-breaks": {
-			"words": 717,
-			"shared": 0.01
-		},
-		"remove-pages-from-pdf": {
-			"words": 653,
-			"shared": 0.025
-		},
-		"rent-affordability-calculator": {
-			"words": 640,
-			"shared": 0.002
-		},
-		"rent-receipt-generator": {
-			"words": 816,
-			"shared": 0.001
-		},
-		"required-marks-calculator": {
-			"words": 898,
-			"shared": 0.005
-		},
 		"resend-api-key-tester": {
 			"words": 556,
-			"shared": 0.642
-		},
-		"resignation-letter-generator": {
-			"words": 798,
-			"shared": 0
-		},
-		"resize-image-in-cm": {
-			"words": 1428,
-			"shared": 0.017
+			"shared": 0.641
 		},
 		"restaurant-menu-description-generator": {
 			"words": 293,
 			"shared": 0.904
 		},
-		"resume-ats-score-checker": {
-			"words": 898,
-			"shared": 0
-		},
-		"review-reply-generator": {
-			"words": 786,
-			"shared": 0
-		},
-		"rgb-to-hex-converter": {
-			"words": 507,
-			"shared": 0.023
-		},
-		"roi-calculator": {
-			"words": 264,
-			"shared": 0.904
-		},
-		"roman-numerals-converter": {
-			"words": 846,
-			"shared": 0
-		},
-		"rrb-group-d-photo-resizer": {
-			"words": 723,
-			"shared": 0.016
-		},
-		"salary-calculator-india": {
-			"words": 816,
-			"shared": 0.009
-		},
-		"sales-tax-calculator": {
-			"words": 549,
-			"shared": 0.633
-		},
-		"savings-goal-calculator": {
-			"words": 663,
-			"shared": 0.008
-		},
-		"security-headers-checker": {
-			"words": 562,
-			"shared": 0.565
-		},
 		"sendgrid-api-key-tester": {
 			"words": 559,
 			"shared": 0.649
-		},
-		"seo-title-meta-description-generator": {
-			"words": 763,
-			"shared": 0.001
-		},
-		"sgpa-calculator": {
-			"words": 817,
-			"shared": 0.007
-		},
-		"signature-resizer-under-20kb": {
-			"words": 1193,
-			"shared": 0.007
-		},
-		"sip-calculator": {
-			"words": 755,
-			"shared": 0.038
-		},
-		"sitemap-generator": {
-			"words": 275,
-			"shared": 0.886
 		},
 		"slogan-generator": {
 			"words": 265,
 			"shared": 0.892
 		},
-		"slug-generator": {
-			"words": 504,
-			"shared": 0.01
-		},
-		"slug-to-text-converter": {
-			"words": 654,
-			"shared": 0.009
-		},
 		"snov-io-api-key-tester": {
 			"words": 556,
 			"shared": 0.649
-		},
-		"spam-score-checker": {
-			"words": 565,
-			"shared": 0.58
-		},
-		"spam-word-checker": {
-			"words": 581,
-			"shared": 0.561
 		},
 		"sparkpost-api-key-tester": {
 			"words": 558,
 			"shared": 0.662
 		},
-		"speed-converter": {
-			"words": 553,
-			"shared": 0.665
-		},
 		"sql-formatter": {
 			"words": 528,
-			"shared": 0.019
-		},
-		"ssc-photo-resizer": {
-			"words": 1016,
-			"shared": 0.023
-		},
-		"ssl-certificate-checker": {
-			"words": 582,
-			"shared": 0.557
-		},
-		"string-length-calculator": {
-			"words": 627,
-			"shared": 0.011
+			"shared": 0.013
 		},
 		"stripe-api-key-tester": {
 			"words": 566,
 			"shared": 0.598
 		},
-		"svg-to-png-converter": {
-			"words": 543,
-			"shared": 0.671
-		},
-		"tdee-calculator": {
-			"words": 750,
-			"shared": 0.011
-		},
-		"temperature-converter": {
-			"words": 543,
-			"shared": 0.678
-		},
-		"terms-and-conditions-generator": {
-			"words": 965,
-			"shared": 0.005
-		},
-		"text-compare": {
-			"words": 684,
-			"shared": 0.003
-		},
-		"text-repeater": {
-			"words": 546,
-			"shared": 0.008
-		},
-		"text-reverser": {
-			"words": 587,
-			"shared": 0.016
-		},
-		"text-to-ascii-converter": {
-			"words": 566,
-			"shared": 0.107
-		},
-		"text-to-binary-converter": {
-			"words": 638,
-			"shared": 0.018
-		},
-		"text-to-decimal-converter": {
-			"words": 491,
-			"shared": 0.091
-		},
-		"text-to-handwriting": {
-			"words": 712,
-			"shared": 0.009
-		},
 		"text-to-hex-converter": {
 			"words": 486,
-			"shared": 0.065
-		},
-		"text-to-octal-converter": {
-			"words": 486,
-			"shared": 0.098
-		},
-		"text-to-speech": {
-			"words": 343,
-			"shared": 0
-		},
-		"text-to-tags-converter": {
-			"words": 603,
-			"shared": 0.005
-		},
-		"text-tools": {
-			"words": 567,
-			"shared": 0.606
-		},
-		"tile-calculator": {
-			"words": 764,
-			"shared": 0.003
-		},
-		"time-converter": {
-			"words": 552,
-			"shared": 0.661
-		},
-		"tip-calculator": {
-			"words": 809,
 			"shared": 0.004
-		},
-		"torque-converter": {
-			"words": 525,
-			"shared": 0.699
-		},
-		"tsv-to-json-converter": {
-			"words": 488,
-			"shared": 0.019
 		},
 		"twilio-api-key-tester": {
 			"words": 586,
 			"shared": 0.607
 		},
-		"twitter-card-generator": {
-			"words": 723,
-			"shared": 0.008
-		},
-		"unicode-to-kruti-dev": {
-			"words": 790,
-			"shared": 0
-		},
-		"upsc-photo-resizer": {
-			"words": 1003,
-			"shared": 0.063
-		},
-		"url-decode": {
-			"words": 535,
-			"shared": 0.619
-		},
-		"url-encode": {
-			"words": 537,
-			"shared": 0.598
-		},
 		"url-encoder-decoder": {
 			"words": 539,
-			"shared": 0.01
-		},
-		"url-parser": {
-			"words": 541,
-			"shared": 0.594
-		},
-		"url-shortener": {
-			"words": 566,
-			"shared": 0.577
-		},
-		"user-agent-parser": {
-			"words": 496,
-			"shared": 0
-		},
-		"utm-builder": {
-			"words": 554,
-			"shared": 0.585
+			"shared": 0.006
 		},
 		"uuid-generator": {
 			"words": 436,
-			"shared": 0.004
-		},
-		"video-converter": {
-			"words": 631,
-			"shared": 0.016
-		},
-		"video-editor": {
-			"words": 626,
-			"shared": 0.01
-		},
-		"video-tools": {
-			"words": 561,
-			"shared": 0.621
-		},
-		"voltage-converter": {
-			"words": 544,
-			"shared": 0.674
-		},
-		"volume-converter": {
-			"words": 545,
-			"shared": 0.667
-		},
-		"volumetric-flow-rate-converter": {
-			"words": 570,
-			"shared": 0.67
-		},
-		"water-intake-calculator": {
-			"words": 529,
-			"shared": 0.634
-		},
-		"webp-to-jpg-converter": {
-			"words": 537,
-			"shared": 0.682
-		},
-		"webp-to-png-converter": {
-			"words": 542,
-			"shared": 0.664
-		},
-		"website-cost-calculator": {
-			"words": 289,
-			"shared": 0.912
-		},
-		"weight-converter": {
-			"words": 539,
-			"shared": 0.671
-		},
-		"what-is-my-browser": {
-			"words": 539,
-			"shared": 0.61
-		},
-		"what-is-my-ip-address": {
-			"words": 552,
-			"shared": 0.641
-		},
-		"what-is-my-screen-resolution": {
-			"words": 561,
-			"shared": 0.627
-		},
-		"what-is-my-user-agent": {
-			"words": 548,
-			"shared": 0.632
-		},
-		"whatsapp-link-generator": {
-			"words": 548,
-			"shared": 0.634
-		},
-		"word-counter": {
-			"words": 832,
-			"shared": 0.011
-		},
-		"word-frequency-counter": {
-			"words": 658,
-			"shared": 0.005
-		},
-		"word-to-number-converter": {
-			"words": 572,
-			"shared": 0
-		},
-		"word-to-pdf": {
-			"words": 584,
-			"shared": 0.017
-		},
-		"working-days-calculator": {
-			"words": 539,
-			"shared": 0.597
-		},
-		"xml-formatter": {
-			"words": 553,
-			"shared": 0.031
-		},
-		"xml-to-json-converter": {
-			"words": 541,
-			"shared": 0.011
-		},
-		"yaml-to-json-converter": {
-			"words": 466,
-			"shared": 0.021
-		},
-		"youtube-description-generator": {
-			"words": 541,
-			"shared": 0.647
-		},
-		"youtube-embed-code-generator": {
-			"words": 557,
-			"shared": 0.624
-		},
-		"youtube-money-calculator": {
-			"words": 541,
-			"shared": 0.598
-		},
-		"youtube-subscribe-link-generator": {
-			"words": 556,
-			"shared": 0.61
+			"shared": 0.002
 		},
 		"youtube-thumbnail-downloader": {
 			"words": 545,
-			"shared": 0.487
-		},
-		"youtube-thumbnail-text-generator": {
-			"words": 540,
-			"shared": 0.671
-		},
-		"youtube-timestamp-link-generator": {
-			"words": 574,
-			"shared": 0.625
-		},
-		"youtube-title-capitalizer": {
-			"words": 552,
-			"shared": 0.628
-		},
-		"youtube-title-generator": {
-			"words": 544,
-			"shared": 0.664
-		},
-		"youtube-title-length-checker": {
-			"words": 564,
-			"shared": 0.591
+			"shared": 0.448
 		},
 		"zendesk-api-key-tester": {
 			"words": 562,
@@ -2205,185 +1155,37 @@
 			"words": 576,
 			"shared": 0.645
 		},
-		"color-palette-generator": {
-			"words": 438,
-			"shared": 0.077
-		},
-		"meme-generator": {
-			"words": 373,
-			"shared": 0.057
-		},
-		"story-idea-generator": {
-			"words": 415,
-			"shared": 0.033
-		},
-		"pixel-art-maker": {
-			"words": 362,
-			"shared": 0.044
-		},
-		"avatar-generator": {
-			"words": 345,
-			"shared": 0.042
-		},
 		"ai-video-summarizer": {
 			"words": 320,
-			"shared": 0.023
-		},
-		"audio-equalizer": {
-			"words": 632,
-			"shared": 0.006
-		},
-		"audio-joiner": {
-			"words": 629,
-			"shared": 0.024
-		},
-		"about": {
-			"words": 341,
-			"shared": 0.042
-		},
-		"blog": {
-			"words": 214,
-			"shared": 0
-		},
-		"contact": {
-			"words": 199,
-			"shared": 0
-		},
-		"search": {
-			"words": 234,
 			"shared": 0.013
-		},
-		"terms": {
-			"words": 266,
-			"shared": 0.008
 		},
 		"generators": {
-			"words": 314,
-			"shared": 0.035
-		},
-		"developer-tools": {
-			"words": 361,
-			"shared": 0.058
-		},
-		"privacy": {
-			"words": 389,
-			"shared": 0.046
-		},
-		"new-tools": {
-			"words": 277,
-			"shared": 0.028
-		},
-		"best-free-tools-for-students": {
-			"words": 266,
-			"shared": 0
-		},
-		"tools-for-developers": {
-			"words": 323,
-			"shared": 0.02
-		},
-		"ai-tools-alternatives-free": {
-			"words": 253,
-			"shared": 0.009
-		},
-		"best-free-alternative-to-chatgpt": {
-			"words": 251,
-			"shared": 0.013
-		},
-		"top-10-json-tools-online": {
-			"words": 332,
-			"shared": 0.013
-		},
-		"how-to-format-json-properly": {
-			"words": 293,
-			"shared": 0
-		},
-		"best-free-converters-in-2026": {
-			"words": 291,
+			"words": 276,
 			"shared": 0.007
 		},
-		"css-glassmorphism-generator": {
-			"words": 490,
-			"shared": 0.002
+		"developer-tools": {
+			"words": 263,
+			"shared": 0
 		},
 		"markdown-table-generator": {
 			"words": 407,
-			"shared": 0.01
-		},
-		"json-diff-checker": {
-			"words": 566,
-			"shared": 0.005
-		},
-		"ip-subnet-calculator": {
-			"words": 537,
-			"shared": 0.002
-		},
-		"freelance-hourly-rate-calculator": {
-			"words": 550,
 			"shared": 0
 		},
 		"ai-prompt-improver": {
 			"words": 594,
-			"shared": 0.572
-		},
-		"ai-token-counter": {
-			"words": 621,
-			"shared": 0.522
+			"shared": 0.566
 		},
 		"few-shot-formatter": {
 			"words": 581,
-			"shared": 0.585
-		},
-		"ffmpeg-command-generator": {
-			"words": 699,
-			"shared": 0
-		},
-		"image-prompt-extender": {
-			"words": 579,
-			"shared": 0.608
-		},
-		"llm-output-cleaner": {
-			"words": 583,
-			"shared": 0.494
-		},
-		"negative-prompt-generator": {
-			"words": 567,
-			"shared": 0.624
-		},
-		"prompt-a-b-comparator": {
-			"words": 569,
-			"shared": 0.631
-		},
-		"prompt-template-generator": {
-			"words": 566,
-			"shared": 0.624
-		},
-		"text-chunk-splitter": {
-			"words": 575,
-			"shared": 0.637
-		},
-		"xml-prompt-formatter": {
-			"words": 584,
-			"shared": 0.5
-		},
-		"ascii-art-generator": {
-			"words": 277,
-			"shared": 0.033
+			"shared": 0.425
 		},
 		"terabox-downloader": {
 			"words": 308,
 			"shared": 0
 		},
-		"dev-speed": {
-			"words": 345,
-			"shared": 0.003
-		},
-		"architecture-canvas": {
-			"words": 356,
-			"shared": 0
-		},
 		"url-extractor": {
 			"words": 484,
-			"shared": 0.015
+			"shared": 0.008
 		},
 		"email-extractor": {
 			"words": 447,
@@ -2391,219 +1193,327 @@
 		},
 		"phone-number-extractor": {
 			"words": 433,
-			"shared": 0.021
+			"shared": 0.019
 		},
 		"ip-address-extractor": {
 			"words": 425,
-			"shared": 0.019
+			"shared": 0.021
 		},
 		"domain-extractor": {
 			"words": 431,
-			"shared": 0.007
+			"shared": 0.009
 		},
 		"html-link-extractor": {
 			"words": 463,
-			"shared": 0.016
+			"shared": 0.011
 		},
 		"html-image-extractor": {
 			"words": 457,
 			"shared": 0.011
 		},
-		"html-meta-extractor": {
-			"words": 453,
-			"shared": 0.004
-		},
-		"json-path-extractor": {
-			"words": 847,
-			"shared": 0.01
-		},
-		"regex-extractor": {
-			"words": 444,
-			"shared": 0
-		},
 		"csv-column-extractor": {
 			"words": 486,
 			"shared": 0.006
 		},
+		"client-proposal-generator": {
+			"words": 766,
+			"shared": 0.001
+		},
 		"add-caption": {
-			"words": 300,
-			"shared": 0.948
+			"words": 559,
+			"shared": 0.026
 		},
 		"bold-text-generator": {
 			"words": 657,
+			"shared": 0.014
+		},
+		"pdf-protect": {
+			"words": 916,
 			"shared": 0.012
 		},
 		"audio-bpm-detector": {
 			"words": 626,
 			"shared": 0.011
 		},
+		"css-beautifier": {
+			"words": 410,
+			"shared": 0.029
+		},
 		"breadcrumb-schema-auditor": {
 			"words": 709,
-			"shared": 0.003
+			"shared": 0.007
 		},
 		"add-days": {
 			"words": 730,
-			"shared": 0.004
+			"shared": 0.01
+		},
+		"cuet-photo-resizer": {
+			"words": 698,
+			"shared": 0.035
+		},
+		"bmr-calculator": {
+			"words": 770,
+			"shared": 0.038
 		},
 		"benchmark-comparison": {
 			"words": 385,
 			"shared": 0.008
 		},
-		"background-generator": {
-			"words": 258,
-			"shared": 0.943
-		},
 		"decrypt-file": {
-			"words": 250,
-			"shared": 0.959
+			"words": 761,
+			"shared": 0.008
 		},
 		"batch-images": {
 			"words": 808,
-			"shared": 0.005
+			"shared": 0.014
+		},
+		"google-business-profile-description-generator": {
+			"words": 716,
+			"shared": 0.004
 		},
 		"add-text-to-image": {
-			"words": 301,
-			"shared": 0.939
+			"words": 629,
+			"shared": 0.018
 		},
 		"bubble-text": {
 			"words": 613,
-			"shared": 0.013
+			"shared": 0.018
+		},
+		"pdf-repair": {
+			"words": 736,
+			"shared": 0.007
 		},
 		"audio-converter": {
 			"words": 707,
-			"shared": 0.011
+			"shared": 0.018
+		},
+		"css-minifier": {
+			"words": 437,
+			"shared": 0.033
+		},
+		"angle-converter": {
+			"words": 631,
+			"shared": 0.013
+		},
+		"domain-name-generator": {
+			"words": 750,
+			"shared": 0.005
+		},
+		"break-even-calculator": {
+			"words": 710,
+			"shared": 0.004
+		},
+		"form-image-size-checker": {
+			"words": 748,
+			"shared": 0.004
+		},
+		"body-fat-calculator": {
+			"words": 726,
+			"shared": 0.004
 		},
 		"csv-analyzer": {
 			"words": 452,
 			"shared": 0.03
 		},
-		"clamp-generator": {
-			"words": 272,
-			"shared": 0.937
-		},
 		"decrypt-text": {
-			"words": 249,
-			"shared": 0.963
+			"words": 788,
+			"shared": 0.006
 		},
 		"batch-rename": {
-			"words": 253,
-			"shared": 0.951
+			"words": 759,
+			"shared": 0.012
 		},
 		"commission-calculator": {
 			"words": 532,
-			"shared": 0.002
+			"shared": 0.004
+		},
+		"hashtag-generator": {
+			"words": 748,
+			"shared": 0.003
 		},
 		"apng-extract-frames": {
-			"words": 294,
-			"shared": 0.916
+			"words": 661,
+			"shared": 0.031
 		},
 		"camel-case": {
 			"words": 659,
 			"shared": 0.012
 		},
+		"pdf-unlocker": {
+			"words": 865,
+			"shared": 0.016
+		},
 		"audio-fade": {
 			"words": 637,
 			"shared": 0.011
 		},
+		"html-beautifier": {
+			"words": 465,
+			"shared": 0.033
+		},
 		"heading-hierarchy": {
 			"words": 754,
+			"shared": 0.014
+		},
+		"brick-calculator": {
+			"words": 895,
 			"shared": 0.006
+		},
+		"ibps-photo-resizer": {
+			"words": 677,
+			"shared": 0.028
+		},
+		"ideal-body-weight-calculator": {
+			"words": 728,
+			"shared": 0.009
 		},
 		"csv-append-by-header": {
 			"words": 685,
 			"shared": 0.007
 		},
 		"encrypt-file": {
-			"words": 249,
-			"shared": 0.936
+			"words": 803,
+			"shared": 0.023
 		},
 		"duplicate-files": {
-			"words": 274,
-			"shared": 0.955
+			"words": 640,
+			"shared": 0.005
 		},
 		"conversion-rate": {
 			"words": 548,
 			"shared": 0.004
 		},
+		"payment-reminder-generator": {
+			"words": 830,
+			"shared": 0.002
+		},
 		"apng-maker": {
-			"words": 273,
-			"shared": 0.882
+			"words": 724,
+			"shared": 0.017
 		},
 		"character-counter": {
 			"words": 899,
-			"shared": 0
+			"shared": 0.007
 		},
 		"base64-to-pdf": {
-			"words": 280,
-			"shared": 0.926
+			"words": 602,
+			"shared": 0.015
 		},
 		"audio-inspector": {
 			"words": 605,
 			"shared": 0.005
+		},
+		"javascript-beautifier": {
+			"words": 435,
+			"shared": 0.023
 		},
 		"aspect-ratio": {
 			"words": 590,
 			"shared": 0.013
 		},
 		"json-ld-builder": {
-			"words": 253,
-			"shared": 0.951
+			"words": 688,
+			"shared": 0.009
+		},
+		"calorie-deficit-calculator": {
+			"words": 736,
+			"shared": 0.012
+		},
+		"jee-photo-resizer": {
+			"words": 911,
+			"shared": 0.101
+		},
+		"macro-calculator": {
+			"words": 699,
+			"shared": 0.003
 		},
 		"csv-chart": {
 			"words": 422,
-			"shared": 0.015
+			"shared": 0.027
+		},
+		"color-converter": {
+			"words": 714,
+			"shared": 0.024
 		},
 		"encrypt-text": {
-			"words": 248,
-			"shared": 0.95
+			"words": 806,
+			"shared": 0.01
 		},
 		"file-compare": {
-			"words": 251,
-			"shared": 0.942
+			"words": 680,
+			"shared": 0.008
 		},
 		"cpc-calculator": {
 			"words": 514,
 			"shared": 0.002
 		},
 		"avif-to-jpg": {
-			"words": 266,
-			"shared": 1
+			"words": 600,
+			"shared": 0.024
+		},
+		"comma-separator": {
+			"words": 665,
+			"shared": 0.005
 		},
 		"cbz-to-pdf": {
-			"words": 280,
-			"shared": 0.934
+			"words": 567,
+			"shared": 0.024
 		},
 		"audio-noise-gate": {
 			"words": 705,
-			"shared": 0.016
+			"shared": 0.02
+		},
+		"javascript-minifier": {
+			"words": 442,
+			"shared": 0.014
+		},
+		"average-calculator": {
+			"words": 684,
+			"shared": 0.026
 		},
 		"json-ld-checker": {
-			"words": 280,
-			"shared": 0.938
+			"words": 688,
+			"shared": 0.006
+		},
+		"car-loan-calculator": {
+			"words": 734,
+			"shared": 0.003
+		},
+		"jpg-to-pdf-exam-forms": {
+			"words": 783,
+			"shared": 0.013
+		},
+		"tdee-calculator": {
+			"words": 750,
+			"shared": 0.011
 		},
 		"csv-cleaner": {
 			"words": 419,
-			"shared": 0.026
+			"shared": 0.036
 		},
 		"contrast-checker": {
-			"words": 257,
-			"shared": 0.867
+			"words": 758,
+			"shared": 0.003
 		},
 		"file-hash": {
-			"words": 300,
-			"shared": 0.956
-		},
-		"file-size-analyzer": {
-			"words": 276,
-			"shared": 0.946
+			"words": 784,
+			"shared": 0.023
 		},
 		"credit-note": {
 			"words": 624,
 			"shared": 0.003
 		},
+		"qr-code-reader": {
+			"words": 845,
+			"shared": 0.006
+		},
 		"avif-to-png": {
-			"words": 266,
-			"shared": 1
+			"words": 590,
+			"shared": 0.037
+		},
+		"html-to-pdf": {
+			"words": 679,
+			"shared": 0.015
 		},
 		"audio-pitch": {
 			"words": 695,
@@ -2611,95 +1521,131 @@
 		},
 		"barcode-generator": {
 			"words": 875,
-			"shared": 0.009
+			"shared": 0.015
+		},
+		"keyword-density-checker": {
+			"words": 751,
+			"shared": 0.022
+		},
+		"cgpa-calculator": {
+			"words": 887,
+			"shared": 0.01
+		},
+		"neet-photo-resizer": {
+			"words": 891,
+			"shared": 0.05
 		},
 		"csv-column-redactor": {
 			"words": 416,
 			"shared": 0.029
 		},
 		"css-blob-generator": {
-			"words": 269,
-			"shared": 0.945
+			"words": 644,
+			"shared": 0.008
 		},
 		"key-pair-generator": {
-			"words": 276,
-			"shared": 0.928
+			"words": 761,
+			"shared": 0.013
 		},
 		"file-type-detector": {
-			"words": 277,
-			"shared": 0.937
+			"words": 810,
+			"shared": 0.003
 		},
 		"ctr-calculator": {
 			"words": 472,
-			"shared": 0.013
+			"shared": 0.015
+		},
+		"refund-policy-generator": {
+			"words": 850,
+			"shared": 0.004
+		},
+		"base64-to-image-converter": {
+			"words": 724,
+			"shared": 0.01
+		},
+		"cover-letter-generator": {
+			"words": 823,
+			"shared": 0.004
 		},
 		"pdf-add-blank-page": {
-			"words": 300,
-			"shared": 0.96
+			"words": 501,
+			"shared": 0.006
 		},
 		"audio-spectrogram": {
 			"words": 653,
-			"shared": 0.002
+			"shared": 0.003
 		},
 		"llms-txt-generator": {
 			"words": 730,
-			"shared": 0.004
+			"shared": 0.01
 		},
 		"duration-calculator": {
 			"words": 629,
-			"shared": 0.018
+			"shared": 0.022
+		},
+		"pan-card-photo-resizer": {
+			"words": 769,
+			"shared": 0.013
 		},
 		"csv-compare-by-key": {
 			"words": 740,
-			"shared": 0.01
+			"shared": 0.011
 		},
 		"css-button-generator": {
-			"words": 272,
-			"shared": 0.933
+			"words": 705,
+			"shared": 0.004
 		},
 		"passphrase-generator": {
-			"words": 245,
-			"shared": 0.963
+			"words": 805,
+			"shared": 0.004
 		},
 		"folder-inspector": {
 			"words": 741,
-			"shared": 0.001
+			"shared": 0.01
 		},
 		"expense-report": {
 			"words": 569,
-			"shared": 0.004
+			"shared": 0.005
 		},
-		"batch-compress": {
-			"words": 249,
-			"shared": 0.965
+		"resignation-letter-generator": {
+			"words": 798,
+			"shared": 0.001
 		},
 		"cursive-text-generator": {
 			"words": 581,
-			"shared": 0.007
+			"shared": 0.012
 		},
 		"pdf-add-date": {
 			"words": 615,
-			"shared": 0.021
+			"shared": 0.023
 		},
 		"audio-speed": {
 			"words": 582,
-			"shared": 0.012
+			"shared": 0.015
+		},
+		"meta-tag-generator": {
+			"words": 789,
+			"shared": 0.004
 		},
 		"electricity-cost-calculator": {
 			"words": 704,
-			"shared": 0.009
+			"shared": 0.014
+		},
+		"passport-photo-maker": {
+			"words": 857,
+			"shared": 0.005
 		},
 		"csv-dedupe-by-column": {
 			"words": 663,
-			"shared": 0.009
+			"shared": 0.011
 		},
 		"css-clip-path-generator": {
 			"words": 797,
-			"shared": 0.004
+			"shared": 0.016
 		},
 		"pin-generator": {
-			"words": 245,
-			"shared": 0.967
+			"words": 750,
+			"shared": 0.008
 		},
 		"hex-viewer": {
 			"words": 789,
@@ -2707,59 +1653,75 @@
 		},
 		"invoice-hours": {
 			"words": 567,
-			"shared": 0
-		},
-		"batch-convert": {
-			"words": 249,
-			"shared": 0.96
+			"shared": 0.004
 		},
 		"pdf-annotate": {
-			"words": 249,
-			"shared": 0.955
+			"words": 624,
+			"shared": 0.018
 		},
 		"audio-tempo": {
 			"words": 695,
-			"shared": 0.045
+			"shared": 0.048
 		},
 		"ascii-table": {
 			"words": 621,
-			"shared": 0.008
+			"shared": 0.01
+		},
+		"confidence-interval-calculator": {
+			"words": 749,
+			"shared": 0.004
+		},
+		"open-graph-generator": {
+			"words": 780,
+			"shared": 0.016
+		},
+		"epf-calculator": {
+			"words": 822,
+			"shared": 0.002
+		},
+		"pdf-compressor-under-200kb": {
+			"words": 746,
+			"shared": 0.007
 		},
 		"csv-delimiter-converter": {
 			"words": 405,
-			"shared": 0.033
+			"shared": 0.036
 		},
 		"css-filter-generator": {
-			"words": 274,
-			"shared": 0.938
-		},
-		"random-base64": {
-			"words": 322,
-			"shared": 0.95
+			"words": 697,
+			"shared": 0.006
 		},
 		"zip-create": {
-			"words": 251,
-			"shared": 0.95
+			"words": 606,
+			"shared": 0.005
 		},
 		"markup-calculator": {
 			"words": 524,
 			"shared": 0.015
 		},
+		"review-reply-generator": {
+			"words": 786,
+			"shared": 0
+		},
 		"batch-crop": {
 			"words": 697,
-			"shared": 0.021
+			"shared": 0.029
 		},
 		"duplicate-word-finder": {
 			"words": 668,
 			"shared": 0.009
 		},
 		"pdf-attach-files": {
-			"words": 299,
-			"shared": 0.946
+			"words": 550,
+			"shared": 0.015
 		},
 		"audio-to-mp3": {
 			"words": 869,
-			"shared": 0.008
+			"shared": 0.018
+		},
+		"convert-srt-to-vtt": {
+			"words": 887,
+			"shared": 0.022
 		},
 		"resource-hints-generator": {
 			"words": 754,
@@ -2767,111 +1729,131 @@
 		},
 		"exponent-calculator": {
 			"words": 617,
-			"shared": 0.012
+			"shared": 0.014
+		},
+		"photo-compressor-under-50kb": {
+			"words": 747,
+			"shared": 0.013
 		},
 		"css-gradient-text-generator": {
-			"words": 297,
-			"shared": 0.942
+			"words": 674,
+			"shared": 0.007
 		},
 		"random-hex": {
-			"words": 270,
-			"shared": 0.967
+			"words": 733,
+			"shared": 0.004
 		},
 		"meeting-cost-calculator": {
 			"words": 652,
 			"shared": 0.006
-		},
-		"batch-resize": {
-			"words": 249,
-			"shared": 0.969
 		},
 		"extract-hashtags": {
 			"words": 622,
 			"shared": 0.005
 		},
 		"pdf-attachments": {
-			"words": 276,
-			"shared": 0.96
+			"words": 618,
+			"shared": 0.021
+		},
+		"audio-tools": {
+			"words": 250,
+			"shared": 0.956
 		},
 		"axios-generator": {
 			"words": 694,
-			"shared": 0.007
+			"shared": 0.009
+		},
+		"convert-vtt-to-srt": {
+			"words": 774,
+			"shared": 0.011
 		},
 		"robots-txt-generator": {
-			"words": 255,
-			"shared": 0.95
+			"words": 707,
+			"shared": 0.008
 		},
 		"factorial-calculator": {
 			"words": 588,
 			"shared": 0.01
 		},
+		"photo-name-date-editor": {
+			"words": 747,
+			"shared": 0.006
+		},
 		"csv-formatter": {
 			"words": 400,
-			"shared": 0.02
+			"shared": 0.025
 		},
 		"css-grid-generator": {
-			"words": 271,
-			"shared": 0.973
+			"words": 828,
+			"shared": 0
 		},
 		"random-string": {
-			"words": 272,
-			"shared": 0.963
+			"words": 776,
+			"shared": 0.007
 		},
 		"packing-slip": {
 			"words": 581,
-			"shared": 0.005
+			"shared": 0.007
 		},
 		"batch-rotate": {
-			"words": 250,
-			"shared": 0.965
+			"words": 631,
+			"shared": 0.025
 		},
 		"extract-mentions": {
 			"words": 616,
-			"shared": 0.003
+			"shared": 0.005
 		},
 		"pdf-bates": {
 			"words": 838,
-			"shared": 0.012
+			"shared": 0.014
 		},
 		"audio-trimmer": {
 			"words": 675,
-			"shared": 0.025
+			"shared": 0.027
 		},
 		"base32-encoder": {
 			"words": 602,
-			"shared": 0.002
+			"shared": 0.013
 		},
 		"countdown-timer": {
 			"words": 623,
-			"shared": 0.023
+			"shared": 0.005
 		},
 		"robots-txt-tester": {
-			"words": 254,
-			"shared": 0.95
+			"words": 775,
+			"shared": 0
+		},
+		"fd-calculator-india": {
+			"words": 643,
+			"shared": 0.008
+		},
+		"rrb-group-d-photo-resizer": {
+			"words": 723,
+			"shared": 0.019
 		},
 		"csv-join": {
 			"words": 413,
 			"shared": 0.013
 		},
 		"css-noise-generator": {
-			"words": 270,
-			"shared": 0.945
+			"words": 725,
+			"shared": 0.004
 		},
 		"rsa-key-generator": {
-			"words": 274,
-			"shared": 0.959
+			"words": 826,
+			"shared": 0.001
 		},
 		"proforma-invoice": {
 			"words": 565,
-			"shared": 0
+			"shared": 0.002
 		},
 		"blur-image": {
-			"words": 249,
-			"shared": 0.965
+			"words": 730,
+			"shared": 0.018
 		},
 		"extract-numbers": {
 			"words": 423,
-			"shared": 0.015
+			"shared": 0.017
 		},
 		"pdf-booklet": {
 			"words": 852,
@@ -2881,61 +1863,85 @@
 			"words": 634,
 			"shared": 0.013
 		},
+		"base64-tool": {
+			"words": 844,
+			"shared": 0.013
+		},
+		"cpm-calculator": {
+			"words": 623,
+			"shared": 0.01
+		},
+		"seo-title-meta-description-generator": {
+			"words": 763,
+			"shared": 0.008
+		},
+		"food-cost-calculator": {
+			"words": 755,
+			"shared": 0.017
+		},
+		"ssc-photo-resizer": {
+			"words": 1016,
+			"shared": 0.023
+		},
 		"csv-merge-columns": {
 			"words": 424,
 			"shared": 0.019
 		},
-		"css-pattern-generator": {
-			"words": 271,
-			"shared": 0.95
-		},
 		"secret-generator": {
-			"words": 273,
-			"shared": 0.95
+			"words": 800,
+			"shared": 0.006
 		},
 		"purchase-order": {
 			"words": 579,
 			"shared": 0.009
 		},
 		"bmp-to-png": {
-			"words": 275,
-			"shared": 0.987
+			"words": 600,
+			"shared": 0.01
+		},
+		"fancy-text-generator": {
+			"words": 570,
+			"shared": 0.002
 		},
 		"pdf-bookmarks-editor": {
-			"words": 277,
-			"shared": 0.951
+			"words": 656,
+			"shared": 0.022
 		},
 		"audio-waveform": {
 			"words": 655,
 			"shared": 0.006
 		},
+		"currency-converter": {
+			"words": 770,
+			"shared": 0.001
+		},
 		"fraction-calculator": {
 			"words": 657,
-			"shared": 0.008
+			"shared": 0.013
 		},
 		"csv-missing": {
 			"words": 667,
 			"shared": 0.008
 		},
 		"flexbox-generator": {
-			"words": 271,
-			"shared": 0.973
+			"words": 689,
+			"shared": 0.003
 		},
 		"ssh-key-generator": {
-			"words": 276,
-			"shared": 0.924
+			"words": 788,
+			"shared": 0.015
 		},
 		"browser-mockup": {
 			"words": 670,
-			"shared": 0.008
+			"shared": 0.017
 		},
 		"fancy-to-plain-text": {
 			"words": 716,
 			"shared": 0.001
 		},
 		"pdf-bookmarks-export": {
-			"words": 277,
-			"shared": 0.951
+			"words": 598,
+			"shared": 0.024
 		},
 		"binaural-beats": {
 			"words": 853,
@@ -2945,29 +1951,41 @@
 			"words": 721,
 			"shared": 0.008
 		},
+		"current-converter": {
+			"words": 463,
+			"shared": 0.011
+		},
 		"serp-snippet-preview": {
 			"words": 802,
-			"shared": 0.003
+			"shared": 0.005
+		},
+		"fuel-cost-calculator": {
+			"words": 664,
+			"shared": 0.008
 		},
 		"csv-pivot": {
 			"words": 380,
-			"shared": 0.052
+			"shared": 0.058
 		},
 		"font-inspector": {
-			"words": 256,
-			"shared": 0.933
+			"words": 757,
+			"shared": 0.016
 		},
 		"totp-generator": {
-			"words": 303,
-			"shared": 0.924
+			"words": 854,
+			"shared": 0.01
 		},
 		"receipt-generator": {
 			"words": 583,
 			"shared": 0.01
 		},
+		"circular-image-crop": {
+			"words": 673,
+			"shared": 0.009
+		},
 		"find-replace": {
 			"words": 761,
-			"shared": 0.008
+			"shared": 0.011
 		},
 		"pdf-change-password": {
 			"words": 619,
@@ -2983,31 +2001,35 @@
 		},
 		"dice-roller": {
 			"words": 653,
-			"shared": 0.012
+			"shared": 0.014
+		},
+		"sitemap-generator": {
+			"words": 694,
+			"shared": 0.01
 		},
 		"gcd-lcm": {
 			"words": 761,
-			"shared": 0.012
+			"shared": 0.013
 		},
 		"csv-sort-filter": {
 			"words": 662,
-			"shared": 0.006
+			"shared": 0.009
 		},
 		"font-pairing": {
-			"words": 255,
-			"shared": 0.956
+			"words": 710,
+			"shared": 0.007
 		},
 		"revenue-calculator": {
 			"words": 533,
 			"shared": 0.01
 		},
-		"colorize-image": {
-			"words": 250,
-			"shared": 0.947
+		"hindi-typing-tool": {
+			"words": 877,
+			"shared": 0.01
 		},
 		"pdf-color-adjust": {
 			"words": 776,
-			"shared": 0.025
+			"shared": 0.026
 		},
 		"extract-audio": {
 			"words": 756,
@@ -3015,31 +2037,51 @@
 		},
 		"social-meta-validator": {
 			"words": 726,
-			"shared": 0.014
+			"shared": 0.018
+		},
+		"gpa-to-4-scale-converter": {
+			"words": 1159,
+			"shared": 0.004
 		},
 		"csv-split-by-value": {
 			"words": 720,
-			"shared": 0.007
+			"shared": 0.014
 		},
 		"golden-ratio": {
-			"words": 284,
-			"shared": 0.939
+			"words": 666,
+			"shared": 0.006
 		},
 		"roas-calculator": {
 			"words": 526,
 			"shared": 0.004
 		},
+		"compress-image-to-100kb": {
+			"words": 656,
+			"shared": 0.015
+		},
 		"pdf-color-space": {
-			"words": 301,
-			"shared": 0.942
+			"words": 784,
+			"shared": 0.015
 		},
 		"frequency-sweep": {
 			"words": 880,
 			"shared": 0.006
 		},
+		"code-formatter": {
+			"words": 432,
+			"shared": 0.026
+		},
+		"disclaimer-generator": {
+			"words": 743,
+			"shared": 0.014
+		},
+		"twitter-card-generator": {
+			"words": 723,
+			"shared": 0.011
+		},
 		"grade-calculator": {
 			"words": 750,
-			"shared": 0.014
+			"shared": 0.02
 		},
 		"csv-split-column": {
 			"words": 408,
@@ -3049,29 +2091,57 @@
 			"words": 281,
 			"shared": 0.943
 		},
+		"compress-image-to-10kb": {
+			"words": 663,
+			"shared": 0.022
+		},
 		"html-to-markdown": {
 			"words": 418,
-			"shared": 0.017
+			"shared": 0.025
 		},
 		"pdf-compare": {
 			"words": 868,
-			"shared": 0.008
+			"shared": 0.011
+		},
+		"guitar-tuner": {
+			"words": 926,
+			"shared": 0.009
 		},
 		"code-point-converter": {
 			"words": 638,
-			"shared": 0.022
+			"shared": 0.024
+		},
+		"discount-calculator": {
+			"words": 644,
+			"shared": 0.027
+		},
+		"website-cost-calculator": {
+			"words": 690,
+			"shared": 0
+		},
+		"gratuity-calculator": {
+			"words": 830,
+			"shared": 0
 		},
 		"csv-to-geojson": {
 			"words": 369,
 			"shared": 0.014
 		},
 		"mesh-gradient-generator": {
-			"words": 277,
-			"shared": 0.964
+			"words": 741,
+			"shared": 0.008
+		},
+		"compress-image-to-200kb": {
+			"words": 626,
+			"shared": 0.02
+		},
+		"internship-message-generator": {
+			"words": 760,
+			"shared": 0.001
 		},
 		"pdf-crop": {
 			"words": 623,
-			"shared": 0.016
+			"shared": 0.023
 		},
 		"metronome": {
 			"words": 885,
@@ -3081,13 +2151,25 @@
 			"words": 395,
 			"shared": 0.005
 		},
+		"dns-records-checker": {
+			"words": 717,
+			"shared": 0.003
+		},
+		"home-loan-eligibility-calculator": {
+			"words": 806,
+			"shared": 0.005
+		},
 		"csv-to-html": {
 			"words": 415,
 			"shared": 0.027
 		},
 		"neo-brutalism-generator": {
-			"words": 256,
-			"shared": 0.947
+			"words": 697,
+			"shared": 0.003
+		},
+		"compress-image-to-20kb": {
+			"words": 852,
+			"shared": 0.095
 		},
 		"italic-text-generator": {
 			"words": 610,
@@ -3095,27 +2177,35 @@
 		},
 		"noise-generator": {
 			"words": 885,
-			"shared": 0.01
+			"shared": 0.012
 		},
 		"xml-sitemap-validator": {
-			"words": 274,
-			"shared": 0.9
+			"words": 669,
+			"shared": 0.003
+		},
+		"inflation-calculator": {
+			"words": 718,
+			"shared": 0.001
 		},
 		"csv-to-ics": {
 			"words": 412,
 			"shared": 0.017
 		},
 		"neumorphism-generator": {
-			"words": 256,
-			"shared": 0.951
+			"words": 664,
+			"shared": 0.013
+		},
+		"compress-image-to-30kb": {
+			"words": 658,
+			"shared": 0.011
 		},
 		"kebab-case": {
 			"words": 587,
-			"shared": 0.013
+			"shared": 0.017
 		},
 		"pdf-duplicate": {
-			"words": 249,
-			"shared": 0.959
+			"words": 520,
+			"shared": 0.024
 		},
 		"normalize-audio": {
 			"words": 616,
@@ -3127,7 +2217,11 @@
 		},
 		"dpi-calculator": {
 			"words": 661,
-			"shared": 0.016
+			"shared": 0.018
+		},
+		"invoice-generator-india": {
+			"words": 828,
+			"shared": 0.017
 		},
 		"csv-to-jsonl": {
 			"words": 390,
@@ -3135,15 +2229,23 @@
 		},
 		"noise-texture-generator": {
 			"words": 753,
-			"shared": 0.005
+			"shared": 0.007
 		},
 		"contact-sheet": {
 			"words": 792,
+			"shared": 0.014
+		},
+		"kruti-dev-to-unicode": {
+			"words": 909,
 			"shared": 0.005
+		},
+		"pdf-editor": {
+			"words": 765,
+			"shared": 0.021
 		},
 		"remove-silence": {
 			"words": 702,
-			"shared": 0.016
+			"shared": 0.018
 		},
 		"logarithm-calculator": {
 			"words": 676,
@@ -3154,20 +2256,20 @@
 			"shared": 0.031
 		},
 		"pattern-generator": {
-			"words": 257,
-			"shared": 0.947
+			"words": 620,
+			"shared": 0.006
 		},
 		"document-scanner": {
 			"words": 1012,
-			"shared": 0.005
+			"shared": 0.011
 		},
 		"line-counter": {
 			"words": 369,
 			"shared": 0
 		},
 		"pdf-export-annotations": {
-			"words": 276,
-			"shared": 0.959
+			"words": 702,
+			"shared": 0.016
 		},
 		"reverse-audio": {
 			"words": 564,
@@ -3175,23 +2277,27 @@
 		},
 		"cron-next-run-calculator": {
 			"words": 780,
-			"shared": 0.004
+			"shared": 0.008
+		},
+		"energy-converter": {
+			"words": 639,
+			"shared": 0.011
 		},
 		"modulo-calculator": {
 			"words": 639,
-			"shared": 0.014
+			"shared": 0.016
 		},
 		"csv-to-tsv": {
 			"words": 388,
-			"shared": 0.037
+			"shared": 0.034
 		},
 		"px-to-rem": {
 			"words": 676,
-			"shared": 0.01
+			"shared": 0.007
 		},
 		"duotone-generator": {
-			"words": 250,
-			"shared": 0.947
+			"words": 664,
+			"shared": 0.011
 		},
 		"line-numbers": {
 			"words": 432,
@@ -3199,31 +2305,59 @@
 		},
 		"pdf-extract": {
 			"words": 601,
-			"shared": 0.014
+			"shared": 0.019
 		},
 		"stereo-to-mono": {
 			"words": 708,
+			"shared": 0.007
+		},
+		"crontab-generator": {
+			"words": 915,
+			"shared": 0.002
+		},
+		"faq-schema-generator": {
+			"words": 730,
 			"shared": 0.004
+		},
+		"mortgage-calculator": {
+			"words": 774,
+			"shared": 0.022
 		},
 		"csv-to-vcard": {
 			"words": 423,
 			"shared": 0.017
 		},
 		"responsive-font-calculator": {
-			"words": 800,
-			"shared": 0.003
+			"words": 894,
+			"shared": 0.011
 		},
 		"edge-detection": {
 			"words": 760,
-			"shared": 0.004
+			"shared": 0.009
+		},
+		"line-sorter": {
+			"words": 715,
+			"shared": 0.01
 		},
 		"pdf-extract-odd-even": {
 			"words": 631,
-			"shared": 0.009
+			"shared": 0.01
+		},
+		"text-to-speech": {
+			"words": 738,
+			"shared": 0.003
 		},
 		"speech-to-text": {
-			"words": 354,
-			"shared": 0.015
+			"words": 683,
+			"shared": 0.009
+		},
+		"frequency-converter": {
+			"words": 555,
+			"shared": 0.011
+		},
+		"number-to-words-converter": {
+			"words": 792,
+			"shared": 0.026
 		},
 		"csv-to-xlsx": {
 			"words": 404,
@@ -3231,59 +2365,83 @@
 		},
 		"sequence-diagram-generator": {
 			"words": 762,
-			"shared": 0.006
+			"shared": 0.01
 		},
-		"emboss-image": {
-			"words": 246,
-			"shared": 0.964
+		"linkedin-headline-generator": {
+			"words": 670,
+			"shared": 0.005
 		},
 		"pdf-flatten": {
 			"words": 815,
-			"shared": 0.015
+			"shared": 0.028
 		},
 		"tone-generator": {
 			"words": 669,
 			"shared": 0.005
 		},
+		"css-border-radius-generator": {
+			"words": 750,
+			"shared": 0.012
+		},
 		"fuel-economy-converter": {
 			"words": 616,
-			"shared": 0.005
+			"shared": 0.013
 		},
 		"pace-calculator": {
 			"words": 654,
-			"shared": 0.02
+			"shared": 0.022
 		},
 		"csv-to-xml": {
 			"words": 394,
-			"shared": 0.028
+			"shared": 0.033
 		},
 		"spacing-calculator": {
-			"words": 258,
-			"shared": 0.943
+			"words": 671,
+			"shared": 0.008
+		},
+		"exif-reader": {
+			"words": 929,
+			"shared": 0.008
+		},
+		"lorem-ipsum-generator": {
+			"words": 617,
+			"shared": 0.005
 		},
 		"pdf-fonts": {
-			"words": 275,
-			"shared": 0.951
+			"words": 835,
+			"shared": 0.011
 		},
 		"voice-recorder": {
 			"words": 750,
-			"shared": 0.013
+			"shared": 0.017
+		},
+		"css-gradient-generator": {
+			"words": 458,
+			"shared": 0.017
+		},
+		"htaccess-redirect-generator": {
+			"words": 885,
+			"shared": 0.001
+		},
+		"paint-calculator": {
+			"words": 743,
+			"shared": 0.011
 		},
 		"csv-to-yaml": {
 			"words": 380,
 			"shared": 0.03
 		},
-		"svg-inspector": {
-			"words": 242,
-			"shared": 0.949
+		"favicon-generator": {
+			"words": 797,
+			"shared": 0.002
 		},
 		"markdown-diff": {
 			"words": 365,
 			"shared": 0.014
 		},
 		"pdf-form-creator": {
-			"words": 278,
-			"shared": 0.938
+			"words": 681,
+			"shared": 0.004
 		},
 		"css-playground": {
 			"words": 454,
@@ -3291,7 +2449,7 @@
 		},
 		"percentage-change": {
 			"words": 616,
-			"shared": 0.026
+			"shared": 0.024
 		},
 		"csv-transpose": {
 			"words": 360,
@@ -3299,47 +2457,71 @@
 		},
 		"svg-optimizer": {
 			"words": 887,
-			"shared": 0.002
+			"shared": 0.005
 		},
 		"online-markdown-editor": {
 			"words": 539,
-			"shared": 0
+			"shared": 0.01
 		},
 		"pdf-form-filler": {
 			"words": 691,
-			"shared": 0.006
+			"shared": 0.009
+		},
+		"css-shadow-generator": {
+			"words": 442,
+			"shared": 0.025
+		},
+		"internet-speed-test": {
+			"words": 743,
+			"shared": 0.004
 		},
 		"prime-checker": {
 			"words": 633,
-			"shared": 0.004
+			"shared": 0.009
 		},
 		"csv-unpivot": {
 			"words": 388,
 			"shared": 0.032
 		},
 		"svg-viewer": {
-			"words": 241,
-			"shared": 0.963
+			"words": 730,
+			"shared": 0.007
 		},
 		"film-grain": {
 			"words": 745,
-			"shared": 0.015
+			"shared": 0.018
 		},
 		"markdown-formatter": {
 			"words": 410,
 			"shared": 0.024
+		},
+		"pdf-grayscale": {
+			"words": 770,
+			"shared": 0.02
+		},
+		"csv-to-json-converter": {
+			"words": 482,
+			"shared": 0.029
+		},
+		"ip-address-lookup": {
+			"words": 630,
+			"shared": 0.008
+		},
+		"profit-margin-calculator": {
+			"words": 669,
+			"shared": 0.027
 		},
 		"csv-validator": {
 			"words": 409,
 			"shared": 0.022
 		},
 		"text-shadow-generator": {
-			"words": 279,
-			"shared": 0.951
+			"words": 617,
+			"shared": 0.01
 		},
 		"gamma-correction": {
 			"words": 739,
-			"shared": 0.014
+			"shared": 0.018
 		},
 		"markdown-link-extractor": {
 			"words": 665,
@@ -3347,7 +2529,7 @@
 		},
 		"pdf-header-footer": {
 			"words": 817,
-			"shared": 0.02
+			"shared": 0.03
 		},
 		"csv-to-sql": {
 			"words": 465,
@@ -3355,7 +2537,11 @@
 		},
 		"iso-8601-formatter": {
 			"words": 692,
-			"shared": 0.013
+			"shared": 0.014
+		},
+		"property-roi-calculator": {
+			"words": 706,
+			"shared": 0.004
 		},
 		"geojson-bounds": {
 			"words": 374,
@@ -3363,15 +2549,27 @@
 		},
 		"type-scale": {
 			"words": 726,
-			"shared": 0.003
+			"shared": 0.006
+		},
+		"markdown-to-pdf": {
+			"words": 619,
+			"shared": 0.005
 		},
 		"pdf-images": {
 			"words": 709,
-			"shared": 0.012
+			"shared": 0.025
 		},
 		"curl-converter": {
 			"words": 493,
 			"shared": 0.006
+		},
+		"length-converter": {
+			"words": 644,
+			"shared": 0.002
+		},
+		"protein-intake-calculator": {
+			"words": 707,
+			"shared": 0.004
 		},
 		"geojson-precision": {
 			"words": 366,
@@ -3379,15 +2577,19 @@
 		},
 		"viewport-calculator": {
 			"words": 672,
-			"shared": 0.012
+			"shared": 0.014
 		},
 		"gif-frames": {
-			"words": 263,
-			"shared": 0.892
+			"words": 647,
+			"shared": 0.021
+		},
+		"markdown-to-text": {
+			"words": 463,
+			"shared": 0.018
 		},
 		"pdf-interleave": {
 			"words": 802,
-			"shared": 0.006
+			"shared": 0.009
 		},
 		"curl-generator": {
 			"words": 447,
@@ -3395,79 +2597,119 @@
 		},
 		"quadratic-solver": {
 			"words": 759,
-			"shared": 0.004
+			"shared": 0.003
 		},
 		"geojson-to-csv": {
 			"words": 365,
 			"shared": 0.017
+		},
+		"gif-generator": {
+			"words": 716,
+			"shared": 0.023
 		},
 		"markdown-toc": {
 			"words": 776,
 			"shared": 0.004
 		},
 		"pdf-layers": {
-			"words": 253,
-			"shared": 0.938
+			"words": 526,
+			"shared": 0.004
 		},
 		"number-base-converter": {
 			"words": 709,
-			"shared": 0.004
+			"shared": 0.016
 		},
 		"ratio-calculator": {
-			"words": 256,
-			"shared": 0.941
+			"words": 648,
+			"shared": 0.019
 		},
 		"geojson-to-wkt": {
 			"words": 695,
-			"shared": 0.01
+			"shared": 0.021
 		},
 		"gif-to-png": {
-			"words": 264,
-			"shared": 0.986
+			"words": 617,
+			"shared": 0.023
 		},
 		"pdf-linearize": {
 			"words": 709,
-			"shared": 0.006
+			"shared": 0.013
+		},
+		"rd-calculator": {
+			"words": 697,
+			"shared": 0.027
 		},
 		"geojson-validator": {
 			"words": 382,
 			"shared": 0.005
 		},
 		"grayscale-image": {
-			"words": 250,
-			"shared": 0.956
+			"words": 716,
+			"shared": 0.022
 		},
 		"pdf-margins": {
-			"words": 301,
-			"shared": 0.942
+			"words": 547,
+			"shared": 0.013
+		},
+		"other-tools": {
+			"words": 253,
+			"shared": 0.95
+		},
+		"rent-affordability-calculator": {
+			"words": 640,
+			"shared": 0.002
 		},
 		"gpx-to-geojson": {
 			"words": 741,
-			"shared": 0.004
+			"shared": 0.006
 		},
 		"green-screen-remover": {
 			"words": 864,
-			"shared": 0.007
+			"shared": 0.009
+		},
+		"pdf-metadata-editor": {
+			"words": 617,
+			"shared": 0.012
+		},
+		"pace-converter": {
+			"words": 575,
+			"shared": 0.027
+		},
+		"required-marks-calculator": {
+			"words": 898,
+			"shared": 0.01
 		},
 		"ics-to-csv": {
 			"words": 367,
 			"shared": 0.024
 		},
 		"halftone-generator": {
-			"words": 246,
-			"shared": 0.96
+			"words": 815,
+			"shared": 0.004
+		},
+		"random-word-generator": {
+			"words": 638,
+			"shared": 0.002
 		},
 		"pdf-n-up": {
 			"words": 787,
-			"shared": 0.014
+			"shared": 0.02
+		},
+		"parts-per-converter": {
+			"words": 463,
+			"shared": 0.013
+		},
+		"roi-calculator": {
+			"words": 733,
+			"shared": 0.004
 		},
 		"json-canonicalize": {
 			"words": 403,
-			"shared": 0.01
+			"shared": 0.013
 		},
 		"hue-shift": {
 			"words": 731,
-			"shared": 0.011
+			"shared": 0.019
 		},
 		"readability-score": {
 			"words": 819,
@@ -3475,23 +2717,39 @@
 		},
 		"pdf-ocr-searchable": {
 			"words": 855,
-			"shared": 0.007
+			"shared": 0.009
 		},
 		"fetch-generator": {
 			"words": 710,
-			"shared": 0.007
+			"shared": 0.011
+		},
+		"paypal-fee-calculator": {
+			"words": 778,
+			"shared": 0.01
+		},
+		"roman-numerals-converter": {
+			"words": 846,
+			"shared": 0.001
 		},
 		"json-merge-patch": {
 			"words": 367,
 			"shared": 0.008
 		},
+		"ico-to-png-converter": {
+			"words": 716,
+			"shared": 0.011
+		},
 		"pdf-ocr-to-text": {
-			"words": 304,
-			"shared": 0.926
+			"words": 592,
+			"shared": 0.005
+		},
+		"power-converter": {
+			"words": 539,
+			"shared": 0.011
 		},
 		"rule-of-72": {
 			"words": 647,
-			"shared": 0.007
+			"shared": 0.01
 		},
 		"json-patch": {
 			"words": 383,
@@ -3499,35 +2757,51 @@
 		},
 		"image-auto-trim": {
 			"words": 764,
-			"shared": 0.003
+			"shared": 0.021
+		},
+		"remove-duplicate-lines": {
+			"words": 709,
+			"shared": 0.014
 		},
 		"pdf-organizer": {
 			"words": 849,
-			"shared": 0.012
+			"shared": 0.013
+		},
+		"pressure-converter": {
+			"words": 638,
+			"shared": 0.002
+		},
+		"salary-calculator-india": {
+			"words": 816,
+			"shared": 0.01
 		},
 		"image-border": {
 			"words": 750,
-			"shared": 0.021
+			"shared": 0.032
 		},
 		"remove-empty-lines": {
 			"words": 568,
-			"shared": 0.004
+			"shared": 0.006
 		},
 		"pdf-page-counter": {
-			"words": 276,
-			"shared": 0.942
+			"words": 683,
+			"shared": 0.013
 		},
 		"git-branch-name": {
 			"words": 432,
-			"shared": 0
+			"shared": 0.002
+		},
+		"privacy-policy-generator": {
+			"words": 862,
+			"shared": 0.018
+		},
+		"savings-goal-calculator": {
+			"words": 663,
+			"shared": 0.006
 		},
 		"json-pointer": {
 			"words": 381,
 			"shared": 0.016
-		},
-		"image-color-background-remover": {
-			"words": 299,
-			"shared": 0.952
 		},
 		"remove-extra-spaces": {
 			"words": 623,
@@ -3535,11 +2809,15 @@
 		},
 		"pdf-page-dimensions": {
 			"words": 797,
-			"shared": 0.014
+			"shared": 0.025
 		},
 		"git-commands": {
 			"words": 699,
 			"shared": 0.001
+		},
+		"probability-calculator": {
+			"words": 751,
+			"shared": 0
 		},
 		"scientific-calculator": {
 			"words": 740,
@@ -3551,23 +2829,39 @@
 		},
 		"image-color-blindness": {
 			"words": 784,
-			"shared": 0
+			"shared": 0.01
+		},
+		"remove-line-breaks": {
+			"words": 717,
+			"shared": 0.016
 		},
 		"pdf-page-labels": {
-			"words": 277,
-			"shared": 0.942
+			"words": 555,
+			"shared": 0.002
 		},
 		"github-url-parser": {
 			"words": 617,
 			"shared": 0.007
 		},
+		"sgpa-calculator": {
+			"words": 817,
+			"shared": 0.005
+		},
 		"json-repair": {
 			"words": 436,
 			"shared": 0.012
 		},
+		"image-color-picker-pro": {
+			"words": 851,
+			"shared": 0.018
+		},
 		"repeated-phrase-finder": {
 			"words": 675,
 			"shared": 0.006
+		},
+		"pdf-page-numbers": {
+			"words": 789,
+			"shared": 0.023
 		},
 		"gitignore-generator": {
 			"words": 674,
@@ -3575,107 +2869,127 @@
 		},
 		"random-color": {
 			"words": 593,
-			"shared": 0.002
+			"shared": 0.01
 		},
 		"simple-interest": {
 			"words": 631,
-			"shared": 0.015
+			"shared": 0.022
 		},
 		"json-schema-validator": {
 			"words": 464,
 			"shared": 0.014
 		},
 		"image-combine": {
-			"words": 250,
-			"shared": 0.956
+			"words": 607,
+			"shared": 0.019
+		},
+		"resume-ats-score-checker": {
+			"words": 898,
+			"shared": 0
 		},
 		"pdf-presentation": {
 			"words": 764,
-			"shared": 0.011
+			"shared": 0.012
 		},
 		"random-number": {
 			"words": 745,
-			"shared": 0.011
+			"shared": 0.012
 		},
 		"json-stats": {
 			"words": 380,
 			"shared": 0.008
 		},
 		"image-compare": {
-			"words": 252,
-			"shared": 0.952
+			"words": 670,
+			"shared": 0.021
 		},
 		"reverse-lines": {
 			"words": 425,
 			"shared": 0.012
 		},
 		"pdf-remove-annotations": {
-			"words": 277,
-			"shared": 0.942
+			"words": 539,
+			"shared": 0.002
 		},
 		"random-picker": {
-			"words": 252,
-			"shared": 0.95
+			"words": 660,
+			"shared": 0.015
+		},
+		"tile-calculator": {
+			"words": 764,
+			"shared": 0.003
 		},
 		"json-structural-diff": {
 			"words": 411,
 			"shared": 0.027
 		},
 		"image-crop": {
-			"words": 250,
-			"shared": 0.956
+			"words": 705,
+			"shared": 0.028
 		},
 		"sentence-case": {
 			"words": 742,
 			"shared": 0.01
 		},
 		"pdf-resize": {
-			"words": 277,
-			"shared": 0.943
+			"words": 568,
+			"shared": 0.02
 		},
 		"hash-generator": {
-			"words": 434,
-			"shared": 0.015
+			"words": 789,
+			"shared": 0.019
 		},
 		"random-team-maker": {
 			"words": 627,
-			"shared": 0.01
+			"shared": 0.016
 		},
 		"time-calculator": {
 			"words": 692,
-			"shared": 0.012
+			"shared": 0.019
 		},
 		"json-to-jsonl": {
 			"words": 366,
 			"shared": 0.031
 		},
 		"image-dimensions": {
-			"words": 249,
-			"shared": 0.952
+			"words": 650,
+			"shared": 0.02
 		},
 		"sentence-counter": {
 			"words": 363,
-			"shared": 0.006
+			"shared": 0.025
 		},
 		"pdf-restrict": {
 			"words": 795,
-			"shared": 0.01
+			"shared": 0.008
+		},
+		"tip-calculator": {
+			"words": 809,
+			"shared": 0.006
 		},
 		"json-to-markdown-table": {
 			"words": 392,
-			"shared": 0.04
+			"shared": 0.043
+		},
+		"image-dpi-converter": {
+			"words": 1187,
+			"shared": 0.025
 		},
 		"shuffle-lines": {
 			"words": 612,
-			"shared": 0.008
+			"shared": 0.003
 		},
 		"pdf-reverse": {
 			"words": 543,
-			"shared": 0.01
+			"shared": 0.013
+		},
+		"html-decoder": {
+			"words": 714,
+			"shared": 0.004
 		},
 		"relative-time": {
 			"words": 612,
-			"shared": 0.002
+			"shared": 0.005
 		},
 		"unit-price": {
 			"words": 672,
@@ -3683,215 +2997,367 @@
 		},
 		"json5-to-json": {
 			"words": 369,
-			"shared": 0.038
+			"shared": 0.035
 		},
 		"image-effects": {
-			"words": 253,
-			"shared": 0.948
+			"words": 799,
+			"shared": 0.01
+		},
+		"slug-to-text-converter": {
+			"words": 654,
+			"shared": 0.014
+		},
+		"pdf-rotation": {
+			"words": 595,
+			"shared": 0.019
+		},
+		"html-encoder": {
+			"words": 704,
+			"shared": 0.004
 		},
 		"resolution-calculator": {
 			"words": 591,
-			"shared": 0.005
+			"shared": 0.007
 		},
 		"vat-calculator": {
 			"words": 584,
-			"shared": 0.004
+			"shared": 0.007
 		},
 		"jsonc-to-json": {
 			"words": 389,
 			"shared": 0.019
 		},
 		"image-filters": {
-			"words": 251,
-			"shared": 0.948
+			"words": 755,
+			"shared": 0.005
 		},
 		"small-caps-text": {
 			"words": 618,
 			"shared": 0.005
 		},
 		"pdf-screenshot": {
-			"words": 254,
-			"shared": 0.934
-		},
-		"sqlite-playground": {
-			"words": 227,
-			"shared": 0
-		},
-		"3d-model-viewer": {
-			"words": 209,
-			"shared": 0
-		},
-		"mermaid-diagram-editor": {
-			"words": 208,
-			"shared": 0
-		},
-		"aes-encrypt": {
-			"words": 214,
-			"shared": 0
-		},
-		"zip-studio": {
-			"words": 204,
-			"shared": 0
-		},
-		"file-inspector": {
-			"words": 189,
-			"shared": 0
-		},
-		"heic-converter": {
-			"words": 194,
-			"shared": 0.005
-		},
-		"image-ocr": {
-			"words": 195,
-			"shared": 0
-		},
-		"pdf-verify-signatures": {
-			"words": 190,
-			"shared": 0
-		},
-		"pdf-redact": {
-			"words": 667,
-			"shared": 0.009
-		},
-		"image-layer-editor": {
-			"words": 168,
-			"shared": 0
-		},
-		"csv-studio": {
-			"words": 170,
-			"shared": 0
-		},
-		"hra-exemption-calculator": {
-			"words": 907,
-			"shared": 0.001
-		},
-		"ppf-calculator": {
-			"words": 825,
-			"shared": 0.005
+			"words": 699,
+			"shared": 0.027
 		},
 		"step-up-sip-calculator": {
 			"words": 764,
-			"shared": 0.026
+			"shared": 0.007
 		},
 		"cagr-calculator": {
 			"words": 783,
-			"shared": 0.012
+			"shared": 0.009
 		},
 		"time-zone-converter": {
 			"words": 1016,
 			"shared": 0.002
 		},
-		"pomodoro-timer": {
-			"words": 959,
-			"shared": 0.016
+		"3d-model-viewer": {
+			"words": 739,
+			"shared": 0.006
 		},
-		"nps-calculator": {
-			"words": 297,
-			"shared": 0
+		"75-attendance-calculator": {
+			"words": 971,
+			"shared": 0.009
 		},
-		"sukanya-samriddhi-yojana-calculator": {
-			"words": 271,
-			"shared": 0
+		"adsense-calculator": {
+			"words": 712,
+			"shared": 0.007
 		},
-		"notice-period-calculator": {
-			"words": 284,
-			"shared": 0
+		"age-calculator": {
+			"words": 665,
+			"shared": 0.005
 		},
-		"salary-hike-calculator": {
-			"words": 260,
-			"shared": 0
+		"ai-image-detector": {
+			"words": 785,
+			"shared": 0.006
 		},
-		"marks-to-percentage-calculator": {
-			"words": 227,
-			"shared": 0
+		"ai-image-generator": {
+			"words": 771,
+			"shared": 0.009
 		},
-		"ifsc-code-validator": {
-			"words": 262,
-			"shared": 0
+		"ai-token-counter": {
+			"words": 676,
+			"shared": 0.009
 		},
-		"upi-id-validator": {
-			"words": 252,
-			"shared": 0
+		"architecture-canvas": {
+			"words": 724,
+			"shared": 0.014
 		},
-		"indian-number-formatter": {
-			"words": 204,
+		"area-converter": {
+			"words": 739,
+			"shared": 0.005
+		},
+		"ascii-art-generator": {
+			"words": 740,
+			"shared": 0.01
+		},
+		"ascii-to-text-converter": {
+			"words": 575,
+			"shared": 0.007
+		},
+		"audio-equalizer": {
+			"words": 632,
+			"shared": 0.006
+		},
+		"audio-joiner": {
+			"words": 629,
+			"shared": 0.027
+		},
+		"avatar-generator": {
+			"words": 642,
+			"shared": 0.006
+		},
+		"background-remover": {
+			"words": 911,
+			"shared": 0.012
+		},
+		"binary-to-decimal-converter": {
+			"words": 523,
+			"shared": 0.014
+		},
+		"binary-to-hex-converter": {
+			"words": 478,
+			"shared": 0.02
+		},
+		"binary-to-octal-converter": {
+			"words": 451,
+			"shared": 0.023
+		},
+		"binary-to-text-converter": {
+			"words": 593,
+			"shared": 0.031
+		},
+		"bio-data-maker": {
+			"words": 788,
+			"shared": 0.008
+		},
+		"bio-generator": {
+			"words": 742,
+			"shared": 0.009
+		},
+		"bmi-calculator": {
+			"words": 693,
+			"shared": 0.013
+		},
+		"breach-notification-generator": {
+			"words": 836,
+			"shared": 0.009
+		},
+		"business-name-generator": {
+			"words": 773,
+			"shared": 0.007
+		},
+		"caesar-cipher": {
+			"words": 1406,
+			"shared": 0.006
+		},
+		"case-converter": {
+			"words": 747,
+			"shared": 0.012
+		},
+		"cgpa-to-percentage-calculator": {
+			"words": 900,
+			"shared": 0.009
+		},
+		"coin-flip": {
+			"words": 1185,
+			"shared": 0.006
+		},
+		"color-palette-generator": {
+			"words": 670,
+			"shared": 0.009
+		},
+		"compound-interest-calculator": {
+			"words": 705,
+			"shared": 0.012
+		},
+		"concrete-calculator": {
+			"words": 1307,
+			"shared": 0.011
+		},
+		"cookie-consent-generator": {
+			"words": 843,
+			"shared": 0.004
+		},
+		"cps-test": {
+			"words": 1201,
+			"shared": 0.012
+		},
+		"credit-card-generator": {
+			"words": 456,
+			"shared": 0.011
+		},
+		"credit-card-validator": {
+			"words": 536,
+			"shared": 0.006
+		},
+		"css-glassmorphism-generator": {
+			"words": 749,
+			"shared": 0.004
+		},
+		"csv-studio": {
+			"words": 751,
+			"shared": 0.019
+		},
+		"data-breach-checker": {
+			"words": 760,
+			"shared": 0.004
+		},
+		"data-retention-policy-generator": {
+			"words": 781,
 			"shared": 0
 		},
 		"data-size-converter": {
 			"words": 604,
-			"shared": 0.002
+			"shared": 0.003
 		},
-		"paper-size-converter": {
-			"words": 237,
-			"shared": 0.008
-		},
-		"env-file-converter": {
-			"words": 250,
-			"shared": 0
-		},
-		"snowflake-id-decoder": {
-			"words": 241,
-			"shared": 0
-		},
-		"typing-speed-test": {
-			"words": 227,
-			"shared": 0
-		},
-		"quotation-generator": {
-			"words": 586,
-			"shared": 0.002
-		},
-		"caesar-cipher": {
-			"words": 1406,
-			"shared": 0.005
-		},
-		"coin-flip": {
-			"words": 1185,
-			"shared": 0.002
-		},
-		"concrete-calculator": {
-			"words": 1307,
-			"shared": 0.01
-		},
-		"cps-test": {
-			"words": 1201,
-			"shared": 0.011
+		"date-difference-calculator": {
+			"words": 592,
+			"shared": 0.012
 		},
 		"dead-pixel-test": {
 			"words": 1391,
 			"shared": 0.003
 		},
+		"decimal-to-binary-converter": {
+			"words": 531,
+			"shared": 0.043
+		},
+		"decimal-to-hex-converter": {
+			"words": 456,
+			"shared": 0.015
+		},
+		"decimal-to-octal-converter": {
+			"words": 421,
+			"shared": 0.025
+		},
+		"dev-speed": {
+			"words": 678,
+			"shared": 0.009
+		},
+		"domain-reputation-checker": {
+			"words": 739,
+			"shared": 0.001
+		},
+		"email-deliverability-checker": {
+			"words": 804,
+			"shared": 0
+		},
+		"email-header-analyzer": {
+			"words": 797,
+			"shared": 0.006
+		},
+		"email-preview-generator": {
+			"words": 784,
+			"shared": 0.003
+		},
+		"email-subject-line-tester": {
+			"words": 735,
+			"shared": 0.001
+		},
+		"email-validator": {
+			"words": 715,
+			"shared": 0.006
+		},
+		"emi-calculator": {
+			"words": 735,
+			"shared": 0.036
+		},
+		"emoji-text-generator": {
+			"words": 696,
+			"shared": 0.003
+		},
+		"env-file-converter": {
+			"words": 732,
+			"shared": 0.008
+		},
 		"epub-to-pdf": {
 			"words": 1182,
-			"shared": 0.012
+			"shared": 0.015
+		},
+		"ffmpeg-command-generator": {
+			"words": 709,
+			"shared": 0.006
 		},
 		"final-grade-calculator": {
 			"words": 1357,
+			"shared": 0.007
+		},
+		"freelance-hourly-rate-calculator": {
+			"words": 769,
 			"shared": 0.008
 		},
 		"gamepad-tester": {
 			"words": 1188,
+			"shared": 0.003
+		},
+		"gdpr-compliance-checker": {
+			"words": 835,
 			"shared": 0.002
+		},
+		"gst-calculator": {
+			"words": 708,
+			"shared": 0.018
+		},
+		"hashtag-formatter": {
+			"words": 639,
+			"shared": 0.003
+		},
+		"heic-converter": {
+			"words": 745,
+			"shared": 0.053
 		},
 		"heic-to-pdf": {
 			"words": 1281,
-			"shared": 0.006
+			"shared": 0.02
+		},
+		"hex-to-binary-converter": {
+			"words": 458,
+			"shared": 0.007
+		},
+		"hex-to-decimal-converter": {
+			"words": 473,
+			"shared": 0.015
+		},
+		"hex-to-rgb-converter": {
+			"words": 544,
+			"shared": 0.02
+		},
+		"hex-to-text-converter": {
+			"words": 558,
+			"shared": 0.022
 		},
 		"hindi-typing-test": {
 			"words": 1200,
-			"shared": 0.002
+			"shared": 0.004
+		},
+		"hra-exemption-calculator": {
+			"words": 796,
+			"shared": 0.01
+		},
+		"html-meta-extractor": {
+			"words": 718,
+			"shared": 0.024
 		},
 		"html-playground": {
 			"words": 478,
 			"shared": 0.013
 		},
+		"html-to-xml-entities": {
+			"words": 492,
+			"shared": 0.004
+		},
+		"http-client": {
+			"words": 724,
+			"shared": 0.004
+		},
 		"http-headers-reference": {
 			"words": 464,
-			"shared": 0.008
+			"shared": 0.01
 		},
 		"http-status": {
 			"words": 496,
-			"shared": 0.012
+			"shared": 0.017
 		},
 		"httpie-generator": {
 			"words": 400,
@@ -3901,6 +3367,118 @@
 			"words": 426,
 			"shared": 0.015
 		},
+		"ifsc-code-validator": {
+			"words": 679,
+			"shared": 0.004
+		},
+		"image-compressor": {
+			"words": 804,
+			"shared": 0.022
+		},
+		"image-converter": {
+			"words": 705,
+			"shared": 0.025
+		},
+		"image-flip": {
+			"words": 561,
+			"shared": 0.015
+		},
+		"image-histogram": {
+			"words": 698,
+			"shared": 0.006
+		},
+		"image-layer-editor": {
+			"words": 688,
+			"shared": 0.025
+		},
+		"image-metadata-remover": {
+			"words": 844,
+			"shared": 0.012
+		},
+		"image-ocr": {
+			"words": 710,
+			"shared": 0.016
+		},
+		"image-pad-square": {
+			"words": 593,
+			"shared": 0.009
+		},
+		"image-palette-reducer": {
+			"words": 667,
+			"shared": 0.015
+		},
+		"image-perspective-crop": {
+			"words": 739,
+			"shared": 0.019
+		},
+		"image-pixelate": {
+			"words": 587,
+			"shared": 0.003
+		},
+		"image-redact": {
+			"words": 665,
+			"shared": 0.011
+		},
+		"image-resizer": {
+			"words": 657,
+			"shared": 0.011
+		},
+		"image-rotate": {
+			"words": 664,
+			"shared": 0.031
+		},
+		"image-split": {
+			"words": 606,
+			"shared": 0.01
+		},
+		"image-to-base64": {
+			"words": 700,
+			"shared": 0.008
+		},
+		"image-to-pdf": {
+			"words": 620,
+			"shared": 0.026
+		},
+		"image-transform": {
+			"words": 762,
+			"shared": 0.012
+		},
+		"image-vectorizer": {
+			"words": 701,
+			"shared": 0.007
+		},
+		"image-viewer": {
+			"words": 691,
+			"shared": 0.004
+		},
+		"image-watermark": {
+			"words": 673,
+			"shared": 0.015
+		},
+		"income-tax-calculator": {
+			"words": 855,
+			"shared": 0.009
+		},
+		"indian-number-formatter": {
+			"words": 562,
+			"shared": 0.045
+		},
+		"instagram-caption-generator": {
+			"words": 695,
+			"shared": 0.018
+		},
+		"instagram-post-image": {
+			"words": 561,
+			"shared": 0.021
+		},
+		"instagram-story-image": {
+			"words": 590,
+			"shared": 0.004
+		},
+		"invert-image": {
+			"words": 661,
+			"shared": 0.016
+		},
 		"ip-converter": {
 			"words": 383,
 			"shared": 0.005
@@ -3909,37 +3487,97 @@
 			"words": 433,
 			"shared": 0.019
 		},
+		"ip-subnet-calculator": {
+			"words": 537,
+			"shared": 0.002
+		},
 		"ipv6-calculator": {
 			"words": 424,
 			"shared": 0.011
+		},
+		"javascript-deobfuscator": {
+			"words": 469,
+			"shared": 0.004
+		},
+		"javascript-notebook": {
+			"words": 752,
+			"shared": 0.008
+		},
+		"javascript-obfuscator": {
+			"words": 473,
+			"shared": 0.007
 		},
 		"javascript-playground": {
 			"words": 437,
 			"shared": 0.014
 		},
+		"jpg-converter": {
+			"words": 678,
+			"shared": 0.02
+		},
+		"jpg-to-png-converter": {
+			"words": 599,
+			"shared": 0.039
+		},
+		"jpg-to-webp-converter": {
+			"words": 651,
+			"shared": 0.032
+		},
 		"json-code-generator": {
 			"words": 397,
 			"shared": 0.02
 		},
+		"json-diff-checker": {
+			"words": 566,
+			"shared": 0.007
+		},
 		"json-escape": {
 			"words": 411,
-			"shared": 0.007
+			"shared": 0.01
 		},
 		"json-flatten": {
 			"words": 362,
-			"shared": 0.019
+			"shared": 0.022
+		},
+		"json-minify": {
+			"words": 431,
+			"shared": 0.04
+		},
+		"json-path-extractor": {
+			"words": 847,
+			"shared": 0.014
 		},
 		"json-sort-keys": {
 			"words": 375,
 			"shared": 0.027
 		},
+		"json-to-json-schema": {
+			"words": 482,
+			"shared": 0.015
+		},
 		"json-to-sql": {
 			"words": 505,
 			"shared": 0.01
 		},
+		"json-to-text-converter": {
+			"words": 506,
+			"shared": 0.03
+		},
 		"json-to-toml": {
 			"words": 376,
 			"shared": 0.027
+		},
+		"json-to-tsv-converter": {
+			"words": 589,
+			"shared": 0.019
+		},
+		"json-to-typescript": {
+			"words": 497,
+			"shared": 0.018
+		},
+		"json-to-xml-converter": {
+			"words": 681,
+			"shared": 0.023
 		},
 		"json-unescape": {
 			"words": 386,
@@ -3951,11 +3589,15 @@
 		},
 		"jsonl-to-csv": {
 			"words": 356,
-			"shared": 0.067
+			"shared": 0.084
 		},
 		"jsonl-to-json": {
 			"words": 349,
-			"shared": 0.058
+			"shared": 0.061
+		},
+		"jwt-decoder": {
+			"words": 593,
+			"shared": 0.01
 		},
 		"jwt-generator": {
 			"words": 404,
@@ -3963,27 +3605,79 @@
 		},
 		"keyboard-tester": {
 			"words": 1074,
-			"shared": 0.005
+			"shared": 0.008
 		},
 		"kml-to-geojson": {
 			"words": 383,
 			"shared": 0.003
 		},
+		"laptop-mockup": {
+			"words": 552,
+			"shared": 0.006
+		},
+		"leave-application-generator": {
+			"words": 759,
+			"shared": 0.007
+		},
+		"line-break-formatter": {
+			"words": 722,
+			"shared": 0.016
+		},
+		"linkedin-banner-image": {
+			"words": 596,
+			"shared": 0.012
+		},
+		"linkedin-post-image": {
+			"words": 552,
+			"shared": 0.006
+		},
+		"llm-output-cleaner": {
+			"words": 696,
+			"shared": 0.001
+		},
+		"logo-generator": {
+			"words": 774,
+			"shared": 0.004
+		},
 		"lumpsum-calculator": {
 			"words": 1167,
-			"shared": 0.008
+			"shared": 0.009
 		},
 		"mac-address-parser": {
 			"words": 397,
-			"shared": 0.02
+			"shared": 0.015
+		},
+		"macos-window-frame": {
+			"words": 589,
+			"shared": 0.005
+		},
+		"markdown-to-html": {
+			"words": 705,
+			"shared": 0.017
+		},
+		"marks-to-percentage-calculator": {
+			"words": 654,
+			"shared": 0.009
+		},
+		"meme-generator": {
+			"words": 709,
+			"shared": 0.006
+		},
+		"mermaid-diagram-editor": {
+			"words": 747,
+			"shared": 0.007
 		},
 		"meta-tag-checker": {
 			"words": 851,
-			"shared": 0.002
+			"shared": 0.006
 		},
 		"mic-test": {
 			"words": 1242,
-			"shared": 0.009
+			"shared": 0.011
+		},
+		"midjourney-prompt-builder": {
+			"words": 705,
+			"shared": 0.006
 		},
 		"mime-lookup": {
 			"words": 413,
@@ -3999,7 +3693,11 @@
 		},
 		"mouse-test": {
 			"words": 1279,
-			"shared": 0.002
+			"shared": 0.003
+		},
+		"mozjpeg-optimizer": {
+			"words": 644,
+			"shared": 0.016
 		},
 		"mute-video": {
 			"words": 617,
@@ -4007,55 +3705,283 @@
 		},
 		"nanoid-generator": {
 			"words": 407,
-			"shared": 0.018
+			"shared": 0.03
 		},
 		"nato-phonetic-alphabet": {
 			"words": 1251,
 			"shared": 0.002
 		},
+		"negative-prompt-generator": {
+			"words": 696,
+			"shared": 0.003
+		},
+		"notice-period-calculator": {
+			"words": 707,
+			"shared": 0.004
+		},
+		"nps-calculator": {
+			"words": 801,
+			"shared": 0.001
+		},
+		"octal-to-binary-converter": {
+			"words": 430,
+			"shared": 0.007
+		},
+		"octal-to-decimal-converter": {
+			"words": 434,
+			"shared": 0.013
+		},
+		"octal-to-hex-converter": {
+			"words": 441,
+			"shared": 0.012
+		},
+		"octal-to-text-converter": {
+			"words": 469,
+			"shared": 0.022
+		},
+		"og-image-maker": {
+			"words": 607,
+			"shared": 0.014
+		},
 		"online-notepad": {
 			"words": 1248,
-			"shared": 0.003
+			"shared": 0.004
+		},
+		"paper-size-converter": {
+			"words": 709,
+			"shared": 0.024
+		},
+		"password-generator": {
+			"words": 846,
+			"shared": 0.007
+		},
+		"password-strength-checker": {
+			"words": 839,
+			"shared": 0.005
+		},
+		"pdf-compressor": {
+			"words": 639,
+			"shared": 0.014
+		},
+		"pdf-merger": {
+			"words": 618,
+			"shared": 0.026
+		},
+		"pdf-redact": {
+			"words": 667,
+			"shared": 0.014
 		},
 		"pdf-sign": {
 			"words": 654,
-			"shared": 0.017
+			"shared": 0.027
+		},
+		"pdf-split-by-bookmark": {
+			"words": 602,
+			"shared": 0.008
+		},
+		"pdf-splitter": {
+			"words": 647,
+			"shared": 0.022
+		},
+		"pdf-structure": {
+			"words": 900,
+			"shared": 0.02
+		},
+		"pdf-to-bmp": {
+			"words": 573,
+			"shared": 0.007
+		},
+		"pdf-to-cbz": {
+			"words": 593,
+			"shared": 0.015
+		},
+		"pdf-to-csv": {
+			"words": 596,
+			"shared": 0.031
+		},
+		"pdf-to-html": {
+			"words": 616,
+			"shared": 0.023
+		},
+		"pdf-to-jpg-converter": {
+			"words": 612,
+			"shared": 0.033
+		},
+		"pdf-to-markdown": {
+			"words": 616,
+			"shared": 0.009
+		},
+		"pdf-to-png": {
+			"words": 649,
+			"shared": 0.036
+		},
+		"pdf-to-pptx": {
+			"words": 597,
+			"shared": 0.024
 		},
 		"pdf-to-text": {
 			"words": 595,
+			"shared": 0.039
+		},
+		"pdf-to-tiff": {
+			"words": 591,
+			"shared": 0.007
+		},
+		"pdf-to-webp": {
+			"words": 583,
+			"shared": 0.016
+		},
+		"pdf-to-word": {
+			"words": 570,
+			"shared": 0.03
+		},
+		"pdf-to-xlsx": {
+			"words": 597,
 			"shared": 0.021
+		},
+		"pdf-verify-signatures": {
+			"words": 748,
+			"shared": 0.007
 		},
 		"pdf-viewer": {
 			"words": 574,
-			"shared": 0.009
+			"shared": 0.027
+		},
+		"pdf-watermark": {
+			"words": 643,
+			"shared": 0.025
+		},
+		"pdf-word-counter": {
+			"words": 862,
+			"shared": 0.019
+		},
+		"percentage-calculator": {
+			"words": 679,
+			"shared": 0.017
 		},
 		"percentile-calculator": {
 			"words": 398,
-			"shared": 0.02
+			"shared": 0.023
+		},
+		"phishing-url-checker": {
+			"words": 784,
+			"shared": 0.004
+		},
+		"phone-mockup": {
+			"words": 575,
+			"shared": 0.009
 		},
 		"phone-number-parser": {
 			"words": 398,
 			"shared": 0.003
 		},
+		"photo-editor": {
+			"words": 663,
+			"shared": 0.017
+		},
+		"photo-enhancer": {
+			"words": 670,
+			"shared": 0.014
+		},
+		"photo-to-sketch": {
+			"words": 723,
+			"shared": 0.011
+		},
+		"pii-scrubber": {
+			"words": 764,
+			"shared": 0.005
+		},
+		"pixel-art-maker": {
+			"words": 677,
+			"shared": 0.011
+		},
+		"placeholder-image": {
+			"words": 638,
+			"shared": 0.007
+		},
+		"png-alpha-channel": {
+			"words": 665,
+			"shared": 0.006
+		},
+		"png-chunk-inspector": {
+			"words": 711,
+			"shared": 0.007
+		},
+		"png-lossless-optimizer": {
+			"words": 591,
+			"shared": 0.011
+		},
+		"png-to-jpg-converter": {
+			"words": 682,
+			"shared": 0.015
+		},
+		"png-to-webp-converter": {
+			"words": 653,
+			"shared": 0.017
+		},
+		"png-validator": {
+			"words": 719,
+			"shared": 0.01
+		},
+		"pomodoro-timer": {
+			"words": 616,
+			"shared": 0.005
+		},
+		"posterize-image": {
+			"words": 644,
+			"shared": 0.006
+		},
+		"ppf-calculator": {
+			"words": 758,
+			"shared": 0.032
+		},
+		"pptx-to-pdf": {
+			"words": 643,
+			"shared": 0.013
+		},
+		"profile-picture-maker": {
+			"words": 603,
+			"shared": 0
+		},
+		"prompt-template-generator": {
+			"words": 718,
+			"shared": 0.008
+		},
+		"qr-code-generator": {
+			"words": 818,
+			"shared": 0.009
+		},
 		"query-string-builder": {
 			"words": 426,
-			"shared": 0.002
+			"shared": 0.005
 		},
 		"query-string-parser": {
 			"words": 430,
+			"shared": 0.016
+		},
+		"quotation-generator": {
+			"words": 586,
+			"shared": 0.002
+		},
+		"random-name-generator": {
+			"words": 459,
 			"shared": 0.007
 		},
 		"reaction-time-test": {
 			"words": 1335,
-			"shared": 0.008
+			"shared": 0.009
 		},
 		"refresh-rate-test": {
 			"words": 1285,
-			"shared": 0.007
+			"shared": 0.006
 		},
 		"regex-escape": {
 			"words": 431,
-			"shared": 0
+			"shared": 0.002
+		},
+		"regex-extractor": {
+			"words": 747,
+			"shared": 0.012
 		},
 		"regex-library": {
 			"words": 524,
@@ -4063,18 +3989,66 @@
 		},
 		"regex-splitter": {
 			"words": 425,
-			"shared": 0.002
+			"shared": 0.005
 		},
 		"regex-tester": {
 			"words": 563,
 			"shared": 0.002
 		},
+		"remove-pages-from-pdf": {
+			"words": 653,
+			"shared": 0.026
+		},
+		"remove-white-background": {
+			"words": 710,
+			"shared": 0.01
+		},
+		"rent-receipt-generator": {
+			"words": 794,
+			"shared": 0.009
+		},
+		"resize-image-in-cm": {
+			"words": 1428,
+			"shared": 0.022
+		},
+		"rgb-to-hex-converter": {
+			"words": 600,
+			"shared": 0.01
+		},
 		"rot13": {
 			"words": 351,
 			"shared": 0.011
 		},
+		"rounded-corners": {
+			"words": 581,
+			"shared": 0.005
+		},
+		"salary-hike-calculator": {
+			"words": 701,
+			"shared": 0.012
+		},
+		"sales-tax-calculator": {
+			"words": 668,
+			"shared": 0.019
+		},
 		"screen-recorder": {
 			"words": 687,
+			"shared": 0.001
+		},
+		"screenshot-stitch-horizontal": {
+			"words": 617,
+			"shared": 0.012
+		},
+		"screenshot-stitch-vertical": {
+			"words": 675,
+			"shared": 0.009
+		},
+		"screenshot-studio": {
+			"words": 636,
+			"shared": 0.034
+		},
+		"security-headers-checker": {
+			"words": 744,
 			"shared": 0.001
 		},
 		"semver-calculator": {
@@ -4083,11 +4057,35 @@
 		},
 		"semver-parser": {
 			"words": 405,
-			"shared": 0.014
+			"shared": 0.019
+		},
+		"sepia-filter": {
+			"words": 642,
+			"shared": 0.016
+		},
+		"sharpen-image": {
+			"words": 721,
+			"shared": 0.011
+		},
+		"signature-extractor": {
+			"words": 828,
+			"shared": 0.012
 		},
 		"signature-generator": {
 			"words": 1317,
-			"shared": 0.007
+			"shared": 0.012
+		},
+		"signature-resizer-under-20kb": {
+			"words": 900,
+			"shared": 0.012
+		},
+		"sip-calculator": {
+			"words": 727,
+			"shared": 0.023
+		},
+		"slug-generator": {
+			"words": 504,
+			"shared": 0.021
 		},
 		"smart-quotes": {
 			"words": 444,
@@ -4095,11 +4093,39 @@
 		},
 		"snake-case": {
 			"words": 545,
+			"shared": 0.02
+		},
+		"snowflake-id-decoder": {
+			"words": 798,
+			"shared": 0.004
+		},
+		"social-character-counter": {
+			"words": 738,
 			"shared": 0.018
+		},
+		"social-image-maker": {
+			"words": 610,
+			"shared": 0.003
+		},
+		"social-image-resizer": {
+			"words": 564,
+			"shared": 0.016
+		},
+		"spam-word-checker": {
+			"words": 687,
+			"shared": 0.007
 		},
 		"speaker-test": {
 			"words": 1236,
 			"shared": 0.003
+		},
+		"speed-converter": {
+			"words": 554,
+			"shared": 0.005
+		},
+		"sprite-sheet-generator": {
+			"words": 650,
+			"shared": 0.006
 		},
 		"sql-in-clause": {
 			"words": 430,
@@ -4107,27 +4133,47 @@
 		},
 		"sql-minifier": {
 			"words": 423,
-			"shared": 0.015
+			"shared": 0.017
+		},
+		"sqlite-playground": {
+			"words": 812,
+			"shared": 0.007
+		},
+		"ssl-certificate-checker": {
+			"words": 706,
+			"shared": 0.001
 		},
 		"standard-deviation": {
 			"words": 880,
-			"shared": 0.017
+			"shared": 0.016
 		},
 		"statistics-calculator": {
 			"words": 394,
 			"shared": 0.021
 		},
+		"stopwatch": {
+			"words": 521,
+			"shared": 0.012
+		},
+		"story-idea-generator": {
+			"words": 736,
+			"shared": 0.004
+		},
 		"strikethrough-text": {
 			"words": 385,
 			"shared": 0
 		},
+		"string-length-calculator": {
+			"words": 627,
+			"shared": 0.011
+		},
 		"strip-html-tags": {
 			"words": 394,
-			"shared": 0.013
+			"shared": 0.015
 		},
 		"subtitle-fps-retime": {
 			"words": 402,
-			"shared": 0.018
+			"shared": 0.016
 		},
 		"subtitle-time-shifter": {
 			"words": 387,
@@ -4137,29 +4183,109 @@
 			"words": 363,
 			"shared": 0.011
 		},
+		"sukanya-samriddhi-yojana-calculator": {
+			"words": 709,
+			"shared": 0.034
+		},
+		"svg-to-png-converter": {
+			"words": 753,
+			"shared": 0.017
+		},
 		"swp-calculator": {
 			"words": 1288,
-			"shared": 0.009
+			"shared": 0.011
 		},
 		"teleprompter": {
 			"words": 1205,
+			"shared": 0.008
+		},
+		"temperature-converter": {
+			"words": 601,
+			"shared": 0.003
+		},
+		"terms-and-conditions-generator": {
+			"words": 965,
 			"shared": 0.008
 		},
 		"text-analyzer": {
 			"words": 439,
 			"shared": 0.009
 		},
+		"text-chunk-splitter": {
+			"words": 818,
+			"shared": 0.007
+		},
 		"text-cleaner": {
 			"words": 437,
+			"shared": 0.012
+		},
+		"text-compare": {
+			"words": 684,
+			"shared": 0.006
+		},
+		"text-repeater": {
+			"words": 546,
+			"shared": 0.008
+		},
+		"text-reverser": {
+			"words": 587,
+			"shared": 0.016
+		},
+		"text-to-ascii-converter": {
+			"words": 586,
+			"shared": 0.025
+		},
+		"text-to-binary-converter": {
+			"words": 638,
+			"shared": 0.031
+		},
+		"text-to-handwriting": {
+			"words": 712,
+			"shared": 0.01
+		},
+		"text-to-octal-converter": {
+			"words": 446,
+			"shared": 0.016
+		},
+		"text-to-pdf": {
+			"words": 624,
+			"shared": 0.029
+		},
+		"text-to-tags-converter": {
+			"words": 603,
 			"shared": 0.005
+		},
+		"thread-splitter": {
+			"words": 696,
+			"shared": 0.009
+		},
+		"threshold-image": {
+			"words": 746,
+			"shared": 0.003
+		},
+		"tiff-converter": {
+			"words": 683,
+			"shared": 0.028
+		},
+		"tiff-to-pdf": {
+			"words": 598,
+			"shared": 0.032
+		},
+		"time-unit-converter": {
+			"words": 574,
+			"shared": 0.018
+		},
+		"timer": {
+			"words": 655,
+			"shared": 0.009
 		},
 		"timestamp-converter": {
 			"words": 503,
-			"shared": 0.014
+			"shared": 0.016
 		},
 		"title-case": {
 			"words": 545,
-			"shared": 0.008
+			"shared": 0.013
 		},
 		"toml-formatter": {
 			"words": 335,
@@ -4171,23 +4297,55 @@
 		},
 		"toml-validator": {
 			"words": 398,
-			"shared": 0.013
+			"shared": 0.016
+		},
+		"torque-converter": {
+			"words": 546,
+			"shared": 0.003
 		},
 		"tsv-to-csv": {
 			"words": 387,
 			"shared": 0.037
 		},
+		"tsv-to-json-converter": {
+			"words": 488,
+			"shared": 0.029
+		},
+		"typing-speed-test": {
+			"words": 711,
+			"shared": 0.009
+		},
 		"ulid-generator": {
 			"words": 401,
-			"shared": 0.01
+			"shared": 0.013
 		},
 		"unicode-converter": {
 			"words": 435,
-			"shared": 0.004
+			"shared": 0.006
 		},
 		"unicode-inspector": {
 			"words": 452,
-			"shared": 0.023
+			"shared": 0.025
+		},
+		"unicode-to-kruti-dev": {
+			"words": 790,
+			"shared": 0
+		},
+		"unit-converter": {
+			"words": 599,
+			"shared": 0.005
+		},
+		"upc-barcode": {
+			"words": 756,
+			"shared": 0.014
+		},
+		"upi-id-validator": {
+			"words": 716,
+			"shared": 0.011
+		},
+		"upsc-photo-resizer": {
+			"words": 1003,
+			"shared": 0.063
 		},
 		"upside-down-text": {
 			"words": 395,
@@ -4197,13 +4355,37 @@
 			"words": 465,
 			"shared": 0.004
 		},
+		"url-decode": {
+			"words": 679,
+			"shared": 0.016
+		},
+		"url-encode": {
+			"words": 760,
+			"shared": 0.011
+		},
 		"url-normalizer": {
 			"words": 380,
+			"shared": 0.003
+		},
+		"url-parser": {
+			"words": 732,
+			"shared": 0.004
+		},
+		"user-agent-parser": {
+			"words": 496,
+			"shared": 0.006
+		},
+		"utm-builder": {
+			"words": 819,
 			"shared": 0
 		},
 		"vcard-merge": {
 			"words": 370,
-			"shared": 0.011
+			"shared": 0.017
+		},
+		"vcard-qr": {
+			"words": 717,
+			"shared": 0.004
 		},
 		"vcard-split": {
 			"words": 374,
@@ -4211,31 +4393,39 @@
 		},
 		"vcard-to-csv": {
 			"words": 415,
-			"shared": 0.017
+			"shared": 0.025
 		},
 		"video-burn-subtitles": {
 			"words": 630,
-			"shared": 0.006
+			"shared": 0.01
 		},
 		"video-compress": {
 			"words": 810,
-			"shared": 0.028
+			"shared": 0.034
+		},
+		"video-converter": {
+			"words": 631,
+			"shared": 0.017
 		},
 		"video-crop": {
 			"words": 645,
-			"shared": 0.012
+			"shared": 0.023
+		},
+		"video-editor": {
+			"words": 626,
+			"shared": 0.02
 		},
 		"video-frames": {
 			"words": 598,
-			"shared": 0.01
+			"shared": 0.015
 		},
 		"video-inspector": {
 			"words": 583,
-			"shared": 0.002
+			"shared": 0.012
 		},
 		"video-joiner": {
 			"words": 625,
-			"shared": 0.005
+			"shared": 0.011
 		},
 		"video-replace-audio": {
 			"words": 599,
@@ -4243,11 +4433,11 @@
 		},
 		"video-resize": {
 			"words": 600,
-			"shared": 0.011
+			"shared": 0.014
 		},
 		"video-rotate": {
 			"words": 630,
-			"shared": 0.017
+			"shared": 0.033
 		},
 		"video-speed": {
 			"words": 573,
@@ -4259,38 +4449,154 @@
 		},
 		"video-to-gif": {
 			"words": 892,
-			"shared": 0.016
+			"shared": 0.021
 		},
 		"video-trim": {
 			"words": 694,
 			"shared": 0.04
 		},
+		"vignette-effect": {
+			"words": 617,
+			"shared": 0.012
+		},
+		"voltage-converter": {
+			"words": 425,
+			"shared": 0.01
+		},
+		"volume-converter": {
+			"words": 618,
+			"shared": 0
+		},
+		"volumetric-flow-rate-converter": {
+			"words": 552,
+			"shared": 0.005
+		},
+		"water-intake-calculator": {
+			"words": 705,
+			"shared": 0.009
+		},
+		"webcam-photo": {
+			"words": 686,
+			"shared": 0.01
+		},
 		"webcam-recorder": {
 			"words": 617,
-			"shared": 0.008
+			"shared": 0.012
 		},
 		"webcam-test": {
 			"words": 1196,
-			"shared": 0.015
+			"shared": 0.017
+		},
+		"webp-to-jpg-converter": {
+			"words": 609,
+			"shared": 0.027
+		},
+		"webp-to-png-converter": {
+			"words": 652,
+			"shared": 0.046
+		},
+		"week-number": {
+			"words": 584,
+			"shared": 0.002
+		},
+		"weight-converter": {
+			"words": 682,
+			"shared": 0.008
+		},
+		"weighted-average": {
+			"words": 621,
+			"shared": 0.03
+		},
+		"what-is-my-browser": {
+			"words": 707,
+			"shared": 0.004
+		},
+		"what-is-my-ip-address": {
+			"words": 733,
+			"shared": 0.007
+		},
+		"what-is-my-screen-resolution": {
+			"words": 754,
+			"shared": 0.003
+		},
+		"what-is-my-user-agent": {
+			"words": 689,
+			"shared": 0.009
+		},
+		"whatsapp-link-generator": {
+			"words": 759,
+			"shared": 0.003
 		},
 		"whitespace-visualizer": {
 			"words": 418,
 			"shared": 0.002
 		},
+		"wifi-qr": {
+			"words": 795,
+			"shared": 0.001
+		},
+		"windows-window-frame": {
+			"words": 558,
+			"shared": 0.011
+		},
 		"wkt-to-geojson": {
 			"words": 365,
+			"shared": 0.019
+		},
+		"word-counter": {
+			"words": 832,
 			"shared": 0.014
+		},
+		"word-frequency-counter": {
+			"words": 658,
+			"shared": 0.009
+		},
+		"word-to-number-converter": {
+			"words": 572,
+			"shared": 0
+		},
+		"word-to-pdf": {
+			"words": 584,
+			"shared": 0.03
+		},
+		"working-days-calculator": {
+			"words": 661,
+			"shared": 0.009
+		},
+		"world-clock": {
+			"words": 598,
+			"shared": 0.003
+		},
+		"x-header-image": {
+			"words": 564,
+			"shared": 0.015
+		},
+		"x-post-image": {
+			"words": 536,
+			"shared": 0.03
 		},
 		"xlsx-split-sheets": {
 			"words": 365,
-			"shared": 0.017
+			"shared": 0.02
 		},
 		"xlsx-to-csv": {
 			"words": 453,
-			"shared": 0.023
+			"shared": 0.029
 		},
 		"xlsx-to-pdf": {
 			"words": 1010,
+			"shared": 0.018
+		},
+		"xml-formatter": {
+			"words": 553,
+			"shared": 0.037
+		},
+		"xml-prompt-formatter": {
+			"words": 684,
+			"shared": 0.007
+		},
+		"xml-to-json-converter": {
+			"words": 541,
 			"shared": 0.015
 		},
 		"xml-validator": {
@@ -4299,7 +4605,7 @@
 		},
 		"xpath-tester": {
 			"words": 384,
-			"shared": 0.008
+			"shared": 0.01
 		},
 		"yaml-formatter": {
 			"words": 425,
@@ -4307,27 +4613,67 @@
 		},
 		"yaml-to-csv": {
 			"words": 375,
-			"shared": 0.041
+			"shared": 0.047
+		},
+		"yaml-to-json-converter": {
+			"words": 721,
+			"shared": 0.011
+		},
+		"youtube-banner-image": {
+			"words": 587,
+			"shared": 0.018
+		},
+		"youtube-description-generator": {
+			"words": 727,
+			"shared": 0.007
+		},
+		"youtube-embed-code-generator": {
+			"words": 725,
+			"shared": 0.012
+		},
+		"youtube-money-calculator": {
+			"words": 827,
+			"shared": 0.007
+		},
+		"youtube-subscribe-link-generator": {
+			"words": 692,
+			"shared": 0.003
+		},
+		"youtube-thumbnail-image": {
+			"words": 615,
+			"shared": 0.017
+		},
+		"youtube-timestamp-link-generator": {
+			"words": 673,
+			"shared": 0.012
+		},
+		"youtube-title-generator": {
+			"words": 720,
+			"shared": 0.011
+		},
+		"youtube-title-length-checker": {
+			"words": 703,
+			"shared": 0.008
+		},
+		"zip-studio": {
+			"words": 838,
+			"shared": 0.017
 		},
 		"compress-image-to-50kb": {
 			"words": 207,
-			"shared": 0.093
+			"shared": 0.098
 		},
 		"ssc-signature-resizer": {
 			"words": 183,
-			"shared": 0.052
+			"shared": 0.058
 		},
 		"upsc-signature-resizer": {
 			"words": 176,
-			"shared": 0.047
-		},
-		"qr-code-for-wifi": {
-			"words": 308,
-			"shared": 0.077
+			"shared": 0.053
 		},
 		"qr-code-for-upi-payment": {
 			"words": 286,
-			"shared": 0.072
+			"shared": 0.003
 		}
 	}
 }

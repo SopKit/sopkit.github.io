@@ -6,7 +6,7 @@ import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
 	name: "Password Strength Checker",
-	description: "Check password strength and get security recommendations. Analyze entropy, common patterns, and breach exposure.",
+	description: "See how many guesses a password would survive, how long that takes at four attack speeds, and which word, date or keyboard pattern gives it away.",
 	route: "/password-strength-checker",
 	category: "privacy-tools",
 });

@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "LinkedIn Post (1200×627)",
-	description: "Feed images and article covers. Free LinkedIn Post (1200×627) on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "LinkedIn Post Image Maker",
+	description: "Make a LinkedIn post image at 1080 × 1350, 1080 × 1080 or 1200 × 627 with a headline and photo. Uses the shapes LinkedIn does not crop.",
 	route: "/linkedin-post-image",
 	category: "social",
 });

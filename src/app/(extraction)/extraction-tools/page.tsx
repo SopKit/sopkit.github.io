@@ -1,13 +1,12 @@
 import { getAllToolsByCategory } from "@/lib/tools";
-import { generateToolMetadata } from "@/lib/seo";
+import { constructPageMetadata } from "@/seo/metadata";
 import CollectionPageJsonLd from "@/components/seo/CollectionPageJsonLd";
 import HubPage, { HubParagraph, HubProse } from "@/components/seo/HubPage";
 
-export const metadata = generateToolMetadata({
-  name: "Extraction Tools",
-  description: "Extract URLs, emails, domains, IP addresses, HTML links, images, metadata, JSON values, regex matches, and CSV columns locally.",
-  route: "/extraction-tools",
-  category: "extraction",
+export const metadata = constructPageMetadata({
+  title: "Extraction Tools: Links, Emails and IPs From Text",
+  description: "Paste text, HTML, JSON or CSV and get the URLs, emails, phone numbers, IP addresses, links, images, values or columns in it as a list.",
+  pathname: "/extraction-tools",
 });
 
 export default function ExtractionHub() {

@@ -97,6 +97,8 @@ async function convert(kind: ConverterKind, source: Source, settings: Settings):
 		case "json-xml": {
 			const result = jsonToXml(source.text, { root: settings.root, item: settings.item, attributePrefix: settings.attributes ? "@" : "", indent });
 			if (result.renamed.length) notes.push(`Changed because XML does not allow these names: ${result.renamed.slice(0, 8).join(", ")}${result.renamed.length > 8 ? " and more" : ""}.`);
+			if (result.undeclared.length) notes.push(`Not declared: ${result.undeclared.join(", ")}. Most XML programs refuse a prefix without a namespace. Add a key such as "@xmlns:${result.undeclared[0]}" with the address to the outer object.`);
+			if (result.output.includes("\ufffd") && !source.text.includes("\ufffd")) notes.push("The text holds control characters that XML does not allow. They were replaced by �.");
 			return { output: result.output, notes };
 		}
 		case "xml-json":
@@ -109,6 +111,9 @@ async function convert(kind: ConverterKind, source: Source, settings: Settings):
 			const result = await yamlToJson(source.text, { indent, old: settings.old });
 			if (result.documents > 1) notes.push(`The file holds ${result.documents} documents, so the result is a list.`);
 			if (result.comments) notes.push("JSON has no comments, so the comments are gone.");
+			if (result.tags.length) notes.push(`JSON has no tags, so only the values of ${result.tags.slice(0, 6).join(", ")} are kept.`);
+			if (result.notFinite) notes.push("JSON has no infinity and no NaN, so .inf and .nan became null.");
+			if (result.differs.length) notes.push(`Older YAML 1.1 programs read these in another way: ${result.differs.slice(0, 6).join(", ")}${result.differs.length > 6 ? " and more" : ""}. Turn on the YAML 1.1 rules to see their version, or put the value in quotation marks.`);
 			return { output: result.output, notes };
 		}
 	}
@@ -229,7 +234,7 @@ export default function DataConverter({ kind }: { kind: ConverterKind }) {
 		"yaml-json": (
 			<>
 				{indentField}
-				{toggle("old", "Read yes, no, on and off as true/false", "YAML 1.1 rules, as used by older parsers such as PyYAML")}
+				{toggle("old", "Use the YAML 1.1 rules", "As PyYAML does: yes, no, on and off are true or false, and 0644 is octal")}
 			</>
 		),
 	};

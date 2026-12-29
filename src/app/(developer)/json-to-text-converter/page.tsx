@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "JSON to Text Converter",
-	description: "Private JSON to Text Converter: privately convert code and data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Turn JSON into readable plain text without brackets and quotes. Choose an indented outline, one line per value or the values alone, and save as .txt.",
 	route: "/json-to-text-converter",
 	category: "developer",
 });

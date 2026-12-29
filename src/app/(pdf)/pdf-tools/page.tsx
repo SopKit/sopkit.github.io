@@ -6,7 +6,7 @@ import CategoryToolGrid from "@/components/seo/CategoryToolGrid";
 
 export const metadata = generateToolMetadata({
 	name: "PDF Tools",
-	description: "Private PDF Tools: privately compress PDF documents entirely in your browser. Most tools process files on your device, with no AI training on them. Free, no signup.",
+	description: "Merge, split, sort, compress, convert, protect and sign PDF files. Each page does one job in your browser, and the file is not sent to a server.",
 	route: "/pdf-tools",
 	category: "pdf",
 });

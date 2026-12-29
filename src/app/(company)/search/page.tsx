@@ -5,14 +5,14 @@ import { SITE_CONFIG } from "@/constants/config";
 import toolsData from "@/constants/tools.json";
 
 export const metadata = {
-	title: "Free Search All Tools Online - No Signup | SopKit",
-	description: "Solve everyday digital tasks instantly using our free Search All Tools online. Fast, secure browser-based utility with no registration. No registration needed.",
+	title: "Search All Tools | SopKit",
+	description: "Find a SopKit tool by its name or by the job you want done, such as merge PDF, resize photo or convert CSV. Filter the results by category.",
 	alternates: {
 		canonical: buildCanonicalUrl("/search"),
 	},
 	openGraph: {
-		title: "Free Search All Tools Online - No Signup | SopKit",
-		description: "Solve everyday digital tasks instantly using our free Search All Tools online. Fast, secure browser-based utility with no registration. No registration needed.",
+		title: "Search All Tools | SopKit",
+		description: "Find a SopKit tool by its name or by the job you want done, such as merge PDF, resize photo or convert CSV. Filter the results by category.",
 		url: buildCanonicalUrl("/search"),
 		siteName: "SopKit",
 		images: [{ url: "/og-image.jpg" }],
@@ -21,8 +21,8 @@ export const metadata = {
 	twitter: {
 		card: "summary_large_image",
 		site: "@sopkit",
-		title: "Free Search All Tools Online - No Signup | SopKit",
-		description: "Solve everyday digital tasks instantly using our free Search All Tools online. Fast, secure browser-based utility with no registration. No registration needed.",
+		title: "Search All Tools | SopKit",
+		description: "Find a SopKit tool by its name or by the job you want done, such as merge PDF, resize photo or convert CSV. Filter the results by category.",
 		images: ["/og-image.jpg"],
 	},
 	robots: { index: false, follow: true },
@@ -71,7 +71,7 @@ export default async function SearchPage() {
 							Search <span className="text-primary">SopKit</span>
 						</h1>
 						<p className="text-xl text-muted-foreground">
-							Find exactly what you need among our {SITE_CONFIG.toolCountString} professional tools.
+							Type a tool name or the job you want done. {SITE_CONFIG.toolCountString} tools are listed below.
 						</p>
 					</div>
 

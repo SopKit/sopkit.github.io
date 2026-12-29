@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Remove PDF Annotations",
-	description: "Remove selected markup or links while retaining form fields. Free Remove PDF Annotations on SopKit. Runs locally in your browser, with no signup or install.",
+	name: "Remove Comments from PDF",
+	description: "Delete comments, highlights, drawings, stamps or links from a PDF. Their text is erased from the file, not hidden. Flattened marks cannot be removed.",
 	route: "/pdf-remove-annotations",
 	category: "pdf",
 });

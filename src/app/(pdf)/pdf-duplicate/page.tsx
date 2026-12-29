@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Duplicate Pages",
-	description: "Copy pages within a document. Free Duplicate Pages on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Duplicate PDF Pages",
+	description: "Duplicate one page, a range or the whole PDF up to 50 times. Put copies next to the original or as full sets at the end; the file hardly grows.",
 	route: "/pdf-duplicate",
 	category: "pdf",
 });

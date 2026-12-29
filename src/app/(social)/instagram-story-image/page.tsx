@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Instagram Story (1080×1920)",
-	description: "Stories and Reels covers with safe areas. Free Instagram Story (1080×1920) on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Instagram Story Maker",
+	description: "Make a 1080 × 1920 Instagram story or reel cover. Marks the top 14% and bottom 20% that the app covers and keeps your text between them.",
 	route: "/instagram-story-image",
 	category: "social",
 });

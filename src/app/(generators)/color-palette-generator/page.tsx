@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Color Palette Generator",
-	description: "Generate beautiful, harmonious color palettes for web design, digital art, and branding. Export hex codes, RGB, and CSS variables instantly in your browser.",
+	description: "Build a color palette from one HEX code: analogous, opposite, split, triadic, tetradic or nine shades. Copy it as CSS, SCSS, Tailwind 4 or JSON.",
 	route: "/color-palette-generator",
 	category: "generators",
 });

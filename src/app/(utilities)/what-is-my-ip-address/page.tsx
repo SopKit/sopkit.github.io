@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "What Is My IP Address",
-	description: "Private What Is My IP Address: privately process web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "See the public IPv4 and IPv6 address of your connection, checked separately through ipify.org. Tells you honestly when there is no IPv6.",
 	route: "/what-is-my-ip-address",
 	category: "utilities",
 });

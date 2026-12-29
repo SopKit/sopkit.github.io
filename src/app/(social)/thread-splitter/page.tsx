@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import ThreadSplitter from "@/components/tools/social/ThreadSplitter";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Thread Splitter",
-	description: "Split long text into numbered posts for X, Threads, Bluesky or Mastodon. Free Thread Splitter on SopKit. Runs locally in your browser, no signup.",
+	description: "Split a long text into numbered posts for X, Bluesky, Threads or Mastodon. Cuts at sentence ends and counts links and emoji correctly.",
 	route: "/thread-splitter",
 	category: "social",
 });
@@ -17,7 +17,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId="thread-splitter" />
+			<ThreadSplitter />
 		</ToolLayout>
 	);
 }

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSS Grid Generator",
-	description: "Preview and generate CSS for a grid layout. Free CSS Grid Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Draw grid areas with the mouse, set columns in fr, px or %, or make cards that wrap without media queries. Copy tested CSS Grid code and HTML.",
 	route: "/css-grid-generator",
 	category: "design",
 });

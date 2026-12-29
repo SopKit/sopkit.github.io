@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "XML Sitemap Validator",
-	description: "Check sitemap structure, URL scope and size limits. Free XML Sitemap Validator on SopKit. Works in your browser, with no signup and nothing to install.",
+	description: "Validate sitemap.xml, .gz and sitemap index files. See every error with its entry number: bad dates, relative URLs, unescaped &, wrong namespace, size limits.",
 	route: "/xml-sitemap-validator",
 	category: "seo",
 });

@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "JPG Converter",
-	description: "Private JPG Converter: privately convert images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Turn PNG, WebP, HEIC, AVIF, TIFF, SVG, GIF and BMP into JPG in one mixed batch. JFIF and JPEG files are renamed to .jpg without being compressed again.",
 	route: "/jpg-converter",
 	category: "image",
 });
@@ -20,7 +20,7 @@ export default async function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<ImageConverterTool defaultOutputFormat="jpeg" />
+			<ImageConverterTool preset="jpg-converter" />
 		</ToolLayout>
 	);
 }

@@ -109,11 +109,18 @@ function generateRedirects() {
 	// redirect support and ignores _redirects. Each retired path therefore also
 	// gets a static HTML page in out/ that meta-refreshes to the target and
 	// declares the target as canonical; search engines treat an instant meta
-	// refresh as a permanent redirect. The _redirects copy is kept for
+	// refresh as a permanent redirect. There is no noindex on it: that would ask
+	// them to drop the old address instead of passing it on to the new one. The _redirects copy is kept for
 	// Cloudflare-hosted previews, where it takes effect before the HTML is served.
 	if (fs.existsSync(outDir)) {
 		fs.writeFileSync(path.join(outDir, "_redirects"), content);
 		let htmlCount = 0;
+		// Other addresses of a live tool: /tools/<id>/ (links from before tools moved
+		// to the root) and /<id>/ where the id differs from the route. They are not
+		// in _redirects, which has a limit of 2,000 lines.
+		for (const [from, to] of toolAliases()) {
+			if (!map.has(from) && !fs.existsSync(path.join(outDir, from, "index.html"))) map.set(from, to);
+		}
 		for (const [from, to] of map) {
 			const targetPath = to === "/" ? "/" : `${to}/`;
 			const targetUrl = `${SITE_URL}${targetPath}`;
@@ -124,6 +131,23 @@ function generateRedirects() {
 		}
 		console.log(`Wrote ${htmlCount} static redirect pages into out/`);
 	}
+}
+
+function toolAliases() {
+	const registry = JSON.parse(
+		fs.readFileSync(path.join(BASE_DIR, "src", "constants", "tools.json"), "utf8"),
+	);
+	const aliases = new Map();
+	for (const category of Object.values(registry.categories || {})) {
+		for (const tool of category.tools || []) {
+			const route = normalizePath(tool.route);
+			for (const slug of [tool.id, route.slice(1)]) {
+				if (!slug.includes("/")) aliases.set(`/tools/${slug}`, route);
+			}
+			if (`/${tool.id}` !== route) aliases.set(`/${tool.id}`, route);
+		}
+	}
+	return aliases;
 }
 
 function escapeHtml(value) {
@@ -139,7 +163,6 @@ function buildRedirectHtml(targetUrl) {
 		'<meta charset="utf-8">',
 		`<meta http-equiv="refresh" content="0; url=${safeUrl}">`,
 		`<link rel="canonical" href="${safeUrl}">`,
-		'<meta name="robots" content="noindex">',
 		"<title>Redirecting</title>",
 		`<script>window.location.replace(${JSON.stringify(targetUrl)});</script>`,
 		"</head>",

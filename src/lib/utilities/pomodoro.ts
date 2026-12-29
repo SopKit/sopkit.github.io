@@ -55,7 +55,8 @@ export type PomodoroAction =
 	| { type: "reset" }
 	| { type: "skip"; now: number }
 	| { type: "tick"; now: number }
-	| { type: "settings"; settings: PomodoroSettings };
+	| { type: "settings"; settings: PomodoroSettings }
+	| { type: "restore"; state: PomodoroState };
 
 const MINUTE = 60_000;
 
@@ -174,8 +175,24 @@ export function pomodoroReducer(state: PomodoroState, action: PomodoroAction): P
 				state.status === "idle" && durationChanged ? phaseDurationMs(state.phase, s) : state.remainingMs;
 			return { ...state, settings: s, remainingMs };
 		}
+		case "restore":
+			return action.state;
 		default:
 			return state;
+	}
+}
+
+/** A session saved before a reload. Null when there is none or it cannot be read. */
+export function readPomodoro(raw: string | null): PomodoroState | null {
+	try {
+		const s = JSON.parse(raw ?? "") as PomodoroState;
+		const time = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n) && n >= 0;
+		if (!["focus", "short", "long"].includes(s.phase) || !["idle", "running", "paused"].includes(s.status)) return null;
+		if (!time(s.remainingMs) || !time(s.focusCompletedInCycle) || !time(s.focusCompletedTotal)) return null;
+		if (s.status === "running" ? !time(s.endsAt) : s.endsAt !== null) return null;
+		return { ...s, settings: clampSettings(s.settings), lastEnd: s.lastEnd && time(s.lastEnd.id) ? s.lastEnd : null };
+	} catch {
+		return null;
 	}
 }
 

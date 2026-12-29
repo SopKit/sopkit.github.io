@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Font Pairing",
-	description: "Try heading and body font combinations. Free Font Pairing on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Try heading and body fonts together with your own text, sizes and line heights. Uses fonts devices already have or your own files, and gives the CSS.",
 	route: "/font-pairing",
 	category: "design",
 });

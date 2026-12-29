@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Image Compressor",
-	description: "Private Image Compressor: privately compress images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Compress JPG, PNG, WebP and HEIC pictures by quality or under a KB limit, singly or as a folder. PNG stays PNG, and no file comes back larger than before.",
 	route: "/image-compressor",
 	category: "image",
 });

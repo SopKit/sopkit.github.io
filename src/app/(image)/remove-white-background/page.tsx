@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Remove White Background",
-	description: "Turn white pixels transparent, including inside letters. Free Remove White Background on SopKit. Runs locally in your browser, with no signup or install.",
+	description: "Make the white in a logo, scan or drawing transparent, including inside letters, without a pale halo. Adjustable range for grey paper. Saves a PNG.",
 	route: "/remove-white-background",
 	category: "image",
 });

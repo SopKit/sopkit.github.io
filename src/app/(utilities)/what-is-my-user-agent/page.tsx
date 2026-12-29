@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "What Is My User Agent",
-	description: "Private What Is My User Agent: privately process web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Copy the full User-Agent of your browser and see what each piece means. Also shows the client hints that hold the version and system it leaves out.",
 	route: "/what-is-my-user-agent",
 	category: "utilities",
 });

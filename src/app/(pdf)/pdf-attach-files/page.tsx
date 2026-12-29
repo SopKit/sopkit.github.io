@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Attach Files to PDF",
-	description: "Embed files in a PDF as attachments. Free Attach Files to PDF on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Embed spreadsheets, photos or any other files inside a PDF. Shows what was stored. Readers find them under the paper clip; many phone apps hide them.",
 	route: "/pdf-attach-files",
 	category: "pdf",
 });

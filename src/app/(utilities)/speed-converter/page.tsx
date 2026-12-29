@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Speed Converter",
-	description: "Private Speed Converter: privately convert web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert km/h to mph, knots, m/s, ft/s and ft/min together. 100 km/h is 62.1 mph. Includes a table of speed limits and wind speeds. No Mach numbers.",
 	route: "/speed-converter",
 	category: "utilities",
 });

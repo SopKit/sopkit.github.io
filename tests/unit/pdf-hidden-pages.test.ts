@@ -1,5 +1,4 @@
 import { beforeAll, describe, expect, test } from "bun:test";
-import { unzipSync } from "fflate";
 import { PDFArray, PDFDict, PDFDocument, PDFName } from "pdf-lib";
 import { pdf as engine } from "@/lib/engines/pdf.js";
 import { keepPages, joinPages } from "@/lib/pdf/keep-pages";
@@ -34,13 +33,7 @@ describe("the search finds the secret when it is there", () => {
 describe("tools that leave pages out", () => {
 	const cases: [string, Record<string, unknown>, number][] = [
 		["pdf-extract", { pages: "1, 3-4" }, 3],
-		["pdf-delete-pages", { pages: "2" }, 3],
-		["pdf-delete-blank", { pages: "2" }, 3],
-		["pdf-reorder", { pages: "4, 3, 1" }, 3],
-		["pdf-organizer", { pages: "1, 1, 3" }, 3],
 		["pdf-extract-odd-even", { parity: "Odd pages (1, 3, 5 …)" }, 2],
-		["pdf-studio", { order: "1, 3", message: "" }, 2],
-		["pdf-editor", { order: "1, 3", message: "" }, 2],
 	];
 	for (const [tool, values, count] of cases) {
 		test(tool, async () => {
@@ -52,10 +45,27 @@ describe("tools that leave pages out", () => {
 		});
 	}
 
-	test("pdf-split keeps the secret in its own part only", async () => {
-		const parts = unzipSync(await bytesOf(await run("pdf-split", { mode: "Every page" })));
-		const found = await Promise.all(Object.entries(parts).map(async ([name, bytes]) => [name, (await storedText(bytes)).includes(SECRET)]));
-		expect(found).toEqual([["sample-part-1.pdf", false], ["sample-part-2.pdf", true], ["sample-part-3.pdf", false], ["sample-part-4.pdf", false]]);
+	// The split, delete and page picker screens call keepPages with the pages they keep.
+	const kept: [string, number[]][] = [
+		["deleting a page", [0, 2, 3]],
+		["a new page order", [3, 2, 0]],
+		["the same page twice", [0, 0, 2]],
+	];
+	for (const [what, pages] of kept) {
+		test(what, async () => {
+			const bytes = await (await keepPages(await PDFDocument.load(source), pages)).save();
+			const text = await storedText(bytes);
+			expect(text).toContain("First page");
+			expect(text).not.toContain(SECRET);
+			expect((await PDFDocument.load(bytes)).getPageCount()).toBe(pages.length);
+		});
+	}
+
+	test("a file split into single pages keeps the secret in its own part only", async () => {
+		const pdf = await PDFDocument.load(source);
+		const found: boolean[] = [];
+		for (const page of [0, 1, 2, 3]) found.push((await storedText(await (await keepPages(pdf, [page])).save())).includes(SECRET));
+		expect(found).toEqual([false, true, false, false]);
 	});
 
 	test("joining chosen pages of two files", async () => {

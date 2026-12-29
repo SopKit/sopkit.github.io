@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "PDF to TIFF",
-	description: "Render selected PDF pages as individual TIFF images. Free PDF to TIFF on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Convert a PDF to one multipage TIFF or to one file per page. Color, gray or black and white CCITT Group 4 for fax and archives, with the DPI you need.",
 	route: "/pdf-to-tiff",
 	category: "pdf",
 });

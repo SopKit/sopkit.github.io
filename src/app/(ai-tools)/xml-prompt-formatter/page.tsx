@@ -7,7 +7,7 @@ import { generateToolMetadata } from "@/lib/seo";
 export const metadata = generateToolMetadata({
 	name: "XML Prompt Formatter for Claude",
 	description:
-		"Structure prompts with XML tags for Claude models: wrap context, instructions, examples, and thinking sections in tags, then copy the organized result.",
+		"Structure prompts for Claude with XML tags, or paste a tagged prompt to find unclosed and mismatched tags by line number. Choose your own tag names and copy.",
 	route: "/xml-prompt-formatter",
 	category: "ai-tools",
 });

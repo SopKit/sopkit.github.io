@@ -22,7 +22,6 @@ const HUB_IDS = new Set([
 	"audio-tools",
 	"other-tools",
 	"text-tools",
-	"seotoolkit",
 ]);
 
 const CATEGORY_META = {
@@ -58,8 +57,8 @@ const EXTRA_KEYWORDS = {
 	"image-converter": ["avif", "webp", "heic", "png", "jpg"],
 	"text-compare": ["diff", "diff checker", "compare text"],
 	"zip-studio": ["zip", "unzip", "archive", "zip browser", "zip extractor"],
-	"file-inspector": ["hex", "magic bytes", "mime", "pe", "elf"],
-	"aes-encrypt": ["aes-gcm", "encrypt text", "pbkdf2", "decrypt"],
+	"file-type-detector": ["file inspector", "magic bytes", "mime", "pe", "elf"],
+	"encrypt-text": ["aes", "aes-gcm", "pbkdf2", "decrypt"],
 	"number-base-converter": ["hex", "binary", "octal", "decimal", "bigint"],
 	"unit-converter": ["length", "weight", "temperature", "bytes", "speed"],
 };

@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Font Preview",
-	description: "Preview local font files and type specimens. Free Font Preview on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Font Viewer and Inspector",
+	description: "Preview a TTF, OTF, WOFF or WOFF2 font without installing it. See its weight, metrics, license and character map, and which letters are missing.",
 	route: "/font-inspector",
 	category: "design",
 });

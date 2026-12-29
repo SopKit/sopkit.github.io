@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Octal to Decimal Converter",
-	description: "Private Octal to Decimal Converter: privately convert code and data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert octal to decimal with the powers of 8 written out. Handles lists, so chmod modes 644 and 755 become 420 and 493 for JSON and Kubernetes.",
 	route: "/octal-to-decimal-converter",
 	category: "developer",
 });

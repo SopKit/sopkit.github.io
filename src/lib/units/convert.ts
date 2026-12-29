@@ -78,8 +78,29 @@ export function parseDms(raw: string): Rational | null {
 	return match[1] ? { n: -total.n, d: total.d } : total;
 }
 
+const STONE_POUNDS =
+	/^(?:(\d+(?:\.\d+)?) ?(?:st|stones?) ?)?(?:(\d+(?:\.\d+)?) ?(?:lbs?|pounds?)? ?)?(?:(\d+(?:\.\d+)?) ?(?:oz|ounces?)?)?$/i;
+
+/** 7 lb 11 oz, 11 st 6 lb or 11 st 6: total ounces, or null when the text names no unit of its own. */
+export function parseStonePounds(raw: string): Rational | null {
+	const text = raw.replace(/\s+/g, " ").trim();
+	const match = /st|lb|pound/i.test(text) ? STONE_POUNDS.exec(text) : null;
+	if (!match || !(match[1] || match[2])) return null;
+	const part = (value: string | undefined, ounces: number) => (value ? mul(dec(value), rat(ounces)) : rat(0));
+	return add(add(part(match[1], 224), part(match[2], 16)), part(match[3], 1));
+}
+
+const OUNCES_IN: Record<string, number> = { oz: 1, lb: 16, st: 224 };
+
 function parseFor(preset: UnitPreset, unit: UnitDef, raw: string): ParsedNumber {
 	if (unit.style === "clock") return parseClock(raw);
+	if (preset === "mass") {
+		const ounces = parseStonePounds(raw);
+		if (ounces) {
+			if (OUNCES_IN[unit.id]) return { ok: true, value: div(ounces, rat(OUNCES_IN[unit.id])) };
+			return { ok: false, error: "That looks like stone, pounds or ounces. Set From to Pound or Stone to convert it." };
+		}
+	}
 	if (preset === "length") {
 		const inches = parseFeetInches(raw);
 		if (inches) {
@@ -95,7 +116,10 @@ function parseFor(preset: UnitPreset, unit: UnitDef, raw: string): ParsedNumber 
 			return { ok: false, error: "That looks like degrees, minutes and seconds. Set From to Degree to convert it." };
 		}
 	}
-	return parseNumber(raw);
+	// "70 kg" pasted while From is Kilogram.
+	const text = raw.trim();
+	const number = text.slice(0, -unit.symbol.length);
+	return parseNumber(text.endsWith(unit.symbol) && /\d\s*$/.test(number) ? number : raw);
 }
 
 /** Splits a rounded total into parts so 5 ft 12 in never appears. Null when one part says it all. */
@@ -129,6 +153,12 @@ const COMPOUND: Partial<Record<UnitPreset, { label: string; perBase: Rational; p
 		places: 2,
 		sizes: [{ size: 3600, symbol: "°" }, { size: 60, symbol: "′" }, { size: 1, symbol: "″" }],
 	},
+	mass: {
+		label: "Stone, pounds and ounces",
+		perBase: div(rat(16), dec("0.45359237")),
+		places: 2,
+		sizes: [{ size: 224, symbol: " st" }, { size: 16, symbol: " lb" }, { size: 1, symbol: " oz" }],
+	},
 	time: {
 		label: "Days, hours, minutes, seconds",
 		perBase: rat(1),
@@ -151,6 +181,7 @@ function outOfRange(preset: UnitPreset, base: Rational): string | null {
 		return "That is below absolute zero (−273.15 °C, −459.67 °F, 0 K), which no temperature can be.";
 	}
 	if (preset === "pace" && base.n <= 0n) return "Enter a pace or speed above zero.";
+	if (preset === "fuelEconomy" && base.n <= 0n) return "Enter a fuel economy figure above zero.";
 	return null;
 }
 
@@ -176,6 +207,27 @@ export function convertAll(preset: UnitPreset, fromId: string, raw: string, opti
 		return { unit, result: result && approximate ? { ...result, exact: false } : result };
 	});
 	return { ok: true, value: parsed.value, note: parsed.note, rows, compound: compoundFor(preset, base) };
+}
+
+export interface CommonRow {
+	from: string;
+	to: NumberText;
+}
+
+/** Everyday amounts of one unit in another, for the short table. Empty when the preset has no list. */
+export function commonRows(preset: UnitPreset, fromId: string, toId: string, options?: FormatOptions): CommonRow[] {
+	const { common, units } = UNIT_PRESETS[preset];
+	const from = units.find((u) => u.id === fromId);
+	const to = units.find((u) => u.id === toId);
+	if (!common || !from || !to || from.id === to.id) return [];
+	return (common[from.id] ?? common.any).flatMap((amount) => {
+		const value = dec(amount);
+		const base = from.toBase(value);
+		const result = base && formatForUnit(to, base, options);
+		if (!result) return [];
+		const approximate = (from.approximate || to.approximate) && !isZero(value);
+		return [{ from: formatNumber(value).text, to: approximate ? { ...result, exact: false } : result }];
+	});
 }
 
 /** What one unit is worth in another, for the line under the result. Null for temperature and reciprocals. */

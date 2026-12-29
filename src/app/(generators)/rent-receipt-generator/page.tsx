@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Rent Receipt Generator",
-	description: "Generate HRA-compliant rent receipts with landlord PAN, revenue stamps, and rental breakdown for income tax claims. Download clean PDFs directly in your browser.",
+	description: "Make monthly rent receipts for a whole year, three to an A4 page, with the amount in words, a landlord PAN reminder and a stamp box above ₹5,000. Print or PDF.",
 	route: "/rent-receipt-generator",
 	category: "generators",
 });

@@ -1,9 +1,10 @@
 "use client";
 
 import { type DragEvent, useEffect, useMemo, useRef, useState } from "react";
-import { FolderOpen } from "lucide-react";
+import { Files, FolderOpen } from "lucide-react";
 import { ToolDropzone, ToolModeTabs, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
 import { count, Problem, SaveTable, TablePreview } from "@/components/tools/workspaces/csv/parts";
+import { Button } from "@/components/ui/button";
 import { extensionOf, type FolderFile, type Group, readDropped, showSize, summarise } from "@/lib/files/folder";
 
 const day = (iso: string) => Date.parse(iso);
@@ -35,18 +36,25 @@ export default function FolderOverview() {
 	const turn = useRef(0);
 	const dropped = useRef(false);
 
-	useEffect(() => {
-		// React has no prop for this attribute; it makes the picker choose a folder with everything in it.
-		zone.current?.querySelector("input[type=file]")?.setAttribute("webkitdirectory", "");
-		return () => {
+	useEffect(
+		() => () => {
 			turn.current = -1;
-		};
-	}, []);
+		},
+		[],
+	);
+
+	/** Sets what the picker of the box chooses. React has no prop for this attribute: with it, a folder with everything in it. */
+	const picker = (folders: boolean) => {
+		const input = zone.current?.querySelector<HTMLInputElement>("input[type=file]");
+		input?.toggleAttribute("webkitdirectory", folders);
+		return input;
+	};
 
 	const show = (files: FolderFile[], folders: string[], unread: number) => {
 		if (files.length === 0 && folders.length === 0) setProblem("No files came through. The folder may be empty, or this browser cannot choose folders.");
 		else setContent({ files, folders, unread, example: false });
 	};
+	const loose = content.folders.length === 0 && !content.files.some((file) => file.path.includes("/"));
 
 	const onDrop = (event: DragEvent) => {
 		const entries = Array.from(event.dataTransfer.items).flatMap((item) => item.webkitGetAsEntry?.() ?? []);
@@ -88,9 +96,20 @@ export default function FolderOverview() {
 		<ToolShell>
 			<ToolPanel>
 				<ToolSectionTitle icon={<FolderOpen className="h-4 w-4" aria-hidden="true" />} title="Folder" />
-				<div ref={zone} onDropCapture={onDrop}>
+				<div
+					ref={zone}
+					onDropCapture={onDrop}
+					onKeyDownCapture={() => picker(true)}
+					onClickCapture={(event) => {
+						// The click that opens the picker itself also comes through here.
+						if (!(event.target instanceof HTMLInputElement)) picker(true);
+					}}
+				>
 					<ToolDropzone title="Choose a folder or drop it here" subtitle="All subfolders are included" multiple enablePaste={false} onFiles={onFiles} icon={<FolderOpen aria-hidden="true" className="h-7 w-7 text-(--color-text-primary)" />} className="p-4 md:p-6" />
 				</div>
+				<Button type="button" variant="outline" size="sm" onClick={() => picker(false)?.click()}>
+					<Files className="h-4 w-4" aria-hidden="true" /> Choose single files
+				</Button>
 				<p className="text-sm text-(--color-text-secondary)">Your browser may ask whether to upload the files. That is its wording for letting this page read the folder: names, sizes and dates are listed here and nothing is sent.</p>
 				{reading !== null && <p role="status" className="text-sm text-(--color-text-primary)">Reading the folder{reading > 0 ? `, ${count(reading, "file")} so far` : ""}…</p>}
 				{problem && <Problem>{problem}</Problem>}
@@ -99,7 +118,7 @@ export default function FolderOverview() {
 				<ToolSectionTitle title={content.example ? "Example folder" : "Overview"} subtitle={content.example ? "Choose a folder above to see your own files." : undefined} />
 				<div aria-live="polite" className="space-y-1.5 text-sm text-(--color-text-primary)">
 					<p className="break-words">
-						<strong>{summary.name}</strong>: {count(summary.files, "file")} in {count(summary.folders, "subfolder")}, {showSize(summary.bytes)} ({count(summary.bytes, "byte")}).
+						<strong>{loose && summary.files > 1 ? "Chosen files" : summary.name}</strong>: {count(summary.files, "file")}{!loose && ` in ${count(summary.folders, "subfolder")}`}, {showSize(summary.bytes)} ({count(summary.bytes, "byte")}).
 						{summary.empty > 0 && ` ${count(summary.empty, "file")} ${summary.empty === 1 ? "is" : "are"} empty.`}
 					</p>
 					{content.unread > 0 && <p>{count(content.unread, "item")} could not be read, usually because of missing permissions, and {content.unread === 1 ? "is" : "are"} not counted.</p>}

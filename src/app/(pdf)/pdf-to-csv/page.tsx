@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "PDF Text Tables to CSV",
-	description: "Extract aligned selectable PDF text to one CSV per page. Free PDF Text Tables to CSV on SopKit. Runs locally in your browser, with no signup or install.",
+	name: "PDF to CSV",
+	description: "Extract tables from a PDF to CSV. Empty cells stay in their column, numbers are ready for sums, wrapped cells are joined, and tables may span pages.",
 	route: "/pdf-to-csv",
 	category: "pdf",
 });

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Speech to Text",
-	description: "Record or upload audio to transcribe with a browser-based Whisper model. Choose English or multilingual models, edit the transcript, and save it as a text file.",
+	description: "Turn a recording into text on your own device with Whisper. Up to 60 minutes per file, 99 languages, microphone or MP3, WAV, M4A and MP4. No upload.",
 	route: "/speech-to-text",
 	category: "audio",
 });

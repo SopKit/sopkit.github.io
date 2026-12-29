@@ -60,6 +60,9 @@ export default function FancyTextGenerator() {
 				<ToolField label="Your text" fieldId="fancy-input">
 					<Input id="fancy-input" value={input} onChange={(event) => setInput(event.target.value)} placeholder="Type a name or a short line" autoComplete="off" />
 				</ToolField>
+				<p className="text-sm text-(--color-text-secondary)">
+					Screen readers may skip styled letters or spell them out one by one. Style a word or two, and write names, dates and links in plain letters.
+				</p>
 				{other.length > 0 && (
 					<p className="text-sm text-(--color-text-secondary)">
 						No styled copy exists for: {other.join(" ")}. These characters stay as they are. Unicode has styled copies of A to Z only.

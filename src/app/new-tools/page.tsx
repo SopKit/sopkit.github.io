@@ -1,161 +1,149 @@
-import { buildCanonicalUrl } from "@/seo/canonical";
+import Link from "@/components/shared/AppLink";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Calendar, Info, Layers, Wrench } from "lucide-react";
-import { ToolTrust } from "@/components/tools/shared/ToolSharedComponents";
-import { TOOL_COUNT_STRING } from "@/constants/config";
+import { getToolByRoute } from "@/lib/tools";
+import { constructPageMetadata } from "@/seo/metadata";
 
-export const metadata = {
-	title: "New Tools & Updates — Latest Free Tools | SopKit",
-	description: "Discover the newest free online tools added to SopKit's library. Track release updates, from embed widgets and API testers to calculators and YouTube utilities.",
-	alternates: {
-		canonical: buildCanonicalUrl("/new-tools"),
-	},
-	openGraph: {
-		title: "New Tools & Updates — Latest Free Tools | SopKit",
-		description: "Discover the newest free online tools added to SopKit's library. Track release updates — from embed widgets and API testers to calculators, YouTube utilities.",
-		url: buildCanonicalUrl("/new-tools"),
-		siteName: "SopKit",
-		images: [{ url: "/og-image.jpg" }],
-		type: "website",
-	},
-	twitter: {
-		card: "summary_large_image",
-		site: "@sopkit",
-		title: "New Tools & Updates — Latest Free Tools | SopKit",
-		description: "Discover the newest free online tools added to SopKit's library. Track release updates — from embed widgets and API testers to calculators, YouTube utilities.",
-		images: ["/og-image.jpg"],
-	},
-	robots: { index: true, follow: true },
+export const metadata = constructPageMetadata({
+	title: "New Tools on SopKit, Newest First",
+	description: "What was added, fixed and merged on SopKit in 2026: microphone and screen tests, HEIC and EPUB to PDF, savings calculators, transcription and more.",
+	pathname: "/new-tools",
+});
+
+type Entry = {
+	date: string;
+	title: string;
+	text: string[];
+	/** Tools of this day as [route, what it does]. A tool that was merged or removed later is left out. */
+	tools?: [route: string, note: string][];
 };
 
-export default async function NewToolsPage() {
+const ENTRIES: Entry[] = [
+	{
+		date: "30 December 2026",
+		title: "Longer speech, and 900 tools checked",
+		text: [
+			"Text to Speech now reads the whole script. Before, it stopped after about half a minute without saying so. It also saves MP3. Speech to Text takes recordings of up to an hour, and its larger models now write the language you choose instead of always English.",
+			"We used about 900 tools like a visitor would and compared the results with values worked out separately. Corrections that change an answer include Kruti Dev conversion, CGPA to GPA, salary tax for 2026-27, GST invoices, PayPal fees, exam photo sizes, cron times when the clocks change, surcharge on income above ₹50 lakh, NPS and PPF payouts, ages and working days in some time zones, and the password strength score. If you kept a number from one of these, calculate it again.",
+			"The PDF editor now puts text where you click on turned and cropped pages. The background remover has a mode for people. Compressing a transparent PNG no longer gives it a black background.",
+			"77 pages that did the same job as another page were merged. Their old addresses lead to the one that stayed.",
+		],
+		tools: [
+			["/text-to-speech", "a script of up to 4,096 characters as MP3 or WAV"],
+			["/speech-to-text", "up to an hour of audio as text, on your own device"],
+			["/online-markdown-editor", "write Markdown and see the page next to it"],
+		],
+	},
+	{
+		date: "29 December 2026",
+		title: "Test your devices, open phone photos, plan savings",
+		text: [],
+		tools: [
+			["/mic-test", "see whether the microphone hears you, and listen to it"],
+			["/speaker-test", "left and right speaker one after the other"],
+			["/webcam-test", "picture, resolution and frame rate of the camera"],
+			["/gamepad-tester", "every button and stick of a controller"],
+			["/mouse-test", "buttons, wheel and double clicks"],
+			["/cps-test", "clicks per second"],
+			["/reaction-time-test", "milliseconds from the signal to your click"],
+			["/refresh-rate-test", "how many pictures a second your screen shows"],
+			["/dead-pixel-test", "plain colors in full screen to find bad pixels"],
+			["/heic-to-pdf", "iPhone photos as one PDF"],
+			["/epub-to-pdf", "an e-book as pages to print"],
+			["/signature-generator", "draw or type a signature and save it with a clear background"],
+			["/online-notepad", "a text page that saves by itself in your browser"],
+			["/teleprompter", "scrolling text while you speak to the camera"],
+			["/hindi-typing-test", "timed Hindi passages with an Inscript, Remington GAIL or your own keyboard"],
+			["/final-grade-calculator", "the marks you need in the last exam"],
+			["/swp-calculator", "how long an invested sum lasts with a monthly withdrawal"],
+			["/lumpsum-calculator", "what a single investment grows to"],
+			["/concrete-calculator", "bags of cement, sand and stone for a slab"],
+			["/coin-flip", "heads or tails, once or many times"],
+			["/caesar-cipher", "shift letters, or find the shift of a secret text"],
+			["/nato-phonetic-alphabet", "spell a name as Alfa, Bravo, Charlie"],
+			["/meta-tag-checker", "title, description and preview of a web page"],
+		],
+	},
+	{
+		date: "12 December 2026",
+		title: "Indian banking, salary and marks",
+		text: [],
+		tools: [
+			["/ifsc-code-validator", "the parts of a branch code, and whether its form is right"],
+			["/upi-id-validator", "check the form of a UPI ID and make a payment link"],
+			["/indian-number-formatter", "digits grouped as lakh and crore"],
+			["/nps-calculator", "pension and lump sum at retirement"],
+			["/sukanya-samriddhi-yojana-calculator", "maturity value of the scheme for a daughter"],
+			["/notice-period-calculator", "your last working day"],
+			["/salary-hike-calculator", "the new salary after a raise"],
+			["/marks-to-percentage-calculator", "marks of several subjects as one percentage"],
+			["/quotation-generator", "a price offer as PDF"],
+			["/typing-speed-test", "words per minute and errors"],
+			["/data-size-converter", "KB, MB and GB in both ways of counting"],
+			["/paper-size-converter", "A4, Letter and other sheets in mm, inches and pixels"],
+			["/env-file-converter", "a .env file as JSON, or as Docker, Compose and Kubernetes settings"],
+			["/snowflake-id-decoder", "the date inside a Discord or X post ID"],
+		],
+	},
+	{
+		date: "8 December 2026",
+		title: "Many small tools for pictures, PDF, sound and video",
+		text: ["The biggest addition of the year, with several hundred pages. These are good places to start:"],
+		tools: [
+			["/pdf-redact", "remove words from a PDF, not only cover them"],
+			["/pdf-organizer", "move, turn and delete pages"],
+			["/heic-converter", "iPhone photos as JPG, PNG or WebP"],
+			["/audio-to-mp3", "the sound of a video, or another audio file, as MP3"],
+			["/video-trim", "cut the start and end of a video"],
+			["/screen-recorder", "record a tab, a window or the screen"],
+		],
+	},
+	{
+		date: "November 2026",
+		title: "Broken pages removed",
+		text: ["Tools that needed a server this site does not have, and pages whose tool did not do what the title said, were removed. Their addresses lead to the nearest tool that works."],
+	},
+];
+
+export default function NewToolsPage() {
 	const tool = {
 		id: "new-tools",
-		name: "New Tools & Updates — Latest Free Online Tools",
-		description: `New tools and release updates in SopKit's library of ${TOOL_COUNT_STRING} free online tools, newest first.`,
+		name: "New Tools",
+		description: "What was added, fixed or merged on SopKit, newest first.",
 		route: "/new-tools",
 		category: "company",
 	};
 
-
-	const updates = [
-		{
-			date: "July 12, 2026",
-			title: "100% Ad-Free iframe Tool Embeds",
-			badge: "Feature",
-			intent: "Drive referral loops and build high-quality contextual backlinks. Allows bloggers and web developers to embed fully sandboxed, client-side SopKit tools directly on their websites without any ads.",
-			tools: ["Embed Tool Router (/embed-tool/?id=...)"],
-			management: "Managed via src/app/embed-tool/page.tsx and src/components/tools/shared/EmbedWidgetGiver.tsx."
-		},
-		{
-			date: "July 11, 2026",
-			title: "API Credentials Tester Suite",
-			badge: "Developer",
-			intent: "Capture high-intent developer searches for credentials verification. Tests keys client-side to guarantee no server intercept.",
-			tools: [
-				"OpenAI API Tester", "Google Gemini API Tester", "Stripe API Tester", 
-				"Groq API Tester", "DeepSeek API Tester", "Anthropic Claude Tester",
-				"Amazon SES API Tester", "and 33 other third-party API testers"
-			],
-			management: "Components located in src/components/tools/developer/ApiKeyTester.tsx and mapped inside src/components/tools/shared/IntentToolDispatcher.tsx."
-		},
-		{
-			date: "July 10, 2026",
-			title: "Interactive Calculators Expansion",
-			badge: "Calculators",
-			intent: "Target student and personal finance audiences with instant, offline-first calculators.",
-			tools: [
-				"Compound Interest Calculator", "Mortgage Calculator", "Car Loan Calculator", 
-				"ROI Calculator", "Savings Goal Calculator", "Tip Calculator", 
-				"BMI Calculator", "Fuel Cost Calculator", "Inflation Calculator", "Break-Even Calculator"
-			],
-			management: "Calculators are configured in src/components/tools/calculators/BuiltInCalculators.tsx."
-		},
-		{
-			date: "July 09, 2026",
-			title: "YouTube SEO Utility Suite",
-			badge: "YouTube",
-			intent: "Capture video creator searches and assist with metadata optimization and script writing.",
-			tools: [
-				"YouTube Embed Code Generator", "YouTube Subscribe Link Generator", 
-				"YouTube Title Capitalizer", "YouTube Timestamp Link Generator", 
-				"YouTube Title Length Checker", "YouTube Money Earnings Calculator"
-			],
-			management: "YouTube tools located in src/components/tools/youtube/ folder."
-		}
-	];
-
 	return (
-		<ToolLayout
-			breadcrumbs={[
-				{ name: "New Tools & Updates", url: "/new-tools", isLast: true },
-			]}
-			tool={tool}
-		>
-			<div className="space-y-8">
-				<div className="text-center max-w-2xl mx-auto space-y-2">
-					<p className="text-sm text-muted-foreground">
-						We frequently update SopKit with new developer resources, calculators, and media utilities.
-						Here is the log of our most recent tools, along with their design intents and codebase management guidelines.
-					</p>
-				</div>
-
-				<div className="space-y-6">
-					{updates.map((update, index) => (
-						<Card key={index} className="border border-border/40 bg-card/25 backdrop-blur-sm overflow-hidden">
-							<CardContent className="p-6 space-y-4">
-								<div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/10 pb-3">
-									<div className="flex items-center gap-2">
-										<Calendar className="h-4 w-4 text-primary" />
-										<span className="text-xs font-bold text-muted-foreground">{update.date}</span>
-									</div>
-									<Badge className="bg-primary/10 hover:bg-primary/20 text-primary border border-primary/25 rounded-full text-[10px] px-2.5 py-0.5">
-										{update.badge}
-									</Badge>
-								</div>
-
-								<div className="space-y-2">
-									<h3 className="text-lg font-black tracking-tight text-foreground">{update.title}</h3>
-									
-									<div className="flex items-start gap-2.5 bg-muted/20 p-3 rounded-lg text-xs leading-relaxed">
-										<Info className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-										<div>
-											<span className="font-bold text-foreground block mb-0.5">Design Intent & Value:</span>
-											<p className="text-muted-foreground">{update.intent}</p>
-										</div>
-									</div>
-
-									<div className="flex items-start gap-2.5 bg-muted/20 p-3 rounded-lg text-xs leading-relaxed">
-										<Layers className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-										<div>
-											<span className="font-bold text-foreground block mb-0.5">Included Tools:</span>
-											<ul className="list-disc pl-4 space-y-1 text-muted-foreground">
-												{update.tools.map((t, idx) => (
-													<li key={idx}>{t}</li>
-												))}
-											</ul>
-										</div>
-									</div>
-
-									<div className="flex items-start gap-2.5 bg-muted/20 p-3 rounded-lg text-xs leading-relaxed">
-										<Wrench className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-										<div>
-											<span className="font-bold text-foreground block mb-0.5">How to Manage:</span>
-											<p className="text-muted-foreground">{update.management}</p>
-										</div>
-									</div>
-								</div>
-							</CardContent>
-						</Card>
-					))}
-				</div>
-
-				{/* Trust indicators */}
-				<div className="pt-8">
-					<ToolTrust />
-				</div>
+		<ToolLayout breadcrumbs={[]} tool={tool} relatedTools={[]}>
+			<div className="mx-auto max-w-3xl space-y-12 py-6">
+				{ENTRIES.map((entry) => {
+					const tools = (entry.tools ?? []).flatMap(([route, note]) => {
+						const known = getToolByRoute(route);
+						return known ? [{ route, note, name: known.name }] : [];
+					});
+					return (
+						<section key={entry.date} className="space-y-4">
+							<div>
+								<p className="text-sm text-muted-foreground">{entry.date}</p>
+								<h2 className="mt-1 text-xl font-bold">{entry.title}</h2>
+							</div>
+							{entry.text.map((text) => <p key={text} className="leading-7 text-muted-foreground">{text}</p>)}
+							{tools.length > 0 && (
+								<ul className="ml-5 list-disc space-y-2 leading-7 text-muted-foreground">
+									{tools.map(({ route, name, note }) => (
+										<li key={route}>
+											<Link href={route} className="font-medium text-primary underline underline-offset-2">{name}</Link>: {note}
+										</li>
+									))}
+								</ul>
+							)}
+						</section>
+					);
+				})}
+				<p className="leading-7 text-muted-foreground">
+					Smaller changes are in the <a href="https://github.com/SopKit/sopkit.github.io/commits/main" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">history of the source code</a>.
+					Something missing? <Link href="/contact" className="text-primary underline underline-offset-2">Write to us</Link>.
+				</p>
 			</div>
 		</ToolLayout>
 	);

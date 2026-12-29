@@ -33,7 +33,7 @@ const opportunitySlugs = new Set(seoOpportunities.map((item) => item.slug));
 
 // Survivors after the doorway-page cleanup. Bump this deliberately when an
 // entry is added; it guards against the set silently shrinking to zero.
-const EXPECTED_MINIMUM_OPPORTUNITIES = 18;
+const EXPECTED_MINIMUM_OPPORTUNITIES = 17;
 
 function resolvesRelated(slug: string): boolean {
 	return (
@@ -68,8 +68,8 @@ describe("SEO opportunity references resolve to real pages", () => {
 				);
 			}
 		}
-		// 18 entries with three to five related slugs each.
-		expect(checked).toBeGreaterThanOrEqual(80);
+		// 17 entries with three to five related slugs each.
+		expect(checked).toBeGreaterThanOrEqual(75);
 	});
 
 	it("every opportunity route equals its slug route", () => {
@@ -104,7 +104,6 @@ describe("SEO opportunity references resolve to real pages", () => {
 			"compress-image-to-50kb": ["image-compressor", "/image-compressor"],
 			"ssc-signature-resizer": ["ssc-photo-resizer", "/ssc-photo-resizer"],
 			"upsc-signature-resizer": ["upsc-photo-resizer", "/upsc-photo-resizer"],
-			"qr-code-for-wifi": ["qr-code-generator", "/qr-code-generator"],
 			"qr-code-for-upi-payment": ["qr-code-generator", "/qr-code-generator"],
 		};
 		for (const [slug, [parentId, parentRoute]] of Object.entries(expected)) {

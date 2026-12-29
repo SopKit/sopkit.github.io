@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { getToolByRoute } from "@/lib/tools";
-import { SnowflakeDecoder } from "@/components/tools/calculators/NewHeroTools";
+import SnowflakeDecoderTool from "@/components/tools/developer/SnowflakeDecoderTool";
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
-	name: "Snowflake ID Decoder",
-	description: "Extract creation date and time, worker, process and sequence from Discord and Twitter snowflake IDs instantly. Free, runs in your browser.",
+	name: "Snowflake ID to Date Converter",
+	description: "Turn a Discord or X (Twitter) ID or link into its exact creation date in UTC and local time. Also makes the ID for a date, for API requests.",
 	route: "/snowflake-id-decoder",
 	category: "developer",
 });
@@ -20,7 +20,7 @@ export default async function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<SnowflakeDecoder />
+			<SnowflakeDecoderTool />
 		</ToolLayout>
 	);
 }

@@ -1,277 +1,165 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { IndianRupee, Info, TrendingDown, Check } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { IndianRupee } from "lucide-react";
+import { ToolGrid, ToolGridMain, ToolGridSide, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { formatPercent, readAmount } from "@/lib/calculators/finance-input";
+import { compareRegimes, HEALTH_INSURANCE_LIMIT, HOME_LOAN_INTEREST_LIMIT, NPS_LIMIT } from "@/lib/calculators/income-tax-compare";
+import { MAX_PROFESSIONAL_TAX, SALARY_FY, SECTION_123_LIMIT, type AgeBand } from "@/lib/calculators/india-salary";
+import { RATES_CHECKED_ON } from "@/lib/calculators/india-rates";
+import { formatMoney } from "@/lib/calculators/lumpsum";
+import { Choice, CopyResult, DataTable, MoneyField, ResultPanel, ResultRows, SmallNote } from "./finance-ui";
+
+const money = (v: number) => formatMoney(v, "INR");
+const minus = (v: number) => (v > 0 ? `−${money(v)}` : money(0));
+
+const START = {
+	salary: "15,00,000",
+	otherIncome: "",
+	investments: "1,50,000",
+	healthInsurance: "25,000",
+	hraExemption: "1,20,000",
+	homeLoanInterest: "",
+	nps: "",
+	professionalTax: "2,500",
+	otherDeductions: "",
+};
+type FieldName = keyof typeof START;
 
 export default function TaxCalculator() {
-	const [grossIncome, setGrossIncome] = useState("1200000");
-	const [deduction80C, setDeduction80C] = useState("150000");
-	const [deduction80D, setDeduction80D] = useState("25000");
-	const [hraExemption, setHraExemption] = useState("50000");
-	const [otherDeductions, setOtherDeductions] = useState("0");
+	const [text, setText] = useState(START);
+	const [age, setAge] = useState<AgeBand>("under-60");
+	const set = (name: FieldName) => (value: string) => setText((t) => ({ ...t, [name]: value }));
 
-	const taxStats = useMemo(() => {
-		const gross = parseFloat(grossIncome) || 0;
-		
-		// 1. New Regime Calculation (FY 2025-26 / FY 2026-27)
-		// Standard deduction for New Regime is ₹75,000
-		const standardDeductionNew = 75000;
-		const taxableNew = Math.max(0, gross - standardDeductionNew);
-		let taxNew = 0;
-
-		// New slabs (Union Budget FY 2025-26 onwards):
-		// Up to ₹4L: Nil
-		// ₹4L to ₹8L: 5%
-		// ₹8L to ₹12L: 10%
-		// ₹12L to ₹16L: 15%
-		// ₹16L to ₹20L: 20%
-		// ₹20L to ₹24L: 25%
-		// Above ₹24L: 30%
-		if (taxableNew > 2400000) {
-			taxNew += (taxableNew - 2400000) * 0.30;
-			taxNew += 400000 * 0.25; // 20L to 24L
-			taxNew += 400000 * 0.20; // 16L to 20L
-			taxNew += 400000 * 0.15; // 12L to 16L
-			taxNew += 400000 * 0.10; // 8L to 12L
-			taxNew += 400000 * 0.05; // 4L to 8L
-		} else if (taxableNew > 2000000) {
-			taxNew += (taxableNew - 2000000) * 0.25;
-			taxNew += 400000 * 0.20;
-			taxNew += 400000 * 0.15;
-			taxNew += 400000 * 0.10;
-			taxNew += 400000 * 0.05;
-		} else if (taxableNew > 1600000) {
-			taxNew += (taxableNew - 1600000) * 0.20;
-			taxNew += 400000 * 0.15;
-			taxNew += 400000 * 0.10;
-			taxNew += 400000 * 0.05;
-		} else if (taxableNew > 1200000) {
-			taxNew += (taxableNew - 1200000) * 0.15;
-			taxNew += 400000 * 0.10;
-			taxNew += 400000 * 0.05;
-		} else if (taxableNew > 800000) {
-			taxNew += (taxableNew - 800000) * 0.10;
-			taxNew += 400000 * 0.05;
-		} else if (taxableNew > 400000) {
-			taxNew += (taxableNew - 400000) * 0.05;
-		}
-
-		// Section 87A Rebate & Marginal Relief:
-		// Taxable income <= ₹12,00,000 pays zero tax (salaried up to ₹12.75L gross).
-		// Marginal relief ensures tax never exceeds income above ₹12,00,000.
-		if (taxableNew <= 1200000) {
-			taxNew = 0;
-		} else {
-			taxNew = Math.min(taxNew, taxableNew - 1200000);
-		}
-		
-		// Health & Education Cess: 4%
-		const cessNew = taxNew * 0.04;
-		const totalTaxNew = taxNew + cessNew;
-
-		// 2. Old Regime Calculation
-		const standardDeductionOld = 50000;
-		const ded80C = Math.min(150000, parseFloat(deduction80C) || 0);
-		const ded80D = Math.min(25000, parseFloat(deduction80D) || 0);
-		const hra = parseFloat(hraExemption) || 0;
-		const other = parseFloat(otherDeductions) || 0;
-
-		const totalDeductionsOld = standardDeductionOld + ded80C + ded80D + hra + other;
-		const taxableOld = Math.max(0, gross - totalDeductionsOld);
-		let taxOld = 0;
-
-		// Old slabs:
-		// Up to 2.5L: Nil
-		// 2.5L to 5L: 5%
-		// 5L to 10L: 20%
-		// Above 10L: 30%
-		if (taxableOld > 1000000) {
-			taxOld += (taxableOld - 1000000) * 0.30;
-			taxOld += 500000 * 0.20; // 5L to 10L
-			taxOld += 250000 * 0.05; // 2.5L to 5L
-		} else if (taxableOld > 500000) {
-			taxOld += (taxableOld - 500000) * 0.20;
-			taxOld += 250000 * 0.05;
-		} else if (taxableOld > 250000) {
-			taxOld += (taxableOld - 250000) * 0.05;
-		}
-
-		// Rebate under Section 87A for Old Regime: If taxable income <= ₹5,00,000, tax is rebated up to ₹12,500
-		if (taxableOld <= 500000) {
-			taxOld = 0;
-		}
-
-		const cessOld = taxOld * 0.04;
-		const totalTaxOld = taxOld + cessOld;
-
-		const savings = Math.abs(totalTaxNew - totalTaxOld);
-		const betterRegime = totalTaxNew < totalTaxOld ? "New Regime" : "Old Regime";
-
-		return {
-			taxableNew,
-			totalTaxNew,
-			taxableOld,
-			totalTaxOld,
-			savings,
-			betterRegime
-		};
-	}, [grossIncome, deduction80C, deduction80D, hraExemption, otherDeductions]);
-
-	const formatINR = (val: number) => {
-		return new Intl.NumberFormat("en-IN", {
-			style: "currency",
-			currency: "INR",
-			maximumFractionDigits: 0
-		}).format(val);
+	const readings = {
+		salary: readAmount(text.salary, { optional: true }),
+		otherIncome: readAmount(text.otherIncome, { optional: true }),
+		investments: readAmount(text.investments, { optional: true }),
+		healthInsurance: readAmount(text.healthInsurance, { optional: true }),
+		hraExemption: readAmount(text.hraExemption, { optional: true }),
+		homeLoanInterest: readAmount(text.homeLoanInterest, { optional: true }),
+		nps: readAmount(text.nps, { optional: true }),
+		professionalTax: readAmount(text.professionalTax, { optional: true }),
+		otherDeductions: readAmount(text.otherDeductions, { optional: true }),
 	};
+	if (!readings.salary.error && !readings.otherIncome.error && readings.salary.value + readings.otherIncome.value === 0) {
+		readings.salary.error = "Enter your yearly salary, or other income below.";
+	}
+	const ready = Object.values(readings).every((r) => r.error === null);
+	const key = Object.values(readings)
+		.map((r) => r.value)
+		.join("|");
+
+	const result = useMemo(() => {
+		if (!ready) return null;
+		const [salary, otherIncome, investments, healthInsurance, hraExemption, homeLoanInterest, nps, professionalTax, otherDeductions] = key.split("|").map(Number);
+		return compareRegimes({ salary, otherIncome, age, investments, healthInsurance, hraExemption, homeLoanInterest, nps, professionalTax, otherDeductions });
+	}, [ready, key, age]);
+
+	const limitHint = (name: FieldName, limit: number, about: string) => (readings[name].value > limit ? `Only ${money(limit)} of this counts.` : `${about} Counts up to ${money(limit)}.`);
+	const field = (name: FieldName, label: string, hint?: string) => <MoneyField label={label} value={text[name]} onChange={set(name)} reading={readings[name]} hint={hint} />;
+
+	const headline = !result ? "" : result.better === "same" ? "Both cost the same" : result.better === "new" ? "New regime" : "Old regime";
+	const surcharge = result && (result.new.tax.surcharge > 0 || result.old.tax.surcharge > 0);
 
 	return (
-		<div className="space-y-6">
-			{/* Input Panels */}
-			<div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-				<div className="lg:col-span-6 space-y-4">
-					<Card className="border-border/40 bg-card/30 backdrop-blur-sm shadow-md">
-						<CardHeader>
-							<CardTitle className="text-base flex items-center gap-2">
-								<IndianRupee className="h-5 w-5 text-primary" />
-								Income & Allowances
-							</CardTitle>
-						</CardHeader>
-						<CardContent className="space-y-4">
-							<div className="space-y-2">
-								<Label htmlFor="gross-income">Gross Annual Salary (INR)</Label>
-								<Input
-									id="gross-income"
-									type="number"
-									value={grossIncome}
-									onChange={(e) => setGrossIncome(e.target.value)}
-									className="h-10 text-base font-mono"
-								/>
-							</div>
-
-							<div className="space-y-2">
-								<Label htmlFor="deduction-80c">Section 80C Deductions (Max ₹1.5L)</Label>
-								<Input
-									id="deduction-80c"
-									type="number"
-									value={deduction80C}
-									onChange={(e) => setDeduction80C(e.target.value)}
-									className="h-10 text-base font-mono"
-								/>
-								<span className="text-[10px] text-muted-foreground block">
-									EPF, PPF, ELSS, Life Insurance premium, etc. (Old regime only)
-								</span>
-							</div>
-
-							<div className="space-y-2">
-								<Label htmlFor="deduction-80d">Section 80D Medical (Max ₹25K)</Label>
-								<Input
-									id="deduction-80d"
-									type="number"
-									value={deduction80D}
-									onChange={(e) => setDeduction80D(e.target.value)}
-									className="h-10 text-base font-mono"
-								/>
-							</div>
-
-							<div className="space-y-2">
-								<Label htmlFor="hra-exemption">HRA Exemption / Rent Allowance</Label>
-								<Input
-									id="hra-exemption"
-									type="number"
-									value={hraExemption}
-									onChange={(e) => setHraExemption(e.target.value)}
-									className="h-10 text-base font-mono"
-								/>
-							</div>
-
-							<div className="space-y-2">
-								<Label htmlFor="other-deductions">Other Deductions (LTA, 80CCD, etc.)</Label>
-								<Input
-									id="other-deductions"
-									type="number"
-									value={otherDeductions}
-									onChange={(e) => setOtherDeductions(e.target.value)}
-									className="h-10 text-base font-mono"
-								/>
-							</div>
-						</CardContent>
-					</Card>
-				</div>
-
-				{/* Results / Analysis Panel */}
-				<div className="lg:col-span-6 space-y-6">
-					<Card className="border-emerald-500/20 bg-emerald-500/[0.02] shadow-lg relative overflow-hidden">
-						<div className="absolute top-0 right-0 p-4">
-							<Check className="h-6 w-6 text-emerald-500 animate-pulse" />
+		<ToolShell>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle
+							icon={<IndianRupee className="h-4 w-4" aria-hidden="true" />}
+							title="Income for the year"
+							subtitle={`Tax year ${SALARY_FY}, April 2026 to March 2027. Rates checked on ${RATES_CHECKED_ON}.`}
+						/>
+						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+							{field("salary", "Gross salary or pension (₹)", "Before any deduction. Not your CTC.")}
+							{field("otherIncome", "Other income (₹)", "Interest, rent, freelance profit. Not capital gains.")}
+							<Choice
+								id="tax-age"
+								label="Your age"
+								value={age}
+								onChange={setAge}
+								options={[
+									{ value: "under-60", label: "Below 60" },
+									{ value: "60-79", label: "60 to 79" },
+									{ value: "80-plus", label: "80 or older" },
+								]}
+								hint="Changes the old regime only."
+							/>
 						</div>
-						<CardContent className="p-6 text-center space-y-4">
-							<div className="space-y-1">
-								<span className="text-xs text-muted-foreground uppercase font-bold tracking-widest block">Recommended Regime</span>
-								<h3 className="text-3xl font-black text-foreground">{taxStats.betterRegime}</h3>
-							</div>
-
-							{taxStats.savings > 0 && (
-								<div className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-4 max-w-xs mx-auto space-y-1">
-									<span className="text-xs text-emerald-600 dark:text-emerald-400 font-bold flex items-center justify-center gap-1">
-										<TrendingDown className="h-4 w-4" /> Estimated Tax Savings
-									</span>
-									<span className="text-2xl font-mono font-black text-emerald-600 dark:text-emerald-400">
-										{formatINR(taxStats.savings)}
-									</span>
-								</div>
-							)}
-						</CardContent>
-					</Card>
-
-					{/* Side by Side regimes */}
-					<div className="grid grid-cols-2 gap-4">
-						<Card className="border-border/30 bg-card/25">
-							<CardHeader className="pb-2">
-								<CardTitle className="text-sm font-bold text-muted-foreground uppercase">New Regime (FY 26-27)</CardTitle>
-							</CardHeader>
-							<CardContent className="space-y-3">
-								<div>
-									<span className="text-[10px] text-muted-foreground block">Taxable Income</span>
-									<span className="text-base font-mono font-bold">{formatINR(taxStats.taxableNew)}</span>
-								</div>
-								<div>
-									<span className="text-[10px] text-muted-foreground block">Total Tax + Cess</span>
-									<span className="text-lg font-mono font-black text-foreground">{formatINR(taxStats.totalTaxNew)}</span>
-								</div>
-							</CardContent>
-						</Card>
-
-						<Card className="border-border/30 bg-card/25">
-							<CardHeader className="pb-2">
-								<CardTitle className="text-sm font-bold text-muted-foreground uppercase">Old Regime</CardTitle>
-							</CardHeader>
-							<CardContent className="space-y-3">
-								<div>
-									<span className="text-[10px] text-muted-foreground block">Taxable Income</span>
-									<span className="text-base font-mono font-bold">{formatINR(taxStats.taxableOld)}</span>
-								</div>
-								<div>
-									<span className="text-[10px] text-muted-foreground block">Total Tax + Cess</span>
-									<span className="text-lg font-mono font-black text-foreground">{formatINR(taxStats.totalTaxOld)}</span>
-								</div>
-							</CardContent>
-						</Card>
-					</div>
-
-					{/* Info Callout */}
-					<div className="p-4 rounded-xl border border-blue-500/20 bg-blue-500/[0.03] text-xs text-blue-600 dark:text-blue-400 flex gap-2.5 leading-relaxed">
-						<Info className="h-4 w-4 shrink-0 mt-0.5" />
-						<div>
-							<span className="font-bold block mb-1">FY 2026-27 New Regime Highlights:</span>
-							The New Tax Regime includes a ₹75,000 standard deduction for salaried taxpayers and progressive slabs (0% up to ₹4L, 5% ₹4–8L, 10% ₹8–12L, 15% ₹12–16L, 20% ₹16–20L, 25% ₹20–24L, 30% above ₹24L). Under Section 87A, taxable income up to ₹12,00,000 (₹12.75L gross salary) qualifies for full tax rebate with marginal relief just above ₹12L. Under the New Regime, 80C, 80D, and HRA cannot be claimed.
+					</ToolPanel>
+					<ToolPanel>
+						<ToolSectionTitle title="Deductions for the old regime" subtitle="The new regime ignores these. The standard deduction is added for you in both." />
+						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+							{field("investments", "80C investments (₹)", limitHint("investments", SECTION_123_LIMIT, "PF, PPF, ELSS, life insurance; now section 123."))}
+							{field("healthInsurance", "Health insurance, 80D (₹)", limitHint("healthInsurance", HEALTH_INSURANCE_LIMIT, "₹25,000 for your family and ₹25,000 for parents, ₹50,000 each from age 60."))}
+							{field("hraExemption", "HRA exemption (₹)", "The exempt part, not the whole HRA.")}
+							{field("homeLoanInterest", "Home loan interest (₹)", limitHint("homeLoanInterest", HOME_LOAN_INTEREST_LIMIT, "For a home you live in."))}
+							{field("nps", "Your own extra NPS (₹)", limitHint("nps", NPS_LIMIT, "80CCD(1B); now section 124."))}
+							{field("professionalTax", "Professional tax (₹)", limitHint("professionalTax", MAX_PROFESSIONAL_TAX, "On your payslip."))}
+							{field("otherDeductions", "Other deductions (₹)", "Education loan interest, donations, LTA.")}
 						</div>
-					</div>
-				</div>
-			</div>
-		</div>
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<ResultPanel
+						ready={result !== null}
+						label={result?.better === "same" ? "Old or new?" : "Lower tax in the"}
+						value={headline}
+						note={result && result.better !== "same" ? `You pay ${money(result.difference)} less in a year.` : undefined}
+					>
+						{result && (
+							<>
+								<ResultRows
+									rows={[
+										{ label: "Tax in the new regime", value: money(result.new.payable), strong: result.better === "new" },
+										{ label: "Tax in the old regime", value: money(result.old.payable), strong: result.better === "old" },
+										{ label: "Lower tax, a month", value: money(Math.min(result.new.payable, result.old.payable) / 12) },
+										{ label: "Lower tax, share of income", value: formatPercent((Math.min(result.new.payable, result.old.payable) / result.gross) * 100) },
+									]}
+								/>
+								<p className="text-sm">
+									{result.breakEvenDeductions === 0
+										? "At this income the old regime costs no more even without deductions."
+										: `The old regime matches the new one only when these deductions reach ${money(result.breakEvenDeductions)}. Yours count for ${money(result.old.deductions)}.`}
+								</p>
+								<CopyResult
+									text={[
+										`Income tax ${SALARY_FY} on ${money(result.gross)}`,
+										`New regime: ${money(result.new.payable)}`,
+										`Old regime: ${money(result.old.payable)} with ${money(result.old.deductions)} of deductions`,
+									].join("\n")}
+								/>
+							</>
+						)}
+					</ResultPanel>
+				</ToolGridSide>
+			</ToolGrid>
+			{result && (
+				<ToolPanel>
+					<ToolSectionTitle title="How each figure is reached" />
+					<DataTable
+						label="Tax calculation in both regimes"
+						head={["", "New", "Old"]}
+						rows={[
+							["Total income", money(result.gross), money(result.gross)],
+							["Standard deduction", minus(result.new.standardDeduction), minus(result.old.standardDeduction)],
+							["Other deductions", money(0), minus(result.old.deductions)],
+							["Taxable income", money(result.new.tax.taxableIncome), money(result.old.tax.taxableIncome)],
+							["Tax from the slabs", money(result.new.tax.slabTax), money(result.old.tax.slabTax)],
+							["Rebate (earlier 87A)", minus(result.new.tax.rebate), minus(result.old.tax.rebate)],
+							...(surcharge ? [["Surcharge", money(result.new.tax.surcharge), money(result.old.tax.surcharge)]] : []),
+							["Cess, 4%", money(result.new.tax.cess), money(result.old.tax.cess)],
+							["Tax to pay", money(result.new.payable), money(result.old.payable)],
+						]}
+						marked={surcharge ? 8 : 7}
+					/>
+					<SmallNote>
+						For a resident individual. Taxable income and tax are rounded to the nearest ₹10, as the Act requires. Capital gains, lottery income and an employer&apos;s NPS contribution are not included. An estimate, not tax advice.
+					</SmallNote>
+				</ToolPanel>
+			)}
+		</ToolShell>
 	);
 }

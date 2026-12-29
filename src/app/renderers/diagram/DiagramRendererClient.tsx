@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 const ALLOWED_START =
-	/^(?:flowchart|graph|sequenceDiagram|classDiagram|stateDiagram(?:-v2)?|erDiagram|gantt|pie|journey|gitGraph|mindmap|timeline)(?=\s|$)/;
+	/^(?:flowchart|graph|sequenceDiagram|classDiagram|stateDiagram(?:-v2)?|erDiagram|gantt|pie|journey|gitGraph|mindmap|timeline|quadrantChart|xychart(?:-beta)?|requirementDiagram|sankey(?:-beta)?|kanban|block(?:-beta)?|packet(?:-beta)?|C4Context|C4Container|C4Component|architecture(?:-beta)?|radar(?:-beta)?|treemap(?:-beta)?)(?=\s|$)/;
 const FRAGMENT_RE = /^#[\w.-]+$/;
 const LOCAL_URL_RE = /url\(\s*(['"]?)#[\w.-]+\1\s*\)/gi;
 
@@ -73,7 +73,7 @@ export default function DiagramRendererClient() {
 					throw new Error(
 						sequenceOnly
 							? "Start with sequenceDiagram."
-							: "Enter a supported Mermaid diagram (flowchart, sequence, class, state, ER, Gantt, pie, mindmap, or timeline).",
+							: "The first line must name a diagram type, for example flowchart TD, sequenceDiagram, erDiagram or gantt.",
 					);
 				}
 				if (/^\s*(?:click|link|links)\b/im.test(source) || /@\{[^}]*\bimg\s*:/i.test(source)) {

@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
+import CountdownTimer from "@/components/tools/utilities/CountdownTimer";
 
 export const metadata = generateToolMetadata({
-	name: "Countdown Timer",
-	description: "Minutes-and-seconds timer with an alarm. Free Countdown Timer on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Online Timer with Alarm",
+	description: "Set a timer in hours, minutes and seconds with an alarm you can test first. Shows in the tab title and stays right in the background, but cannot wake a phone.",
 	route: "/timer",
 	category: "utilities",
 });
@@ -17,7 +17,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId="timer" />
+			<CountdownTimer />
 		</ToolLayout>
 	);
 }

@@ -26,6 +26,8 @@ export interface EngineFieldDefinition {
 	ordered?: boolean;
 	required?: boolean;
 	placeholder?: string;
+	/** Show the field only while another field has one of these values. `run` still gets its value. */
+	showWhen?: { field: string; is: readonly unknown[] };
 }
 
 export interface EngineOutputItem {
@@ -47,6 +49,8 @@ export interface EngineToolDefinition {
 	action?: string;
 	note?: string;
 	warning?: string;
+	/** Text under the buttons after a run that did not happen only in the browser, for example because it asked a server. */
+	done?: string | ((values: Record<string, any>) => string);
 	/** Result is quick and local: compute it on load and after every change. */
 	live?: boolean;
 	actions?: Array<{

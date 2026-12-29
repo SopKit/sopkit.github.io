@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "YouTube Title Length Checker",
-	description: "Private YouTube Title Length Checker: privately validate YouTube content entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Count a YouTube title against the 100 character limit, see where it is cut off, and convert it to title case or sentence case.",
 	route: "/youtube-title-length-checker",
 	category: "youtube",
 });

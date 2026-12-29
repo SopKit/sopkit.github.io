@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Secret Key Generator",
-	description: "256-bit keys as hex, Base64 or Base64URL. Free Secret Key Generator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Create a random secret key of 1 to 1,024 bytes and copy it as hex, Base64 or Base64URL. For JWT, session, webhook and .env secrets.",
 	route: "/secret-generator",
 	category: "security",
 });

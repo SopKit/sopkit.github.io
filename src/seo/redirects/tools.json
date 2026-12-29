@@ -721,7 +721,7 @@
   },
   {
     "from": "/image-editor",
-    "to": "/photo-enhancer",
+    "to": "/photo-editor",
     "reason": "folded into /photo-enhancer"
   },
   {
@@ -896,7 +896,7 @@
   },
   {
     "from": "/md5-generator",
-    "to": "/sha256-hash-generator",
+    "to": "/hash-generator",
     "reason": "duplicate of /sha256-hash-generator (same HashGeneratorTool, which shows MD5 alongside SHA digests) (2026-11-15 thin-content triage)"
   },
   {
@@ -1108,5 +1108,320 @@
     "from": "/ai-voice-generator",
     "to": "/text-to-speech",
     "reason": "duplicate of /text-to-speech, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/binary-to-ascii-converter",
+    "to": "/binary-to-text-converter",
+    "reason": "duplicate of /binary-to-text-converter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/ascii-to-binary-converter",
+    "to": "/text-to-binary-converter",
+    "reason": "duplicate of /text-to-binary-converter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/text-to-decimal-converter",
+    "to": "/text-to-ascii-converter",
+    "reason": "duplicate of /text-to-ascii-converter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/decimal-to-text-converter",
+    "to": "/ascii-to-text-converter",
+    "reason": "duplicate of /ascii-to-text-converter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/css-pattern-generator",
+    "to": "/pattern-generator",
+    "reason": "duplicate of /pattern-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/background-generator",
+    "to": "/mesh-gradient-generator",
+    "reason": "duplicate of /mesh-gradient-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/clamp-generator",
+    "to": "/responsive-font-calculator",
+    "reason": "duplicate of /responsive-font-calculator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/svg-inspector",
+    "to": "/svg-viewer",
+    "reason": "duplicate of /svg-viewer, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/sqlite-viewer",
+    "to": "/sqlite-playground",
+    "reason": "duplicate of /sqlite-playground, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/image-color-background-remover",
+    "to": "/background-remover",
+    "reason": "duplicate of /background-remover, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/favicon-generator-pro",
+    "to": "/favicon-generator",
+    "reason": "duplicate of /favicon-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/text-favicon",
+    "to": "/favicon-generator",
+    "reason": "duplicate of /favicon-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/batch-compress",
+    "to": "/image-compressor",
+    "reason": "duplicate of /image-compressor, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/batch-resize",
+    "to": "/image-resizer",
+    "reason": "duplicate of /image-resizer, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/batch-convert",
+    "to": "/image-converter",
+    "reason": "duplicate of /image-converter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/emboss-image",
+    "to": "/image-effects",
+    "reason": "duplicate of /image-effects, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/solarize-image",
+    "to": "/image-effects",
+    "reason": "duplicate of /image-effects, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/colorize-image",
+    "to": "/image-effects",
+    "reason": "duplicate of /image-effects, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/pdf-studio",
+    "to": "/pdf-editor",
+    "reason": "duplicate of /pdf-editor, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/pdf-size-analyzer",
+    "to": "/pdf-structure",
+    "reason": "duplicate of /pdf-structure, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/pdf-version",
+    "to": "/pdf-structure",
+    "reason": "duplicate of /pdf-structure, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/file-inspector",
+    "to": "/file-type-detector",
+    "reason": "duplicate of /file-type-detector, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/file-size-analyzer",
+    "to": "/folder-inspector",
+    "reason": "duplicate of /folder-inspector, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/privacy-policy-auditor",
+    "to": "/gdpr-compliance-checker",
+    "reason": "duplicate of /gdpr-compliance-checker, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/spam-score-checker",
+    "to": "/spam-word-checker",
+    "reason": "duplicate of /spam-word-checker, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/consent-management-generator",
+    "to": "/cookie-consent-generator",
+    "reason": "duplicate of /cookie-consent-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/logo-idea-generator",
+    "to": "/logo-generator",
+    "reason": "duplicate of /logo-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/random-base64",
+    "to": "/secret-generator",
+    "reason": "duplicate of /secret-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/sha256-hash-generator",
+    "to": "/hash-generator",
+    "reason": "duplicate of /hash-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/aes-encrypt",
+    "to": "/encrypt-text",
+    "reason": "duplicate of /encrypt-text, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/ai-persona-prompt-generator",
+    "to": "/prompt-template-generator",
+    "reason": "duplicate of /prompt-template-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/image-prompt-extender",
+    "to": "/midjourney-prompt-builder",
+    "reason": "duplicate of /midjourney-prompt-builder, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/prompt-a-b-comparator",
+    "to": "/text-compare",
+    "reason": "duplicate of /text-compare, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/caption-formatter",
+    "to": "/line-break-formatter",
+    "reason": "duplicate of /line-break-formatter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/instagram-bio-generator",
+    "to": "/bio-generator",
+    "reason": "duplicate of /bio-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/font-generator",
+    "to": "/fancy-text-generator",
+    "reason": "duplicate of /fancy-text-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/youtube-title-capitalizer",
+    "to": "/youtube-title-length-checker",
+    "reason": "duplicate of /youtube-title-length-checker, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/youtube-thumbnail-text-generator",
+    "to": "/youtube-title-generator",
+    "reason": "duplicate of /youtube-title-generator, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/time-converter",
+    "to": "/time-unit-converter",
+    "reason": "duplicate of /time-unit-converter, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/url-shortener",
+    "to": "/utm-builder",
+    "reason": "duplicate of /utm-builder, which now does everything this page did (2026-12-30 consolidation)"
+  },
+  {
+    "from": "/pro",
+    "to": "/tools",
+    "reason": "was a page that redirected in script only"
+  },
+  {
+    "from": "/hire",
+    "to": "/services",
+    "reason": "was a page that redirected in script only"
+  },
+  {
+    "from": "/api-key-testers",
+    "to": "/api-key-tester",
+    "reason": "was a page that redirected in script only"
+  },
+  {
+    "from": "/base64-encoder-decoder",
+    "to": "/base64-tool",
+    "reason": "was a page that redirected in script only"
+  },
+  {
+    "from": "/base64-encode-decode",
+    "to": "/base64-tool",
+    "reason": "was a page that redirected in script only"
+  },
+  {
+    "from": "/image-to-base64-converter",
+    "to": "/image-to-base64",
+    "reason": "was a page that redirected in script only"
+  },
+  {
+    "from": "/blogs",
+    "to": "/blog",
+    "reason": "was a page that redirected in script only"
+  },
+  {
+    "from": "/ico-to-png-converter",
+    "to": "/ico-to-png",
+    "reason": "was a page that redirected in script only"
+  },
+  {
+    "from": "/jpg-to-png-converter",
+    "to": "/jpg-to-png",
+    "reason": "was a page that redirected in script only"
+  },
+  {
+    "from": "/webp-to-png-converter",
+    "to": "/webp-to-png",
+    "reason": "was a page that redirected in script only"
+  },
+  {
+    "from": "/png-to-jpg-converter",
+    "to": "/png-to-jpg",
+    "reason": "was a page that redirected in script only"
+  },
+  {
+    "from": "/webp-to-jpg-converter",
+    "to": "/webp-to-jpg",
+    "reason": "was a page that redirected in script only"
+  },
+  {
+    "from": "/image-converter/png-to-jpg",
+    "to": "/png-to-jpg",
+    "reason": "repeated the main page of the same conversion"
+  },
+  {
+    "from": "/image-converter/jpg-to-png",
+    "to": "/jpg-to-png",
+    "reason": "repeated the main page of the same conversion"
+  },
+  {
+    "from": "/image-converter/webp-to-jpg",
+    "to": "/webp-to-jpg",
+    "reason": "repeated the main page of the same conversion"
+  },
+  {
+    "from": "/image-converter/webp-to-png",
+    "to": "/webp-to-png",
+    "reason": "repeated the main page of the same conversion"
+  },
+  {
+    "from": "/image-converter/jpg-to-webp",
+    "to": "/jpg-to-webp-converter",
+    "reason": "repeated the main page of the same conversion"
+  },
+  {
+    "from": "/image-converter/png-to-webp",
+    "to": "/png-to-webp-converter",
+    "reason": "repeated the main page of the same conversion"
+  },
+  {
+    "from": "/heic-to-jpg",
+    "to": "/heic-converter",
+    "reason": "address people try for this tool"
+  },
+  {
+    "from": "/jpg-to-webp",
+    "to": "/jpg-to-webp-converter",
+    "reason": "address people try for this tool"
+  },
+  {
+    "from": "/png-to-webp",
+    "to": "/png-to-webp-converter",
+    "reason": "address people try for this tool"
+  },
+  {
+    "from": "/wheel-of-names",
+    "to": "/random-picker",
+    "reason": "address people try for this tool"
+  },
+  {
+    "from": "/qr-code-for-wifi",
+    "to": "/wifi-qr",
+    "reason": "address people try for this tool"
   }
 ]

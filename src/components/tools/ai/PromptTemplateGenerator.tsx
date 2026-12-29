@@ -1,145 +1,13 @@
 "use client";
 
-import {
-	Braces,
-	Check,
-	Copy,
-	Eye,
-	FolderOpen,
-	Save,
-	Trash2,
-} from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
+import { CopyButton, ErrorNote, PRE_CLASS, ResultHeader, SaveButton } from "@/components/tools/developer/dev-ui";
+import { ToolField, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-
-const VAR_REGEX = /\{\{\s*([a-zA-Z0-9_ -]+?)\s*\}\}/g;
-
-interface Preset {
-	name: string;
-	icon: string;
-	template: string;
-}
-
-const PRESETS: Preset[] = [
-	{
-		name: "Blog Post Outline",
-		icon: "✍️",
-		template: `You are an experienced content strategist and SEO writer.
-
-Write a detailed outline for a blog post about {{topic}}.
-Target audience: {{audience}}.
-Tone of voice: {{tone}}.
-
-Requirements:
-- Include a compelling H1 title and 5-7 H2 sections
-- Add 2-3 bullet points under each section
-- Suggest a meta description under 155 characters
-- Do not include fluff or generic filler
-
-Output the result as clean Markdown.`,
-	},
-	{
-		name: "Code Review",
-		icon: "🔍",
-		template: `Act as a senior {{language}} engineer performing a thorough code review.
-
-Review the following code with focus on:
-1. Correctness and edge cases
-2. Performance implications
-3. Security vulnerabilities
-4. Readability and naming
-
-Code:
-\`\`\`{{language}}
-{{code}}
-\`\`\`
-
-Constraints:
-- Be specific: reference exact lines
-- Classify each finding as [critical], [warning], or [nit]
-- Suggest a concrete fix for every issue
-
-Format the output as a Markdown table followed by prioritized action items.`,
-	},
-	{
-		name: "Cold Email",
-		icon: "📧",
-		template: `You are a B2B copywriter who writes short cold emails that get replies.
-
-Write a cold email from {{sender_name}} at {{sender_company}} to {{prospect_role}} at {{prospect_industry}}.
-Goal: book a 15-minute call about {{offering}}.
-Pain point to lead with: {{pain_point}}.
-
-Rules:
-- Maximum 120 words
-- One clear call to action
-- No buzzwords, no "I hope this email finds you well"
-- Subject line under 6 words
-
-Output format: Subject line, blank line, then the email body.`,
-	},
-	{
-		name: "Product Description",
-		icon: "🛍️",
-		template: `You are an e-commerce conversion copywriter.
-
-Write a product description for {{product_name}}, which is {{product_category}}.
-Key features: {{features}}.
-Ideal customer: {{ideal_customer}}.
-
-Structure:
-- Hook (1 sentence)
-- Benefits-first paragraph (3-4 sentences)
-- 4-5 feature bullets translated into benefits
-- A single-sentence guarantee or risk reversal
-
-Constraints: max 200 words, no exclamation marks, reading level grade 7. Output in Markdown.`,
-	},
-	{
-		name: "Study Explainer",
-		icon: "🎓",
-		template: `You are a patient tutor explaining concepts to a {{education_level}} student.
-
-Explain {{concept}} from first principles.
-
-Requirements:
-- Start with a one-sentence plain-language definition
-- Use the analogy: {{analogy_hint}}
-- Walk through one worked example step by step
-- List 3 common misconceptions and why they are wrong
-- End with 2 practice questions (answers hidden below a spoiler line)
-
-Tone: encouraging, never condescending. Format in Markdown with clear headings.`,
-	},
-	{
-		name: "Meeting Summary",
-		icon: "📋",
-		template: `You are an executive assistant producing meeting summaries.
-
-Summarize the transcript below for attendees of the {{meeting_type}} held on {{date}}.
-
-Transcript:
-{{transcript}}
-
-Output format (Markdown):
-## Decisions Made
-- …
-
-## Action Items
-| Owner | Task | Deadline |
-|---|---|---|
-
-## Open Questions
-- …
-
-Rules: do not invent facts, keep it under 300 words, quote owners exactly as named.`,
-	},
-];
+import { fillTemplate, isLongValue, PROMPT_PRESETS, readableName, templateVariables } from "@/lib/ai/prompt-template";
 
 const STORAGE_KEY = "sopkit-prompt-templates";
 
@@ -148,242 +16,137 @@ interface SavedTemplate {
 	template: string;
 }
 
-function prettyVar(v: string): string {
-	return v.replace(/[-_]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+function readSaved(): SavedTemplate[] {
+	try {
+		const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
+		return Array.isArray(saved) ? saved.filter((entry): entry is SavedTemplate => typeof entry?.name === "string" && typeof entry?.template === "string") : [];
+	} catch {
+		return [];
+	}
 }
 
 export default function PromptTemplateGenerator() {
-	const [template, setTemplate] = useState(PRESETS[0].template);
-	const [values, setValues] = useState<Record<string, string>>({});
-	const [savedTemplates, setSavedTemplates] = useState<SavedTemplate[]>([]);
-	const [savedName, setSavedName] = useState("");
-	const [copied, setCopied] = useState(false);
+	const [template, setTemplate] = useState(PROMPT_PRESETS[0].template);
+	const [values, setValues] = useState<Record<string, string>>(PROMPT_PRESETS[0].example);
+	const [saved, setSaved] = useState<SavedTemplate[]>([]);
+	const [name, setName] = useState("");
+	const [problem, setProblem] = useState("");
 
-	useEffect(() => {
+	useEffect(() => setSaved(readSaved()), []);
+
+	const variables = useMemo(() => templateVariables(template), [template]);
+	const prompt = useMemo(() => fillTemplate(template, values), [template, values]);
+	const empty = variables.filter((variable) => !values[variable]?.trim()).length;
+
+	const store = (next: SavedTemplate[]) => {
+		setSaved(next);
 		try {
-			const raw = localStorage.getItem(STORAGE_KEY);
-			if (raw) setSavedTemplates(JSON.parse(raw));
+			localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+			setProblem("");
 		} catch {
-			setSavedTemplates([]);
+			setProblem("This browser did not let the page store the template. Copy it to a file instead.");
 		}
-	}, []);
-
-	const variables = useMemo(() => {
-		const found = new Set<string>();
-		for (const m of template.matchAll(VAR_REGEX)) found.add(m[1].trim());
-		return Array.from(found);
-	}, [template]);
-
-	const preview = useMemo(() => {
-		let out = template;
-		for (const v of variables) {
-			const val = values[v]?.trim();
-			out = out.replace(
-				new RegExp(
-					`\\{\\{\\s*${v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*\\}\\}`,
-					"g",
-				),
-				val || `[${prettyVar(v)}]`,
-			);
-		}
-		return out;
-	}, [template, values, variables]);
-
-	const filledCount = variables.filter((v) => values[v]?.trim()).length;
-
-	const persist = (next: SavedTemplate[]) => {
-		setSavedTemplates(next);
-		localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
 	};
-
-	const handleSave = () => {
-		const name =
-			savedName.trim() || `Custom ${new Date().toLocaleTimeString()}`;
-		persist([
-			...savedTemplates.filter((t) => t.name !== name),
-			{ name, template },
-		]);
-		setSavedName("");
-		toast.success(`Saved "${name}" to this browser`);
-	};
-
-	const handleLoad = (t: SavedTemplate) => {
-		setTemplate(t.template);
-		setValues({});
-		toast.info(`Loaded "${t.name}"`);
-	};
-
-	const handleDelete = (name: string) => {
-		persist(savedTemplates.filter((t) => t.name !== name));
-		toast.info(`Deleted "${name}"`);
-	};
-
-	const handleCopy = () => {
-		if (!preview.trim()) return;
-		if (navigator.clipboard?.writeText) {
-			navigator.clipboard
-				.writeText(preview)
-				.then(() => toast.success("Copied to clipboard"))
-				.catch(() => toast.error("Copy failed"));
-		} else {
-			toast.error("Clipboard unavailable");
-			return;
-		}
-		setCopied(true);
-		setTimeout(() => setCopied(false), 2000);
+	const save = () => {
+		const title = name.trim() || `Template ${saved.length + 1}`;
+		store([...saved.filter((entry) => entry.name !== title), { name: title, template }]);
+		setName("");
 	};
 
 	return (
-		<div className="space-y-8 max-w-5xl mx-auto">
-			<div className="flex flex-wrap gap-2">
-				{PRESETS.map((p) => (
-					<Button
-						key={p.name}
-						variant="outline"
-						size="sm"
-						onClick={() => {
-							setTemplate(p.template);
-							setValues({});
-						}}
-						className="rounded-full text-xs gap-1.5 h-8 border-border/60"
-					>
-						<span aria-hidden>{p.icon}</span> {p.name}
-					</Button>
-				))}
-			</div>
-
-			<div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-				<div className="space-y-6">
-					<div className="space-y-3 p-6 rounded-2xl bg-card border border-border/60 shadow-sm">
-						<div className="flex items-center justify-between">
-							<Label htmlFor="tpl" className="text-sm font-bold">
-								Template
-							</Label>
-							<Badge variant="secondary" className="gap-1 text-[10px]">
-								<Braces className="h-3 w-3" /> {variables.length} variables
-							</Badge>
-						</div>
-						<Textarea
-							id="tpl"
-							value={template}
-							onChange={(e) => setTemplate(e.target.value)}
-							className="min-h-[220px] font-mono text-xs leading-relaxed"
-							placeholder={"Use {{variable_name}} placeholders…"}
-						/>
-					</div>
-
-					{variables.length > 0 && (
-						<div className="space-y-3 p-6 rounded-2xl bg-card border border-border/60 shadow-sm">
-							<div className="flex items-center justify-between">
-								<h3 className="text-sm font-bold">Fill Variables</h3>
-								<span className="text-[11px] text-muted-foreground tabular-nums">
-									{filledCount}/{variables.length} filled
-								</span>
-							</div>
-							<div className="space-y-3">
-								{variables.map((v) => (
-									<div key={v} className="space-y-1">
-										<Label htmlFor={`var-${v}`} className="text-xs">
-											{prettyVar(v)}
-										</Label>
-										<Input
-											id={`var-${v}`}
-											value={values[v] ?? ""}
-											onChange={(e) =>
-												setValues((prev) => ({ ...prev, [v]: e.target.value }))
-											}
-											placeholder={`Enter ${prettyVar(v).toLowerCase()}…`}
-											className="h-9 text-sm"
-										/>
-									</div>
-								))}
-							</div>
-						</div>
-					)}
-
-					<div className="space-y-3 p-6 rounded-2xl bg-card border border-border/60 shadow-sm">
-						<h3 className="text-sm font-bold flex items-center gap-1.5">
-							<Save className="h-3.5 w-3.5 text-violet-500" /> My Templates{" "}
-							<span className="text-[11px] font-normal text-muted-foreground">
-								(localStorage)
-							</span>
-						</h3>
-						<div className="flex gap-2">
-							<Input
-								value={savedName}
-								onChange={(e) => setSavedName(e.target.value)}
-								placeholder="Template name…"
-								className="h-9 text-sm"
-							/>
-							<Button size="sm" onClick={handleSave} className="h-9 px-3">
-								Save
-							</Button>
-						</div>
-						{savedTemplates.length === 0 ? (
-							<p className="text-xs text-muted-foreground">
-								No saved templates yet.
-							</p>
-						) : (
-							<ul className="space-y-1.5">
-								{savedTemplates.map((t) => (
-									<li
-										key={t.name}
-										className="flex items-center justify-between gap-2 p-2 rounded-lg bg-muted/50 border border-border/40"
-									>
-										<button
-											type="button"
-											onClick={() => handleLoad(t)}
-											className="flex items-center gap-1.5 text-xs font-semibold text-foreground hover:text-violet-600 dark:hover:text-violet-400 truncate"
-										>
-											<FolderOpen className="h-3.5 w-3.5 shrink-0" /> {t.name}
-										</button>
-										<button
-											type="button"
-											onClick={() => handleDelete(t.name)}
-											aria-label={`Delete ${t.name}`}
-											className="text-muted-foreground hover:text-red-500 shrink-0"
-										>
-											<Trash2 className="h-3.5 w-3.5" />
-										</button>
-									</li>
-								))}
-							</ul>
-						)}
-					</div>
-				</div>
-
-				<div className="p-6 rounded-2xl bg-card border border-border/60 shadow-sm lg:sticky lg:top-6 self-start w-full flex flex-col">
-					<div className="flex items-center justify-between mb-4">
-						<h3 className="text-sm font-bold flex items-center gap-1.5">
-							<Eye className="h-4 w-4 text-emerald-500" /> Live Preview
-						</h3>
+		<ToolShell>
+			<ToolPanel>
+				<ToolSectionTitle>Start from</ToolSectionTitle>
+				<div className="flex flex-wrap gap-2">
+					{PROMPT_PRESETS.map((preset) => (
 						<Button
+							key={preset.name}
+							variant={preset.template === template ? "default" : "outline"}
 							size="sm"
-							variant="outline"
-							onClick={handleCopy}
-							disabled={!preview.trim()}
-							className="h-7 text-xs gap-1.5"
+							aria-pressed={preset.template === template}
+							onClick={() => {
+								setTemplate(preset.template);
+								setValues(preset.example);
+							}}
 						>
-							{copied ? (
-								<Check className="h-3.5 w-3.5 text-emerald-500" />
-							) : (
-								<Copy className="h-3.5 w-3.5" />
-							)}{" "}
-							Copy Filled
+							{preset.name}
 						</Button>
-					</div>
-					<pre className="flex-1 min-h-[420px] max-h-[70vh] overflow-auto p-4 rounded-xl bg-muted/50 border border-border/40 font-mono text-xs leading-relaxed whitespace-pre-wrap">
-						{preview || "Your filled prompt appears here."}
-					</pre>
-					<p className="mt-3 text-[11px] text-muted-foreground">
-						Unfilled variables appear as{" "}
-						<span className="font-mono text-violet-600 dark:text-violet-400">
-							[Bracketed Names]
-						</span>{" "}
-						so you can spot gaps before sending.
-					</p>
+					))}
 				</div>
-			</div>
-		</div>
+				<ToolField label="Template" hint="Write a variable as {{name}}. Each one gets its own box below." className="mt-4">
+					<Textarea rows={12} className="font-mono text-sm" value={template} onChange={(event) => setTemplate(event.target.value)} />
+				</ToolField>
+			</ToolPanel>
+
+			{variables.length > 0 && (
+				<ToolPanel>
+					<ResultHeader title="Variables">
+						<Button variant="ghost" size="sm" onClick={() => setValues({})}>
+							Empty the boxes
+						</Button>
+					</ResultHeader>
+					<div className="mt-3 grid gap-4 sm:grid-cols-2">
+						{variables.map((variable) => (
+							<ToolField key={variable} label={readableName(variable)} className={isLongValue(variable) ? "sm:col-span-2" : undefined}>
+								{isLongValue(variable) ? (
+									<Textarea rows={3} value={values[variable] ?? ""} onChange={(event) => setValues({ ...values, [variable]: event.target.value })} />
+								) : (
+									<Input value={values[variable] ?? ""} onChange={(event) => setValues({ ...values, [variable]: event.target.value })} />
+								)}
+							</ToolField>
+						))}
+					</div>
+				</ToolPanel>
+			)}
+
+			<ToolPanel>
+				<ResultHeader title="Finished prompt">
+					<CopyButton text={prompt} label="Copy prompt" />
+					<SaveButton content={prompt} name="prompt.txt" />
+				</ResultHeader>
+				<pre className={`mt-3 max-h-[32rem] ${PRE_CLASS}`} tabIndex={0} aria-label="Finished prompt">
+					{prompt}
+				</pre>
+				{empty > 0 && (
+					<p className="mt-2 text-sm text-(--color-text-secondary)" role="status">
+						{empty} {empty === 1 ? "variable is" : "variables are"} still empty and {empty === 1 ? "shows" : "show"} as a name in square brackets.
+					</p>
+				)}
+			</ToolPanel>
+
+			<ToolPanel>
+				<ToolSectionTitle>My templates</ToolSectionTitle>
+				<div className="flex flex-wrap items-end gap-2">
+					<ToolField label="Name" className="min-w-0 flex-1" value={name} onChange={(event) => setName(event.target.value)} />
+					<Button onClick={save} disabled={!template.trim()}>
+						Save template
+					</Button>
+				</div>
+				<p className="mt-2 text-sm text-(--color-text-secondary)">Kept in this browser only. Clearing site data removes them. The values of the variables are not saved.</p>
+				{problem && <ErrorNote>{problem}</ErrorNote>}
+				{saved.length > 0 && (
+					<ul className="mt-3 space-y-2">
+						{saved.map((entry) => (
+							<li key={entry.name} className="flex items-center gap-2">
+								<Button
+									variant="outline"
+									size="sm"
+									className="min-w-0 flex-1 justify-start"
+									onClick={() => {
+										setTemplate(entry.template);
+										setValues({});
+									}}
+								>
+									<span className="truncate">{entry.name}</span>
+								</Button>
+								<Button variant="ghost" size="sm" aria-label={`Delete ${entry.name}`} onClick={() => store(saved.filter((other) => other.name !== entry.name))}>
+									<Trash2 className="h-4 w-4" aria-hidden="true" />
+								</Button>
+							</li>
+						))}
+					</ul>
+				)}
+			</ToolPanel>
+		</ToolShell>
 	);
 }

@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Instagram Post (1080×1080)",
-	description: "Square posts. Free Instagram Post (1080×1080) on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Instagram Post Maker",
+	description: "Make an Instagram post at 1080 × 1350, 1080 × 1080, 3:4 or landscape with a headline and photo. Stays within the shapes the app does not crop.",
 	route: "/instagram-post-image",
 	category: "social",
 });

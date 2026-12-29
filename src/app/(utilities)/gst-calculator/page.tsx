@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "GST Calculator",
-	description: "Private GST Calculator: privately calculate web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Add GST to a price or take it out of an MRP at 5%, 18%, 40% or any other rate. Shows CGST and SGST or IGST to the paisa, with rates checked in December 2026.",
 	route: "/gst-calculator",
 	category: "utilities",
 });

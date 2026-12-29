@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "CSS Button Generator",
-	description: "Solid, outline, soft and neo-brutal buttons with hover states. Free CSS Button Generator on SopKit. Runs locally in your browser, with no signup or install.",
+	description: "Design a button with hover, pressed, focus and disabled states and copy plain CSS and HTML. Shows text contrast and the finished height in pixels.",
 	route: "/css-button-generator",
 	category: "design",
 });

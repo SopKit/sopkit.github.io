@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Duotone Effect",
-	description: "Map shadows and highlights to two colors. Free Duotone Effect on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Duotone Generator",
+	description: "Make a duotone image from any photo: choose a shadow and a highlight color by picker or hex code, adjust the contrast and save the same look for a whole set.",
 	route: "/duotone-generator",
 	category: "image",
 });

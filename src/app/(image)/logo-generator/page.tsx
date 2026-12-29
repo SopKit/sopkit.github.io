@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Logo Generator",
-	description: "Private Logo: privately generate images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Make a simple logo from your business name, 54 icons and your colours. Six ready designs to start from, saved as PNG up to 4,000 px or as SVG. No sign-up.",
 	route: "/logo-generator",
 	category: "image",
 });

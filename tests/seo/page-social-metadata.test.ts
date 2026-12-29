@@ -5,8 +5,6 @@ import { constructPageMetadata } from "../../src/seo/metadata";
 
 const pages = [
   ["(company)/editorial-policy", "/editorial-policy/"],
-  ["(developer)/architecture-canvas", "/architecture-canvas/"],
-  ["(developer)/dev-speed", "/dev-speed/"],
   ["(money)/advertise", "/advertise/"],
   ["(money)/services", "/services/"],
   ...["exam-image-tools", "qr-tools", "student-calculators", "student-tools", "business-tools", "social-media-tools", "converter-tools", "finance-tools", "ai-writing-tools"].map((slug) => [`(seo-hubs)/${slug}`, `/${slug}/`]),

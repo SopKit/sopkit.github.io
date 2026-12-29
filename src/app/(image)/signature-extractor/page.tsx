@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Signature Extractor",
-	description: "Lift a handwritten signature off paper as a transparent PNG. Free Signature Extractor on SopKit. Runs locally in your browser, with no signup or install.",
+	description: "Photograph your signature and get the ink alone as a transparent PNG. Works on grey, shaded phone photos, and keeps or changes the pen colour.",
 	route: "/signature-extractor",
 	category: "image",
 });

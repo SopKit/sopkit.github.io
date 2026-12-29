@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Photo Editor",
-	description: "Crop, adjust, filter, annotate and layer photos. Free Photo Editor on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	description: "Crop, straighten, adjust colors, write text and add a logo in one editor with undo. The photo is saved once, at full size, without a watermark.",
 	route: "/photo-editor",
 	category: "image",
 });

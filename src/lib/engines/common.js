@@ -45,7 +45,6 @@ export const pretty = (value) => JSON.stringify(value, null, 2);
 export const bytes = (size) =>
 	size < 1024 ? `${size} B` : size < 1048576 ? `${(size / 1024).toFixed(1)} KB` : `${(size / 1048576).toFixed(1)} MB`;
 export const utf = (value) => new TextEncoder().encode(value);
-export const fromUtf = (value) => new TextDecoder().decode(value);
 const view = (value) =>
 	ArrayBuffer.isView(value)
 		? new Uint8Array(value.buffer, value.byteOffset, value.byteLength)
@@ -59,8 +58,6 @@ export const b64 = (value) => {
 	}
 	return btoa(result);
 };
-export const fromB64 = (value) =>
-	Uint8Array.from(atob(value.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 export const lines = (value) => value.split(/\r?\n/);
 export const transform = (run, example = "SopKit processes files locally in your browser.", extras = []) => ({
 	fields: [area("input", "Input", example), ...extras],

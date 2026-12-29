@@ -1,5 +1,5 @@
 import Link from "@/components/shared/AppLink";
-import type { Tool, Category } from "@/lib/tools";
+import { getToolById, type Category, type Tool } from "@/lib/tools";
 import { pageHref } from "@/seo/canonical";
 
 interface ToolCategoryGuidePageProps {
@@ -7,57 +7,33 @@ interface ToolCategoryGuidePageProps {
 	relatedCategories: Category[];
 }
 
-function getCategoryDescriptionJSX(slug: string, originalDesc: string) {
-	if (slug === "generators") {
-		return (
-			<>
-				Make codes, passwords, letters and pictures with the <Link href="/ai-image-generator/" className="text-primary hover:underline font-semibold">AI Image Generator</Link>, <Link href="/qr-code-generator/" className="text-primary hover:underline font-semibold">QR Code Generator</Link>, and <Link href="/password-generator/" className="text-primary hover:underline font-semibold">Secure Password Generator</Link>.
-			</>
-		);
-	}
-	if (slug === "image") {
-		return (
-			<>
-				Edit, compress and convert graphics locally with tools like the fast <Link href="/image-compressor/" className="text-primary hover:underline font-semibold">Image Compressor</Link>, <Link href="/image-resizer/" className="text-primary hover:underline font-semibold">Image Resizer</Link>, and <Link href="/webp-to-png/" className="text-primary hover:underline font-semibold">WebP to PNG Converter</Link>.
-			</>
-		);
-	}
-	if (slug === "pdf") {
-		return (
-			<>
-				Manage documents directly in your browser with our <Link href="/pdf-merger/" className="text-primary hover:underline font-semibold">PDF Merger</Link>, <Link href="/pdf-compressor-under-200kb/" className="text-primary hover:underline font-semibold">PDF Compressor</Link>, and <Link href="/pdf-to-jpg-converter/" className="text-primary hover:underline font-semibold">PDF to JPG Converter</Link>.
-			</>
-		);
-	}
-	if (slug === "seo") {
-		return (
-			<>
-				Optimize your search visibility with our <Link href="/meta-tag-generator/" className="text-primary hover:underline font-semibold">Meta Tag Generator</Link>, <Link href="/open-graph-generator/" className="text-primary hover:underline font-semibold">Open Graph Generator</Link>, and <Link href="/keyword-density-checker/" className="text-primary hover:underline font-semibold">Keyword Density Checker</Link>.
-			</>
-		);
-	}
-	if (slug === "calculators") {
-		return (
-			<>
-				Perform math, school, and finance calculations using the <Link href="/gst-calculator/" className="text-primary hover:underline font-semibold">GST Calculator</Link>, <Link href="/sgpa-calculator/" className="text-primary hover:underline font-semibold">Grade Calculator</Link>, and <Link href="/cgpa-calculator/" className="text-primary hover:underline font-semibold">Weighted GPA Calculator</Link>.
-			</>
-		);
-	}
-	if (slug === "developer") {
-		return (
-			<>
-				Format code, convert variables, and encode strings with our online <Link href="/json-formatter/" className="text-primary hover:underline font-semibold">JSON Formatter</Link>, <Link href="/base64-tool/" className="text-primary hover:underline font-semibold">Base64 Encoder Decoder</Link>, and <Link href="/html-beautifier/" className="text-primary hover:underline font-semibold">HTML Beautifier</Link>.
-			</>
-		);
-	}
-	if (slug === "text") {
-		return (
-			<>
-				Analyze, edit, and clean word documents and scripts using the <Link href="/word-counter/" className="text-primary hover:underline font-semibold">Character Counter</Link>, <Link href="/remove-duplicate-lines/" className="text-primary hover:underline font-semibold">Duplicate Line Remover</Link>, and <Link href="/word-counter/" className="text-primary hover:underline font-semibold">Word Count Analyzer</Link>.
-			</>
-		);
-	}
-	return <>{originalDesc}</>;
+// Tools named under the category description. Names come from the registry,
+// so a renamed tool shows its new name and a retired id drops out.
+const STARTING_POINTS: Record<string, string[]> = {
+	generators: ["bio-generator", "leave-application-generator", "color-palette-generator"],
+	image: ["image-compressor", "image-resizer", "heic-converter"],
+	pdf: ["pdf-merger", "pdf-compressor", "pdf-to-jpg-converter"],
+	seo: ["meta-tag-generator", "meta-tag-checker", "robots-txt-tester"],
+	calculators: ["emi-calculator", "percentage-calculator", "cgpa-calculator"],
+	developer: ["json-formatter", "base64-tool", "regex-tester"],
+	text: ["word-counter", "remove-duplicate-lines", "case-converter"],
+};
+
+function StartingPoints({ categoryKey }: { categoryKey: string }) {
+	const tools = (STARTING_POINTS[categoryKey] ?? []).flatMap((id) => getToolById(id) ?? []);
+	if (!tools.length) return null;
+	return (
+		<>
+			{" "}Often used:{" "}
+			{tools.map((tool, index) => (
+				<span key={tool.id}>
+					{index > 0 && (index === tools.length - 1 ? " and " : ", ")}
+					<Link href={pageHref(tool.route)} className="text-primary hover:underline font-semibold">{tool.name}</Link>
+				</span>
+			))}
+			.
+		</>
+	);
 }
 
 export default function ToolCategoryGuidePage({ category, relatedCategories }: ToolCategoryGuidePageProps) {
@@ -73,7 +49,8 @@ export default function ToolCategoryGuidePage({ category, relatedCategories }: T
 							{category.name}: Guide and Full List
 						</h1>
 						<p className="mt-6 text-base md:text-lg text-muted-foreground max-w-3xl leading-relaxed">
-							{getCategoryDescriptionJSX(category.slug, category.description)}
+							{category.description?.replace(/\.?$/, ".")}
+							<StartingPoints categoryKey={category.slug.replace(/-tools$/, "")} />
 						</p>
 						<div className="mt-8 flex flex-wrap gap-3">
 							{relatedCategories.slice(0, 4).map((related) => (
@@ -121,16 +98,12 @@ export default function ToolCategoryGuidePage({ category, relatedCategories }: T
 						<div className="mt-6 space-y-5">
 							{[
 								{
-									question: `Which ${category.name.toLowerCase()} tool should I try first?`,
-									answer: `Start with a tool that matches your immediate need: compression, conversion, or editing. The first tools listed here are good entry points.`,
+									question: "Do I need an account for these tools?",
+									answer: "No. Every tool in this category is free and opens without signing up.",
 								},
 								{
-									question: `Can these ${category.name.toLowerCase()} tools be used without signup?`,
-									answer: "Yes — all tools in this category are free to use online and do not require account creation.",
-								},
-								{
-									question: `Do these tools work on mobile browsers?`,
-									answer: "Most of them are designed to work responsively on phones and tablets as well as desktop browsers.",
+									question: "Do they work on a phone?",
+									answer: "Most do. Large files need a computer, because your own device does the work.",
 								},
 							].map((faq) => (
 								<div key={faq.question}>

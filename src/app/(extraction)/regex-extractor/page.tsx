@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
   name: "Regex Extractor",
-  description: "Run custom regular expressions against text, inspect capture groups and character positions, use common extraction presets, and export structured matches.",
+  description: "Pull every match of a regular expression out of a text as a list. Choose a group, remove repeats and save TXT or CSV with a column for each group.",
   route: "/regex-extractor",
   category: "extraction",
 });

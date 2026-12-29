@@ -1,52 +1,18 @@
 import { getAllToolsByCategory, type Tool } from "@/lib/tools";
 import HubPage, { HubParagraph, HubProse } from "@/components/seo/HubPage";
 import { PRIVACY_HUB_GROUPS } from "@/data/privacy-hub-groups";
-import { SITE_URL } from "@/constants/config";
+import { constructPageMetadata } from "@/seo/metadata";
 
-// Literal metadata (online-tools precedent): this hub is not a registry
-// tool, so there is no registry title or description to fall back on,
-// and the values below are checked by scripts/validate-page-metadata.ts
-// (title ≤60, description 100–160, including the OG/Twitter copies).
-// Robots are index: true, follow: true: unlike the YouTube hub, no
-// monetization rule marks the privacy-tools category risky, so the hub
-// is listed in both sitemaps. The hub itself checks nothing and stores
-// nothing; several of the listed tools look up public information from
-// outside services, so the copy below does not claim blanket
-// client-side processing — each tool page states its own model.
-export const metadata = {
+// Page metadata, not generateToolMetadata: this hub is not in the registry.
+// It stays indexable, because no monetization rule marks the privacy-tools
+// category risky. Several of the listed tools ask an outside service, so the
+// copy below makes no blanket claim that everything stays in the browser.
+export const metadata = constructPageMetadata({
 	title: "Free Privacy & Security Tools | SopKit",
 	description:
-		"Browse 23 free privacy and security helpers: check links, headers and certificates, test email deliverability, and generate consent and compliance documents.",
-	keywords:
-		"privacy tools, security tools, phishing url checker, ssl certificate checker, password strength checker, email validator, gdpr compliance checker, cookie consent generator, pii scrubber, ai text detector",
-	alternates: {
-		canonical: `${SITE_URL}/privacy-tools`,
-	},
-	openGraph: {
-		title: "Free Privacy & Security Tools | SopKit",
-		description:
-			"Browse 23 free privacy and security helpers: check links, headers and certificates, test email deliverability, and generate consent and compliance documents.",
-		url: `${SITE_URL}/privacy-tools`,
-		siteName: "SopKit",
-		images: [
-			{
-				url: "/og-image.jpg",
-				width: 1200,
-				height: 630,
-				alt: "Free Privacy & Security Tools",
-			},
-		],
-		type: "website",
-	},
-	twitter: {
-		card: "summary_large_image",
-		title: "Free Privacy & Security Tools | SopKit",
-		description:
-			"Browse 23 free privacy and security helpers: check links, headers and certificates, test email deliverability, and generate consent and compliance documents.",
-		images: ["/og-image.jpg"],
-	},
-	robots: { index: true, follow: true },
-};
+		"Check a link, a website's headers or certificate, email records and passwords, and draft cookie banners, breach notices and data retention rules.",
+	pathname: "/privacy-tools",
+});
 
 export default function PrivacyHub() {
 	const tools = getAllToolsByCategory("privacy-tools");
@@ -60,8 +26,8 @@ export default function PrivacyHub() {
 	return (
 		<>
 			<HubPage
-				title="Privacy & Security Tools — Free Checks & Generators"
-				description="Browse free privacy and security helpers for link, header and certificate checks, email safety and compliance documents. Each tool page explains its own processing model."
+				title="Privacy & Security Tools — Checks and First Drafts"
+				description="Find out where a link leads, whether a password has leaked and what a site or an email gives away. Then draft the notices and records that privacy law asks for."
 				route="/privacy-tools"
 				tools={tools}
 				groups={groups}
@@ -71,13 +37,13 @@ export default function PrivacyHub() {
 			>
 				<HubProse title="How these privacy tools work">
 					<HubParagraph>
-						The shelf groups detectors and checkers for links, domains, headers and certificates, email validation and deliverability tests, and generators for consent banners, policies and breach paperwork.
+						Link, domain, header and certificate checks come first, then pages for email, then drafts of banners, records and notices. The two pages about AI text and AI images report signs and labels. They cannot prove who made something.
 					</HubParagraph>
 					<HubParagraph>
-						Some of these tools look up public information — a domain, a certificate or a breach record — so they necessarily touch an outside service, while others work on text you paste in. Each tool page states its own processing model; read it before pasting anything, and never paste passwords, credentials or private personal data into a checker.
+						Some of these tools look up public information, such as a domain, a certificate or a breach record, and therefore ask an outside service. Others only read the text you paste. Each page says which it is. The Data Breach Checker sends the first five characters of a password&apos;s hash, never the password.
 					</HubParagraph>
 					<HubParagraph>
-						Generated policies and notices are templates. Have them reviewed by someone qualified before you publish them.
+						Banners, notices and policies are drafts. Have somebody who knows the law check them before you publish or send them.
 					</HubParagraph>
 				</HubProse>
 			</HubPage>

@@ -1,218 +1,103 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { ShieldCheck, Briefcase, Sparkles } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { useState } from "react";
+import { Briefcase } from "lucide-react";
+import { ToolGrid, ToolGridMain, ToolGridSide, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { formatExact, readAmount, readNumber } from "@/lib/calculators/finance-input";
+import { freelanceRate } from "@/lib/calculators/freelance-rate";
+import { CURRENCIES, formatMoney, type CurrencyCode } from "@/lib/calculators/lumpsum";
+import { CopyResult, CurrencyChoice, MoneyField, ResultPanel, ResultRows, SmallNote } from "./finance-ui";
 
 export default function FreelanceHourlyRateCalculator() {
-	const [targetAnnualIncome, setTargetAnnualIncome] = useState<number>(85000);
-	const [annualExpenses, setAnnualExpenses] = useState<number>(12000);
-	const [taxRate, setTaxRate] = useState<number>(28);
-	const [vacationWeeks, setVacationWeeks] = useState<number>(4);
-	const [billableHoursPerWeek, setBillableHoursPerWeek] = useState<number>(25);
-	const [profitMargin, setProfitMargin] = useState<number>(15);
+	const [currency, setCurrency] = useState<CurrencyCode>("USD");
+	const [takeHome, setTakeHome] = useState("60,000");
+	const [costs, setCosts] = useState("12,000");
+	const [tax, setTax] = useState("25");
+	const [buffer, setBuffer] = useState("10");
+	const [weeksOff, setWeeksOff] = useState("6");
+	const [hours, setHours] = useState("25");
+	const [days, setDays] = useState("5");
 
-	// Calculation breakdown
-	const results = useMemo(() => {
-		// Total net pre-tax needed = target income + expenses
-		const totalNeededNet = targetAnnualIncome + annualExpenses;
+	const takeHomeIn = readAmount(takeHome, { what: "the yearly income you want" });
+	const costsIn = readAmount(costs, { optional: true });
+	const taxIn = readNumber(tax, { min: 0, max: 75, optional: true, unit: "percent" });
+	const bufferIn = readNumber(buffer, { min: 0, max: 200, optional: true, unit: "percent" });
+	const weeksIn = readNumber(weeksOff, { min: 0, max: 51, optional: true, unit: "weeks" });
+	const hoursIn = readNumber(hours, { min: 1, max: 100, unit: "hours" });
+	const daysIn = readNumber(days, { min: 1, max: 7, unit: "days" });
+	if (!hoursIn.error && !daysIn.error && hoursIn.value > daysIn.value * 24) hoursIn.error = "That is more than 24 hours a day.";
+	const ready = [takeHomeIn, costsIn, taxIn, bufferIn, weeksIn, hoursIn, daysIn].every((r) => r.error === null);
 
-		// Gross required taking into account income taxes
-		const grossIncomeRequired = totalNeededNet / (1 - taxRate / 100);
-
-		// With buffer profit margin
-		const totalRevenueTarget = grossIncomeRequired * (1 + profitMargin / 100);
-
-		// Total working weeks = 52 - vacation weeks
-		const workingWeeks = Math.max(1, 52 - vacationWeeks);
-
-		// Total annual billable hours
-		const totalBillableHours = workingWeeks * billableHoursPerWeek;
-
-		// Target hourly rate
-		const hourlyRate = Math.round(totalRevenueTarget / Math.max(1, totalBillableHours));
-
-		// Daily rate (assuming 7h day based on billable split)
-		const dayRate = Math.round(hourlyRate * (billableHoursPerWeek / 5));
-
-		// Monthly retainer (1/12th of annual revenue target)
-		const monthlyRetainer = Math.round(totalRevenueTarget / 12);
-
-		// Weekly target
-		const weeklyTarget = Math.round(totalRevenueTarget / workingWeeks);
-
-		return {
-			hourlyRate,
-			dayRate,
-			monthlyRetainer,
-			weeklyTarget,
-			totalRevenueTarget: Math.round(totalRevenueTarget),
-			totalBillableHours,
-			workingWeeks,
-		};
-	}, [targetAnnualIncome, annualExpenses, taxRate, vacationWeeks, billableHoursPerWeek, profitMargin]);
+	const result = ready
+		? freelanceRate({
+				takeHome: takeHomeIn.value,
+				costs: costsIn.value,
+				taxPercent: taxIn.value,
+				bufferPercent: bufferIn.value,
+				weeksOff: weeksIn.value,
+				billableHoursPerWeek: hoursIn.value,
+				billableDaysPerWeek: daysIn.value,
+			})
+		: null;
+	const exact = (v: number) => formatExact(v, currency);
+	const whole = (v: number) => formatMoney(v, currency);
+	const symbol = CURRENCIES[currency].symbol;
 
 	return (
-		<div className="space-y-8 max-w-5xl mx-auto">
-			{/* Privacy Badge */}
-			<div className="flex items-center gap-2 p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 text-xs font-semibold shadow-sm backdrop-blur-sm">
-				<ShieldCheck className="h-4.5 w-4.5 text-emerald-500 shrink-0" />
-				<span>Browser-Based Calculator: Your financial figures and rate projections remain confidential on your device.</span>
-			</div>
-
-			<div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-				{/* Input Parameters */}
-				<div className="lg:col-span-6 p-6 rounded-2xl bg-card border border-border/60 shadow-sm space-y-5">
-					<div className="flex items-center gap-2">
-						<div className="p-2 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
-							<Briefcase className="h-4 w-4" />
+		<ToolShell>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle icon={<Briefcase className="h-4 w-4" aria-hidden="true" />} title="Money you need in a year" />
+						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+							<MoneyField label={`Take-home pay you want (${symbol})`} value={takeHome} onChange={setTakeHome} reading={takeHomeIn} hint="After tax, to live on." />
+							<MoneyField label={`Business costs (${symbol})`} value={costs} onChange={setCosts} reading={costsIn} hint="Software, equipment, insurance, fees." />
+							<MoneyField label="Tax on your profit (%)" value={tax} onChange={setTax} reading={taxIn} hint="Your average rate, not the top bracket." />
+							<MoneyField label="Safety margin (%)" value={buffer} onChange={setBuffer} reading={bufferIn} hint="For quiet months and late payers." />
+							<CurrencyChoice id="freelance-currency" value={currency} onChange={setCurrency} className="sm:col-span-2" />
 						</div>
-						<h3 className="text-base font-bold text-foreground">Income & Expense Inputs</h3>
-					</div>
-
-					<div className="space-y-4 text-xs">
-						<div className="space-y-1.5">
-							<Label htmlFor="target-income" className="font-semibold text-foreground">
-								Desired Annual Take-Home Income ($)
-							</Label>
-							<Input
-								id="target-income"
-								type="number"
-								min={1000}
-								step={1000}
-								value={targetAnnualIncome}
-								onChange={(e) => setTargetAnnualIncome(Number(e.target.value) || 0)}
-								className="h-9 text-xs"
-							/>
+					</ToolPanel>
+					<ToolPanel>
+						<ToolSectionTitle title="Time you can bill" />
+						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+							<MoneyField label="Weeks off in a year" value={weeksOff} onChange={setWeeksOff} reading={weeksIn} hint="Holidays, sick days, public holidays." />
+							<MoneyField label="Billable hours a week" value={hours} onChange={setHours} reading={hoursIn} hint="Client work only, not email or admin." />
+							<MoneyField label="Billable days a week" value={days} onChange={setDays} reading={daysIn} hint="Used for the day rate." />
 						</div>
-
-						<div className="space-y-1.5">
-							<Label htmlFor="annual-expenses" className="font-semibold text-foreground">
-								Annual Business Expenses ($) (Software, Equipment, Health)
-							</Label>
-							<Input
-								id="annual-expenses"
-								type="number"
-								min={0}
-								step={500}
-								value={annualExpenses}
-								onChange={(e) => setAnnualExpenses(Number(e.target.value) || 0)}
-								className="h-9 text-xs"
-							/>
-						</div>
-
-						<div className="grid grid-cols-2 gap-4">
-							<div className="space-y-1.5">
-								<Label htmlFor="tax-rate" className="font-semibold text-foreground">
-									Estimated Tax Rate (%)
-								</Label>
-								<Input
-									id="tax-rate"
-									type="number"
-									min={0}
-									max={60}
-									value={taxRate}
-									onChange={(e) => setTaxRate(Number(e.target.value) || 0)}
-									className="h-9 text-xs"
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<ResultPanel ready={result !== null} label="Hourly rate to charge" value={result && exact(result.hourly)}>
+						{result && (
+							<>
+								<ResultRows
+									rows={[
+										{ label: "Day rate", value: exact(result.daily) },
+										{ label: "A month's income", value: whole(result.monthly) },
+										{ label: "Billable hours a year", value: Number(result.hours.toFixed(1)).toLocaleString("en-US") },
+									]}
 								/>
-							</div>
-
-							<div className="space-y-1.5">
-								<Label htmlFor="profit-margin" className="font-semibold text-foreground">
-									Profit Buffer (%)
-								</Label>
-								<Input
-									id="profit-margin"
-									type="number"
-									min={0}
-									max={50}
-									value={profitMargin}
-									onChange={(e) => setProfitMargin(Number(e.target.value) || 0)}
-									className="h-9 text-xs"
+								<div>
+									<p className="text-sm font-medium">What a year must bring in</p>
+									<ResultRows
+										rows={[
+											{ label: "Your take-home pay", value: whole(takeHomeIn.value) },
+											{ label: `Tax at ${taxIn.value}% of profit`, value: whole(result.tax) },
+											{ label: "Business costs", value: whole(costsIn.value) },
+											{ label: `Margin of ${bufferIn.value}%`, value: whole(result.buffer) },
+											{ label: "Total to invoice", value: whole(result.revenue), strong: true },
+										]}
+									/>
+								</div>
+								<CopyResult
+									text={[`Hourly rate: ${exact(result.hourly)}`, `Day rate: ${exact(result.daily)}`, `To invoice in a year: ${whole(result.revenue)}`, `Billable hours: ${Number(result.hours.toFixed(1))}`].join("\n")}
 								/>
-							</div>
-						</div>
-
-						<div className="grid grid-cols-2 gap-4">
-							<div className="space-y-1.5">
-								<Label htmlFor="vacation-weeks" className="font-semibold text-foreground">
-									Vacation & Sick Weeks / Year
-								</Label>
-								<Input
-									id="vacation-weeks"
-									type="number"
-									min={0}
-									max={20}
-									value={vacationWeeks}
-									onChange={(e) => setVacationWeeks(Number(e.target.value) || 0)}
-									className="h-9 text-xs"
-								/>
-							</div>
-
-							<div className="space-y-1.5">
-								<Label htmlFor="billable-hours" className="font-semibold text-foreground">
-									Billable Hours / Week (Avg 20-30h)
-								</Label>
-								<Input
-									id="billable-hours"
-									type="number"
-									min={5}
-									max={60}
-									value={billableHoursPerWeek}
-									onChange={(e) => setBillableHoursPerWeek(Number(e.target.value) || 0)}
-									className="h-9 text-xs"
-								/>
-							</div>
-						</div>
-					</div>
-				</div>
-
-				{/* Results & Rate Breakdown */}
-				<div className="lg:col-span-6 space-y-5">
-					{/* Primary Metric Card */}
-					<div className="p-6 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-lg space-y-4">
-						<div className="flex items-center justify-between">
-							<span className="text-xs font-bold uppercase tracking-widest text-blue-100">
-								Recommended Hourly Rate
-							</span>
-							<Sparkles className="w-4 h-4 text-blue-200" />
-						</div>
-
-						<div className="flex items-baseline gap-2">
-							<span className="text-4xl md:text-5xl font-black tracking-tight">${results.hourlyRate}</span>
-							<span className="text-blue-200 text-sm font-semibold">/ hour</span>
-						</div>
-
-						<p className="text-xs text-blue-100/90 leading-relaxed border-t border-white/20 pt-3">
-							Based on {results.totalBillableHours} billable hours across {results.workingWeeks} active working weeks.
-						</p>
-					</div>
-
-					{/* Breakdown Cards */}
-					<div className="grid grid-cols-2 gap-4">
-						<div className="p-4 rounded-xl bg-card border border-border/60 shadow-sm space-y-1">
-							<span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Estimated Day Rate</span>
-							<p className="text-xl font-black text-foreground">${results.dayRate} <span className="text-xs font-normal text-muted-foreground">/ day</span></p>
-						</div>
-
-						<div className="p-4 rounded-xl bg-card border border-border/60 shadow-sm space-y-1">
-							<span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Monthly Retainer</span>
-							<p className="text-xl font-black text-foreground">${results.monthlyRetainer} <span className="text-xs font-normal text-muted-foreground">/ mo</span></p>
-						</div>
-
-						<div className="p-4 rounded-xl bg-card border border-border/60 shadow-sm space-y-1">
-							<span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Weekly Target</span>
-							<p className="text-xl font-black text-foreground">${results.weeklyTarget} <span className="text-xs font-normal text-muted-foreground">/ wk</span></p>
-						</div>
-
-						<div className="p-4 rounded-xl bg-card border border-border/60 shadow-sm space-y-1">
-							<span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Gross Revenue Goal</span>
-							<p className="text-xl font-black text-foreground">${results.totalRevenueTarget.toLocaleString()} <span className="text-xs font-normal text-muted-foreground">/ yr</span></p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
+								<SmallNote>Before sales tax, VAT or GST that you add to an invoice. Not financial advice.</SmallNote>
+							</>
+						)}
+					</ResultPanel>
+				</ToolGridSide>
+			</ToolGrid>
+		</ToolShell>
 	);
 }

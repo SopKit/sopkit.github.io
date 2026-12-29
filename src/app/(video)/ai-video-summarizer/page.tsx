@@ -5,8 +5,8 @@ import { getToolByRoute } from "@/lib/tools";
 import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
-	name: "AI Video Summarizer",
-	description: "Private AI Video Summarizer: summarize video transcripts entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	name: "Video Transcript Summarizer",
+	description: "Pick the key sentences out of a video transcript or subtitle file. It copies sentences from your text; it does not watch the video or use AI.",
 	route: "/ai-video-summarizer",
 	category: "video",
 });

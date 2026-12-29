@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Spacing Calculator",
-	description: "px ⇄ rem and spacing scales as CSS tokens. Free Spacing Calculator on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "CSS Spacing Scale Generator",
+	description: "Turn a 4 or 8 pixel base step into a spacing scale: CSS custom properties in rem or px with growing, even or doubling steps, ready to paste.",
 	route: "/spacing-calculator",
 	category: "design",
 });

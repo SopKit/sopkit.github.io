@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Image Layer Editor",
-	description: "Stack images or open a raster PSD, edit layers and masks, then export PNG or PSD. Free Image Layer Editor on SopKit. Runs locally in your browser, no signup.",
+	description: "Open images or an 8-bit RGB PSD as layers, set position, opacity, blend mode and masks, then export a flat PNG or a PSD with its layers.",
 	route: "/image-layer-editor",
 	category: "image",
 });

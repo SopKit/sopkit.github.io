@@ -20,7 +20,7 @@ export default function Page() {
 			sections={[
 				{
 					heading: "1. JSON Formatter",
-					paragraphs: ["[Open the formatter](/json-formatter) when an API answer arrives as one long line. It indents the text, shows it as a tree or a table, and also reads JSON Lines files with one value per line. Long numbers stay as they are written."],
+					paragraphs: ["[Open the formatter](/json-formatter) when an API answer arrives as one long line. It indents the text, shows it as a tree or a table, and also reads JSON Lines files with one value per line if you tick that box. Long numbers stay as they are written."],
 				},
 				{
 					heading: "2. JSON Validator",
@@ -36,7 +36,7 @@ export default function Page() {
 				},
 				{
 					heading: "5. JSON Diff Checker",
-					paragraphs: ["[The diff checker](/json-diff-checker) compares two documents by key, so the order of the keys does not matter. It also marks a number that has become a string. The order of a list does matter: items are compared by their position."],
+					paragraphs: ["[The diff checker](/json-diff-checker) compares two documents by key, so the order of the keys does not matter. It also marks a number that has become a string. The order of a list does matter, because items are compared by their position. If they have an ID, enter the name of that field, and items with the same ID are compared instead."],
 				},
 				{
 					heading: "6. JSONPath Tester",
@@ -52,7 +52,7 @@ export default function Page() {
 				},
 				{
 					heading: "9. JSON to TypeScript",
-					paragraphs: ["[JSON to TypeScript](/json-to-typescript) writes interfaces from a sample. It knows only that sample: a field that can be null, or that is sometimes left out, has to be corrected by you."],
+					paragraphs: ["[JSON to TypeScript](/json-to-typescript) writes interfaces from a sample. Give it a list with several real items: a field that some of them lack gets a question mark. What never shows up in your sample, such as a field that is null only now and then, you have to add yourself."],
 				},
 				{
 					heading: "10. JSON Schema",

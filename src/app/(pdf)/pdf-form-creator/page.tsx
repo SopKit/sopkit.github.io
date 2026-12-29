@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "PDF Form Creator",
-	description: "Add editable text, checkbox, and selection fields to PDF pages. Free PDF Form Creator on SopKit. Runs locally in your browser, with no signup or install.",
+	name: "Fillable PDF Form Creator",
+	description: "Draw text boxes, checkboxes and dropdowns on any PDF to make it fillable. Fields can be required. No signature fields, calculations or send button.",
 	route: "/pdf-form-creator",
 	category: "pdf",
 });

@@ -1,96 +1,67 @@
 "use client";
 
-import React, { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { toast } from "sonner";
-import { Copy, Sparkles, Check } from "lucide-react";
+import { useMemo, useState } from "react";
+import { ToolGrid, ToolGridMain, ToolGridSide, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { DESCRIPTION_LIMIT, type DescriptionInput, buildDescription, chapterProblems, checkDescription, readChapters, readHashtags } from "@/lib/youtube/description";
+import { AreaRow, CheckRow, DraftPanel, ExampleButtons, TextRow } from "./writer-kit";
+
+const EMPTY: DescriptionInput = { summary: "", chapters: "", links: "", about: "", credits: "", hashtags: "", affiliate: false };
+const EXAMPLE: DescriptionInput = {
+	summary: "A leaking kitchen tap, fixed with one washer and an adjustable spanner. I show how to find the right washer size before you buy one.",
+	chapters: "0:00 The leak\n0:40 Turning the water off\n1:25 Taking the tap apart\n3:10 Finding the washer size\n4:30 Putting it back",
+	links: "Washer size chart: https://example.com/washers\nPart 2, the shower: https://example.com/shower",
+	about: "I repair one thing in an old flat every Sunday.",
+	credits: "Music: your track and artist",
+	hashtags: "diy, plumbing, home repair",
+	affiliate: false,
+};
 
 export default function YoutubeDescriptionGeneratorTool() {
-  const [topic, setTopic] = useState("");
-  const [results, setResults] = useState([]);
-  const [copiedIndex, setCopiedIndex] = useState(null);
+	const [form, setForm] = useState<DescriptionInput>(EXAMPLE);
+	const set = (key: Exclude<keyof DescriptionInput, "affiliate">) => (value: string) => setForm((current) => ({ ...current, [key]: value }));
+	const draft = useMemo(() => buildDescription(form), [form]);
+	const problems = useMemo(() => chapterProblems(readChapters(form.chapters)), [form.chapters]);
+	const tags = useMemo(() => readHashtags(form.hashtags), [form.hashtags]);
 
-  const generate = () => {
-    try {
-      const getResults = () => {
-        
-      const kw = topic.trim() || "everything you need to know about starting out";
-      return [
-        "🎬 In this video, we discuss " + kw + ". Make sure to watch until the end for key takeaways!\n\n📌 TIMESTAMPS:\n00:00 - Introduction\n02:15 - Core Strategy\n05:45 - Live Demo\n09:00 - Wrap-Up\n\n🔗 RESOURCES:\n• Website: https://yoursite.com\n• Subscribe for more!\n\n#youtube #tutorial #growth"
-      ];
-    
-      };
-      setResults(getResults());
-      toast.success("Content generated!");
-    } catch {
-      toast.error("Generation error");
-    }
-  };
-
-  const copyResult = (text, index) => {
-    navigator.clipboard.writeText(text.replace(/\\n/g, "\n"));
-    setCopiedIndex(index);
-    toast.success("Copied!");
-    setTimeout(() => setCopiedIndex(null), 2000);
-  };
-
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <Card className="border-border/60 shadow-sm bg-card/40 backdrop-blur">
-        <CardHeader>
-          <CardTitle className="text-lg flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-primary" />
-            YouTube Description Generator Settings
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="topic">Specify Topic or Brand details</Label>
-            <Input
-              id="topic"
-              value={topic}
-              onChange={e => setTopic(e.target.value)}
-              placeholder="Short video description"
-            />
-          </div>
-          <Button onClick={generate} className="w-full gap-2">
-            Generate Ideas
-          </Button>
-        </CardContent>
-      </Card>
-
-      <Card className="border-border/60 shadow-sm bg-card/40 backdrop-blur">
-        <CardHeader>
-          <CardTitle className="text-lg">Generated Options</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {results.length > 0 ? (
-            results.map((res, index) => (
-              <div key={index} className="p-4 rounded-lg bg-muted/40 border flex justify-between items-start group">
-                <div className="whitespace-pre-line text-sm leading-relaxed font-sans">
-                  {res.replace(/\\n/g, "\n")}
-                </div>
-                <Button aria-label="Copy video description"
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => copyResult(res, index)}
-                  className="h-8 w-8 p-0 opacity-60 group-hover:opacity-100 transition-opacity ml-2"
-                >
-                  {copiedIndex === index ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
-                </Button>
-              </div>
-            ))
-          ) : (
-            <div className="text-center text-muted-foreground py-12">
-              <Sparkles className="h-12 w-12 mx-auto mb-4 opacity-20" />
-              <p>Your generated content concepts will show up here.</p>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-    </div>
-  );
+	return (
+		<ToolShell>
+			<ToolGrid>
+				<ToolGridMain>
+					<ToolPanel>
+						<ToolSectionTitle title="Parts of the description" subtitle="Leave a box empty and its part disappears. The boxes start with an example." />
+						<ExampleButtons onExample={() => setForm(EXAMPLE)} onClear={() => setForm(EMPTY)} />
+						<AreaRow label="First lines" value={form.summary} onChange={set("summary")} hint="Only the start is visible before a viewer opens the description, so say here what the video gives them." />
+						<AreaRow label="Chapters, one on each line" value={form.chapters} onChange={set("chapters")} placeholder={"0:00 Intro\n1:20 First step"} />
+						<div role="status">
+							{problems.length > 0 ? (
+								<ul className="list-disc space-y-1 pl-5 text-sm text-(--color-text-error)">
+									{problems.map((problem) => (
+										<li key={problem}>{problem}</li>
+									))}
+								</ul>
+							) : form.chapters.trim() ? (
+								<p className="text-sm text-(--color-text-secondary)">These times meet YouTube&rsquo;s rules for chapters.</p>
+							) : null}
+						</div>
+						<AreaRow label="Links, one on each line" value={form.links} onChange={set("links")} placeholder="Recipe: https://" />
+						<CheckRow label="Say that some links are affiliate links" checked={form.affiliate} onChange={(affiliate) => setForm((current) => ({ ...current, affiliate }))} />
+						<AreaRow label="About the channel" value={form.about} onChange={set("about")} />
+						<AreaRow label="Credits" value={form.credits} onChange={set("credits")} hint="Music, footage and people. Many licences ask for the exact words." />
+						<TextRow label="Hashtags" value={form.hashtags} onChange={set("hashtags")} hint={tags.length > 3 ? `${tags.length} hashtags. YouTube shows up to three beside the title.` : "Separate them with commas. YouTube shows up to three beside the title."} />
+					</ToolPanel>
+				</ToolGridMain>
+				<ToolGridSide>
+					<DraftPanel
+						title="Your description"
+						draft={draft}
+						filename="youtube-description.txt"
+						tall
+						limit={{ max: DESCRIPTION_LIMIT, what: "a YouTube description" }}
+						check={checkDescription}
+						note="You can write in this box. Apart from the headings and the affiliate line it holds only what you typed."
+					/>
+				</ToolGridSide>
+			</ToolGrid>
+		</ToolShell>
+	);
 }

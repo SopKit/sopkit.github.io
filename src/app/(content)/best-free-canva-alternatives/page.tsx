@@ -35,7 +35,7 @@ export default function Page() {
 				{
 					heading: "Remove a background",
 					paragraphs: [
-						"Our [background remover](/background-remover) clears a plain white or black backdrop, for example around a scanned signature or a product on white paper. It does not find people in a photo. For hair, fur or a busy room, use the selection tools in Photopea or a service with an AI cutout.",
+						"Our [background remover](/background-remover) clears a backdrop of one plain color, for example around a scanned signature or a product on white paper. It can also cut out a person with a small AI model that runs in your browser; loose hair comes out only roughly. For fur, or an object in a busy room, use the selection tools in Photopea or a paid cutout service.",
 					],
 				},
 				{

@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import {
+	doneText,
 	isOrdered,
+	isShown,
 	missingField,
 	runsLive,
 	sameValues,
@@ -12,6 +14,7 @@ import {
 import { describeAccept, matchesAccept } from "@/components/tools/shared/design-system/accept";
 import { readFolders, sortFilesByName, usableFolderFiles } from "@/components/tools/shared/design-system/folder-files";
 import { moveItem } from "@/components/tools/shared/design-system/reorder";
+import { createEffectTools } from "@/lib/engines/effect-tools.js";
 import type { EngineFieldDefinition } from "@/lib/engines/types";
 
 const field = (name: string, type: string, extra: Partial<EngineFieldDefinition> = {}): EngineFieldDefinition => ({
@@ -27,16 +30,16 @@ describe("live results", () => {
 	const numbers = { fields: [field("value", "number", { default: 1 })], run: () => "" };
 
 	test("run only for tools on the reviewed list", () => {
-		expect(runsLive("calculators", "unit-converter", numbers)).toBe(true);
+		expect(runsLive("calculators", "ratio-calculator", numbers)).toBe(true);
 		expect(runsLive("filesSecurity", "pin-generator", numbers)).toBe(false);
-		expect(runsLive("developer", "mock-json", numbers)).toBe(false);
+		expect(runsLive("developer", "ulid-generator", numbers)).toBe(false);
 		// A slug only counts in its own bundle.
-		expect(runsLive("visual", "unit-converter", numbers)).toBe(false);
+		expect(runsLive("visual", "ratio-calculator", numbers)).toBe(false);
 	});
 
 	test("a definition can opt in or out", () => {
 		expect(runsLive("developer", "something-new", { ...numbers, live: true })).toBe(true);
-		expect(runsLive("calculators", "unit-converter", { ...numbers, live: false })).toBe(false);
+		expect(runsLive("calculators", "ratio-calculator", { ...numbers, live: false })).toBe(false);
 	});
 
 	test("files, passwords and long text never run on their own, even when a tool asks for it", () => {
@@ -65,8 +68,8 @@ describe("live results", () => {
 				expect(shape(await definition.run(values, {}))).toBe(shape(first));
 			}
 		}
-		// 23 calculators, 16 design tools, 3 developer tools. A renamed engine would drop out silently.
-		expect(live).toHaveLength(42);
+		// 17 calculators, 5 design tools, 2 developer tools. A renamed engine would drop out silently.
+		expect(live).toHaveLength(24);
 	});
 
 	test("an emptied number or main text waits; optional text does not", () => {
@@ -225,4 +228,43 @@ describe("values", () => {
 		expect(toPercent(Number.NaN)).toBeNull();
 		expect(toPercent(undefined)).toBeNull();
 	});
+});
+
+describe("settings that belong to one choice", () => {
+	const { "image-effects": effects } = createEffectTools({
+		imageFiles: () => field("files", "file"),
+		number: (name: string, label: string, value: number) => field(name, "number", { label, default: value }),
+		color: (name: string, label: string, value: string) => field(name, "color", { label, default: value }),
+		choice: (name: string, label: string, options: string[]) => field(name, "select", { label, options, default: options[0] }),
+		flag: (name: string, label: string) => field(name, "checkbox", { label }),
+		quality: (value: number) => field("quality", "number", { default: value }),
+		filesOrThrow: () => [],
+	} as any) as any;
+
+	test("a field without showWhen always shows; the others follow the choice", () => {
+		const ink = field("ink", "color", { showWhen: { field: "style", is: ["One ink", "Two inks"] } });
+		expect(isShown(field("style", "select"), {})).toBe(true);
+		expect(isShown(ink, { style: "Two inks" })).toBe(true);
+		expect(isShown(ink, { style: "Photo" })).toBe(false);
+	});
+
+	test("image effects show exactly the settings that the chosen effect reads", async () => {
+		const always = ["files", "effect", "format", "quality"];
+		for (const effect of effects.fields.find((item: EngineFieldDefinition) => item.name === "effect").options) {
+			const values = { ...startingValues(effects.fields), effect };
+			const read = new Set<string>();
+			await effects.run(new Proxy(values, { get: (all, name: string) => (read.add(name), all[name as keyof typeof all]) })).catch(() => {});
+			const shown = effects.fields.filter((item: EngineFieldDefinition) => isShown(item, values)).map((item: EngineFieldDefinition) => item.name);
+			expect(shown.filter((name: string) => !always.includes(name)), effect).toEqual(effects.fields.map((item: EngineFieldDefinition) => item.name).filter((name: string) => read.has(name) && !always.includes(name)));
+		}
+	});
+});
+
+test("the status line does not say that a request to a server ran in the browser", async () => {
+	const { developer } = await import("@/lib/engines/developer.js");
+	expect(doneText({}, {})).toBe("Completed locally in your browser.");
+	expect(doneText({ done: "Saved." }, {})).toBe("Saved.");
+	const client = (developer as any)["http-client"];
+	expect(doneText(client, { send: true })).not.toContain("locally");
+	expect(doneText(client, { send: false })).toBe("Nothing was sent.");
 });

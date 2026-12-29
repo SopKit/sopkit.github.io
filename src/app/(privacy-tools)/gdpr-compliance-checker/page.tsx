@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
-	name: "GDPR Compliance Checker",
-	description: "Check your website for GDPR compliance issues. Analyze privacy policy, cookie consent, data collection, and user rights.",
+	name: "GDPR Checklist and Privacy Policy Checker",
+	description: "Work through 16 GDPR duties with article numbers, and scan a privacy policy for the points of Article 13. A to-do list, not a certificate or legal advice.",
 	route: "/gdpr-compliance-checker",
 	category: "privacy-tools",
 });

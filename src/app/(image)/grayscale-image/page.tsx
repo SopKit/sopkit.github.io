@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Grayscale Image",
-	description: "Convert a photo to black and white. Free Grayscale Image on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Black and White Photo Converter",
+	description: "Convert a photo to black and white and choose which colors turn light or dark. Set the contrast, do many photos at once and keep JPG, PNG or WebP.",
 	route: "/grayscale-image",
 	category: "image",
 });

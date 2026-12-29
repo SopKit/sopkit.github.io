@@ -21,6 +21,9 @@ import {
 	type HraFinancialYear,
 	type HraLimitKey,
 } from "@/lib/calculators/hra-exemption";
+import { readAmount } from "@/lib/calculators/finance-input";
+import { RATES_CHECKED_ON } from "@/lib/calculators/india-rates";
+import { CopyResult, MoneyField } from "./finance-ui";
 
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 
@@ -30,34 +33,36 @@ const LIMIT_LABELS: Record<HraLimitKey, string> = {
 	salaryPercent: "Salary share for your city",
 };
 
-function num(v: string): number {
-	const n = Number.parseFloat(v);
-	return Number.isFinite(n) ? n : 0;
-}
-
 export default function HraExemptionCalculator() {
 	const [period, setPeriod] = useState<"monthly" | "annual">("monthly");
 	const [fy, setFy] = useState<HraFinancialYear>("2026-27");
 	const [city, setCity] = useState<HraCity>("Bengaluru");
-	const [basic, setBasic] = useState("50000");
-	const [da, setDa] = useState("0");
-	const [commission, setCommission] = useState("0");
-	const [hra, setHra] = useState("25000");
-	const [rent, setRent] = useState("30000");
+	const [basic, setBasic] = useState("50,000");
+	const [da, setDa] = useState("");
+	const [commission, setCommission] = useState("");
+	const [hra, setHra] = useState("25,000");
+	const [rent, setRent] = useState("30,000");
+
+	const basicIn = readAmount(basic, { what: "your basic salary" });
+	const daIn = readAmount(da, { optional: true });
+	const commissionIn = readAmount(commission, { optional: true });
+	const hraIn = readAmount(hra, { what: "the HRA you receive" });
+	const rentIn = readAmount(rent, { optional: true });
+	const ready = [basicIn, daIn, commissionIn, hraIn, rentIn].every((r) => r.error === null);
 
 	const factor = period === "monthly" ? 12 : 1;
 	const result = useMemo(
 		() =>
 			calculateHraExemption({
-				basic: num(basic) * factor,
-				da: num(da) * factor,
-				commission: num(commission) * factor,
-				hraReceived: num(hra) * factor,
-				rentPaid: num(rent) * factor,
+				basic: basicIn.value * factor,
+				da: daIn.value * factor,
+				commission: commissionIn.value * factor,
+				hraReceived: hraIn.value * factor,
+				rentPaid: rentIn.value * factor,
 				city,
 				fy,
 			}),
-		[basic, da, commission, hra, rent, city, fy, factor],
+		[basicIn.value, daIn.value, commissionIn.value, hraIn.value, rentIn.value, city, fy, factor],
 	);
 
 	const unit = period === "monthly" ? "per month" : "per year";
@@ -107,48 +112,60 @@ export default function HraExemptionCalculator() {
 									</SelectContent>
 								</Select>
 							</ToolField>
-							<ToolField label="Basic salary" type="number" min="0" inputMode="decimal" value={basic} onChange={(e) => setBasic(e.target.value)} />
-							<ToolField label="Dearness allowance (retirement-linked)" type="number" min="0" inputMode="decimal" value={da} onChange={(e) => setDa(e.target.value)} hint="Only DA that counts for PF, pension or gratuity. Enter 0 if none." />
-							<ToolField label="Commission on turnover" type="number" min="0" inputMode="decimal" value={commission} onChange={(e) => setCommission(e.target.value)} hint="Only commission fixed as a percentage of sales." />
-							<ToolField label="HRA received" type="number" min="0" inputMode="decimal" value={hra} onChange={(e) => setHra(e.target.value)} />
-							<ToolField label="Rent paid" type="number" min="0" inputMode="decimal" value={rent} onChange={(e) => setRent(e.target.value)} />
+							<MoneyField label="Basic salary (₹)" value={basic} onChange={setBasic} reading={basicIn} />
+							<MoneyField label="Dearness allowance, if it counts for retirement (₹)" value={da} onChange={setDa} reading={daIn} hint="Only DA that counts for PF, pension or gratuity." />
+							<MoneyField label="Commission on turnover (₹)" value={commission} onChange={setCommission} reading={commissionIn} hint="Only commission fixed as a percentage of sales." />
+							<MoneyField label="HRA received (₹)" value={hra} onChange={setHra} reading={hraIn} />
+							<MoneyField label="Rent paid (₹)" value={rent} onChange={setRent} reading={rentIn} />
 						</div>
 					</ToolPanel>
 				</ToolGridMain>
 				<ToolGridSide>
 					<ToolPanel aria-live="polite">
-						<ToolSectionTitle title="Annual result" subtitle={`Salary for HRA: ${inr.format(result.salary)} · ${result.salaryPercent}% city limit`} />
-						<div className={DS.kpiBar.container}>
-							<div className={DS.kpiBar.item}>
-								<span className={DS.kpiBar.label}>Exempt HRA</span>
-								<span className={DS.kpiBar.value}>{inr.format(result.exempt)}</span>
-							</div>
-							<div className={DS.kpiBar.item}>
-								<span className={DS.kpiBar.label}>Taxable HRA</span>
-								<span className={DS.kpiBar.value}>{inr.format(result.taxable)}</span>
-							</div>
-						</div>
-						<ul className="space-y-2 text-sm">
-							{(Object.keys(LIMIT_LABELS) as HraLimitKey[]).map((key) => (
-								<li key={key} className="flex items-start justify-between gap-3">
-									<span className="text-(--color-text-secondary)">
-										{key === "salaryPercent" ? `${result.salaryPercent}% of salary` : LIMIT_LABELS[key]}
-										{result.binding === key && <strong className="ml-1 text-(--color-text-primary)">(lowest, applies)</strong>}
-									</span>
-									<span className="font-mono">{inr.format(result.limits[key])}</span>
-								</li>
-							))}
-						</ul>
-						{result.limits.rentMinusTenPercent === 0 && num(hra) > 0 && (
-							<p className="text-xs text-(--color-text-secondary)">
-								Rent is no more than 10% of salary, so no HRA is exempt.
-							</p>
+						<ToolSectionTitle title="Annual result" subtitle={ready ? `Salary for HRA: ${inr.format(result.salary)} · ${result.salaryPercent}% city limit` : undefined} />
+						{!ready && <p className="text-sm">Correct the marked fields to see the result.</p>}
+						{ready && (
+							<>
+								<div className={DS.kpiBar.container}>
+									<div className={DS.kpiBar.item}>
+										<span className={DS.kpiBar.label}>Exempt HRA</span>
+										<span className={DS.kpiBar.value}>{inr.format(result.exempt)}</span>
+									</div>
+									<div className={DS.kpiBar.item}>
+										<span className={DS.kpiBar.label}>Taxable HRA</span>
+										<span className={DS.kpiBar.value}>{inr.format(result.taxable)}</span>
+									</div>
+								</div>
+								<ul className="space-y-2 text-sm">
+									{(Object.keys(LIMIT_LABELS) as HraLimitKey[]).map((key) => (
+										<li key={key} className="flex items-start justify-between gap-3">
+											<span className="text-(--color-text-secondary)">
+												{key === "salaryPercent" ? `${result.salaryPercent}% of salary` : LIMIT_LABELS[key]}
+												{result.binding === key && <strong className="ml-1 text-(--color-text-primary)">(lowest, applies)</strong>}
+											</span>
+											<span className="font-mono">{inr.format(result.limits[key])}</span>
+										</li>
+									))}
+								</ul>
+								{result.limits.rentMinusTenPercent === 0 && hraIn.value > 0 && (
+									<p className="text-xs text-(--color-text-secondary)">
+										Rent is no more than 10% of salary, so no HRA is exempt.
+									</p>
+								)}
+								<CopyResult
+									text={[
+										`HRA exemption for ${fy}: ${inr.format(result.exempt)}`,
+										`Taxable HRA: ${inr.format(result.taxable)}`,
+										...(Object.keys(LIMIT_LABELS) as HraLimitKey[]).map((key) => `${key === "salaryPercent" ? `${result.salaryPercent}% of salary` : LIMIT_LABELS[key]}: ${inr.format(result.limits[key])}`),
+									].join("\n")}
+								/>
+							</>
 						)}
 						<div className={DS.panel.divider}>
 							<p className="text-xs text-(--color-text-secondary) leading-relaxed">
-								The exemption is available only under the old tax regime; the new regime allows none. FY 2026-27 treats
-								Bengaluru, Hyderabad, Pune and Ahmedabad like the four original metros (50%). Confirm the city rule your
-								employer&apos;s payroll applies, and keep rent receipts (landlord PAN is required above ₹1,00,000 rent a year).
+								Old tax regime only; the new regime allows no HRA exemption. From tax year 2026-27, Bengaluru, Hyderabad, Pune and
+								Ahmedabad count for 50% like the four older metros (rule 279, checked on {RATES_CHECKED_ON}). The city is where you rent, not
+								where you work. Your employer needs the landlord&apos;s PAN when the rent is above ₹1,00,000 a year. An estimate, not tax advice.
 							</p>
 						</div>
 					</ToolPanel>

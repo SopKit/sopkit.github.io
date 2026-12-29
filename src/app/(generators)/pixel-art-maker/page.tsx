@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Pixel Art Maker",
-	description: "Design retro 8-bit and 16-bit pixel art graphics in your browser with interactive grid controls, customizable palettes, and PNG export.",
+	description: "Draw sprites and icons on a grid from 8x8 to 64x64 with pencil, fill, undo and keyboard control. Saves a sharp transparent PNG at 1x to 32x.",
 	route: "/pixel-art-maker",
 	category: "generators",
 });

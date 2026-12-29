@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Leave Application Generator",
-	description: "Privacy-friendly, browser-based leave application generation. Runs in your browser with no signup and no data selling. No AI training on your data. Free to use.",
+	description: "Write a leave application for office, school or college from your dates and reason, before or after the absence. Edit it, then copy as email or print to PDF.",
 	route: "/leave-application-generator",
 	category: "generators",
 });

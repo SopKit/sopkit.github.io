@@ -2,17 +2,21 @@ import { lazy } from 'react';
 import { pngInspection } from './png-inspection.js';
 import { pngAlphaTool } from './png-alpha.js';
 import { apngTools } from './apng.js';
-import { personSegmentation } from './person-segmentation.js';
 import { encodeBmp } from './bmp.js';
 import { tryDecodeHeic } from './heic.js';
-import { advancedEncode, decodeTiff, tryDecodeAdvancedRaster } from './raster-codecs.js';
-import { perspectiveCrop, removeBorderColor } from './image-workflows.js';
-import { getAvifEncoder, getOxipngOptimiser } from '@/lib/engines/jsquash-init';
+import { advancedEncode, tryDecodeAdvancedRaster } from './raster-codecs.js';
+import { getAvifEncoder } from '@/lib/engines/jsquash-init';
 import {
   batchCropFields, borderFields, borderImage, browserFields, browserFrame, contactSheetFields, contactSheets,
   cropToShape, greenScreenFields, keepFormat, removeScreen, trimEdges, trimFields,
 } from './photo-frames.js';
+import { frames, studio, studioFields } from './device-frames.js';
+import { sideFields, stitchSideways, stitchVertical, verticalFields } from './stitch.js';
+import { createInspectTools } from './image-inspect.js';
 import { createToneTools } from './tone-tools.js';
+import { createShrinkTools } from './shrink-tools.js';
+import { createEffectTools } from './effect-tools.js';
+import { createPhotoTools } from './photo-tools.js';
 import { createSoundTools } from './sound-tools.js';
 import { formatsNote, videoExtension, writableFormats } from '@/lib/video/formats';
 
@@ -237,67 +241,6 @@ function rotateImage(image, { angle, horizontal, vertical }) {
   return result;
 }
 
-function filtered(image, filter) {
-  const result = canvas(image.width, image.height);
-  const ctx = context(result);
-  ctx.filter = filter;
-  ctx.drawImage(image, 0, 0);
-  return result;
-}
-
-function applyFilter(image, values) {
-  const adjustments = {
-    brightness: [100, '%'], contrast: [100, '%'], saturation: [100, '%'],
-    grayscale: [0, '%'], sepia: [0, '%'], invert: [0, '%'], blur: [0, 'px'],
-  };
-  const presets = { Noir: 'grayscale(100%) contrast(135%)', Warm: 'sepia(45%) saturate(135%)',
-    Cool: 'hue-rotate(15deg) saturate(85%)', Matte: 'contrast(75%) brightness(111%) saturate(80%)', Vintage: 'sepia(70%) contrast(85%)' };
-  const filter = Object.entries(adjustments).map(([name, [fallback, unit]]) =>
-    (name === 'saturation' ? 'saturate' : name) + '(' + numeric(values[name], fallback) + unit + ')').join(' ');
-  return filtered(image, [presets[values.look], filter].filter(Boolean).join(' '));
-}
-
-function annotate(element, values, place = 'watermark') {
-  if (!values.caption) return element;
-  const ctx = context(element);
-  const size = numeric(values.fontSize) || Math.round(clamp(element.width / 22, 12, 70));
-  const offset = Math.max(6, Math.round(size / 2));
-  ctx.save();
-  ctx.globalAlpha = numeric(values.opacity, 85) / 100;
-  ctx.font = 'bold ' + size + 'px ' + (values.font || 'system-ui, sans-serif');
-  ctx.fillStyle = values.textColor || '#ffffff';
-  ctx.strokeStyle = '#18181a';
-  ctx.lineWidth = Math.max(1, size / 16);
-  const centered = place === 'center' || place === 'top' || place === 'bottom';
-  ctx.textAlign = centered ? 'center' : place === 'left' ? 'left' : 'right';
-  ctx.textBaseline = place === 'center' ? 'middle' : place === 'top' ? 'top' : 'bottom';
-  const x = centered ? element.width / 2 : place === 'left' ? offset : element.width - offset;
-  const y = place === 'center' ? element.height / 2 : place === 'top' ? offset : element.height - offset;
-  const lines = values.caption.split(/\r?\n/);
-  const top = y - (lines.length - 1) * size * (place === 'center' ? 0.6 : place === 'top' ? 0 : 1.2);
-  lines.forEach((line, index) => {
-    ctx.strokeText(line, x, top + index * size * 1.2, element.width - offset * 2);
-    ctx.fillText(line, x, top + index * size * 1.2, element.width - offset * 2);
-  });
-  ctx.restore();
-  return element;
-}
-
-function padImage(image, values, shadow = false) {
-  const padding = numeric(values.padding, 48);
-  const result = canvas(image.width + padding * 2, image.height + padding * 2);
-  const ctx = context(result);
-  ctx.fillStyle = values.background || '#d8d1ff';
-  ctx.fillRect(0, 0, result.width, result.height);
-  if (shadow) {
-    ctx.shadowColor = '#11112760';
-    ctx.shadowBlur = padding / 2;
-    ctx.shadowOffsetY = padding / 10;
-  }
-  ctx.drawImage(image, padding, padding);
-  return result;
-}
-
 function eachImage(fields, transform = drawSource, settings = {}) {
   const { multi = false, output = 'PNG', suffix = '', outputFields = true } = settings;
   return {
@@ -319,235 +262,19 @@ function eachImage(fields, transform = drawSource, settings = {}) {
   };
 }
 
-async function compressToSize(values) {
-  const file = filesOrThrow(values.files)[0];
-  const target = Math.floor(Number(values.target) * 1024);
-  if (!Number.isSafeInteger(target) || target < 1024 || target > 200 * 1024 * 1024) throw new Error('Choose a target between 1 and 204,800 KiB.');
-  const selected = values.format;
-  const image = await decodeImage(file);
-  try {
-    let width = image.width, height = image.height;
-    for (;;) {
-      const surface = canvas(width, height);
-      if (selected === 'JPEG') {
-        const ctx = context(surface);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, width, height);
-      }
-      context(surface).drawImage(image, 0, 0, width, height);
-      const [mime, extension] = formats[selected];
-      const encode = async quality => {
-        const blob = await nativeEncode(surface, mime, quality / 100);
-        if (blob?.type !== mime) throw new Error('This browser could not encode ' + selected + '.');
-        return blob;
-      };
-      let quality = 100;
-      let best = await encode(quality);
-      if (best.size > target) {
-        quality = 1;
-        best = await encode(quality);
-        if (best.size <= target) {
-          let upper = 99;
-          while (quality < upper) {
-            const middle = Math.ceil((quality + upper) / 2);
-            const candidate = await encode(middle);
-            if (candidate.size <= target) { quality = middle; best = candidate; }
-            else upper = middle - 1;
-          }
-        }
-      }
-      if (best.size <= target) return [{
-        name: filename(file.name) + '-compressed.' + extension, blob: best, preview: true,
-        text: width + ' × ' + height + ' px · ' + best.size.toLocaleString() + ' bytes · quality ' + quality,
-      }];
-      if (!values.resize || (width === 1 && height === 1)) throw new Error('The image could not reach that size. Choose a larger target or allow resizing.');
-      const scale = Math.min(.9, Math.sqrt(target / best.size) * .98);
-      width = Math.max(1, Math.floor(width * scale));
-      height = Math.max(1, Math.floor(height * scale));
-    }
-  } finally {
-    image.close?.();
-  }
-}
-
-const resizeFields = [
-  choice('mode', 'Resize by', ['Pixels', 'Percentage']),
-  number('width', 'Width (px)', ''), number('height', 'Height (px)', ''),
-  number('percent', 'Percentage', 100, 1, 1000),
-  choice('fit', 'Fit', ['Keep aspect ratio', 'Stretch']),
-];
-const cropFields = [
-  number('x', 'Left (px)', 0), number('y', 'Top (px)', 0),
-  number('width', 'Crop width (0 = original)', 0), number('height', 'Crop height (0 = original)', 0),
-  choice('ratio', 'Aspect ratio', ['Free', '1:1', '4:3', '3:2', '4:5', '16:9', '9:16']),
-];
-const rotateFields = [number('angle', 'Angle (degrees)', 90, -360, 360), flag('horizontal', 'Flip horizontally'), flag('vertical', 'Flip vertically')];
-const filterFields = [
-  number('brightness', 'Brightness (%)', 100, 0, 300),
-  number('contrast', 'Contrast (%)', 100, 0, 300),
-  number('saturation', 'Saturation (%)', 100, 0, 300),
-  number('grayscale', 'Grayscale (%)', 0, 0, 100),
-  number('sepia', 'Sepia (%)', 0, 0, 100),
-  number('invert', 'Invert (%)', 0, 0, 100), number('blur', 'Blur (px)', 0, 0, 40, .1),
-];
-const annotationFields = [
-  field('caption', 'Text', 'textarea', ''),
-  color('textColor', 'Text color', '#ffffff'),
-  number('fontSize', 'Font size (0 = auto)', 0, 0, 300),
-  number('opacity', 'Opacity (%)', 85, 0, 100),
-];
-const paddingFields = [number('padding', 'Padding (px)', 48, 0, 500), color('background', 'Background', '#d8d1ff')];
-const photoLayerFields = [
-  field('layers', 'Overlay images (optional)', 'file', undefined, { accept: 'image/*,.svg', multiple: true, required: false }),
-  choice('layerPosition', 'Overlay position', ['Bottom right', 'Top right', 'Bottom left', 'Top left', 'Center']),
-  number('layerWidth', 'Overlay width (%)', 24, 1, 100),
-  number('layerOpacity', 'Overlay opacity (%)', 100, 0, 100),
-];
-
-async function layeredPhoto(image, values) {
-  const edited = applyFilter(rotateImage(cropTo(image, values), values), values);
-  if (values.layers?.length) {
-    await withImages(values.layers, layers => {
-      const ctx = context(edited);
-      ctx.save();
-      ctx.globalAlpha = numeric(values.layerOpacity, 100) / 100;
-      const inset = Math.min(20, Math.round(edited.width / 40));
-      const position = values.layerPosition || 'Bottom right';
-      for (const [index, layer] of layers.entries()) {
-        const scale = Math.min(edited.width * numeric(values.layerWidth, 24) / 100 / layer.width,
-          (edited.height - Math.min(edited.height / 2, inset * 2)) / layer.height);
-        const width = Math.max(1, layer.width * scale);
-        const height = Math.max(1, layer.height * scale);
-        const shift = index * Math.min(12, edited.width / 40);
-        const x = position === 'Center' ? (edited.width - width) / 2 : position.endsWith('left') ?
-          inset + shift : edited.width - width - inset - shift;
-        const y = position === 'Center' ? (edited.height - height) / 2 : position.startsWith('Top') ?
-          inset + shift : edited.height - height - inset - shift;
-        ctx.drawImage(layer, clamp(x, 0, edited.width - width), clamp(y, 0, edited.height - height), width, height);
-      }
-      ctx.restore();
-    });
-  }
-  return annotate(edited, values);
-}
-
 export const visual = {
   'png-alpha-channel': pngAlphaTool,
   ...apngTools,
-  ...personSegmentation,
   ...pngInspection,
   'image-auto-trim': { action: 'Trim edges', ...keepFormat(eachImage(trimFields, trimEdges, { suffix: '-trimmed', outputFields: false })) },
-  'image-compress-to-size': {
-    fields: [imageFiles(), number('target', 'Maximum file size (KiB)', 100, 1, 204800),
-      choice('format', 'Output format', ['JPEG', 'WebP']), flag('resize', 'Allow smaller dimensions')],
-    run: compressToSize,
-  },
-  'tiff-converter': {
-    fields: [pick('.tif,.tiff,image/tiff', false, 'TIFF image'), number('page', 'TIFF page', 1, 1, 100000),
-      choice('format', 'Output format', ['PNG', 'JPEG', 'WebP']), quality()],
-    async run(values) {
-      const file = filesOrThrow(values.files)[0];
-      const picture = await decodeTiff(file, Number(values.page));
-      try {
-        return [await imageResult(drawSource(picture), filename(file.name) + '-page-' + values.page, values.format, values)];
-      } finally {
-        picture.close();
-      }
-    },
-  },
-  'mozjpeg-optimizer': {
-    fields: [imageFiles(), quality(80), flag('progressive', 'Progressive JPEG', true),
-      choice('subsampling', 'Chroma subsampling', ['Automatic', '4:4:4', '4:2:0'])],
-    async run(values) {
-      const file = filesOrThrow(values.files)[0];
-      const picture = await decodeImage(file);
-      try {
-        const rgba = imageData(opaque(drawSource(picture)));
-        const bytes = await advancedEncode(rgba, 'JPEG', { ...values, quality: Number(values.quality) });
-        return [{ name: filename(file.name) + '-mozjpeg.jpg', blob: new Blob([bytes], { type: 'image/jpeg' }), preview: true }];
-      } finally {
-        picture.close?.();
-      }
-    },
-  },
-  'png-lossless-optimizer': {
-    fields: [pick('.png,image/png', true, 'PNG files'), number('level', 'Compression effort', 2, 1, 6)],
-    async run(values) {
-      const inputs = filesOrThrow(values.files);
-      const optimise = await getOxipngOptimiser();
-      const results = [];
-      for (const input of inputs) {
-        const original = await input.arrayBuffer();
-        const level = Number(values.level);
-        if (!Number.isInteger(level) || level < 1 || level > 6) throw new Error('Use a compression effort from 1 to 6.');
-        let bytes;
-        try {
-          bytes = await optimise(original, { level, optimiseAlpha: false });
-        } catch {
-          throw new Error('Could not optimize ' + input.name + '. Choose a valid PNG.');
-        }
-        const blob = new Blob([bytes.byteLength < original.byteLength ? bytes : original], { type: 'image/png' });
-        results.push({ name: filename(input.name) + '-optimized.png', blob, preview: true,
-          text: input.size.toLocaleString() + ' bytes → ' + blob.size.toLocaleString() + ' bytes' });
-      }
-      return results;
-    },
-  },
-  'image-palette-reducer': eachImage([number('colors', 'Maximum colors', 32, 2, 256)], async (picture, { colors }) => {
-    const result = drawSource(picture);
-    const pixels = imageData(result);
-    const maximum = Number(colors);
-    if (!Number.isInteger(maximum) || maximum < 2 || maximum > 256) throw new Error('Enter 2 to 256 colors.');
-    const { quantize, applyPalette } = await import('gifenc');
-    const palette = quantize(pixels.data, maximum, { format: 'rgba4444' });
-    const indexes = applyPalette(pixels.data, palette, 'rgba4444');
-    indexes.forEach((value, i) => pixels.data.set(palette[value], i * 4));
-    context(result).putImageData(pixels, 0, 0);
-    return result;
-  }, { suffix: '-reduced', outputFields: false }),
-  'image-pad-square': eachImage([
-    flag('transparent', 'Transparent padding', true), color('background', 'Solid padding color', '#ffffff'),
-  ], (picture, { transparent, background }) => {
-    const side = Math.max(picture.width, picture.height);
-    const surface = canvas(side, side), ctx = context(surface);
-    if (!transparent) {
-      ctx.fillStyle = background;
-      ctx.fillRect(0, 0, side, side);
-    }
-    ctx.drawImage(picture, Math.floor((side - picture.width) / 2), Math.floor((side - picture.height) / 2));
-    return surface;
-  }, { suffix: '-square', outputFields: false }),
-  'image-histogram': {
-    fields: [imageFiles(), flag('alpha', 'Count transparent pixels in RGB channels')],
-    async run({ files, alpha }) {
-      const picture = await decodeImage(filesOrThrow(files)[0]);
-      try {
-        const { data, width, height } = imageData(drawSource(picture));
-        const counts = Array.from({ length: 4 }, () => Array(256).fill(0));
-        let included = 0;
-        for (let i = 0; i < data.length; i += 4) {
-          counts[3][data[i + 3]]++;
-          if (!alpha && data[i + 3] === 0) continue;
-          counts[0][data[i]]++; counts[1][data[i + 1]]++; counts[2][data[i + 2]]++;
-          included++;
-        }
-        const rows = ['value,red,green,blue,alpha'];
-        for (let i = 0; i < 256; i++) rows.push([i, ...counts.map(channel => channel[i])].join(','));
-        const source = rows.join('\n') + '\n';
-        return [{ name: 'histogram.csv', blob: new Blob([source], { type: 'text/csv' }),
-          text: width + ' × ' + height + ' pixels · ' + included + ' included in RGB channels' }];
-      } finally {
-        picture.close?.();
-      }
-    },
-  },
   'image-vectorizer': {
-    fields: [imageFiles(), number('colors', 'Palette colors', 8, 2, 64), number('detail', 'Smallest retained outline (px)', 8, 0, 100),
-      number('bound', 'Maximum trace dimension (px)', 720, 64, 1600)],
+    action: 'Trace the picture',
+    fields: [imageFiles(), number('colors', 'Colors, at most', 8, 2, 64), number('detail', 'Leave out outlines shorter than (px)', 8, 0, 100),
+      number('bound', 'Trace at this size (px, longest side)', 720, 64, 1600)],
     async run({ files, colors, detail, bound }) {
       const [count, omit, limit] = [colors, detail, bound].map(Number);
       if (![count, omit, limit].every(Number.isInteger) || count < 2 || count > 64 || omit < 0 || omit > 100 || limit < 64 || limit > 1600) {
-        throw new Error('Choose 2–64 colors, 0–100 px detail, and a trace dimension from 64 to 1,600 px.');
+        throw new Error('Choose 2 to 64 colors, outlines from 0 to 100 px, and a size from 64 to 1,600 px.');
       }
       const image = await decodeImage(filesOrThrow(files)[0]);
       try {
@@ -558,219 +285,57 @@ export const visual = {
         const tracer = imported.default ?? imported;
         const pixels = imageData(surface);
         const { quantize } = await import('gifenc');
-        const pal = quantize(pixels.data, count, { format: 'rgba4444' }).map(([r, g, b, a]) => ({ r, g, b, a }));
-        const markup = tracer.imagedataToSVG(pixels, { pal, pathomit: omit, strokewidth: 0, roundcoords: 2, viewbox: true })
-          .replace('<svg ', '<svg width="' + surface.width + '" height="' + surface.height + '" ');
-        return [{ name: filename(files[0].name) + '-vector.svg', blob: new Blob([markup], { type: 'image/svg+xml' }) }];
+        const { countShapes, dropEdgeColors, hardenAlpha, tidySvg, tracePalette } = await import('@/lib/image/trace');
+        const { solid, empty } = hardenAlpha(pixels.data);
+        if (!solid.length) throw new Error('This picture is fully transparent. There is nothing to trace.');
+        const pal = tracePalette(dropEdgeColors(pixels.data, surface.width, quantize(solid, count, { format: 'rgb565' })), empty > 0);
+        const markup = tidySvg(tracer.imagedataToSVG(pixels, { pal, pathomit: omit, strokewidth: 0, roundcoords: 2, viewbox: true }), surface.width, surface.height);
+        const made = countShapes(markup);
+        return [{ name: filename(files[0].name) + '-vector.svg', blob: new Blob([markup], { type: 'image/svg+xml' }),
+          text: made.shapes + (made.shapes === 1 ? ' shape in ' : ' shapes in ') + made.colors + (made.colors === 1 ? ' color, ' : ' colors, ')
+            + surface.width + ' × ' + surface.height + ' px' + (empty ? '. See-through areas stay empty.' : '.') }];
       } finally {
         image.close?.();
       }
     },
   },
-  'image-perspective-crop': eachImage([
-    field('corners', 'Corners (x y percentages, top left clockwise)', 'textarea', '5 5\n95 6\n92 95\n8 94'),
-    number('width', 'Output width (0 = automatic)', 0, 0, 4096),
-    number('height', 'Output height (0 = automatic)', 0, 0, 4096),
-  ], (image, values) => {
-    const adjusted = perspectiveCrop(imageData(drawSource(image)), values.corners, Number(values.width), Number(values.height));
-    const result = canvas(adjusted.width, adjusted.height);
-    context(result).putImageData(adjusted, 0, 0);
-    return result;
-  }, { suffix: '-straightened', outputFields: false }),
-  'document-scanner': {
-    action: 'Scan pages',
-    fields: [
-      pick('image/png,image/jpeg,image/webp,image/avif,.png,.jpg,.jpeg,.webp,.avif,.heic,.heif,.tiff,.tif', true, 'Photos in page order'),
-      choice('crop', 'Crop', ['Detect page edges', 'Use full image']),
-      choice('rotation', 'Rotate output', ['None', 'Rotate right', 'Rotate left', 'Rotate 180°']),
-      choice('appearance', 'Appearance', ['Color', 'Grayscale', 'Black and white']),
-      choice('format', 'Output', ['PDF', 'PNG pages']),
-    ],
-    async run({ files, crop, rotation, appearance, format }, { signal } = {}) {
-      filesOrThrow(files);
-      if (files.length > 25) throw new Error('Choose up to 25 photos per scan.');
-      const { scanPhoto } = await import('./document-scan.js');
-      const scans = [];
-      for (const [index, file] of files.entries()) {
-        signal?.throwIfAborted();
-        let image;
-        try {
-          if (/\.svgz?$/i.test(file.name) || file.type === 'image/svg+xml') throw new Error('Choose a raster photo.');
-          image = await decodeImage(file);
-          const blob = await scanPhoto(image, { crop, rotation, appearance, format });
-          scans.push({ name: 'scan-' + String(index + 1).padStart(2, '0') + (format === 'PDF' ? '.jpg' : '.png'), blob });
-        } catch (error) {
-          throw new Error('Photo ' + (index + 1) + ': ' + error.message);
-        } finally {
-          image?.close?.();
-        }
-      }
-      signal?.throwIfAborted();
-      if (format !== 'PDF') return scans;
-      const { pdf } = await import('./pdf.js');
-      const [document] = await pdf['images-to-pdf'].run({
-        files: scans.map(({ name, blob }) => new File([blob], name, { type: blob.type })),
-        paper: 'Fit images', orientation: 'Auto', margin: 0,
-      });
-      return [{ ...document, name: 'document-scan.pdf' }];
-    },
-  },
-  'image-color-background-remover': eachImage([
-    color('shade', 'Border background color', '#ffffff'), number('tolerance', 'Color tolerance', 24, 0, 255),
-  ], (image, values) => {
-    const source = drawSource(image);
-    const pixels = removeBorderColor(imageData(source), values);
-    context(source).putImageData(pixels, 0, 0);
-    return source;
-  }, { suffix: '-background-removed', outputFields: false }),
-  'heic-converter': {
-    fields: [pick('.heic,.heif,.heics,.heifs,image/heic,image/heif', true, 'HEIC or HEIF images'),
-      choice('format', 'Output format', ['JPEG', 'PNG', 'WebP']), quality()],
-    run: eachImage([], drawSource, { multi: true, suffix: '-converted' }).run,
-  },
+  'image-perspective-crop': { Component: lazy(() => import('@/components/tools/image/PerspectiveCropTool')) },
   'image-ocr': {
-    note: 'Runs English (eng) OCR text recognition locally in your browser using offline language data.',
+    note: 'Reads printed English. The first run downloads the reading engine and English data (about 4.5 MB) from this site; your pictures stay on your device.',
     fields: [imageFiles(true)],
-    async run({ files }, { signal } = {}) {
+    action: 'Read text',
+    async run({ files }, { signal, onProgress } = {}) {
       filesOrThrow(files);
-      const { withOcr } = await import('./ocr.js');
+      const [{ withOcr }, { readPicture, ocrAdvice }] = await Promise.all([import('./ocr.js'), import('@/lib/image/ocr-reading')]);
       return withOcr(signal, async worker => {
-        const results = [];
-        for (const file of files) {
+        const results = [], advice = [];
+        for (const [index, file] of files.entries()) {
           signal?.throwIfAborted();
+          onProgress?.(index / files.length * 100, 'Reading ' + file.name);
           const bitmap = await decodeImage(file);
           try {
-            const surface = drawSource(bitmap);
-            const source = opaque(surface);
-            const { data } = await worker.recognize(source);
-            const text = data.text.trim();
-            if (!text) throw new Error('No text was recognized in ' + file.name + '.');
-            results.push({ name: filename(file.name) + '-ocr.txt', text, blob: new Blob([text + '\n'], { type: 'text/plain' }) });
+            const { text, confidence } = await readPicture(worker, opaque(drawSource(bitmap)));
+            const problem = ocrAdvice(text, confidence);
+            if (problem) advice.push(file.name + ': ' + problem);
+            if (text) results.push({ name: filename(file.name) + '-ocr.txt', text, blob: new Blob([text + '\n'], { type: 'text/plain' }) });
           } finally {
             bitmap.close?.();
           }
         }
-        return results;
-      });
+        if (!results.length) throw new Error(advice.join(' '));
+        return advice.length ? [{ name: 'Check this first', text: advice.join('\n') }, ...results] : results;
+      }, onProgress);
     },
   },
-  'image-compress': eachImage([quality(72), format('WebP')], drawSource, { multi: true, suffix: '-compressed', outputFields: false }),
-  'image-convert': eachImage([color('background', 'JPEG/BMP background', '#ffffff')], drawSource, { multi: true }),
-  'image-resize': eachImage(resizeFields, sizeTo, { suffix: '-resized' }),
-  'image-crop': eachImage(cropFields, cropTo, { suffix: '-cropped' }),
-  'image-rotate': eachImage(rotateFields, rotateImage, { suffix: '-rotated' }),
-  'photo-editor': eachImage([
-    ...cropFields, number('angle', 'Angle (degrees)', 0, -360, 360), ...rotateFields.slice(1), ...filterFields,
-    ...annotationFields, ...photoLayerFields,
-  ], layeredPhoto, { suffix: '-edited' }),
-  'screenshot-studio': eachImage([...paddingFields, ...annotationFields], (image, values) => annotate(padImage(image, values, true), values), { suffix: '-framed' }),
-  'image-filters': eachImage([choice('look', 'Look', ['Natural', 'Noir', 'Warm', 'Cool', 'Matte', 'Vintage']), ...filterFields], applyFilter, { suffix: '-filtered' }),
-  'image-watermark': eachImage(annotationFields, (image, values) => annotate(drawSource(image), values), { multi: true, suffix: '-watermarked' }),
-  'image-optimizer': eachImage([quality(80)], drawSource, { multi: true, output: 'WebP', suffix: '-optimized', outputFields: false }),
-  'batch-resize': eachImage(resizeFields, sizeTo, { multi: true, suffix: '-resized' }),
+  'image-rotate': { Component: lazy(() => import('@/components/tools/image/ImageTurnTool').then(module => ({ default: module.ImageRotateTool }))) },
+  'photo-editor': { Component: lazy(() => import('@/components/tools/image/PhotoEditorTool')) },
+  'screenshot-studio': { action: 'Make picture', ...eachImage(studioFields, studio, { suffix: '-framed', outputFields: false }) },
   'batch-crop': { action: 'Crop all', ...keepFormat(eachImage(batchCropFields, cropToShape, { multi: true, suffix: '-cropped', outputFields: false })) },
-  'batch-rotate': eachImage(rotateFields, rotateImage, { multi: true, suffix: '-rotated' }),
-  'image-flip': eachImage([flag('horizontal', 'Flip horizontally', true), flag('vertical', 'Flip vertically')], rotateImage, { suffix: '-flipped' }),
-  'image-metadata': {
-    fields: [imageFiles()],
-    async run(values) {
-      const [file] = filesOrThrow(values.files);
-      const image = await decodeImage(file);
-      try {
-        const { parse } = await import('exifr');
-        const metadata = await parse(file, { tiff: true, xmp: true, iptc: true, icc: true, jfif: true, ihdr: true }).catch(() => undefined);
-        return JSON.stringify({ file: file.name, size: file.size, format: file.type || 'Unknown',
-          width: image.width, height: image.height, metadata: metadata || {} }, null, 2);
-      } finally {
-        image.close?.();
-      }
-    },
-  },
+  'image-flip': { Component: lazy(() => import('@/components/tools/image/ImageTurnTool').then(module => ({ default: module.ImageFlipTool }))) },
 };
-visual['batch-convert'] = visual['image-convert'];
-visual['batch-compress'] = visual['image-compress'];
-visual['exif-viewer'] = visual['image-metadata'];
 // Hue shift, gamma, edges, grain, noise textures, colour blindness, SVG optimizer and the batch processor.
 Object.assign(visual, createToneTools({ imageFiles, filesOrThrow, decodeImage, canvas, drawSource, imageData, context, imageResult,
   filename, sizeTo, number, choice, color, flag, field, quality }));
-
-for (const [names, output] of [
-  [['jpg-to-png', 'webp-to-png', 'avif-to-png', 'bmp-to-png', 'gif-to-png'], 'PNG'],
-  [['png-to-jpg', 'webp-to-jpg', 'avif-to-jpg'], 'JPEG'],
-  [['jpg-to-webp', 'png-to-webp'], 'WebP'],
-  [['image-to-ico'], 'ICO'],
-]) {
-  for (const slug of names) visual[slug] = eachImage(output === 'PNG' || output === 'ICO' ? [] : [quality()], drawSource,
-    { multi: true, output, outputFields: false });
-}
-
-function hexRgb(hex) {
-  return [1, 3, 5].map(index => parseInt(hex.slice(index, index + 2), 16));
-}
-
-function pixelEdit(image, process) {
-  const result = drawSource(image);
-  const pixels = imageData(result);
-  process(pixels);
-  context(result).putImageData(pixels, 0, 0);
-  return result;
-}
-
-const luminance = (r, g, b) => r * .2126 + g * .7152 + b * .0722;
-
-function pixelEffect(image, values, effect) {
-  const intensity = numeric(values.amount, 50) / 100;
-  const [shadows, highlights] = [hexRgb(values.shadows || '#190f3a'), hexRgb(values.highlights || '#ffe18c')];
-  const tint = hexRgb(values.tint || '#b470ff');
-  return pixelEdit(image, ({ data, width, height }) => {
-    const source = new Uint8ClampedArray(data);
-    const getLight = (i, offset = 0) => {
-      const index = clamp(i + offset * 4, 0, source.length - 4);
-      return luminance(source[index], source[index + 1], source[index + 2]);
-    };
-    for (let i = 0; i < data.length; i += 4) {
-      const light = getLight(i);
-      const x = (i / 4) % width;
-      const y = Math.floor(i / 4 / width);
-      const h = Math.hypot((x / width - .5) * 2, (y / height - .5) * 2);
-      const grain = (Math.random() - .5) * intensity * 144;
-      const dx = getLight(i, 1) - getLight(i, -1);
-      const dy = getLight(i, width) - getLight(i, -width);
-      const edge = Math.hypot(dx, dy) * (1 + intensity * 4);
-      const levels = Math.max(2, numeric(values.levels, 4));
-      for (let channel = 0; channel < 3; channel++) {
-        const sample = source[i + channel];
-        switch (effect) {
-          case 'Grayscale': data[i + channel] = light; break;
-          case 'Sepia': {
-            const amounts = [[.393, .769, .189], [.349, .686, .168], [.272, .534, .131]][channel];
-            data[i + channel] = sample * (1 - intensity) + intensity *
-              (source[i] * amounts[0] + source[i + 1] * amounts[1] + source[i + 2] * amounts[2]);
-            break;
-          }
-          case 'Invert': data[i + channel] = sample + (255 - sample * 2) * intensity; break;
-          case 'Duotone': data[i + channel] = shadows[channel] + (highlights[channel] - shadows[channel]) * light / 255; break;
-          case 'Posterize': data[i + channel] = Math.round(sample / 255 * (levels - 1)) * 255 / (levels - 1); break;
-          case 'Threshold': data[i + channel] = light >= intensity * 255 ? 255 : 0; break;
-          case 'Emboss': data[i + channel] = 128 + (dx + dy) * (1 + intensity * 3); break;
-          case 'Edges': data[i + channel] = edge; break;
-          case 'Sketch': data[i + channel] = 255 - edge; break;
-          case 'Tint': data[i + channel] = sample * (1 - intensity) + tint[channel] * light * intensity / 255; break;
-          case 'Vignette': data[i + channel] = sample * (1 - Math.min(1, h * h * intensity)); break;
-          case 'Grain': data[i + channel] = sample + grain; break;
-          case 'Gamma': data[i + channel] = 255 * (sample / 255) ** (1 / numeric(values.gamma, 1.4)); break;
-          case 'Solarize': data[i + channel] = sample > intensity * 255 ? 255 - sample : sample; break;
-          case 'Sharpen': {
-            const near = [-4, 4, -width * 4, width * 4].reduce((sum, offset) =>
-              sum + source[clamp(i + offset, 0, source.length - 4) + channel], 0);
-            data[i + channel] = sample + (sample * 4 - near) * intensity;
-            break;
-          }
-        }
-      }
-    }
-  });
-}
 
 function pixelate(image, values = {}) {
   const result = drawSource(image);
@@ -796,113 +361,20 @@ function pixelate(image, values = {}) {
   ctx.drawImage(small, x, y, width, height);
   return result;
 }
-
-function halftone(image, values) {
-  const grid = Math.max(2, numeric(values.block, 8));
-  const pixels = imageData(drawSource(image));
-  const result = canvas(image.width, image.height);
-  const ctx = context(result);
-  ctx.fillStyle = values.background || '#ffffff';
-  ctx.fillRect(0, 0, result.width, result.height);
-  ctx.fillStyle = values.fill || '#101010';
-  for (let y = Math.floor(grid / 2); y < result.height; y += grid) {
-    for (let x = Math.floor(grid / 2); x < result.width; x += grid) {
-      const i = (y * pixels.width + x) * 4;
-      const brightness = luminance(...pixels.data.subarray(i, i + 3));
-      const radius = (1 - brightness / 255) * grid * .55 * pixels.data[i + 3] / 255;
-      ctx.beginPath();
-      ctx.arc(x, y, radius, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-  return result;
-}
-
-const amount = (initial = 50) => number('amount', 'Amount (%)', initial, 0, 100);
-const block = number('block', 'Block size (px)', 12, 2, 200);
-const effectFields = {
-  Grayscale: [], Sepia: [amount(100)], Invert: [amount(100)],
-  Duotone: [color('shadows', 'Shadows', '#190f3a'), color('highlights', 'Highlights', '#ffe18c')],
-  Posterize: [number('levels', 'Levels', 4, 2, 32)], Threshold: [amount()],
-  Emboss: [amount()], Edges: [amount()], Sketch: [amount()], Tint: [color('tint', 'Tint', '#b470ff'), amount()],
-  Vignette: [amount()], Grain: [amount()], Sharpen: [amount()], Gamma: [number('gamma', 'Gamma', 1.4, .1, 4, .1)],
-  Solarize: [number('amount', 'Inversion threshold (%)', 50, 0, 100)],
-};
-
-for (const [slug, effect] of Object.entries({
-  'grayscale-image': 'Grayscale', 'sepia-filter': 'Sepia', 'invert-image': 'Invert',
-  'duotone-generator': 'Duotone', 'posterize-image': 'Posterize', 'threshold-image': 'Threshold',
-  'emboss-image': 'Emboss', 'photo-to-sketch': 'Sketch',
-  'colorize-image': 'Tint', 'vignette-effect': 'Vignette', 'sharpen-image': 'Sharpen',
-  'solarize-image': 'Solarize',
-})) {
-  visual[slug] = eachImage(effectFields[effect], (image, values) => pixelEffect(image, values, effect),
-    { suffix: '-' + effect.toLowerCase(), outputFields: false });
-}
+// Black and white, sepia, invert, duotone, blur, sharpen, sketch, halftone and the filter and effect collections.
+// MozJPEG, OxiPNG, the color reducer and the batch rotator.
+Object.assign(visual, createShrinkTools({ imageFiles, filesOrThrow, decodeImage, drawSource, opaque, imageData, imageResult, rotateImage,
+  jpegEncode: (pixels, settings) => advancedEncode(pixels, 'JPEG', settings), filename, number, choice, color, flag, quality }));
+Object.assign(visual, createEffectTools({ imageFiles, filesOrThrow, decodeImage, canvas, drawSource, imageData, context, imageResult,
+  filename, pixelate, number, choice, color, flag, quality }));
 
 Object.assign(visual, {
-  'image-effects': eachImage([
-    choice('effect', 'Effect', [...Object.keys(effectFields), 'Halftone', 'Pixel art', 'Blur', 'Hue shift', 'Warm']),
-    amount(), ...effectFields.Duotone, ...effectFields.Posterize, ...effectFields.Gamma, ...effectFields.Tint.slice(0, 1), block,
-  ], (image, values) => {
-    switch (values.effect) {
-      case 'Halftone': return halftone(image, values);
-      case 'Pixel art': return pixelate(image, values);
-      case 'Blur': return filtered(image, 'blur(' + numeric(values.amount) / 4 + 'px)');
-      case 'Hue shift': return filtered(image, 'hue-rotate(' + numeric(values.amount) * 3.6 + 'deg)');
-      case 'Warm': return applyFilter(image, { look: 'Warm' });
-      default: return pixelEffect(image, values, values.effect || 'Grayscale');
-    }
-  }, { suffix: '-effect', outputFields: false }),
-  'blur-image': eachImage([number('blur', 'Radius (px)', 6, 0, 100)], applyFilter, { suffix: '-blurred', outputFields: false }),
-  'image-pixelate': eachImage([...cropFields.slice(0, 4), block], pixelate, { suffix: '-pixelated', outputFields: false }),
-  'pixel-art-maker': eachImage([block], pixelate, { suffix: '-pixel-art', outputFields: false }),
-  'image-redact': eachImage([...cropFields.slice(0, 4), choice('method', 'Redaction', ['Solid fill', 'Pixelate']),
-    color('fill', 'Solid color', '#000000'), block], pixelate, { suffix: '-redacted', outputFields: false }),
-  'halftone-generator': eachImage([block, color('fill', 'Dot color', '#101010'), color('background', 'Background', '#ffffff')],
-    halftone, { suffix: '-halftone', outputFields: false }),
+  'image-pixelate': { Component: lazy(() => import('@/components/tools/image/ImageHideTool').then(module => ({ default: module.ImagePixelateTool }))) },
+  'image-redact': { Component: lazy(() => import('@/components/tools/image/ImageHideTool').then(module => ({ default: module.ImageRedactTool }))) },
   'image-border': { action: 'Add border', ...eachImage(borderFields, borderImage, { multi: true, suffix: '-border', output: 'JPEG' }) },
-  'image-transform': eachImage([...cropFields, ...rotateFields, ...paddingFields], (image, values) =>
-    padImage(rotateImage(cropTo(image, values), values), values), { multi: true, suffix: '-transformed' }),
 });
-
-function roundImage(image, values, circle = false) {
-  const source = circle ? cropTo(image, { ratio: '1:1' }) : image;
-  const result = canvas(source.width, source.height);
-  const ctx = context(result);
-  ctx.beginPath();
-  const max = Math.min(source.width, source.height) / 2;
-  if (circle) ctx.arc(result.width / 2, result.height / 2, max, 0, Math.PI * 2);
-  else ctx.roundRect(0, 0, result.width, result.height, clamp(numeric(values.radius, 24), 0, max));
-  ctx.clip();
-  ctx.drawImage(source, 0, 0);
-  return result;
-}
-
-function removeColor(image, values, selected, signature = false) {
-  const key = hexRgb(selected);
-  const tolerance = numeric(values.tolerance, 18) * 4.42;
-  const softness = numeric(values.softness, 12) * 4.42 || 1;
-  return pixelEdit(image, ({ data }) => {
-    for (let i = 0; i < data.length; i += 4) {
-      const distance = Math.hypot(data[i] - key[0], data[i + 1] - key[1], data[i + 2] - key[2]);
-      data[i + 3] *= clamp((distance - tolerance) / softness, 0, 1);
-      if (signature) data.fill(0, i, i + 3);
-      if (values.spill) data[i + 1] = Math.min(data[i + 1], Math.max(data[i], data[i + 2]));
-    }
-  });
-}
-
-const tolerance = number('tolerance', 'Color tolerance (%)', 16, 0, 100);
-const softness = number('softness', 'Feather (%)', 10, 0, 100);
-for (const [slug, fields, key, signature] of [
-  ['remove-background', [color('key', 'Background color', '#ffffff'), tolerance, softness], '#ffffff', false],
-  ['remove-white-background', [tolerance, softness], '#ffffff', false],
-  ['signature-extractor', [tolerance, softness], '#ffffff', true],
-]) {
-  visual[slug] = eachImage(fields, (image, values) => removeColor(image, values, values.key || key, signature),
-    { suffix: '-transparent', outputFields: false });
-}
+visual['remove-white-background'] = { Component: lazy(() => import('@/components/tools/image/RemoveWhiteBackgroundTool')) };
+visual['signature-extractor'] = { Component: lazy(() => import('@/components/tools/image/SignatureExtractorTool')) };
 
 visual['green-screen-remover'] = {
   action: 'Remove the screen',
@@ -910,34 +382,7 @@ visual['green-screen-remover'] = {
 };
 
 Object.assign(visual, {
-  'rounded-corners': eachImage([number('radius', 'Corner radius (px)', 24, 0, 500)], (image, values) => roundImage(image, values), { suffix: '-rounded', outputFields: false }),
-  'circle-crop': eachImage([], (image, values) => roundImage(image, values, true), { suffix: '-circle', outputFields: false }),
-  'add-text-to-image': eachImage([
-    ...annotationFields, choice('position', 'Position', ['center', 'top', 'bottom', 'left', 'right']),
-    choice('font', 'Font face', ['system-ui', 'serif', 'monospace']),
-  ], (image, values) => annotate(drawSource(image), values, values.position || 'center'), { suffix: '-text' }),
-  'meme-generator': eachImage([inputText('top', 'Top text', 'TOP TEXT'), inputText('bottom', 'Bottom text', 'BOTTOM TEXT'),
-    ...annotationFields.slice(1)], (image, values) => {
-      const result = drawSource(image);
-      annotate(result, { ...values, caption: values.top, font: 'Impact, system-ui' }, 'top');
-      return annotate(result, { ...values, caption: values.bottom, font: 'Impact, system-ui' }, 'bottom');
-  }, { suffix: '-meme' }),
-  'add-caption': eachImage([inputText('caption', 'Caption', 'A caption'), choice('position', 'Position', ['below', 'above']),
-    color('background', 'Bar color', '#1d1825'), color('textColor', 'Text color', '#ffffff')], (image, values) => {
-    const captionHeight = Math.max(40, Math.round(image.width / 10));
-    const onTop = values.position === 'above';
-    const result = canvas(image.width, image.height + captionHeight);
-    const ctx = context(result);
-    ctx.fillStyle = values.background || '#1d1825';
-    ctx.fillRect(0, 0, result.width, result.height);
-    ctx.drawImage(image, 0, onTop ? captionHeight : 0);
-    ctx.font = 'bold ' + Math.round(captionHeight / 3) + 'px system-ui';
-    ctx.fillStyle = values.textColor || '#ffffff';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(values.caption || '', result.width / 2, (onTop ? 0 : image.height) + captionHeight / 2, result.width - 20);
-    return result;
-  }, { suffix: '-caption' }),
+  'add-text-to-image': { Component: lazy(() => import('@/components/tools/image/AddTextTool')) },
 });
 
 async function withImages(files, transform) {
@@ -951,54 +396,10 @@ async function withImages(files, transform) {
   }
 }
 
-function combine(images, horizontal, values) {
-  const gap = numeric(values.gap);
-  const widths = images.map(image => image.width);
-  const heights = images.map(image => image.height);
-  const total = array => array.reduce((sum, value) => sum + value, 0) + gap * (array.length - 1);
-  const result = canvas(horizontal ? total(widths) : Math.max(...widths), horizontal ? Math.max(...heights) : total(heights));
-  const ctx = context(result);
-  if (values.background) {
-    ctx.fillStyle = values.background;
-    ctx.fillRect(0, 0, result.width, result.height);
-  }
-  let offset = 0;
-  images.forEach(image => {
-    ctx.drawImage(image, horizontal ? offset : (result.width - image.width) / 2, horizontal ? (result.height - image.height) / 2 : offset);
-    offset += (horizontal ? image.width : image.height) + gap;
-  });
-  return result;
-}
 
-for (const [slug, horizontal] of [['image-combine', undefined], ['screenshot-stitch-vertical', false], ['screenshot-stitch-horizontal', true]]) {
-  visual[slug] = {
-    fields: [imageFiles(true), ...(horizontal === undefined ? [choice('direction', 'Direction', ['Horizontal', 'Vertical'])] : []),
-      number('gap', 'Gap (px)', 0, 0, 100), format()],
-    run: values => withImages(values.files, async images =>
-      [await imageResult(combine(images, horizontal ?? values.direction !== 'Vertical', values), slug, values.format || 'PNG', values)]),
-  };
-}
-
-visual['image-split'] = {
-  fields: [imageFiles(), number('columns', 'Columns', 2, 1, 20), number('rows', 'Rows', 2, 1, 20), format()],
-  run: values => withImages(values.files, async ([image], [file]) => {
-    const results = [];
-    const rows = clamp(Math.floor(numeric(values.rows, 2)), 1, 20);
-    const columns = clamp(Math.floor(numeric(values.columns, 2)), 1, 20);
-    if (image.width < columns || image.height < rows) throw new Error('Use fewer rows or columns than pixels in the image.');
-    for (let row = 0; row < rows; row++) {
-      for (let column = 0; column < columns; column++) {
-        const x = Math.floor(column * image.width / columns);
-        const y = Math.floor(row * image.height / rows);
-        const width = Math.floor((column + 1) * image.width / columns) - x;
-        const height = Math.floor((row + 1) * image.height / rows) - y;
-        const tile = cropTo(image, { x, y, width, height });
-        results.push(await imageResult(tile, filename(file.name) + '-' + (row + 1) + '-' + (column + 1), values.format || 'PNG'));
-      }
-    }
-    return results;
-  }),
-};
+// Batch transform, caption bar, rounded corners, square canvas, splitter and combiner.
+Object.assign(visual, createPhotoTools({ imageFiles, filesOrThrow, decodeImage, canvas, context, cropTo, rotateImage, imageResult,
+  filename, number, choice, color, flag, field }));
 
 function drawSheet(items, values) {
   const side = numeric(values.side, 160);
@@ -1036,409 +437,63 @@ visual['contact-sheet'] = {
   run: (values, { signal } = {}) => contactSheets(filesOrThrow(values.files), values, decodeImage, signal),
 };
 
-visual['sprite-sheet-generator'] = {
-  fields: sheetFields,
-  run: values => withImages(values.files, async (images, files) => {
-    const { sheet, frames } = drawSheet(images.map((image, index) => ({ image, label: files[index].name })), values);
-    const json = JSON.stringify({ width: sheet.width, height: sheet.height, frames }, null, 2);
-    const css = frames.map(({ label, x, y, width, height }, index) =>
-      '.sprite-' + (filename(label).toLowerCase().replace(/[^a-z0-9_-]+/g, '-') || index + 1)
-      + ' { width: ' + width + 'px; height: ' + height + 'px; background: url(sprites.png) ' + -x + 'px ' + -y + 'px; }').join('\n');
-    return [await imageResult(sheet, 'sprites', 'PNG'),
-      { name: 'sprites.json', blob: new Blob([json], { type: 'application/json' }) },
-      { name: 'sprites.css', blob: new Blob([css], { type: 'text/css' }) }];
+Object.assign(visual, createInspectTools({ imageFiles, pick, number, flag, choice, filesOrThrow, decodeImage, canvas, context, imageData,
+  drawSource, imageResult, filename, withImages }));
+visual['image-compare'] = { Component: lazy(() => import('@/components/tools/image/ImageCompareTool')) };
+visual['image-viewer'] = { Component: lazy(() => import('@/components/tools/image/ImageViewerTool')) };
+
+for (const [slug, { fields, draw }] of Object.entries(frames)) {
+  visual[slug] = { action: 'Make mockup', ...eachImage(fields, draw, { suffix: '-mockup', outputFields: false }) };
+}
+
+visual['screenshot-stitch-vertical'] = {
+  action: 'Stitch screenshots',
+  fields: [imageFiles(true), ...verticalFields],
+  run: (values, options) => withImages(values.files, async images => {
+    const { element, notes } = await stitchVertical(images, values, options);
+    const result = await imageResult(element, 'long-screenshot', values.format, { ...values, quality: 92 });
+    return [{ ...result, text: [result.text, ...notes].join('\n') }];
   }),
 };
-
-visual['image-compare'] = {
-  fields: [imageFiles(true), choice('mode', 'Comparison', ['Wipe', 'Difference', 'Side by side']), amount()],
-  run: values => withImages(values.files, async ([left, right]) => {
-    if (!right) throw new Error('Choose two images to compare.');
-    if (values.mode === 'Side by side') return [await imageResult(combine([left, right], true, {}), 'comparison', 'PNG')];
-    const result = drawSource(left);
-    const ctx = context(result);
-    if (values.mode === 'Difference') {
-      ctx.globalCompositeOperation = 'difference';
-      ctx.drawImage(right, 0, 0, left.width, left.height);
-    } else {
-      ctx.beginPath();
-      const cut = result.width * numeric(values.amount, 50) / 100;
-      ctx.rect(cut, 0, result.width - cut, result.height);
-      ctx.clip();
-      ctx.drawImage(right, 0, 0, left.width, left.height);
-    }
-    return [await imageResult(result, 'comparison', 'PNG')];
-  }),
+visual['screenshot-stitch-horizontal'] = {
+  action: 'Join pictures',
+  fields: [imageFiles(true), ...sideFields],
+  run: values => withImages(values.files, async images =>
+    [await imageResult(stitchSideways(images, values), 'side-by-side', values.format, { ...values, quality: 92 })]),
 };
-
-visual['image-viewer'] = {
-  fields: [imageFiles(true), number('percent', 'Zoom (%)', 100, 1, 400)],
-  run: values => withImages(values.files, async (images, files) => Promise.all(images.map((image, index) =>
-    imageResult(sizeTo(image, { mode: 'Percentage', percent: values.percent }), filename(files[index].name), 'PNG')))),
-};
-visual['image-dimensions'] = {
-  fields: [imageFiles(true)],
-  run: values => withImages(values.files, (images, files) => images.map(({ width, height }, index) => {
-    const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
-    const factor = gcd(width, height);
-    return files[index].name + '\n' + width + ' × ' + height + ' px\n' +
-      'Aspect ratio ' + width / factor + ':' + height / factor + '\n' + (width * height / 1e6).toFixed(3) + ' MP';
-  }).join('\n\n')),
-};
-
-function paletteFrom(image, count) {
-  const scale = Math.min(1, 128 / Math.max(image.width, image.height));
-  const small = canvas(Math.max(1, image.width * scale), Math.max(1, image.height * scale));
-  context(small).drawImage(image, 0, 0, small.width, small.height);
-  const { data } = imageData(small);
-  const buckets = new Map();
-  for (let i = 0; i < data.length; i += 4) {
-    if (data[i + 3] < 128) continue;
-    const key = (data[i] >> 5) * 64 + (data[i + 1] >> 5) * 8 + (data[i + 2] >> 5);
-    const bucket = buckets.get(key) || [0, 0, 0, 0];
-    bucket[0]++;
-    bucket[1] += data[i];
-    bucket[2] += data[i + 1];
-    bucket[3] += data[i + 2];
-    buckets.set(key, bucket);
-  }
-  return [...buckets.values()].sort((a, b) => b[0] - a[0]).slice(0, count)
-    .map(([total, ...components]) => '#' + components.map(value => Math.round(value / total).toString(16).padStart(2, '0')).join(''));
-}
-
-for (const [slug, css] of [['color-extractor', false], ['image-palette', true]]) {
-  visual[slug] = {
-    fields: [imageFiles(), number('count', 'Number of colors', 6, 1, 24)],
-    run: values => withImages(values.files, ([image]) => {
-      const colors = paletteFrom(image, numeric(values.count, 6));
-      return css ? ':root {\n' + colors.map((hex, i) => '  --photo-color-' + (i + 1) + ': ' + hex + ';').join('\n') + '\n}' : colors.join('\n');
-    }),
-  };
-}
-
-function ascii(bytes, offset, size) {
-  return String.fromCharCode(...bytes.subarray(offset, offset + size));
-}
-
-async function stripMetadata(file) {
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const view = new DataView(bytes.buffer);
-  if (bytes[0] === 255 && bytes[1] === 216) {
-    const parts = [bytes.slice(0, 2)];
-    let offset = 2;
-    while (offset + 2 <= bytes.length && bytes[offset] === 255) {
-      let markerOffset = offset + 1;
-      while (bytes[markerOffset] === 255) markerOffset++;
-      const marker = bytes[markerOffset];
-      if (marker === 218 || marker === 217) {
-        parts.push(bytes.slice(offset));
-        return new Blob(parts, { type: 'image/jpeg' });
-      }
-      if (markerOffset + 3 > bytes.length) break;
-      const end = markerOffset + 1 + view.getUint16(markerOffset + 1);
-      if (end > bytes.length || end <= markerOffset + 2) break;
-      if (![225, 237, 254].includes(marker)) parts.push(bytes.slice(offset, end));
-      offset = end;
-    }
-  } else if (bytes[0] === 137 && ascii(bytes, 1, 3) === 'PNG') {
-    const parts = [bytes.slice(0, 8)];
-    for (let offset = 8; offset + 12 <= bytes.length;) {
-      const length = view.getUint32(offset);
-      const end = offset + 12 + length;
-      if (end > bytes.length) break;
-      const tag = ascii(bytes, offset + 4, 4);
-      if (!['eXIf', 'tEXt', 'iTXt', 'zTXt', 'tIME'].includes(tag)) parts.push(bytes.slice(offset, end));
-      if (tag === 'IEND') return new Blob(parts, { type: 'image/png' });
-      offset = end;
-    }
-  } else if (ascii(bytes, 0, 4) === 'RIFF' && ascii(bytes, 8, 4) === 'WEBP') {
-    const header = bytes.slice(0, 12);
-    const parts = [header];
-    let size = 12;
-    for (let offset = 12; offset + 8 <= bytes.length;) {
-      const length = view.getUint32(offset + 4, true);
-      const end = offset + 8 + length + (length % 2);
-      if (end > bytes.length) throw new Error('Invalid WebP chunk.');
-      const tag = ascii(bytes, offset, 4);
-      if (tag !== 'EXIF' && tag !== 'XMP ') {
-        const part = bytes.slice(offset, end);
-        if (tag === 'VP8X' && length >= 10) part[8] &= ~0x0c;
-        parts.push(part);
-        size += part.length;
-      }
-      offset = end;
-    }
-    new DataView(header.buffer).setUint32(4, size - 8, true);
-    return new Blob(parts, { type: 'image/webp' });
-  }
-  throw new Error('Lossless metadata removal supports valid JPEG, PNG, and WebP files.');
-}
-
-visual['remove-metadata'] = {
-  fields: [pick('image/jpeg,image/png,image/webp', true, 'Images')],
-  async run(values) {
-    return Promise.all(filesOrThrow(values.files).map(async file => {
-      const blob = await stripMetadata(file);
-      const extension = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[blob.type];
-      return { name: filename(file.name) + '-no-metadata.' + extension, blob, preview: true,
-        text: (file.size - blob.size).toLocaleString() + ' metadata bytes removed' };
-    }));
-  },
-};
-visual['exif-remover'] = visual['remove-metadata'];
-
-function mockup(image, values, kind) {
-  const mobile = kind === 'phone';
-  const laptop = kind === 'laptop';
-  const frame = mobile || laptop;
-  const header = frame ? 24 : 38;
-  const margin = mobile ? 20 : 12;
-  const foot = laptop ? 26 : mobile ? 20 : 0;
-  const radius = mobile ? 30 : 12;
-  const result = canvas(image.width + margin * 2, image.height + header + foot);
-  const ctx = context(result);
-  ctx.fillStyle = frame ? '#15151a' : kind === 'windows' ? '#fffaff' : '#eceaf1';
-  ctx.beginPath();
-  ctx.roundRect(0, 0, result.width, result.height, radius);
-  ctx.fill();
-  ctx.save();
-  ctx.beginPath();
-  ctx.roundRect(margin, header, image.width, image.height, mobile ? 15 : 0);
-  ctx.clip();
-  ctx.drawImage(image, margin, header);
-  ctx.restore();
-  if (mobile) {
-    ctx.fillStyle = '#777780';
-    ctx.fillRect(result.width / 2 - 20, 10, 40, 4);
-  } else if (laptop) {
-    ctx.fillStyle = '#92929e';
-    ctx.fillRect(0, result.height - 16, result.width, 16);
-  } else if (kind === 'windows') {
-    ctx.fillStyle = '#40404a';
-    ctx.font = '17px system-ui';
-    ctx.textAlign = 'right';
-    ctx.fillText('−   □   ×', result.width - 12, 24);
-  } else {
-    ['#ff5f57', '#ffbd2e', '#28c840'].forEach((value, i) => {
-      ctx.fillStyle = value;
-      ctx.beginPath();
-      ctx.arc(18 + i * 16, 19, 5, 0, Math.PI * 2);
-      ctx.fill();
-    });
-  }
-  if (!frame && values.label) {
-    ctx.fillStyle = '#36363d';
-    ctx.font = '14px system-ui';
-    ctx.textAlign = 'center';
-    ctx.fillText(values.label, result.width / 2, 24, Math.max(12, result.width - 160));
-  }
-  return padImage(result, values, true);
-}
-
-for (const [slug, kind] of [
-  ['macos-window-frame', 'macos'], ['windows-window-frame', 'windows'],
-  ['phone-mockup', 'phone'], ['laptop-mockup', 'laptop'],
-]) {
-  const title = kind === 'windows' || kind === 'macos' ?
-    [inputText('label', 'Window title', 'Screenshot')] : [];
-  visual[slug] = eachImage([...paddingFields, ...title], (image, values) => mockup(image, values, kind),
-    { suffix: '-mockup', outputFields: false });
-}
 
 visual['browser-mockup'] = {
   action: 'Make mockup',
   ...eachImage(browserFields, browserFrame, { suffix: '-mockup', outputFields: false }),
 };
 
-const colorMatrices = {
-  Protanopia: [[.152, 1.053, -.205], [.115, .786, .099], [-.004, -.048, 1.052]],
-  Deuteranopia: [[.367, .861, -.228], [.280, .673, .047], [-.012, .043, .969]],
-  Tritanopia: [[1.256, -.077, -.179], [-.078, .931, .148], [.005, .691, .304]],
-  Achromatopsia: [[.2126, .7152, .0722], [.2126, .7152, .0722], [.2126, .7152, .0722]],
-};
-const linearRgb = value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
-const encodedRgb = value => value <= .0031308 ? 12.92 * value : 1.055 * value ** (1 / 2.4) - .055;
-const colorBlindness = eachImage([choice('vision', 'Color vision', Object.keys(colorMatrices))], (image, values) => {
-  const matrix = colorMatrices[values.vision || 'Protanopia'];
-  return pixelEdit(image, ({ data }) => {
-    for (let i = 0; i < data.length; i += 4) {
-      const r = linearRgb(data[i] / 255);
-      const g = linearRgb(data[i + 1] / 255);
-      const b = linearRgb(data[i + 2] / 255);
-      matrix.forEach(([mr, mg, mb], channel) => {
-        data[i + channel] = 255 * encodedRgb(clamp(mr * r + mg * g + mb * b, 0, 1));
-      });
-    }
-  });
-}, { suffix: '-simulated', outputFields: false });
-visual['color-blindness-simulator'] = colorBlindness;
-
-function escapeMarkup(text) {
-  return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
 const placeholderFields = [number('width', 'Width (px)', 640, 1, 4096), number('height', 'Height (px)', 360, 1, 4096),
   inputText('label', 'Label (blank shows dimensions)', ''), color('background', 'Background', '#d4dae5'),
   color('foreground', 'Text color', '#323a57'), choice('format', 'Output format', ['PNG', 'JPEG', 'WebP', 'SVG'])];
-const labelSize = (width, height) => Math.round(clamp(Math.min(width, height) / 8, 1, 72));
 
 visual['placeholder-image'] = {
   fields: placeholderFields,
+  action: 'Make image',
+  live: true,
   async run(values) {
-    const width = numeric(values.width, 640);
-    const height = numeric(values.height, 360);
-    const label = values.label || width + ' × ' + height;
-    const background = values.background || '#d4dae5';
-    const foreground = values.foreground || '#323a57';
-    const size = labelSize(width, height);
+    const { labelSize: fitLabel, placeholderSpec, placeholderSvg, svgDataUri } = await import('@/lib/image/placeholder');
+    const spec = placeholderSpec(values);
+    const name = 'placeholder-' + spec.width + 'x' + spec.height;
     if (values.format === 'SVG') {
-      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' +
-        width + ' ' + height + '"><rect width="100%" height="100%" fill="' + escapeMarkup(background) +
-        '"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="' + escapeMarkup(foreground) +
-        '" font-family="sans-serif" font-size="' + size + '">' + escapeMarkup(label) + '</text></svg>';
-      return [{ name: 'placeholder.svg', blob: new Blob([svg], { type: 'image/svg+xml' }), preview: true }];
+      const svg = placeholderSvg(spec);
+      return [{ name: name + '.svg', blob: new Blob([svg], { type: 'image/svg+xml' }), preview: true },
+        { name: 'Data URI for an img src or a CSS url()', text: svgDataUri(svg) }];
     }
-    const result = canvas(width, height);
+    const result = canvas(spec.width, spec.height);
     const ctx = context(result);
-    ctx.fillStyle = background;
-    ctx.fillRect(0, 0, width, height);
-    ctx.font = 'bold ' + size + 'px system-ui';
-    ctx.fillStyle = foreground;
+    ctx.fillStyle = spec.background;
+    ctx.fillRect(0, 0, spec.width, spec.height);
+    ctx.font = 'bold ' + fitLabel(spec) + 'px system-ui, sans-serif';
+    ctx.fillStyle = spec.foreground;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(label, width / 2, height / 2, width * .8);
-    return [await imageResult(result, 'placeholder', values.format || 'PNG')];
-  },
-};
-
-visual['image-to-base64'] = {
-  fields: [imageFiles(), choice('format', 'Output', ['Data URI', 'Base64', 'CSS'])],
-  async run(values) {
-    const [file] = filesOrThrow(values.files);
-    const data = await new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-    if (values.format === 'Base64') return data.slice(data.indexOf(',') + 1);
-    if (values.format === 'CSS') return 'background-image: url("' + data + '");';
-    return data;
-  },
-};
-
-visual['image-to-ascii'] = {
-  fields: [imageFiles(), number('width', 'Columns', 70, 10, 240), choice('format', 'Output', ['ASCII', 'Blocks', 'Colored HTML']), flag('invert', 'Invert')],
-  run: values => withImages(values.files, async ([image]) => {
-    const width = numeric(values.width, 70);
-    const height = Math.max(1, Math.round(width * image.height / image.width * .5));
-    const result = canvas(width, height);
-    context(result).drawImage(image, 0, 0, width, height);
-    const { data } = imageData(opaque(result));
-    const marks = values.format === 'Blocks' ? ' ░▒▓█' : ' .:-=+*#%@';
-    const rows = [];
-    for (let y = 0; y < height; y++) {
-      let row = '';
-      for (let x = 0; x < width; x++) {
-        const i = (y * width + x) * 4;
-        const light = luminance(data[i], data[i + 1], data[i + 2]) / 255;
-        const mark = marks[Math.round((values.invert ? light : 1 - light) * (marks.length - 1))];
-        row += values.format === 'Colored HTML' ? '<span style="color:rgb(' + data.subarray(i, i + 3).join(',') + ')">' +
-          escapeMarkup(mark) + '</span>' : mark;
-      }
-      rows.push(row);
-    }
-    const output = rows.join('\n');
-    return values.format === 'Colored HTML' ?
-      [{ name: 'ascii.html', blob: new Blob(['<!doctype html><meta charset="utf-8"><pre>', output, '</pre>'], { type: 'text/html' }) }] : output;
-  }),
-};
-
-function drawIconText(values) {
-  const result = canvas(512, 512);
-  const ctx = context(result);
-  ctx.fillStyle = values.background || '#a249fc';
-  ctx.beginPath();
-  ctx.roundRect(0, 0, 512, 512, 105);
-  ctx.fill();
-  ctx.font = 'bold 280px system-ui';
-  ctx.fillStyle = values.foreground || '#ffffff';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(values.label || 'S', 256, 268, 440);
-  return result;
-}
-
-const iconFields = [inputText('label', 'Letter or emoji', 'S'), color('background', 'Background', '#a249fc'), color('foreground', 'Text color', '#ffffff')];
-
-async function faviconResults(result) {
-  const icons = [{ name: 'favicon.ico', blob: await iconImage(result) }];
-  for (const [side, name] of [[16, 'favicon-16'], [32, 'favicon-32'], [180, 'apple-touch-icon'], [192, 'icon-192'], [512, 'icon-512']]) {
-    icons.push(await imageResult(iconCanvas(result, side), name, 'PNG'));
-  }
-  return icons;
-}
-
-visual['text-favicon'] = { fields: iconFields, run: values => faviconResults(drawIconText(values)) };
-visual['favicon-generator'] = {
-  fields: [imageFiles(), ...iconFields],
-  run: values => values.files?.length ? withImages(values.files, ([image]) => faviconResults(image)) : faviconResults(drawIconText(values)),
-};
-visual['app-icon-generator'] = {
-  fields: [imageFiles(), choice('platform', 'Platform', ['iOS and Android', 'iOS', 'Android'])],
-  run: values => withImages(values.files, async ([image]) => {
-    const sizes = {
-      iOS: [20, 29, 40, 58, 60, 76, 80, 87, 120, 152, 167, 180, 1024],
-      Android: [48, 72, 96, 144, 192, 512],
-    };
-    const platforms = values.platform && values.platform in sizes ? [values.platform] : Object.keys(sizes);
-    return Promise.all(platforms.flatMap(platform => sizes[platform].map(size =>
-      imageResult(iconCanvas(image, size), platform.toLowerCase() + '-' + size, 'PNG'))));
-  }),
-};
-
-visual['gif-maker'] = {
-  fields: [imageFiles(true), number('side', 'Maximum frame size (px)', 480, 12, 2048), number('delay', 'Frame delay (ms)', 150, 20, 10000)],
-  run: values => withImages(values.files, async images => {
-    const ratio = Math.min(1, numeric(values.side, 480) / Math.max(images[0].width, images[0].height));
-    const width = Math.max(1, Math.round(images[0].width * ratio));
-    const height = Math.max(1, Math.round(images[0].height * ratio));
-    async function* frames() {
-      for (const image of images) {
-        const result = canvas(width, height);
-        const scale = Math.min(width / image.width, height / image.height);
-        const sw = image.width * scale;
-        const sh = image.height * scale;
-        context(result).drawImage(image, (width - sw) / 2, (height - sh) / 2, sw, sh);
-        yield { element: result, delay: numeric(values.delay, 150) };
-      }
-    }
-    return [{ name: 'animation.gif', blob: await encodeGif(frames()), preview: true, text: images.length + ' frames' }];
-  }),
-};
-visual['gif-maker-media'] = visual['gif-maker'];
-
-visual['gif-frames'] = {
-  fields: [pick('image/gif', false, 'Animated GIF'), number('limit', 'Maximum frames', 60, 1, 500)],
-  async run(values) {
-    const [file] = filesOrThrow(values.files);
-    const { parseGIF, decompressFrame } = await import('gifuct-js');
-    const gif = parseGIF(await file.arrayBuffer());
-    const base = canvas(gif.lsd.width, gif.lsd.height);
-    const ctx = context(base);
-    const results = [];
-    for (const frame of gif.frames.filter(item => item.image).slice(0, numeric(values.limit, 60))) {
-      const { dims, patch, disposalType } = decompressFrame(frame, gif.gct, true);
-      const before = disposalType === 3 ? imageData(base) : null;
-      const tile = canvas(dims.width, dims.height);
-      context(tile).putImageData(new ImageData(new Uint8ClampedArray(patch), dims.width, dims.height), 0, 0);
-      ctx.drawImage(tile, dims.left, dims.top);
-      results.push(await imageResult(base, filename(file.name) + '-' + (results.length + 1), 'PNG'));
-      if (disposalType === 2) ctx.clearRect(dims.left, dims.top, dims.width, dims.height);
-      if (before) ctx.putImageData(before, 0, 0);
-    }
-    if (!results.length) throw new Error('No frames were found in this GIF.');
-    return results;
+    ctx.fillText(spec.label, spec.width / 2, spec.height / 2, spec.width * .9);
+    return [await imageResult(result, name, values.format || 'PNG')];
   },
 };
 
@@ -1519,8 +574,6 @@ function editAudio(fields, action, transform, suffix) {
     },
   };
 }
-
-visual['audio-to-mp3'] = { Component: lazy(() => import('@/components/tools/audio/AudioToMp3Tool')) };
 
 visual['audio-bpm-detector'] = {
   fields: [audioFiles(), number('minimum', 'Slowest tempo (BPM)', 70, 30, 300), number('maximum', 'Fastest tempo (BPM)', 180, 30, 300),
@@ -2132,440 +1185,20 @@ visual['video-speed'].warning = 'This runs at the new speed: a video of one minu
 
 for (const slug of ['screen-recorder', 'webcam-recorder']) visual[slug] = { Component: lazy(() => import('@/components/tools/video/CaptureRecorderTool')) };
 
-visual['voice-recorder'] = { Component: lazy(() => import('@/components/tools/audio/VoiceRecorderTool')) };
+visual['webcam-photo'] = { Component: lazy(() => import('@/components/tools/image/WebcamPhotoTool')) };
 
-visual['webcam-photo'] = {
-  fields: [seconds('delay', 'Countdown', 3, 10), choice('format', 'Output format', ['PNG', 'JPEG', 'WebP'])],
-  action: 'Take photo',
-  async run(values, { signal } = {}) {
-    signal?.throwIfAborted();
-    if (!navigator.mediaDevices?.getUserMedia) throw new Error('Camera capture requires HTTPS or localhost.');
-    const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-    const video = document.createElement('video');
-    video.srcObject = stream;
-    video.muted = true;
-    video.playsInline = true;
-    const stop = () => stream.getTracks().forEach(track => track.stop());
-    try {
-      signal?.throwIfAborted();
-      signal?.addEventListener('abort', stop, { once: true });
-      await video.play();
-      await new Promise((resolve, reject) => {
-        const timer = setTimeout(() => {
-          signal?.removeEventListener('abort', cancel);
-          resolve();
-        }, numeric(values.delay, 3) * 1000);
-        const cancel = () => { clearTimeout(timer); reject(signal.reason); };
-        if (signal?.aborted) cancel();
-        else signal?.addEventListener('abort', cancel, { once: true });
-      });
-      return [await imageResult(videoCanvas(video), 'webcam-photo', values.format || 'PNG')];
-    } finally {
-      video.pause();
-      signal?.removeEventListener('abort', stop);
-      stop();
-      video.srcObject = null;
-    }
-  },
-};
+// Sizes, guides and starting text of each page: src/lib/image/social-sizes.ts.
+for (const slug of ['social-image-maker', 'social-image-resizer', 'profile-picture-maker', 'instagram-post-image', 'instagram-story-image',
+  'x-post-image', 'x-header-image', 'linkedin-post-image', 'linkedin-banner-image', 'youtube-thumbnail-image', 'youtube-banner-image',
+  'og-image-maker']) visual[slug] = { Component: lazy(() => import('@/components/tools/image/SocialImageEditor')) };
 
-const socialSizes = {
-  'Instagram post': [1080, 1080],
-  'Instagram portrait': [1080, 1350],
-  'Instagram story': [1080, 1920],
-  'X post': [1600, 900],
-  'X header': [1500, 500],
-  'LinkedIn post': [1200, 627],
-  'LinkedIn banner': [1584, 396],
-  'YouTube thumbnail': [1280, 720],
-  'YouTube banner': [2560, 1440],
-  'Open Graph': [1200, 630],
-  'Profile picture': [512, 512],
-};
-const socialSize = choice('preset', 'Canvas size', Object.keys(socialSizes));
-const socialFormat = choice('format', 'Output format', ['PNG', 'JPEG', 'WebP']);
+visual['svg-tools'] = { Component: lazy(() => import('@/components/tools/design/SvgViewerTool')) };
 
-function socialText(ctx, text, x, y, maxWidth, spacing) {
-  const lines = [];
-  for (const part of String(text).split('\n')) {
-    let line = '';
-    for (const word of part.split(/\s+/)) {
-      const current = line ? line + ' ' + word : word;
-      if (line && ctx.measureText(current).width > maxWidth) {
-        lines.push(line);
-        line = word;
-      } else line = current;
-    }
-    lines.push(line);
-  }
-  lines.forEach((line, index) => ctx.fillText(line, x, y + index * spacing, maxWidth));
-  return y + lines.length * spacing;
-}
+visual['font-inspector'] = { Component: lazy(() => import('@/components/tools/design/FontInspectorTool')) };
+visual['font-pairing'] = { Component: lazy(() => import('@/components/tools/design/FontPairingTool')) };
 
-function socialImage(image, values, preset) {
-  const [width, height] = socialSizes[preset];
-  const result = canvas(width, height);
-  const ctx = context(result);
-  const circular = values.shape === 'Circle';
-  if (circular) {
-    ctx.beginPath();
-    ctx.arc(width / 2, height / 2, Math.min(width, height) / 2, 0, Math.PI * 2);
-    ctx.clip();
-  }
-  ctx.fillStyle = values.background || '#271a4c';
-  ctx.fillRect(0, 0, width, height);
-  if (image) {
-    const fit = values.fit === 'Contain' ? Math.min : Math.max;
-    const scale = fit(width / image.width, height / image.height);
-    const sw = image.width * scale;
-    const sh = image.height * scale;
-    ctx.drawImage(image, (width - sw) / 2, (height - sh) / 2, sw, sh);
-  } else {
-    const radial = ctx.createRadialGradient(width * .86, height * .1, 0, width * .8, height * .2, width * .85);
-    radial.addColorStop(0, values.accent || '#7857d9');
-    radial.addColorStop(1, 'transparent');
-    ctx.fillStyle = radial;
-    ctx.fillRect(0, 0, width, height);
-  }
-  if (values.headline || values.subtitle) {
-    const inset = Math.round(width * .075);
-    const size = numeric(values.fontSize) || Math.round(Math.min(width, height * 1.75) / 11);
-    const maxWidth = width - inset * 2;
-    const textY = height * .23;
-    if (image) {
-      const shade = ctx.createLinearGradient(0, 0, width, 0);
-      shade.addColorStop(0, '#050508dd');
-      shade.addColorStop(1, '#05050836');
-      ctx.fillStyle = shade;
-      ctx.fillRect(0, 0, width, height);
-    }
-    ctx.fillStyle = values.foreground || '#ffffff';
-    ctx.font = '800 ' + size + 'px system-ui, sans-serif';
-    ctx.textBaseline = 'top';
-    const after = values.headline ? socialText(ctx, values.headline, inset, textY, maxWidth, size * 1.12) : textY;
-    ctx.font = '500 ' + Math.round(size * .38) + 'px system-ui, sans-serif';
-    if (values.subtitle) socialText(ctx, values.subtitle, inset, after + size * .14, maxWidth, size * .49);
-  }
-  return result;
-}
-
-function safeOverlay(image, preset) {
-  const result = drawSource(image);
-  const ctx = context(result);
-  const { width, height } = result;
-  const guideScale = preset === 'YouTube banner' ? [1546 / 2560, 423 / 1440] :
-    preset === 'Instagram story' ? [.9, .74] : [.88, .8];
-  const w = width * guideScale[0];
-  const h = height * guideScale[1];
-  ctx.strokeStyle = '#ffffff';
-  ctx.shadowColor = '#111111';
-  ctx.shadowBlur = 5;
-  ctx.lineWidth = Math.max(2, width / 400);
-  ctx.setLineDash([width / 90, width / 140]);
-  ctx.strokeRect((width - w) / 2, (height - h) / 2, w, h);
-  if (preset === 'X header') {
-    ctx.beginPath();
-    ctx.arc(width * .125, height, height * .35, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-  return result;
-}
-
-function socialTool(preset, resize = false, profile = false) {
-  const size = preset ? [] : [socialSize];
-  const text = resize || profile ? [] : [
-    field('headline', 'Headline', 'textarea', 'Something worth sharing'),
-    inputText('subtitle', 'Subtitle', ''),
-    number('fontSize', 'Headline size (0 = auto)', 0, 0, 350),
-    color('accent', 'Accent', '#7857d9'),
-    color('foreground', 'Text color', '#ffffff'),
-  ];
-  return {
-    fields: [{ ...imageFiles(), required: resize || profile }, ...size, ...text, choice('fit', 'Image fit', ['Cover', 'Contain']),
-      color('background', 'Background', '#271a4c'), ...(profile ? [choice('shape', 'Shape', ['Square', 'Circle'])] : []),
-      flag('guide', 'Export an extra safe-area preview'), socialFormat],
-    async run(values) {
-      if ((resize || profile) && !values.files?.length) throw new Error('Choose a photo to resize.');
-      const current = preset || values.preset || Object.keys(socialSizes)[0];
-      const render = ([image]) => socialImage(image, values, current);
-      const result = values.files?.length ? await withImages(values.files, render) : render([]);
-      const name = current.toLowerCase().replace(/ /g, '-');
-      const output = [await imageResult(result, name, values.format || 'PNG', values)];
-      if (values.guide) output.push(await imageResult(safeOverlay(result, current), name + '-safe-area', 'PNG'));
-      return output;
-    },
-  };
-}
-
-visual['social-image-maker'] = socialTool();
-visual['social-image-resizer'] = socialTool(undefined, true);
-visual['profile-picture-maker'] = socialTool('Profile picture', true, true);
-for (const [slug, preset] of Object.entries({
-  'instagram-post-image': 'Instagram post', 'instagram-story-image': 'Instagram story',
-  'x-post-image': 'X post', 'x-header-image': 'X header',
-  'linkedin-post-image': 'LinkedIn post', 'linkedin-banner-image': 'LinkedIn banner',
-  'youtube-thumbnail-image': 'YouTube thumbnail', 'youtube-banner-image': 'YouTube banner',
-  'og-image-maker': 'Open Graph',
-})) visual[slug] = socialTool(preset);
-
-const svgExample = '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100" viewBox="0 0 160 100">\n'
-  + '  <rect width="160" height="100" rx="14" fill="#241849"/>\n'
-  + '  <circle cx="80" cy="50" r="30" fill="#b68bff"/>\n'
-  + '</svg>';
-const svgFields = [{ ...pick('image/svg+xml,.svg', false, 'SVG file (optional)'), required: false }, field('source', 'SVG markup', 'textarea', svgExample, { rows: 9 })];
-
-async function cleanSvg(values) {
-  const { default: purifier } = await import('dompurify');
-  const source = values.files?.[0] ? await values.files[0].text() : values.source || svgExample;
-  const parser = new DOMParser();
-  const original = parser.parseFromString(source, 'image/svg+xml');
-  const root = original.documentElement;
-  if (root.localName !== 'svg' || original.querySelector('parsererror')) throw new Error('Enter valid SVG XML or choose a valid SVG file.');
-  const cleaned = purifier.sanitize(source, { USE_PROFILES: { svg: true, svgFilters: true },
-    FORBID_TAGS: ['style', 'foreignObject', 'a', 'script', 'animate', 'animateMotion', 'animateTransform', 'set'] });
-  const doc = parser.parseFromString(cleaned, 'image/svg+xml');
-  const svg = doc.documentElement;
-  if (svg.localName !== 'svg' || doc.querySelector('parsererror')) throw new Error('This SVG could not be sanitized.');
-  svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-  for (const element of [svg, ...svg.querySelectorAll('*')]) {
-    for (const attribute of [...element.attributes]) {
-      const attr = attribute.localName.toLowerCase();
-      const value = attribute.value.trim();
-      if (attr === 'style' || (['href', 'src'].includes(attr) && !/^#[\w.-]+$/.test(value) &&
-        !/^data:image\/(?:png|webp|jpeg|gif|bmp);base64,[\w+/=]+$/i.test(value)) ||
-        (/url\(/i.test(value) && !/^url\(\s*['"]?#[\w.-]+['"]?\s*\)$/i.test(value))) element.removeAttributeNode(attribute);
-    }
-  }
-  const markup = new XMLSerializer().serializeToString(svg);
-  return { svg, source, markup, blob: new Blob([markup], { type: 'image/svg+xml' }) };
-}
-
-async function svgReport(values) {
-  const { svg, source, blob } = await cleanSvg(values);
-  const counts = {};
-  for (const element of svg.querySelectorAll('*')) counts[element.localName] = (counts[element.localName] || 0) + 1;
-  const text = JSON.stringify({ width: svg.getAttribute('width'), height: svg.getAttribute('height'),
-    viewBox: svg.getAttribute('viewBox'), elements: counts, sourceBytes: new Blob([source]).size,
-    safeExportBytes: blob.size, exportContainsOnlyLocalReferences: true }, null, 2);
-  return [{ name: 'safe-preview.svg', blob, preview: true, text }];
-}
-
-visual['svg-tools'] = { fields: svgFields, run: values => svgReport(values) };
-visual['svg-inspector'] = visual['svg-tools'];
-visual['svg-to-png'] = {
-  fields: [...svgFields, number('width', 'Width (0 = SVG size)', 0, 0, 8192), number('height', 'Height (0 = SVG size)', 0, 0, 8192)],
-  async run(values) {
-    const { svg } = await cleanSvg(values);
-    const viewBox = svg.getAttribute('viewBox')?.trim().split(/[\s,]+/).map(Number);
-    const width = parseFloat(svg.getAttribute('width')) || viewBox?.[2] || 300;
-    const height = parseFloat(svg.getAttribute('height')) || viewBox?.[3] || 150;
-    const w = numeric(values.width) || (numeric(values.height) ? numeric(values.height) * width / height : width);
-    const h = numeric(values.height) || w * height / width;
-    if (!viewBox) svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
-    svg.setAttribute('width', w);
-    svg.setAttribute('height', h);
-    const markup = new XMLSerializer().serializeToString(svg);
-    const image = await decodeImage(new File([markup], 'rasterize.svg', { type: 'image/svg+xml' }));
-    try {
-      const result = sizeTo(image, { fit: 'Stretch', width: w, height: h });
-      return [await imageResult(result, 'rasterized-svg', 'PNG')];
-    } finally { image.close?.(); }
-  },
-};
-
-const specimenFields = [inputText('headline', 'Heading', 'Pack my box with five dozen liquor jugs'),
-  field('sample', 'Specimen', 'textarea', 'The quick brown fox jumps over the lazy dog.\nAa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz\n0123456789 !?&@')];
-const typefaces = ['Georgia', 'Times New Roman', 'Arial', 'Verdana', 'Trebuchet MS', 'Courier New', 'monospace', 'system-ui'];
-
-function specimen(values, heading, body) {
-  const result = canvas(1040, 510);
-  const ctx = context(result);
-  ctx.fillStyle = '#f4edf9';
-  ctx.fillRect(0, 0, result.width, result.height);
-  ctx.textBaseline = 'top';
-  ctx.fillStyle = '#292035';
-  ctx.font = 'bold 62px ' + heading;
-  const y = socialText(ctx, values.headline || 'Font specimen', 56, 55, 928, 72);
-  ctx.font = '25px ' + body;
-  socialText(ctx, values.sample || '', 56, y + 34, 928, 39);
-  return result;
-}
-
-visual['font-inspector'] = {
-  fields: [pick('.woff,.woff2,.ttf,.otf', false, 'Font file'), ...specimenFields],
-  async run(values) {
-    const [file] = filesOrThrow(values.files);
-    const font = new FontFace('LocalSpecimen', await file.arrayBuffer());
-    await font.load();
-    document.fonts.add(font);
-    try {
-      return [{ ...await imageResult(specimen(values, font.family, font.family), filename(file.name) + '-specimen', 'PNG'),
-        text: file.name + '\n' + file.size.toLocaleString() + ' bytes\n' + font.weight + ' · ' + font.style + ' · ' + font.stretch }];
-    } finally { document.fonts.delete(font); }
-  },
-};
-visual['font-pairing'] = {
-  fields: [choice('headingFont', 'Heading font', typefaces), choice('bodyFont', 'Body font', typefaces, 'Arial'), ...specimenFields],
-  async run(values) {
-    const heading = '"' + (typefaces.includes(values.headingFont) ? values.headingFont : 'Georgia') + '"';
-    const body = '"' + (typefaces.includes(values.bodyFont) ? values.bodyFont : 'Arial') + '"';
-    return [{ ...await imageResult(specimen(values, heading, body), 'type-specimen', 'PNG'),
-      text: 'h1 { font-family: ' + heading + '; }\nbody { font-family: ' + body + '; }' }];
-  },
-};
-
-const backgroundSize = [number('width', 'Width (px)', 960, 1, 4096), number('height', 'Height (px)', 540, 1, 4096)];
-const backgroundColors = [
-  color('base', 'Base color', '#221b47'), color('color1', 'First accent', '#9c49eb'),
-  color('color2', 'Second accent', '#116feb'), color('color3', 'Third accent', '#f59352'),
-];
-const textureFields = [number('opacity', 'Texture strength (%)', 16, 0, 100),
-  number('seed', 'Seed', 7, 0, 2147483647)];
-
-function backgroundPattern(ctx, values, pattern, width, height) {
-  const size = numeric(values.spacing, 24);
-  ctx.strokeStyle = ctx.fillStyle = values.color1 || '#9c49eb';
-  ctx.lineWidth = Math.max(1, size * .1);
-  switch (pattern) {
-    case 'Dots':
-      for (let y = size / 2; y < height; y += size) {
-        for (let x = size / 2; x < width; x += size) {
-          ctx.beginPath();
-          ctx.arc(x, y, size / 8, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      break;
-    case 'Checks':
-      for (let y = 0, row = 0; y < height; y += size, row++) {
-        for (let x = (row % 2) * size; x < width; x += size * 2) ctx.fillRect(x, y, size, size);
-      }
-      break;
-    case 'Stripes':
-      for (let x = -height; x < width; x += size) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x + height, height);
-        ctx.stroke();
-      }
-      break;
-    case 'Waves':
-      ctx.beginPath();
-      for (let y = size / 2; y < height + size; y += size) {
-        ctx.moveTo(0, y);
-        for (let x = 0; x < width + size; x += size) {
-          ctx.quadraticCurveTo(x + size / 4, y - size / 2, x + size / 2, y);
-          ctx.quadraticCurveTo(x + size * .75, y + size / 2, x + size, y);
-        }
-      }
-      ctx.stroke();
-      break;
-    default:
-      for (let x = 0; x < width; x += size) ctx.fillRect(x, 0, 1, height);
-      for (let y = 0; y < height; y += size) ctx.fillRect(0, y, width, 1);
-  }
-}
-
-function patternCss(values, pattern) {
-  const size = numeric(values.spacing, 24);
-  const first = values.color1 || '#9c49eb';
-  const base = values.base || '#221b47';
-  const styles = {
-    Dots: ['radial-gradient(circle, ' + first + ' ' + size / 8 + 'px, transparent ' + (size / 8 + .5) + 'px)', size],
-    Checks: ['conic-gradient(' + first + ' 25%, transparent 0 50%, ' + first + ' 0 75%, transparent 0)', size * 2],
-    Stripes: ['repeating-linear-gradient(45deg, ' + first + ' 0 ' + size / 6 + 'px, transparent 0 ' + size + 'px)', null],
-    Grid: ['linear-gradient(to right, ' + first + ' 1px, transparent 1px), linear-gradient(to bottom, ' +
-      first + ' 1px, transparent 1px)', size],
-  };
-  if (pattern === 'Waves') {
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 24 24">' +
-      '<path d="M0 12Q6 0 12 12T24 12" fill="none" stroke="' + escapeMarkup(first) + '" stroke-width="2"/></svg>';
-    styles.Waves = ['url("data:image/svg+xml,' + encodeURIComponent(svg) + '")', size];
-  }
-  const [image, tile] = styles[pattern] || styles.Grid;
-  return 'background-color: ' + base + ';\nbackground-image: ' + image + ';' +
-    (tile ? '\nbackground-size: ' + tile + 'px ' + tile + 'px;' : '');
-}
-
-function seededNoise(seed) {
-  let state = numeric(seed, 7) >>> 0;
-  return () => {
-    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-    return state / 4294967296;
-  };
-}
-
-function noise(image, values) {
-  const amount = numeric(values.opacity, 16) / 100;
-  const rand = seededNoise(values.seed);
-  return pixelEdit(image, ({ data }) => {
-    for (let i = 0; i < data.length; i += 4) {
-      const deviation = (rand() - .5) * 255 * amount;
-      for (let channel = 0; channel < 3; channel++) data[i + channel] += deviation;
-    }
-  });
-}
-
-function background(values, mode) {
-  const width = numeric(values.width, 960);
-  const height = numeric(values.height, 540);
-  const result = canvas(width, height);
-  const ctx = context(result);
-  ctx.fillStyle = values.base || '#221b47';
-  ctx.fillRect(0, 0, width, height);
-  if (mode === 'Mesh') {
-    const spots = [[.2, .08, .68, 'color1', '#9c49eb'], [.92, .3, .65, 'color2', '#116feb'], [.65, .95, .63, 'color3', '#f59352']];
-    for (const [x, y, radius, name, fallback] of spots) {
-      const gradient = ctx.createRadialGradient(width * x, height * y, 0, width * x, height * y, Math.max(width, height) * radius);
-      gradient.addColorStop(0, values[name] || fallback);
-      gradient.addColorStop(1, 'transparent');
-      ctx.fillStyle = gradient;
-      ctx.fillRect(0, 0, width, height);
-    }
-  } else if (mode === 'Linear') {
-    const gradient = ctx.createLinearGradient(0, 0, width, height);
-    gradient.addColorStop(0, values.color1 || '#9c49eb');
-    gradient.addColorStop(.55, values.color2 || '#116feb');
-    gradient.addColorStop(1, values.color3 || '#f59352');
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, width, height);
-  } else if (mode === 'Pattern') backgroundPattern(ctx, values, values.pattern || 'Dots', width, height);
-  if (numeric(values.opacity) > 0) return noise(result, values);
-  return result;
-}
-
-const patterns = ['Dots', 'Grid', 'Stripes', 'Waves', 'Checks'];
-const patternFields = [choice('pattern', 'Pattern', patterns), number('spacing', 'Spacing (px)', 24, 4, 250)];
-
-for (const [slug, forced] of [
-  ['background-generator', undefined], ['mesh-gradient-generator', 'Mesh'],
-  ['pattern-generator', 'Pattern'], ['css-pattern-generator', 'Pattern'],
-]) {
-  const pattern = !forced || forced === 'Pattern' ? patternFields : [];
-  const mode = forced ? [] : [choice('mode', 'Style', ['Mesh', 'Linear', 'Pattern', 'Noise'])];
-  const colors = forced === 'Pattern' ? backgroundColors.slice(0, 2) : backgroundColors;
-  const texture = forced !== 'Pattern' ? textureFields : [];
-  visual[slug] = {
-    fields: [...backgroundSize, ...mode, ...pattern, ...colors, ...texture],
-    async run(values) {
-      const current = forced || values.mode || 'Mesh';
-      const result = await imageResult(background(values, current), slug.replace(/-generator$/, ''), 'PNG');
-      if (current === 'Pattern') result.text = patternCss(values, values.pattern || 'Dots');
-      return [result];
-    },
-  };
-}
-
-visual['css-noise-generator'] = {
-  fields: [number('frequency', 'Grain frequency', .85, .01, 2, .01), ...textureFields],
-  run(values) {
-    const strength = numeric(values.opacity, 16) / 100;
-    const frequency = numeric(values.frequency, .85);
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160">' +
-      '<filter id="n"><feTurbulence type="fractalNoise" baseFrequency="' + frequency + '" numOctaves="3" seed="' +
-      numeric(values.seed, 7) + '" stitchTiles="stitch"/></filter>' +
-      '<rect width="100%" height="100%" filter="url(#n)" opacity="' + strength + '"/></svg>';
-    return [{ name: 'noise.svg', blob: new Blob([svg], { type: 'image/svg+xml' }), preview: true,
-      text: 'background-image: url("data:image/svg+xml,' + encodeURIComponent(svg) + '");' }];
-  },
-};
+/** CSS generators with a live preview; their code is in src/lib/css/lab. */
+for (const [slug, name] of [
+  ['pattern-generator', 'PatternTool'], ['css-noise-generator', 'NoiseTool'],
+  ['mesh-gradient-generator', 'MeshTool'],
+]) visual[slug] = { Component: lazy(() => import('@/components/tools/css-lab/tools').then(module => ({ default: module[name] }))) };

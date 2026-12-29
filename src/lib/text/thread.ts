@@ -1,8 +1,9 @@
 /** Cuts a long text into numbered posts, at sentence ends where possible, then at spaces. */
+import { mastodonLength, threadsLength } from "../social/limits";
 import { splitGraphemes, xLength } from "./platform-length";
 import { splitSentences } from "./sentences";
 
-export type CountRule = "x" | "visible";
+export type CountRule = "x" | "visible" | "threads" | "mastodon";
 export type Numbering = "1/5" | "(1/5)" | "1." | "none";
 
 const LABELS: Record<Numbering, (index: number, total: number) => string> = {
@@ -12,7 +13,12 @@ const LABELS: Record<Numbering, (index: number, total: number) => string> = {
 	none: () => "",
 };
 
-const measure = (rule: CountRule) => (text: string) => (rule === "x" ? xLength(text) : splitGraphemes(text).length);
+const MEASURES: Record<CountRule, (text: string) => number> = {
+	x: xLength,
+	visible: (text) => splitGraphemes(text).length,
+	threads: threadsLength,
+	mastodon: mastodonLength,
+};
 
 /** A piece with the white space that stood in front of it. */
 interface Piece {
@@ -75,7 +81,7 @@ function pack(text: string, room: number, size: (text: string) => number): strin
 }
 
 export function splitThread(text: string, { limit, rule, numbering }: { limit: number; rule: CountRule; numbering: Numbering }): { text: string; length: number }[] {
-	const size = measure(rule);
+	const size = MEASURES[rule];
 	const label = LABELS[numbering];
 	const source = text.replace(/\r\n?/g, "\n").trim();
 	if (!source) return [];

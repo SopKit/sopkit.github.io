@@ -120,11 +120,19 @@ async function createApng({ files, delay = 120, delays, plays = 0 }, { signal } 
   const frames = [];
   for (const file of files) {
     signal?.throwIfAborted();
-    const frame = stillPng(await openPng(file));
+    let frame;
+    try {
+      frame = stillPng(await openPng(file));
+      checkFrameData(frame.width, frame.height, frame.settings, frame.data, frame.paletteSize);
+    } catch (error) {
+      throw new Error(file.name + ': ' + error.message);
+    }
     const first = frames[0];
     if (!first) checkSize(frame.width, frame.height, files.length);
-    else if (frame.width !== first.width || frame.height !== first.height) throw new Error('Use frames with the same pixel dimensions.');
-    checkFrameData(frame.width, frame.height, frame.settings, frame.data, frame.paletteSize);
+    else if (frame.width !== first.width || frame.height !== first.height) {
+      throw new Error('All frames need the same size. ' + files[0].name + ' is ' + first.width + ' × ' + first.height + ' px, ' +
+        file.name + ' is ' + frame.width + ' × ' + frame.height + ' px.');
+    }
     frames.push(frame);
   }
   const { width, height, settings, color } = frames[0];
@@ -234,7 +242,7 @@ function animationFrames(png) {
       color.push(bytes.subarray(offset, end + 4));
     }
   }
-  if (frameCount == null) throw new Error('Choose an animated PNG containing an APNG animation control.');
+  if (frameCount == null) throw new Error('This PNG is a still picture. It has no animation frames to extract.');
   if (frames.length !== frameCount) throw new Error('The APNG frame count does not match the animation control.');
   frameHasData(frames.at(-1));
   return { frames, playCount, color, poster, posterIsFrame };

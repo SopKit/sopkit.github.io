@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
-import IntentToolDispatcher from "@/components/tools/shared/IntentToolDispatcher";
+import CaptionSpacing from "@/components/tools/social/CaptionSpacing";
 import ToolLayout from "@/components/tools/shared/ToolLayout";
 import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Line Break Formatter",
-	description: "Keep blank lines in Instagram and LinkedIn posts. Free Line Break Formatter on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Instagram Line Break Generator",
+	description: "Keep paragraphs apart in Instagram captions and bios. Removes hidden spaces, holds empty lines open and moves hashtags to the last line.",
 	route: "/line-break-formatter",
 	category: "social",
 });
@@ -17,7 +17,7 @@ export default function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<IntentToolDispatcher toolId="line-break-formatter" />
+			<CaptionSpacing />
 		</ToolLayout>
 	);
 }

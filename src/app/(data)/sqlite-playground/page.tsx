@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "SQLite Playground",
-	description: "Query or edit a local SQLite database and import CSV data. Free SQLite Playground on SopKit. Runs locally in your browser, with no signup or install.",
+	name: "SQLite Viewer and Editor",
+	description: "Open a SQLite .db file in your browser: browse and edit tables, run SQL, import CSV, export CSV or JSON, and download the changed database.",
 	route: "/sqlite-playground",
 	category: "data",
 });

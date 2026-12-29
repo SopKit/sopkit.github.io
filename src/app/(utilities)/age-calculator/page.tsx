@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Age Calculator",
-	description: "Find your exact age in years, months, days and hours. Next-birthday countdown too — free, no signup needed.",
+	description: "Find an exact age in years, months and days today or on any date, the days until the next birthday, and the age of people born on 29 February.",
 	route: "/age-calculator",
 	category: "utilities",
 });

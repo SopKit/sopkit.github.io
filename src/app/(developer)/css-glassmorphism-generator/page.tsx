@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "CSS Glassmorphism Generator",
-	description: "Create modern frosted glass UI elements with real-time blur, opacity, saturation, and border controls. Copy instant CSS and Tailwind CSS classes with zero server processing.",
+	description: "Set blur, tint and border of a frosted glass panel and copy CSS or Tailwind. Shows the text contrast over black and white pages and the lowest safe tint.",
 	route: "/css-glassmorphism-generator",
 	category: "developer",
 });

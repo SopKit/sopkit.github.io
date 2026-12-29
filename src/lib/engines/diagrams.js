@@ -1,7 +1,7 @@
+import { lazy } from 'react';
 import { area, pick } from './common.js';
 
 const themes = { Default: 'default', Neutral: 'neutral', Dark: 'dark' };
-const flowchart = 'flowchart TD\n    A[Choose a local file] --> B[Process in the browser]\n    B --> C[Download the result]';
 const sequence = `sequenceDiagram
     actor C as Customer
     participant W as Web shop
@@ -16,7 +16,7 @@ const sequence = `sequenceDiagram
         W-->>-C: Ask for another card
     end`;
 
-function render(input, theme, sequenceOnly, signal) {
+function render(input, theme, signal) {
   return new Promise((resolve, reject) => {
     if (signal?.aborted) {
       reject(signal.reason ?? new DOMException('Aborted', 'AbortError'));
@@ -29,7 +29,7 @@ function render(input, theme, sequenceOnly, signal) {
     const ready = ({ source, origin, data }) => {
       if (source !== frame.contentWindow || origin !== location.origin || data !== 'diagram-renderer-ready') return;
       window.removeEventListener('message', ready);
-      source.postMessage({ input, theme, sequenceOnly }, location.origin, [channel.port2]);
+      source.postMessage({ input, theme, sequenceOnly: true }, location.origin, [channel.port2]);
     };
     const timeout = setTimeout(() => finish(new Error('The diagram renderer timed out. Try a smaller diagram.')), 20000);
     function finish(error, result) {
@@ -95,38 +95,34 @@ function onWhite(markup) {
   return markup.replace(/^<svg[^>]*>/, `$&<rect x="${x}" y="${y}" width="100%" height="100%" fill="#fff"/>`);
 }
 
-function diagramEngine(sequenceOnly) {
-  const name = sequenceOnly ? 'sequence-diagram' : 'mermaid-diagram';
-  return {
-    action: 'Render diagram',
-    fields: [
-      { ...area('input', 'Mermaid source', sequenceOnly ? sequence : flowchart), rows: 12 },
-      pick('theme', 'Theme', Object.keys(themes)),
-      pick('format', 'Download format', ['SVG', 'PNG']),
-      ...(sequenceOnly
-        ? [pick('scale', 'PNG size', ['1×', '2×', '3×'], '2×'), pick('background', 'Background', ['White', 'Transparent'])]
-        : []),
-    ],
-    async run({ input, theme, format, scale = '1×', background }, { signal } = {}) {
-      if (!input.trim() || input.length > 25000) {
-        throw new Error('Enter Mermaid source with 1 to 25,000 characters.');
-      }
-      const { markup: drawn, width, height } = await render(input, themes[theme], sequenceOnly, signal).catch((error) => {
-        throw sequenceOnly && error instanceof Error ? new Error(sequenceError(error.message, input)) : error;
-      });
-      // Dark text on no background disappears on a dark page; the Dark theme brings its own background.
-      const markup = background === 'White' && theme !== 'Dark' ? onWhite(drawn) : drawn;
-      const svg = new Blob([markup], { type: 'image/svg+xml' });
-      if (format === 'PNG') {
-        const times = Number.parseInt(scale, 10);
-        return [{ name: `${name}.png`, blob: await rasterize(svg, width * times, height * times), preview: true }];
-      }
-      return [{ name: `${name}.svg`, text: markup, blob: svg, preview: true }];
-    },
-  };
-}
+const sequenceDiagram = {
+  action: 'Render diagram',
+  fields: [
+    { ...area('input', 'Mermaid source', sequence), rows: 12 },
+    pick('theme', 'Theme', Object.keys(themes)),
+    pick('format', 'Download format', ['SVG', 'PNG']),
+    pick('scale', 'PNG size', ['1×', '2×', '3×'], '2×'),
+    pick('background', 'Background', ['White', 'Transparent']),
+  ],
+  async run({ input, theme, format, scale = '1×', background }, { signal } = {}) {
+    if (!input.trim() || input.length > 25000) {
+      throw new Error('Enter Mermaid source with 1 to 25,000 characters.');
+    }
+    const { markup: drawn, width, height } = await render(input, themes[theme], signal).catch((error) => {
+      throw error instanceof Error ? new Error(sequenceError(error.message, input)) : error;
+    });
+    // Dark text on no background disappears on a dark page; the Dark theme brings its own background.
+    const markup = background === 'White' && theme !== 'Dark' ? onWhite(drawn) : drawn;
+    const svg = new Blob([markup], { type: 'image/svg+xml' });
+    if (format === 'PNG') {
+      const times = Number.parseInt(scale, 10);
+      return [{ name: 'sequence-diagram.png', blob: await rasterize(svg, width * times, height * times), preview: true }];
+    }
+    return [{ name: 'sequence-diagram.svg', text: markup, blob: svg, preview: true }];
+  },
+};
 
 export const diagrams = {
-  'mermaid-diagram-editor': diagramEngine(false),
-  'sequence-diagram-generator': diagramEngine(true),
+  'mermaid-diagram-editor': { Component: lazy(() => import('@/components/tools/design/MermaidEditorTool')) },
+  'sequence-diagram-generator': sequenceDiagram,
 };

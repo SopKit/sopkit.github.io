@@ -1,7 +1,7 @@
 import { fromBER, ObjectIdentifier, OctetString } from 'asn1js';
 import { AlgorithmIdentifier, Certificate, ContentInfo, CryptoEngine, IssuerAndSerialNumber, RSASSAPSSParams, SignedData } from 'pkijs';
 import {
-  EncryptedPDFError, PDFArray, PDFContext, PDFDict, PDFDocument, PDFHexString,
+  PDFArray, PDFContext, PDFDict, PDFDocument, PDFHexString,
   PDFName, PDFNumber, PDFObjectParser, PDFRawStream, PDFString,
 } from 'pdf-lib';
 import { APP_NAME } from './brand';
@@ -41,12 +41,15 @@ const pdfSyntax = new TextDecoder('windows-1252');
 const contentsLimit = 1024 * 1024;
 const signatureLimit = 32;
 const limits = [
-  'Accuracy note: verification checks embedded PKCS#7/CMS detached signatures, ByteRange cryptographic integrity, and revision byte coverage against the supplied PDF.',
-  'OS trust-store CA validation, certificate revocation (CRL/OCSP), timestamps, and permitted document changes are not evaluated.',
-  'Verification covers detached CMS with an embedded signer certificate and supported SHA-2 RSA or ECDSA algorithms.',
-  'The report covers signature dictionaries found in the parsed PDF. Historical signatures whose dictionaries were overwritten may be absent.',
+  'Checked (integrity): whether the signed bytes of this file still match the signature, with the public key of the certificate inside the file.',
+  'Checked (coverage): whether the signature covers the whole file, or whether something was added after signing.',
+  'Not checked (certificate chain): who issued the certificate and whether that issuer can be trusted. The name in a certificate proves nothing by itself.',
+  'Not checked (revocation): whether the certificate was withdrawn. That needs a request to the issuer (CRL or OCSP), and this page sends none.',
+  'Not checked: time stamps, and whether changes made after signing were allowed by the signer.',
 ];
 
+// pdf-lib's EncryptedPDFError is compiled to ES5, so instanceof does not recognise it.
+const isEncryptedError = error => /is encrypted/i.test(error?.message ?? '');
 const get = (dictionary, name) => dictionary instanceof PDFDict ? dictionary.get(PDFName.of(name)) : undefined;
 const resolve = (dictionary, name) => dictionary instanceof PDFDict ? dictionary.lookup(PDFName.of(name)) : undefined;
 const pdfName = object => object instanceof PDFName ? object.decodeText() : null;
@@ -249,6 +252,7 @@ async function verifySigner(cms, signer, data, crypto, digests) {
   const hash = digestNames[digestOid];
   const oid = signer.signatureAlgorithm.algorithmId;
   const algorithm = signatureAlgorithms[oid];
+  if (digestOid === '1.3.14.3.2.26') return failed('unsupported', 'It was made with SHA-1, an old method that is no longer considered safe. This page only checks SHA-256, SHA-384 and SHA-512.');
   if (!hash || !algorithm) return failed('unsupported', `The digest or signature algorithm is unsupported (${digestOid}, ${oid}).`);
   if ((algorithm.hash && algorithm.hash !== hash) || !cms.digestAlgorithms.some(item => item.algorithmId === digestOid)) {
     return failed('malformed', 'The CMS digest and signature algorithm identifiers do not agree.');
@@ -329,22 +333,44 @@ async function inspectSignature(candidate, bytes, latestRevision, revisionCandid
   return { ...result, integrity, signers };
 }
 
+const plainName = attributes => attributes.map(({ type, value }) => `${type}=${value}`).join(', ') || '(empty)';
+const plainDate = iso => iso.slice(0, 10);
+
+/** "D:20261230101500+05'30'" as "2026-12-30 10:15 (UTC+05:30)". */
+function plainTime(value) {
+  const match = /^D:(\d{4})(\d\d)(\d\d)(\d\d)?(\d\d)?(?:\d\d)?(?:(Z)|([+-]\d\d)'?(\d\d)?)?/.exec(value ?? '');
+  if (!match) return value;
+  const [, year, month, day, hour = '00', minute = '00', zulu, offset, rest = '00'] = match;
+  return `${year}-${month}-${day} ${hour}:${minute}${offset ? ` (UTC${offset}:${rest})` : zulu ? ' (UTC)' : ''}`;
+}
+
+function certificateLines({ subject, issuer, validFrom, validUntil }) {
+  const [owner, maker] = [plainName(subject), plainName(issuer)];
+  const now = new Date().toISOString();
+  return [
+    `Name in the certificate: ${owner}`,
+    owner === maker ? 'Issued by: itself (self-signed). Anyone can make a certificate like this with any name.' : `Issued by: ${maker} (not verified here)`,
+    `Certificate dates: ${plainDate(validFrom)} to ${plainDate(validUntil)}${now > validUntil ? ', now expired (what counts is whether it was in force on the day of signing)' : now < validFrom ? ', not valid yet' : ''}`,
+  ];
+}
+
 function reportOutput(file, report) {
-  const integrityLabels = { verified: 'Cryptographic integrity verified', invalid: 'Cryptographic integrity failed', malformed: 'Malformed signature', unsupported: 'Unsupported signature' };
+  const integrityLabels = {
+    verified: 'signed content is unchanged', invalid: 'DOES NOT MATCH: the content was changed, or the signature is not from this certificate',
+    malformed: 'damaged signature, could not be checked', unsupported: 'a kind of signature this page cannot check',
+  };
   const coverageLabels = {
-    'whole-file': 'Covers the whole file', 'earlier-revision': 'Covers an earlier PDF revision. The file has a later revision.',
-    'trailing-whitespace': 'The signature is followed by unsigned whitespace.',
-    'unsigned-trailing-data': 'The signature is followed by unsigned data.',
+    'whole-file': 'Covers the whole file.', 'earlier-revision': 'Covers an earlier version of the file. Something was added or changed after signing.',
+    'trailing-whitespace': 'Covers the whole file except some blank characters at the end.',
+    'unsigned-trailing-data': 'Data that is not signed follows the signature.',
   };
   const lines = report.signatures.length
     ? report.signatures.flatMap((signature, index) => [
-      `${index + 1}. ${signature.field || 'PDF signature'} — ${integrityLabels[signature.integrity]}`,
-      signature.referencedInCurrentDocument ? null : 'The signature is not referenced by the current PDF revision.',
+      `${index + 1}. ${signature.field || 'PDF signature'}: ${integrityLabels[signature.integrity]}`,
+      signature.referencedInCurrentDocument ? null : 'The current version of the document no longer refers to this signature.',
       signature.coverage && coverageLabels[signature.coverage], signature.detail,
-      ...(signature.signers ?? []).flatMap(signer => [
-        signer.certificate ? `Certificate subject: ${signer.certificate.subject.map(({ type, value }) => `${type}=${value}`).join(', ') || '(empty)'}` : '',
-        signer.detail,
-      ]), '',
+      signature.claimedSigningTime && `Signing time stated in the file: ${plainTime(signature.claimedSigningTime)} (from the signer's computer, not proven)`,
+      ...(signature.signers ?? []).flatMap(signer => [...(signer.certificate ? certificateLines(signer.certificate) : []), signer.detail]), '',
     ]) : [report.detail, ''];
   const name = file.name.replace(/\.[^.]+$/, '') + '-signature-report.json';
   const [download] = output(name, pretty(report), 'application/json');
@@ -368,12 +394,12 @@ export async function pdfDigitalSignatures(file, { signal } = {}) {
   try { pdf = await open(bytes); }
   catch (error) {
     signal?.throwIfAborted();
-    return error instanceof EncryptedPDFError ? finish('unsupported', 'Encrypted PDFs are outside the scope of this verifier.')
-      : finish('malformed', 'The PDF could not be read.');
+    return isEncryptedError(error) ? finish('unsupported', 'This PDF is protected with a password or with permissions, so the signature cannot be read here. Do not unlock it first: a saved copy has other bytes, and its signature no longer matches. Use Adobe Acrobat Reader instead.')
+      : finish('malformed', 'The PDF is damaged or incomplete and could not be read.');
   }
   const { candidates, emptySignatureFields } = findSignatures(pdf, true);
   report.emptySignatureFields = emptySignatureFields;
-  if (!candidates.length) return latestRevision ? finish('unsigned', 'No embedded digital signatures were found.')
+  if (!candidates.length) return latestRevision ? finish('unsigned', emptySignatureFields.length ? 'This PDF has an empty signature field, but nobody has signed it digitally.' : 'No digital signature was found. A drawn, typed or scanned signature is only a picture and cannot be checked.')
     : finish('malformed', 'No valid PDF revision boundary was found.');
   if (candidates.length > signatureLimit) return finish('unsupported', 'This verifier supports at most 32 signature dictionaries per file.');
   const currentKeys = new Set(candidates.filter(candidate => candidate.active).map(candidate => signatureKey(candidate.dictionary)));

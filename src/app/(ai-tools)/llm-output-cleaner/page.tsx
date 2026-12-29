@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "LLM Output Cleaner",
-	description: "Strip markdown code fences, chat prefixes, and stray artifacts from AI output. Extract clean JSON, markdown, or plain text in one click, entirely offline.",
+	description: "Clean ChatGPT and Claude output: remove code fences, chat phrases, Markdown marks and invisible characters, or pull out the JSON and repair small errors.",
 	route: "/llm-output-cleaner",
 	category: "ai-tools",
 });

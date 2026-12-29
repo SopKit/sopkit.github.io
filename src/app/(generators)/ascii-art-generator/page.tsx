@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import AsciiArtGeneratorTool from "@/components/tools/generators/AsciiArtGeneratorTool";
 
 export const metadata = generateToolMetadata({
-	name: "Ascii Art Generator",
-	description: "Privacy-friendly, browser-based ascii art generation. Runs in your browser with no signup and no data selling. No AI training on your data. Free to use.",
+	name: "Image to ASCII Art Generator",
+	description: "Turn a photo into ASCII art 20 to 200 characters wide. Separate output for light and dark backgrounds, four sign sets, and copy, text file or PNG.",
 	route: "/ascii-art-generator",
 	category: "ascii-art-generator",
 });

@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Document Perspective Crop",
-	description: "Straighten a photo of a document using its four corner coordinates. Free Document Perspective Crop on SopKit. Runs locally in your browser, no signup.",
+	name: "Perspective Crop",
+	description: "Straighten a photo taken at an angle by marking four corners. For signs, art, screens and whiteboards, with fixed ratios. Flat objects only, up to 4,096 px.",
 	route: "/image-perspective-crop",
 	category: "image",
 });

@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "PNG to WebP Converter",
-	description: "Private PNG to WebP Converter: privately convert images entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert PNG to WebP with transparency kept. Quality 80 gives small files, 100 gives lossless WebP with identical pixels. See which files are worth it.",
 	route: "/png-to-webp-converter",
 	category: "image",
 });
@@ -20,7 +20,7 @@ export default async function ToolPage() {
 
 	return (
 		<ToolLayout breadcrumbs={[]} tool={tool}>
-			<ImageConverterTool defaultOutputFormat="webp" />
+			<ImageConverterTool preset="png-to-webp-converter" />
 		</ToolLayout>
 	);
 }

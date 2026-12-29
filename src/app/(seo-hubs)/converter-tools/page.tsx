@@ -56,7 +56,7 @@ export default function ConverterToolsHub() {
 			faqs={[
 				{ question: "Is there a file size limit?", answer: "We set none for most tools, but your device does the work, so its memory is the limit. If a phone gives up on a large video, try a computer." },
 				{ question: "Are my files uploaded?", answer: "Not by the converters listed here. The file is read and written inside your browser." },
-				{ question: "Can I convert many files at once?", answer: "Several pages take a whole batch, among them Image Converter, HEIC Converter, Image to PDF and MP4 to MP3 Converter. Others, such as PDF to Word, take one file at a time." },
+				{ question: "Can I convert many files at once?", answer: "Several pages take a whole batch, among them Image Converter, HEIC to JPG Converter, Image to PDF and MP4 to MP3 Converter. Others, such as PDF to Word, take one file at a time." },
 			]}
 		/>
 	);

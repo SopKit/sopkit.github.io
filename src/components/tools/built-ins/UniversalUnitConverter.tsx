@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { ArrowRightLeft, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,8 +14,9 @@ import {
 	ToolField,
 } from "@/components/tools/shared/design-system";
 import { CopyValueButton } from "@/components/tools/units/CopyValueButton";
+import { LocalLandUnit } from "@/components/tools/units/LocalLandUnit";
 import { SelectField } from "@/components/tools/units/SelectField";
-import { convertAll, unitRate } from "@/lib/units/convert";
+import { commonRows, convertAll, unitRate } from "@/lib/units/convert";
 import type { FormatOptions } from "@/lib/units/number-text";
 import { UNIT_PRESETS, type UnitDef, type UnitPreset } from "@/lib/units/unit-presets";
 
@@ -32,6 +33,7 @@ const ROUNDING: { value: string; label: string; options: FormatOptions }[] = [
 ];
 
 const INPUT_HINT: Partial<Record<UnitPreset, string>> = {
+	mass: "With From set to Pound or Stone you can type 7 lb 11 oz or 11 st 6 lb.",
 	length: "Fractions work too: 5 1/2. With From set to Foot you can type 5'11\".",
 	angle: "With From set to Degree you can type 30°15'50\".",
 	pace: "Type a pace as minutes:seconds, such as 5:30.",
@@ -48,7 +50,13 @@ function asTyped(raw: string, unit: UnitDef): string {
 	return /^[\d.,\s/e+-]+$/i.test(text) ? withSymbol(text, unit) : text;
 }
 
-export default function UniversalUnitConverter({ preset }: { preset: UnitPreset }) {
+interface UniversalUnitConverterProps {
+	preset: UnitPreset;
+	/** Shown above the converter, for a page that covers several quantities. */
+	header?: ReactNode;
+}
+
+export default function UniversalUnitConverter({ preset, header }: UniversalUnitConverterProps) {
 	const def = UNIT_PRESETS[preset];
 	const [fromId, setFromId] = useState(def.from);
 	const [toId, setToId] = useState(def.to);
@@ -65,6 +73,11 @@ export default function UniversalUnitConverter({ preset }: { preset: UnitPreset 
 	const backward = unitRate(to, from);
 	const unitOptions = def.units.map((unit) => ({ value: unit.id, label: `${unit.label} (${unit.symbol})` }));
 	const definitions = [...new Set([from.basis, to.basis].filter(Boolean))];
+	const table = useMemo(
+		// Long exact decimals crowd a small table, so it rounds sooner than the result above it.
+		() => commonRows(preset, from.id, to.id, rounding === "auto" ? { maxExact: 9 } : options),
+		[preset, from.id, to.id, rounding, options],
+	);
 
 	const reset = () => {
 		setInput(def.value);
@@ -75,6 +88,7 @@ export default function UniversalUnitConverter({ preset }: { preset: UnitPreset 
 
 	return (
 		<ToolShell>
+			{header}
 			<ToolGrid>
 				<ToolGridMain>
 					<ToolPanel>
@@ -95,7 +109,8 @@ export default function UniversalUnitConverter({ preset }: { preset: UnitPreset 
 							<Input
 								id="val-in"
 								type="text"
-								inputMode={preset === "length" || preset === "angle" || preset === "pace" ? "text" : "decimal"}
+								// The iPhone decimal keypad has no minus sign, which temperatures need.
+								inputMode={INPUT_HINT[preset] || preset === "temperature" ? "text" : "decimal"}
 								autoComplete="off"
 								spellCheck={false}
 								value={input}
@@ -168,6 +183,41 @@ export default function UniversalUnitConverter({ preset }: { preset: UnitPreset 
 							</ul>
 						</ToolPanel>
 					)}
+
+					{table.length > 0 && (
+						<ToolPanel>
+							<ToolSectionTitle title="Common values" />
+							<table className="w-full text-sm">
+								<caption className="sr-only">
+									{from.label} to {to.label}
+								</caption>
+								<thead>
+									<tr className="border-b border-(--color-border) text-left text-(--color-text-secondary)">
+										<th scope="col" className="py-2 pr-3 font-medium">
+											{from.label}
+										</th>
+										<th scope="col" className="py-2 text-right font-medium">
+											{to.label}
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									{table.map((row) => (
+										<tr key={row.from} className="border-b border-(--color-border) last:border-0">
+											<th scope="row" className="whitespace-nowrap py-2 pr-3 text-left font-mono font-normal text-(--color-text-primary)">
+												{withSymbol(row.from, from)}
+											</th>
+											<td className="break-words py-2 text-right font-mono text-(--color-text-primary)">
+												{row.to.exact ? "" : "≈ "}
+												{withSymbol(row.to.text, to)}
+											</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						</ToolPanel>
+					)}
+					{preset === "area" && <LocalLandUnit />}
 				</ToolGridMain>
 
 				<ToolGridSide>

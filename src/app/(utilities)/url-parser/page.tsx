@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "URL Parser",
-	description: "Private URL Parser: privately extract web data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Split a URL into scheme, host, port, path, query and fragment, with parameters decoded. Warns when a login name before @ hides the real site.",
 	route: "/url-parser",
 	category: "utilities",
 });

@@ -14,7 +14,7 @@ export interface UtilityHubGroup {
 export const UTILITY_HUB_GROUPS: UtilityHubGroup[] = [
 	{
 		heading: "Timers, clocks and dates",
-		blurb: "Stopwatch counts up, Countdown Timer counts down from a set time, Countdown runs to a calendar date.",
+		blurb: "The stopwatch counts up, the online timer counts down from a time you set, and the countdown runs to a calendar date.",
 		toolIds: ["pomodoro-timer", "stopwatch", "timer", "countdown-timer", "age-calculator", "time-zone-converter", "world-clock", "relative-time", "iso-8601-formatter"],
 	},
 	{
@@ -50,7 +50,7 @@ export const UTILITY_HUB_GROUPS: UtilityHubGroup[] = [
 	{
 		heading: "Everyday unit converters",
 		blurb: "Unit Converter covers the common ones on one page; the others handle one quantity each.",
-		toolIds: ["unit-converter", "length-converter", "weight-converter", "temperature-converter", "area-converter", "volume-converter", "speed-converter", "pace-converter", "time-converter", "time-unit-converter", "fuel-economy-converter", "data-size-converter", "paper-size-converter"],
+		toolIds: ["unit-converter", "length-converter", "weight-converter", "temperature-converter", "area-converter", "volume-converter", "speed-converter", "pace-converter", "time-unit-converter", "fuel-economy-converter", "data-size-converter", "paper-size-converter"],
 	},
 	{
 		heading: "Physics and electrical units",
@@ -70,12 +70,12 @@ export const UTILITY_HUB_GROUPS: UtilityHubGroup[] = [
 	{
 		heading: "Links, domains and your connection",
 		blurb: "Read, encode or tag a URL, look up DNS records, and see what a website learns about your browser.",
-		toolIds: ["url-encode", "url-decode", "url-parser", "utm-builder", "url-shortener", "dns-records-checker", "internet-speed-test", "what-is-my-ip-address", "ip-address-lookup", "what-is-my-browser", "what-is-my-user-agent"],
+		toolIds: ["url-encode", "url-decode", "url-parser", "utm-builder", "dns-records-checker", "internet-speed-test", "what-is-my-ip-address", "ip-address-lookup", "what-is-my-browser", "what-is-my-user-agent"],
 	},
 	{
 		heading: "Passwords, hashes and test data",
 		blurb: "Card numbers from the generator only pass the checksum; they cannot pay for anything.",
-		toolIds: ["password-generator", "sha256-hash-generator", "credit-card-generator", "credit-card-validator"],
+		toolIds: ["password-generator", "hash-generator", "credit-card-generator", "credit-card-validator"],
 	},
 	{
 		heading: "Website files and policy drafts",

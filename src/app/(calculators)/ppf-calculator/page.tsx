@@ -6,7 +6,7 @@ import PpfCalculator from "@/components/tools/calculators/PpfCalculator";
 
 export const metadata = generateToolMetadata({
 	name: "PPF Calculator",
-	description: "Project your Public Provident Fund maturity value from a yearly deposit and the current rate, with 5-year extensions and a year-by-year table.",
+	description: "Calculate the PPF maturity amount at 7.1% for 15 to 30 years. Compare paying by 5 April, monthly or in March, with interest and balance for every year.",
 	route: "/ppf-calculator",
 	category: "calculators",
 });

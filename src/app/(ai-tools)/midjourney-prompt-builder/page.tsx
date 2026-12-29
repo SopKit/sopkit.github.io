@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Midjourney Prompt Builder",
-	description: "Private Midjourney Prompt Builder: privately process AI prompts entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Build Midjourney prompts with the right parameters for V9, V8.2, V7 or Niji 8: aspect ratio, stylize, raw, tile and --no. Copy for the website or Discord.",
 	route: "/midjourney-prompt-builder",
 	category: "ai-tools",
 });

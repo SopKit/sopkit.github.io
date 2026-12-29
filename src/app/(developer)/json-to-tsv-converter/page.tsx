@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "JSON to TSV Converter",
-	description: "Private JSON to TSV Converter: privately convert code and data entirely in your browser. Most SopKit tools process on-device in your browser; tools that use a network service disclose it on the page. Free, instant, and secure.",
+	description: "Convert JSON to tab-separated rows and paste them into Excel or Google Sheets. Flattens nested fields and finds the list inside an API response.",
 	route: "/json-to-tsv-converter",
 	category: "developer",
 });

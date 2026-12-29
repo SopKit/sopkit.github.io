@@ -1,7 +1,10 @@
-// Public Provident Fund projection. Assumes the yearly deposit is made on or
+// Public Provident Fund projection. By default the yearly deposit is made on or
 // before 5 April, so it counts toward the lowest monthly balance for all twelve
 // months and earns the full year's interest, credited once at year end:
 //   B_y = (B_{y-1} + D) * (1 + r)
+// Other deposit timings earn interest for fewer months of their first year.
+
+import { smallSavingsInterest, type DepositTiming } from "./india-rates";
 
 export const PPF_MIN_DEPOSIT = 500;
 export const PPF_MAX_DEPOSIT = 150000;
@@ -38,8 +41,9 @@ export function calculatePpf(
 	annualRatePercent: number,
 	extensions = 0,
 	depositDuringExtension = true,
+	timing: DepositTiming = "april",
 ): PpfResult {
-	const r = Math.max(0, annualRatePercent) / 100;
+	const rate = Math.max(0, annualRatePercent);
 	const ext = Math.min(PPF_MAX_EXTENSIONS, Math.max(0, Math.floor(extensions)));
 	const years = PPF_BASE_TENURE + ext * 5;
 	const rows: PpfYearRow[] = [];
@@ -47,7 +51,7 @@ export function calculatePpf(
 	let invested = 0;
 	for (let year = 1; year <= years; year++) {
 		const deposit = year <= PPF_BASE_TENURE || depositDuringExtension ? yearlyDeposit : 0;
-		const interest = (balance + deposit) * r;
+		const interest = smallSavingsInterest(balance, deposit, rate, timing);
 		balance = balance + deposit + interest;
 		invested += deposit;
 		rows.push({ year, deposit, interest, closingBalance: balance });

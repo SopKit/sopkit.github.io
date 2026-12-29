@@ -47,18 +47,18 @@ interface EmbeddableTool {
 }
 
 const EMBEDDABLE_TOOLS: EmbeddableTool[] = [
-	{ id: "qr-code-generator", name: "QR Code Generator", description: "Create scannable QR codes for URLs, Wi-Fi, contact details, and plain text." },
-	{ id: "password-generator", name: "Password Generator", description: "Generate cryptographically secure random passwords with custom length and symbols." },
-	{ id: "json-formatter", name: "JSON Formatter", description: "Beautify, validate, and minify JSON data with instant syntax highlighting." },
-	{ id: "word-counter", name: "Word Counter", description: "Count words, characters, sentences, and paragraphs in any block of text." },
-	{ id: "case-converter", name: "Case Converter", description: "Switch text between UPPERCASE, lowercase, Sentence case, and Title Case." },
-	{ id: "uuid-generator", name: "UUID/GUID Generator", description: "Generate unique UUID v4 identifiers for databases, APIs, and testing." },
-	{ id: "length-converter", name: "Length Converter", description: "Convert between meters, feet, inches, miles, kilometers, and more." },
-	{ id: "temperature-converter", name: "Temperature Converter", description: "Convert between Celsius, Fahrenheit, Kelvin, and Rankine instantly." },
-	{ id: "rgb-to-hex-converter", name: "RGB to HEX Converter", description: "Translate RGB color values into HEX codes for CSS and design work." },
-	{ id: "color-converter", name: "Color Converter", description: "Transform color codes between HEX, RGB, HSL, and CMYK formats." },
-	{ id: "markdown-to-html", name: "Markdown to HTML Converter", description: "Turn Markdown into clean HTML markup for blogs, docs, and newsletters." },
-	{ id: "base64-tool", name: "Base64 Encoder / Decoder", description: "Encode plain text into Base64 strings for tokens, data URIs, and APIs." },
+	{ id: "qr-code-generator", name: "QR Code Generator", description: "Make a QR code for a link or text in your colors, with an optional logo." },
+	{ id: "password-generator", name: "Password Generator", description: "Random passwords of 4 to 128 characters with the character types you choose." },
+	{ id: "json-formatter", name: "JSON Formatter", description: "Indent JSON, sort its keys or put it on one line. Faults are shown with line and column." },
+	{ id: "word-counter", name: "Word Counter", description: "Count words, characters, sentences and paragraphs, with reading and speaking time." },
+	{ id: "case-converter", name: "Case Converter", description: "Change text to upper, lower, title or sentence case, or names to camelCase and snake_case." },
+	{ id: "uuid-generator", name: "UUID/GUID Generator", description: "Make UUIDs of version 4, 7 or 5, one or many at once." },
+	{ id: "length-converter", name: "Length Converter", description: "Convert cm, inches, feet, meters and miles. Reads heights like 5'11\"." },
+	{ id: "temperature-converter", name: "Temperature Converter", description: "Convert °C, °F, kelvin and Rankine with the formula shown." },
+	{ id: "rgb-to-hex-converter", name: "RGB to HEX Converter", description: "Turn rgb() or rgba() into a HEX color code." },
+	{ id: "color-converter", name: "Color Converter", description: "Paste any color and read it as HEX, RGB, HSL, OKLCH, CMYK and more." },
+	{ id: "markdown-to-html", name: "Markdown to HTML Converter", description: "Convert Markdown to clean HTML with tables and task lists." },
+	{ id: "base64-tool", name: "Base64 Encoder and Decoder", description: "Encode text or files to Base64 and decode it back." },
 ];
 
 function buildSnippet(toolId: string, theme: string = "light"): string {

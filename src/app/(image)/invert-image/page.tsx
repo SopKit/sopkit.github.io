@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Invert Colors",
-	description: "Negative of an image. Free Invert Colors on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Invert Image Colors",
+	description: "Invert the colors of an image to make or reverse a negative, or flip only the brightness so hues stay. Clear backgrounds stay clear. Saves PNG or JPG.",
 	route: "/invert-image",
 	category: "image",
 });

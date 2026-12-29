@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Verify PDF Digital Signatures",
-	description: "Inspect embedded PDF PKCS#7 signatures, ByteRange byte integrity, and revision coverage locally. Runs locally in your browser, no signup.",
+	name: "Check a PDF Digital Signature",
+	description: "Check if a signed PDF was changed after signing and what the signature covers. Shows the certificate, but does not check its issuer or revocation.",
 	route: "/pdf-verify-signatures",
 	category: "pdf",
 });

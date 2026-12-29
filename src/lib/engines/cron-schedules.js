@@ -1,4 +1,4 @@
-import { area, files, number, output, pick, pretty, text } from './common.js';
+import { number, output, pick, text } from './common.js';
 import { describeCron, parseCron } from '../dev/cron';
 
 const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -62,43 +62,6 @@ function parseSchedule(input) {
   const breakdown = parts.map((part, index) => parseField(part, fields[index]));
   return { original, normalized: parts.join(' ').toUpperCase(), breakdown,
     eitherDay: !breakdown[2].startsWithStar && !breakdown[4].startsWithStar };
-}
-
-function enumeration(numbers, names, first) {
-  const values = names ? numbers.map(number => names[number - first]) : numbers.map(String);
-  if (values.length > 10) return values.slice(0, 10).join(', ') + ' and ' + (values.length - 10) + ' more';
-  return new Intl.ListFormat('en').format(values);
-}
-
-function describe(schedule) {
-  if (schedule.reboot) return 'Runs when the cron daemon starts.';
-  const [minutes, hours, monthDays, months, weekDays] = schedule.breakdown;
-  const dayTimes = minutes.values.length * hours.values.length;
-  const times = dayTimes === 1440 ? 'Every minute' : dayTimes <= 8
-    ? 'At ' + new Intl.ListFormat('en').format(hours.values.flatMap(hour => minutes.values.map(min =>
-      String(hour).padStart(2, '0') + ':' + String(min).padStart(2, '0'))))
-    : 'Runs at ' + dayTimes + ' clock times';
-  const date = monthDays.values.length === 31 ? '' : 'day of month ' + enumeration(monthDays.values);
-  const week = weekDays.values.length === 7 ? '' : enumeration(weekDays.values, weekdayNames, 0);
-  let days;
-  if (schedule.eitherDay && (!date || !week)) days = 'every day';
-  else days = [date, week].filter(Boolean).join(schedule.eitherDay ? ' or ' : ' and ') || 'every day';
-  const selectedMonths = months.values.length === 12 ? '' : ' in ' + enumeration(months.values, monthNames, 1);
-  return times + ' on ' + days + selectedMonths + '.';
-}
-
-function scheduleReport(input) {
-  const schedule = parseSchedule(input);
-  const explanation = describe(schedule);
-  const report = { expression: schedule.original, normalized: schedule.normalized, explanation,
-    dayMatch: schedule.reboot ? null : schedule.eitherDay ? 'either' : 'both', fields: schedule.breakdown ?? [] };
-  const [file] = output('cron-expression.json', pretty(report), 'application/json');
-  const summary = schedule.breakdown?.map(({ label, source, values }, index) =>
-    label + ' (' + source + ')  ' + enumeration(values, fields[index].names, fields[index].min)) ?? [];
-  return [{ ...file, text: [explanation, schedule.normalized, ...summary,
-    ...(schedule.reboot ? [] : ['Vixie day matching  ' + (schedule.eitherDay
-      ? 'Either day field can match when neither starts with *.' : 'Both day fields must match when at least one starts with *.')]),
-  ].join('\n') }];
 }
 
 function readZone(input) {
@@ -192,83 +155,7 @@ async function nextRuns({ input, origin = '', zone = 'UTC', count = 10, rule = d
   ].join('\n') }];
 }
 
-function hasCronPercent(command) {
-  let escaped = false;
-  for (const char of command) {
-    if (char === '%' && !escaped) return true;
-    escaped = char === '\\' && !escaped;
-  }
-  return false;
-}
-
-function environmentValue(raw) {
-  const quote = raw[0];
-  if (quote !== '"' && quote !== "'") return raw;
-  if (raw.length < 2 || !raw.endsWith(quote)) throw new Error('Close the quoted environment value.');
-  return raw.slice(1, -1);
-}
-
-async function lintCrontab({ files, input, format = 'User crontab' }) {
-  const file = files?.[0];
-  if (file?.size > 1_048_576) throw new Error('Choose a crontab file up to 1 MiB.');
-  let source = input;
-  if (file) {
-    try { source = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer()); }
-    catch { throw new Error('Choose a crontab text file encoded as valid UTF-8.'); }
-  }
-  if (!source.trim()) throw new Error('Paste a crontab or open a local crontab file.');
-  if (source.length > 1_048_576) throw new Error('Use a crontab of at most 1,048,576 characters.');
-  const lines = source.split(/\r\n|\n|\r/);
-  if (lines.length > 10_000) throw new Error('Use a crontab with at most 10,000 lines.');
-  const entries = [], diagnostics = [];
-  let zone = null, assignments = 0;
-  const add = (line, severity, message) => diagnostics.push({ line, severity, message });
-  if (/\r/.test(source)) add(null, 'warning', 'This crontab contains carriage returns. Use LF line endings.');
-  if (!source.endsWith('\n')) add(lines.length, 'warning', 'End the crontab with a newline.');
-  for (const [index, raw] of lines.entries()) {
-    const line = index + 1;
-    const value = raw.trim();
-    if (!value || value.startsWith('#')) continue;
-    try {
-      if (value.includes('\0')) throw new Error('Remove the NUL character.');
-      const setting = /^([a-z_][a-z0-9_]*)[ \t]*=[ \t]*(.*)$/i.exec(value);
-      if (setting) {
-        const [, key, rawValue] = setting;
-        const configured = environmentValue(rawValue);
-        if (key === 'CRON_TZ') zone = readZone(configured);
-        assignments++;
-        continue;
-      }
-      const job = /^(@[^ \t]+|(?:[^ \t]+[ \t]+){4}[^ \t]+)(?:[ \t]+(.*))?$/.exec(value);
-      if (!job) throw new Error('Use a five-field cron expression or standard macro followed by a command.');
-      const schedule = parseSchedule(job[1]);
-      let command = job[2]?.trim();
-      let user = null;
-      if (format === 'System crontab') {
-        const split = /^([^ \t]+)[ \t]+(.+)$/.exec(command ?? '');
-        if (!split) throw new Error('System jobs require a user name and command after the schedule.');
-        [, user, command] = split;
-      }
-      if (!command) throw new Error('Add a command after the schedule.');
-      entries.push({ line, schedule: schedule.normalized, user, zone });
-      if (hasCronPercent(command)) add(line, 'warning', 'An unescaped % splits the command from data sent to its standard input.');
-    } catch (error) { add(line, 'error', error.message); }
-  }
-  const errors = diagnostics.filter(item => item.severity === 'error').length;
-  const report = { format, valid: errors === 0, jobs: entries.length, assignments, entries, diagnostics };
-  const [download] = output('crontab-report.json', pretty(report), 'application/json');
-  return [{ ...download, text: [entries.length + ' jobs · ' + assignments + ' environment settings · ' + errors + ' errors · ' +
-      (diagnostics.length - errors) + ' warnings',
-    ...diagnostics.map(({ line, severity, message }) => (line == null ? '' : 'Line ' + line + ' · ') + severity + ' · ' + message),
-  ].join('\n') }];
-}
-
 export const cronSchedules = {
-  'cron-expression-parser': {
-    action: 'Explain schedule',
-    fields: [text('input', 'Five-field Vixie cron expression or standard macro', sample)],
-    run: ({ input }) => scheduleReport(input),
-  },
   'cron-next-run-calculator': {
     action: 'Calculate next runs',
     fields: [text('input', 'Five-field Vixie cron expression or standard macro', sample),
@@ -276,12 +163,5 @@ export const cronSchedules = {
       text('origin', 'Start after this ISO time (blank uses the current time)'),
       number('count', 'Number of runs', 10, 1, 100, 1), pick('rule', 'When clocks change', daylightRules)],
     run: nextRuns,
-  },
-  'crontab-checker': {
-    action: 'Check crontab',
-    fields: [files('files', 'Open crontab text file (optional)', '.txt,.cron,.crontab,text/plain', false, false),
-      area('input', 'Or paste crontab', 'CRON_TZ=UTC\n# Weekday backup\n30 2 * * MON-FRI /opt/bin/backup\n'),
-      pick('format', 'Crontab format', ['User crontab', 'System crontab'])],
-    run: lintCrontab,
   },
 };

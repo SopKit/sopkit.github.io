@@ -6,7 +6,7 @@ import { generateToolMetadata } from "@/lib/seo";
 
 export const metadata = generateToolMetadata({
 	name: "Freelance Hourly Rate Calculator",
-	description: "Calculate your target freelance hourly rate, daily rate, and monthly retainers based on desired annual salary, business expenses, taxes, and billable hours.",
+	description: "Work out the hourly and day rate you need as a freelancer from take-home pay, costs, tax, weeks off and the hours you can really bill. With a full breakdown.",
 	route: "/freelance-hourly-rate-calculator",
 	category: "calculators",
 });

@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "YouTube Thumbnail (1280×720)",
-	description: "Bold thumbnails with big readable text. Free YouTube Thumbnail (1280×720) on SopKit. Works in your browser, with no signup and nothing to install.",
+	name: "YouTube Thumbnail Maker",
+	description: "Make a YouTube thumbnail at 3840 × 2160, 1280 × 720 or upright for Shorts. Add a photo and outlined text, and see where the video length sits.",
 	route: "/youtube-thumbnail-image",
 	category: "social",
 });

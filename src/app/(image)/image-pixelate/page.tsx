@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
-	name: "Pixelate",
-	description: "Pixelate selected areas of an image. Free Pixelate on SopKit. Runs locally in your browser, with no signup and nothing to install.",
+	name: "Pixelate Image",
+	description: "Turn a photo, or only a face in it, into a mosaic of squares from 2 to 200 px. Full-size output, and a warning on why text needs a solid box.",
 	route: "/image-pixelate",
 	category: "image",
 });

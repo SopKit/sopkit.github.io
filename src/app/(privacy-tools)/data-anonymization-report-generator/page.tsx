@@ -5,8 +5,8 @@ import { generateToolMetadata } from "@/lib/seo";
 import PrivacyToolWrapper from "@/components/tools/privacy/PrivacyToolWrapper";
 
 export const metadata = generateToolMetadata({
-	name: "Data Anonymization Report Generator",
-	description: "Generate data anonymization reports for GDPR Article 25 compliance. Document anonymization techniques and risk assessments.",
+	name: "Anonymisation Record Template",
+	description: "Write down how each field of a data set was treated and which re-identification tests are still open. A form for your notes; it does not test your data.",
 	route: "/data-anonymization-report-generator",
 	category: "privacy-tools",
 });
