@@ -67,6 +67,10 @@ const count = (n: number, word: string) => `${n.toLocaleString("en-US")} ${word}
 const megabytes = (bytes: number) => (bytes < 1_000_000 ? `${Math.max(1, Math.round(bytes / 1000))} KB` : `${(bytes / 1_000_000).toFixed(1)} MB`);
 const names = (list: string[]) => (list.length < 4 ? list.join(", ") : `${list.slice(0, 3).join(", ")} and ${list.length - 3} more`);
 
+function* cellTexts(sheets: Sheet[]): Generator<string> {
+	for (const sheet of sheets) for (const row of sheet.rows) for (const { value } of row.cells) if (typeof value === "string") yield value;
+}
+
 function sizeOf(sheet: Sheet): string {
 	return sheet.rowCount === 0 ? "empty" : `${count(sheet.rowCount, "row")}, ${count(sheet.columnCount, "column")}`;
 }
@@ -237,14 +241,14 @@ export default function XlsxToPdf() {
 		};
 		void start(async (signal) => {
 			setWork({ label: "Starting the PDF", fraction: 0 });
-			const [{ sheetsToPdf }, { canvasPainter }, { loadFonts }] = await Promise.all([
+			const [{ sheetsToPdf }, { canvasPainter }, { loadFontsFor }] = await Promise.all([
 				import("@/lib/spreadsheet/sheet-pdf"),
 				import("@/lib/spreadsheet/text-painter"),
 				import("@/lib/epub/browser"),
 			]);
 			const title = file.name.replace(/\.[^.]+$/, "") || "workbook";
 			const sheets = book.sheets.filter((_, i) => chosen.has(i));
-			const { bytes, ...made } = await sheetsToPdf(book, sheets, options, await loadFonts(), canvasPainter(), title, { signal, onProgress: setWork });
+			const { bytes, ...made } = await sheetsToPdf(book, sheets, options, await loadFontsFor(cellTexts(sheets)), canvasPainter(), title, { signal, onProgress: setWork });
 			if (signal.aborted) return;
 			const blob = new Blob([bytes as Uint8Array<ArrayBuffer>], { type: "application/pdf" });
 			resultUrl.current = URL.createObjectURL(blob);

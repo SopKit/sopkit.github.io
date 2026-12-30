@@ -25,8 +25,8 @@ const REPLACEMENTS: Record<string, string> = {
 	"\u2028": " ", "\u2029": " ", "\u27f5": "\u2190", "\u27f6": "\u2192", "\u27f7": "\u2194",
 };
 const REPLACE = new RegExp(`[${Object.keys(REPLACEMENTS).join("")}]`, "g");
-/** Invisible marks: direction controls, joiners, variation selectors, control codes. */
-const INVISIBLE = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u200c-\u200f\u202a-\u202e\u2060-\u206f\ufe00-\ufe0f\ufeff]/g;
+/** Invisible marks: direction controls, joiners, variation selectors, control codes. In Indian scripts the two joiners change the spelling. */
+const INVISIBLE = /(?<![\u0900-\u0d7f])[\u200c\u200d]|[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2060-\u206f\ufe00-\ufe0f\ufeff]/g;
 
 /** Composes accents and swaps look-alike spaces, hyphens and ligatures for plain ones. */
 export function normalizeText(text: string): string {
@@ -117,7 +117,7 @@ export function reportCharacters(counts: Map<number, number>, canDraw: (codePoin
 	let outside = 0;
 	let dandas = 0;
 	for (const [codePoint, count] of [...counts].sort((a, b) => b[1] - a[1])) {
-		if (codePoint <= 0x20 || codePoint === 0xa0 || codePoint === 0xad || codePoint === 0x200b) continue;
+		if (codePoint <= 0x20 || codePoint === 0xa0 || codePoint === 0xad || (codePoint >= 0x200b && codePoint <= 0x200d)) continue;
 		report.total += count;
 		if (winAnsiByte(codePoint)) continue;
 		outside += count;

@@ -6,6 +6,7 @@
  * tested in tests/unit/image-ocr.test.ts.
  */
 
+import { cleanReading } from "../ocr/languages";
 import { evenLight } from "./even-light";
 
 export interface Reading {
@@ -15,7 +16,7 @@ export interface Reading {
 }
 
 interface Reader {
-	recognize(image: HTMLCanvasElement, options?: { rotateAuto?: boolean }): Promise<{ data: { text: string; confidence: number } }>;
+	recognize(image: HTMLCanvasElement, options?: { rotateAuto?: boolean }, output?: { text: boolean; blocks: boolean }): Promise<{ data: { text: string; confidence: number } }>;
 }
 
 /** Readings above this are kept without a second try. Clean print scored 94 or more in tests. */
@@ -24,7 +25,7 @@ const UNSURE = 70;
 
 export async function readPicture(reader: Reader, picture: HTMLCanvasElement): Promise<Reading> {
 	const read = async (): Promise<Reading> => {
-		const { data } = await reader.recognize(picture, { rotateAuto: true });
+		const data = cleanReading((await reader.recognize(picture, { rotateAuto: true }, { text: true, blocks: true })).data);
 		return { text: data.text.trim(), confidence: data.confidence };
 	};
 	const first = await read();
@@ -39,10 +40,10 @@ export async function readPicture(reader: Reader, picture: HTMLCanvasElement): P
 }
 
 /** What to tell the visitor about a doubtful reading; empty when the reading looks sound. */
-export function ocrAdvice(text: string, confidence: number): string {
+export function ocrAdvice(text: string, confidence: number, language = "English"): string {
 	if (!text) return "No text was found. Check that the writing is upright, sharp and at least 10 pixels tall.";
 	if (confidence < UNSURE) {
-		return `The engine was only ${Math.round(confidence)}% sure of this one, so expect wrong characters. It knows printed English only: Hindi and other scripts, handwriting and blurred photos come out as nonsense.`;
+		return `The engine was only ${Math.round(confidence)}% sure of this one, so expect wrong characters. It looked for ${language}: if the page is in another language, choose that one and run it again. Handwriting and blurred photos come out as nonsense.`;
 	}
 	return "";
 }

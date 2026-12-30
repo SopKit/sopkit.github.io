@@ -48,7 +48,7 @@ export default function Page() {
 				{
 					heading: "Search a scan, compare, lock",
 					items: [
-						"[OCR PDF](/pdf-ocr-searchable) adds an invisible text layer to a scan so that you can search it. It reads English. For Hindi or mixed pages, Acrobat Pro or a scanner program does better.",
+						"[OCR PDF](/pdf-ocr-searchable) adds an invisible text layer to a scan so that you can search it. It reads 16 languages, Hindi with English words included. For Arabic, Chinese or Russian pages, Acrobat Pro or a scanner program does better.",
 						"[Compare PDF](/pdf-compare) lists the changed words between two versions of a contract.",
 						"[Password protect](/pdf-protect) sets an open password with AES-256 encryption. Send the password by another route than the file.",
 						"[Compress PDF](/pdf-compressor-under-200kb) aims at a limit in KB and tells you what it did to get there.",

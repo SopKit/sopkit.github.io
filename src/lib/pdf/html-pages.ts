@@ -1,4 +1,5 @@
-import { PDFDocument, PDFString, type PDFFont, StandardFonts } from "pdf-lib";
+import { PDFDocument, PDFString } from "pdf-lib";
+import { layerFonts, type LayerWord } from "./invisible-font";
 import { PdfFileError } from "./open-pdf";
 
 /**
@@ -10,6 +11,9 @@ import { PdfFileError } from "./open-pdf";
  */
 
 const PX = 96 / 72;
+/** Chinese and Japanese have no spaces, and a line can end after any sign, so each one is placed on its own. */
+const CJK = /[\u2e80-\u30ff\u3400-\u9fff\uf900-\ufaff\uff00-\uffef]/;
+const WORDS = new RegExp(`${CJK.source}|[^\\s${CJK.source.slice(1)}+`, "g");
 
 export interface PageSetup {
 	/** Points. */
@@ -102,7 +106,7 @@ function readPage(inner: Document) {
 	for (let node = walker.nextNode(); node; node = walker.nextNode()) {
 		const parent = node.parentElement;
 		if (!parent || /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT|TITLE)$/.test(parent.tagName) || view.getComputedStyle(parent).visibility === "hidden") continue;
-		for (const match of (node.nodeValue ?? "").matchAll(/\S+/g)) {
+		for (const match of (node.nodeValue ?? "").matchAll(WORDS)) {
 			range.setStart(node, match.index);
 			range.setEnd(node, match.index + match[0].length);
 			const box = range.getClientRects()[0];
@@ -150,7 +154,7 @@ function levelText(): () => void {
 export interface HtmlPages {
 	bytes: Uint8Array;
 	pages: number;
-	/** Words that use letters the invisible text layer cannot hold. */
+	/** Words written from right to left, which the invisible text layer cannot hold. */
 	unsearchable: number;
 }
 
@@ -172,8 +176,7 @@ export async function htmlToPages(html: string, setup: PageSetup, { css = "", ti
 		const { default: html2canvas } = await import("html2canvas");
 		const pdf = await PDFDocument.create();
 		if (title) pdf.setTitle(title);
-		const font = await pdf.embedFont(StandardFonts.Helvetica);
-		const known = new Set(font.getCharacterSet());
+		const fontFor = await layerFonts(pdf, await import("pdf-lib"));
 		const point = zoom / PX;
 		let unsearchable = 0;
 		for (let i = 0; i < cuts.length - 1; i++) {
@@ -193,7 +196,7 @@ export async function htmlToPages(html: string, setup: PageSetup, { css = "", ti
 			const tall = Math.ceil(to - from) * point;
 			sheet.drawImage(image, { x: setup.margin, y: top - tall, width: wide * point, height: tall });
 			const here = words.filter((word) => word.top >= from - 1 && word.top < to - 1);
-			unsearchable += await writeWords(sheet, font, known, here, (left, y) => ({ x: setup.margin + left * point, y: top - (y - from) * point }), point);
+			unsearchable += await writeWords(sheet, fontFor, here, (left, y) => ({ x: setup.margin + left * point, y: top - (y - from) * point }), point);
 			for (const { href, box } of links) {
 				if (box.top < from - 1 || box.top >= to - 1) continue;
 				const x = setup.margin + box.left * point;
@@ -209,21 +212,23 @@ export async function htmlToPages(html: string, setup: PageSetup, { css = "", ti
 }
 
 /** Lays every word invisibly over its picture. Returns how many could not be written. */
-async function writeWords(sheet: ReturnType<PDFDocument["addPage"]>, font: PDFFont, known: Set<number>, words: Word[], place: (left: number, top: number) => { x: number; y: number }, point: number): Promise<number> {
+async function writeWords(sheet: ReturnType<PDFDocument["addPage"]>, fontFor: (word: string) => LayerWord, words: Word[], place: (left: number, top: number) => { x: number; y: number }, point: number): Promise<number> {
 	const { beginText, endText, setCharacterSqueeze, setFontAndSize, setTextMatrix, setTextRenderingMode, showText, TextRenderingMode } = await import("pdf-lib");
-	const name = sheet.node.newFontDictionary(font.name, font.ref);
+	const names = new Map<LayerWord["font"], ReturnType<typeof sheet.node.newFontDictionary>>();
 	let left = 0;
 	const operators = [beginText(), setTextRenderingMode(TextRenderingMode.Invisible)];
 	for (const word of words) {
-		if (![...word.text].every((char) => known.has(char.codePointAt(0) as number))) {
+		// Readers turn such words around again, so written this way they would come out backwards.
+		if (/[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/.test(word.text)) {
 			left++;
 			continue;
 		}
 		const size = Math.max(1, word.height * point * 0.8);
-		const natural = font.widthOfTextAtSize(word.text, size);
-		if (!natural) continue;
+		const { font, width } = fontFor(word.text);
+		if (!width) continue;
+		if (!names.has(font)) names.set(font, sheet.node.newFontDictionary(font.name, font.ref));
 		const { x, y } = place(word.left, word.top + word.height * 0.8);
-		operators.push(setFontAndSize(name, size), setCharacterSqueeze(((word.width * point) / natural) * 100), setTextMatrix(1, 0, 0, 1, x, y), showText(font.encodeText(`${word.text} `)));
+		operators.push(setFontAndSize(names.get(font)!, size), setCharacterSqueeze(((word.width * point) / (width * size)) * 100), setTextMatrix(1, 0, 0, 1, x, y), showText(fontFor(CJK.test(word.text) ? word.text : `${word.text} `).code));
 	}
 	if (operators.length > 2) sheet.pushOperators(...operators, endText());
 	return left;

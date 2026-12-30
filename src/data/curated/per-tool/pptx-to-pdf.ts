@@ -9,7 +9,7 @@ export const content: ManualToolContent = {
 - Drawings in the old WMF and EMF formats are missing.
 - Shadows, glow, 3-D effects, animations and slide changes are left out.
 - Calibri, Georgia and other fonts are replaced by similar free ones. Letters get nearly the same width, yet a line can break one word earlier or later.
-- Hindi, Arabic, Chinese and similar scripts are drawn as small pictures. They look right, but cannot be searched.
+- Arabic, Chinese and similar scripts are drawn as small pictures. They look right, but cannot be searched. Hindi, Tamil, Bengali and other Indian scripts are real text.
 
 After the run, a list names the slides that lost something and the fonts that were replaced. Is a chart important? Then copy it in PowerPoint, paste it as a picture and convert again. If you have PowerPoint at hand, its own Save as PDF is always the most exact way.
 

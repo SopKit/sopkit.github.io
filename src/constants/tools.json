@@ -1364,12 +1364,12 @@
         {
           "id": "image-ocr",
           "name": "Image to Text (OCR)",
-          "description": "Read printed English from photos, scans and screenshots in your browser and copy the text.",
+          "description": "Read print in 16 languages, Hindi and English included, from photos, scans and screenshots, and copy the text.",
           "route": "/image-ocr",
           "category": "image",
           "popular": true,
-          "seoTitle": "Image to Text Converter — OCR for English Text",
-          "seoDescription": "Copy printed English text out of photos, scans and screenshots. The OCR runs in your browser after a 4.5 MB download. No Hindi or handwriting.",
+          "seoTitle": "Image to Text Converter: OCR in Hindi, English and More",
+          "seoDescription": "Copy text out of photos, scans and screenshots. Reads print in Hindi, English, Tamil, Bengali and 12 more languages in your browser. No upload.",
           "isClientOnly": true
         },
         {
@@ -2947,23 +2947,23 @@
         {
           "id": "pdf-ocr-to-text",
           "name": "PDF OCR to Text",
-          "description": "Read printed English text from a scanned PDF and save it as a .txt file.",
+          "description": "Read the printed text of a scanned PDF in 16 languages and save it as a .txt file.",
           "route": "/pdf-ocr-to-text",
           "category": "pdf",
           "popular": false,
-          "seoTitle": "PDF OCR to Text: Read Scanned English Pages",
-          "seoDescription": "Read the text of a scanned PDF with OCR for printed English. Copy it or save a .txt file. Names pages that were hard to read, so you know what to check.",
+          "seoTitle": "PDF OCR to Text: Hindi, English and 14 More",
+          "seoDescription": "Get the text out of a scanned PDF with OCR in Hindi, English, Tamil, Bengali and 12 more languages. Copy it or save a .txt file. Nothing is uploaded.",
           "isClientOnly": true
         },
         {
           "id": "pdf-ocr-searchable",
           "name": "OCR PDF: Make a Scan Searchable",
-          "description": "Add an invisible, searchable text layer to a scanned English PDF. Pages that already have text are skipped.",
+          "description": "Add an invisible, searchable text layer to a scanned PDF in English, Hindi or 14 more languages. Pages that already have text are skipped.",
           "route": "/pdf-ocr-searchable",
           "category": "pdf",
           "popular": false,
           "seoTitle": "OCR PDF Online — Make Scanned PDFs Searchable",
-          "seoDescription": "Run OCR on a scanned PDF so you can search, select and copy its text. Reads English only, skips pages that already have text, and keeps the scan as it is.",
+          "seoDescription": "Make a scanned PDF searchable with OCR in English, Hindi, Tamil, Bengali and 12 more languages. Pages keep their look, and typed pages are skipped.",
           "isClientOnly": true
         },
         {

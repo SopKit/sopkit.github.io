@@ -58,7 +58,7 @@ export default function HTMLToPDF() {
 			return {
 				blob: new Blob([done.bytes as BlobPart], { type: "application/pdf" }),
 				name: `${name ? fileStem(name) : "page"}.pdf`,
-				summary: `${pagesWord(done.pages)}. The words can be searched and copied${done.unsearchable ? `, except ${done.unsearchable === 1 ? "one word" : `${done.unsearchable} words`} in scripts such as Hindi or Arabic. "Print from the browser" keeps those as text too` : ""}.`,
+				summary: `${pagesWord(done.pages)}. The words can be searched and copied${done.unsearchable ? `, except ${done.unsearchable === 1 ? "one word" : `${done.unsearchable} words`} in scripts such as Arabic or Hebrew. "Print from the browser" keeps those as text too` : ""}.`,
 			};
 		}, "The HTML could not be converted.");
 	const print = async () => {

@@ -1,5 +1,5 @@
 /** Browser part of the PowerPoint converter: file checks, pictures and the message under the result. */
-import { loadFonts } from "../epub/browser";
+import { loadFontsFor } from "../epub/browser";
 import { embedPlainPng, readPlainPng } from "../epub/png";
 import { PdfFileError, pagesWord, parsePageList } from "../pdf/open-pdf";
 import type { Drawn, PageInk } from "../pdf/page-ink";
@@ -84,13 +84,19 @@ export function describeResult(report: SlidesReport): string {
 	return lines.join("\n");
 }
 
+/** The slides as they are in the file: enough to see which scripts they use. */
+function* slideTexts(entries: Record<string, Uint8Array>): Generator<string> {
+	const decoder = new TextDecoder();
+	for (const [name, bytes] of Object.entries(entries)) if (/^ppt\/slide(s|Layouts|Masters)\/[^/]+\.xml$/i.test(name)) yield decoder.decode(bytes);
+}
+
 export async function convertPresentation(
 	values: { files?: File[]; pages?: string; hidden?: boolean },
 	{ signal, onProgress }: { signal?: AbortSignal; onProgress?: (percent: number, label?: string) => void } = {},
 ): Promise<{ bytes: Uint8Array; text: string }> {
 	const file = values.files?.[0];
 	const entries = await readPresentation(file);
-	const [{ slidesToPdf }, files] = await Promise.all([import("./to-pdf"), loadFonts()]);
+	const [{ slidesToPdf }, files] = await Promise.all([import("./to-pdf"), loadFontsFor(slideTexts(entries))]);
 	const { bytes, report } = await slidesToPdf(
 		entries,
 		{ parser: new DOMParser(), files, painter: canvasPainter(), picture },

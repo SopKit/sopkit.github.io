@@ -4,9 +4,9 @@
  * the finished layout onto the paper, the way Excel's "Fit to" does.
  */
 import type { PDFDocument, PDFName, PDFRef } from "pdf-lib";
-import { isAccentMark, baseLetter, isRightToLeft, normalizeText, reportCharacters } from "../epub/characters";
-import { type FontFiles, FontSet } from "../epub/fonts";
-import { TrueTypeFont } from "../epub/truetype";
+import { isAccentMark, baseLetter, normalizeText, reportCharacters } from "../epub/characters";
+import { type FontFiles, FontSet, drawable } from "../epub/fonts";
+import { ShapedFace, shapedOps, syllables } from "../epub/indic";
 import { type Region, builtinFormat, showValue } from "./number-format";
 import { RUPEE, RUPEE_CODE, RUPEE_WIDTH, rupeeFont } from "./rupee";
 import { type Border, type Cell, type CellFont, type CellStyle, type Merge, type Row, type Sheet, type Workbook, WorkbookError } from "./workbook";
@@ -130,19 +130,17 @@ interface Plan {
 }
 
 class TextMeasure {
-	private readonly widths = new Map<string, Map<number, number>>();
+	private readonly widths = new Map<string, Map<string, number>>();
 	private readonly covered = new Map<number, boolean>();
-	private readonly font: TrueTypeFont;
+	readonly canDraw: (codePoint: number) => boolean;
 
 	constructor(
 		private readonly fonts: FontSet,
 		files: FontFiles,
 		readonly painter: TextPainter | null,
 	) {
-		this.font = new TrueTypeFont(files.regular);
+		this.canDraw = drawable(files);
 	}
-
-	readonly canDraw = (c: number) => this.font.glyphFor(c) !== 0 && !isRightToLeft(c);
 
 	/** False when some character has no glyph and no plain letter to stand in. */
 	covers(text: string): boolean {
@@ -166,12 +164,12 @@ class TextMeasure {
 		let known = this.widths.get(style);
 		if (!known) this.widths.set(style, (known = new Map()));
 		let total = 0;
-		for (const char of text) {
-			const c = char.codePointAt(0);
-			let width = known.get(c);
+		// Letters of Indian scripts join, so a word is measured as a whole.
+		for (const char of /[\u0900-\u0d7f]/.test(text) ? text.split(/(\u20b9|\s+)/).filter(Boolean) : text) {
+			let width = known.get(char);
 			if (width === undefined) {
-				width = c === RUPEE ? RUPEE_WIDTH : this.fonts.runs(char, font.bold, font.italic, false).reduce((sum, run) => sum + run.codePoints.reduce((w, p) => w + run.face.width(p), 0), 0);
-				known.set(c, width);
+				width = char.codePointAt(0) === RUPEE ? RUPEE_WIDTH : this.fonts.runs(char, font.bold, font.italic, false).reduce((sum, run) => sum + run.codePoints.reduce((w, p) => w + run.face.width(p), 0), 0);
+				known.set(char, width);
 			}
 			total += width;
 		}
@@ -211,7 +209,7 @@ class TextMeasure {
 					used = width;
 					continue;
 				}
-				for (const char of word) {
+				for (const char of syllables(word)) {
 					const w = measure(char);
 					if (line && used + w > room) {
 						out.push(line);
@@ -785,7 +783,9 @@ class PageWriter {
 			for (const { face, codePoints } of this.fonts.runs(piece, font.bold, font.italic, false)) {
 				this.pageFonts.add(face.name);
 				this.used.add(face.name);
-				parts.push(`/${face.name} ${f(font.size)} Tf <${codePoints.map((c) => face.code(c)).join("")}> Tj`);
+				parts.push(`/${face.name} ${f(font.size)} Tf`);
+				if (face instanceof ShapedFace) parts.push(...shapedOps(face, codePoints, font.size));
+				else parts.push(`<${codePoints.map((c) => face.code(c)).join("")}> Tj`);
 			}
 		}
 		if (parts.length > 0) this.ops.push(`BT ${f(x)} ${f(y)} Td ${parts.join(" ")} ET`);

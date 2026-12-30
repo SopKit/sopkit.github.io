@@ -33,7 +33,7 @@ Excel's short date is not fixed in the file. It follows the computer, so 4 March
 
 ## Hindi and other scripts
 
-Latin, Greek and Cyrillic letters are real text in the PDF. Hindi, Tamil, Arabic, Chinese, emoji and other characters outside the font are drawn as small pictures using the fonts on your device. They look right but cannot be searched or copied, and a note names the scripts and the number of cells. Sheets that run from right to left are printed from left to right.
+Latin, Greek and Cyrillic letters are real text in the PDF, and so are Hindi, Marathi, Bengali, Gujarati, Kannada, Malayalam, Odia, Punjabi, Tamil and Telugu. Arabic, Chinese, emoji and other characters outside the fonts are drawn as small pictures using the fonts on your device. They look right but cannot be searched or copied, and a note names the scripts and the number of cells. Sheets that run from right to left are printed from left to right.
 
 ## Files it refuses
 

@@ -41,7 +41,7 @@ export default function Page() {
 					heading: "Where iLovePDF is better",
 					items: [
 						"PDF to Word with the layout. Our [PDF to Word](/pdf-to-word) carries over text, simple tables and pictures but not the page design, and [Word to PDF](/word-to-pdf) leaves out headers, footers and colors.",
-						"OCR in many languages. Our [OCR page](/pdf-ocr-searchable) reads English.",
+						"OCR in many languages. Our [OCR page](/pdf-ocr-searchable) reads 16: English, ten Indian languages and five European ones.",
 						"Signature requests that are sent to other people and tracked.",
 						"Files that already sit in Google Drive or Dropbox.",
 						"A slow phone and a large file, because a server does the work.",

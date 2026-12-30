@@ -18,6 +18,8 @@ import { createShrinkTools } from './shrink-tools.js';
 import { createEffectTools } from './effect-tools.js';
 import { createPhotoTools } from './photo-tools.js';
 import { createSoundTools } from './sound-tools.js';
+import { unreadablePicture } from '@/lib/image/unreadable';
+import { OCR_LANGUAGES, likelyOcrLanguage, ocrCodes } from '@/lib/ocr/languages';
 import { formatsNote, videoExtension, writableFormats } from '@/lib/video/formats';
 
 const formats = {
@@ -73,7 +75,7 @@ async function decodeImage(file) {
       const bitmap = await tryDecodeHeic(file);
       if (bitmap) return bitmap;
     } catch (error) {
-      throw new Error('Could not decode ' + (file?.name || 'image') + ' as HEIC: ' + (error.message ?? String(error)));
+      throw new Error(unreadablePicture(file?.name) + ' (HEIC: ' + (error.message ?? String(error)) + ')');
     }
     const advanced = await tryDecodeAdvancedRaster(file);
     if (advanced) return advanced;
@@ -84,7 +86,7 @@ async function decodeImage(file) {
       await image.decode();
       return image;
     } catch {
-      throw new Error('The browser could not decode ' + (file?.name || 'image') + '.');
+      throw new Error(unreadablePicture(file?.name));
     } finally {
       URL.revokeObjectURL(url);
     }
@@ -301,10 +303,10 @@ export const visual = {
   },
   'image-perspective-crop': { Component: lazy(() => import('@/components/tools/image/PerspectiveCropTool')) },
   'image-ocr': {
-    note: 'Reads printed English. The first run downloads the reading engine and English data (about 4.5 MB) from this site; your pictures stay on your device.',
-    fields: [imageFiles(true)],
+    note: 'Reads printed text in 16 languages. The first run downloads the reading engine and the data of the chosen language (3 to 8 MB) from this site; your pictures stay on your device.',
+    fields: [imageFiles(true), choice('language', 'Language of the text', OCR_LANGUAGES.map(({ name }) => name), likelyOcrLanguage())],
     action: 'Read text',
-    async run({ files }, { signal, onProgress } = {}) {
+    async run({ files, language }, { signal, onProgress } = {}) {
       filesOrThrow(files);
       const [{ withOcr }, { readPicture, ocrAdvice }] = await Promise.all([import('./ocr.js'), import('@/lib/image/ocr-reading')]);
       return withOcr(signal, async worker => {
@@ -315,7 +317,7 @@ export const visual = {
           const bitmap = await decodeImage(file);
           try {
             const { text, confidence } = await readPicture(worker, opaque(drawSource(bitmap)));
-            const problem = ocrAdvice(text, confidence);
+            const problem = ocrAdvice(text, confidence, language);
             if (problem) advice.push(file.name + ': ' + problem);
             if (text) results.push({ name: filename(file.name) + '-ocr.txt', text, blob: new Blob([text + '\n'], { type: 'text/plain' }) });
           } finally {
@@ -324,7 +326,7 @@ export const visual = {
         }
         if (!results.length) throw new Error(advice.join(' '));
         return advice.length ? [{ name: 'Check this first', text: advice.join('\n') }, ...results] : results;
-      }, onProgress);
+      }, onProgress, 1, ocrCodes(language));
     },
   },
   'image-rotate': { Component: lazy(() => import('@/components/tools/image/ImageTurnTool').then(module => ({ default: module.ImageRotateTool }))) },

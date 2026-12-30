@@ -59,6 +59,17 @@ const ASSETS = [
 	["node_modules/pdfjs-dist/standard_fonts/LiberationSans-BoldItalic.ttf", "public/vendor/fonts/LiberationSans-BoldItalic.ttf", false],
 	["node_modules/pdfjs-dist/standard_fonts/LICENSE_LIBERATION", "public/vendor/fonts/LICENSE_LIBERATION.txt", false],
 
+	// Indian scripts in the EPUB, Word, PowerPoint and text to PDF converters: Noto Sans and the shaper that joins the letters
+	...["Devanagari", "Bengali", "Gurmukhi", "Gujarati", "Oriya", "Tamil", "Telugu", "Kannada", "Malayalam"].flatMap((script) => {
+		const folder = `node_modules/@expo-google-fonts/noto-sans-${script.toLowerCase()}`;
+		return [
+			[`${folder}/400Regular/NotoSans${script}_400Regular.ttf`, `public/vendor/fonts/NotoSans${script}-Regular.ttf`, false],
+			[`${folder}/700Bold/NotoSans${script}_700Bold.ttf`, `public/vendor/fonts/NotoSans${script}-Bold.ttf`, false],
+			[`${folder}/LICENSE_FONT`, `public/vendor/fonts/LICENSE_NOTO_${script.toUpperCase()}.txt`, false],
+		];
+	}),
+	...["dist/index.mjs", "dist/harfbuzz.js", "dist/harfbuzz.wasm", "LICENSE"].map((name) => [`node_modules/harfbuzzjs/${name}`, `public/vendor/harfbuzz/${path.basename(name)}`, false]),
+
 	// qpdf-wasm (PDF repair, encrypt, decrypt, restrict, linearize)
 	["node_modules/@jspawn/qpdf-wasm/qpdf.js", "public/vendor/qpdf/qpdf.js", true],
 	["node_modules/@jspawn/qpdf-wasm/qpdf.wasm", "public/vendor/qpdf/qpdf.wasm", true],
@@ -70,13 +81,18 @@ const ASSETS = [
 	["node_modules/sql.js/dist/sql-wasm-browser.wasm", "public/vendor/sql/sql-wasm-browser.wasm", true],
 	["node_modules/sql.js/dist/sql-wasm-browser.js", "public/vendor/sql/sql-wasm-browser.js", true],
 
-	// tesseract.js + English traineddata (local OCR)
+	// tesseract.js + language data (local OCR)
 	["node_modules/tesseract.js/dist/worker.min.js", "public/vendor/tesseract/worker.min.js", true],
 	["node_modules/tesseract.js-core/tesseract-core-lstm.wasm.js", "public/vendor/tesseract/tesseract-core-lstm.wasm.js", true],
 	["node_modules/tesseract.js-core/tesseract-core-lstm.wasm", "public/vendor/tesseract/tesseract-core-lstm.wasm", true],
 	["node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm.js", "public/vendor/tesseract/tesseract-core-simd-lstm.wasm.js", true],
 	["node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm", "public/vendor/tesseract/tesseract-core-simd-lstm.wasm", true],
-	["node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz", "public/vendor/tesseract/eng.traineddata.gz", true],
+	// Languages of src/lib/ocr/languages.ts
+	...["eng", "hin", "ben", "guj", "kan", "mal", "mar", "ori", "pan", "tam", "tel", "fra", "deu", "ita", "por", "spa"].map((code) => [
+		`node_modules/@tesseract.js-data/${code}/4.0.0_best_int/${code}.traineddata.gz`,
+		`public/vendor/tesseract/${code}.traineddata.gz`,
+		false,
+	]),
 
 	// MediaPipe Tasks Vision + Selfie Segmenter model
 	["node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.js", "public/vendor/mediapipe/vision_wasm_internal.js", true],

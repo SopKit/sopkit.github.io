@@ -1,10 +1,12 @@
 /**
  * Fonts for the EPUB to PDF writer. Text in Windows-1252 (Western European)
  * can use the standard PDF fonts; everything else uses an embedded subset of
- * Liberation Sans, which covers Latin, Greek and Cyrillic.
+ * Liberation Sans, which covers Latin, Greek and Cyrillic, or of the Noto Sans
+ * font of an Indian script.
  */
 import type { PDFDocument, PDFFont, PDFName, PDFRef } from "pdf-lib";
-import { baseLetter, isAccentMark, isRightToLeft, winAnsiByte } from "./characters";
+import { type CharacterReport, baseLetter, isAccentMark, isRightToLeft, reportCharacters, winAnsiByte } from "./characters";
+import { type IndicFonts, ShapedFace, hex4, indicPieces, indicScripts, utf16Hex } from "./indic";
 import { TrueTypeFont } from "./truetype";
 
 export type FontFamily = "serif" | "sans";
@@ -14,6 +16,30 @@ export interface FontFiles {
 	bold: Uint8Array;
 	italic: Uint8Array;
 	boldItalic: Uint8Array;
+	/** Only when the text has letters of an Indian script. */
+	indic?: IndicFonts;
+}
+
+export interface FontLoaders {
+	loadFonts: () => Promise<FontFiles>;
+	/** Without it, text in Indian scripts counts as text that cannot be drawn. */
+	loadIndic?: (scripts: string[]) => Promise<IndicFonts>;
+}
+
+/** Loads the fonts that a text with these characters needs, and says what they cannot draw. */
+export async function prepareFonts(counts: Map<number, number>, loaders: FontLoaders): Promise<{ fonts: FontFiles | null; characters: CharacterReport }> {
+	const plain = reportCharacters(counts, () => false);
+	if (!plain.needsEmbedded) return { fonts: null, characters: plain };
+	const scripts = loaders.loadIndic ? indicScripts(counts.keys()) : [];
+	const [files, indic] = await Promise.all([loaders.loadFonts(), scripts.length > 0 ? loaders.loadIndic?.(scripts) : undefined]);
+	const fonts = indic ? { ...files, indic } : files;
+	return { fonts, characters: reportCharacters(counts, drawable(fonts)) };
+}
+
+/** Says which characters these fonts can write as text. */
+export function drawable(files: FontFiles): (codePoint: number) => boolean {
+	const readers = [files.regular, ...[...(files.indic?.files.values() ?? [])].map((file) => file.regular)].map((bytes) => new TrueTypeFont(bytes));
+	return (point) => (!isRightToLeft(point) && readers.some((font) => font.glyphFor(point) !== 0)) || (readers.length > 1 && (point === 0x200c || point === 0x200d));
 }
 
 /** One font as the page writer sees it. Widths are in thousandths of the font size. */
@@ -27,7 +53,6 @@ export interface Face {
 }
 
 const hex2 = (n: number) => n.toString(16).padStart(2, "0");
-const hex4 = (n: number) => n.toString(16).padStart(4, "0");
 
 class StandardFace implements Face {
 	private readonly widths = new Map<number, number>();
@@ -91,49 +116,71 @@ class EmbeddedFace implements Face {
 		return hex4(glyph);
 	}
 
-	/** Writes the font dictionaries once all text is placed. */
 	write(pdf: PDFDocument, lib: typeof import("pdf-lib")): void {
-		const { context } = pdf;
-		const glyphs = [...this.used.keys()].sort((a, b) => a - b);
-		const file = this.font.subset(glyphs);
-		const fileRef = context.register(context.flateStream(file, { Length1: file.length }));
-		const scale = 1000 / this.font.unitsPerEm;
-		const tag = subsetTag(glyphs);
-		const baseFont = `${tag}+${this.postScriptName}`;
-		const descriptor = context.register(
-			context.obj({
-				Type: "FontDescriptor",
-				FontName: baseFont,
-				Flags: 4 + (this.font.italicAngle ? 64 : 0),
-				FontBBox: this.font.bbox.map((n) => Math.round(n * scale)),
-				ItalicAngle: this.font.italicAngle,
-				Ascent: Math.round(this.font.ascent * scale),
-				Descent: Math.round(this.font.descent * scale),
-				CapHeight: Math.round(this.font.capHeight * scale),
-				StemV: /Bold/.test(this.postScriptName) ? 140 : 80,
-				FontFile2: fileRef,
-			}),
-		);
-		const widths: (number | number[])[] = [];
-		for (const glyph of glyphs) widths.push(glyph, [Math.round(this.font.advance(glyph) * 1000) / 1000]);
-		const descendant = context.register(
-			context.obj({
-				Type: "Font",
-				Subtype: "CIDFontType2",
-				BaseFont: baseFont,
-				CIDSystemInfo: { Registry: lib.PDFString.of("Adobe"), Ordering: lib.PDFString.of("Identity"), Supplement: 0 },
-				FontDescriptor: descriptor,
-				CIDToGIDMap: "Identity",
-				DW: 500,
-				W: widths,
-			}),
-		);
-		const toUnicode = context.register(context.flateStream(toUnicodeMap(glyphs.map((g) => [g, this.used.get(g)]))));
-		context.assign(
-			this.ref,
-			context.obj({ Type: "Font", Subtype: "Type0", BaseFont: baseFont, Encoding: "Identity-H", DescendantFonts: [descendant], ToUnicode: toUnicode }),
-		);
+		const entries = [...this.used].sort((a, b) => a[0] - b[0]).map(([glyph, char]) => ({ code: glyph, glyph, text: String.fromCodePoint(char) }));
+		writeFont(pdf, lib, this, this.postScriptName, entries);
 	}
+}
+
+interface FontEntry {
+	code: number;
+	glyph: number;
+	/** What a reader copies for this code. */
+	text: string;
+}
+
+/** Writes the font dictionaries once all text is placed. */
+function writeFont(pdf: PDFDocument, lib: typeof import("pdf-lib"), face: { ref: PDFRef; font: TrueTypeFont }, postScriptName: string, entries: FontEntry[]): void {
+	const { context } = pdf;
+	const { font } = face;
+	const glyphs = [...new Set(entries.map((entry) => entry.glyph))].sort((a, b) => a - b);
+	const file = font.subset(glyphs);
+	const fileRef = context.register(context.flateStream(file, { Length1: file.length }));
+	const scale = 1000 / font.unitsPerEm;
+	const baseFont = `${subsetTag(glyphs)}+${postScriptName}`;
+	const descriptor = context.register(
+		context.obj({
+			Type: "FontDescriptor",
+			FontName: baseFont,
+			Flags: 4 + (font.italicAngle ? 64 : 0),
+			FontBBox: font.bbox.map((n) => Math.round(n * scale)),
+			ItalicAngle: font.italicAngle,
+			Ascent: Math.round(font.ascent * scale),
+			Descent: Math.round(font.descent * scale),
+			CapHeight: Math.round(font.capHeight * scale),
+			StemV: /Bold/.test(postScriptName) ? 140 : 80,
+			FontFile2: fileRef,
+		}),
+	);
+	const widths: (number | number[])[] = [];
+	for (const { code, glyph } of entries) widths.push(code, [Math.round(font.advance(glyph) * 1000) / 1000]);
+	const descendant = context.register(
+		context.obj({
+			Type: "Font",
+			Subtype: "CIDFontType2",
+			BaseFont: baseFont,
+			CIDSystemInfo: { Registry: lib.PDFString.of("Adobe"), Ordering: lib.PDFString.of("Identity"), Supplement: 0 },
+			FontDescriptor: descriptor,
+			CIDToGIDMap: entries.every(({ code, glyph }) => code === glyph) ? "Identity" : context.register(context.flateStream(glyphMap(entries))),
+			DW: 500,
+			W: widths,
+		}),
+	);
+	const toUnicode = context.register(context.flateStream(toUnicodeMap(entries)));
+	context.assign(
+		face.ref,
+		context.obj({ Type: "Font", Subtype: "Type0", BaseFont: baseFont, Encoding: "Identity-H", DescendantFonts: [descendant], ToUnicode: toUnicode }),
+	);
+}
+
+/** Two bytes for each code: the number of its glyph. */
+function glyphMap(entries: FontEntry[]): Uint8Array {
+	const map = new Uint8Array((Math.max(...entries.map((entry) => entry.code)) + 1) * 2);
+	for (const { code, glyph } of entries) {
+		map[code * 2] = glyph >> 8;
+		map[code * 2 + 1] = glyph & 0xff;
+	}
+	return map;
 }
 
 /** Six letters that identify the set of glyphs, as PDF requires for font subsets. */
@@ -148,19 +195,18 @@ function subsetTag(glyphs: number[]): string {
 	return tag;
 }
 
-function toUnicodeMap(pairs: [number, number][]): string {
-	const utf16 = (codePoint: number) => [...String.fromCodePoint(codePoint)].flatMap((c) => Array.from({ length: c.length }, (_, i) => hex4(c.charCodeAt(i)))).join("");
+function toUnicodeMap(entries: FontEntry[]): string {
 	let out =
 		"/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n" +
 		"/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <ffff>\nendcodespacerange\n";
-	for (let i = 0; i < pairs.length; i += 100) {
-		const part = pairs.slice(i, i + 100);
-		out += `${part.length} beginbfchar\n${part.map(([g, c]) => `<${hex4(g)}> <${utf16(c)}>`).join("\n")}\nendbfchar\n`;
+	for (let i = 0; i < entries.length; i += 100) {
+		const part = entries.slice(i, i + 100);
+		out += `${part.length} beginbfchar\n${part.map(({ code, text }) => `<${hex4(code)}> <${utf16Hex(text)}>`).join("\n")}\nendbfchar\n`;
 	}
 	return `${out}endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend`;
 }
 
-/** A stretch of text in one face; characters no font has are already replaced. */
+/** A stretch of text in one face; characters no font has are already replaced. In a `ShapedFace` the numbers are clusters. */
 export interface FaceRun {
 	face: Face;
 	codePoints: number[];
@@ -171,6 +217,7 @@ const BOX = 0x25a1;
 export class FontSet {
 	private readonly standard = new Map<string, StandardFace>();
 	private readonly embedded = new Map<string, EmbeddedFace>();
+	private readonly shaped = new Map<string, ShapedFace>();
 
 	private constructor(private readonly preferEmbedded: boolean) {}
 
@@ -193,6 +240,12 @@ export class FontSet {
 			for (const [key, bytes, name] of faces) {
 				set.embedded.set(key, new EmbeddedFace(`U${key}`, pdf.context.nextRef(), new TrueTypeFont(bytes), name));
 			}
+			for (const [script, { regular, bold }] of files.indic?.files ?? []) {
+				for (const [weight, bytes] of [["Regular", regular], ["Bold", bold]] as const) {
+					const key = script + (weight === "Bold" ? "b" : "");
+					set.shaped.set(key, new ShapedFace(key, pdf.context.nextRef(), `NotoSans${script}-${weight}`, bytes, files.indic.shaper));
+				}
+			}
 		}
 		return set;
 	}
@@ -203,6 +256,14 @@ export class FontSet {
 	 * a missing symbol switches font on its own.
 	 */
 	runs(word: string, bold: boolean, italic: boolean, mono: boolean): FaceRun[] {
+		if (this.shaped.size === 0) return this.letterRuns(word, bold, italic, mono);
+		return indicPieces(word).flatMap(({ script, text }) => {
+			const face = this.shaped.get(script + (bold ? "b" : ""));
+			return face ? [{ face, codePoints: face.shape(text) }] : this.letterRuns(text, bold, italic, mono);
+		});
+	}
+
+	private letterRuns(word: string, bold: boolean, italic: boolean, mono: boolean): FaceRun[] {
 		const style = (bold ? "b" : "") + (italic ? "i" : "");
 		const embedded = this.embedded.get(style);
 		const plain = this.embedded.get("");
@@ -240,7 +301,7 @@ export class FontSet {
 	/** Font resources for a page dictionary. */
 	resources(names: Set<string>, nameOf: (name: string) => PDFName): Map<PDFName, PDFRef> {
 		const out = new Map<PDFName, PDFRef>();
-		for (const face of [...this.standard.values(), ...this.embedded.values()]) {
+		for (const face of [...this.standard.values(), ...this.embedded.values(), ...this.shaped.values()]) {
 			if (names.has(face.name)) out.set(nameOf(face.name), face.ref);
 		}
 		return out;
@@ -249,5 +310,8 @@ export class FontSet {
 	/** Finishes the embedded fonts that were used; unused ones leave no trace. */
 	write(pdf: PDFDocument, lib: typeof import("pdf-lib"), names: Set<string>): void {
 		for (const face of this.embedded.values()) if (names.has(face.name)) face.write(pdf, lib);
+		for (const face of this.shaped.values()) {
+			if (names.has(face.name)) writeFont(pdf, lib, face, face.postScriptName, face.entries.map((entry, code) => ({ code, ...entry })));
+		}
 	}
 }

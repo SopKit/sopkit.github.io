@@ -31,7 +31,7 @@ export default function Page() {
 					items: [
 						"Scans and photos for a portal that wants one PDF: [image to PDF](/image-to-pdf). This is the one conversion here that loses almost nothing.",
 						"A spreadsheet: [Excel to PDF](/xlsx-to-pdf) fits all columns on the page width and keeps text you can select.",
-						"A PDF you have to edit: [PDF to Word](/pdf-to-word) gives you paragraphs, headings, simple tables and pictures to edit, but not the page design: columns and text boxes become plain text. A scan contains no text at all, so run it through [OCR](/pdf-ocr-searchable) first; that page reads English.",
+						"A PDF you have to edit: [PDF to Word](/pdf-to-word) gives you paragraphs, headings, simple tables and pictures to edit, but not the page design: columns and text boxes become plain text. A scan contains no text at all, so run it through [OCR](/pdf-ocr-searchable) first; that page reads English, Hindi and 14 more languages.",
 						"A Word file: [Word to PDF](/word-to-pdf) helps when the device has no Word. The text stays searchable, but headers, footers, colors and text boxes are left out. For an exact copy, save as PDF in Word, Google Docs or LibreOffice instead.",
 					],
 				},

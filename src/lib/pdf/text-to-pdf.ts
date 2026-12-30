@@ -3,6 +3,7 @@ import { isRightToLeft } from "../epub/characters";
 import type { TextPainter } from "../spreadsheet/sheet-pdf";
 import { PdfFileError } from "./open-pdf";
 import { type InkStyle, PageInk } from "./page-ink";
+import { syllables } from "../epub/indic";
 
 export const TEXT_FONTS = ["Sans", "Serif", "Monospace"] as const;
 
@@ -89,7 +90,7 @@ export function wrapLine(line: string, width: number, measure: (text: string) =>
 			continue;
 		}
 		// One word is wider than the page: a long web address, for example.
-		for (const char of word) {
+		for (const char of syllables(word)) {
 			if (started && measure(current + char) > width) push();
 			current += char;
 			started = true;

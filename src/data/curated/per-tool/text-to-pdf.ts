@@ -5,9 +5,9 @@ export const content: ManualToolContent = {
 
 ## Which letters stay text
 
-A PDF needs a font that knows each letter. The fonts used here cover English and all other languages with Latin letters, Greek, Russian and other Cyrillic, the euro and the rupee sign. That text can be selected, copied and searched.
+A PDF needs a font that knows each letter. The fonts used here cover English and all other languages with Latin letters, Greek, Russian and other Cyrillic, the euro and the rupee sign. Hindi, Marathi, Bengali, Gujarati, Kannada, Malayalam, Odia, Punjabi, Tamil and Telugu have fonts too, which are loaded when your text needs them. All that text can be selected, copied and searched.
 
-Hindi, Tamil, Arabic, Chinese, Japanese, emoji and other scripts are not in those fonts. They are drawn with the fonts of your device and put in as small pictures. On paper and on screen they look right, and right-to-left lines start at the right side. Searching or copying them does not work. The rest of the page is not affected: in a line with Hindi and English, the English words remain text. If a Hindi document must be searchable, write it in Word or LibreOffice and save it as PDF there.
+Arabic, Chinese, Japanese, emoji and other scripts are not in those fonts. They are drawn with the fonts of your device and put in as small pictures. On paper and on screen they look right, and right-to-left lines start at the right side. Searching or copying them does not work. The rest of the page is not affected: in a line with Arabic and English, the English words remain text. If an Arabic document must be searchable, write it in Word or LibreOffice and save it as PDF there.
 
 ## Pick the font for the job
 
@@ -28,7 +28,7 @@ UTF-8, UTF-16 and the older Windows encoding are recognised, so é and € in a 
 		"Keeps line breaks, tabs and indentation",
 		"Sans, Serif or Monospace font",
 		"A4, Letter, Legal, A3 or A5, upright or sideways",
-		"Real text for Latin, Greek, Cyrillic, € and ₹",
+		"Real text for Latin, Greek, Cyrillic, Hindi and eight more Indian scripts, € and ₹",
 		"Other scripts drawn as pictures, with a note that names them",
 		"Reads .txt files in UTF-8, UTF-16 and Windows encoding",
 	],

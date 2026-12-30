@@ -8,6 +8,15 @@
         "@astryxdesign/core": "0.7.16",
         "@astryxdesign/theme-neutral": "0.7.16",
         "@breezystack/lamejs": "1.2.7",
+        "@expo-google-fonts/noto-sans-bengali": "0.4.4",
+        "@expo-google-fonts/noto-sans-devanagari": "0.4.2",
+        "@expo-google-fonts/noto-sans-gujarati": "0.4.2",
+        "@expo-google-fonts/noto-sans-gurmukhi": "0.4.1",
+        "@expo-google-fonts/noto-sans-kannada": "0.4.3",
+        "@expo-google-fonts/noto-sans-malayalam": "0.4.2",
+        "@expo-google-fonts/noto-sans-oriya": "0.4.2",
+        "@expo-google-fonts/noto-sans-tamil": "0.4.3",
+        "@expo-google-fonts/noto-sans-telugu": "0.4.2",
         "@hexclave/next": "1.0.51",
         "@huggingface/transformers": "3.7.1",
         "@hyperjump/browser": "^1.6.0",
@@ -36,7 +45,22 @@
         "@stackframe/stack": "^2.8.85",
         "@stylexjs/stylex": "^0.19.0",
         "@terraformer/wkt": "2.2.2",
+        "@tesseract.js-data/ben": "1.0.0",
+        "@tesseract.js-data/deu": "1.0.0",
         "@tesseract.js-data/eng": "1.0.0",
+        "@tesseract.js-data/fra": "1.0.0",
+        "@tesseract.js-data/guj": "1.0.0",
+        "@tesseract.js-data/hin": "1.0.0",
+        "@tesseract.js-data/ita": "1.0.0",
+        "@tesseract.js-data/kan": "1.0.0",
+        "@tesseract.js-data/mal": "1.0.0",
+        "@tesseract.js-data/mar": "1.0.0",
+        "@tesseract.js-data/ori": "1.0.0",
+        "@tesseract.js-data/pan": "1.0.0",
+        "@tesseract.js-data/por": "1.0.0",
+        "@tesseract.js-data/spa": "1.0.0",
+        "@tesseract.js-data/tam": "1.0.0",
+        "@tesseract.js-data/tel": "1.0.0",
         "@tmcw/togeojson": "7.1.4",
         "ag-psd": "34.2.3",
         "asn1js": "4.1.0",
@@ -53,6 +77,7 @@
         "gifenc": "^1.0.3",
         "gifuct-js": "^2.1.2",
         "gpt-tokenizer": "4.1.2",
+        "harfbuzzjs": "1.6.4",
         "he": "^2.0.0",
         "heic-to": "1.6.7",
         "hls.js": "^1.6.14",
@@ -419,6 +444,24 @@
     "@eslint/eslintrc": ["@eslint/eslintrc@3.3.1", "", { "dependencies": { "ajv": "^6.12.4", "debug": "^4.3.2", "espree": "^10.0.1", "globals": "^14.0.0", "ignore": "^5.2.0", "import-fresh": "^3.2.1", "js-yaml": "^4.1.0", "minimatch": "^3.1.2", "strip-json-comments": "^3.1.1" } }, "sha512-gtF186CXhIl1p4pJNGZw8Yc6RlshoePRvE0X91oPGb3vZ8pM3qOS9W9NGPat9LziaBV7XrJWGylNQXkGcnM3IQ=="],
 
     "@eslint/js": ["@eslint/js@8.57.1", "", {}, "sha512-d9zaMRSTIKDLhctzH12MtXvJKSSUhaHcjV+2Z+GK+EEY7XKpP5yR4x+N3TAcHTcu963nIr+TMcCb4DBCYX1z6Q=="],
+
+    "@expo-google-fonts/noto-sans-bengali": ["@expo-google-fonts/noto-sans-bengali@0.4.4", "", {}, "sha512-Ya58tLTEdP4P5EF3ZXTM829/g57mbfW8OrD16MMZr2sC3nIKItl/3J9tZlk1nrtqfFGzIgxb+zt/hLjAaTAQgQ=="],
+
+    "@expo-google-fonts/noto-sans-devanagari": ["@expo-google-fonts/noto-sans-devanagari@0.4.2", "", {}, "sha512-tYN501LDwk9bVc4HlHjAG2l2du08rvjexMdf3bO6u4idUk4mI1QxdnCaOfBq+U27RHM33CR5PmYfXcgEHXrovg=="],
+
+    "@expo-google-fonts/noto-sans-gujarati": ["@expo-google-fonts/noto-sans-gujarati@0.4.2", "", {}, "sha512-KtJySkho6C2Yf28dZx1SYwAs671hncIpBpIlTDzxLv7i7iOFJ2p74nzyP23aY04HUm28ELX7r86Dmui/qpLpMg=="],
+
+    "@expo-google-fonts/noto-sans-gurmukhi": ["@expo-google-fonts/noto-sans-gurmukhi@0.4.1", "", {}, "sha512-yAaWoUawvVD/50HnZWN1lABWOy9eNcbS3i9bRjoXwEueaoI7E2dTd7liA2BcJ/uTkFUgYWd5QOjIfoCXnTo44Q=="],
+
+    "@expo-google-fonts/noto-sans-kannada": ["@expo-google-fonts/noto-sans-kannada@0.4.3", "", {}, "sha512-nFDeSKVlpCJpd4x4E+W5WwfJVJ5fGN5pa/szOvE9GotDEYTPuhd8SzKYsQ4F2PVbzXRT21jMXxJ70tKPvItuGA=="],
+
+    "@expo-google-fonts/noto-sans-malayalam": ["@expo-google-fonts/noto-sans-malayalam@0.4.2", "", {}, "sha512-TZfS4nKhsQftD4nJr5R4fOO7EKe0L5RAscmYehignHr5JJVzW49Nxom0w0rnmHDU2iV3zWIOeyx3rN3bkHGI0A=="],
+
+    "@expo-google-fonts/noto-sans-oriya": ["@expo-google-fonts/noto-sans-oriya@0.4.2", "", {}, "sha512-sKGcpny4wTSs3ooReAN2Nrore5tkVtEdgBkDN2qsxubpY2UBmtrE+DOQSYLq0zqkiH5rtIuQJwr0GcLXH3DbaQ=="],
+
+    "@expo-google-fonts/noto-sans-tamil": ["@expo-google-fonts/noto-sans-tamil@0.4.3", "", {}, "sha512-1TBkwJ8gJPnt1UIC+um987hYb/QmRDATGKbtwDW6dajISxr8b7+EVjwMESMJaQxfNS8VWE4IBT2jYmpBGw4D+w=="],
+
+    "@expo-google-fonts/noto-sans-telugu": ["@expo-google-fonts/noto-sans-telugu@0.4.2", "", {}, "sha512-t5wZI1/2u69ugVr2v9P4Qqt9BHHwDQ/26+1p9MLrwf1lNSW64Mw16AIRzGWIOcRMd0drYWeZzZO1DqoFts3KiA=="],
 
     "@floating-ui/core": ["@floating-ui/core@1.7.3", "", { "dependencies": { "@floating-ui/utils": "^0.2.10" } }, "sha512-sGnvb5dmrJaKEZ+LDIpguvdX3bDlEllmv4/ClQ9awcmCZrlx5jQyyMWFM5kBI+EyNOCDDiKk8il0zeuX3Zlg/w=="],
 
@@ -1022,7 +1065,37 @@
 
     "@terraformer/wkt": ["@terraformer/wkt@2.2.2", "", {}, "sha512-BR7eAEip+LeveDPFRf+z/pi3zAm1TCp08V9XzxhRIUaFTnnk7k/PfHYjhCQliVYAuEwbHmBg3rYSjbm9cfl90Q=="],
 
+    "@tesseract.js-data/ben": ["@tesseract.js-data/ben@1.0.0", "", {}, "sha512-KFbl8YlVGZnhlJmlM45j1Cndek8QCGMwXu8JNtE8c4oDgKCy8c1PviIWC5ih5hBGjMPHi6yBaR+Gr0FRda/pIg=="],
+
+    "@tesseract.js-data/deu": ["@tesseract.js-data/deu@1.0.0", "", {}, "sha512-3ter1p2gFAiCd5CMC+PodZ9YY2UDomkKj+ytlKeeZqOUmhLx1SDnYPf5zog0g5MBbxYveW+8omI3PUflqHfZ4Q=="],
+
     "@tesseract.js-data/eng": ["@tesseract.js-data/eng@1.0.0", "", {}, "sha512-mbTumm6KQPUHyzTPQaF3ObXYnx0SqqfV2nabqFVQBwD6Kl7PhGSLSzOlfFTWy0P3BjghaSKA2W9GB19Jk+ZcTg=="],
+
+    "@tesseract.js-data/fra": ["@tesseract.js-data/fra@1.0.0", "", {}, "sha512-pp58gMaoyidoBBLd5y5rnf0WW0Y1994QrGqZrYatITqIU/AReUJMykD+YY3JDgvnmgz7uAx1UmhjjuyEmV8JEA=="],
+
+    "@tesseract.js-data/guj": ["@tesseract.js-data/guj@1.0.0", "", {}, "sha512-/Ldf24kEMKeZ1h/W+F8HinqujdWMfNS8yORPm4E/zCMwkyEsod1D9ywCeaNLm/m8voDob1tdgjGuRnCiJPq3Nw=="],
+
+    "@tesseract.js-data/hin": ["@tesseract.js-data/hin@1.0.0", "", {}, "sha512-MB6WY6g4SAtrs+Xuyz5JDDsLFCykCwIESV7M9KkyxF71bxBqhLa8e7GJi5yGa/Wl6V4nuC7LWX/EMdSyTINTvg=="],
+
+    "@tesseract.js-data/ita": ["@tesseract.js-data/ita@1.0.0", "", {}, "sha512-Sx19NVYve5VAxEBDL6CWTX+evlvzV+iAS5ejJywcHVsmir/C9Tzw2fExoh97QFc06t48tYZA8VrMobsBzMAEhA=="],
+
+    "@tesseract.js-data/kan": ["@tesseract.js-data/kan@1.0.0", "", {}, "sha512-Bwr6ViJ2lhRPdJGgGQ/QeRwlyNnzo1jEAl88vm5A2lOwV3QGfJ5t2pqUBOWbnn/BnpFqkfIhxCrJ24kqoTIDQA=="],
+
+    "@tesseract.js-data/mal": ["@tesseract.js-data/mal@1.0.0", "", {}, "sha512-2Eexiato+FPzJDNYVctwzXv51nl0EmJtNqe979RuXxsepz75sksng1xjNER0qgIFxvV/xaV5c7KMMpStj4K+AQ=="],
+
+    "@tesseract.js-data/mar": ["@tesseract.js-data/mar@1.0.0", "", {}, "sha512-3B83EhpgASO72vWSCqVUWDscEeN5e1vGEEeVrm2HNvu7k7yG/zNK6LRy8T9XlBd5aT7S69vOoHPz7dBcEzXmyQ=="],
+
+    "@tesseract.js-data/ori": ["@tesseract.js-data/ori@1.0.0", "", {}, "sha512-tOcw3LLlxPpKqtGrsqDnXrz2kuVm5gXNbGX7NeycVzid/5VjIm08e9SJrZUJ6el0+f+OzOGu/ViVDEzZc58/sg=="],
+
+    "@tesseract.js-data/pan": ["@tesseract.js-data/pan@1.0.0", "", {}, "sha512-Ta6T8XrXldXxxDq+xQpUKMKsaY9Z14WSbrD1JMoHjQu3ys7+2xJYXtDUWwxe3y3RoifJ+dWXp30q+k6C97pCkw=="],
+
+    "@tesseract.js-data/por": ["@tesseract.js-data/por@1.0.0", "", {}, "sha512-sQ7GqYUgKaMmV0vNujYoXLlXUp2e5RGGkJxQ3L59kUOaupIugLJeb1dqhrfgyb71XQw7ltdSuXdQIoaoS/rpsQ=="],
+
+    "@tesseract.js-data/spa": ["@tesseract.js-data/spa@1.0.0", "", {}, "sha512-9Ln+QKq/TNu4Hy4aOp5b4nXo9U0C6IqJMzNDpAJZe/fNtz6jXG9G/hQgR/Irxj+RGf0M7Xy1MNx1yl4wQUIfeg=="],
+
+    "@tesseract.js-data/tam": ["@tesseract.js-data/tam@1.0.0", "", {}, "sha512-WzseHnA88dfhrGZJ8DWHc2+o3l3L+yA/LTAGHPrpgIUD1I24kfd9dhQ+s8CvxLxa1awr7fdncUsQIqo0p+HRnQ=="],
+
+    "@tesseract.js-data/tel": ["@tesseract.js-data/tel@1.0.0", "", {}, "sha512-mAVHC7M5ZSK+NxC3dvdB6hFf6tAZBU/EU+QOcse1lDm4ca19Sro7flYpXpSNIXujow/jwPUWY4xpbH2Fm3rIUg=="],
 
     "@tmcw/togeojson": ["@tmcw/togeojson@7.1.4", "", {}, "sha512-plPYr+qhVPoRPy7HwbptxPm8r4meK4KzdfLjJXGTxOONir/gIp9oFs5IqSaJLTmpT1/SUD3LLBGBMdg3S540pg=="],
 
@@ -1795,6 +1868,8 @@
     "gzip-size": ["gzip-size@7.0.0", "", { "dependencies": { "duplexer": "^0.1.2" } }, "sha512-O1Ld7Dr+nqPnmGpdhzLmMTQ4vAsD+rHwMm1NLUmoUFFymBOMKxCCrtDxqdBRYXdeEPEi3SyoR4TizJLQrnKBNA=="],
 
     "hachure-fill": ["hachure-fill@0.5.2", "", {}, "sha512-3GKBOn+m2LX9iq+JC1064cSFprJY4jL1jCXTcpnfER5HYE2l/4EfWSGzkPa/ZDBmYI0ZOEj5VHV/eKnPGkHuOg=="],
+
+    "harfbuzzjs": ["harfbuzzjs@1.6.4", "", {}, "sha512-T/PyfhVt1gGR2Tkf5KJUj1DQFkVBXHw552lS1iLEEDhV1Lukb3eq1pk2ov85kgbT2YUiZtJBTak9w+M7YgzUEQ=="],
 
     "has-bigints": ["has-bigints@1.1.0", "", {}, "sha512-R3pbpkcIqv2Pm3dUwgjclDRVmWpTJW2DcMzcIhEXEx1oh/CEMObMm3KLmRJOdvhM7o4uQBnwr8pzRK2sJWIqfg=="],
 

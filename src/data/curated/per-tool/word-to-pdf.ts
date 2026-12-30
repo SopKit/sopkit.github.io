@@ -20,9 +20,11 @@ The text is set anew on proper pages. It is real text that can be searched and c
 
 A report of 1,396 words with two headings, two lists, a table and two pictures became four A4 pages with two bookmarks. The lists kept their numbers, and the pictures were 200 and 100 pixels wide, as in Word. Because letters and spacing differ a little from Word, the line breaks differ as well. A document that just fits on one page there may run to two here. Choose a smaller Text size in that case.
 
-## Hindi, Arabic, Chinese
+## Hindi, Tamil, Arabic, Chinese
 
-The fonts built into this tool cover Latin, Greek and Cyrillic letters. For a document in another script, the browser draws each page as a picture, using the fonts of your device. It looks right, but words in that script cannot be searched. The result tells you when this happened.
+Latin, Greek and Cyrillic letters and nine Indian scripts are written as real text. So a Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Kannada, Malayalam, Punjabi or Odia document can be searched and copied after the conversion. It must be typed in Unicode, as phones and Windows do it. Text in an old font such as Kruti Dev comes out as Latin letters, because that is what such a file holds; convert it to Unicode first.
+
+For a document in another script, such as Arabic or Chinese, the browser draws each page as a picture, using the fonts of your device, and lays the words invisibly over it. Chinese and Japanese can then be searched, Arabic and Hebrew cannot. The result tells you when this happened.
 
 Old .doc files and documents with a password cannot be read. Save them as .docx without a password first.`,
 	features: [
@@ -31,7 +33,7 @@ Old .doc files and documents with a password cannot be read. Save them as .docx 
 		"Keeps lists, tables, links and pictures",
 		"Takes paper size and margins from the document",
 		"Text size and typeface can be changed",
-		"Draws scripts such as Hindi with the fonts of your device",
+		"Real text for Hindi, Tamil, Bengali and other Indian scripts",
 	],
 	howToUse: {
 		name: "How to convert Word to PDF",
@@ -43,6 +45,7 @@ Old .doc files and documents with a password cannot be read. Save them as .docx 
 		],
 	},
 	faqs: [
+		{ question: "Can I convert a Hindi Word file to PDF?", answer: "Yes. Unicode Hindi becomes real text with correctly joined letters, so words can be searched and copied. The same goes for eight more Indian scripts." },
 		{ question: "Why does the PDF look different from Word?", answer: "The text is set again with other fonts, and headers, colors and text boxes are left out. For an exact copy, export from Word or Google Docs." },
 		{ question: "Can I convert a .doc file?", answer: "Not directly. Open it in Word, Google Docs or LibreOffice and save it as .docx." },
 		{ question: "Are page numbers included?", answer: "No, as they are part of the header or footer. Add them afterwards with the page number tool." },

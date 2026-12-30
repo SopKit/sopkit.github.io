@@ -29,7 +29,8 @@ describe("advice on a reading", () => {
 	test("unsure readings name the likely causes", () => {
 		const advice = ocrAdvice("TE Uh UIST 2", 40);
 		expect(advice).toContain("40% sure");
-		expect(advice).toContain("Hindi");
+		expect(advice).toContain("It looked for English");
+		expect(ocrAdvice("TE Uh UIST 2", 40, "Tamil and English")).toContain("It looked for Tamil and English");
 	});
 });
 

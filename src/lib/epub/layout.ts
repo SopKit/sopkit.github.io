@@ -8,6 +8,7 @@ import { EpubError } from "./archive";
 import { normalizeText } from "./characters";
 import type { Align, Block, ImageRef, Inline, ParagraphBlock, TableBlock } from "./content";
 import type { Face, FontSet } from "./fonts";
+import { ShapedFace, shapedOps } from "./indic";
 import type { TocEntry } from "./package";
 
 export interface LayoutOptions {
@@ -604,7 +605,8 @@ export class BookLayout {
 		});
 		if (line.hyphen) {
 			const last = [...segs].reverse().find((s): s is TextSeg => s.kind === "text");
-			if (last) segs.push({ ...last, points: [0x2d], width: widthOf(last.face, [0x2d], last.size) });
+			if (last?.face instanceof ShapedFace) segs.push(...this.textSegs("-", { bold: false, italic: false, mono: false, script: 0 }, last.size));
+			else if (last) segs.push({ ...last, points: [0x2d], width: widthOf(last.face, [0x2d], last.size) });
 		}
 		const free = width - line.width;
 		let stretch = 0;
@@ -670,7 +672,10 @@ export class BookLayout {
 			}
 			this.usedFonts.add(seg.face.name);
 			this.pageFonts.add(seg.face.name);
-			for (const point of seg.points) hex += seg.face.code(point);
+			if (seg.face instanceof ShapedFace) {
+				flushShow();
+				this.ops.push(...shapedOps(seg.face, seg.points, seg.size, seg.rise));
+			} else for (const point of seg.points) hex += seg.face.code(point);
 			x += seg.width;
 			if (stretch && spaces.has(seg)) {
 				show += `<${hex}>${n((-stretch * 1000) / seg.size)}`;

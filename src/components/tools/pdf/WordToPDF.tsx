@@ -49,7 +49,7 @@ export default function WordToPDF() {
 		}
 	};
 
-	/** Hindi, Arabic, Chinese and similar text is drawn by the browser, because the built-in fonts lack those letters. */
+	/** Arabic, Chinese and similar text is drawn by the browser, because the built-in fonts lack those letters. */
 	const drawn = Boolean(loaded && loaded.book.characters.missing > 0);
 	const run = () =>
 		start(async () => {

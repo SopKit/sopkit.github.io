@@ -1,6 +1,7 @@
 /** Browser parts of the EPUB converter: DOMParser, pictures and font files. */
 import type { PreparedImage, ReadNear, Tools } from "./convert";
 import type { FontFiles } from "./fonts";
+import { type IndicFonts, type Shaper, indicScripts } from "./indic";
 import { readPlainPng } from "./png";
 
 /** Larger pictures are scaled down; no page needs more pixels than this. */
@@ -30,6 +31,36 @@ export function loadFonts(): Promise<FontFiles> {
 			throw error;
 		});
 	return fonts;
+}
+
+let shaper: Promise<Shaper> | null = null;
+const indicFiles = new Map<string, Promise<{ regular: Uint8Array; bold: Uint8Array }>>();
+
+/** HarfBuzz and the Noto Sans fonts of the scripts in the text, 0.6 to 1 MB together. Nobody else downloads them. */
+export async function loadIndic(scripts: string[]): Promise<IndicFonts> {
+	const url = "/vendor/harfbuzz/index.mjs";
+	shaper ??= (import(/* webpackIgnore: true */ /* turbopackIgnore: true */ url) as Promise<Shaper>).catch((error) => {
+		shaper = null;
+		throw error;
+	});
+	for (const script of scripts) {
+		if (indicFiles.has(script)) continue;
+		const files = Promise.all([fetchFont(`/vendor/fonts/NotoSans${script}-Regular.ttf`), fetchFont(`/vendor/fonts/NotoSans${script}-Bold.ttf`)]).then(([regular, bold]) => ({ regular, bold }));
+		files.catch(() => indicFiles.delete(script));
+		indicFiles.set(script, files);
+	}
+	const [loaded, ...files] = await Promise.all([shaper, ...scripts.map((script) => indicFiles.get(script))]);
+	return { shaper: loaded, files: new Map(scripts.map((script, i) => [script, files[i]])) };
+}
+
+/** The fonts for these texts: Liberation Sans, and Noto Sans for the Indian scripts that occur in them. */
+export async function loadFontsFor(texts: Iterable<string>): Promise<FontFiles> {
+	const letters = new Set<number>();
+	for (const text of texts) for (const run of text.match(/[\u0900-\u0d7f]+/g) ?? []) for (const letter of run) letters.add(letter.codePointAt(0) as number);
+	const scripts = indicScripts(letters);
+	// Without the extra fonts the words are drawn as pictures, which is better than no file.
+	const [files, indic] = await Promise.all([loadFonts(), scripts.length > 0 ? loadIndic(scripts).catch(() => undefined) : undefined]);
+	return indic ? { ...files, indic } : files;
 }
 
 function isJpeg(b: Uint8Array): boolean {
@@ -170,5 +201,5 @@ export async function prepareImage(bytes: Uint8Array, readNear: ReadNear): Promi
 }
 
 export function browserTools(): Tools {
-	return { parser: new DOMParser(), loadFonts, prepareImage };
+	return { parser: new DOMParser(), loadFonts, loadIndic, prepareImage };
 }

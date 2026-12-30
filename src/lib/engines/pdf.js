@@ -9,6 +9,8 @@ import { explained, lockPdf } from '@/lib/pdf/engine-guards'
 import { copyDetails, keepPages } from '@/lib/pdf/keep-pages'
 import { dropHiddenPages, dropOrphans } from '@/lib/pdf/drop-hidden-pages'
 import { openPdf } from '@/lib/pdf/open-pdf'
+import { layerFonts } from '@/lib/pdf/invisible-font'
+import { OCR_LANGUAGES, likelyOcrLanguage, ocrCodes, tidyLetters } from '@/lib/ocr/languages'
 import { createFields, getAcroForm, listFields, setFieldValues } from './pdf-forms.js'
 
 const pagesField = (label = 'Pages (blank means all)') => ({name:'pages', label, type:'text'})
@@ -305,23 +307,31 @@ async function picturesToPdf(pictures, paperName, signal) {
   return output.save()
 }
 
-function addOcrLayer(page, viewport, font, blocks) {
-  const fontKey = page.node.newFontDictionary(font.name, font.ref)
-  const operators = [pushGraphicsState(), beginText(), setFontAndSize(fontKey, 1), setTextRenderingMode(TextRenderingMode.Invisible)]
-  const allowed = new Set(font.getCharacterSet())
+const ocrLanguage = () => select('language', 'Language of the text', OCR_LANGUAGES.map(({name}) => name), likelyOcrLanguage())
+const ocrNote = 'Reads printed text in 16 languages. The first run loads 3 to 8 MB of recognition files from this site, and each page takes a few seconds.'
+const nothingRead = language => new Error(`No words were recognised on the chosen pages. They may be blank or too faint, or in a language other than ${language}.`)
+
+function addOcrLayer(page, viewport, fontFor, blocks) {
+  const operators = [pushGraphicsState(), beginText(), setTextRenderingMode(TextRenderingMode.Invisible)]
+  const keys = new Map()
+  let current
   let words = 0
   for (const block of blocks ?? []) {
     for (const paragraph of block.paragraphs) {
       for (const line of paragraph.lines) {
         for (const {text, bbox} of line.words) {
           if (!text.trim() || bbox.x1 <= bbox.x0 || bbox.y1 <= bbox.y0) continue
-          const label = Array.from(text.trim(), character => allowed.has(character.codePointAt(0)) ? character : '?').join('')
-          const unitWidth = font.widthOfTextAtSize(label, 1)
+          const {font, code, width:unitWidth} = fontFor(tidyLetters(text.trim()))
           if (unitWidth <= 0) continue
+          if (font !== current) {
+            if (!keys.has(font)) keys.set(font, page.node.newFontDictionary(font.name, font.ref))
+            operators.push(setFontAndSize(keys.get(font), 1))
+            current = font
+          }
           const [x,y] = viewport.convertToPdfPoint(bbox.x0, bbox.y1)
           const [xx,xy] = viewport.convertToPdfPoint(bbox.x1, bbox.y1)
           const [yx,yy] = viewport.convertToPdfPoint(bbox.x0, bbox.y0)
-          operators.push(setTextMatrix((xx - x) / unitWidth, (xy - y) / unitWidth, yx - x, yy - y, x, y), showText(font.encodeText(label)))
+          operators.push(setTextMatrix((xx - x) / unitWidth, (xy - y) / unitWidth, yx - x, yy - y, x, y), showText(code))
           words++
         }
       }
@@ -1022,8 +1032,8 @@ export const pdf = {
   },
   'pdf-ocr-to-text': {
     action:'Read the text',
-    note:'Reads English only. The first run loads about 7 MB of recognition files from this site, and each page takes a few seconds.',
-    ...single([pagesField()], async (values, {signal, onProgress} = {}) => {
+    note:ocrNote,
+    ...single([ocrLanguage(), pagesField()], async (values, {signal, onProgress} = {}) => {
       const {withOcr, readerCount, shareOut, readAnyWay} = await import('./ocr.js')
       const {drawPage, highestDpi} = await import('@/lib/pdf/page-pictures')
       return chosenPages(values, (document, indices, name) => withOcr(signal, async (_, readers) => {
@@ -1041,7 +1051,7 @@ export const pdf = {
           }
           report()
         }, signal)
-        if (!pages.some(page => page.text)) throw new Error('No words were recognised on the chosen pages. They may be blank, too faint, or in a language other than English.')
+        if (!pages.some(page => page.text)) throw nothingRead(values.language)
         const text = pages.length === 1 ? pages[0].text : pages.map(page => `Page ${page.page}\n${page.text}`).join('\n\n')
         const doubtful = pages.filter(page => page.text && page.confidence < 75).map(page => page.page)
         const empty = pages.filter(page => !page.text).map(page => page.page)
@@ -1051,15 +1061,15 @@ export const pdf = {
           empty.length && `No words were found on page ${compactRanges(empty)}.`,
         ].filter(Boolean)
         return [...(notes.length ? [{name:'Please check', text:notes.join('\n')}] : []), result(`${name}-ocr.txt`, text + '\n', 'text/plain;charset=utf-8', {text})]
-      }, onProgress, readerCount(indices.length)))
+      }, onProgress, readerCount(indices.length), ocrCodes(values.language)))
     }),
   },
   'pdf-ocr-searchable': {
     action:'Add text layer',
-    note:'Reads English only. The first run loads about 7 MB of recognition files from this site, and each page takes a few seconds.',
-    ...explained(single([pagesField(), checkbox('skipText','Skip pages with selectable text',true)], async (values, {signal, onProgress} = {}) => {
+    note:ocrNote,
+    ...explained(single([ocrLanguage(), pagesField(), checkbox('skipText','Skip pages with selectable text',true)], async (values, {signal, onProgress} = {}) => {
     const pdf = await readPdf(values.files)
-    const font = await pdf.embedFont(StandardFonts.Helvetica)
+    const fontFor = await layerFonts(pdf, await import('pdf-lib'))
     const {withOcr, readerCount, shareOut, readAnyWay} = await import('./ocr.js')
     return withBrowserPdf(values.files, async document => {
       const chosen = range(values.pages, document.numPages)
@@ -1078,7 +1088,7 @@ export const pdf = {
           const {canvas, viewport} = await pageCanvas(document, index + 1, dpi)
           try {
             const {data, back} = await readAnyWay(reader, canvas, {blocks:true, text:true})
-            const added = addOcrLayer(pdf.getPage(index), {convertToPdfPoint: (x, y) => viewport.convertToPdfPoint(...back(x, y))}, font, data.blocks)
+            const added = addOcrLayer(pdf.getPage(index), {convertToPdfPoint: (x, y) => viewport.convertToPdfPoint(...back(x, y))}, fontFor, data.blocks)
             total += added
             if (added) processed++
           } finally {
@@ -1086,11 +1096,11 @@ export const pdf = {
           }
           report()
         }, signal)
-        if (!total) throw new Error('No words were recognised on the chosen pages. They may be blank, too faint, or in a language other than English.')
+        if (!total) throw nothingRead(values.language)
         const text = total + ' words added across ' + processed + (processed === 1 ? ' page.' : ' pages.')
           + (skipped ? ' ' + skipped + (skipped === 1 ? ' page' : ' pages') + ' skipped because text was already there.' : '')
         return [result(stem(values.files[0].name) + '-searchable.pdf', await pdf.save(), pdfType, {text})]
-      }, onProgress, readerCount(indices.length))
+      }, onProgress, readerCount(indices.length), ocrCodes(values.language))
     })
   })),
   },
@@ -1368,19 +1378,20 @@ export const pdf = {
 
   'text-to-pdf': {
     action:'Make PDF',
-    note:'Latin, Greek and Cyrillic letters and the rupee sign stay text that can be selected. Other scripts, such as Hindi, Arabic or Chinese, are drawn as pictures.',
+    note:'Latin, Greek and Cyrillic letters and Indian scripts such as Hindi stay text that can be selected. Other scripts, such as Arabic or Chinese, are drawn as pictures.',
     ...tool([
       {name:'files',label:'Text file (optional)',type:'file',accept:'.txt,.text,.md,.log,text/plain',required:false}, area('text','Or type or paste text'),
       select('font','Font',['Sans','Serif','Monospace']), ...documentFields, select('orientation','Orientation',['Portrait','Landscape']), numberField('margin','Margin (mm)',20),
     ], async (values, {onProgress} = {}) => {
-      const [{textToPdf, decodeText}, {loadFonts}, {canvasPainter}] = await Promise.all([import('@/lib/pdf/text-to-pdf'), import('@/lib/epub/browser'), import('@/lib/spreadsheet/text-painter')])
+      const [{textToPdf, decodeText}, {loadFontsFor}, {canvasPainter}] = await Promise.all([import('@/lib/pdf/text-to-pdf'), import('@/lib/epub/browser'), import('@/lib/spreadsheet/text-painter')])
       const file = values.files?.[0]
       const name = file ? stem(file.name) : 'text'
       const page = [...(pagePaper[values.paper] || pagePaper.A4)]
       if (values.orientation === 'Landscape') page.reverse()
-      const {bytes, pages, scripts} = await textToPdf(file ? decodeText(new Uint8Array(await file.arrayBuffer())) : values.text ?? '', {
+      const source = file ? decodeText(new Uint8Array(await file.arrayBuffer())) : values.text ?? ''
+      const {bytes, pages, scripts} = await textToPdf(source, {
         page, font:values.font, title:file ? name : '', size:minMax(values.size,6,96,'Font size'), margin:minMax(values.margin,0,100,'Margin') * 72 / 25.4,
-      }, await loadFonts(), canvasPainter(), share => onProgress?.(share * 100))
+      }, await loadFontsFor([source]), canvasPainter(), share => onProgress?.(share * 100))
       return [{name:'Result', text:`${pages} ${pages === 1 ? 'page' : 'pages'}.${scripts.length ? ` These scripts were drawn as pictures and cannot be selected or searched: ${scripts.join('; ')}.` : ' All text can be selected and searched.'}`},
         result(`${name}.pdf`, bytes)]
     }),

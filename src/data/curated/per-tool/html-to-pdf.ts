@@ -11,8 +11,8 @@ You can set breaks yourself. The CSS rules page-break-before: always and break-b
 
 ## Two buttons, two kinds of PDF
 
-- Make PDF draws each page as a picture and lays the words invisibly over it. The layout is exact, words in Latin letters can be searched and copied, and web links can be clicked.
-- Print from the browser opens the normal print window. Choose Save as PDF there. The file is smaller, the text stays sharp at any zoom, and Hindi, Arabic or Chinese text can be searched too. You may have to turn off the date and address that browsers print at the edge.
+- Make PDF draws each page as a picture and lays the words invisibly over it. The layout is exact, the words can be searched and copied in every script that runs from left to right, Hindi and Chinese included, and web links can be clicked.
+- Print from the browser opens the normal print window. Choose Save as PDF there. The file is smaller, the text stays sharp at any zoom, and Arabic or Hebrew text can be searched too. You may have to turn off the date and address that browsers print at the edge.
 
 For an invoice to archive, take the second. For a quick file without another window, take the first.
 

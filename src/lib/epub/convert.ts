@@ -5,15 +5,14 @@
  * stop when the signal is aborted.
  */
 import { EpubArchive, EpubError, LIMITS, resolvePath } from "./archive";
-import { normalizeText, reportCharacters, type CharacterReport } from "./characters";
+import { normalizeText, type CharacterReport } from "./characters";
 import { readChapter, type Block, type ChapterContent, type ImageRef, type Inline } from "./content";
 import { StyleSheet } from "./css";
 import { attr, decodeText, descendants, parseXhtml, rootChild, type DomParserLike } from "./dom";
-import { FontSet, type FontFamily, type FontFiles } from "./fonts";
+import { FontSet, type FontFamily, type FontFiles, type FontLoaders, prepareFonts } from "./fonts";
 import { BookLayout, type PlacedImage } from "./layout";
 import { assertNoDrm, readPackage, type EpubPackage } from "./package";
 import { embedPlainPng, readPlainPng } from "./png";
-import { TrueTypeFont } from "./truetype";
 
 export interface Progress {
 	/** What is happening, for the status line. */
@@ -52,9 +51,8 @@ export interface PreparedImage {
 /** Reads a file of the book by a link relative to the picture; null when it is missing or outside the book. */
 export type ReadNear = (href: string) => Promise<Uint8Array | null>;
 
-export interface Tools {
+export interface Tools extends FontLoaders {
 	parser: DomParserLike;
-	loadFonts: () => Promise<FontFiles>;
 	/** Turns a picture from the book into JPEG or PNG; null when it cannot be shown. */
 	prepareImage: (bytes: Uint8Array, readNear: ReadNear) => Promise<PreparedImage | null>;
 }
@@ -165,14 +163,8 @@ export async function openBook(bytes: Uint8Array, tools: Tools, run: RunOptions 
 		throw new EpubError("empty", "No text or pictures were found in this EPUB, so there is nothing to put in a PDF.");
 	}
 
-	let characters = reportCharacters(counts, () => false);
-	let fonts: FontFiles | null = null;
-	if (characters.needsEmbedded) {
-		fonts = await tools.loadFonts();
-		pacer.check();
-		const font = new TrueTypeFont(fonts.regular);
-		characters = reportCharacters(counts, (point) => font.glyphFor(point) !== 0);
-	}
+	const { fonts, characters } = await prepareFonts(counts, tools);
+	pacer.check();
 	const sum = (pick: (c: ChapterContent) => number) => chapters.reduce((total, c) => total + pick(c), 0);
 	return {
 		archive,
@@ -329,7 +321,7 @@ export async function bookToPdf(book: Book, settings: PdfSettings, tools: Tools,
 export function unsupportedMessage(characters: CharacterReport): string {
 	const names = characters.groups.slice(0, 3).map((g) => g.name).join(", ");
 	const share = Math.round((characters.missing / characters.total) * 100);
-	return `${share}% of this book is written in characters this converter cannot draw: ${names}. It supports the Latin, Greek and Cyrillic alphabets, so no PDF was made.`;
+	return `${share}% of this book is written in characters this converter cannot draw: ${names}. It can write the Latin, Greek and Cyrillic alphabets and nine Indian scripts, so no PDF was made.`;
 }
 
 /** Download name: the title, or the EPUB's own name without its extension. */

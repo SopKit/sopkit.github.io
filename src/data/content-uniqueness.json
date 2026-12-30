@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-30T10:40:46.560Z",
+	"generated": "2026-12-30T15:19:37.466Z",
 	"threshold": 0.4,
 	"minWords": 120,
 	"curated": [
@@ -1481,7 +1481,7 @@
 		},
 		"jpg-to-pdf-exam-forms": {
 			"words": 783,
-			"shared": 0.013
+			"shared": 0.012
 		},
 		"tdee-calculator": {
 			"words": 750,
@@ -1512,8 +1512,8 @@
 			"shared": 0.037
 		},
 		"html-to-pdf": {
-			"words": 679,
-			"shared": 0.016
+			"words": 689,
+			"shared": 0.015
 		},
 		"audio-pitch": {
 			"words": 695,
@@ -1937,7 +1937,7 @@
 		},
 		"fancy-to-plain-text": {
 			"words": 716,
-			"shared": 0.001
+			"shared": 0
 		},
 		"pdf-bookmarks-export": {
 			"words": 600,
@@ -2480,7 +2480,7 @@
 			"shared": 0.009
 		},
 		"csv-unpivot": {
-			"words": 387,
+			"words": 392,
 			"shared": 0.03
 		},
 		"svg-viewer": {
@@ -2713,11 +2713,11 @@
 		},
 		"readability-score": {
 			"words": 819,
-			"shared": 0.001
+			"shared": 0
 		},
 		"pdf-ocr-searchable": {
-			"words": 855,
-			"shared": 0.009
+			"words": 922,
+			"shared": 0.035
 		},
 		"fetch-generator": {
 			"words": 710,
@@ -2740,8 +2740,8 @@
 			"shared": 0.011
 		},
 		"pdf-ocr-to-text": {
-			"words": 592,
-			"shared": 0.005
+			"words": 700,
+			"shared": 0.041
 		},
 		"power-converter": {
 			"words": 539,
@@ -3109,7 +3109,7 @@
 		},
 		"background-remover": {
 			"words": 911,
-			"shared": 0.012
+			"shared": 0.011
 		},
 		"binary-to-decimal-converter": {
 			"words": 523,
@@ -3272,8 +3272,8 @@
 			"shared": 0.008
 		},
 		"epub-to-pdf": {
-			"words": 1182,
-			"shared": 0.015
+			"words": 1294,
+			"shared": 0.016
 		},
 		"ffmpeg-command-generator": {
 			"words": 709,
@@ -3396,8 +3396,8 @@
 			"shared": 0.012
 		},
 		"image-ocr": {
-			"words": 710,
-			"shared": 0.016
+			"words": 899,
+			"shared": 0.026
 		},
 		"image-pad-square": {
 			"words": 593,
@@ -3936,8 +3936,8 @@
 			"shared": 0.032
 		},
 		"pptx-to-pdf": {
-			"words": 643,
-			"shared": 0.013
+			"words": 652,
+			"shared": 0.016
 		},
 		"profile-picture-maker": {
 			"words": 603,
@@ -4248,8 +4248,8 @@
 			"shared": 0.016
 		},
 		"text-to-pdf": {
-			"words": 624,
-			"shared": 0.029
+			"words": 651,
+			"shared": 0.039
 		},
 		"text-to-tags-converter": {
 			"words": 603,
@@ -4556,8 +4556,8 @@
 			"shared": 0
 		},
 		"word-to-pdf": {
-			"words": 584,
-			"shared": 0.03
+			"words": 693,
+			"shared": 0.032
 		},
 		"working-days-calculator": {
 			"words": 661,
@@ -4584,8 +4584,8 @@
 			"shared": 0.029
 		},
 		"xlsx-to-pdf": {
-			"words": 1010,
-			"shared": 0.018
+			"words": 1022,
+			"shared": 0.024
 		},
 		"xml-formatter": {
 			"words": 553,

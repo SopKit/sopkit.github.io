@@ -1,10 +1,9 @@
-import { type CharacterReport, normalizeText, reportCharacters } from "@/lib/epub/characters";
+import { normalizeText } from "@/lib/epub/characters";
 import { type Inline, readChapter } from "@/lib/epub/content";
 import { type Book, bookToPdf, type PdfSettings, type Tools } from "@/lib/epub/convert";
 import { StyleSheet } from "@/lib/epub/css";
 import { parseXhtml, rootChild } from "@/lib/epub/dom";
-import type { FontFiles } from "@/lib/epub/fonts";
-import { TrueTypeFont } from "@/lib/epub/truetype";
+import { prepareFonts } from "@/lib/epub/fonts";
 import { PdfFileError } from "./open-pdf";
 
 /**
@@ -47,13 +46,7 @@ export async function htmlToBook({ html, css, images, title, author, language }:
 		if (block.type === "paragraph") block.inlines.forEach(read);
 		else if (block.type === "table") for (const row of block.rows) for (const cell of row) cell.inlines.forEach(read);
 	}
-	let characters: CharacterReport = reportCharacters(counts, () => false);
-	let fonts: FontFiles | null = null;
-	if (characters.needsEmbedded) {
-		fonts = await tools.loadFonts();
-		const font = new TrueTypeFont(fonts.regular);
-		characters = reportCharacters(counts, (point) => font.glyphFor(point) !== 0);
-	}
+	const { fonts, characters } = await prepareFonts(counts, tools);
 	return {
 		archive: { read: async (path: string) => images.get(path) ?? null } as unknown as Book["archive"],
 		info: { version: "", title, authors: author ? [author] : [], language: language ?? "", spine: [], manifest: new Map(), coverImage: null, fixedLayout: false, toc: [], tocSource: "none" },

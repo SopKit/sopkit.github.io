@@ -31,7 +31,9 @@ Page numbers count the PDF's pages. They will not match a printed edition, so do
 
 ## Alphabets
 
-The fonts cover Latin letters, including Polish, Czech and Turkish, along with Greek and Cyrillic. Devanagari, Arabic, Hebrew, Chinese, Japanese, Korean, Thai, Tamil and other scripts are not supported. The book is checked when you open it. A few foreign words print as empty boxes, and you are told which characters are affected and how many there are. If more than a quarter of the text could not be drawn, no PDF is made. Vietnamese and ancient Greek letters lose accents the font does not have, and that is counted too.
+The fonts cover Latin letters, including Polish, Czech and Turkish, along with Greek and Cyrillic. Nine Indian scripts work too: Devanagari for Hindi, Marathi and Sanskrit, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada and Malayalam. Joined letters and vowel signs are shaped as they should be, and the words stay text that you can search and copy. We compared a test page with the same page in Chrome, and the letters matched.
+
+Arabic, Urdu, Hebrew, Chinese, Japanese, Korean, Thai and other scripts are not supported. The book is checked when you open it. A few foreign words print as empty boxes, and you are told which characters are affected and how many there are. If more than a quarter of the text could not be drawn, no PDF is made. Vietnamese and ancient Greek letters lose accents the font does not have, and that is counted too.
 
 ## Copy-protected books
 
@@ -50,6 +52,7 @@ Books from most big shops and library loans are locked with DRM. Their pages are
 		"Turns the table of contents into PDF bookmarks and keeps links and footnotes clickable",
 		"A4, A5, US Letter or 6 × 9 in pages, text from 9 to 20 pt and three margin widths",
 		"Times or Liberation Sans type, justified or left aligned, with optional page numbers",
+		"Real text for Hindi, Bengali, Tamil and six more Indian scripts",
 		"Tells you before converting which characters, formulas or damaged parts will not come through",
 		"Recognises DRM and says so plainly instead of producing garbage",
 	],
@@ -68,7 +71,8 @@ Books from most big shops and library loans are locked with DRM. Their pages are
 		{ question: "Can I convert an EPUB I bought or borrowed from a library?", answer: "Only if it has no DRM. Many shop and library books are encrypted for one app or account; the converter detects this and stops, and it cannot remove the protection." },
 		{ question: "Will the PDF have a clickable table of contents?", answer: "Yes, as bookmarks in the side panel of your PDF reader. If the book includes a contents page of its own, the links on it work too." },
 		{ question: "Why does the PDF look different from my e-reader?", answer: "An EPUB is laid out fresh by every app. This converter uses its own plain typesetting and does not copy the book's fonts, colours or decorations." },
-		{ question: "Why does my book show empty boxes or get refused?", answer: "It contains characters the fonts do not have. Latin, Greek and Cyrillic work, but Hindi, Arabic, Hebrew, Chinese, Japanese, Korean and most other scripts do not." },
+		{ question: "Why does my book show empty boxes or get refused?", answer: "It contains characters the fonts do not have. Latin, Greek, Cyrillic and nine Indian scripts work, but Arabic, Hebrew, Chinese, Japanese, Korean and most other scripts do not." },
+		{ question: "Can I convert a Hindi EPUB to PDF?", answer: "Yes. Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Kannada, Malayalam, Punjabi and Odia books become PDFs with real text. The fonts for the script are loaded when you open such a book, 0.1 to 0.5 MB." },
 		{ question: "How many pages will my book have?", answer: "Moby-Dick, with 212,885 words, gives about 500 words per page on A4 at 12 pt and about 330 on a 6 × 9 in page at 11 pt. Divide your book's word count, shown after opening, by that number for a first guess." },
 		{ question: "Does it work with a Kindle book?", answer: "No. Kindle files use other formats such as AZW and KFX, and are usually copy-protected. Only EPUB files can be opened here." },
 	],

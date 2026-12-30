@@ -1,6 +1,7 @@
 /** Text of PowerPoint shapes: inherited styles, bullets, line breaks and drawing. */
 import { isRightToLeft } from "../epub/characters";
 import { type InkStyle, PageInk } from "../pdf/page-ink";
+import { syllables } from "../epub/indic";
 import { attr, type Colour, EMU, find, fillNode, flag, flatColour, kids, num, type Palette, type Part, readColour, readFill, relId } from "./package";
 
 /** Fonts that a PDF made here has to replace: closest family and how wide their letters are against it. */
@@ -280,7 +281,7 @@ export class TextFlow {
 				if (wrap && piece.width > room - start && piece.text.trim()) {
 					// Longer than a whole line: a web address or a table cell that is very narrow.
 					let part = "";
-					for (const char of piece.text) {
+					for (const char of syllables(piece.text)) {
 						if (part && start + at + ink.width(part + char, piece.style) > room) {
 							line.push({ ...piece, text: part, width: ink.width(part, piece.style) });
 							push(false);

@@ -6,7 +6,7 @@ import { getToolByRoute } from "@/lib/tools";
 
 export const metadata = generateToolMetadata({
 	name: "Image to Text (OCR)",
-	description: "Copy printed English text out of photos, scans and screenshots. The OCR runs in your browser after a 4.5 MB download. No Hindi or handwriting.",
+	description: "Copy text out of photos, scans and screenshots. Reads print in Hindi, English, Tamil, Bengali and 12 more languages in your browser. No upload.",
 	route: "/image-ocr",
 	category: "image",
 });

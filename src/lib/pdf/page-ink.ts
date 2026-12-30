@@ -1,13 +1,13 @@
 /**
  * Writes text, shapes and pictures into PDF pages. Text is real text that can
- * be searched and copied: Liberation Sans for Latin, Greek and Cyrillic, and
- * Courier for code. Scripts that these fonts lack are drawn as small pictures
+ * be searched and copied: Liberation Sans for Latin, Greek and Cyrillic, Noto
+ * Sans for Indian scripts and Courier for code. Scripts that these fonts lack are drawn as small pictures
  * with the fonts of the visitor's device.
  */
 import type { PDFDocument, PDFName, PDFRef } from "pdf-lib";
-import { baseLetter, isAccentMark, isRightToLeft, normalizeText, reportCharacters, winAnsiByte } from "../epub/characters";
-import { type FaceRun, type FontFiles, FontSet } from "../epub/fonts";
-import { TrueTypeFont } from "../epub/truetype";
+import { baseLetter, isAccentMark, normalizeText, reportCharacters, winAnsiByte } from "../epub/characters";
+import { type FaceRun, type FontFiles, FontSet, drawable } from "../epub/fonts";
+import { ShapedFace, shapedOps } from "../epub/indic";
 import { RUPEE, RUPEE_CODE, RUPEE_WIDTH, rupeeFont } from "../spreadsheet/rupee";
 import type { TextPainter } from "../spreadsheet/sheet-pdf";
 
@@ -40,6 +40,8 @@ type Lib = typeof import("pdf-lib");
 export const f = (value: number) => (Math.round(value * 1000) / 1000).toString();
 export const rgb = (hex: string) => [0, 2, 4].map((at) => f(Number.parseInt(hex.slice(at, at + 2), 16) / 255 || 0)).join(" ");
 
+const INDIC = /[\u0900-\u0d7f]/;
+
 /** Characters that must be drawn one by one because their script has no spaces. */
 const NO_SPACES = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303f\uff00-\uffef]/u;
 
@@ -54,7 +56,7 @@ export class PageInk {
 	private readonly names = new Map<PDFRef, string>();
 	private readonly widths = new Map<string, Map<string, number>>();
 	private readonly covered = new Map<string, boolean>();
-	private readonly regular: TrueTypeFont;
+	private readonly canDraw: (codePoint: number) => boolean;
 	/** Characters that were drawn as pictures or not at all, with how often. */
 	readonly missing = new Map<number, number>();
 
@@ -66,7 +68,7 @@ export class PageInk {
 		files: FontFiles,
 		private readonly painter: TextPainter | null,
 	) {
-		this.regular = new TrueTypeFont(files.regular);
+		this.canDraw = drawable(files);
 	}
 
 	static async create(pdf: PDFDocument, lib: Lib, files: FontFiles, painter: TextPainter | null): Promise<PageInk> {
@@ -79,8 +81,7 @@ export class PageInk {
 		if (ok === undefined) {
 			const c = char.codePointAt(0) ?? 0;
 			const base = baseLetter(c);
-			const has = (code: number) => this.regular.glyphFor(code) !== 0 && !isRightToLeft(code);
-			ok = c < 33 || c === 0xa0 || c === RUPEE || has(c) || isAccentMark(c) || (base !== 0 && has(base));
+			ok = c < 33 || c === 0xa0 || c === RUPEE || this.canDraw(c) || isAccentMark(c) || (base !== 0 && this.canDraw(base));
 			this.covered.set(char, ok);
 		}
 		return ok;
@@ -130,11 +131,14 @@ export class PageInk {
 		const key = `${style.bold ? "b" : ""}${style.italic ? "i" : ""}${style.mono ? "m" : ""}${style.serif ? "s" : ""}`;
 		let known = this.widths.get(key);
 		if (!known) this.widths.set(key, (known = new Map()));
+		const widthOf = (part: string) => this.runs(part, style).reduce((sum, run) => sum + run.codePoints.reduce((w, c) => w + run.face.width(c), 0), 0);
 		let total = 0;
-		for (const char of normalizeText(text)) {
+		// Letters of Indian scripts join, so a word is measured as a whole.
+		const plain = normalizeText(text);
+		for (const char of INDIC.test(plain) ? plain.split(/(\u20b9|\s+)/).filter(Boolean) : plain) {
 			let width = known.get(char);
 			if (width === undefined) {
-				width = char.codePointAt(0) === RUPEE ? RUPEE_WIDTH : this.runs(char, style).reduce((sum, run) => sum + run.codePoints.reduce((w, c) => w + run.face.width(c), 0), 0);
+				width = char.codePointAt(0) === RUPEE ? RUPEE_WIDTH : widthOf(char);
 				known.set(char, width);
 			}
 			total += width;
@@ -177,6 +181,8 @@ export class PageInk {
 		else {
 			this.count(value);
 			const parts: string[] = [];
+			const stretch = style.stretch ?? 1;
+			const spaced = style.spacing ? `${f(style.spacing / stretch)} Tc` : "";
 			for (const [index, piece] of normalizeText(value).split(String.fromCodePoint(RUPEE)).entries()) {
 				if (index) {
 					const name = style.bold ? "Rb" : "R";
@@ -187,11 +193,13 @@ export class PageInk {
 				for (const { face, codePoints } of this.runs(piece, style)) {
 					this.fontsOnPage.add(face.name);
 					this.used.add(face.name);
-					parts.push(`/${face.name} ${f(style.size)} Tf <${codePoints.map((c) => face.code(c)).join("")}> Tj`);
+					parts.push(`/${face.name} ${f(style.size)} Tf`);
+					if (!(face instanceof ShapedFace)) parts.push(`<${codePoints.map((c) => face.code(c)).join("")}> Tj`);
+					// Extra space between letters would tear joined ones apart.
+					else parts.push(...(spaced ? ["0 Tc", ...shapedOps(face, codePoints, style.size), spaced] : shapedOps(face, codePoints, style.size)));
 				}
 			}
-			const stretch = style.stretch ?? 1;
-			this.ops.push(`BT ${stretch !== 1 ? `${f(stretch * 100)} Tz ` : ""}${style.spacing ? `${f(style.spacing / stretch)} Tc ` : ""}${f(x)} ${f(y)} Td ${parts.join(" ")} ET`);
+			this.ops.push(`BT ${stretch !== 1 ? `${f(stretch * 100)} Tz ` : ""}${spaced && `${spaced} `}${f(x)} ${f(y)} Td ${parts.join(" ")} ET`);
 		}
 		if (style.underline) this.ops.push(`${f(x)} ${f(y - style.size * 0.14)} ${f(width)} ${f(style.size * 0.06)} re f`);
 		if (style.strike) this.ops.push(`${f(x)} ${f(y + style.size * 0.26)} ${f(width)} ${f(style.size * 0.05)} re f`);

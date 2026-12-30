@@ -1,8 +1,9 @@
+import { OCR_BYTES, cleanReading } from '../ocr/languages';
+
 const workerPath = '/vendor/tesseract/worker.min.js';
-const languagePath = '/vendor/tesseract/eng.traineddata.gz';
-/** Sizes after unpacking, for the progress bar: a compressed answer does not say how long it will be. */
+const languagePath = code => `/vendor/tesseract/${code}.traineddata.gz`;
+/** Size after unpacking, for the progress bar: a compressed answer does not say how long it will be. */
 const CORE_BYTES = 3_900_000;
-const LANGUAGE_BYTES = 2_953_000;
 
 /** A tiny module with one SIMD instruction. Browsers without SIMD (before 2021, Safari before 16.4) reject it. */
 const SIMD_TEST = [0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11];
@@ -15,12 +16,13 @@ export const corePath = () => WebAssembly.validate(new Uint8Array(SIMD_TEST))
 const absolute = path => new URL(path, location.origin).href;
 
 /**
- * Loads the two large files into the browser's cache, where the worker finds them, because the worker itself
+ * Loads the engine and the data of its languages into the browser's cache, where the worker finds them, because the worker itself
  * does not report how far a download is.
  */
-async function download(core, signal, onProgress) {
+async function download(core, languages, signal, onProgress) {
   const label = 'Downloading the reading engine';
   const startedAt = performance.now();
+  const total = languages.reduce((sum, code) => sum + (OCR_BYTES[code] ?? 0), CORE_BYTES);
   let received = 0;
   const load = async path => {
     let response;
@@ -35,10 +37,10 @@ async function download(core, signal, onProgress) {
     for (let part = await reader.read(); !part.done; part = await reader.read()) {
       received += part.value.length;
       // Files that are already in the cache arrive at once and need no progress bar.
-      if (performance.now() - startedAt > 300) onProgress?.(Math.min(99, received / (CORE_BYTES + LANGUAGE_BYTES) * 100), label);
+      if (performance.now() - startedAt > 300) onProgress?.(Math.min(99, received / total * 100), label);
     }
   };
-  await Promise.all([load(core), load(languagePath)]);
+  await Promise.all([load(core), ...languages.map(code => load(languagePath(code)))]);
 }
 
 /**
@@ -90,13 +92,14 @@ const SURE = 60;
  * turned, so upright pages take no longer. `back` leads from the places in `data` to the page as it was given.
  */
 export async function readAnyWay(reader, canvas, output) {
-  let best = {data: (await reader.recognize(canvas, {}, output)).data, back: turnBack(0)};
+  const read = async picture => cleanReading((await reader.recognize(picture, {}, {text: true, blocks: true, ...output})).data);
+  let best = {data: await read(canvas), back: turnBack(0)};
   // No marks at all: an empty page, whichever way it is turned.
   if (best.data.confidence >= SURE || !best.data.text.trim()) return best;
   for (const quarters of [1, 3, 2]) {
     const copy = turned(canvas, quarters);
     try {
-      const {data} = await reader.recognize(copy, {}, output);
+      const data = await read(copy);
       if (data.confidence > best.data.confidence + 10) best = {data, back: turnBack(quarters, canvas.width, canvas.height)};
     } finally {
       copy.width = 0;
@@ -107,13 +110,13 @@ export async function readAnyWay(reader, canvas, output) {
 }
 
 /**
- * Runs `run` with `count` English reading workers and closes them afterwards. `run` gets the first one, and the
- * list of all. `onProgress` hears about the download.
+ * Runs `run` with `count` reading workers for the languages (codes such as 'eng') and closes them afterwards. `run`
+ * gets the first one, and the list of all. `onProgress` hears about the download.
  */
-export async function withOcr(signal, run, onProgress, count = 1) {
+export async function withOcr(signal, run, onProgress, count = 1, languages = ['eng']) {
   signal?.throwIfAborted();
   const core = corePath();
-  const [{ createWorker, OEM }] = await Promise.all([import('tesseract.js'), download(core, signal, onProgress)]);
+  const [{ createWorker, OEM }] = await Promise.all([import('tesseract.js'), download(core, languages, signal, onProgress)]);
   signal?.throwIfAborted();
   let rejectJob;
   const interrupted = new Promise((_, reject) => { rejectJob = reject; });
@@ -121,7 +124,7 @@ export async function withOcr(signal, run, onProgress, count = 1) {
   signal?.addEventListener('abort', onAbort, { once: true });
   const workers = [];
   let isOver = false;
-  const start = errorHandler => createWorker('eng', OEM.LSTM_ONLY, {
+  const start = errorHandler => createWorker([...languages], OEM.LSTM_ONLY, {
     workerPath: absolute(workerPath),
     workerBlobURL: false,
     corePath: absolute(core),
