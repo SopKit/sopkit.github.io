@@ -270,7 +270,12 @@ export async function identifyFile(file: Blob & { name?: string }): Promise<File
 	return make("other-ending", `The content is ${article} ${found.label}. The .${ending} ending does not stand for a type this page knows.`);
 }
 
-export async function sha256(file: Blob): Promise<string> {
-	const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
-	return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+export async function sha256(file: Blob, signal?: AbortSignal): Promise<string> {
+	const { openFileHasher } = await import("@/lib/security/file-checksum");
+	const hasher = openFileHasher(signal);
+	try {
+		return (await hasher.digest(file, ["SHA-256"]))["SHA-256"] ?? "";
+	} finally {
+		hasher.close();
+	}
 }

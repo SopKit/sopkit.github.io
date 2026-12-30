@@ -5,7 +5,7 @@ import type { ManualToolContent } from "../../tool-manual-content";
 export const content: ManualToolContent = {
 	whatItIs: `Check whether a downloaded file is complete and unchanged: choose it, paste the checksum from the download page, and the first line of the result says MATCH or NO MATCH. Without a published value the page simply calculates the checksum, for SHA-256, SHA-512, SHA-384, SHA-1, MD5, SHA3-256 or SHA3-512.
 
-The file is read in pieces, so its size is not limited by memory. A disc image of 2.5 GB took 36 seconds on our test machine.
+The file is read in pieces, so its size is not limited by memory. A file of 2.5 GB took 16 seconds on our test machine.
 
 ## What you can paste
 

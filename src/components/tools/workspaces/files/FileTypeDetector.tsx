@@ -21,20 +21,16 @@ const VERDICTS: Record<FileFinding["verdict"], string> = { match: "Name fits", m
 
 function Checksum({ file }: { file: File }) {
 	const [state, setState] = useState<{ value: string; note: string; busy: boolean }>({ value: "", note: "", busy: false });
-	const alive = useRef(true);
-	useEffect(() => {
-		alive.current = true;
-		return () => {
-			alive.current = false;
-		};
-	}, []);
+	const job = useRef<AbortController | null>(null);
+	useEffect(() => () => job.current?.abort(), []);
 	const run = async () => {
 		setState({ value: "", note: "", busy: true });
-		const next = await sha256(file).then(
+		const { signal } = (job.current = new AbortController());
+		const next = await sha256(file, signal).then(
 			(value) => ({ value, note: "", busy: false }),
-			() => ({ value: "", note: "This file is too large for the browser's memory, or it was moved. The checksum could not be made.", busy: false }),
+			() => ({ value: "", note: "The checksum could not be made. The file may have been moved, changed or deleted after you chose it.", busy: false }),
 		);
-		if (alive.current) setState(next);
+		if (!signal.aborted) setState(next);
 	};
 	return state.value ? (
 		<div className="space-y-2">

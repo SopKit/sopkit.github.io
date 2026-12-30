@@ -1,5 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { checksumReport, FILE_ALGORITHMS, hashFile, readPublished } from "@/lib/security/file-checksum";
+import { type DigestOptions, digestFile } from "@/lib/security/digest-file";
+import { checksumReport, FILE_ALGORITHMS, type FileAlgorithm, openFileHasher, readPublished, wholeFileLimit } from "@/lib/security/file-checksum";
+import { readSums } from "@/lib/security/sums-module";
 
 /** Digests of "abc" from RFC 1321, FIPS 180-4 and FIPS 202. */
 const ABC: Record<(typeof FILE_ALGORITHMS)[number], string> = {
@@ -12,6 +14,14 @@ const ABC: Record<(typeof FILE_ALGORITHMS)[number], string> = {
 	"SHA3-512": "b751850b1a57168a5693cd924b6b096e08f621827444f70d884f5d0240d2712e10e116e9192af3c91a7ec57647e3934057340b4cf408d5a56592f8274eec53f0",
 };
 const abc = (name = "abc.txt") => new File(["abc"], name);
+const hashFile = async (file: Blob, algorithm: FileAlgorithm, options: DigestOptions = { wholeFileLimit: 1e9 }) => (await digestFile(file, [algorithm], options))[algorithm];
+/** Another implementation: the one built into Bun. */
+const reference = (algorithm: string, data: Uint8Array) => new Bun.CryptoHasher(algorithm.toLowerCase().replace(/^sha-/, "sha") as "sha256").update(data).digest("hex");
+const noise = (length: number) => {
+	const data = new Uint8Array(length);
+	for (let at = 0; at < length; at += 65536) crypto.getRandomValues(data.subarray(at, at + 65536));
+	return data;
+};
 
 describe("file hashes", () => {
 	test("match the published digests, in one piece and piece by piece", async () => {
@@ -37,6 +47,60 @@ describe("file hashes", () => {
 		let read = 0;
 		expect(await hashFile(new Blob(parts), "SHA-512", { wholeFileLimit: 0, onBytes: (count) => (read += count) })).toBe(own.digest("hex"));
 		expect(read).toBe(150 * 65536);
+	});
+
+	test("lengths around the block sizes, in JavaScript and in the module", async () => {
+		const sums = await readSums(await Bun.file("wasm-src/sums/sums.wasm").arrayBuffer());
+		for (const length of [0, 1, 55, 56, 63, 64, 65, 71, 72, 73, 111, 112, 127, 128, 129, 135, 136, 137, 262_143, 262_144, 262_145, 1_000_000]) {
+			const data = noise(length);
+			for (const algorithm of FILE_ALGORITHMS) {
+				const expected = reference(algorithm, data);
+				expect(await hashFile(new Blob([data]), algorithm, {})).toBe(expected);
+				const hash = sums.start(algorithm);
+				if (!hash) continue;
+				// Pieces of an odd length, so that blocks lie across their ends.
+				for (let at = 0; at < length; at += 99_991) hash.update(data.subarray(at, at + 99_991));
+				expect(Buffer.from(hash.digest()).toString("hex")).toBe(expected);
+			}
+		}
+		expect(sums.start("MD5")).toBeUndefined();
+	});
+
+	test("all checksums in one pass, in a worker", async () => {
+		const data = noise(9_000_001);
+		const hasher = openFileHasher();
+		let read = 0;
+		const digests = await hasher.digest(new Blob([data]), FILE_ALGORITHMS, { onBytes: (count) => (read += count) });
+		for (const algorithm of FILE_ALGORITHMS) expect(digests[algorithm]).toBe(reference(algorithm, data));
+		expect(read).toBe(data.length);
+		const next = await hasher.digest(new Blob([data.subarray(5)]), ["MD5"]);
+		expect(next).toEqual({ MD5: reference("MD5", data.subarray(5)) });
+		hasher.close();
+	});
+
+	test("without a worker, and after cancelling", async () => {
+		const data = noise(3_000_000);
+		const { Worker } = globalThis;
+		try {
+			// @ts-expect-error: an old browser
+			globalThis.Worker = undefined;
+			expect(await openFileHasher().digest(new Blob([data]), ["SHA-256"])).toEqual({ "SHA-256": reference("SHA-256", data) });
+		} finally {
+			globalThis.Worker = Worker;
+		}
+		const job = new AbortController();
+		const pending = openFileHasher(job.signal).digest(new Blob([data]), ["SHA3-512"]);
+		job.abort(new Error("stop"));
+		await expect(pending).rejects.toThrow("stop");
+	});
+
+	test("the memory for whole files follows the device", () => {
+		const MB = 1024 * 1024;
+		expect(wholeFileLimit({ userAgent: "Mozilla/5.0 (iPhone; ...)" })).toBe(64 * MB);
+		expect(wholeFileLimit({ deviceMemory: 8, userAgent: "Windows" })).toBe(512 * MB);
+		expect(wholeFileLimit({ deviceMemory: 8, userAgent: "Linux; Android 15" })).toBe(256 * MB);
+		expect(wholeFileLimit({ deviceMemory: 0.5, userAgent: "Linux; Android 9" })).toBe(16 * MB);
+		expect(wholeFileLimit({ deviceMemory: 32, userAgent: "Windows" })).toBe(1024 * MB);
 	});
 });
 
