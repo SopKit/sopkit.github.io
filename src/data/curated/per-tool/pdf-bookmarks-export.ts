@@ -37,7 +37,7 @@ Many PDFs have none. A contents page inside the document is ordinary text with l
 	howToUse: {
 		name: "How to export bookmarks from a PDF",
 		steps: [
-			{ name: "Load the PDF", text: "Drop it on the PDF file box, with its Open password if it needs one." },
+			{ name: "Load the PDF", text: "Drop it on the PDF file box and type its password if the box asks for one." },
 			{ name: "Press Export bookmarks", text: "The outline is shown right away with all levels." },
 			{ name: "Copy or download", text: "Copy takes the text version. The TXT, CSV and JSON files can be saved one by one or together." },
 		],

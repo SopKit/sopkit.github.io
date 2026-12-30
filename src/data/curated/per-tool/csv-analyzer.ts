@@ -33,7 +33,7 @@ The standard deviation is the one for a sample, with n - 1, as STDEV.S in Excel 
 		steps: [
 			{ name: "Open the file", text: "Or paste the rows, header first." },
 			{ name: "State the date order", text: "Keep the option on if 01/02/2026 means 1 February." },
-			{ name: "Run it", text: "Press Run CSV Analyzer." },
+			{ name: "Run it", text: "Press Show result." },
 			{ name: "Go through the columns", text: "Compare each kind with what you expect." },
 		],
 	},

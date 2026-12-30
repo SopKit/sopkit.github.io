@@ -37,7 +37,7 @@ The rules come from Google's libphonenumber, which Android uses as well.`,
 		steps: [
 			{ name: "Enter the number", text: "One on each line, with + and the country code if you have it." },
 			{ name: "Set the country", text: "Two letters, used for numbers without +." },
-			{ name: "Run it", text: "Press Run Phone Number Parser." },
+			{ name: "Run it", text: "Press Parse." },
 			{ name: "Copy e164", text: "Store this form in your database." },
 		],
 	},

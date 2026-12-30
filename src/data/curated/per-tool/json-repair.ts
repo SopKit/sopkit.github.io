@@ -37,7 +37,7 @@ If the same source sends broken JSON again and again, change the source. In Pyth
 		name: "How to repair broken JSON",
 		steps: [
 			{ name: "Paste the text", text: "The whole output, fences included." },
-			{ name: "Run it", text: "Press Run JSON Repair." },
+			{ name: "Run it", text: "Press Repair JSON." },
 			{ name: "Compare the end", text: "Make sure that no entries are missing if the source was cut off." },
 			{ name: "Go on", text: "Copy the result or put it into the formatter for a clean layout." },
 		],

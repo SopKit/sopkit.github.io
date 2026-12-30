@@ -29,7 +29,7 @@ Keep the original. Edit that file, and minify again before you upload.`,
 		name: "How to minify CSS",
 		steps: [
 			{ name: "Paste the CSS", text: "Put the content of your .css file into Input." },
-			{ name: "Run it", text: "Press Run CSS Minifier." },
+			{ name: "Run it", text: "Press Minify CSS." },
 			{ name: "Look at the size", text: "The second result shows bytes and percent." },
 			{ name: "Save", text: "Download minified.css and keep the original for later changes." },
 		],

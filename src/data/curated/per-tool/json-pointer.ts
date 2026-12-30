@@ -33,7 +33,7 @@ Large numbers in the answer keep all their digits.`,
 		steps: [
 			{ name: "Paste the document", text: "Put it into the first field." },
 			{ name: "Write the pointer", text: "Start with a slash and add one step per level." },
-			{ name: "Run it", text: "Press Run JSON Pointer." },
+			{ name: "Run it", text: "Press Show result." },
 			{ name: "Shorten it if it fails", text: "Remove the last step until you get a result." },
 		],
 	},

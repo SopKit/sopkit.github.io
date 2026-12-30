@@ -37,7 +37,7 @@ Emoji written as two codes, \\ud83d\\ude00, become one character. One half alone
 		name: "How to unescape a JSON string",
 		steps: [
 			{ name: "Paste the string", text: "Copy it from the log or the response." },
-			{ name: "Run it", text: "Press Run JSON Unescape." },
+			{ name: "Run it", text: "Press Unescape JSON." },
 			{ name: "Look for backslashes", text: "If there are still many, run the result again." },
 			{ name: "Copy or save", text: "The plain text is in text.txt." },
 		],

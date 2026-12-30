@@ -45,7 +45,7 @@ Each picture keeps its own name with the ending of the new format. If photo.jpg 
 			{ name: "Set the size", text: "Choose Pixels or Percentage under Resize by. Leave Width and Height empty to keep the size." },
 			{ name: "Choose format and quality", text: "Set Output format and Quality (%). Same as original with 85 is a safe start." },
 			{ name: "Process images", text: "Press the button and read the Summary for skipped files and the total size." },
-			{ name: "Download", text: "Take single files, or press Download All for the ZIP." },
+			{ name: "Download", text: "Take single files, or press Download all for the ZIP." },
 		],
 	},
 	faqs: [

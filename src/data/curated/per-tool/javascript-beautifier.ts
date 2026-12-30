@@ -30,7 +30,7 @@ Minified files get their line breaks back, though the short names remain. For pa
 		steps: [
 			{ name: "Paste the code", text: "Put a file or a snippet into Input." },
 			{ name: "Choose the language", text: "Set Language to JavaScript, JSX, TypeScript or TSX." },
-			{ name: "Run it", text: "Press Run JavaScript Beautifier." },
+			{ name: "Run it", text: "Press Beautify JavaScript." },
 			{ name: "Copy or save", text: "Take the text or download the file with the right ending." },
 		],
 	},

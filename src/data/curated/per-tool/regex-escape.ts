@@ -34,7 +34,7 @@ Inside square brackets most of the signs are harmless. Extra backslashes do no h
 		steps: [
 			{ name: "Paste the text", text: "Enter exactly what you want to find." },
 			{ name: "Decide about the slash", text: "Keep the option on for /pattern/, switch it off for new RegExp()." },
-			{ name: "Run it", text: "Press Run Regex Escape." },
+			{ name: "Run it", text: "Press Escape regex." },
 			{ name: "Combine it", text: "Put your own pattern parts, such as ^ or \\d+, around the result." },
 		],
 	},

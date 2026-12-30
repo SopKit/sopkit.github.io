@@ -30,7 +30,7 @@ A - at the start can annoy you: a command line reads it as an option, and a doub
 		steps: [
 			{ name: "Set the count", text: "From 1 to 1,000." },
 			{ name: "Set the length", text: "Keep 21 unless you need short links." },
-			{ name: "Run it", text: "Press Run Nano ID Generator." },
+			{ name: "Run it", text: "Press Generate." },
 			{ name: "Copy", text: "Take one line or the whole list." },
 		],
 	},

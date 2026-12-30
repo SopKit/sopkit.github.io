@@ -34,8 +34,8 @@ Now and then the text looks fine in the reader and comes out as nonsense. The PD
 	howToUse: {
 		name: "How to convert a PDF to text",
 		steps: [
-			{ name: "Choose the PDF", text: "Drop it on the page. Fill in Pages if you need only a part, and Open password if the file is locked." },
-			{ name: "Convert", text: "Press Run PDF to Text. The text appears below." },
+			{ name: "Choose the PDF", text: "Drop it on the page. A locked file asks for its password first. Fill in Pages if you need only a part." },
+			{ name: "Convert", text: "Press Convert to text. The text appears below." },
 			{ name: "Use it", text: "Copy the text, or download the .txt file." },
 		],
 	},

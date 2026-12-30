@@ -30,7 +30,7 @@ Excel on Windows needs a mark at the start of the file to recognise UTF-8. Witho
 		steps: [
 			{ name: "Add the table", text: "Open a TSV or TXT file, or paste cells from a spreadsheet." },
 			{ name: "Think of the target", text: "Switch on the UTF-8 mark if Excel will open the file." },
-			{ name: "Run it", text: "Press Run TSV to CSV." },
+			{ name: "Run it", text: "Press Convert to CSV." },
 			{ name: "Download", text: "Save result.csv." },
 		],
 	},

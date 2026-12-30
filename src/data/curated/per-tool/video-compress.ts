@@ -1,7 +1,7 @@
 import type { ManualToolContent } from "../../tool-manual-content";
 
 export const content: ManualToolContent = {
-	whatItIs: `Make a video file smaller by lowering its picture size and its bit rate. Choose the file, keep the settings or change them, and press Run Compress Video. The browser plays the video once and records it again at the lower quality, without sending it to a server.
+	whatItIs: `Make a video file smaller by lowering its picture size and its bit rate. Choose the file, keep the settings or change them, and press Compress video. The browser plays the video once and records it again at the lower quality, without sending it to a server.
 
 Because it plays the whole video, the job takes about as long as the video lasts. A two-minute clip needs two minutes. If you switch to another tab, the work stops and goes on when you come back, so nothing is lost but time. For films and long lectures a desktop program is the better choice.
 
@@ -51,7 +51,7 @@ If the result is bigger than the original, the original was already compressed h
 			{ name: "Choose the video", text: "Drop the file on the box, or click to browse." },
 			{ name: "Set the limits", text: "Change Maximum width (px), Maximum height (px) and Video bit rate (kbps), or keep 720 and 420 for a small file." },
 			{ name: "Pick the container", text: "Choose MP4 if the file is for a phone, a TV or an editor." },
-			{ name: "Run it and wait", text: "Press Run Compress Video and keep the tab open and in front until the result appears." },
+			{ name: "Run it and wait", text: "Press Compress video and keep the tab open and in front until the result appears." },
 			{ name: "Watch, then save", text: "Check the end as well as the beginning, then press Download." },
 		],
 	},

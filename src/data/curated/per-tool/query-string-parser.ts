@@ -29,7 +29,7 @@ Be careful with links that contain a token, code or session parameter. They can 
 		name: "How to read a query string",
 		steps: [
 			{ name: "Paste the address", text: "The whole link is fine, the part before the question mark is ignored." },
-			{ name: "Run it", text: "Press Run Query String Parser." },
+			{ name: "Run it", text: "Press Parse." },
 			{ name: "Find the parameter", text: "Read the lines, or copy the JSON into your notes." },
 			{ name: "Look deeper", text: "Parse a value again if it is itself an address." },
 		],

@@ -41,7 +41,7 @@ A picture of a page hides its words from search engines and screen readers. When
 			{ name: "Add the PDF", text: "Choose the file and, if you like, type page numbers such as 1-3 in Pages." },
 			{ name: "Balance size and look", text: "Set Resolution (DPI) and Quality (%). The values 150 and 85 are a good first try." },
 			{ name: "Run it", text: "Press Convert to WebP and look at the pictures. The line at the top shows how large they are together." },
-			{ name: "Download", text: "Save single pictures, or use Download All for a ZIP." },
+			{ name: "Download", text: "Save single pictures, or use Download all for a ZIP." },
 		],
 	},
 	faqs: [

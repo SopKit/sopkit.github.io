@@ -35,7 +35,7 @@ The unit does not matter. Milliseconds in both fields, or seconds in both, give 
 		steps: [
 			{ name: "Measure the old version", text: "Enter its times under Baseline durations." },
 			{ name: "Measure the new one", text: "Enter them under Comparison durations." },
-			{ name: "Run it", text: "Press Run Benchmark Comparison." },
+			{ name: "Run it", text: "Press Show result." },
 			{ name: "Read the change", text: "A negative percentage means faster." },
 		],
 	},

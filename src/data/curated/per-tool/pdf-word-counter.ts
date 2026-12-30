@@ -45,7 +45,7 @@ A scan looks like text but consists of pictures. In that case the page says so i
 	howToUse: {
 		name: "How to count words in a PDF",
 		steps: [
-			{ name: "Add the PDF", text: "Drop it on the PDF file box and enter the Open password if there is one." },
+			{ name: "Add the PDF", text: "Drop it on the PDF file box and type its password if the box asks for one." },
 			{ name: "Limit the Pages", text: "Type 3-20, for example, to skip the title page and the bibliography. Empty means all pages." },
 			{ name: "Choose the rules", text: "Decide how hyphenated words count and whether repeating headers and footers are left out." },
 			{ name: "Press Count words", text: "The total stands at the top, the pages follow below it." },
@@ -57,7 +57,7 @@ A scan looks like text but consists of pictures. In that case the page says so i
 		{ question: "Can it count words in a scanned PDF?", answer: "Not directly, because a scan has no text. Convert it with OCR first; the result then depends on how well the letters were recognised." },
 		{ question: "Are numbers counted as words?", answer: "Yes. A figure such as 2026 or 3.5 counts as one word, as it does in most word processors." },
 		{ question: "Does it include tables and captions?", answer: "Yes, all text on the page is counted. Letters that are part of a picture, as in many charts, are not." },
-		{ question: "What about a protected PDF?", answer: "If it opens without a password, it is counted directly. If it asks for one, type it in the Open password box." },
+		{ question: "What about a protected PDF?", answer: "If it opens without a password, it is counted directly. If it needs one, the file box asks for it." },
 	],
 	seoDescription: "Count words, characters and reading time of a PDF, in total and per page. Says how hyphens and headers are counted. Scans need OCR first.",
 };

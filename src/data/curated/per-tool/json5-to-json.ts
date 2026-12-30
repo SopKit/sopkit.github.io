@@ -33,7 +33,7 @@ The result is laid out with two spaces per level. If it should be small, send it
 		name: "How to convert JSON5 to JSON",
 		steps: [
 			{ name: "Paste the file", text: "Put the JSON5 text into Input." },
-			{ name: "Run it", text: "Press Run JSON5 to JSON." },
+			{ name: "Run it", text: "Press Convert to JSON." },
 			{ name: "Replace special numbers", text: "If a message mentions Infinity, choose a value yourself." },
 			{ name: "Save", text: "Copy the text or download result.json." },
 		],

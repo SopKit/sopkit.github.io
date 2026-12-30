@@ -34,7 +34,7 @@ A pointer that leads nowhere is reported as a fault, so a typing mistake does no
 		steps: [
 			{ name: "Add the document", text: "Paste it or open a file." },
 			{ name: "List the names", text: "For example [\"email\",\"token\"] in the field for property names." },
-			{ name: "Run it", text: "Press Run JSON Redactor." },
+			{ name: "Run it", text: "Press Redact." },
 			{ name: "Search the result", text: "Look for a value you know to be private." },
 		],
 	},

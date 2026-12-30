@@ -31,7 +31,7 @@ RFC 7946 says that the outer ring runs counter-clockwise and holes clockwise. Mo
 		name: "How to validate GeoJSON",
 		steps: [
 			{ name: "Paste the GeoJSON", text: "The complete text." },
-			{ name: "Run it", text: "Press Run GeoJSON Validator." },
+			{ name: "Run it", text: "Press Validate GeoJSON." },
 			{ name: "Correct the fault", text: "Close rings and check the order of coordinates first." },
 			{ name: "Look at a map", text: "Open the file in geojson.io to see whether it is in the right place." },
 		],

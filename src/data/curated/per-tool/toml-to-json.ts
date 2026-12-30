@@ -38,7 +38,7 @@ Comments are dropped, so keep the TOML file as your source and create the JSON f
 		name: "How to convert TOML to JSON",
 		steps: [
 			{ name: "Paste the file", text: "Whole files work best." },
-			{ name: "Run it", text: "Press Run TOML to JSON." },
+			{ name: "Run it", text: "Press Convert to JSON." },
 			{ name: "Check the structure", text: "Look whether each key is inside the object you expect." },
 			{ name: "Save", text: "Copy it or download result.json." },
 		],

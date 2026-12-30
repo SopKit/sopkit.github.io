@@ -33,7 +33,7 @@ Files with the ending .json and comments inside are the usual cause of the messa
 		name: "How to convert JSONC to JSON",
 		steps: [
 			{ name: "Paste the file", text: "For example your tsconfig.json." },
-			{ name: "Run it", text: "Press Run JSONC to JSON." },
+			{ name: "Run it", text: "Press Convert to JSON." },
 			{ name: "Correct a fault", text: "If a message appears, go to the line it names." },
 			{ name: "Save", text: "Download result.json under a new name." },
 		],

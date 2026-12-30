@@ -46,7 +46,7 @@ It does not measure how a color will look, does not add up the ink coverage and 
 	howToUse: {
 		name: "How to check if a PDF is RGB or CMYK",
 		steps: [
-			{ name: "Add your PDF", text: "Drop it on the PDF file box, and type the Open password if it has one." },
+			{ name: "Add your PDF", text: "Drop it on the PDF file box, and type its password if the box asks for one." },
 			{ name: "Press Check colors", text: "A file of several hundred pages takes a few seconds." },
 			{ name: "Read the verdict", text: "The first sentence says RGB, CMYK, Mixed, Gray or Spot." },
 			{ name: "Find the pages to fix", text: "The lines below show where each color system is used and for what." },

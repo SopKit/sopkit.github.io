@@ -37,7 +37,7 @@ Browsers speak XPath 1.0, and so do libxml2, PHP and lxml in Python. Functions s
 			{ name: "Paste the XML", text: "Put the document into Input." },
 			{ name: "Write the expression", text: "Start with // if you do not know the path." },
 			{ name: "Add prefixes", text: "Only if the document has an xmlns address." },
-			{ name: "Run it", text: "Press Run XPath Tester." },
+			{ name: "Run it", text: "Press Test." },
 		],
 	},
 	faqs: [

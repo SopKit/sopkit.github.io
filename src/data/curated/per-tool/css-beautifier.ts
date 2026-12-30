@@ -31,7 +31,7 @@ With the rules below each other you can see things that were hidden before. The 
 		name: "How to format CSS",
 		steps: [
 			{ name: "Paste the CSS", text: "Put minified or messy CSS into Input." },
-			{ name: "Run it", text: "Press Run CSS Beautifier." },
+			{ name: "Run it", text: "Press Beautify CSS." },
 			{ name: "Search the result", text: "Use the search of your browser or editor to find a class." },
 			{ name: "Save", text: "Copy the text or download the file." },
 		],

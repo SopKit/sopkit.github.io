@@ -40,7 +40,7 @@ Eight columns and thirty rows are about as much as a reader takes in. For more, 
 		name: "How to make a Markdown table from JSON",
 		steps: [
 			{ name: "Paste the array", text: "A list of objects in square brackets." },
-			{ name: "Run it", text: "Press Run JSON to Markdown Table." },
+			{ name: "Run it", text: "Press Convert to Markdown table." },
 			{ name: "Rename the columns", text: "Edit the first line if keys are hard to read." },
 			{ name: "Paste", text: "Copy the table into your document with an empty line above." },
 		],

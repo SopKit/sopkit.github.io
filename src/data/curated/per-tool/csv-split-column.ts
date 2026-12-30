@@ -31,7 +31,7 @@ Keep the original column leaves the old column next to the new ones. This is use
 			{ name: "Open the file", text: "Pasting the table works too." },
 			{ name: "Name the column", text: "Enter it in Column to split as it is spelled in the header." },
 			{ name: "Choose the sign", text: "Pick it from the list, and set Most parts if the rest should stay together." },
-			{ name: "Run it", text: "Press Run CSV Split Column and check the last new column." },
+			{ name: "Run it", text: "Press Split and check the last new column." },
 		],
 	},
 	faqs: [

@@ -41,7 +41,7 @@ Course distance matters as well. Weaving through a crowd or running wide on corn
 			{ name: "Choose what to find", text: "Set Find to Pace, Finish time or Distance." },
 			{ name: "Set the unit", text: "Distance unit applies to both the distance and the pace you enter." },
 			{ name: "Fill in two values", text: "Type distance and time for a pace, or use the pace box for the other two. The unused box is ignored." },
-			{ name: "Run it", text: "Press Run Running Pace Calculator and copy the result if you want to keep it." },
+			{ name: "Run it", text: "Press Calculate and copy the result if you want to keep it." },
 		],
 	},
 	faqs: [

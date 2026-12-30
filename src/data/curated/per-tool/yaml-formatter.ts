@@ -35,7 +35,7 @@ Formatting changes many lines at once. Do it in a commit of its own, so that the
 		steps: [
 			{ name: "Paste the file", text: "Put the whole content into Input." },
 			{ name: "Choose the spaces", text: "Set Spaces for each level." },
-			{ name: "Run it", text: "Press Run YAML Formatter." },
+			{ name: "Run it", text: "Press Format YAML." },
 			{ name: "Compare the depth", text: "Check that each key sits under the right parent, then save the file." },
 		],
 	},

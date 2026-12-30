@@ -36,7 +36,7 @@ Look at links without text, which come from icons, and at empty headings. Then r
 		steps: [
 			{ name: "Copy the HTML", text: "Use Copy outerHTML in the developer tools for a part of a page." },
 			{ name: "Paste it", text: "Put the code into Input." },
-			{ name: "Run it", text: "Press Run HTML to Markdown." },
+			{ name: "Run it", text: "Press Convert to Markdown." },
 			{ name: "Check the links", text: "Complete relative addresses, then copy or save result.md." },
 		],
 	},

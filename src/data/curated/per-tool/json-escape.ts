@@ -37,7 +37,7 @@ If the text goes into a <script> tag of a web page, </script> inside it ends the
 		steps: [
 			{ name: "Paste the text", text: "Line breaks and all." },
 			{ name: "Choose the quotation marks", text: "Leave them on if you need the complete value." },
-			{ name: "Run it", text: "Press Run JSON Escape." },
+			{ name: "Run it", text: "Press Escape JSON." },
 			{ name: "Paste it", text: "Put the result behind the colon in your JSON." },
 		],
 	},

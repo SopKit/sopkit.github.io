@@ -35,7 +35,7 @@ Both tables may use different separators. Each is read on its own.`,
 			{ name: "Add both tables", text: "Open or paste the first and the second one." },
 			{ name: "Name the keys", text: "Enter the shared column of each table." },
 			{ name: "Choose the join type", text: "Left is the safe choice if no row of the first table may get lost." },
-			{ name: "Run and check", text: "Press Run CSV Join and read the summary before you download joined.csv." },
+			{ name: "Run and check", text: "Press Join CSV and read the summary before you download joined.csv." },
 		],
 	},
 	faqs: [

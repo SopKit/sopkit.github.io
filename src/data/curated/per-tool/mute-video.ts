@@ -1,7 +1,7 @@
 import type { ManualToolContent } from "../../tool-manual-content";
 
 export const content: ManualToolContent = {
-	whatItIs: `Get a copy of a video without any sound. Choose the file, press Run Remove Audio from Video, and download the silent version. The new file has no sound track at all, so nobody can turn the volume back up.
+	whatItIs: `Get a copy of a video without any sound. Choose the file, press Remove audio from video, and download the silent version. The new file has no sound track at all, so nobody can turn the volume back up.
 
 That is the difference from turning the sound off in an app: there, the voices often stay in the file and only a setting says not to play them. If you want to hide a conversation in the background, a name that was called out, or music you may not use, the sound has to be gone from the file.
 
@@ -34,7 +34,7 @@ To put music or a voice-over on the video, you do not need this step first. The 
 		steps: [
 			{ name: "Choose the video", text: "Drop it on the box or click to browse." },
 			{ name: "Leave the settings", text: "The defaults keep size and quality. Choose MP4 under Container if the copy must play on every device." },
-			{ name: "Run it", text: "Press Run Remove Audio from Video. It takes about as long as the video." },
+			{ name: "Run it", text: "Press Remove audio from video. It takes about as long as the video." },
 			{ name: "Check and download", text: "Play the copy with the volume up, then press Download." },
 		],
 	},

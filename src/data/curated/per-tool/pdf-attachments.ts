@@ -35,9 +35,9 @@ If you get "This PDF has no attached files", both places are empty.`,
 	howToUse: {
 		name: "How to extract attachments from a PDF",
 		steps: [
-			{ name: "Pick the PDF", text: "Drop it on the PDF file box and add the Open password if it has one." },
+			{ name: "Pick the PDF", text: "Drop it on the PDF file box and type its password if the box asks for one." },
 			{ name: "Press Find attachments", text: "Every page is searched as well, so a long document takes a moment." },
-			{ name: "Save what you need", text: "Press Download beside a file, or Download All to get everything in one ZIP." },
+			{ name: "Save what you need", text: "Press Download beside a file, or Download all to get everything in one ZIP." },
 		],
 	},
 	faqs: [

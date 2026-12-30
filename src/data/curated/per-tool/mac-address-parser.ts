@@ -29,7 +29,7 @@ The first three bytes name the maker, if the address is not a local one. This to
 		name: "How to read a MAC address",
 		steps: [
 			{ name: "Copy the address", text: "From ip link, ipconfig /all or your router." },
-			{ name: "Run it", text: "Press Run MAC Address Parser." },
+			{ name: "Run it", text: "Press Parse." },
 			{ name: "Look at the two bits", text: "locallyAdministered: true means a random or virtual address." },
 			{ name: "Use the prefix", text: "Search for it in the IEEE register if you need the maker." },
 		],

@@ -37,7 +37,7 @@ Capitals do not matter: content-type and Content-Type are the same, and HTTP/2 s
 		name: "How to find a header",
 		steps: [
 			{ name: "Type a word", text: "Enter a name such as etag, or a subject such as security, cors or cache." },
-			{ name: "Run it", text: "Press Run HTTP Headers Reference." },
+			{ name: "Run it", text: "Press Show result." },
 			{ name: "Look at the direction", text: "Check whether your server or the browser has to send it." },
 			{ name: "Test it", text: "Use curl -I with your address to see the headers your server sends." },
 		],

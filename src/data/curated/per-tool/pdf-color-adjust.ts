@@ -54,7 +54,7 @@ Do not print an inverted document: a black page takes a great deal of ink or ton
 		{ question: "Can I invert a PDF but keep the photos normal?", answer: "Only page by page. Leave pages with photos out of Pages to change; a photo on an inverted page is inverted as well." },
 		{ question: "How do I make faint text darker?", answer: "Use Brightness and contrast with about 80% brightness and 200% contrast. Lower the brightness further if the writing is still too light." },
 		{ question: "Why is the file so much bigger afterwards?", answer: "The pages were saved as pictures. That always happens with brightness and contrast. A lower Picture resolution makes the file smaller." },
-		{ question: "Does it work with a locked PDF?", answer: "If you know the password, switch off Keep text selectable and type it in Open password. The result is an unprotected PDF with pages as pictures." },
+		{ question: "Does it work with a locked PDF?", answer: "Yes, if you know the password. The file box asks for it when you choose the file. The new PDF has no password." },
 	],
 	seoDescription: "Invert PDF colors for dark reading with selectable text, or raise the contrast of a faint scan. Choose the pages; brightness edits become images.",
 };

@@ -43,7 +43,7 @@ Doing it twice gives the original table back.`,
 		name: "How to transpose a CSV",
 		steps: [
 			{ name: "Add the table", text: "Open the CSV or paste it." },
-			{ name: "Run it", text: "Press Run CSV Transpose." },
+			{ name: "Run it", text: "Press Transpose CSV." },
 			{ name: "Look at the first column", text: "It should now hold your old headings." },
 			{ name: "Save", text: "Download transposed.csv." },
 		],

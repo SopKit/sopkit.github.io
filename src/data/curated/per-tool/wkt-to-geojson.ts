@@ -30,7 +30,7 @@ If you have the database at hand, ST_AsGeoJSON(geom) gives GeoJSON at once. This
 		steps: [
 			{ name: "Paste the WKT", text: "One shape on each line." },
 			{ name: "Choose the output", text: "FeatureCollection suits most maps." },
-			{ name: "Run it", text: "Press Run WKT to GeoJSON." },
+			{ name: "Run it", text: "Press Convert to GeoJSON." },
 			{ name: "Look at the place", text: "Open converted.geojson in a map program." },
 		],
 	},

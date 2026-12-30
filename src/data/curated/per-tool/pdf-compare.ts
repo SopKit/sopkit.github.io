@@ -61,7 +61,7 @@ A percentage is the share of the page area whose colour changed clearly. It says
 		{ question: "Why are all pages reported as different?", answer: "Usually a page was added or removed near the beginning, or the two files were made with different fonts. The word list tells you whether the wording changed." },
 		{ question: "Can I compare a Word file with a PDF?", answer: "Export the Word document as a PDF first, then compare the two PDFs." },
 		{ question: "Is a result of no difference proof that the files are identical?", answer: "No. It means the compared pages look alike at the chosen resolution and contain the same words. The files can still differ in metadata, attachments or links." },
-		{ question: "What if my PDF has a password?", answer: "Type it in the password box for that file, original or changed. The report and the pictures are not protected afterwards." },
+		{ question: "What if my PDF has a password?", answer: "Choose the file as usual. The file box then asks for its password. The report and the pictures are not protected afterwards." },
 	],
 	seoDescription: "Compare two PDFs and get a list of changed words with page numbers, plus side-by-side pages with every difference marked. Scans by image only.",
 };

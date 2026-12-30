@@ -31,7 +31,7 @@ The rest of the table is not changed. Check the result by searching it for a nam
 			{ name: "Add the table", text: "Open the CSV or paste its content." },
 			{ name: "List the columns", text: "One name on each line, as in the header." },
 			{ name: "Choose the way", text: "Replace values to hide everything, Consistent labels to keep people apart." },
-			{ name: "Run and check", text: "Press Run CSV Column Redactor and search redacted.csv for a known name." },
+			{ name: "Run and check", text: "Press Redact and search redacted.csv for a known name." },
 		],
 	},
 	faqs: [

@@ -40,7 +40,7 @@ The file starts with an XML declaration and uses UTF-8.`,
 			{ name: "Add the data", text: "Open a CSV or paste it with its header row." },
 			{ name: "Set the names", text: "Fill in Outer tag and Tag for each row." },
 			{ name: "Choose the shape", text: "Tags for simple headings, attributes for headings with spaces." },
-			{ name: "Run it", text: "Press Run CSV to XML and save table.xml." },
+			{ name: "Run it", text: "Press Convert to XML and save table.xml." },
 		],
 	},
 	faqs: [

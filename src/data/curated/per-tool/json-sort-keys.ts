@@ -33,7 +33,7 @@ Not to a JSON parser. An object is a set of pairs without an order. It matters t
 			{ name: "Paste the document", text: "Put it into Input." },
 			{ name: "Choose the order", text: "Capitals first to match other programs, the second for reading." },
 			{ name: "Choose the indentation", text: "Two spaces are common." },
-			{ name: "Run it", text: "Press Run JSON Sort Keys and save sorted.json." },
+			{ name: "Run it", text: "Press Show result and save sorted.json." },
 		],
 	},
 	faqs: [

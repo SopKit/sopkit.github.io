@@ -29,7 +29,7 @@ Attributes keep their order and their values. Long tags are divided, one attribu
 		name: "How to format HTML",
 		steps: [
 			{ name: "Paste the markup", text: "Put a page or a part of it into Input." },
-			{ name: "Run it", text: "Press Run HTML Beautifier." },
+			{ name: "Run it", text: "Press Beautify HTML." },
 			{ name: "Look at the depth", text: "The last closing tags should return to the left edge." },
 			{ name: "Copy the result", text: "Take it back to your editor or download the file." },
 		],

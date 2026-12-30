@@ -38,7 +38,7 @@ $ref works inside the schema. References to other files or addresses are not loa
 			{ name: "Paste the document", text: "The JSON you want to check goes into Input." },
 			{ name: "Paste the schema", text: "Put it into JSON Schema." },
 			{ name: "Choose the draft", text: "Only needed if the schema has no $schema line." },
-			{ name: "Run it", text: "Press Run JSON Schema Validator and correct the faults from top to bottom." },
+			{ name: "Run it", text: "Press Validate JSON schema and correct the faults from top to bottom." },
 		],
 	},
 	faqs: [

@@ -34,7 +34,7 @@ The reverse DNS name at the end is the one you need for a PTR record.`,
 		name: "How to calculate an IPv6 network",
 		steps: [
 			{ name: "Enter the address", text: "Type it with its prefix, for example 2001:db8::1/64." },
-			{ name: "Run it", text: "Press Run IPv6 Calculator." },
+			{ name: "Run it", text: "Press Calculate." },
 			{ name: "Read the network", text: "Network shows the prefix that all your devices share." },
 			{ name: "Compare two addresses", text: "Run the second one with the same prefix. Equal networks mean that they can talk directly." },
 		],

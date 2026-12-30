@@ -36,7 +36,7 @@ The largest possible answer for one range is 62 blocks. If you get many, check t
 		steps: [
 			{ name: "Enter the start", text: "Put the first address into Input." },
 			{ name: "Enter the end", text: "Put the last one into End address." },
-			{ name: "Run it", text: "Press Run IP Range to CIDR." },
+			{ name: "Run it", text: "Press Convert to CIDR." },
 			{ name: "Use the list", text: "Add every line, or widen the range to a full block if that is acceptable." },
 		],
 	},

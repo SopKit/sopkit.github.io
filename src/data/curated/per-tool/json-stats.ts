@@ -36,7 +36,7 @@ The document can be opened as a file, up to ten million characters.`,
 		name: "How to analyse a JSON document",
 		steps: [
 			{ name: "Add the document", text: "Open a file or paste the text." },
-			{ name: "Run it", text: "Press Run JSON Statistics." },
+			{ name: "Run it", text: "Press Show result." },
 			{ name: "Look at depth and nulls", text: "They show problems first." },
 			{ name: "Compare", text: "Minify the document and run it again to see the saving." },
 		],

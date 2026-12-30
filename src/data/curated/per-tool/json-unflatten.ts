@@ -33,7 +33,7 @@ Values keep their type. "8080" in quotation marks stays a text, and 8080 stays a
 		steps: [
 			{ name: "Paste the flat object", text: "Keys are paths, values are the contents." },
 			{ name: "Check the format", text: "Leave it on Auto in most cases." },
-			{ name: "Run it", text: "Press Run JSON Unflatten." },
+			{ name: "Run it", text: "Press Unflatten JSON." },
 			{ name: "Read a message", text: "If paths clash, correct the one that is named." },
 		],
 	},

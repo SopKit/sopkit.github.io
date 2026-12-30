@@ -39,7 +39,7 @@ Big sheets have an upper limit, because a browser can only draw so many pixels. 
 			{ name: "Choose the PDF", text: "Drop the file on the page. Fill in Pages if you do not need all of them." },
 			{ name: "Set the size", text: "Keep 150 in Resolution (DPI) for screens, or type 300 for print. Switch on Transparent background if you need it." },
 			{ name: "Convert", text: "Press Convert to PNG. Every page appears as a picture with its own Download button." },
-			{ name: "Save them all", text: "With more than one page, Download All puts the pictures into one ZIP." },
+			{ name: "Save them all", text: "With more than one page, Download all puts the pictures into one ZIP." },
 		],
 	},
 	faqs: [

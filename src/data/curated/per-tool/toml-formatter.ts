@@ -34,7 +34,7 @@ Commit the formatting on its own, without other changes. Otherwise nobody sees t
 		name: "How to format TOML",
 		steps: [
 			{ name: "Paste the file", text: "For example your Cargo.toml." },
-			{ name: "Run it", text: "Press Run TOML Formatter." },
+			{ name: "Run it", text: "Press Format TOML." },
 			{ name: "Compare", text: "Check that comments stand where you expect them." },
 			{ name: "Save", text: "Copy the text or download formatted.toml." },
 		],

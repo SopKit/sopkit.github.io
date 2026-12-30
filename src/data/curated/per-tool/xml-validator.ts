@@ -32,7 +32,7 @@ After a repair, run it again. The check stops at the first mistake, since everyt
 		name: "How to check XML",
 		steps: [
 			{ name: "Paste the document", text: "Put the whole text into Input, with the first line." },
-			{ name: "Run it", text: "Press Run XML Validator." },
+			{ name: "Run it", text: "Press Validate XML." },
 			{ name: "Go to the place", text: "If there is a mistake, open that line in your editor and repair it." },
 			{ name: "Repeat", text: "Run it again until the answer is \"Well-formed XML\"." },
 		],

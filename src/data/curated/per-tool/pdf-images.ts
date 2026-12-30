@@ -42,10 +42,10 @@ A picture in a document still belongs to its photographer or publisher. Being ab
 	howToUse: {
 		name: "How to extract images from a PDF",
 		steps: [
-			{ name: "Choose the PDF", text: "Drop it on the PDF file area. If it needs a password to open, type it in Open password (optional)." },
+			{ name: "Choose the PDF", text: "Drop it on the PDF file area. If it needs a password to open, the box asks for it." },
 			{ name: "Limit the pages", text: "Write pages such as 3-8 to skip the rest, or leave the box empty for all of them." },
 			{ name: "Extract", text: "Press Extract images. Pictures found lists each file with its page and size, and previews follow below." },
-			{ name: "Save", text: "Press Download on a picture, or Download All to get a ZIP file." },
+			{ name: "Save", text: "Press Download on a picture, or Download all to get a ZIP file." },
 		],
 	},
 	faqs: [

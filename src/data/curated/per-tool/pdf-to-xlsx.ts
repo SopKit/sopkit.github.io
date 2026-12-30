@@ -39,7 +39,7 @@ Always compare one total with the PDF before you rely on the sheet.`,
 	howToUse: {
 		name: "How to convert a PDF table to Excel",
 		steps: [
-			{ name: "Choose the PDF", text: "Add the file. If it is a bank statement with a password, type that in Open password." },
+			{ name: "Choose the PDF", text: "Add the file. If it is a bank statement with a password, the file box asks for it." },
 			{ name: "Limit the pages", text: "Enter the pages with tables in Pages, for example 2-5. It is quicker and leaves out covers and notes." },
 			{ name: "Convert", text: "Press Convert to Excel. The summary lists rows, columns and how many cells became numbers." },
 			{ name: "Open the workbook", text: "Download the .xlsx file and compare one sum with the PDF." },

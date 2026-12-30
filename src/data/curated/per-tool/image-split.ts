@@ -37,7 +37,7 @@ For a sprite sheet or a contact sheet with gaps between the pictures, this even 
 			{ name: "Choose the picture", text: "Drop one image. Crop it beforehand if the tiles need a certain shape." },
 			{ name: "Set the grid", text: "Enter Columns and Rows. For halves, use 2 and 1 or 1 and 2." },
 			{ name: "Cut it", text: "Press Split picture. The tiles appear in reading order, from the top left." },
-			{ name: "Download", text: "Save single tiles, or use Download All to get them as a zip." },
+			{ name: "Download", text: "Save single tiles, or use Download all to get them as a zip." },
 		],
 	},
 	faqs: [

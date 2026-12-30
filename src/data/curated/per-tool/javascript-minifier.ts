@@ -36,7 +36,7 @@ Shorter is not secret. Anyone can format the file again and read it. Keys and pa
 		steps: [
 			{ name: "Paste the code", text: "Put plain JavaScript into Input." },
 			{ name: "Choose the settings", text: "Switch on ECMAScript module for files with import or export." },
-			{ name: "Run it", text: "Press Run JavaScript Minifier." },
+			{ name: "Run it", text: "Press Minify JavaScript." },
 			{ name: "Test the result", text: "Load minified.js in your page and look at the console before you publish it." },
 		],
 	},

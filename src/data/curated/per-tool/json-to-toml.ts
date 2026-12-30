@@ -39,7 +39,7 @@ A converted file has no comments, and those are the main reason for using TOML. 
 		name: "How to convert JSON to TOML",
 		steps: [
 			{ name: "Paste the object", text: "It starts with a curly bracket." },
-			{ name: "Run it", text: "Press Run JSON to TOML." },
+			{ name: "Run it", text: "Press Convert to TOML." },
 			{ name: "Correct dates", text: "Remove the quotation marks where a real date is wanted." },
 			{ name: "Save", text: "Download result.toml and add comments." },
 		],

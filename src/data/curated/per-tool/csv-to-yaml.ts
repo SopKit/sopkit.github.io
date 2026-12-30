@@ -36,7 +36,7 @@ YAML repeats every key in each entry, so the file is much longer than the CSV. F
 		steps: [
 			{ name: "Add the rows", text: "Open a CSV or paste them." },
 			{ name: "Decide about types", text: "Leave numbers as values, or switch the option off for text only." },
-			{ name: "Run it", text: "Press Run CSV to YAML." },
+			{ name: "Run it", text: "Press Convert to YAML." },
 			{ name: "Save", text: "Download table.yaml or copy the text." },
 		],
 	},

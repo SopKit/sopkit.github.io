@@ -41,7 +41,7 @@ Keep the original file. A minified page can be indented again, but its comments 
 		steps: [
 			{ name: "Paste the HTML", text: "A whole page or a part of it goes into Input." },
 			{ name: "Choose about comments", text: "Tick Keep comments if you still need them." },
-			{ name: "Run it", text: "Press Run HTML Minifier. The size before and after stands below the result." },
+			{ name: "Run it", text: "Press Minify HTML. The size before and after stands below the result." },
 			{ name: "Save the file", text: "Copy the result or download minified.html." },
 		],
 	},

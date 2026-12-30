@@ -29,7 +29,7 @@ Comments are gone for good. Store the formatted query in your repository and tre
 		name: "How to minify SQL",
 		steps: [
 			{ name: "Paste the query", text: "Put one or several statements into Input." },
-			{ name: "Run it", text: "Press Run SQL Minifier." },
+			{ name: "Run it", text: "Press Minify SQL." },
 			{ name: "Compare the size", text: "The second result shows the saving in bytes and percent." },
 			{ name: "Copy the line", text: "Paste it where you need a single line." },
 		],

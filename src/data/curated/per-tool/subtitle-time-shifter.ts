@@ -34,7 +34,7 @@ Subtitles that would lie before the start of the film are removed, and one that 
 			{ name: "Open the file", text: "An SRT or a VTT file." },
 			{ name: "Measure the difference", text: "Compare one spoken line with the time in the file." },
 			{ name: "Enter the seconds", text: "Negative if the text comes too late." },
-			{ name: "Run and test", text: "Press Run Subtitle Time Shifter and check a line at the end of the film as well." },
+			{ name: "Run and test", text: "Press Shift and check a line at the end of the film as well." },
 		],
 	},
 	faqs: [

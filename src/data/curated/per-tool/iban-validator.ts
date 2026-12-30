@@ -29,7 +29,7 @@ India, the United States, Canada and Australia do not take part. For a transfer 
 		name: "How to check an IBAN",
 		steps: [
 			{ name: "Enter the IBAN", text: "With or without spaces, or a list with one per line." },
-			{ name: "Run it", text: "Press Run IBAN Validator." },
+			{ name: "Run it", text: "Press Validate IBAN." },
 			{ name: "Read the reason", text: "Missing characters and wrong check digits have different messages." },
 			{ name: "Copy the printed form", text: "Groups of four are easier to compare." },
 		],

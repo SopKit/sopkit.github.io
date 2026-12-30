@@ -35,7 +35,7 @@ The separator and the character set are found on their own, and the result names
 		name: "How to validate a CSV file",
 		steps: [
 			{ name: "Open the file", text: "Or paste the rows, the header included." },
-			{ name: "Run it", text: "Press Run CSV Validator." },
+			{ name: "Run it", text: "Press Validate CSV." },
 			{ name: "Go to the rows", text: "Correct the first problem first, since one open quotation mark can cause many others." },
 			{ name: "Check again", text: "Repeat until it says No problems found." },
 		],

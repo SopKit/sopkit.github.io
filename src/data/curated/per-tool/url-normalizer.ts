@@ -34,7 +34,7 @@ You have two lists of addresses, one from a crawler and one from a log. Put both
 		name: "How to normalise URLs",
 		steps: [
 			{ name: "Paste the addresses", text: "One on each line, with http or https." },
-			{ name: "Run it", text: "Press Run URL Normalizer." },
+			{ name: "Run it", text: "Press Normalize URL." },
 			{ name: "Remove repeats", text: "Take the result to the tool for duplicate lines." },
 			{ name: "Decide the rest", text: "Unify www and slashes at the end by your own rule." },
 		],

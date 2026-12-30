@@ -32,7 +32,7 @@ The check covers the form of the file. Whether pip knows a key, or whether a ver
 		name: "How to validate TOML",
 		steps: [
 			{ name: "Paste the file", text: "The whole of it, since tables depend on each other." },
-			{ name: "Run it", text: "Press Run TOML Validator." },
+			{ name: "Run it", text: "Press Validate TOML." },
 			{ name: "Go to the arrow", text: "The mistake is there or just before it." },
 			{ name: "Repeat", text: "Only the first mistake is shown at a time." },
 		],

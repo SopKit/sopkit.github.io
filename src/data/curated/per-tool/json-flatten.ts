@@ -35,7 +35,7 @@ The unflatten tool rebuilds the nested form from both kinds of path. Long number
 		steps: [
 			{ name: "Paste the document", text: "An object or a list." },
 			{ name: "Choose the path format", text: "Dot paths for reading, JSON Pointers for programs." },
-			{ name: "Run it", text: "Press Run JSON Flatten." },
+			{ name: "Run it", text: "Press Flatten JSON." },
 			{ name: "Use the result", text: "Copy it or save flat.json." },
 		],
 	},

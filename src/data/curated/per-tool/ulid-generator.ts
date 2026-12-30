@@ -31,7 +31,7 @@ Anyone can read the time from it. A user ID shows when somebody signed up, an or
 		name: "How to generate ULIDs",
 		steps: [
 			{ name: "Set the number", text: "From 1 to 1,000." },
-			{ name: "Run it", text: "Press Run ULID Generator." },
+			{ name: "Run it", text: "Press Generate." },
 			{ name: "Check the order", text: "The list is sorted already." },
 			{ name: "Copy", text: "Paste the IDs into your data or test." },
 		],

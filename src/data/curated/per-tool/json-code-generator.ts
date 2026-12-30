@@ -42,7 +42,7 @@ Set the name of the top type, for example Workshop in place of Root. Look at the
 			{ name: "Paste an example", text: "A real answer with several entries." },
 			{ name: "Choose the language", text: "Set Programming language." },
 			{ name: "Name the type", text: "Enter a word in the singular, such as Order." },
-			{ name: "Run it", text: "Press Run JSON Code Generator and copy the code." },
+			{ name: "Run it", text: "Press Generate and copy the code." },
 		],
 	},
 	faqs: [

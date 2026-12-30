@@ -29,7 +29,7 @@ The TSV holds 00123 correctly. A spreadsheet drops the zeros when you paste, bec
 		name: "How to convert CSV to TSV",
 		steps: [
 			{ name: "Add the data", text: "Open a CSV file or paste it." },
-			{ name: "Run it", text: "Press Run CSV to TSV." },
+			{ name: "Run it", text: "Press Convert to TSV." },
 			{ name: "Copy the result", text: "Use Copy and not the mouse, so no tab is lost." },
 			{ name: "Paste", text: "Click the first cell in your spreadsheet and paste." },
 		],

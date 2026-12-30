@@ -43,7 +43,7 @@ A table with 100 rows and 12 months gives 1,200 rows, still a small file.`,
 			{ name: "Open the wide table", text: "Or paste it with its header." },
 			{ name: "List what stays", text: "Write each identifying column on its own line." },
 			{ name: "Name the new columns", text: "For example quarter and amount." },
-			{ name: "Run it", text: "Press Run CSV Unpivot and count the rows: rows times turned columns." },
+			{ name: "Run it", text: "Press Unpivot CSV and count the rows: rows times turned columns." },
 		],
 	},
 	faqs: [

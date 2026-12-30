@@ -36,7 +36,7 @@ By default the original columns stay. Remove the original columns drops them, an
 			{ name: "Add your table", text: "Open a CSV or paste the rows, column names first." },
 			{ name: "List the columns", text: "One name on each line, in the order you want." },
 			{ name: "Set the text between them", text: "A space, a comma or anything else." },
-			{ name: "Run it", text: "Press Run CSV Merge Columns and look at rows with gaps." },
+			{ name: "Run it", text: "Press Merge and look at rows with gaps." },
 		],
 	},
 	faqs: [

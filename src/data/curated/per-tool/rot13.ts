@@ -29,7 +29,7 @@ In a terminal, tr 'A-Za-z' 'N-ZA-Mn-za-m' does the same.`,
 		name: "How to use ROT13",
 		steps: [
 			{ name: "Paste the text", text: "Plain or already encoded." },
-			{ name: "Run it", text: "Press Run ROT13." },
+			{ name: "Run it", text: "Press Show result." },
 			{ name: "Read or copy", text: "Run the result once more to get back to the start." },
 		],
 	},

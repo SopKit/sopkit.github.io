@@ -41,7 +41,7 @@ The columns in the source are not lined up with spaces. If you want that as well
 		steps: [
 			{ name: "Add the data", text: "Open a CSV or paste cells copied from a spreadsheet." },
 			{ name: "Choose the alignment", text: "Leave number columns on the right, or switch it off." },
-			{ name: "Run it", text: "Press Run CSV to Markdown." },
+			{ name: "Run it", text: "Press Convert to Markdown." },
 			{ name: "Paste", text: "Copy the table into your file with an empty line above it." },
 		],
 	},

@@ -36,7 +36,7 @@ Open the result in geojson.io, or run it through the bounding box tool. Then rou
 		steps: [
 			{ name: "Export the KML", text: "Unpack it first if you have a KMZ." },
 			{ name: "Open the KML", text: "Pasting the text works as well." },
-			{ name: "Run it", text: "Press Run KML to GeoJSON." },
+			{ name: "Run it", text: "Press Convert to GeoJSON." },
 			{ name: "Test it on a map", text: "Compare the number of places with the original." },
 		],
 	},

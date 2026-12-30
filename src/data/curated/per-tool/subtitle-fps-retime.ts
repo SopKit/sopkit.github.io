@@ -33,7 +33,7 @@ First correct the rate, then compare again, and move the rest with the time shif
 			{ name: "Open the subtitle file", text: "SRT or VTT." },
 			{ name: "Enter the rate of the file", text: "For example 25." },
 			{ name: "Enter the rate of the video", text: "For example 23.976." },
-			{ name: "Run and check the end", text: "Press Run Subtitle FPS Retime and look at one of the last lines." },
+			{ name: "Run and check the end", text: "Press Show result and look at one of the last lines." },
 		],
 	},
 	faqs: [

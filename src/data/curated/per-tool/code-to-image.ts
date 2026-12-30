@@ -31,7 +31,7 @@ Before you publish, look for passwords, keys and names of internal servers in th
 			{ name: "Paste the code", text: "Keep it short, ten to twenty lines." },
 			{ name: "Set the title", text: "A file name such as area.py tells people the language." },
 			{ name: "Choose the look", text: "Pick Midnight or Paper, and the language if needed." },
-			{ name: "Run and save", text: "Press Run Code to Image and download code.png." },
+			{ name: "Run and save", text: "Press Convert to image and download code.png." },
 		],
 	},
 	faqs: [

@@ -46,7 +46,7 @@ Text that was turned into outlines or scanned as a picture has no font any more,
 	howToUse: {
 		name: "How to check the fonts of a PDF",
 		steps: [
-			{ name: "Add the PDF", text: "Drop the file on the PDF file box. Fill in Open password only if the file asks for one." },
+			{ name: "Add the PDF", text: "Drop the file on the PDF file box. It asks for the password if the file has one." },
 			{ name: "Press List fonts", text: "All pages are read, including drawings that are reused on several pages." },
 			{ name: "Read the first line", text: "Fonts that will be replaced on other devices are named there." },
 			{ name: "Check the pages", text: "Each font lists where it is used, so you can look at the text in question." },

@@ -39,7 +39,7 @@ One thing to look at after the run: a list that was indented by one space only. 
 		name: "How to format Markdown",
 		steps: [
 			{ name: "Paste the file", text: "Put the whole text into Input." },
-			{ name: "Run it", text: "Press Run Markdown Formatter." },
+			{ name: "Run it", text: "Press Format Markdown." },
 			{ name: "Compare", text: "Look at lists inside lists, where mistakes are most likely." },
 			{ name: "Save", text: "Copy the text or download formatted.md." },
 		],

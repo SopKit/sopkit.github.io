@@ -36,7 +36,7 @@ Only separators and quotation marks change. A decimal comma stays a decimal comm
 		steps: [
 			{ name: "Open the file", text: "Or paste the table." },
 			{ name: "Choose the new separator", text: "Set Output delimiter." },
-			{ name: "Run it", text: "Press Run CSV Delimiter Converter." },
+			{ name: "Run it", text: "Press Convert." },
 			{ name: "Check the columns", text: "Compare the number in the Input line with your table, then download." },
 		],
 	},

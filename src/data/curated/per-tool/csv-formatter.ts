@@ -33,7 +33,7 @@ The row 2,"Lin","Oslo, Norway" becomes 2,Lin,"Oslo, Norway". Lin needs no marks,
 			{ name: "Open the file", text: "Or paste the rows." },
 			{ name: "Read what the target asks for", text: "Its help page usually names quotation marks and line ends." },
 			{ name: "Choose the settings", text: "Leave them as they are if nothing is said." },
-			{ name: "Run it", text: "Press Run CSV Formatter and save formatted.csv." },
+			{ name: "Run it", text: "Press Format CSV and save formatted.csv." },
 		],
 	},
 	faqs: [

@@ -32,7 +32,7 @@ For more than a few thousand rows, a page gets heavy. Offer the CSV for download
 		steps: [
 			{ name: "Add the data", text: "Open a CSV file or paste the rows." },
 			{ name: "Choose the form", text: "Switch on the complete page if you want to open or print it directly." },
-			{ name: "Run it", text: "Press Run CSV to HTML and look at the preview." },
+			{ name: "Run it", text: "Press Convert to HTML and look at the preview." },
 			{ name: "Use the code", text: "Copy it into your page or save table.html." },
 		],
 	},

@@ -43,7 +43,7 @@ WMA, AMR, AIFF and Apple Lossless files were refused in our Chrome test. Tags an
 			{ name: "Add files", text: "Drop one or more files under Audio or video files." },
 			{ name: "Check the settings", text: "Keep Same as the file, or choose the Sample rate, WAV format and Channels that your program asks for." },
 			{ name: "Convert", text: "Press Convert to WAV. The line under each player shows the source format and the new one." },
-			{ name: "Save", text: "Press Download next to a file, or Download All for a ZIP." },
+			{ name: "Save", text: "Press Download next to a file, or Download all for a ZIP." },
 		],
 	},
 	faqs: [

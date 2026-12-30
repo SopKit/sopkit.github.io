@@ -38,7 +38,7 @@ In the other direction, from CSV to YAML, there is a separate tool. It puts quot
 		name: "How to convert YAML to CSV",
 		steps: [
 			{ name: "Paste the list", text: "Its entries start with a hyphen." },
-			{ name: "Run it", text: "Press Run YAML to CSV." },
+			{ name: "Run it", text: "Press Convert to CSV." },
 			{ name: "Look for gaps", text: "Empty cells show keys that some entries do not have." },
 			{ name: "Save", text: "Download result.csv and open it in a spreadsheet." },
 		],

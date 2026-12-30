@@ -34,7 +34,7 @@ A path is a JSON Pointer. It begins with a slash, and in a key, / is written as 
 		steps: [
 			{ name: "Paste the document", text: "The first field takes the present state." },
 			{ name: "Paste the patch", text: "A list of steps in square brackets." },
-			{ name: "Run it", text: "Press Run JSON Patch." },
+			{ name: "Run it", text: "Press Show result." },
 			{ name: "Read the message", text: "If a step fails, the message gives its number." },
 		],
 	},

@@ -1,7 +1,7 @@
 import type { ManualToolContent } from "../../tool-manual-content";
 
 export const content: ManualToolContent = {
-	whatItIs: `Cut one part out of a video and save it as a new file. Type the second where the part starts and the second where it ends, press Run Trim Video, and download the clip. The original file is not changed and does not leave your device.
+	whatItIs: `Cut one part out of a video and save it as a new file. Type the second where the part starts and the second where it ends, press Trim video, and download the clip. The original file is not changed and does not leave your device.
 
 ## Finding the right seconds
 
@@ -43,7 +43,7 @@ Only the part you keep is played. Twenty seconds from the middle of a one-hour l
 		steps: [
 			{ name: "Open the video", text: "Drop the file on the box, or click to browse." },
 			{ name: "Enter the times", text: "Fill in Start (seconds) and End. Leave End at 0 to keep everything after the start." },
-			{ name: "Run it", text: "Press Run Trim Video and wait for as long as the part lasts." },
+			{ name: "Run it", text: "Press Trim video and wait for as long as the part lasts." },
 			{ name: "Check and save", text: "Play the clip on the page, then press Download." },
 		],
 	},

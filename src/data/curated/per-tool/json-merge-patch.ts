@@ -36,7 +36,7 @@ The same idea is useful outside of HTTP. A base configuration plus a small patch
 		steps: [
 			{ name: "Paste the document", text: "The present state goes into Input." },
 			{ name: "Write the patch", text: "Only the keys that change." },
-			{ name: "Run it", text: "Press Run JSON Merge Patch." },
+			{ name: "Run it", text: "Press Show result." },
 			{ name: "Compare", text: "Check lists in particular, since they are replaced." },
 		],
 	},
