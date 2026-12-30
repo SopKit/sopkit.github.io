@@ -1,4 +1,5 @@
 /** Compares files by their bytes, in pieces, so that large files do not have to fit in memory. */
+import { openFileHasher } from "@/lib/security/file-checksum";
 
 const PIECE = 8_000_000;
 
@@ -15,13 +16,13 @@ export interface Control {
 
 export const pathOf = (file: Named) => file.webkitRelativePath || file.name;
 export const plainSize = (bytes: number) => (bytes < 1024 ? `${bytes} ${bytes === 1 ? "byte" : "bytes"}` : bytes < 1048576 ? `${(bytes / 1024).toFixed(1)} KB` : bytes < 1073741824 ? `${(bytes / 1048576).toFixed(1)} MB` : `${(bytes / 1073741824).toFixed(2)} GB`);
-const hex = (bytes: ArrayBuffer) => Array.from(new Uint8Array(bytes), (byte) => byte.toString(16).padStart(2, "0")).join("");
+const cannotRead = (file: Named) => new Error(`"${pathOf(file)}" could not be read. It may have been moved, changed or deleted after you chose it.`);
 
 async function piece(file: Named, start: number): Promise<Uint8Array<ArrayBuffer>> {
 	try {
 		return new Uint8Array(await file.slice(start, start + PIECE).arrayBuffer());
 	} catch {
-		throw new Error(`"${pathOf(file)}" could not be read. It may have been moved, changed or deleted after you chose it.`);
+		throw cannotRead(file);
 	}
 }
 
@@ -52,25 +53,32 @@ export async function findDuplicates<T extends Named>(files: readonly T[], { onP
 	const total = candidates.reduce((sum, [size, list]) => sum + size * list.length, 0);
 	let read = 0;
 	const groups: DuplicateGroup<T>[] = [];
-	for (const [bytes, list] of candidates) {
-		let open = [list];
-		for (let start = 0; start < bytes && open.length; start += PIECE) {
-			const next: T[][] = [];
-			for (const group of open) {
-				const split = new Map<string, T[]>();
-				for (const file of group) {
-					if (signal?.aborted) throw new Error("Cancelled.");
-					const data = await piece(file, start);
-					const digest = hex(await crypto.subtle.digest("SHA-256", data));
-					split.set(digest, [...(split.get(digest) ?? []), file]);
-					read += data.length;
-					onProgress?.((read / total) * 100, `Comparing ${file.name}`);
+	const hasher = openFileHasher(signal);
+	try {
+		for (const [bytes, list] of candidates) {
+			let open = [list];
+			for (let start = 0; start < bytes && open.length; start += PIECE) {
+				const next: T[][] = [];
+				for (const group of open) {
+					const split = new Map<string, T[]>();
+					for (const file of group) {
+						const data = file.slice(start, start + PIECE);
+						const digests = await hasher.digest(data, ["SHA-256"]).catch(() => {
+							throw signal?.aborted ? new Error("Cancelled.") : cannotRead(file);
+						});
+						const digest = digests["SHA-256"] ?? "";
+						split.set(digest, [...(split.get(digest) ?? []), file]);
+						read += data.size;
+						onProgress?.((read / total) * 100, `Comparing ${file.name}`);
+					}
+					next.push(...[...split.values()].filter((part) => part.length > 1));
 				}
-				next.push(...[...split.values()].filter((part) => part.length > 1));
+				open = next;
 			}
-			open = next;
+			groups.push(...open.map((group) => ({ bytes, files: group })));
 		}
-		groups.push(...open.map((group) => ({ bytes, files: group })));
+	} finally {
+		hasher.close();
 	}
 	groups.sort((a, b) => b.bytes * (b.files.length - 1) - a.bytes * (a.files.length - 1));
 	return { groups, empty: empty.length > 1 ? empty : [], wasted: groups.reduce((sum, { bytes, files: list }) => sum + bytes * (list.length - 1), 0) };

@@ -297,9 +297,7 @@ export async function zipPdfs(
 	signal: AbortSignal,
 	onProgress: (fraction: number) => void,
 ): Promise<Blob> {
-	const { default: JSZip } = await import("jszip");
+	const { makeZip } = await import("@/lib/files/zip-write");
 	if (signal.aborted) throw abortError();
-	const zip = new JSZip();
-	for (const file of files) zip.file(file.name, file.pdf);
-	return zip.generateAsync({ type: "blob", compression: "STORE", mimeType: "application/zip" }, (meta) => onProgress(meta.percent / 100));
+	return makeZip(files.map(({ name, pdf }) => ({ path: name, file: pdf })), { level: "Store", signal, onProgress: (percent) => onProgress(percent / 100) });
 }

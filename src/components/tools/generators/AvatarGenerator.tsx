@@ -70,12 +70,12 @@ export default function AvatarGenerator() {
 
 	const saveAll = () =>
 		run(async () => {
-			const { default: JSZip } = await import("jszip");
-			const zip = new JSZip();
+			const { makeZip } = await import("@/lib/files/zip-write");
+			const files: { path: string; file: Blob }[] = [];
 			for (const [index, name] of used.entries()) {
-				zip.file(`${String(index + 1).padStart(3, "0")}-${fileName(name)}.png`, await toPng(avatarSvg(name, look, Number(size)), Number(size)));
+				files.push({ path: `${String(index + 1).padStart(3, "0")}-${fileName(name)}.png`, file: await toPng(avatarSvg(name, look, Number(size)), Number(size)) });
 			}
-			saveBlob(await zip.generateAsync({ type: "blob" }), "avatars.zip");
+			saveBlob(await makeZip(files), "avatars.zip");
 			trackToolAction(TOOL_ID, "download", { format: "zip" });
 		});
 

@@ -42,21 +42,19 @@ export default function HashGeneratorTool() {
 			setError(`This file is larger than ${sizeOf(FILE_LIMIT)}. The File Checksum tool reads files of any size.`);
 			return;
 		}
-		let live = true;
+		const job = new AbortController();
 		setIsBusy(true);
-		allDigests(source, key)
+		allDigests(source, key, job.signal)
 			.then(
-				(result) => live && setDigests(result),
+				(result) => !job.signal.aborted && setDigests(result),
 				() => {
-					if (!live) return;
+					if (job.signal.aborted) return;
 					setDigests([]);
 					setError(mode === "file" ? "This file could not be read. Choose it again." : "This browser could not calculate the hashes. Update it, or open the page over https.");
 				},
 			)
-			.finally(() => live && setIsBusy(false));
-		return () => {
-			live = false;
-		};
+			.finally(() => !job.signal.aborted && setIsBusy(false));
+		return () => job.abort();
 	}, [source, key, mode]);
 
 	const match = matchingDigest(expected, digests);

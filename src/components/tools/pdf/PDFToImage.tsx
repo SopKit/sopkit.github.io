@@ -83,10 +83,8 @@ export default function PDFToImage() {
 			const total = list.reduce((sum, { blob }) => sum + blob.size, 0);
 			const summary = `${list.length} ${list.length === 1 ? "picture" : "pictures"}, ${fileSize(total)} in all.${reduced ? ` ${reduced} very large ${reduced === 1 ? "page was" : "pages were"} saved at a lower DPI so that the browser could hold ${reduced === 1 ? "it" : "them"}.` : ""}`;
 			if (list.length === 1) return { blob: list[0].blob, name: list[0].name, summary };
-			const { zipSync } = await import("fflate");
-			const files: Record<string, Uint8Array> = {};
-			for (const { name, blob } of list) files[name] = new Uint8Array(await blob.arrayBuffer());
-			return { blob: new Blob([zipSync(files, { level: 0 }) as BlobPart], { type: "application/zip" }), name: `${stem}-pages.zip`, summary };
+			const { makeZip } = await import("@/lib/files/zip-write");
+			return { blob: await makeZip(list.map(({ name, blob }) => ({ path: name, file: blob }))), name: `${stem}-pages.zip`, summary };
 		}, "The pages could not be saved as pictures.");
 
 	return (

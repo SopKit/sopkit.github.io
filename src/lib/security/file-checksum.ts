@@ -3,57 +3,91 @@
  * memory limit works, and comparison with a published checksum in any of the
  * usual layouts. Output lines match `sha256sum`.
  */
+import type { DigestOptions, Digests } from "./digest-file";
 
 export const FILE_ALGORITHMS = ["SHA-256", "SHA-512", "SHA-384", "SHA-1", "MD5", "SHA3-256", "SHA3-512"] as const;
 export type FileAlgorithm = (typeof FILE_ALGORITHMS)[number];
 
-/** Up to this size the browser's own, faster digest gets the file in one piece. */
-const WHOLE_FILE_LIMIT = 64 * 1024 * 1024;
-const PIECE = 4 * 1024 * 1024;
+/** Up to this much is hashed on the page. A worker would take longer to start than the work itself. */
+const SMALL = 1024 * 1024;
+const MB = 1024 * 1024;
 
-interface RunningHash {
-	update(data: Uint8Array): unknown;
-	digest(): Uint8Array;
+/**
+ * How large a file may be to go through the browser's own, faster digest, which takes it only in one
+ * piece. While it works there are two copies in memory, so this allows an eighth of what the device has,
+ * and half of that on Android, where a page that takes too much is closed. Browsers that do not tell the
+ * memory (Safari, Firefox) get a careful value. Larger files go through in small pieces.
+ */
+export function wholeFileLimit({ deviceMemory, userAgent = "" }: { deviceMemory?: number; userAgent?: string } = navigator as Navigator & { deviceMemory?: number }): number {
+	if (!deviceMemory) return 64 * MB;
+	return Math.min(deviceMemory * (/Android/i.test(userAgent) ? 32 : 64), 1024) * MB;
 }
 
-async function runningHash(algorithm: FileAlgorithm): Promise<RunningHash> {
-	if (algorithm === "MD5" || algorithm === "SHA-1") {
-		const { md5, sha1 } = await import("@noble/hashes/legacy.js");
-		return (algorithm === "MD5" ? md5 : sha1).create();
-	}
-	if (algorithm.startsWith("SHA3")) {
-		const { sha3_256, sha3_512 } = await import("@noble/hashes/sha3.js");
-		return (algorithm === "SHA3-256" ? sha3_256 : sha3_512).create();
-	}
-	const { sha256, sha384, sha512 } = await import("@noble/hashes/sha2.js");
-	return (algorithm === "SHA-256" ? sha256 : algorithm === "SHA-384" ? sha384 : sha512).create();
+export interface FileHasher {
+	/** All checksums in one pass. One file at a time. */
+	digest: (file: Blob, algorithms: readonly FileAlgorithm[], options?: Pick<DigestOptions, "onBytes" | "key">) => Promise<Digests>;
+	close: () => void;
 }
 
-const hex = (bytes: Uint8Array) => Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+class NoWorker extends Error {}
 
-export interface HashProgress {
-	signal?: AbortSignal;
-	/** Called with the number of bytes read since the last call. */
-	onBytes?: (count: number) => void;
-	/** Lets tests use the piece-by-piece path for small data. */
-	wholeFileLimit?: number;
-}
+/** Hashes in a worker, so the page stays usable. One worker serves a whole list of files; close it at the end. */
+export function openFileHasher(signal?: AbortSignal): FileHasher {
+	let worker: Worker | undefined;
+	let canWork = typeof Worker !== "undefined";
+	let refuse: ((reason: unknown) => void) | undefined;
+	const close = () => {
+		worker?.terminate();
+		worker = undefined;
+		signal?.removeEventListener("abort", stop);
+	};
+	const stop = () => {
+		close();
+		refuse?.(signal?.reason);
+	};
+	signal?.addEventListener("abort", stop, { once: true });
 
-export async function hashFile(file: Blob, algorithm: FileAlgorithm, options: HashProgress = {}): Promise<string> {
-	const { signal, onBytes, wholeFileLimit = WHOLE_FILE_LIMIT } = options;
-	if (file.size <= wholeFileLimit && algorithm.startsWith("SHA-")) {
-		const digest = await crypto.subtle.digest(algorithm, await file.arrayBuffer());
-		onBytes?.(file.size);
-		return hex(new Uint8Array(digest));
-	}
-	const running = await runningHash(algorithm);
-	for (let at = 0; at < file.size; at += PIECE) {
-		signal?.throwIfAborted();
-		const piece = new Uint8Array(await file.slice(at, at + PIECE).arrayBuffer());
-		running.update(piece);
-		onBytes?.(piece.length);
-	}
-	return hex(running.digest());
+	const inWorker = (file: Blob, algorithms: readonly FileAlgorithm[], { onBytes, key }: DigestOptions) =>
+		new Promise<Digests>((resolve, reject) => {
+			refuse = reject;
+			try {
+				worker ??= new Worker(new URL("./checksum-worker.js", import.meta.url), { type: "module" });
+			} catch {
+				return reject(new NoWorker());
+			}
+			worker.onmessage = ({ data }: MessageEvent<{ bytes?: number; digests?: Digests; error?: string }>) => {
+				if (data.bytes !== undefined) onBytes?.(data.bytes);
+				else if (data.digests) resolve(data.digests);
+				else reject(new Error(data.error));
+			};
+			worker.onerror = () => reject(new NoWorker());
+			worker.postMessage({ file, algorithms, key, wholeFileLimit: wholeFileLimit() });
+		});
+
+	return {
+		async digest(file, algorithms, options = {}) {
+			signal?.throwIfAborted();
+			if (canWork && file.size > SMALL) {
+				let read = 0;
+				const onBytes = (count: number) => {
+					read += count;
+					options.onBytes?.(count);
+				};
+				try {
+					return await inWorker(file, algorithms, { ...options, onBytes });
+				} catch (error) {
+					if (!(error instanceof NoWorker)) throw error;
+					canWork = false;
+					worker?.terminate();
+					options.onBytes?.(-read);
+				}
+			}
+			const { digestFile } = await import("./digest-file");
+			// Without a worker the browser's digest would freeze the page for as long as a large file takes.
+			return digestFile(file, algorithms, { ...options, signal, wholeFileLimit: file.size > SMALL ? 0 : SMALL });
+		},
+		close,
+	};
 }
 
 export interface PublishedChecksum {
@@ -133,31 +167,36 @@ export async function checksumReport({ files, algorithm, expected = "" }: Report
 	const lines: string[] = [];
 	const verdicts: string[] = [];
 	const used = new Set<FileAlgorithm>();
-	for (const file of files) {
-		signal?.throwIfAborted();
-		const target = publishedFor(file.name, published);
-		// A published checksum says by its length how it was made. SHA-3 has the same lengths, so there the choice decides.
-		const sameLength = target && algorithm.startsWith("SHA3") && target.hash.length === (algorithm === "SHA3-256" ? 64 : 128);
-		const chosen = sameLength ? algorithm : (target?.algorithm ?? algorithm);
-		used.add(chosen);
-		let digest: string;
-		try {
-			digest = await hashFile(file, chosen, {
-				signal,
-				onBytes: (count) => {
-					read += count;
-					onProgress?.(totalBytes ? (read / totalBytes) * 100 : 100, `Reading ${file.name}`);
-				},
-			});
-		} catch (error) {
-			if (signal?.aborted) throw error;
-			throw new Error(`Could not read ${file.name}. If it was moved, changed or is on a disconnected drive, choose it again.`);
+	const hasher = openFileHasher(signal);
+	try {
+		for (const file of files) {
+			signal?.throwIfAborted();
+			const target = publishedFor(file.name, published);
+			// A published checksum says by its length how it was made. SHA-3 has the same lengths, so there the choice decides.
+			const sameLength = target && algorithm.startsWith("SHA3") && target.hash.length === (algorithm === "SHA3-256" ? 64 : 128);
+			const chosen = sameLength ? algorithm : (target?.algorithm ?? algorithm);
+			used.add(chosen);
+			let digest: string;
+			try {
+				const digests = await hasher.digest(file, [chosen], {
+					onBytes: (count) => {
+						read += count;
+						onProgress?.(totalBytes ? (read / totalBytes) * 100 : 100, `Reading ${file.name}`);
+					},
+				});
+				digest = digests[chosen] ?? "";
+			} catch (error) {
+				if (signal?.aborted) throw error;
+				throw new Error(`Could not read ${file.name}. If it was moved, changed or is on a disconnected drive, choose it again.`);
+			}
+			lines.push(`${digest}  ${file.name}`);
+			if (published.length === 0) continue;
+			if (!target) verdicts.push(`NOT CHECKED  ${file.name}: the pasted list has no line for this file.`);
+			else if (target.hash === digest) verdicts.push(`MATCH  ${file.name}: the ${chosen} checksum is the published one.`);
+			else verdicts.push(`NO MATCH  ${file.name}: this file does not have the published ${chosen} checksum. Download it again, and do not open it if it still differs.`);
 		}
-		lines.push(`${digest}  ${file.name}`);
-		if (published.length === 0) continue;
-		if (!target) verdicts.push(`NOT CHECKED  ${file.name}: the pasted list has no line for this file.`);
-		else if (target.hash === digest) verdicts.push(`MATCH  ${file.name}: the ${chosen} checksum is the published one.`);
-		else verdicts.push(`NO MATCH  ${file.name}: this file does not have the published ${chosen} checksum. Download it again, and do not open it if it still differs.`);
+	} finally {
+		hasher.close();
 	}
 	const kind = used.size === 1 ? [...used][0] : "";
 	const text = lines.join("\n");

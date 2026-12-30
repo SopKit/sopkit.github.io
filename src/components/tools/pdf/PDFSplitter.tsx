@@ -60,7 +60,7 @@ export default function PDFSplitter() {
 			const [{ openPdf, fileStem }, { keepPages }, { planSplit }] = await Promise.all([import("@/lib/pdf/open-pdf"), import("@/lib/pdf/keep-pages"), import("@/lib/pdf/split-plan")]);
 			const pdf = await openPdf(file ?? undefined);
 			const plan = planSplit({ mode, ranges, together: result === TOGETHER, every }, pdf.getPageCount());
-			const files: { name: string; bytes: Uint8Array; pages: number }[] = [];
+			const files: { name: string; pdf: Blob; pages: number }[] = [];
 			for (const [index, { label, pages }] of plan.entries()) {
 				if (index % 5 === 0) {
 					setProgress(`Writing file ${index + 1} of ${plan.length}...`);
@@ -69,20 +69,20 @@ export default function PDFSplitter() {
 				}
 				const bytes = await (await keepPages(pdf, pages)).save();
 				if (run.current !== id) return;
-				files.push({ name: `${fileStem(file?.name)}-${label}.pdf`, bytes, pages: pages.length });
+				files.push({ name: `${fileStem(file?.name)}-${label}.pdf`, pdf: new Blob([bytes as BlobPart], { type: "application/pdf" }), pages: pages.length });
 			}
-			const link = (bytes: Uint8Array, type: string) => {
-				const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type }));
+			const link = (blob: Blob) => {
+				const url = URL.createObjectURL(blob);
 				urls.current.push(url);
 				return url;
 			};
 			if (files.length > 1) {
-				const { zipSync } = await import("fflate");
-				const zip = zipSync(Object.fromEntries(files.map((part) => [part.name, part.bytes])), { level: 0 });
+				const { makeZip } = await import("@/lib/files/zip-write");
+				const zip = await makeZip(files.map(({ name, pdf }) => ({ path: name, file: pdf })), { level: "Store" });
 				if (run.current !== id) return;
-				setArchive({ url: link(zip, "application/zip"), size: zip.length });
+				setArchive({ url: link(zip), size: zip.size });
 			}
-			setParts(files.map(({ name, bytes, pages }) => ({ name, pages, size: bytes.length, url: link(bytes, "application/pdf") })));
+			setParts(files.map(({ name, pdf, pages }) => ({ name, pages, size: pdf.size, url: link(pdf) })));
 		} catch (cause) {
 			if (run.current === id) setError(cause instanceof Error && cause.message ? cause.message : "The PDF could not be split.");
 		} finally {

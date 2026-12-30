@@ -1,0 +1,6 @@
+/// Block functions for file checksums.
+Package {
+    name: "sums"
+    caps: []
+    ffi: Ffi { symbols: ["sha256_blocks", "sha512_blocks", "keccak_blocks"] }
+}

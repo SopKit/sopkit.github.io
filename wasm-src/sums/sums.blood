@@ -1,0 +1,313 @@
+/// Block functions for file checksums: SHA-256 and SHA-512 (FIPS 180-4) and SHA-3 (FIPS 202).
+/// They find damaged or swapped downloads.
+/// The page keeps the state between calls, so a file of any size goes through in pieces.
+///
+/// The built file is kept beside this one, and scripts/copy-vendor-assets.mjs copies it to public/vendor/blood.
+/// The site never builds it. Made with Blood 0.0.28 (#de7e0ab5) in this folder:
+///   export BLOOD_DB=$(mktemp -d); blood load .
+///   BLOOD_CPU=-mno-simd128 blood build sums -o sums.wasm --emit cdylib --target wasm32-unknown-unknown --opt 2 --lto full
+/// Without SIMD it also runs in Safari before 16.4, at the same speed.
+/// Afterwards run `bun test tests/unit/file-hash.test.ts`, which compares it with another implementation.
+namespace sums
+
+/// Round constants of SHA-256.
+const K: [u32; 64] = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+]
+
+@inline(always)
+@overflow(wrap)
+fn step(a: u32, b: u32, c: u32, mut d: u32, e: u32, f: u32, g: u32, mut h: u32, kw: u32) {
+    let t1 = h + (e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25)) + (g ^ (e & (f ^ g))) + kw
+    d += t1
+    h = t1 + (a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22)) + ((a & b) | (c & (a | b)))
+}
+
+/// `state` holds 8 words. Reads whole blocks of 64 bytes and returns the number of bytes used.
+@export("sha256_blocks")
+@overflow(wrap)
+pub fn sha256_blocks(mut state: [u32], data: [u8]) -> u32 {
+    if state.len() != 8 { return 0 }
+    let a = state[0]
+    let b = state[1]
+    let c = state[2]
+    let d = state[3]
+    let e = state[4]
+    let f = state[5]
+    let g = state[6]
+    let h = state[7]
+    let w: [u32; 64] = [0; 64]
+    let at: u64 = 0
+    while at + 64 <= data.len() {
+        for i in 0u64..16 { w[i] = std.bytes.load_u32_be(data, at + i * 4) }
+        for i in 16u64..64 {
+            let x = w[i - 15]
+            let y = w[i - 2]
+            w[i] = w[i - 16] + w[i - 7] + (x.rotate_right(7) ^ x.rotate_right(18) ^ (x >> 3)) + (y.rotate_right(17) ^ y.rotate_right(19) ^ (y >> 10))
+        }
+        let t: u64 = 0
+        while t + 8 <= 64 {
+            step(a, b, c, mut d, e, f, g, mut h, K[t + 0] + w[t + 0])
+            step(h, a, b, mut c, d, e, f, mut g, K[t + 1] + w[t + 1])
+            step(g, h, a, mut b, c, d, e, mut f, K[t + 2] + w[t + 2])
+            step(f, g, h, mut a, b, c, d, mut e, K[t + 3] + w[t + 3])
+            step(e, f, g, mut h, a, b, c, mut d, K[t + 4] + w[t + 4])
+            step(d, e, f, mut g, h, a, b, mut c, K[t + 5] + w[t + 5])
+            step(c, d, e, mut f, g, h, a, mut b, K[t + 6] + w[t + 6])
+            step(b, c, d, mut e, f, g, h, mut a, K[t + 7] + w[t + 7])
+            t += 8
+        }
+        a += state[0]
+        b += state[1]
+        c += state[2]
+        d += state[3]
+        e += state[4]
+        f += state[5]
+        g += state[6]
+        h += state[7]
+        state[0] = a
+        state[1] = b
+        state[2] = c
+        state[3] = d
+        state[4] = e
+        state[5] = f
+        state[6] = g
+        state[7] = h
+        at += 64
+    }
+    at.to_u32()
+}
+
+/// Round constants of SHA-512.
+const L: [u64; 80] = [
+    0x428a2f98d728ae22, 0x7137449123ef65cd, 0xb5c0fbcfec4d3b2f, 0xe9b5dba58189dbbc,
+    0x3956c25bf348b538, 0x59f111f1b605d019, 0x923f82a4af194f9b, 0xab1c5ed5da6d8118,
+    0xd807aa98a3030242, 0x12835b0145706fbe, 0x243185be4ee4b28c, 0x550c7dc3d5ffb4e2,
+    0x72be5d74f27b896f, 0x80deb1fe3b1696b1, 0x9bdc06a725c71235, 0xc19bf174cf692694,
+    0xe49b69c19ef14ad2, 0xefbe4786384f25e3, 0x0fc19dc68b8cd5b5, 0x240ca1cc77ac9c65,
+    0x2de92c6f592b0275, 0x4a7484aa6ea6e483, 0x5cb0a9dcbd41fbd4, 0x76f988da831153b5,
+    0x983e5152ee66dfab, 0xa831c66d2db43210, 0xb00327c898fb213f, 0xbf597fc7beef0ee4,
+    0xc6e00bf33da88fc2, 0xd5a79147930aa725, 0x06ca6351e003826f, 0x142929670a0e6e70,
+    0x27b70a8546d22ffc, 0x2e1b21385c26c926, 0x4d2c6dfc5ac42aed, 0x53380d139d95b3df,
+    0x650a73548baf63de, 0x766a0abb3c77b2a8, 0x81c2c92e47edaee6, 0x92722c851482353b,
+    0xa2bfe8a14cf10364, 0xa81a664bbc423001, 0xc24b8b70d0f89791, 0xc76c51a30654be30,
+    0xd192e819d6ef5218, 0xd69906245565a910, 0xf40e35855771202a, 0x106aa07032bbd1b8,
+    0x19a4c116b8d2d0c8, 0x1e376c085141ab53, 0x2748774cdf8eeb99, 0x34b0bcb5e19b48a8,
+    0x391c0cb3c5c95a63, 0x4ed8aa4ae3418acb, 0x5b9cca4f7763e373, 0x682e6ff3d6b2b8a3,
+    0x748f82ee5defb2fc, 0x78a5636f43172f60, 0x84c87814a1f0ab72, 0x8cc702081a6439ec,
+    0x90befffa23631e28, 0xa4506cebde82bde9, 0xbef9a3f7b2c67915, 0xc67178f2e372532b,
+    0xca273eceea26619c, 0xd186b8c721c0c207, 0xeada7dd6cde0eb1e, 0xf57d4f7fee6ed178,
+    0x06f067aa72176fba, 0x0a637dc5a2c898a6, 0x113f9804bef90dae, 0x1b710b35131c471b,
+    0x28db77f523047d84, 0x32caab7b40c72493, 0x3c9ebe0a15c9bebc, 0x431d67c49c100d4c,
+    0x4cc5d4becb3e42b6, 0x597f299cfc657e2a, 0x5fcb6fab3ad6faec, 0x6c44198c4a475817,
+]
+
+@inline(always)
+@overflow(wrap)
+fn step512(a: u64, b: u64, c: u64, mut d: u64, e: u64, f: u64, g: u64, mut h: u64, kw: u64) {
+    let t1 = h + (e.rotate_right(14) ^ e.rotate_right(18) ^ e.rotate_right(41)) + (g ^ (e & (f ^ g))) + kw
+    d += t1
+    h = t1 + (a.rotate_right(28) ^ a.rotate_right(34) ^ a.rotate_right(39)) + ((a & b) | (c & (a | b)))
+}
+
+/// `state` holds 8 words. Reads whole blocks of 128 bytes and returns the number of bytes used.
+@export("sha512_blocks")
+@overflow(wrap)
+pub fn sha512_blocks(mut state: [u64], data: [u8]) -> u32 {
+    if state.len() != 8 { return 0 }
+    let a = state[0]
+    let b = state[1]
+    let c = state[2]
+    let d = state[3]
+    let e = state[4]
+    let f = state[5]
+    let g = state[6]
+    let h = state[7]
+    let w: [u64; 80] = [0; 80]
+    let at: u64 = 0
+    while at + 128 <= data.len() {
+        for i in 0u64..16 { w[i] = std.bytes.load_u64_be(data, at + i * 8) }
+        for i in 16u64..80 {
+            let x = w[i - 15]
+            let y = w[i - 2]
+            w[i] = w[i - 16] + w[i - 7] + (x.rotate_right(1) ^ x.rotate_right(8) ^ (x >> 7)) + (y.rotate_right(19) ^ y.rotate_right(61) ^ (y >> 6))
+        }
+        let t: u64 = 0
+        while t + 8 <= 80 {
+            step512(a, b, c, mut d, e, f, g, mut h, L[t + 0] + w[t + 0])
+            step512(h, a, b, mut c, d, e, f, mut g, L[t + 1] + w[t + 1])
+            step512(g, h, a, mut b, c, d, e, mut f, L[t + 2] + w[t + 2])
+            step512(f, g, h, mut a, b, c, d, mut e, L[t + 3] + w[t + 3])
+            step512(e, f, g, mut h, a, b, c, mut d, L[t + 4] + w[t + 4])
+            step512(d, e, f, mut g, h, a, b, mut c, L[t + 5] + w[t + 5])
+            step512(c, d, e, mut f, g, h, a, mut b, L[t + 6] + w[t + 6])
+            step512(b, c, d, mut e, f, g, h, mut a, L[t + 7] + w[t + 7])
+            t += 8
+        }
+        a += state[0]
+        b += state[1]
+        c += state[2]
+        d += state[3]
+        e += state[4]
+        f += state[5]
+        g += state[6]
+        h += state[7]
+        state[0] = a
+        state[1] = b
+        state[2] = c
+        state[3] = d
+        state[4] = e
+        state[5] = f
+        state[6] = g
+        state[7] = h
+        at += 128
+    }
+    at.to_u32()
+}
+
+/// Round constants of Keccak.
+const RC: [u64; 24] = [
+    0x0000000000000001, 0x0000000000008082, 0x800000000000808a, 0x8000000080008000,
+    0x000000000000808b, 0x0000000080000001, 0x8000000080008081, 0x8000000000008009,
+    0x000000000000008a, 0x0000000000000088, 0x0000000080008009, 0x000000008000000a,
+    0x000000008000808b, 0x800000000000008b, 0x8000000000008089, 0x8000000000008003,
+    0x8000000000008002, 0x8000000000000080, 0x000000000000800a, 0x800000008000000a,
+    0x8000000080008081, 0x8000000000008080, 0x0000000080000001, 0x8000000080008008,
+]
+
+/// `state` holds 25 lanes, `rate` is the block size in bytes. Returns the number of bytes used.
+@export("keccak_blocks")
+@overflow(wrap)
+pub fn keccak_blocks(mut state: [u64], data: [u8], rate: u32) -> u32 {
+    let block = rate.to_u64()
+    if state.len() != 25 || block == 0 || block > 168 || block % 8 != 0 { return 0 }
+    let at: u64 = 0
+    while at + block <= data.len() {
+        for i in 0..block / 8 { state[i] ^= std.bytes.load_u64_le(data, at + i * 8) }
+        permute(mut state)
+        at += block
+    }
+    at.to_u32()
+}
+
+fn permute(mut state: [u64]) {
+    let a0 = state[0]
+    let a1 = state[1]
+    let a2 = state[2]
+    let a3 = state[3]
+    let a4 = state[4]
+    let a5 = state[5]
+    let a6 = state[6]
+    let a7 = state[7]
+    let a8 = state[8]
+    let a9 = state[9]
+    let a10 = state[10]
+    let a11 = state[11]
+    let a12 = state[12]
+    let a13 = state[13]
+    let a14 = state[14]
+    let a15 = state[15]
+    let a16 = state[16]
+    let a17 = state[17]
+    let a18 = state[18]
+    let a19 = state[19]
+    let a20 = state[20]
+    let a21 = state[21]
+    let a22 = state[22]
+    let a23 = state[23]
+    let a24 = state[24]
+    for round in 0u64..24 {
+        let c0 = a0 ^ a5 ^ a10 ^ a15 ^ a20
+        let c1 = a1 ^ a6 ^ a11 ^ a16 ^ a21
+        let c2 = a2 ^ a7 ^ a12 ^ a17 ^ a22
+        let c3 = a3 ^ a8 ^ a13 ^ a18 ^ a23
+        let c4 = a4 ^ a9 ^ a14 ^ a19 ^ a24
+        let d0 = c4 ^ c1.rotate_left(1)
+        let d1 = c0 ^ c2.rotate_left(1)
+        let d2 = c1 ^ c3.rotate_left(1)
+        let d3 = c2 ^ c4.rotate_left(1)
+        let d4 = c3 ^ c0.rotate_left(1)
+        let b0 = a0 ^ d0
+        let b16 = (a5 ^ d0).rotate_left(36)
+        let b7 = (a10 ^ d0).rotate_left(3)
+        let b23 = (a15 ^ d0).rotate_left(41)
+        let b14 = (a20 ^ d0).rotate_left(18)
+        let b10 = (a1 ^ d1).rotate_left(1)
+        let b1 = (a6 ^ d1).rotate_left(44)
+        let b17 = (a11 ^ d1).rotate_left(10)
+        let b8 = (a16 ^ d1).rotate_left(45)
+        let b24 = (a21 ^ d1).rotate_left(2)
+        let b20 = (a2 ^ d2).rotate_left(62)
+        let b11 = (a7 ^ d2).rotate_left(6)
+        let b2 = (a12 ^ d2).rotate_left(43)
+        let b18 = (a17 ^ d2).rotate_left(15)
+        let b9 = (a22 ^ d2).rotate_left(61)
+        let b5 = (a3 ^ d3).rotate_left(28)
+        let b21 = (a8 ^ d3).rotate_left(55)
+        let b12 = (a13 ^ d3).rotate_left(25)
+        let b3 = (a18 ^ d3).rotate_left(21)
+        let b19 = (a23 ^ d3).rotate_left(56)
+        let b15 = (a4 ^ d4).rotate_left(27)
+        let b6 = (a9 ^ d4).rotate_left(20)
+        let b22 = (a14 ^ d4).rotate_left(39)
+        let b13 = (a19 ^ d4).rotate_left(8)
+        let b4 = (a24 ^ d4).rotate_left(14)
+        a0 = b0 ^ (~b1 & b2) ^ RC[round]
+        a1 = b1 ^ (~b2 & b3)
+        a2 = b2 ^ (~b3 & b4)
+        a3 = b3 ^ (~b4 & b0)
+        a4 = b4 ^ (~b0 & b1)
+        a5 = b5 ^ (~b6 & b7)
+        a6 = b6 ^ (~b7 & b8)
+        a7 = b7 ^ (~b8 & b9)
+        a8 = b8 ^ (~b9 & b5)
+        a9 = b9 ^ (~b5 & b6)
+        a10 = b10 ^ (~b11 & b12)
+        a11 = b11 ^ (~b12 & b13)
+        a12 = b12 ^ (~b13 & b14)
+        a13 = b13 ^ (~b14 & b10)
+        a14 = b14 ^ (~b10 & b11)
+        a15 = b15 ^ (~b16 & b17)
+        a16 = b16 ^ (~b17 & b18)
+        a17 = b17 ^ (~b18 & b19)
+        a18 = b18 ^ (~b19 & b15)
+        a19 = b19 ^ (~b15 & b16)
+        a20 = b20 ^ (~b21 & b22)
+        a21 = b21 ^ (~b22 & b23)
+        a22 = b22 ^ (~b23 & b24)
+        a23 = b23 ^ (~b24 & b20)
+        a24 = b24 ^ (~b20 & b21)
+    }
+    state[0] = a0
+    state[1] = a1
+    state[2] = a2
+    state[3] = a3
+    state[4] = a4
+    state[5] = a5
+    state[6] = a6
+    state[7] = a7
+    state[8] = a8
+    state[9] = a9
+    state[10] = a10
+    state[11] = a11
+    state[12] = a12
+    state[13] = a13
+    state[14] = a14
+    state[15] = a15
+    state[16] = a16
+    state[17] = a17
+    state[18] = a18
+    state[19] = a19
+    state[20] = a20
+    state[21] = a21
+    state[22] = a22
+    state[23] = a23
+    state[24] = a24
+}

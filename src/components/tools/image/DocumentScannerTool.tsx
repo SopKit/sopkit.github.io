@@ -263,11 +263,9 @@ export default function DocumentScannerTool() {
 				saveBlob(scans[0].blob, name);
 				setStatus(`Saved ${name}: ${scans[0].width} × ${scans[0].height} px.`);
 			} else {
-				const { zipSync } = await import("fflate");
-				const entries = Object.fromEntries(
-					scans.map((scan, index) => [`scan-${String(index + 1).padStart(2, "0")}.${output.toLowerCase()}`, scan.bytes]),
-				);
-				saveBlob(new Blob([zipSync(entries, { level: 0 }) as BlobPart], { type: "application/zip" }), "scans.zip");
+				const { makeZip } = await import("@/lib/files/zip-write");
+				const files = scans.map((scan, index) => ({ path: `scan-${String(index + 1).padStart(2, "0")}.${output.toLowerCase()}`, file: scan.blob }));
+				saveBlob(await makeZip(files), "scans.zip");
 				setStatus(`Saved scans.zip: ${pageCount}.`);
 			}
 		} catch (reason) {

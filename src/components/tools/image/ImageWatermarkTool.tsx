@@ -191,16 +191,16 @@ export default function ImageWatermarkTool() {
 				saveBlob(results[0].blob, results[0].name);
 				setStatus(`Saved ${results[0].name}: ${lastSize}, ${formatBytes(results[0].blob.size)}.`);
 			} else if (results.length > 1) {
-				const JSZip = (await import("jszip")).default;
-				const zip = new JSZip();
+				const { makeZip } = await import("@/lib/files/zip-write");
+				const files: { path: string; file: Blob }[] = [];
 				const used = new Set<string>();
 				for (const { blob, name } of results) {
 					let unique = name;
 					for (let copy = 2; used.has(unique); copy++) unique = name.replace(/(\.\w+)$/, `-${copy}$1`);
 					used.add(unique);
-					zip.file(unique, blob);
+					files.push({ path: unique, file: blob });
 				}
-				const archive = await zip.generateAsync({ type: "blob" });
+				const archive = await makeZip(files);
 				saveBlob(archive, "watermarked-photos.zip");
 				setStatus(`Saved ${results.length} photos in watermarked-photos.zip, ${formatBytes(archive.size)}.`);
 			} else {

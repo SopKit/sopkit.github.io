@@ -124,14 +124,14 @@ function DpiTagEditor() {
 
 	const downloadAll = async () => {
 		try {
-			const { zipSync } = await import("fflate");
-			const entries: Record<string, Uint8Array> = {};
+			const { makeZip } = await import("@/lib/files/zip-write");
+			const entries = new Map<string, Blob>();
 			for (const item of items) {
 				let name = outputName(item, dpi);
-				for (let copy = 2; entries[name]; copy++) name = outputName({ ...item, name: `${baseName(item.name)}-${copy}.x` }, dpi);
-				entries[name] = setDensity(item.bytes, dpi);
+				for (let copy = 2; entries.has(name); copy++) name = outputName({ ...item, name: `${baseName(item.name)}-${copy}.x` }, dpi);
+				entries.set(name, new Blob([setDensity(item.bytes, dpi) as BlobPart]));
 			}
-			saveBlob(new Blob([zipSync(entries, { level: 0 }) as BlobPart], { type: "application/zip" }), `images-${dpi}dpi.zip`);
+			saveBlob(await makeZip([...entries].map(([path, file]) => ({ path, file }))), `images-${dpi}dpi.zip`);
 			setStatus(`Saved ${items.length} files with ${dpi} DPI.`);
 			setError("");
 		} catch (reason) {

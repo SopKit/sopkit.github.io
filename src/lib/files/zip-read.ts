@@ -3,6 +3,7 @@
  * of contents at the end, then only the bytes of the entries that are wanted.
  * The size of the archive therefore hardly matters.
  */
+import { CRC_TABLE, crc32 } from "./crc32";
 
 export interface ZipEntry {
 	/** Path that is safe to use: no drive letter, no leading slash, no "..". */
@@ -183,18 +184,6 @@ export async function readZip(blob: Blob, nameSet = "cp437"): Promise<ZipListing
 }
 
 /* ---------- Reading one entry ---------- */
-
-const CRC_TABLE = Uint32Array.from({ length: 256 }, (_, n) => {
-	let value = n;
-	for (let bit = 0; bit < 8; bit++) value = value & 1 ? (value >>> 1) ^ 0xedb88320 : value >>> 1;
-	return value;
-});
-
-export function crc32(bytes: Uint8Array, start = 0): number {
-	let crc = ~start;
-	for (let i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 255] ^ (crc >>> 8);
-	return ~crc >>> 0;
-}
 
 /** The original ZIP encryption. Weak by today's standards, but still what most programs use for ZIP. */
 function classicCipher(password: string) {

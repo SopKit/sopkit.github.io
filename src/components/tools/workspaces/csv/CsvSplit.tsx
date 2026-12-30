@@ -5,7 +5,7 @@ import { Download, FolderArchive } from "lucide-react";
 import { DS, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
 import { type Part, splitByValue } from "@/lib/csv/operations";
-import { columnLabels, withHeader, writeCsv } from "@/lib/csv/table";
+import { columnLabels, withHeader } from "@/lib/csv/table";
 import { cn } from "@/lib/utils";
 import { count, csvBlob, CsvInputPanel, extensionOf, Pick, Problem, saveBlob, Toggle, useCsvInput } from "./parts";
 
@@ -46,10 +46,9 @@ export default function CsvSplit() {
 		setBusy(true);
 		setProblem("");
 		try {
-			const { strToU8, zipSync } = await import("fflate");
-			const files: Record<string, Uint8Array> = {};
-			for (const part of parts) files[part.fileName] = strToU8(writeCsv(rowsOf(part), table));
-			saveBlob(new Blob([zipSync(files, { level: 6 }) as BlobPart], { type: "application/zip" }), `${input.name}-by-${labels[c].replace(/[^\p{L}\p{N}]+/gu, "-").toLowerCase() || "value"}.zip`);
+			const { makeZip } = await import("@/lib/files/zip-write");
+			const files = parts.map((part) => ({ path: part.fileName, file: csvBlob(rowsOf(part), table) }));
+			saveBlob(await makeZip(files), `${input.name}-by-${labels[c].replace(/[^\p{L}\p{N}]+/gu, "-").toLowerCase() || "value"}.zip`);
 		} catch {
 			setProblem("The ZIP file could not be made. The table may be too large for the browser's memory. Download the files one by one instead.");
 		} finally {

@@ -39,6 +39,7 @@ const LOCAL_FILES: Record<string, string> = {
 	"src/components/tools/image/ExifReaderTool.tsx": "a map link that opens on a press",
 	"src/components/tools/pdf/ImageToPDF.tsx": "fetch() of a data: URL",
 	"src/lib/epub/browser.ts": "loads fonts from this site",
+	"src/lib/security/sums-module.ts": "loads the WebAssembly checksums from this site",
 };
 
 /** The engine bundles hold hundreds of tools, so their network calls are listed by tool. */

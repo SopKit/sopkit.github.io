@@ -100,17 +100,17 @@ export default function SubtitleConverter({ from }: { from: SubtitleFormat }) {
 	};
 
 	const saveAll = async () => {
-		const JSZip = (await import("jszip")).default;
-		const zip = new JSZip();
+		const { makeZip } = await import("@/lib/files/zip-write");
+		const files: { path: string; file: Blob }[] = [];
 		const used = new Set<string>();
 		for (const { id, name, outcome } of results) {
 			if ("error" in outcome) continue;
 			let target = renameSubtitle(name, to);
 			if (used.has(target)) target = `${id}-${target}`;
 			used.add(target);
-			zip.file(target, outcome.value.text);
+			files.push({ path: target, file: new Blob([outcome.value.text]) });
 		}
-		save(await zip.generateAsync({ type: "blob" }), `subtitles-${to}.zip`);
+		save(await makeZip(files), `subtitles-${to}.zip`);
 	};
 
 	const good = results.filter((result) => "value" in result.outcome).length;

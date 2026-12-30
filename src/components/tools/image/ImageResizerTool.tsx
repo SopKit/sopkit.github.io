@@ -367,8 +367,8 @@ export default function ImageResizerTool() {
 			return;
 		}
 		try {
-			const JSZip = (await import("jszip")).default;
-			const zip = new JSZip();
+			const { makeZip } = await import("@/lib/files/zip-write");
+			const zipped: { path: string; file: Blob }[] = [];
 			const used = new Set<string>();
 			for (const entry of doneFiles) {
 				if (!entry.result) continue;
@@ -379,9 +379,9 @@ export default function ImageResizerTool() {
 					counter += 1;
 				}
 				used.add(name);
-				zip.file(name, entry.result.blob);
+				zipped.push({ path: name, file: entry.result.blob });
 			}
-			const archive = await zip.generateAsync({ type: "blob" });
+			const archive = await makeZip(zipped);
 			const url = URL.createObjectURL(archive);
 			triggerDownload(url, `resized-images-${doneFiles.length}.zip`);
 			setTimeout(() => URL.revokeObjectURL(url), 10_000);
