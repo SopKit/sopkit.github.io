@@ -47,7 +47,9 @@ function save(url: string, name: string) {
 	const link = document.createElement("a");
 	link.href = url;
 	link.download = name;
+	document.body.append(link);
 	link.click();
+	link.remove();
 }
 
 /** Two files called talk.mp4 and talk.wav would both become talk.mp3. */

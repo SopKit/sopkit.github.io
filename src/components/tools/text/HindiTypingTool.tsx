@@ -128,7 +128,9 @@ export default function HindiTypingTool() {
 		const link = document.createElement("a");
 		link.href = url;
 		link.download = "hindi-text.txt";
+		document.body.append(link);
 		link.click();
+		link.remove();
 		window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 	};
 

@@ -1,5 +1,6 @@
 /** GeoJSON (RFC 7946) to well-known text as defined in OGC Simple Features. */
 import { isSafeNumber, parse } from "lossless-json";
+import { checkJson } from "@/lib/text/json-doc";
 
 export interface Geometry {
 	type: string;
@@ -46,7 +47,10 @@ export function readGeojson(source: string): GeojsonInput {
 			if (lines.length < 2) throw error;
 			values = lines.map(read);
 		} catch {
-			throw new Error(`This is not valid JSON: ${error instanceof Error ? error.message : "it could not be read"}.`);
+			// One feature on each line: name the line that is wrong, not the second one.
+			const bad = lines.length > 1 && checkJson(lines[0]).valid ? lines.findIndex((line) => !checkJson(line).valid) : -1;
+			const first = checkJson(bad < 0 ? text : lines[bad]).problems[0];
+			throw new Error(`This is not valid JSON. ${first ? `Line ${bad < 0 ? first.line : bad + 1}, column ${first.column}: ${first.message}` : "It could not be read."}`);
 		}
 	}
 	let crs = "";

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Lock } from "lucide-react";
-import { SOPKIT_MEDIA_API_URL } from "@/constants/config";
+import { SERVER_SILENT, SOPKIT_MEDIA_API_URL } from "@/constants/config";
 import { ToolField, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
 import { ErrorText, Facts } from "@/components/tools/shared/small-tool-kit";
 import { Button } from "@/components/ui/button";
@@ -37,7 +37,9 @@ export default function SslCertificateChecker() {
 				setError(
 					reason === "slow"
 						? `${read.host} did not answer within 30 seconds.`
-						: e instanceof TypeError || /HTTP 5/.test(e.message)
+						: e instanceof TypeError
+							? SERVER_SILENT
+							: /HTTP 5/.test(e.message)
 							? `No certificate received from ${read.host}. The name may be wrong, or nothing answers on port 443. If the site opens with https in your browser, it may block our server.`
 							: e.message,
 				),

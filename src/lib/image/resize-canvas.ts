@@ -6,6 +6,7 @@
  * downscales), and encode it with `canvas.toBlob`. Client-only.
  */
 
+import { unreadablePicture } from "./unreadable";
 import {
 	computeDrawRect,
 	computeOutputSize,
@@ -52,7 +53,7 @@ export function loadImageElement(url: string): Promise<HTMLImageElement> {
 	return new Promise((resolve, reject) => {
 		const img = new Image();
 		img.onload = () => resolve(img);
-		img.onerror = () => reject(new Error("The browser could not decode this image."));
+		img.onerror = () => reject(new Error(unreadablePicture()));
 		img.src = url;
 	});
 }

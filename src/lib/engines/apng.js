@@ -48,7 +48,7 @@ function pngHeader(width, height, settings) {
 
 async function bitmap(blob) {
   try { return await createImageBitmap(blob, { imageOrientation: 'none' }); }
-  catch { throw new Error('This browser could not decode the PNG frame data.'); }
+  catch { throw new Error('One of the pictures in this PNG could not be opened. The file may be damaged or cut short.'); }
 }
 
 function canvas2d(width, height) {

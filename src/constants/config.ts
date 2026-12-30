@@ -26,6 +26,8 @@ export const GITHUB_ORG_URL = site.githubOrgUrl;
 export const SPONSOR_CONFIG = site.sponsor;
 export const SOPKIT_BACKEND_URL = process.env.NEXT_PUBLIC_SOPKIT_BACKEND_URL || site.backendUrl;
 export const SOPKIT_MEDIA_API_URL = process.env.NEXT_PUBLIC_SOPKIT_MEDIA_API_URL || site.mediaApiUrl || "https://sopkit-api.campusloop.space";
+/** For a request that never got an answer: the visitor's own address is not the cause. */
+export const SERVER_SILENT = "Our server did not answer. Look at your connection, or try again in a few minutes.";
 
 // NOTE: The sequential slot IDs 9876543210-9876543215 are unverified mock placeholders.
 // They are disabled by default until verified against owner AdSense account to avoid CLS and invalid requests.

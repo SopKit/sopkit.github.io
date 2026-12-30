@@ -4,6 +4,7 @@
  * output size (letterbox or crop) and read back RGBA pixels for the encoder.
  */
 
+import { unreadablePicture } from "../image/unreadable";
 import type { RgbTriple } from "./encode-gif";
 
 export type FitMode = "contain" | "cover";
@@ -51,7 +52,7 @@ export function loadImageElement(url: string): Promise<HTMLImageElement> {
 	return new Promise((resolve, reject) => {
 		const img = new Image();
 		img.onload = () => resolve(img);
-		img.onerror = () => reject(new Error("Could not decode image"));
+		img.onerror = () => reject(new Error(unreadablePicture()));
 		img.src = url;
 	});
 }

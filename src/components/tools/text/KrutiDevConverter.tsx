@@ -97,7 +97,9 @@ function Converter({ start }: { start: Direction }) {
 		const link = document.createElement("a");
 		link.href = url;
 		link.download = fromKruti ? "unicode-hindi.txt" : "kruti-dev-010.txt";
+		document.body.append(link);
 		link.click();
+		link.remove();
 		window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 	};
 

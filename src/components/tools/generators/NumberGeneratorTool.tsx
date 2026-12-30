@@ -57,7 +57,9 @@ export default function NumberGeneratorTool() {
 		const link = document.createElement("a");
 		link.href = url;
 		link.download = format === "json" ? "random-numbers.json" : "random-numbers.txt";
+		document.body.append(link);
 		link.click();
+		link.remove();
 		setTimeout(() => URL.revokeObjectURL(url), 10_000);
 	};
 

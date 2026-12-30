@@ -64,7 +64,9 @@ export default function AiVideoSummarizerTool() {
 		const link = document.createElement("a");
 		link.href = url;
 		link.download = "key-sentences.txt";
+		document.body.append(link);
 		link.click();
+		link.remove();
 		window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 	};
 

@@ -219,7 +219,9 @@ export default function OgImageGenerator() {
 		const link = document.createElement("a");
 		link.download = "og-image.png";
 		link.href = canvas.toDataURL("image/png");
+		document.body.append(link);
 		link.click();
+		link.remove();
 	};
 
 	const applyTemplate = (templateKey) => {

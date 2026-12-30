@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ShieldCheck } from "lucide-react";
-import { SOPKIT_MEDIA_API_URL } from "@/constants/config";
+import { SERVER_SILENT, SOPKIT_MEDIA_API_URL } from "@/constants/config";
 import { ToolField, ToolModeTabs, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
 import { CopyButton, ErrorText, Facts } from "@/components/tools/shared/small-tool-kit";
 import { Button } from "@/components/ui/button";
@@ -106,7 +106,9 @@ export default function SecurityHeadersChecker() {
 				setError(
 					reason === "slow"
 						? `${url.host} did not answer within 40 seconds.`
-						: e instanceof TypeError || /HTTP 5/.test(e.message)
+						: e instanceof TypeError
+							? SERVER_SILENT + " You can also copy the headers yourself and use the Paste headers tab."
+							: /HTTP 5/.test(e.message)
 							? `No answer for ${url.host}. Check the spelling. If the site opens in your browser, it may block our server: use the Paste headers tab.`
 							: e.message,
 				),

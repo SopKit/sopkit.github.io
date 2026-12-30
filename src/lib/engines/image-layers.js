@@ -1,3 +1,4 @@
+import { unreadablePicture } from '@/lib/image/unreadable';
 import { tryDecodeHeic } from './heic.js';
 import { tryDecodeAdvancedRaster } from './raster-codecs.js';
 
@@ -85,7 +86,7 @@ async function decodeRaster(file) {
   } catch {
     const fallback = await tryDecodeHeic(file) || await tryDecodeAdvancedRaster(file);
     if (fallback) return fallback;
-    throw new Error('Could not decode the raster image ' + (file.name || 'file') + '.');
+    throw new Error(unreadablePicture(file.name));
   }
 }
 

@@ -196,7 +196,9 @@ export default function TeraboxSharingTools({ shareUrl, videoData }) {
 												const link = document.createElement("a");
 												link.href = qrCodeUrl;
 												link.download = `${videoData.name}-qr-code.png`;
+												document.body.append(link);
 												link.click();
+												link.remove();
 											}}
 										>
 											Download QR

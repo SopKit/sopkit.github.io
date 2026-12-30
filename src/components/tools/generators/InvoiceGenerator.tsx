@@ -142,7 +142,9 @@ export default function InvoiceGenerator() {
 		const link = document.createElement("a");
 		link.href = url;
 		link.download = `${docFileName("invoice", state.number)}.json`;
+		document.body.append(link);
 		link.click();
+		link.remove();
 		setTimeout(() => URL.revokeObjectURL(url), 5000);
 		setFileMessage(`Saved ${link.download}. Open it here later to edit it or to start the next invoice.`);
 	};

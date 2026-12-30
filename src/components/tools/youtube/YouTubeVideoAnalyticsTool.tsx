@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Loader2, Youtube } from "lucide-react";
-import { SOPKIT_MEDIA_API_URL } from "@/constants/config";
+import { SERVER_SILENT, SOPKIT_MEDIA_API_URL } from "@/constants/config";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -53,7 +53,7 @@ export default function YouTubeVideoAnalyticsTool() {
 			if (!res.ok || json.error) throw new Error(json.error || `Failed to inspect video (HTTP ${res.status})`);
 			setData(json);
 		} catch (err) {
-			setError(err instanceof Error ? err.message : "Could not analyze video.");
+			setError(err instanceof TypeError ? SERVER_SILENT : err instanceof Error ? err.message : "Could not analyze video.");
 		} finally {
 			setLoading(false);
 		}

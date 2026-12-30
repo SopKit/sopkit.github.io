@@ -520,7 +520,9 @@ export default function GeminiWatermarkRemover() {
 			const link = document.createElement("a");
 			link.download = `${imageName}-clean.png`;
 			link.href = offscreen.toDataURL("image/png");
+			document.body.append(link);
 			link.click();
+			link.remove();
 			toast.success("Clean watermark-free image downloaded!");
 		} catch (err) {
 			console.error(err);

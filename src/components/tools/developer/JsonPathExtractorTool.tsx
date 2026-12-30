@@ -5,6 +5,7 @@ import { ToolDropzone, ToolField, ToolModeTabs, ToolPanel, ToolShell } from "@/c
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { checkJson } from "@/lib/text/json-doc";
 import { formatPath, jsonType, listPaths, parseJson, queryJsonPath, stringifyJson, type PathStyle } from "@/lib/dev/jsonpath";
 import { CopyButton, ErrorNote, NoteList, ResultHeader, SaveButton, SelectField, SwitchRow } from "./dev-ui";
 
@@ -43,9 +44,9 @@ const short = (value: unknown) => {
 const csvCell = (value: string) => (/[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value);
 const scalar = (value: unknown) => (typeof value === "string" ? value : stringifyJson(value));
 
-function jsonError(error: unknown) {
-	const message = (error as Error).message.replace(/^JSON\.parse: /, "").replace(/\.$/, "");
-	return `This is not valid JSON: ${message}. Common causes are a trailing comma, single quotes and comments.`;
+function jsonError(source: string) {
+	const first = checkJson(source).problems[0];
+	return first ? `This is not valid JSON. Line ${first.line}, column ${first.column}: ${first.message}` : "This is not valid JSON.";
 }
 
 export default function JsonPathExtractorTool() {
@@ -63,8 +64,8 @@ export default function JsonPathExtractorTool() {
 		if (!deferredJson.trim()) return null;
 		try {
 			return { ...parseJson(deferredJson), error: "" };
-		} catch (error) {
-			return { data: undefined, roundedIntegers: false, error: jsonError(error) };
+		} catch {
+			return { data: undefined, roundedIntegers: false, error: jsonError(deferredJson) };
 		}
 	}, [deferredJson]);
 

@@ -31,7 +31,7 @@ export function pngChunk(type, ...parts) {
 export function inspect(data) {
   const bytes = new Uint8Array(data);
   const view = new DataView(data);
-  if (!signature.every((byte, index) => byte === bytes[index])) throw new Error('The bytes do not start with the PNG signature.');
+  if (!signature.every((byte, index) => byte === bytes[index])) throw new Error('This is not a PNG file, or its beginning is damaged. Renaming a JPG or WebP to .png does not make it one: convert it first.');
   const chunks = [];
   const errors = [];
   let width, height, colorType, bitDepth, foundData = false, endedData = false, foundPalette = false, foundEnd = false;

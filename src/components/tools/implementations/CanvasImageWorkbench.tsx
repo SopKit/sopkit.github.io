@@ -122,8 +122,10 @@ export default function CanvasImageWorkbench({
 			const a = document.createElement("a");
 			a.href = URL.createObjectURL(blob);
 			a.download = "SopKit-image.png";
+			document.body.append(a);
 			a.click();
-			URL.revokeObjectURL(a.href);
+			a.remove();
+			setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
 		});
 	};
 

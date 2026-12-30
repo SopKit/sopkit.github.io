@@ -431,8 +431,10 @@ export default function BaseConverter({ inputPlaceholder, outputPlaceholder, con
     const link = document.createElement("a");
     link.href = url;
     link.download = `${kind}-output.txt`;
+    document.body.append(link);
     link.click();
-    URL.revokeObjectURL(url);
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
   };
 
   const handleSwap = () => {

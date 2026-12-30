@@ -321,7 +321,9 @@ export default function SpeechToTextTool() {
 		const link = document.createElement("a");
 		link.href = url;
 		link.download = "sopkit-transcript.txt";
+		document.body.append(link);
 		link.click();
+		link.remove();
 		window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 	};
 

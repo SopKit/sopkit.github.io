@@ -270,7 +270,9 @@ export default function VoiceRecorderTool() {
 		const link = document.createElement("a");
 		link.href = url;
 		link.download = name;
+		document.body.append(link);
 		link.click();
+		link.remove();
 		setTimeout(() => URL.revokeObjectURL(url), 60_000);
 		setClips((all) => all.map((item) => (item.id === clip.id ? { ...item, saved: true } : item)));
 		trackToolAction("voice-recorder", "download", { format });

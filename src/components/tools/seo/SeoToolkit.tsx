@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
-import { SOPKIT_MEDIA_API_URL } from "@/constants/config";
+import { SERVER_SILENT, SOPKIT_MEDIA_API_URL } from "@/constants/config";
 import { safeExternalHref } from "@/lib/safe-external-url";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -480,9 +480,9 @@ export default function SeoToolkit() {
 			);
 		} catch (err) {
 			setError(
-				`Could not inspect that URL: ${
-					err instanceof Error ? err.message : "network error"
-				}. The SopKit inspector may be unreachable or the site may block it. You can paste the page HTML below instead — it is analyzed locally in your browser.`,
+				err instanceof TypeError
+					? `${SERVER_SILENT} You can also paste the page HTML below: that is read in your browser.`
+					: `Could not read that page: ${err instanceof Error ? err.message : "no answer"}. The site may block our server. You can paste the page HTML below instead: that is read in your browser.`,
 			);
 		} finally {
 			setIsAnalyzing(false);

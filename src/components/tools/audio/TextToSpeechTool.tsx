@@ -315,7 +315,9 @@ export default function TextToSpeechTool() {
 			const link = document.createElement("a");
 			link.href = url;
 			link.download = "sopkit-voiceover.mp3";
+			document.body.append(link);
 			link.click();
+			link.remove();
 			window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
 		} catch (cause) {
 			setError(cause instanceof Error ? cause.message : "The MP3 could not be made. Download the WAV file instead.");

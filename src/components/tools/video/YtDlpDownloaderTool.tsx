@@ -19,7 +19,7 @@ import {
 	Subtitles,
 } from "lucide-react";
 import { toast } from "sonner";
-import { SOPKIT_MEDIA_API_URL } from "@/constants/config";
+import { SERVER_SILENT, SOPKIT_MEDIA_API_URL } from "@/constants/config";
 import {
 	ToolModeTabs,
 	ToolPanel,
@@ -333,7 +333,7 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 			if (firstSub) setSubLang(firstSub);
 			toast.success(`Loaded ${data.extractor} metadata`);
 		} catch (err) {
-			const msg = err instanceof Error ? err.message : "Could not inspect this URL.";
+			const msg = err instanceof TypeError ? SERVER_SILENT : err instanceof Error ? err.message : "Could not inspect this URL.";
 			setError(msg);
 			toast.error(msg);
 		} finally {
@@ -398,7 +398,7 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 			if ((err as { name?: string }).name === "AbortError") {
 				toast.info("Download cancelled");
 			} else {
-				const msg = err instanceof Error ? err.message : "Download failed.";
+				const msg = err instanceof TypeError ? SERVER_SILENT : err instanceof Error ? err.message : "Download failed.";
 				setError(msg);
 				toast.error(msg);
 			}
@@ -457,7 +457,7 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 			if (!res.ok) throw new Error(data.error || "Could not extract subtitles.");
 			setSubPreview(data.content || "");
 		} catch (err) {
-			const msg = err instanceof Error ? err.message : "Subtitle extraction failed.";
+			const msg = err instanceof TypeError ? SERVER_SILENT : err instanceof Error ? err.message : "Subtitle extraction failed.";
 			setError(msg);
 			toast.error(msg);
 		} finally {
