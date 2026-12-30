@@ -825,14 +825,16 @@ async function handleSubtitleDownload(req: Request, urlObj: URL, rateHeaders: Re
 
 async function handleThumbnailProxy(req: Request, urlObj: URL, rateHeaders: Record<string, string>) {
 	const rawThumb = urlObj.searchParams.get("url") || "";
-	const parsed = await assertSafePublicUrl(rawThumb);
 	const titleHint = sanitizeFilename(urlObj.searchParams.get("title") || "", "thumbnail");
-	const resp = await fetch(parsed.toString(), {
-		redirect: "follow",
-		signal: AbortSignal.any([req.signal, AbortSignal.timeout(15_000)]),
-	});
+	// Checks the address again after every redirect; fetch's own "follow" would not.
+	const { resp } = await safeTraceFetch(rawThumb, req.signal);
 	if (!resp.ok || !resp.body) throw new Error(`Failed to fetch thumbnail (${resp.status}).`);
-	const contentType = resp.headers.get("content-type") || "image/jpeg";
+	const contentType = (resp.headers.get("content-type") || "image/jpeg").split(";")[0].trim().toLowerCase();
+	// A page or an SVG served from our address could run scripts there.
+	if (!/^image\/[a-z0-9.+-]+$/.test(contentType) || contentType.includes("xml")) {
+		await resp.body.cancel();
+		throw new Error("That address did not answer with a picture.");
+	}
 	const ext = contentType.includes("png") ? "png" : contentType.includes("webp") ? "webp" : "jpg";
 	return new Response(resp.body, {
 		status: 200,
@@ -848,10 +850,14 @@ async function handleThumbnailProxy(req: Request, urlObj: URL, rateHeaders: Reco
 
 async function handleSslCheck(rawDomain: string) {
 	const domain = assertValidHostname(rawDomain);
+	const records = await dns.lookup(domain, { all: true });
+	if (records.some((rec) => isPrivateIp(rec.address))) {
+		throw new Error("Resolved destination points to a blocked private network.");
+	}
 	return new Promise((resolve, reject) => {
 		const socket = tls.connect(
 			{
-				host: domain,
+				host: records[0].address,
 				port: 443,
 				servername: domain,
 				rejectUnauthorized: false,
@@ -1080,10 +1086,25 @@ function matchTag(html: string, re: RegExp): string {
 	return (html.match(re)?.[1] || "").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").trim();
 }
 
+/** Cuts out every <tag>...</tag> in one pass. An expression would rescan the page for each unclosed tag. */
+function dropBlocks(html: string, tag: string): string {
+	const lower = html.replace(/[A-Z]/g, (c) => c.toLowerCase());
+	const close = `</${tag}>`;
+	let out = "";
+	let at = 0;
+	for (;;) {
+		const start = lower.indexOf(`<${tag}`, at);
+		const end = start === -1 ? -1 : lower.indexOf(close, start);
+		if (end === -1) return out + html.slice(at);
+		out += `${html.slice(at, start)} `;
+		at = end + close.length;
+	}
+}
+
 function matchMeta(html: string, attr: "name" | "property", key: string): string {
 	const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-	const re1 = new RegExp(`<meta[^>]*${attr}=["']${escaped}["'][^>]*content=["']([^"']*)["']`, "i");
-	const re2 = new RegExp(`<meta[^>]*content=["']([^"']*)["'][^>]*${attr}=["']${escaped}["']`, "i");
+	const re1 = new RegExp(`<meta[^<>]{0,2000}?${attr}=["']${escaped}["'][^<>]{0,2000}?content=["']([^"']{0,5000})["']`, "i");
+	const re2 = new RegExp(`<meta[^<>]{0,2000}?content=["']([^"']{0,5000})["'][^<>]{0,2000}?${attr}=["']${escaped}["']`, "i");
 	return matchTag(html, re1) || matchTag(html, re2);
 }
 
@@ -1108,12 +1129,12 @@ async function handleMetaCheck(rawUrl: string, signal: AbortSignal) {
 		await reader.cancel();
 	}
 
-	const title = matchTag(html, /<title[^>]*>([\s\S]*?)<\/title>/i);
+	const title = matchTag(html, /<title[^<>]{0,500}>([\s\S]{0,5000}?)<\/title>/i);
 	const description = matchMeta(html, "name", "description");
 	const robots = matchMeta(html, "name", "robots");
 	const canonical =
-		matchTag(html, /<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']*)["']/i) ||
-		matchTag(html, /<link[^>]*href=["']([^"']*)["'][^>]*rel=["']canonical["']/i);
+		matchTag(html, /<link[^<>]{0,2000}?rel=["']canonical["'][^<>]{0,2000}?href=["']([^"']{0,5000})["']/i) ||
+		matchTag(html, /<link[^<>]{0,2000}?href=["']([^"']{0,5000})["'][^<>]{0,2000}?rel=["']canonical["']/i);
 	const ogTitle = matchMeta(html, "property", "og:title");
 	const ogDescription = matchMeta(html, "property", "og:description");
 	const ogImage = matchMeta(html, "property", "og:image");
@@ -1121,12 +1142,10 @@ async function handleMetaCheck(rawUrl: string, signal: AbortSignal) {
 
 	const h1Count = (html.match(/<h1\b/gi) || []).length;
 	const h2Count = (html.match(/<h2\b/gi) || []).length;
-	const imgTags = html.match(/<img\b[^>]*>/gi) || [];
+	const imgTags = html.match(/<img\b[^<>]*>/gi) || [];
 	const imgsWithAlt = imgTags.filter((tag) => /\balt=["'][^"']+["']/i.test(tag)).length;
-	const wordCount = html
-		.replace(/<script[\s\S]*?<\/script>/gi, " ")
-		.replace(/<style[\s\S]*?<\/style>/gi, " ")
-		.replace(/<[^>]+>/g, " ")
+	const wordCount = dropBlocks(dropBlocks(html, "script"), "style")
+		.replace(/<[^<>]+>/g, " ")
 		.trim()
 		.split(/\s+/)
 		.filter(Boolean).length;
