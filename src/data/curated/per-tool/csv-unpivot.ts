@@ -25,7 +25,7 @@ In pandas the step is called melt, in R pivot_longer, in Power Query Unpivot Col
 
 ## Settings
 
-Under Columns to retain, write the names that identify a row, one per line. That may be more than one, for example country and city. All other columns are turned into rows, so check that no total or comment column is among them. A column called Total would double your sums later.
+Under Columns to keep as they are, press or write the names that identify a row, one per line. That may be more than one, for example country and city. All other columns are turned into rows, so check that no total or comment column is among them. A column called Total would double your sums later.
 
 Give the two new columns names that say what is in them. Leave out empty cells saves many rows in tables with gaps. Keep them if a gap has a meaning, such as "not measured".
 

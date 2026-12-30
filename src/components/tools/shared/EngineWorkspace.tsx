@@ -54,6 +54,8 @@ import {
 	type WorkspaceField,
 	type WorkspaceValues,
 } from "./engine-workspace-logic";
+import { ColumnList, ColumnSelect, SELECT_CLASS } from "./ColumnFields";
+import { useColumnNames } from "./useColumnNames";
 
 const PdfPagePeek = dynamic(() => import("@/components/tools/pdf/PdfPagePeek"), { ssr: false });
 
@@ -238,6 +240,8 @@ export default function EngineWorkspace({
 		const timer = setInterval(() => setElapsed(Math.floor((performance.now() - startedAt) / 1000)), 1000);
 		return () => clearInterval(timer);
 	}, [isRunning]);
+
+	const columnNames = useColumnNames(engineDef?.fields, values, setValues);
 
 	const handleFieldChange = (name: string, val: unknown) => {
 		setValues((prev) => ({ ...prev, [name]: val }));
@@ -548,11 +552,14 @@ export default function EngineWorkspace({
 											id={`field-${field.name}`}
 											value={String(val ?? "")}
 											onChange={(e) => handleFieldChange(field.name, e.target.value)}
-											rows={7}
+											rows={field.columns ? 3 : 7}
 											placeholder={field.placeholder}
 											{...KEEP_PRIVATE}
 											className="font-mono text-sm rounded-xl bg-background"
 										/>
+										{field.columns && columnNames[field.name] && (
+											<ColumnList label={field.label} names={columnNames[field.name]} value={String(val ?? "")} onChange={(next) => handleFieldChange(field.name, next)} />
+										)}
 									</div>
 								);
 							}
@@ -564,7 +571,7 @@ export default function EngineWorkspace({
 											id={`field-${field.name}`}
 											value={String(val ?? field.options[0])}
 											onChange={(e) => handleFieldChange(field.name, e.target.value)}
-											className="flex h-11 w-full rounded-(--radius-element) border border-(--color-border-emphasized) bg-(--color-background-surface) px-3 py-2 text-base sm:text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+											className={SELECT_CLASS}
 										>
 											{field.options.map((opt) => (
 												<option key={opt} value={opt}>
@@ -573,6 +580,20 @@ export default function EngineWorkspace({
 											))}
 										</select>
 									</ToolField>
+								);
+							}
+
+							if (field.columns && columnNames[field.name]) {
+								return (
+									<ColumnSelect
+										key={field.name}
+										id={`field-${field.name}`}
+										label={field.label}
+										names={columnNames[field.name]}
+										value={String(val ?? "")}
+										isOptional={Boolean(field.columns.optional)}
+										onChange={(next) => handleFieldChange(field.name, next)}
+									/>
 								);
 							}
 

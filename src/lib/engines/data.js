@@ -17,6 +17,10 @@ const json = (fn, fields = [], sample = jsonExample) => transform(async (input, 
 const exportJson = async (value, name = 'result.json') => output(name, (await jsonDoc()).writeJson(value, 2), 'application/json');
 const csvInput = [files('files', 'Open CSV', '.csv,.tsv,.txt,text/csv,text/tab-separated-values', false, false), area('input', 'Or paste table data', csvExample)];
 
+/** A field for the name of a column. The form then offers the names of the visitor's own table; see csv/column-choice. */
+const column = (field, columns) => ({ ...field, columns: { file: 'files', text: 'input', ...columns } });
+const secondTable = { file: 'rightFile', text: 'rightInput' };
+
 /** Reads a file or pasted text. The separator, line ends and encoding are found by themselves; cells stay text. */
 async function openTable(file, pasted, delimiter = '') {
   const { decodeCsv, readCsv } = await import('../csv/table');
@@ -392,15 +396,15 @@ export const data = {
       if (!group.has(value)) group.set(value, group.size + 1);
       return replacement + group.get(value);
     }))], sheet, { name: 'redacted' });
-  }, [area('columns', 'Column names to redact, one per line', 'name'),
+  }, [column(area('columns', 'Columns to redact, one per line', 'name'), { many: true }),
     pick('mode', 'Redaction', ['Replace values', 'Consistent labels']),
     text('replacement', 'Replacement text or label prefix', '[redacted]'),
     flag('keepEmpty', 'Leave empty cells empty', true)]),
-  'csv-pivot': csvRecords(async (_, values, sheet) => table(await pivotTable(sheet, values), sheet, { name: 'pivot' }), [
-    text('row', 'Row labels column', 'team'), text('column', 'New columns from', 'quarter'),
-    text('value', 'Number column (not needed for Count)', 'amount'),
+  'csv-pivot': { action: 'Make pivot table', ...csvRecords(async (_, values, sheet) => table(await pivotTable(sheet, values), sheet, { name: 'pivot' }), [
+    column(text('row', 'Row labels column', 'team'), { guess: 'text' }), column(text('column', 'New columns from', 'quarter'), { guess: 'groups' }),
+    column(text('value', 'Number column (not needed for Count)', 'amount'), { guess: 'number' }),
     pick('aggregate', 'Aggregation', ['Sum', 'Count', 'Average', 'Smallest', 'Largest']),
-  ], pivotExample),
+  ], pivotExample) },
   'csv-unpivot': csvRecords(([header, ...records], { columns, field, value, skipEmpty }, sheet) => {
     const retained = columns.trim() ? columnList(header, columns) : [];
     const measures = header.map((_, index) => index).filter(index => !retained.includes(index));
@@ -411,12 +415,13 @@ export const data = {
       const labels = retained.map(index => row[index]);
       return measures.filter(index => !skipEmpty || row[index].trim() !== '').map(index => [...labels, header[index], row[index]]);
     })], sheet, { name: 'unpivoted' });
-  }, [area('columns', 'Columns to retain, one per line', 'team'), text('field', 'Name column header', 'quarter'),
+  }, [column(area('columns', 'Columns to keep as they are, one per line', 'team'), { guess: 'text', many: true }), text('field', 'Name column header', 'quarter'),
     text('value', 'Value column header', 'amount'), flag('skipEmpty', 'Leave out empty cells', false)], 'team,Q1,Q2\nDesign,20,6\nEngineering,14,9'),
   'csv-join': csvRecords(joinTables, [
     files('rightFile', 'Open second CSV', '.csv,.tsv,.txt,text/csv,text/tab-separated-values', false, false),
     area('rightInput', 'Or paste second table', 'person,team\n1,Design\n3,Engineering'),
-    text('leftKey', 'First table key', 'id'), text('rightKey', 'Second table key', 'person'),
+    column(text('leftKey', 'Key column of the first table', 'id'), { guess: 'shared', other: secondTable }),
+    column(text('rightKey', 'Key column of the second table', 'person'), { ...secondTable, guess: 'shared', other: { file: 'files', text: 'input' } }),
     pick('join', 'Join type', ['Inner', 'Left', 'Full outer']),
     flag('loose', 'Ignore spaces and letter case in the keys', false),
   ]),
@@ -473,8 +478,8 @@ export const data = {
         geometry: { type: 'Point', coordinates: tokens.map(token => new LosslessNumber(token)) }, properties };
     });
     return output('points.geojson', stringify({ type: 'FeatureCollection', features }, null, 2), 'application/geo+json');
-  }, [text('longitude', 'Longitude column', 'longitude'), text('latitude', 'Latitude column', 'latitude'),
-    text('altitude', 'Altitude column (optional)', ''), text('featureId', 'Feature ID column (optional)', '')],
+  }, [column(text('longitude', 'Longitude column', 'longitude'), { guess: 'longitude' }), column(text('latitude', 'Latitude column', 'latitude'), { guess: 'latitude' }),
+    column(text('altitude', 'Altitude column (optional)', ''), { optional: true }), column(text('featureId', 'Feature ID column (optional)', ''), { optional: true })],
   'place,longitude,latitude\nParis,2.35151,48.85668\nOslo,10.7522,59.9139'),
   'geojson-to-csv': transform(async input => {
     const [value, { stringify, LosslessNumber }] = await Promise.all([geojson(input), import('lossless-json')]);
@@ -571,7 +576,7 @@ export const data = {
     pick('dates', 'Dates', ['Keep as they are', 'Day first: 31/12/2026', 'Month first: 12/31/2026']),
     flag('numbers', 'Remove currency signs and thousands separators', false),
   ], 'Order ID,Customer Name,Order Date,Total\n0017, Ada Lovelace ,05/01/2026,"$1,200.50"\n0018,Lin Chen,06/01/2026,$80\n0018,Lin Chen,06/01/2026,$80\n,,,'),
-  'csv-chart': csv(async ([header, ...records], { kind, label, value }, sheet) => {
+  'csv-chart': { action: 'Draw chart', ...csv(async ([header, ...records], { kind, label, value }, sheet) => {
     const [{ drawChart }, { detectType, reader }] = await Promise.all([import('../csv/chart'), import('../csv/operations')]);
     const x = getColumn(header, label), y = getColumn(header, value);
     const numbers = index => reader(detectType(records.map(row => row[index]).filter(cell => /\d/.test(cell)), { delimiter: sheet.delimiter, dayFirst: true }));
@@ -588,7 +593,7 @@ export const data = {
     const notes = [plural(used.length, 'row') + ' drawn', ...(skipped ? [plural(skipped, 'row') + ' without a number left out'] : []), ...(used.length < points.length ? ['A ' + kind.toLowerCase() + ' chart shows the first ' + limit + ' rows'] : [])];
     return [{ name: 'Chart', html: '<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0}svg{max-width:100%;height:auto}</style>' + svg }, { name: 'Rows', text: notes.join('\n') },
       { name: 'chart.png', blob: await svgToPng(svg) }, { name: 'chart.svg', blob: new Blob([svg], { type: 'image/svg+xml' }) }];
-  }, [pick('kind', 'Chart', ['Bar', 'Line', 'Pie', 'Scatter', 'Histogram']), text('label', 'Label column (left to right for a scatter chart)', 'name'), text('value', 'Number column', 'quantity')]),
+  }, [pick('kind', 'Chart', ['Bar', 'Line', 'Pie', 'Scatter', 'Histogram']), column(text('label', 'Label column (left to right for a scatter chart)', 'name'), { guess: 'text' }), column(text('value', 'Number column', 'quantity'), { guess: 'number' })]) },
   'csv-duplicates': csv(async ([header, ...records], _, sheet) => {
     const seen = new Set(), unique = [], repeated = [];
     for (const [index, row] of records.entries()) {
@@ -616,7 +621,7 @@ export const data = {
     const names = Array.from({ length: width }, (_, i) => header[index].trim() + '_' + (i + 1));
     const result = uniqueNames([...header.slice(0, index + (keep ? 1 : 0)), ...names, ...header.slice(index + 1)]);
     return table([result, ...records.map((row, i) => [...row.slice(0, index + (keep ? 1 : 0)), ...names.map((_, j) => split[i][j] ?? ''), ...row.slice(index + 1)])], sheet, { name: 'split' });
-  }, [text('column', 'Column to split', 'name'), pick('separator', 'Split at', ['Space', 'Comma', 'Semicolon', 'Hyphen', 'Slash', 'Pipe', 'Line break', 'Other']), text('other', 'Other text to split at', ''),
+  }, [column(text('column', 'Column to split', 'name'), { guess: 'parts' }), pick('separator', 'Split at', ['Space', 'Comma', 'Semicolon', 'Hyphen', 'Slash', 'Pipe', 'Line break', 'Other']), text('other', 'Other text to split at', ''),
     number('most', 'Most parts (0 = no limit)', 0, 0, 500, 1), flag('keep', 'Keep the original column', false)], 'id,name,city\n1,Ada Lovelace,Oslo\n2,Lin Chen,Paris\n3,Mary Ann Smith,Rome'),
   'csv-merge-columns': csv(([header, ...records], { columns, separator, label, skipEmpty, remove }, sheet) => {
     const indexes = columnList(header, columns);
@@ -628,7 +633,7 @@ export const data = {
       const cells = indexes.map(index => row[index]);
       return [...kept.map(index => row[index]), (skipEmpty ? cells.filter(cell => cell.trim() !== '') : cells).join(separator)];
     })], sheet, { name: 'merged' });
-  }, [area('columns', 'Columns to join, in order, one per line', 'first\nlast'), text('separator', 'Text between them', ' '), text('label', 'New column name', 'full name'),
+  }, [column(area('columns', 'Columns to join, in order, one per line', 'first\nlast'), { many: true }), text('separator', 'Text between them', ' '), text('label', 'New column name', 'full name'),
     flag('skipEmpty', 'Skip empty cells', true), flag('remove', 'Remove the original columns', false)], 'id,first,last\n1,Ada,Lovelace\n2,Lin,\n3,Mary,Smith'),
   'tsv-to-csv': { fields: [{ ...csvInput[0], label: 'Open TSV' }, { ...csvInput[1], default: csvExample.replaceAll(',', '\t') }, flag('bom', 'Mark the file as UTF-8 for Excel', false)],
     async run({ files, input, bom }) {

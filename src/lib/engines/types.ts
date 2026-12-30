@@ -1,3 +1,5 @@
+import type { ColumnRequest } from "@/lib/csv/column-choice";
+
 export type EngineFieldType =
 	| "text"
 	| "textarea"
@@ -28,6 +30,8 @@ export interface EngineFieldDefinition {
 	placeholder?: string;
 	/** Show the field only while another field has one of these values. `run` still gets its value. */
 	showWhen?: { field: string; is: readonly unknown[] };
+	/** The value is the name of a column in the visitor's table, so the form offers the names that table has. */
+	columns?: ColumnRequest;
 }
 
 export interface EngineOutputItem {
