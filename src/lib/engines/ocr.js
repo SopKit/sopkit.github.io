@@ -62,6 +62,50 @@ export async function shareOut(readers, items, read, signal) {
   }));
 }
 
+/** Where a point of a page that was turned clockwise by `quarters` was before, on a page of the given size. */
+export function turnBack(quarters, width, height) {
+  if (quarters === 1) return (x, y) => [y, height - x];
+  if (quarters === 2) return (x, y) => [width - x, height - y];
+  if (quarters === 3) return (x, y) => [width - y, x];
+  return (x, y) => [x, y];
+}
+
+function turned(canvas, quarters) {
+  const {width, height} = canvas;
+  const copy = document.createElement('canvas');
+  copy.width = quarters === 2 ? width : height;
+  copy.height = quarters === 2 ? height : width;
+  const context = copy.getContext('2d');
+  context.translate(copy.width / 2, copy.height / 2);
+  context.rotate(quarters * Math.PI / 2);
+  context.drawImage(canvas, -width / 2, -height / 2);
+  return copy;
+}
+
+/** Below this the letters are guesses. Upright print scores 85 to 95 and a page that lies on its side 0 to 45. */
+const SURE = 60;
+
+/**
+ * Reads a page also when it was scanned sideways or upside down. Only a page that makes no sense as it is gets
+ * turned, so upright pages take no longer. `back` leads from the places in `data` to the page as it was given.
+ */
+export async function readAnyWay(reader, canvas, output) {
+  let best = {data: (await reader.recognize(canvas, {}, output)).data, back: turnBack(0)};
+  // No marks at all: an empty page, whichever way it is turned.
+  if (best.data.confidence >= SURE || !best.data.text.trim()) return best;
+  for (const quarters of [1, 3, 2]) {
+    const copy = turned(canvas, quarters);
+    try {
+      const {data} = await reader.recognize(copy, {}, output);
+      if (data.confidence > best.data.confidence + 10) best = {data, back: turnBack(quarters, canvas.width, canvas.height)};
+    } finally {
+      copy.width = 0;
+    }
+    if (best.data.confidence >= SURE) break;
+  }
+  return best;
+}
+
 /**
  * Runs `run` with `count` English reading workers and closes them afterwards. `run` gets the first one, and the
  * list of all. `onProgress` hears about the download.

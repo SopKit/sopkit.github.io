@@ -1024,7 +1024,7 @@ export const pdf = {
     action:'Read the text',
     note:'Reads English only. The first run loads about 7 MB of recognition files from this site, and each page takes a few seconds.',
     ...single([pagesField()], async (values, {signal, onProgress} = {}) => {
-      const {withOcr, readerCount, shareOut} = await import('./ocr.js')
+      const {withOcr, readerCount, shareOut, readAnyWay} = await import('./ocr.js')
       const {drawPage, highestDpi} = await import('@/lib/pdf/page-pictures')
       return chosenPages(values, (document, indices, name) => withOcr(signal, async (_, readers) => {
         const pages = []
@@ -1034,7 +1034,7 @@ export const pdf = {
           const {width, height} = (await document.getPage(index + 1)).getViewport({scale:1})
           const canvas = await drawPage(document, index + 1, Math.min(240, highestDpi(width, height)))
           try {
-            const {data} = await reader.recognize(canvas)
+            const {data} = await readAnyWay(reader, canvas)
             pages[at] = {page:index + 1, text:data.text.trim(), confidence:data.confidence}
           } finally {
             canvas.width = 0
@@ -1060,7 +1060,7 @@ export const pdf = {
     ...explained(single([pagesField(), checkbox('skipText','Skip pages with selectable text',true)], async (values, {signal, onProgress} = {}) => {
     const pdf = await readPdf(values.files)
     const font = await pdf.embedFont(StandardFonts.Helvetica)
-    const {withOcr, readerCount, shareOut} = await import('./ocr.js')
+    const {withOcr, readerCount, shareOut, readAnyWay} = await import('./ocr.js')
     return withBrowserPdf(values.files, async document => {
       const chosen = range(values.pages, document.numPages)
       const indices = []
@@ -1077,8 +1077,8 @@ export const pdf = {
           const dpi = Math.min(240, 72 * Math.sqrt(6e7 / (width * height)), 72 * 16000 / Math.max(width, height))
           const {canvas, viewport} = await pageCanvas(document, index + 1, dpi)
           try {
-            const {data} = await reader.recognize(canvas, {}, {blocks:true, text:true})
-            const added = addOcrLayer(pdf.getPage(index), viewport, font, data.blocks)
+            const {data, back} = await readAnyWay(reader, canvas, {blocks:true, text:true})
+            const added = addOcrLayer(pdf.getPage(index), {convertToPdfPoint: (x, y) => viewport.convertToPdfPoint(...back(x, y))}, font, data.blocks)
             total += added
             if (added) processed++
           } finally {

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import fs from "node:fs";
-import { corePath, readerCount, shareOut } from "../../src/lib/engines/ocr.js";
+import { corePath, readAnyWay, readerCount, shareOut, turnBack } from "../../src/lib/engines/ocr.js";
 import { evenLight } from "../../src/lib/image/even-light";
 import { ocrAdvice } from "../../src/lib/image/ocr-reading";
 
@@ -79,5 +79,26 @@ describe("reading several pages at the same time", () => {
 		expect(work).rejects.toThrow("stopped");
 		await work.catch(() => {});
 		expect(read).toEqual([1]);
+	});
+});
+
+describe("pages that were scanned sideways", () => {
+	test("places on the turned page lead back to the original", () => {
+		// The upper left corner of a page of 200 by 300 after each clockwise turn.
+		expect(turnBack(1, 200, 300)(300, 0)).toEqual([0, 0]);
+		expect(turnBack(2, 200, 300)(200, 300)).toEqual([0, 0]);
+		expect(turnBack(3, 200, 300)(0, 200)).toEqual([0, 0]);
+		// The lower right corner.
+		expect(turnBack(1, 200, 300)(0, 200)).toEqual([200, 300]);
+		expect(turnBack(3, 200, 300)(300, 0)).toEqual([200, 300]);
+	});
+	test("clear and empty pages are read once", async () => {
+		for (const data of [{ confidence: 91, text: "Invoice" }, { confidence: 0, text: " \n" }]) {
+			let times = 0;
+			const read = await readAnyWay({ recognize: async () => (times++, { data }) }, {}, undefined);
+			expect(times).toBe(1);
+			expect(read.data).toBe(data);
+			expect(read.back(3, 4)).toEqual([3, 4]);
+		}
 	});
 });
