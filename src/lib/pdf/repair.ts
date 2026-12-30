@@ -316,10 +316,12 @@ export async function repairPdf(bytes: Uint8Array, name: string): Promise<Repair
 	pages.forEach(({ dict, inherited }, index) => {
 		for (const [key, value] of inherited) dict.set(N(key), value);
 		if (!dict.has(N("MediaBox"))) dict.set(N("MediaBox"), context.obj([0, 0, 612, 792]));
-		if (!dict.has(N("Resources"))) dict.set(N("Resources"), context.obj({}));
+		// The list that names the fonts and pictures of the page. When it is gone, letters are drawn with no font at all.
+		const lostNames = dict.has(N("Resources")) && !(context.lookup(dict.get(N("Resources"))) instanceof PDFDict);
+		if (lostNames || !dict.has(N("Resources"))) dict.set(N("Resources"), context.obj({}));
 		dict.set(N("Parent"), listRef);
 		const gaps = pageGaps(context, dict, cut);
-		if (gaps.content) damagedPages.push(index + 1);
+		if (gaps.content || lostNames) damagedPages.push(index + 1);
 		if (gaps.fonts) fontPages.push(index + 1);
 	});
 	const start = catalog instanceof PDFDict ? catalog.clone(context) : context.obj({ Type: "Catalog" });

@@ -1,5 +1,6 @@
 import type { PdfView } from "@/components/tools/pdf/usePdfView";
 import type { loadPdfJs } from "@/lib/pdfjs";
+import { turnToRead } from "./reading-direction";
 import { type BlockOut, bodySize, type Run, type TextPiece, toBlocks } from "./text-blocks";
 
 /** Turns the text, tables and pictures of a PDF into an editable Word file. */
@@ -41,8 +42,8 @@ const multiply = (m: number[], n: number[]) => [m[0] * n[0] + m[2] * n[1], m[1] 
 
 type Page = Awaited<ReturnType<PdfView["getPage"]>>;
 
-async function snapshot(page: Page, scale: number): Promise<HTMLCanvasElement> {
-	const viewport = page.getViewport({ scale });
+async function snapshot(page: Page, scale: number, rotation = page.rotate): Promise<HTMLCanvasElement> {
+	const viewport = page.getViewport({ scale, rotation });
 	const canvas = document.createElement("canvas");
 	canvas.width = Math.floor(viewport.width);
 	canvas.height = Math.floor(viewport.height);
@@ -64,8 +65,10 @@ async function cutOut(canvas: HTMLCanvasElement, x: number, y: number, width: nu
 }
 
 async function readPage(page: Page, pdfjs: PdfJs): Promise<PageOut> {
-	const viewport = page.getViewport({ scale: 1 });
 	const { items } = await page.getTextContent();
+	const turn = turnToRead(items as { str?: string; transform?: number[] }[], page.getViewport({ scale: 1 }).transform);
+	const rotation = (page.rotate + turn) % 360;
+	const viewport = page.getViewport({ scale: 1, rotation });
 	const { fnArray, argsArray } = await page.getOperatorList();
 	const { OPS } = pdfjs;
 	const looks = new Map<string, { bold: boolean; italic: boolean }>();
@@ -139,7 +142,7 @@ async function readPage(page: Page, pdfjs: PdfJs): Promise<PageOut> {
 	const blocks: (BlockOut | PictureOut)[] = toBlocks(pieces, viewport.width);
 	if (pictures.length) {
 		const scale = 200 / 72;
-		const canvas = await snapshot(page, scale);
+		const canvas = await snapshot(page, scale, rotation);
 		for (const { x, y, width, height } of pictures) {
 			const at = blocks.findIndex((block) => block.top > y);
 			const picture: PictureOut = { type: "picture", bytes: await cutOut(canvas, x * scale, y * scale, width * scale, height * scale), width, height, top: y };

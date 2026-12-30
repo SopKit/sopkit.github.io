@@ -1,4 +1,5 @@
 import { degrees, type PDFDocument, PDFHexString, PDFName, type PDFPage, rgb, StandardFonts } from "pdf-lib";
+import { drawFields } from "./field-drawings";
 import { PdfFileError } from "./open-pdf";
 import { assertPrintable, displaySize, toPagePoint, turnOf, visibleBox } from "./page-stamps";
 import type { PlacedBox } from "./place-on-page";
@@ -75,5 +76,5 @@ export async function addFormFields(pdf: PDFDocument, fields: FormFieldPlan[]): 
 		// Shown when the pointer rests on the field, and read out by screen readers.
 		form.getField(name).acroField.dict.set(PDFName.of("TU"), PDFHexString.fromText(name));
 	}
-	form.updateFieldAppearances(font);
+	drawFields(form, font);
 }

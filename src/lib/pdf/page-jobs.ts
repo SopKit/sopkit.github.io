@@ -57,7 +57,7 @@ export async function runFlatten(values: { files: File[]; comments: boolean }): 
 	if (report.signed) notes.push("The file had a digital signature. Its picture is kept, but the signature itself is no longer valid, because the file has changed.");
 	// Hidden fields and removed comments are only unlinked so far; take their contents out of the file too.
 	await dropOrphans(pdf);
-	return [{ name: `${fileStem(file.name)}-flattened.pdf`, blob: pdfBlob(await pdf.save()), text: notes.join("\n") }];
+	return [{ name: `${fileStem(file.name)}-flattened.pdf`, blob: pdfBlob(await pdf.save({ updateFieldAppearances: false })), text: notes.join("\n") }];
 }
 
 /** Zero-based indexes of the odd (1, 3, 5) or even (2, 4, 6) pages. */

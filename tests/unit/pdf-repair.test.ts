@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, test } from "bun:test";
-import { PDFDocument, StandardFonts } from "pdf-lib";
+import { PDFDocument, PDFName, PDFRef, StandardFonts } from "pdf-lib";
 import { findDamage, repairPdf } from "@/lib/pdf/repair";
 import { storedText } from "./pdf-fixtures";
 
@@ -56,6 +56,16 @@ describe("damage that can be repaired completely", () => {
 });
 
 describe("damage that cannot be undone is reported", () => {
+	test("pages whose list of fonts and pictures is gone are named", async () => {
+		// Many programs write one list for all pages near the end, so a cut takes it away while the pages survive.
+		const pdf = await PDFDocument.load(write(plain));
+		for (const page of pdf.getPages().slice(1)) page.node.set(PDFName.of("Resources"), PDFRef.of(900));
+		const result = await repairPdf(await pdf.save({ useObjectStreams: false }), "sample.pdf");
+		expect(result.damagedPages).toEqual([2, 3, 4]);
+		// Other programs must not trip over a link that leads nowhere.
+		expect(read(result.bytes)).not.toContain("900 0 R");
+	});
+
 	test("pages behind the cut are counted as lost", async () => {
 		// Keep the page list and everything up to the third page object.
 		const third = [...plain.matchAll(/\/Type \/Page\n/g)][2].index;

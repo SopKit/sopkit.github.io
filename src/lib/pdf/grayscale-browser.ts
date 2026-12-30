@@ -12,7 +12,7 @@ export async function grayscaleKeepingText(file: File): Promise<GrayscaleResult>
 	const pdf = await openPdf(file);
 	const { flattened } = recolorPages(pdf, pdf.getPageIndices(), "grayscale");
 	return {
-		bytes: await pdf.save(),
+		bytes: await pdf.save({ updateFieldAppearances: false }),
 		note: `${pagesWord(pdf.getPageCount())} now ${pdf.getPageCount() === 1 ? "shows" : "show"} in gray. Text that could be selected before still can.${flattened ? " Form fields and comments became part of the page." : ""}`,
 	};
 }
@@ -29,7 +29,7 @@ export async function grayscaleAsPictures(file: File, dpi: number, onPage: (page
 	// Same checks and error texts as the other method.
 	await openPdf(file);
 	const pdfjs = await loadPdfJs();
-	const task = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), useSystemFonts: true, useWasm: false, useWorkerFetch: false });
+	const task = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
 	try {
 		const source = await task.promise;
 		const output = await PDFDocument.create();

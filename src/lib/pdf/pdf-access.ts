@@ -15,8 +15,6 @@ export async function readPdfLock(file: Blob, password = ""): Promise<PdfLock> {
 	const task = pdfjs.getDocument({
 		data: new Uint8Array(await file.arrayBuffer()),
 		password: password || undefined,
-		useWorkerFetch: false,
-		useWasm: false,
 	});
 	try {
 		const document = await task.promise;
@@ -63,7 +61,7 @@ export function lockMessage(lock: Exclude<PdfLock, "none">, name: string): strin
 		case "restricted":
 			return `${name} is encrypted with permission limits. Remove them with PDF Unlocker first, then use that copy here.`;
 		case "unreadable":
-			return `${name} could not be read as a PDF. It may be damaged, incomplete or a different kind of file.`;
+			return `${name} could not be read as a PDF. It is damaged, incomplete or a different kind of file. If it is a PDF, try the PDF Repair tool first.`;
 	}
 }
 

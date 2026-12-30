@@ -268,7 +268,7 @@ describe("settings that belong to one choice", () => {
 
 test("the status line does not say that a request to a server ran in the browser", async () => {
 	const { developer } = await import("@/lib/engines/developer.js");
-	expect(doneText({}, {})).toBe("Completed locally in your browser.");
+	expect(doneText({}, {})).toBe("Done on your device. Nothing was uploaded.");
 	expect(doneText({ done: "Saved." }, {})).toBe("Saved.");
 	const client = (developer as any)["http-client"];
 	expect(doneText(client, { send: true })).not.toContain("locally");

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import fs from "node:fs";
-import { corePath } from "../../src/lib/engines/ocr.js";
+import { corePath, readerCount, shareOut } from "../../src/lib/engines/ocr.js";
 import { evenLight } from "../../src/lib/image/even-light";
 import { ocrAdvice } from "../../src/lib/image/ocr-reading";
 
@@ -47,4 +47,37 @@ test("the reading engine with SIMD is used where the browser can run it", () => 
 	for (const path of paths) expect(copied).toContain(`["node_modules/tesseract.js-core/${path.split("/").pop()}", "public${path}"`);
 	// Bun's engine has SIMD, so the real check must accept the test module.
 	expect(corePath()).toBe(paths[0]);
+});
+
+describe("reading several pages at the same time", () => {
+	const machine = (hardwareConcurrency: number, deviceMemory?: number) => ({ hardwareConcurrency, deviceMemory }) as Navigator;
+	test("never more readers than pages, cores or memory allow", () => {
+		expect(readerCount(1, machine(16, 8), false)).toBe(1);
+		expect(readerCount(20, machine(16, 8), false)).toBe(4);
+		expect(readerCount(20, machine(4, 8), false)).toBe(2);
+		expect(readerCount(20, machine(16, 4), false)).toBe(2);
+		// Safari and Firefox do not tell how much memory there is.
+		expect(readerCount(20, machine(8), true)).toBe(2);
+		expect(readerCount(20, machine(1), false)).toBe(1);
+	});
+	test("each page is read once, by whichever reader is free", async () => {
+		const read: string[] = [];
+		await shareOut(["slow", "fast"], ["a", "b", "c", "d"], async (reader: string, page: string, at: number) => {
+			await new Promise((resolve) => setTimeout(resolve, reader === "slow" ? 40 : 5));
+			read.push(`${at}${page} ${reader}`);
+		});
+		expect(read.map((line) => line.slice(0, 2)).sort()).toEqual(["0a", "1b", "2c", "3d"]);
+		expect(read.filter((line) => line.endsWith("fast")).length).toBe(3);
+	});
+	test("stopping ends the work after the pages in hand", async () => {
+		const stop = new AbortController();
+		const read: number[] = [];
+		const work = shareOut(["one"], [1, 2, 3], async (_: string, page: number) => {
+			read.push(page);
+			stop.abort(new Error("stopped"));
+		}, stop.signal);
+		expect(work).rejects.toThrow("stopped");
+		await work.catch(() => {});
+		expect(read).toEqual([1]);
+	});
 });

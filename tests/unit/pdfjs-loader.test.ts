@@ -1,7 +1,7 @@
 import { describe, it, expect } from "bun:test";
 import fs from "node:fs";
 import path from "node:path";
-import { PDF_WORKER_PATH } from "../../src/lib/pdfjs";
+import { PDF_SUPPORT_FILES, PDF_WORKER_PATH } from "../../src/lib/pdfjs";
 
 // Before this guard every PDF tool pointed pdf.js at a CDN URL ending in
 // `pdf.worker.min.js`; pdfjs-dist 4+ ships only `.mjs`, so the request was a
@@ -37,6 +37,16 @@ describe("pdf.js worker delivery", () => {
 		expect(fs.statSync(worker).size).toBeGreaterThan(100 * 1024);
 		const source = fs.readFileSync(path.join(rootDir, "node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs"));
 		expect(Buffer.compare(fs.readFileSync(worker), source)).toBe(0);
+	});
+
+	// Without these, scans packed as JBIG2 or JPEG 2000 come out as blank pages and Chinese or Japanese text is missing.
+	it("serves the decoders, character maps and fonts that pdf.js asks for", () => {
+		for (const [key, sample] of [["wasmUrl", "jbig2.wasm"], ["wasmUrl", "openjpeg.wasm"], ["cMapUrl", "90ms-RKSJ-H.bcmap"], ["standardFontDataUrl", "FoxitSymbol.pfb"], ["iccUrl", ""]] as const) {
+			const folder = PDF_SUPPORT_FILES[key];
+			expect(folder, key).toMatch(/^\/vendor\/pdfjs\/.*\/$/);
+			const target = path.join(rootDir, "public", folder, sample);
+			expect(fs.existsSync(target), target).toBe(true);
+		}
 	});
 
 	it("runs the copy before dev and build and ignores the copies in git", () => {

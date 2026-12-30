@@ -239,7 +239,7 @@ let faxDecoder;
 async function decodeFax(encoded, plan, rows) {
   faxDecoder ??= Promise.all([
     import('pdfjs-dist/image_decoders/pdf.image_decoders.mjs'),
-    Promise.resolve({ default: '/vendor/pdfjs/jbig2.wasm' }),
+    Promise.resolve({ default: '/vendor/pdfjs/wasm/jbig2.wasm' }),
   ]).then(([{ Jbig2Image }, { default: wasm }]) => {
     const handler = {
       async sendWithPromise() {
@@ -251,7 +251,7 @@ async function decodeFax(encoded, plan, rows) {
     Jbig2Image.setOptions({
       useWasm: true,
       useWorkerFetch: false,
-      wasmUrl: '/vendor/pdfjs/',
+      wasmUrl: '/vendor/pdfjs/wasm/',
       handler,
       getHandler: () => handler,
     });

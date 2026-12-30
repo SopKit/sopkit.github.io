@@ -6,7 +6,7 @@
  *
  * Wired into `predev` and `prebuild` in package.json.
  */
-import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -44,8 +44,13 @@ const ASSETS = [
 	// pdfjs-dist worker (exact path pinned by tests/unit/pdfjs-loader.test.ts)
 	["node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs", "public/vendor/pdf.worker.min.js", false],
 	["node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs", "public/vendor/pdf.worker.min.mjs", false],
-	["node_modules/pdfjs-dist/wasm/jbig2.wasm", "public/vendor/pdfjs/jbig2.wasm", true],
-	["node_modules/pdfjs-dist/wasm/openjpeg.wasm", "public/vendor/pdfjs/openjpeg.wasm", true],
+	// Decoders for scans, character maps, stand-in fonts and color profiles (see PDF_SUPPORT_FILES in src/lib/pdfjs.ts).
+	// quickjs runs the scripts inside PDF forms, which this site never does.
+	...["wasm", "cmaps", "standard_fonts", "iccs"].flatMap((folder) =>
+		readdirSync(path.join(rootDir, "node_modules/pdfjs-dist", folder))
+			.filter((name) => !/quickjs/i.test(name))
+			.map((name) => [`node_modules/pdfjs-dist/${folder}/${name}`, `public/vendor/pdfjs/${folder}/${name}`, false]),
+	),
 
 	// Liberation Sans (embedded by the EPUB to PDF converter)
 	["node_modules/pdfjs-dist/standard_fonts/LiberationSans-Regular.ttf", "public/vendor/fonts/LiberationSans-Regular.ttf", false],

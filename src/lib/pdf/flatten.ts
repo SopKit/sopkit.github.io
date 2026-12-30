@@ -18,6 +18,7 @@ import {
 	pushGraphicsState,
 	setGraphicsState,
 } from "pdf-lib";
+import { lacksDrawing } from "./field-drawings";
 import { PdfFileError } from "./open-pdf";
 
 /**
@@ -129,7 +130,7 @@ function drawMissingAppearances(pdf: PDFDocument, acroForm: PDFDict) {
 		const text = field instanceof PDFTextField ? (field.getText() ?? "") : field instanceof PDFDropdown || field instanceof PDFOptionList ? field.getSelected().join(" ") : "";
 		try {
 			const typed = field instanceof PDFTextField || field instanceof PDFDropdown || field instanceof PDFOptionList;
-			if ((typed && ((redraw && text) || field.needsAppearancesUpdate())) || ((field instanceof PDFCheckBox || field instanceof PDFRadioGroup) && field.needsAppearancesUpdate())) {
+			if ((typed && redraw && text) || ((typed || field instanceof PDFCheckBox || field instanceof PDFRadioGroup) && lacksDrawing(field))) {
 				field.defaultUpdateAppearances(font);
 			}
 		} catch {

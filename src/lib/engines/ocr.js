@@ -41,8 +41,32 @@ async function download(core, signal, onProgress) {
   await Promise.all([load(core), load(languagePath)]);
 }
 
-/** Runs `run` with an English reading worker and closes it afterwards. `onProgress` hears about the download. */
-export async function withOcr(signal, run, onProgress) {
+/**
+ * How many pages to read at the same time. Each reader needs one processor core and up to 200 MB, so phones and
+ * small computers get two at most, and half of the cores stay free for the rest of the computer.
+ */
+export function readerCount(jobs, {hardwareConcurrency = 2, deviceMemory} = navigator, isTouch = globalThis.matchMedia?.('(pointer: coarse)').matches) {
+  const most = (deviceMemory ?? (isTouch ? 4 : 8)) < 8 ? 2 : 4;
+  return Math.max(1, Math.min(jobs, most, Math.floor(hardwareConcurrency / 2)));
+}
+
+/** Shares the items out to the readers. Each one takes the next item as soon as it is free. */
+export async function shareOut(readers, items, read, signal) {
+  let next = 0;
+  await Promise.all(readers.map(async reader => {
+    while (next < items.length) {
+      signal?.throwIfAborted();
+      const at = next++;
+      await read(reader, items[at], at);
+    }
+  }));
+}
+
+/**
+ * Runs `run` with `count` English reading workers and closes them afterwards. `run` gets the first one, and the
+ * list of all. `onProgress` hears about the download.
+ */
+export async function withOcr(signal, run, onProgress, count = 1) {
   signal?.throwIfAborted();
   const core = corePath();
   const [{ createWorker, OEM }] = await Promise.all([import('tesseract.js'), download(core, signal, onProgress)]);
@@ -51,25 +75,30 @@ export async function withOcr(signal, run, onProgress) {
   const interrupted = new Promise((_, reject) => { rejectJob = reject; });
   const onAbort = () => rejectJob(signal.reason);
   signal?.addEventListener('abort', onAbort, { once: true });
-  let worker;
+  const workers = [];
+  let isOver = false;
+  const start = errorHandler => createWorker('eng', OEM.LSTM_ONLY, {
+    workerPath: absolute(workerPath),
+    workerBlobURL: false,
+    corePath: absolute(core),
+    langPath: new URL('/vendor/tesseract', location.origin).href,
+    gzip: true,
+    // The browser's cache holds the file already; a second, unpacked copy would take 5 MB of storage.
+    cacheMethod: 'none',
+    errorHandler,
+  }).then(worker => {
+    if (isOver) void worker.terminate();
+    else workers.push(worker);
+  });
   try {
-    const loading = createWorker('eng', OEM.LSTM_ONLY, {
-      workerPath: absolute(workerPath),
-      workerBlobURL: false,
-      corePath: absolute(core),
-      langPath: new URL('/vendor/tesseract', location.origin).href,
-      gzip: true,
-      // The browser's cache holds the file already; a second, unpacked copy would take 5 MB of storage.
-      cacheMethod: 'none',
-      errorHandler: value => rejectJob(new Error(String(value))),
-    }).then(result => {
-      if (signal?.aborted) void result.terminate();
-      return result;
-    });
-    worker = await Promise.race([loading, interrupted]);
-    return await Promise.race([run(worker), interrupted]);
+    const first = start(value => rejectJob(new Error(String(value))));
+    // One reader is enough to finish the job, so a further one that does not start is no reason to stop.
+    const others = Array.from({length: count - 1}, () => start(() => {}).catch(() => {}));
+    await Promise.race([Promise.all([first, ...others]), interrupted]);
+    return await Promise.race([run(workers[0], workers), interrupted]);
   } finally {
+    isOver = true;
     signal?.removeEventListener('abort', onAbort);
-    await worker?.terminate();
+    await Promise.all(workers.map(worker => worker.terminate()));
   }
 }

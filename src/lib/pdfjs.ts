@@ -23,17 +23,38 @@
 
 export const PDF_WORKER_PATH = "/vendor/pdf.worker.min.js";
 
+/**
+ * Files pdf.js fetches only for documents that need them. Without them it draws
+ * the page and says nothing: scans packed as JBIG2, JPEG 2000 or fax (CCITT)
+ * come out blank, Chinese and Japanese text without its own character map is
+ * missing, and the tick marks of forms can turn into other characters.
+ */
+export const PDF_SUPPORT_FILES = {
+	wasmUrl: "/vendor/pdfjs/wasm/",
+	cMapUrl: "/vendor/pdfjs/cmaps/",
+	cMapPacked: true,
+	standardFontDataUrl: "/vendor/pdfjs/standard_fonts/",
+	iccUrl: "/vendor/pdfjs/iccs/",
+	useSystemFonts: true,
+} as const;
+
 type PdfJsModule = typeof import("pdfjs-dist");
 
 let pending: Promise<PdfJsModule> | null = null;
 
-/** Loads pdfjs-dist once, configures the self-hosted worker, and caches the module. */
+/** Loads pdfjs-dist once, configures the self-hosted worker and support files, and caches the module. */
 export function loadPdfJs(): Promise<PdfJsModule> {
 	if (!pending) {
 		pending = (import("pdfjs-dist/legacy/build/pdf.mjs") as Promise<PdfJsModule>)
 			.then((lib) => {
 				lib.GlobalWorkerOptions.workerSrc = PDF_WORKER_PATH;
-				return lib;
+				// A module object cannot be changed, so callers get a copy whose getDocument knows the support files.
+				const getDocument: PdfJsModule["getDocument"] = (source) =>
+					lib.getDocument({
+						...PDF_SUPPORT_FILES,
+						...(typeof source === "string" || source instanceof URL ? { url: source } : source instanceof ArrayBuffer || ArrayBuffer.isView(source) ? { data: source as Uint8Array } : source),
+					});
+				return { ...lib, getDocument };
 			})
 			.catch((error: unknown) => {
 				// Allow a retry after a transient chunk-load failure.

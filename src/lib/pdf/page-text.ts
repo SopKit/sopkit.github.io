@@ -1,6 +1,7 @@
 /** Reads what a PDF page stores: pieces of text with their place, drawn lines and web links. */
 import type { loadPdfJs } from "@/lib/pdfjs";
 import type { Rule } from "./find-tables";
+import { turnToRead } from "./reading-direction";
 import type { TextPiece } from "./text-blocks";
 
 export type PdfJs = Awaited<ReturnType<typeof loadPdfJs>>;
@@ -65,8 +66,9 @@ export function rulesOf(path: ArrayLike<number>, matrix: number[], stroked: bool
 }
 
 export async function readPageText(page: Page, pdfjs: PdfJs, { links: wantLinks = false } = {}): Promise<PageText> {
-	const viewport = page.getViewport({ scale: 1 });
 	const { items } = await page.getTextContent();
+	const turn = turnToRead(items as { str?: string; transform?: number[] }[], page.getViewport({ scale: 1 }).transform);
+	const viewport = page.getViewport({ scale: 1, rotation: (page.rotate + turn) % 360 });
 	const { fnArray, argsArray } = await page.getOperatorList();
 	const { OPS } = pdfjs;
 	const looks = new Map<string, { bold: boolean; italic: boolean }>();

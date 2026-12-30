@@ -1,6 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import { PDFDict, PDFDocument, PDFName, PDFString } from "pdf-lib";
+import { loadEngineTool } from "@/lib/engines/engine-loader";
+import { drawFields, lacksDrawing } from "@/lib/pdf/field-drawings";
 import { appearanceMatrix, flattenPdf } from "@/lib/pdf/flatten";
+import { runFlatten } from "@/lib/pdf/page-jobs";
+import { seen } from "./pdf-seen";
 
 const map = (m: number[], x: number, y: number) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
 
@@ -57,4 +61,57 @@ describe("flattening", () => {
 		expect(flattenPdf(pdf, { comments: false })).toMatchObject({ fields: 2, comments: 0, kept: 1 });
 		expect(flattenPdf(pdf, { comments: true })).toMatchObject({ fields: 0, comments: 1, kept: 0 });
 	});
+});
+
+/** Most programs store a drawing for "chosen" only. An empty box is part of the page. */
+async function emptyBox(chosen: boolean) {
+	const made = await form();
+	const box = made.fields.getCheckBox("agree");
+	const { dict } = box.acroField.getWidgets()[0];
+	const normal = dict.lookup(PDFName.of("AP"), PDFDict).lookup(PDFName.of("N"), PDFDict);
+	normal.delete(PDFName.of("Off"));
+	if (chosen) box.check();
+	else dict.set(PDFName.of("AS"), PDFName.of("Off"));
+	return { ...made, box, normal };
+}
+
+describe("boxes without a drawing", () => {
+	test("an empty box stays empty", async () => {
+		const { fields, box, normal } = await emptyBox(false);
+		expect(box.needsAppearancesUpdate()).toBe(true);
+		expect(lacksDrawing(box)).toBe(false);
+		drawFields(fields);
+		expect(normal.has(PDFName.of("Off"))).toBe(false);
+	});
+	test("a chosen box whose drawing is missing gets one", async () => {
+		const { fields, box, normal } = await emptyBox(true);
+		expect(lacksDrawing(box)).toBe(false);
+		normal.delete(PDFName.of("Yes"));
+		expect(lacksDrawing(box)).toBe(true);
+		drawFields(fields);
+		expect(lacksDrawing(box)).toBe(false);
+	});
+});
+
+const saved = async (pdf: PDFDocument) => new File([(await pdf.save()) as Uint8Array<ArrayBuffer>], "form.pdf");
+const words = async (blob?: Blob) => (await seen(new Uint8Array(await (blob as Blob).arrayBuffer()))).flatMap(({ text }) => text.map((item) => item.text)).join(" ");
+
+test("fields with parts inside a group can be flattened and saved", async () => {
+	const { pdf, page, fields } = await form();
+	const plan = fields.createRadioGroup("trip.plan");
+	plan.addOptionToPage("Adult", page, { x: 20, y: 200, width: 14, height: 14 });
+	plan.addOptionToPage("Child", page, { x: 60, y: 200, width: 14, height: 14 });
+	plan.select("Child");
+	const [output] = await runFlatten({ files: [await saved(pdf)], comments: true });
+	expect(await words(output.blob)).toContain("Asha Verma");
+});
+
+test("answers of a form stay visible when pages share a sheet", async () => {
+	const { pdf } = await form();
+	for (const slug of ["pdf-n-up", "pdf-booklet", "pdf-resize"]) {
+		const tool = await loadEngineTool("pdf", slug);
+		const values = { ...Object.fromEntries((tool?.fields ?? []).map((field) => [field.name, field.default])), files: [await saved(pdf)] };
+		const output = (await tool?.run?.(values)) as { blob?: Blob }[];
+		expect(await words(output.find(({ blob }) => blob)?.blob), slug).toContain("Asha Verma");
+	}
 });

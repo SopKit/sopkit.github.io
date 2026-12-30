@@ -47,14 +47,22 @@ export async function openPdf(file: File | undefined, what?: string): Promise<PD
 	}
 }
 
-/** The same advice for errors from pdf.js, which can open a file when it gets the password. */
-export function explainViewerError(error: unknown, name: string, passwordLabel = "Open password"): Error {
+/** Why a viewer could not open this file. */
+export async function unreadableMessage(file: File): Promise<string> {
+	const head = new Uint8Array(await file.slice(0, 1024).arrayBuffer());
+	return head.length && !looksLikePdf(head) ? notPdfMessage(file.name) : damagedMessage(file.name);
+}
+
+/** The same advice for errors from pdf.js. `passwordLabel` names the password box of the tool, if it has one. */
+export function explainViewerError(error: unknown, name: string, passwordLabel = ""): Error {
 	const { name: kind, code, message } = (error ?? {}) as { name?: string; code?: number; message?: string };
 	if (kind === "PasswordException") {
 		return new PdfFileError(
 			code === 2
 				? `That password does not open "${name}". Check capital letters and try again.`
-				: `"${name}" needs a password to open. Type it in the "${passwordLabel}" box and run the tool again.`,
+				: passwordLabel
+					? `"${name}" needs a password to open. Type it in the "${passwordLabel}" box and run the tool again.`
+					: `"${name}" needs a password to open, and this page could not open it. Make an unlocked copy with the PDF Unlocker tool, then choose that copy.`,
 		);
 	}
 	if (kind === "InvalidPDFException" || kind === "FormatError" || /Invalid PDF|XRef|page dictionary/i.test(message ?? "")) {

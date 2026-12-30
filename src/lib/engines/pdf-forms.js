@@ -1,4 +1,5 @@
 import { PDFCheckBox, PDFDropdown, PDFHexString, PDFName, PDFOptionList, PDFRadioGroup, PDFString, PDFTextField, StandardFonts, StandardFontEmbedder } from 'pdf-lib';
+import { drawFields } from '@/lib/pdf/field-drawings';
 
 const helvetica = StandardFontEmbedder.for(StandardFonts.Helvetica);
 
@@ -128,7 +129,7 @@ export function setFieldValues(form, values) {
     }
   }
   try {
-    form.updateFieldAppearances();
+    drawFields(form);
   } catch (error) {
     if (error.message.includes('WinAnsi cannot encode')) throw new Error('A field value contains characters outside the built-in PDF form font.');
     throw error;

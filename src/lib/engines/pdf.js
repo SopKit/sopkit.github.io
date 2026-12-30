@@ -62,7 +62,8 @@ const result = (name, data, type = pdfType, extras = {}) => ({name, blob: new Bl
 const finish = async (pdf, file, suffix) => {
   // pdf-lib saves every object it read, so contents that were removed or replaced must be dropped here.
   await dropOrphans(pdf)
-  return [result(`${stem(file?.name)}-${suffix}.pdf`, await pdf.save())]
+  // The tools draw changed fields themselves. pdf-lib would look for fields that a flattened form no longer has.
+  return [result(`${stem(file?.name)}-${suffix}.pdf`, await pdf.save({updateFieldAppearances:false}))]
 }
 
 // A new file with only these pages. Nothing of the other pages may stay inside it.
@@ -138,9 +139,6 @@ async function browserDocument(files, password) {
     loading: pdfjs.getDocument({
       data: new Uint8Array(await requireFile(files).arrayBuffer()),
       password: password || undefined,
-      useSystemFonts: true,
-      useWasm: false,
-      useWorkerFetch: false,
       enableHWA: true,
     }),
   }
@@ -234,12 +232,12 @@ async function adjustPdfColors(values) {
     const {recolorPages} = await import('@/lib/pdf/page-colors')
     const {flattened} = recolorPages(pdf, pages, values.effect === 'Invert colors' ? 'invert' : 'grayscale')
     await dropOrphans(pdf)
-    return [result(name, await pdf.save(), pdfType, {
+    return [result(name, await pdf.save({updateFieldAppearances:false}), pdfType, {
       text:`Changed ${pages.length} of ${pagesWord(pdf.getPageCount())}. Text can still be selected and links still work.${flattened ? ' Form fields and comments became part of the page.' : ''}`,
     })]
   }
   const {adjustPixels} = await import('@/lib/pdf/page-colors')
-  return viewPdf(file, undefined, values.password, 'Open password', async document => {
+  return viewPdf(file, undefined, values.password, '', async document => {
     const output = await PDFDocument.create()
     const pages = new Set(parsePageList(values.pages, document.numPages))
     const others = pages.size < document.numPages ? await openPdf(file) : null
@@ -269,6 +267,17 @@ async function adjustPdfColors(values) {
       text:`Changed ${pages.size} of ${pagesWord(document.numPages)}. The changed pages are now pictures at ${Number(values.dpi)} DPI, so their text can no longer be selected and links do not work.`,
     })]
   })
+}
+
+/** Tells the progress bar how many pages are finished. Call the answer after each page. */
+function pagesDone(total, onProgress) {
+  let done = 0
+  const tell = () => onProgress?.(done / total * 100, total === 1 ? 'Reading the page' : `${done} of ${total} pages read`)
+  tell()
+  return () => {
+    done++
+    tell()
+  }
 }
 
 async function extractText(pdfDocument, indices = range('', pdfDocument.numPages)) {
@@ -340,7 +349,7 @@ const edits = (suffix, fields, edit) => single(fields, async values => {
   const pdf = await readPdf(values.files)
   return finish(await edit(pdf, values) || pdf, requireFile(values.files), suffix)
 })
-const browserTool = (fields, run) => single(fields, values => viewPdf(values.files[0], 'the PDF', values.password, 'Open password', (document, pdfjs) => run(document, values, pdfjs)))
+const browserTool = (fields, run) => single(fields, values => viewPdf(values.files[0], 'the PDF', values.password, '', (document, pdfjs) => run(document, values, pdfjs)))
 const selectPages = (values, pdf, options) => range(values.pages, pdf.getPageCount(), options)
 const minMax = (value, min, max, label) => {
   const number = Number(value)
@@ -373,46 +382,6 @@ async function drawStamps(pdf, values, getMessage) {
   })
 }
 
-async function qpdf(input, args) {
-  const script = new URL('/vendor/qpdf/qpdf.js', location.origin).href
-  const wasm = new URL('/vendor/qpdf/qpdf.wasm', location.origin).href
-  const workerSource = function () {
-    self.onmessage = async ({data}) => {
-      const logs = []
-      try {
-        importScripts(data.script)
-        const qpdfModule = await self.Module({
-          locateFile: filename => filename.endsWith('.wasm') ? data.wasm : filename,
-          print: message => logs.push(message),
-          printErr: message => logs.push(message),
-          noExitRuntime:true,
-        })
-        qpdfModule.FS.writeFile('/input.pdf', new Uint8Array(data.input))
-        const status = qpdfModule.callMain(data.args)
-        if (status && status !== 3) throw new Error(logs.join('\n') || `PDF command exited with status ${status}.`)
-        const output = qpdfModule.FS.readFile('/output.pdf')
-        self.postMessage({output}, [output.buffer])
-      } catch (error) {
-        self.postMessage({error:logs.join('\n') || error.message})
-      }
-    }
-  }
-  const workerURL = URL.createObjectURL(new Blob([`(${workerSource.toString()})()`], {type:'text/javascript'}))
-  let worker
-  try {
-    worker = new Worker(workerURL)
-    const bytes = await input.arrayBuffer()
-    return await new Promise((resolve, reject) => {
-      worker.onmessage = ({data}) => data.error ? reject(new Error(data.error)) : resolve(data.output)
-      worker.onerror = event => reject(new Error(event.message || 'The PDF worker failed to start.'))
-      worker.postMessage({script, wasm, input:bytes, args}, [bytes])
-    })
-  } finally {
-    worker?.terminate()
-    URL.revokeObjectURL(workerURL)
-  }
-}
-
 const protection = [
   passwordField('newPassword', 'New open password'),
   passwordField('ownerPassword', 'Owner password (optional)'),
@@ -432,7 +401,8 @@ function protectionArgs(values, restrict = false) {
 
 async function checkPdfResult(values, args, suffix) {
   const file = requireFile(values.files)
-  const bytes = await qpdf(file, [...args, '/input.pdf', '/output.pdf'])
+  const {runQpdf} = await import('@/lib/pdf/qpdf')
+  const bytes = await runQpdf(file, [...args, '/input.pdf', '/output.pdf'])
   return [result(`${stem(file.name)}-${suffix}.pdf`, bytes)]
 }
 
@@ -459,7 +429,6 @@ const tableFields = [
   select('decimal','Decimal mark in the PDF',['Detect','Point: 1,234.50','Comma: 1.234,50']),
   checkbox('join','Join a table that runs over several pages',true),
   textField('boundaries','Column edges in points from the left (optional)'),
-  passwordField('password','Open password (optional)'),
 ]
 const readTables = async (document, values, pdfjs, onProgress) => {
   const {parseBoundaries, readTables:read} = await import('@/lib/pdf/table-export')
@@ -470,10 +439,10 @@ const readTables = async (document, values, pdfjs, onProgress) => {
 // Opens the PDF, reads the page list and passes on the file name without its ending.
 const chosenPages = async (values, use) => {
   const {parsePageList} = await import('@/lib/pdf/open-pdf')
-  return viewPdf(values.files?.[0], 'a PDF file', values.password, 'Open password', (document, pdfjs) =>
+  return viewPdf(values.files?.[0], 'a PDF file', values.password, '', (document, pdfjs) =>
     use(document, parsePageList(values.pages, document.numPages), stem(values.files[0].name), pdfjs))
 }
-const pictureTool = (format, fields) => ({action:`Convert to ${format}`, ...single([pagesField(), ...fields, passwordField('password','Open password (optional)')], async (values, runtime) => {
+const pictureTool = (format, fields) => ({action:`Convert to ${format}`, ...single([pagesField(), ...fields], async (values, runtime) => {
   const {pdfToPictures} = await import('@/lib/pdf/page-pictures')
   return chosenPages(values, (document, pages, name) => pdfToPictures(document, pages, name, {...values, format:format.toLowerCase()}, runtime))
 })})
@@ -521,7 +490,7 @@ async function makeRedacted(values) {
   const drawn = Object.values(areas).some(list => list.length)
   if (!queries.length && !single.length && !drawn) throw new Error('Type the text to remove or mark an area first.')
   const file = values.files?.[0]
-  return viewPdf(file, undefined, values.password, 'Open password', async (pdfDocument, pdfjs) => {
+  return viewPdf(file, undefined, values.password, '', async (pdfDocument, pdfjs) => {
     const selected = new Set(range(values.pages, pdfDocument.numPages))
     const output = await PDFDocument.create()
     const report = [], withoutText = [], found = new Map(queries.map(query => [query, 0]))
@@ -607,7 +576,7 @@ async function comparePdfs(values) {
   const [original, changed] = [values.files?.[0], values.other?.[0]]
   await readPdfBytes(original, 'the original PDF')
   await readPdfBytes(changed, 'the changed PDF')
-  return viewPdf(original, 'the original PDF', values.password, 'Password of the original', left =>
+  return viewPdf(original, 'the original PDF', values.password, '', left =>
     viewPdf(changed, 'the changed PDF', values.otherPassword, 'Password of the changed PDF', async right => {
       const numbers = parsePageList(values.pages, Math.max(left.numPages, right.numPages)).map(index => index + 1)
       const wordsA = pageWords(await comparisonText(left, numbers))
@@ -736,7 +705,7 @@ async function extractEmbeddedImages(values) {
   const file = values.files?.[0]
   const {parsePageList, pagesWord} = await import('@/lib/pdf/open-pdf')
   const {originalJpeg, pictureList} = await import('@/lib/pdf/embedded-images')
-  return viewPdf(file, undefined, values.password, 'Open password', async (document, pdfjs) => {
+  return viewPdf(file, undefined, values.password, '', async (document, pdfjs) => {
     // The file itself is read too, because pdf.js only hands out decoded pixels.
     const source = await PDFDocument.load(await file.arrayBuffer(), {updateMetadata:false}).catch(() => null)
     const {OPS, ImageKind} = pdfjs
@@ -817,13 +786,13 @@ export const pdf = {
     note:'Unlock only PDFs that you own or have permission to change. This page does not guess or recover passwords: a file that asks for a password needs the exact one.',
     ...single([passwordField('password','PDF password (leave empty if the file opens without one)')], async values => {
       const file = requireFile(values.files)
-      const {readPdfLock} = await import('@/lib/pdf/pdf-access')
+      const {readPdfLock, lockMessage} = await import('@/lib/pdf/pdf-access')
       const lock = await readPdfLock(file, values.password || '')
       if (lock === 'password') throw new Error('This PDF asks for a password to open. Type it in the password box, then try again.')
       if (lock === 'wrong-password') throw new Error('That password does not open this PDF. Check capital letters and spaces. This page never guesses passwords, so it needs the exact one.')
       const [output] = await checkPdfResult(values,[`--password=${values.password || ''}`,'--decrypt'],'unlocked').catch(() => {
         throw new Error(lock === 'unreadable'
-          ? `${file.name} could not be read as a PDF. It may be damaged, incomplete or a different kind of file.`
+          ? lockMessage('unreadable', file.name)
           : 'This PDF opens, but its encryption could not be removed. Files locked with a certificate or a DRM system are not supported.')
       })
       return [{...output, text:lock === 'restricted'
@@ -875,7 +844,7 @@ export const pdf = {
 
   'pdf-to-tiff': {action:'Convert to TIFF', ...single([
     pagesField(), select('together','Files',['One TIFF with all pages','One TIFF for each page']),
-    select('colour','Colors',['Color','Gray','Black and white (fax, Group 4)']), numberField('dpi','Resolution (DPI)',300), passwordField('password','Open password (optional)'),
+    select('colour','Colors',['Color','Gray','Black and white (fax, Group 4)']), numberField('dpi','Resolution (DPI)',300),
   ], async (values, runtime) => {
     const {pdfToTiff} = await import('@/lib/pdf/page-pictures')
     return chosenPages(values, (document, pages, name) => pdfToTiff(document, pages, name, {
@@ -888,7 +857,6 @@ export const pdf = {
       select('effect','Color effect',['Invert colors','Brightness and contrast','Grayscale']),pagesField('Pages to change (blank means all)'),
       numberField('brightness','Brightness (%)',100), numberField('contrast','Contrast (%)',100),
       checkbox('keepText','Keep text selectable (invert and grayscale)',true), numberField('dpi','Picture resolution (DPI)',150),
-      passwordField('password','Open password (optional)'),
     ], adjustPdfColors),
     action:'Change colors',
     note:'Inverting and grayscale keep the text. Changing brightness or contrast turns the pages into pictures, so their text can no longer be selected.',
@@ -913,7 +881,7 @@ export const pdf = {
 
   'pdf-to-cbz': {action:'Make CBZ', ...single([
     pagesField(), select('format','Page image format',['JPEG','PNG']), numberField('dpi','Resolution (DPI)',150),
-    numberField('quality','JPEG quality (%)',90), passwordField('password','Open password (optional)'),
+    numberField('quality','JPEG quality (%)',90),
   ], async (values, {signal, onProgress} = {}) => {
     const { maxComicBytes, maxComicPages, writeComicBook } = await import('./comic-book.js')
     const { drawPage, fileSize, pictureBlob } = await import('@/lib/pdf/page-pictures')
@@ -998,12 +966,12 @@ export const pdf = {
   'pdf-redact': {
     ...single([
       pagesField(),area('search','Text to remove (one phrase per line)'),...coordinates,
-      numberField('dpi','Flattened resolution (DPI)',144),passwordField('password','Open password (optional)'),
+      numberField('dpi','Flattened resolution (DPI)',144),
     ], makeRedacted),
     Component:lazy(() => import('@/components/tools/pdf/PdfRedact')),
   },
 
-  'pdf-to-text': browserTool([pagesField(), passwordField('password','Open password (optional)')], async (document,values) => {
+  'pdf-to-text': browserTool([pagesField()], async (document,values) => {
     const indices = range(values.pages,document.numPages)
     const content = await extractText(document, indices)
     // Answers typed into a form are kept apart from the page text in a PDF.
@@ -1020,7 +988,7 @@ export const pdf = {
   'pdf-to-markdown': {
     action:'Convert to Markdown',
     note:'Reads text that is in the PDF. A scan holds only pictures, so it has to go through OCR first.',
-    ...single([pagesField(), select('between','Between pages',['Nothing','A line (---)','A comment with the page number']), passwordField('password','Open password (optional)')], async (values, {onProgress} = {}) => {
+    ...single([pagesField(), select('between','Between pages',['Nothing','A line (---)','A comment with the page number'])], async (values, {onProgress} = {}) => {
       const {pdfToMarkdown} = await import('@/lib/pdf/pdf-to-markup')
       return chosenPages(values, (document, pages, name, pdfjs) => pdfToMarkdown(document, pdfjs, pages, name, values.between, onProgress))
     }),
@@ -1029,7 +997,7 @@ export const pdf = {
     action:'Convert to CSV',
     note:'Reads tables made of real text. A scan holds only pictures, so it has to go through OCR first.',
     ...single([pagesField(), select('numbers','Numbers',['Plain: 1234.50','As printed: 1,234.50']), ...tableFields, checkbox('bom','Mark the file as UTF-8 for Excel')],
-      async (values, {onProgress} = {}) => viewPdf(values.files[0], 'the PDF', values.password, 'Open password', async (document, pdfjs) =>
+      async (values, {onProgress} = {}) => viewPdf(values.files[0], 'the PDF', values.password, '', async (document, pdfjs) =>
         (await import('@/lib/pdf/table-export')).toCsvFiles(await readTables(document, values, pdfjs, onProgress), stem(values.files[0].name),
           {plain:/^Plain/.test(values.numbers), decimal:values.decimal, mark:values.bom}))),
   },
@@ -1037,7 +1005,7 @@ export const pdf = {
     action:'Convert to Excel',
     note:'Reads tables made of real text. A scan holds only pictures, so it has to go through OCR first.',
     ...single([pagesField(), select('numbers','Numbers',['Save as numbers','Keep as text']), ...tableFields],
-      async (values, {onProgress} = {}) => viewPdf(values.files[0], 'the PDF', values.password, 'Open password', async (document, pdfjs) =>
+      async (values, {onProgress} = {}) => viewPdf(values.files[0], 'the PDF', values.password, '', async (document, pdfjs) =>
         (await import('@/lib/pdf/table-export')).toWorkbook(await readTables(document, values, pdfjs, onProgress), stem(values.files[0].name),
           {numbers:values.numbers !== 'Keep as text', decimal:values.decimal}))),
   },
@@ -1046,7 +1014,7 @@ export const pdf = {
     note:'Each slide holds a picture of one page. The words on it cannot be edited in PowerPoint.',
     ...single([
       pagesField(), select('shape','Slide size',['Same as the page','Widescreen 16:9','Standard 4:3']),
-      checkbox('notes','Put the text of the page into the speaker notes',true), passwordField('password','Open password (optional)'),
+      checkbox('notes','Put the text of the page into the speaker notes',true),
     ], async (values, runtime) => {
       const {pdfToSlides} = await import('@/lib/pdf/page-pictures')
       return chosenPages(values, (document, pages, name, pdfjs) => pdfToSlides(document, pdfjs, pages, name, values, runtime))
@@ -1055,24 +1023,24 @@ export const pdf = {
   'pdf-ocr-to-text': {
     action:'Read the text',
     note:'Reads English only. The first run loads about 7 MB of recognition files from this site, and each page takes a few seconds.',
-    ...single([pagesField(), passwordField('password','Open password (optional)')], async (values, {signal, onProgress} = {}) => {
-      const {withOcr} = await import('./ocr.js')
+    ...single([pagesField()], async (values, {signal, onProgress} = {}) => {
+      const {withOcr, readerCount, shareOut} = await import('./ocr.js')
       const {drawPage, highestDpi} = await import('@/lib/pdf/page-pictures')
-      return chosenPages(values, (document, indices, name) => withOcr(signal, async worker => {
+      return chosenPages(values, (document, indices, name) => withOcr(signal, async (_, readers) => {
         const pages = []
-        for (const [at, index] of indices.entries()) {
-          signal?.throwIfAborted()
-          onProgress?.(at / indices.length * 100, `Reading page ${at + 1} of ${indices.length}`)
+        const report = pagesDone(indices.length, onProgress)
+        await shareOut(readers, indices, async (reader, index, at) => {
           // 240 DPI reads 6 pt print that 180 DPI gets wrong. Posters get less, to fit a canvas.
           const {width, height} = (await document.getPage(index + 1)).getViewport({scale:1})
           const canvas = await drawPage(document, index + 1, Math.min(240, highestDpi(width, height)))
           try {
-            const {data} = await worker.recognize(canvas)
-            pages.push({page:index + 1, text:data.text.trim(), confidence:data.confidence})
+            const {data} = await reader.recognize(canvas)
+            pages[at] = {page:index + 1, text:data.text.trim(), confidence:data.confidence}
           } finally {
             canvas.width = 0
           }
-        }
+          report()
+        }, signal)
         if (!pages.some(page => page.text)) throw new Error('No words were recognised on the chosen pages. They may be blank, too faint, or in a language other than English.')
         const text = pages.length === 1 ? pages[0].text : pages.map(page => `Page ${page.page}\n${page.text}`).join('\n\n')
         const doubtful = pages.filter(page => page.text && page.confidence < 75).map(page => page.page)
@@ -1083,7 +1051,7 @@ export const pdf = {
           empty.length && `No words were found on page ${compactRanges(empty)}.`,
         ].filter(Boolean)
         return [...(notes.length ? [{name:'Please check', text:notes.join('\n')}] : []), result(`${name}-ocr.txt`, text + '\n', 'text/plain;charset=utf-8', {text})]
-      }, onProgress))
+      }, onProgress, readerCount(indices.length)))
     }),
   },
   'pdf-ocr-searchable': {
@@ -1092,32 +1060,38 @@ export const pdf = {
     ...explained(single([pagesField(), checkbox('skipText','Skip pages with selectable text',true)], async (values, {signal, onProgress} = {}) => {
     const pdf = await readPdf(values.files)
     const font = await pdf.embedFont(StandardFonts.Helvetica)
-    const {withOcr} = await import('./ocr.js')
-    return withBrowserPdf(values.files, document => withOcr(signal, async worker => {
-      const indices = range(values.pages, document.numPages)
-      let total = 0, processed = 0, skipped = 0
-      for (const index of indices) {
-        signal?.throwIfAborted()
-        if (values.skipText && (await extractText(document, [index]))[0]) { skipped++; continue }
-        // 240 DPI reads 6 pt print that 180 DPI gets wrong. Posters get less, to fit a canvas.
-        const {width, height} = pdf.getPage(index).getSize()
-        const dpi = Math.min(240, 72 * Math.sqrt(6e7 / (width * height)), 72 * 16000 / Math.max(width, height))
-        const {canvas, viewport} = await pageCanvas(document, index + 1, dpi)
-        try {
-          const {data} = await worker.recognize(canvas, {}, {blocks:true, text:true})
-          const added = addOcrLayer(pdf.getPage(index), viewport, font, data.blocks)
-          total += added
-          if (added) processed++
-        } finally {
-          canvas.width = canvas.height = 0
-        }
-      }
-      if (skipped === indices.length) throw new Error('Every chosen page already has selectable text, so nothing was added. To read those pages as pictures anyway, switch off "Skip pages with selectable text".')
-      if (!total) throw new Error('No words were recognised on the chosen pages. They may be blank, too faint, or in a language other than English.')
-      const text = total + ' words added across ' + processed + (processed === 1 ? ' page.' : ' pages.')
-        + (skipped ? ' ' + skipped + (skipped === 1 ? ' page' : ' pages') + ' skipped because text was already there.' : '')
-      return [result(stem(values.files[0].name) + '-searchable.pdf', await pdf.save(), pdfType, {text})]
-    }, onProgress))
+    const {withOcr, readerCount, shareOut} = await import('./ocr.js')
+    return withBrowserPdf(values.files, async document => {
+      const chosen = range(values.pages, document.numPages)
+      const indices = []
+      for (const index of chosen) if (!values.skipText || !(await extractText(document, [index]))[0]) indices.push(index)
+      // Before the reading engine is downloaded: there may be nothing to read.
+      if (!indices.length) throw new Error('Every chosen page already has selectable text, so nothing was added. To read those pages as pictures anyway, switch off "Skip pages with selectable text".')
+      const skipped = chosen.length - indices.length
+      return withOcr(signal, async (_, readers) => {
+        let total = 0, processed = 0
+        const report = pagesDone(indices.length, onProgress)
+        await shareOut(readers, indices, async (reader, index) => {
+          // 240 DPI reads 6 pt print that 180 DPI gets wrong. Posters get less, to fit a canvas.
+          const {width, height} = pdf.getPage(index).getSize()
+          const dpi = Math.min(240, 72 * Math.sqrt(6e7 / (width * height)), 72 * 16000 / Math.max(width, height))
+          const {canvas, viewport} = await pageCanvas(document, index + 1, dpi)
+          try {
+            const {data} = await reader.recognize(canvas, {}, {blocks:true, text:true})
+            const added = addOcrLayer(pdf.getPage(index), viewport, font, data.blocks)
+            total += added
+            if (added) processed++
+          } finally {
+            canvas.width = canvas.height = 0
+          }
+          report()
+        }, signal)
+        if (!total) throw new Error('No words were recognised on the chosen pages. They may be blank, too faint, or in a language other than English.')
+        const text = total + ' words added across ' + processed + (processed === 1 ? ' page.' : ' pages.')
+          + (skipped ? ' ' + skipped + (skipped === 1 ? ' page' : ' pages') + ' skipped because text was already there.' : '')
+        return [result(stem(values.files[0].name) + '-searchable.pdf', await pdf.save(), pdfType, {text})]
+      }, onProgress, readerCount(indices.length))
+    })
   })),
   },
   'pdf-linearize': {
@@ -1198,7 +1172,7 @@ export const pdf = {
     return [{...output, text:[`Attachments in the new file: ${stored.length}`,...stored.map(item => `${item.name} (${bytesLabel(item.blob.size)})`)].join('\n')}]
   }))},
   'pdf-export-annotations': {action:'Export comments', ...browserTool([
-    pagesField(), passwordField('password','Open password (optional)'),
+    pagesField(),
     select('what','What to export',['Comments and highlights','Links','Everything']),
   ], async (document, values) => {
     const {describeNote, notesCsv, notesText} = await import('@/lib/pdf/annotations')
@@ -1273,12 +1247,12 @@ export const pdf = {
   },
 
   'pdf-images': {
-    ...single([pagesField(),passwordField('password','Open password (optional)')], extractEmbeddedImages),
+    ...single([pagesField()], extractEmbeddedImages),
     action:'Extract images',
   },
 
   'pdf-screenshot': {Component:lazy(() => import('@/components/tools/pdf/PdfScreenshot')), ...browserTool([
-    numberField('page','Page number',1), ...coordinates, numberField('dpi','Resolution (DPI)',192), passwordField('password','Open password (optional)'),
+    numberField('page','Page number',1), ...coordinates, numberField('dpi','Resolution (DPI)',192),
   ], async (document,values) => {
     const index = Math.trunc(minMax(values.page,1,document.numPages,'Page number'))
     const {canvas,viewport} = await pageCanvas(document,index,values.dpi)
@@ -1293,14 +1267,13 @@ export const pdf = {
       pdfFile('files','Original PDF'),pdfFile('other','Changed PDF'),
       select('mode','Page pictures',['Side by side','Difference','Overlay','Before and after']),pagesField(),
       checkbox('onlyChanged','Only show pages that look different',true),numberField('dpi','Picture resolution (DPI)',96),
-      passwordField('password','Password of the original (optional)'),passwordField('otherPassword','Password of the changed PDF (optional)'),
     ], comparePdfs),
     action:'Compare PDFs',
   },
 
   'pdf-structure': {Component:lazy(() => import('@/components/tools/pdf/PdfInspector'))},
 
-  'pdf-page-counter': {action:'Count pages', ...tool([pdfFile('files','PDF files',true), passwordField('password','Open password (optional)')], async ({files,password}, {signal,onProgress} = {}) => {
+  'pdf-page-counter': {action:'Count pages', ...tool([pdfFile('files','PDF files',true)], async ({files,password}, {signal,onProgress} = {}) => {
     requireFile(files)
     const {compactRanges, summariseSizes} = await import('@/lib/pdf/page-size')
     const {csvCell} = await import('@/lib/pdf/annotations')
@@ -1360,7 +1333,7 @@ export const pdf = {
     return [...summariseSizes(sizes),'',details.join('\n\n')].join('\n')
   }))},
 
-  'pdf-fonts': {action:'List fonts', ...single([passwordField('password','Open password (optional)')], async ({files,password}, {signal,onProgress} = {}) => {
+  'pdf-fonts': {action:'List fonts', ...single([], async ({files,password}, {signal,onProgress} = {}) => {
     const {openForInspection} = await import('@/lib/pdf/inspect-open')
     const {analysePdf} = await import('@/lib/pdf/inspect')
     const {fontLines, fontVerdict} = await import('@/lib/pdf/inspect-text')
@@ -1369,7 +1342,7 @@ export const pdf = {
     return [fontVerdict(fonts), ...fontLines(fonts, pages)].join('\n\n')
   })},
 
-  'pdf-attachments': {action:'Find attachments', ...browserTool([passwordField('password','Open password (optional)')], async document => {
+  'pdf-attachments': {action:'Find attachments', ...browserTool([], async document => {
     const output = await attachments(document)
     // A file can also be pinned to a spot on a page, which the document's own list does not mention.
     for (let page = 1; page <= document.numPages; page++) {
@@ -1383,7 +1356,7 @@ export const pdf = {
     return output.length ? output : 'This PDF has no attached files.'
   })},
 
-  'pdf-color-space': {action:'Check colors', ...single([passwordField('password','Open password (optional)')], async ({files,password}, {signal,onProgress} = {}) => {
+  'pdf-color-space': {action:'Check colors', ...single([], async ({files,password}, {signal,onProgress} = {}) => {
     const {openForInspection} = await import('@/lib/pdf/inspect-open')
     const {analysePdf} = await import('@/lib/pdf/inspect')
     const {colorLines, colorVerdict, imageLine} = await import('@/lib/pdf/inspect-text')
@@ -1426,7 +1399,7 @@ export const pdf = {
   },
 
   'pdf-word-counter': {action:'Count words', ...browserTool([
-    pagesField(), passwordField('password','Open password (optional)'),
+    pagesField(),
     select('hyphens','Words joined by a hyphen',['Count as one word','Count each part']),
     checkbox('body','Leave out headers and footers that repeat',false),
   ], async (document,values) => {
@@ -1452,7 +1425,7 @@ export const pdf = {
   'pdf-to-html': {
     action:'Convert to HTML',
     note:'Reads text that is in the PDF. A scan holds only pictures, so it has to go through OCR first.',
-    ...single([pagesField(), passwordField('password','Open password (optional)')], async (values, {onProgress} = {}) => {
+    ...single([pagesField()], async (values, {onProgress} = {}) => {
       const {pdfToHtml} = await import('@/lib/pdf/pdf-to-markup')
       return chosenPages(values, (document, pages, name, pdfjs) => pdfToHtml(document, pdfjs, pages, name, onProgress))
     }),
@@ -1463,7 +1436,7 @@ export const pdf = {
     select('orientation','Paper orientation',['Portrait','Landscape'],'Landscape'),numberField('margin','Margin (pt)',20),numberField('gap','Gap (pt)',12),
   ], async (pdf,values) => {
     const perPage = Number(values.count) || 2
-    const [{nUpGrid},{pageArt,placePage}] = await Promise.all([import('@/lib/pdf/sheet-layout'),import('@/lib/pdf/place-pages')])
+    const [{nUpGrid},{pageArt,placePage},{flattenPdf}] = await Promise.all([import('@/lib/pdf/sheet-layout'),import('@/lib/pdf/place-pages'),import('@/lib/pdf/flatten')])
     const {columns, rows} = nUpGrid(perPage, values.orientation)
     let size = pagePaper[values.paper] || pagePaper.A4
     if (values.orientation === 'Landscape') size = [size[1],size[0]]
@@ -1473,6 +1446,8 @@ export const pdf = {
     if (width <= 0 || height <= 0) throw new Error('Reduce the margin or gap to fit the chosen paper size.')
     const output = await PDFDocument.create()
     const indices = pdf.getPageIndices()
+    // Form answers and comments sit above the page and would vanish, so draw them in first.
+    flattenPdf(pdf)
     const art = await pageArt(pdf,output,indices)
     let sheet
     for (const index of indices) {
@@ -1604,7 +1579,7 @@ export const pdf = {
     area('fields','JSON array with name, type, page, x, y, width and height',
       '[{"name":"Sample name","type":"text","page":1,"x":90,"y":100,"width":200,"height":24}]'),
   ], (pdf,values) => createFields(pdf,JSON.parse(values.fields)))},
-  'pdf-bookmarks-export': {action:'Export bookmarks', ...browserTool([passwordField('password','Open password (optional)')], async (document, values) => {
+  'pdf-bookmarks-export': {action:'Export bookmarks', ...browserTool([], async (document, values) => {
     const {outlineCsv, outlineText} = await import('@/lib/pdf/outline')
     const bookmarks = await readBookmarks(document)
     if (!bookmarks.length) return 'This PDF has no bookmarks. A table of contents printed on a page is ordinary text, not a bookmark list.'
