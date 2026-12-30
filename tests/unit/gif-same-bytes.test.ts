@@ -1,5 +1,8 @@
 import { describe, expect, it } from "bun:test";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 
+import { startBloodEncoder } from "../../src/lib/gif/blood-encoder";
 import { type GifFrameInput, type GifFrameOptions, encodeGif, encodeGifFrame } from "../../src/lib/gif/encode-gif";
 import * as reference from "./gif-reference";
 
@@ -46,15 +49,17 @@ const PICTURES: Record<string, (width: number, height: number) => GifFrameInput>
 };
 const SIZES = [[1, 1], [2, 1], [1, 7], [3, 3], [16, 16], [255, 1], [61, 47], [257, 31]];
 
+const blood = await startBloodEncoder(readFileSync(path.join(import.meta.dir, "../../blood/gif/gif.wasm")));
+
 /** Compares without printing thousands of numbers when it fails. */
 const compare = (frame: GifFrameInput, options: GifFrameOptions, label: string) => {
 	const wanted = reference.encodeGifFrame(frame, options);
-	for (const [name, encode] of [["JavaScript", encodeGifFrame]] as const) {
+	for (const [name, encode] of [["JavaScript", encodeGifFrame], ["Blood", blood]] as const) {
 		if (Buffer.compare(encode(frame, options), wanted) !== 0) throw new Error(`${name} differs: ${label} ${JSON.stringify(options)}`);
 	}
 };
 
-describe("the GIF encoder writes the bytes of the old one", () => {
+describe("both GIF encoders write the bytes of the old one", () => {
 	for (const [name, make] of Object.entries(PICTURES)) {
 		it(name, () => {
 			for (const [width, height] of SIZES) {
@@ -84,8 +89,8 @@ describe("the GIF encoder writes the bytes of the old one", () => {
 		}
 	});
 
-	it("refuses a picture with missing pixels", () => {
+	it("both refuse a picture with missing pixels", () => {
 		const broken = { rgba: new Uint8ClampedArray(12), width: 2, height: 2 };
-		for (const encode of [encodeGifFrame]) expect(() => encode(broken, { delayMs: 100 })).toThrow(/shorter/);
+		for (const encode of [encodeGifFrame, blood]) expect(() => encode(broken, { delayMs: 100 })).toThrow(/shorter/);
 	});
 });

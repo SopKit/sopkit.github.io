@@ -1,0 +1,426 @@
+/// One GIF frame: median-cut palette, optional Floyd-Steinberg dithering, LZW.
+/// Every rule here copies `encodeGifFrame` of the website, including the order of
+/// colours and the choice between equally close palette entries.
+namespace gif
+
+const NO_SLOT: u32 = 0xffff_ffff
+
+struct Colors {
+    /// 0xRRGGBB in order of first appearance.
+    rgb: Vec<u32>
+    count: Vec<u32>
+}
+
+@derive(Copy)
+struct Cell {
+    from: u32
+    to: u32
+    span: u32
+    shift: u32
+}
+
+@inline
+@overflow(wrap)
+fn mix(rgb: u32, bits: u32) -> u32 {
+    let h: u32 = rgb * 0x9e37_79b1
+    let down: u32 = 32 - bits
+    h >> down
+}
+
+@inline
+fn rgb_at(rgba: [u8], p: u64, background: u32) -> u32 {
+    let px = std.bytes.load_u32_le(rgba, p * 4)
+    if px >> 31 == 0 { background } else { (px & 0xff) << 16 | (px & 0xff00) | (px >> 16 & 0xff) }
+}
+
+/// Counts the colours. See-through pixels count as `background`, or not at all when `skip` is set.
+@overflow(wrap)
+fn count_colors(rgba: [u8], pixels: u64, background: u32, skip: bool) -> Colors {
+    let bits: u32 = 12
+    while bits < 25 && (1u64 << bits) < pixels * 2 { bits += 1 }
+    let slots = Vec.filled<u32>(1u64 << bits, NO_SLOT)
+    let mask: u32 = (1u32 << bits) - 1
+    let c = Colors { rgb: [], count: [] }
+    let last: u32 = NO_SLOT
+    let last_at: u64 = 0
+    for p in 0..pixels {
+        if skip && rgba[p * 4 + 3] < 128 { continue }
+        let rgb = rgb_at(rgba, p, background)
+        if rgb == last {
+            c.count[last_at] += 1
+            continue
+        }
+        let slot = mix(rgb, bits)
+        loop {
+            let entry = slots[slot.to_u64()]
+            if entry == NO_SLOT {
+                slots[slot.to_u64()] = c.rgb.len().to_u32()
+                last_at = c.rgb.len()
+                c.rgb.push(rgb)
+                c.count.push(1)
+                break
+            }
+            if c.rgb[entry.to_u64()] == rgb {
+                last_at = entry.to_u64()
+                c.count[last_at] += 1
+                break
+            }
+            slot = (slot + 1) & mask
+        }
+        last = rgb
+    }
+    c
+}
+
+/// The colour range of a box. Green wins a tie, then red.
+@overflow(wrap)
+fn measure(rgb: [u32], from: u32, to: u32) -> Cell {
+    let lo_r: u32 = 255
+    let lo_g: u32 = 255
+    let lo_b: u32 = 255
+    let hi_r: u32 = 0
+    let hi_g: u32 = 0
+    let hi_b: u32 = 0
+    for c in rgb[from.to_u64()..to.to_u64()] {
+        let r: u32 = c >> 16
+        let g: u32 = c >> 8 & 0xff
+        let b: u32 = c & 0xff
+        lo_r = std.num.min(lo_r, r)
+        hi_r = std.num.max(hi_r, r)
+        lo_g = std.num.min(lo_g, g)
+        hi_g = std.num.max(hi_g, g)
+        lo_b = std.num.min(lo_b, b)
+        hi_b = std.num.max(hi_b, b)
+    }
+    let r = hi_r - lo_r
+    let g = hi_g - lo_g
+    let b = hi_b - lo_b
+    if g >= r && g >= b { return Cell { from, to, span: g, shift: 8 } }
+    if r >= b { Cell { from, to, span: r, shift: 16 } } else { Cell { from, to, span: b, shift: 0 } }
+}
+
+/// Stable counting sort of a box along its widest channel.
+@overflow(wrap)
+fn sort_cell(mut c: Colors, mut spare: Colors, cell: Cell) {
+    let starts: [u32; 257] = [0; 257]
+    let from = cell.from.to_u64()
+    let to = cell.to.to_u64()
+    for i in from..to {
+        starts[(c.rgb[i] >> cell.shift & 0xff).to_u64() + 1] += 1
+    }
+    for k in 1u64..257 { starts[k] += starts[k - 1] }
+    for i in from..to {
+        let key = (c.rgb[i] >> cell.shift & 0xff).to_u64()
+        let at = starts[key].to_u64()
+        spare.rgb[at] = c.rgb[i]
+        spare.count[at] = c.count[i]
+        starts[key] += 1
+    }
+    let n = to - from
+    let _ = std.slice.copy_from(mut c.rgb.slice_mut(from, to), spare.rgb[0..n])
+    let _ = std.slice.copy_from(mut c.count.slice_mut(from, to), spare.count[0..n])
+}
+
+/// Rounds half up, as Math.round does.
+@inline
+fn mean(sum: u64, count: u64) -> u32 { ((sum * 2 + count) / (count * 2)).to_u32() }
+
+/// Up to `most` colours as 0xRRGGBB.
+@overflow(wrap)
+fn median_cut(mut c: Colors, most: u64) -> Vec<u32> {
+    if c.rgb.len() <= most { return c.rgb.clone() }
+    let spare = Colors { rgb: Vec.filled<u32>(c.rgb.len(), 0), count: Vec.filled<u32>(c.rgb.len(), 0) }
+    let cells: Vec<Cell> = [measure(c.rgb, 0, c.rgb.len().to_u32())]
+    while cells.len() < most {
+        let widest: u64 = cells.len()
+        let span: u32 = 0
+        for i in 0..cells.len() {
+            let b = cells[i]
+            if (widest == cells.len() || b.span > span) && b.to - b.from > 1 {
+                span = b.span
+                widest = i
+            }
+        }
+        if widest == cells.len() || span == 0 { break }
+        let b = cells[widest]
+        sort_cell(mut c, mut spare, b)
+        let total: u64 = 0
+        for i in b.from.to_u64()..b.to.to_u64() { total += c.count[i].to_u64() }
+        let running: u64 = 0
+        let cut: u32 = 0
+        for i in b.from..b.to - 1 {
+            running += c.count[i.to_u64()].to_u64()
+            if running * 2 >= total {
+                cut = i + 1 - b.from
+                break
+            }
+        }
+        if cut == 0 { cut = (b.to - b.from + 1) / 2 }
+        cells[widest] = measure(c.rgb, b.from, b.from + cut)
+        // The place is never past the end, so this cannot fail.
+        cells.insert(widest + 1, measure(c.rgb, b.from + cut, b.to)) ?? ()
+    }
+    let palette = Vec.with_capacity<u32>(cells.len())
+    for b in cells {
+        let r: u64 = 0
+        let g: u64 = 0
+        let bl: u64 = 0
+        let n: u64 = 0
+        for i in b.from.to_u64()..b.to.to_u64() {
+            let k = c.count[i].to_u64()
+            let v = c.rgb[i]
+            r += (v >> 16).to_u64() * k
+            g += (v >> 8 & 0xff).to_u64() * k
+            bl += (v & 0xff).to_u64() * k
+            n += k
+        }
+        palette.push(mean(r, n) << 16 | mean(g, n) << 8 | mean(bl, n))
+    }
+    palette
+}
+
+const CACHE_BITS: u32 = 16
+
+/// Finds the closest palette colour, and remembers the answers.
+struct Matcher {
+    r: Vec<i32>
+    g: Vec<i32>
+    b: Vec<i32>
+    /// colour << 8 | index. Starts with the right answer for black in every place, so no "empty" mark is needed.
+    cache: Vec<u32>
+}
+
+fn Matcher.new(palette: [u32]) -> Matcher {
+    let m = Matcher { r: [], g: [], b: [], cache: [] }
+    let n = (palette.len() + 3) / 4 * 4
+    for i in 0..n {
+        // Fillers repeat the last colour under a higher index, so they never win.
+        let c = palette[std.num.min(i, palette.len() - 1)]
+        m.r.push((c >> 16).to_i32())
+        m.g.push((c >> 8 & 0xff).to_i32())
+        m.b.push((c & 0xff).to_i32())
+    }
+    m.cache = Vec.filled<u32>(1u64 << CACHE_BITS, m.search(0))
+    m
+}
+
+/// The first of the closest colours: the distance is above the index, so the smallest key is the answer.
+@overflow(wrap)
+fn Matcher.search(m: Matcher, rgb: u32) -> u32 {
+    let r = std.simd.i32x4.splat((rgb >> 16).to_i32())
+    let g = std.simd.i32x4.splat((rgb >> 8 & 0xff).to_i32())
+    let b = std.simd.i32x4.splat((rgb & 0xff).to_i32())
+    let best = std.simd.i32x4.splat(std.i32.MAX)
+    let index = std.simd.i32x4.from_array([0, 1, 2, 3])
+    let step = std.simd.i32x4.splat(4)
+    let unit = std.simd.i32x4.splat(256)
+    let at: u64 = 0
+    while at + 4 <= m.r.len() {
+        let dr = std.simd.i32x4.load_slice(m.r, at) - r
+        let dg = std.simd.i32x4.load_slice(m.g, at) - g
+        let db = std.simd.i32x4.load_slice(m.b, at) - b
+        let key = (dr * dr + dg * dg + db * db) * unit + index
+        best = std.simd.i32x4.min(best, key)
+        index = index + step
+        at += 4
+    }
+    let four = std.simd.i32x4.to_array(best)
+    let least = std.num.min(std.num.min(four[0], four[1]), std.num.min(four[2], four[3]))
+    rgb << 8 | (least & 0xff).to_u32()
+}
+
+@inline
+fn Matcher.nearest(mut m: Matcher, rgb: u32) -> u32 {
+    let slot = mix(rgb, CACHE_BITS).to_u64()
+    let hit = m.cache[slot]
+    if hit >> 8 == rgb { return hit & 0xff }
+    let found = m.search(rgb)
+    m.cache[slot] = found
+    found & 0xff
+}
+
+/// Writes the codes in blocks of up to 255 bytes, each after its length.
+struct Packer {
+    at: u64
+    block: u64
+    bits: u64
+    held: u32
+}
+
+@inline
+@overflow(wrap)
+fn put_byte(mut out: [u8], mut p: Packer, byte: u8) {
+    if p.at - p.block == 256 {
+        out[p.block] = 255
+        p.block = p.at
+        p.at += 1
+    }
+    out[p.at] = byte
+    p.at += 1
+}
+
+@inline
+@overflow(wrap)
+fn put_code(mut out: [u8], mut p: Packer, code: u32, size: u32) {
+    p.bits |= code.to_u64() << p.held
+    p.held += size
+    while p.held >= 8 {
+        put_byte(mut out, mut p, (p.bits & 0xff).to_u8())
+        p.bits >>= 8
+        p.held -= 8
+    }
+}
+
+const TABLE_BITS: u32 = 14
+
+/// Returns the position after the terminator.
+@overflow(wrap)
+fn lzw(indexes: [u8], least: u32, mut out: [u8], start: u64) -> u64 {
+    let clear: u32 = 1u32 << least
+    let p = Packer { at: start + 1, block: start, bits: 0, held: 0 }
+    let size: u32 = least + 1
+    let next: u32 = clear + 2
+    // prefix << 20 | byte << 12 | code. The all-ones value cannot occur.
+    let table = Vec.filled<u32>(1u64 << TABLE_BITS, NO_SLOT)
+    let mask: u32 = (1u32 << TABLE_BITS) - 1
+    put_code(mut out, mut p, clear, size)
+    let prefix: u32 = indexes[0].to_u32()
+    for byte in indexes[1..] {
+        let key: u32 = prefix << 8 | byte.to_u32()
+        let slot = mix(key, TABLE_BITS)
+        let found: u32 = NO_SLOT
+        loop {
+            let entry = table[slot.to_u64()]
+            if entry == NO_SLOT { break }
+            if entry >> 12 == key {
+                found = entry & 0xfff
+                break
+            }
+            slot = (slot + 1) & mask
+        }
+        if found != NO_SLOT {
+            prefix = found
+            continue
+        }
+        put_code(mut out, mut p, prefix, size)
+        if next >= 1u32 << size && size < 12 { size += 1 }
+        if next < 4096 {
+            table[slot.to_u64()] = key << 12 | next
+            next += 1
+        } else {
+            put_code(mut out, mut p, clear, size)
+            std.slice.fill(mut table.view_of_mut(), NO_SLOT)
+            size = least + 1
+            next = clear + 2
+        }
+        prefix = byte.to_u32()
+    }
+    put_code(mut out, mut p, prefix, size)
+    if next >= 1u32 << size && size < 12 { size += 1 }
+    put_code(mut out, mut p, clear + 1, size)
+    if p.held > 0 { put_byte(mut out, mut p, (p.bits & 0xff).to_u8()) }
+    out[p.block] = (p.at - p.block - 1).to_u8()
+    out[p.at] = 0
+    p.at + 1
+}
+
+@inline
+fn level(v: i32) -> i32 {
+    // Sixteenths to a whole number, half up, then into 0 to 255.
+    std.num.max(std.num.min((v + 8) >> 4, 255), 0)
+}
+
+@inline
+@overflow(wrap)
+fn spread(mut row: Vec<i32>, at: u64, er: i32, eg: i32, eb: i32, weight: i32) {
+    row[at] += er * weight
+    row[at + 1] += eg * weight
+    row[at + 2] += eb * weight
+}
+
+/// Floyd-Steinberg in whole sixteenths. The website adds the same sixteenths in floating point, without any rounding.
+@overflow(wrap)
+fn dither(rgba: [u8], width: u64, height: u64, background: u32, palette: [u32], mut m: Matcher, mut indexes: [u8]) {
+    // One pixel of margin on both sides takes what falls off the edges.
+    let now = Vec.filled<i32>((width + 2) * 3, 0)
+    let below = Vec.filled<i32>((width + 2) * 3, 0)
+    for y in 0..height {
+        for x in 0..width {
+            let rgb = rgb_at(rgba, y * width + x, background)
+            let at = (x + 1) * 3
+            let r = level((rgb >> 16 << 4).to_i32() + now[at])
+            let g = level((rgb >> 8 << 4 & 0xff0).to_i32() + now[at + 1])
+            let b = level((rgb << 4 & 0xff0).to_i32() + now[at + 2])
+            let index = m.nearest(r.to_u32() << 16 | g.to_u32() << 8 | b.to_u32())
+            indexes[y * width + x] = index.to_u8()
+            let c = palette[index.to_u64()]
+            let er = r - (c >> 16).to_i32()
+            let eg = g - (c >> 8 & 0xff).to_i32()
+            let eb = b - (c & 0xff).to_i32()
+            if er | eg | eb == 0 { continue }
+            spread(mut now, at + 3, er, eg, eb, 7)
+            spread(mut below, at - 3, er, eg, eb, 3)
+            spread(mut below, at, er, eg, eb, 5)
+            spread(mut below, at + 3, er, eg, eb, 1)
+        }
+        std.mem.swap(mut now, mut below)
+        std.slice.fill(mut below.view_of_mut(), 0)
+    }
+}
+
+/// The most bytes a frame of this many pixels can need.
+@export("gif_bound")
+pub fn gif_bound(pixels: u32) -> u32 {
+    let n = pixels.to_u64()
+    let coded = n * 12 / 8 + n / 2000 + 64
+    let whole = 8 + 10 + 768 + 1 + coded + coded / 255 + 16
+    if whole > 0xffff_ffff { 0 } else { whole.to_u32() }
+}
+
+/// Writes one frame to `out` and returns its length, or 0 when the sizes do not fit together.
+@export("gif_frame")
+pub fn gif_frame(rgba: [u8], width: u32, height: u32, most: u32, dithered: bool, background: u32, clear: bool, delay: u32, mut out: [u8]) -> u32 {
+    let w = width.to_u64()
+    let h = height.to_u64()
+    if w == 0 || h == 0 || w > 65535 || h > 65535 || w * h > 0x1000_0000 { return 0 }
+    let pixels = w * h
+    if rgba.len() < pixels * 4 || out.len() < gif_bound(pixels.to_u32()).to_u64() { return 0 }
+    let wanted = std.num.clamp(most, 2, 256).to_u64()
+    let colors = count_colors(rgba, pixels, background & 0xff_ffff, clear)
+    let palette = if clear { median_cut(mut colors, std.num.max(wanted - 1, 1)) } else { median_cut(mut colors, wanted) }
+    if palette.is_empty() { palette.push(0) }
+    let used = palette.len()
+    // See-through pixels take an exact palette colour, so they spread no error into the edges.
+    let under = if clear { palette[0] } else { background & 0xff_ffff }
+    let m = Matcher.new(palette)
+    let indexes = Vec.filled<u8>(pixels, 0)
+    if dithered {
+        dither(rgba, w, h, under, palette, mut m, mut indexes.view_of_mut())
+    } else {
+        for p in 0..pixels { indexes[p] = m.nearest(rgb_at(rgba, p, under)).to_u8() }
+    }
+    if clear {
+        for p in 0..pixels {
+            if rgba[p * 4 + 3] < 128 { indexes[p] = used.to_u8() }
+        }
+        palette.push(0)
+    }
+    let bits: u32 = 1
+    while (1u64 << bits) < palette.len() { bits += 1 }
+    let head: [u8; 18] = [
+        0x21, 0xf9, 4, if clear { 9 } else { 4 }, (delay & 0xff).to_u8(), (delay >> 8 & 0xff).to_u8(), if clear { used.to_u8() } else { 0 }, 0,
+        0x2c, 0, 0, 0, 0, (width & 0xff).to_u8(), (width >> 8).to_u8(), (height & 0xff).to_u8(), (height >> 8).to_u8(), (0x80 | (bits - 1)).to_u8(),
+    ]
+    let _ = std.slice.copy_bytes(mut out[0..18], head)
+    let at: u64 = 18
+    for i in 0..1u64 << bits {
+        let c: u32 = if i < palette.len() { palette[i] } else { 0 }
+        out[at] = (c >> 16).to_u8()
+        out[at + 1] = (c >> 8).to_u8()
+        out[at + 2] = c.to_u8()
+        at += 3
+    }
+    let least = std.num.max(bits, 2)
+    out[at] = least.to_u8()
+    lzw(indexes, least, mut out, at + 1).to_u32()
+}

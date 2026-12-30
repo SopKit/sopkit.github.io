@@ -1,6 +1,6 @@
 /**
  * The GIF encoder as it was until December 2026 (src/lib/gif/encode-gif.ts), kept word for word. It is slow but
- * easy to follow. gif-same-bytes.test.ts holds its faster successor to the bytes that this one writes.
+ * easy to follow. gif-same-bytes.test.ts holds its two faster successors to the bytes that this one writes.
  */
 
 /* ------------------------------------------------------------------ */

@@ -16,6 +16,8 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 
 @source "../";
+/* Source of WebAssembly modules, not of pages. */
+@source not "../../blood";
 
 @plugin "tailwindcss-animate";
 

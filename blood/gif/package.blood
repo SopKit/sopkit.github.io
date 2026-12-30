@@ -1,0 +1,6 @@
+/// GIF frame encoder with the same output, byte for byte, as src/lib/gif/encode-gif.ts.
+Package {
+    name: "gif"
+    caps: []
+    ffi: Ffi { symbols: ["gif_frame", "gif_bound"] }
+}

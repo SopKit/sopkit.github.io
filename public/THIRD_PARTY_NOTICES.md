@@ -75,6 +75,7 @@ The MediaPipe Authors at Google released `@mediapipe/tasks-vision` (v0.10.35) an
 - `pdf-lib` — MIT
 - `tesseract.js` & `@tesseract.js-data/eng` — Apache-2.0
 - `sql.js` — MIT
+- `blood/gif` (the GIF frame encoder), built with the Blood compiler and its standard library, Copyright (c) 2026 Anomaly — MIT
 - `mermaid`, `three`, `docx`, `mammoth`, `pptxgenjs`, `read-excel-file`, `write-excel-file`, `papaparse`, `jszip`, `fflate`, `ag-psd`, `heic-to`, `utif`, `gifenc`, `gifuct-js`, `imagetracerjs`, `jsbarcode`, `qrcode`, `jsqr`, `ical.js`, `pkijs`, `asn1js`, `prettier`, `terser`, `dompurify`, `marked`, `markdown-it`, `turndown`, `yaml`, `smol-toml`, `json5`, `jsonc-parser`, `jsonrepair`, `lossless-json`, `fast-json-patch`, `jsonpath-plus`, `quicktype-core`, `mathjs`, `gpt-tokenizer`, `libphonenumber-js`, `iban`, `colorjs.io`, `exifr`, `@tmcw/togeojson`, `@terraformer/wkt`, `@placemarkio/check-geojson` — licensed under their respective MIT, Apache-2.0, ISC, or BSD licenses in `node_modules/*/LICENSE*`.
 
 ---

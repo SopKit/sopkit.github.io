@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Copies browser-runtime workers, WASM binaries, and offline ML/OCR assets
- * from node_modules & src/assets into public/vendor/ (gitignored) so zero
+ * from node_modules, src/assets & blood into public/vendor/ (gitignored) so zero
  * tools ever need to fetch engines from third-party CDNs.
  *
  * Wired into `predev` and `prebuild` in package.json.
@@ -100,6 +100,9 @@ const ASSETS = [
 	["node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_nosimd_internal.js", "public/vendor/mediapipe/vision_wasm_nosimd_internal.js", true],
 	["node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_nosimd_internal.wasm", "public/vendor/mediapipe/vision_wasm_nosimd_internal.wasm", true],
 	["src/assets/person-segmentation/selfie_segmenter.tflite", "public/vendor/mediapipe/selfie_segmenter.tflite", true],
+
+	// GIF frame encoder (source, version and build command in blood/gif/README.md)
+	["blood/gif/gif.wasm", "public/vendor/gif/gif.wasm", false],
 
 	// @jsquash WASM image codecs
 	["node_modules/@jsquash/avif/codec/dec/avif_dec.wasm", "public/vendor/jsquash/avif_dec.wasm", true],
