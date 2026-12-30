@@ -29,7 +29,7 @@ const HELP: Record<FormFieldKind, string> = {
 
 export default function PdfFormCreator() {
 	const { busy, error, result, clear, start } = usePdfJob();
-	const { file, pageCount, choose, remove } = usePdfFile(clear);
+	const { file, pageCount, refused, choose, remove } = usePdfFile(clear);
 	const { view } = usePdfView(pageCount ? file : null);
 	const [kind, setKind] = useState<FormFieldKind>("text");
 	const [page, setPage] = useState(1);
@@ -110,7 +110,7 @@ export default function PdfFormCreator() {
 
 	return (
 		<ToolShell>
-			<PdfFilePanel
+			<PdfFilePanel refused={refused}
 				file={file}
 				pageCount={pageCount}
 				onFiles={(files) => {

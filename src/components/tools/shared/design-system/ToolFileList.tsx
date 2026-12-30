@@ -4,6 +4,7 @@ import * as React from "react";
 import { ArrowDown, ArrowDownAZ, ArrowUp, Trash2, X } from "lucide-react";
 import { VisuallyHidden } from "@astryxdesign/core/VisuallyHidden";
 import { Button } from "@/components/ui/button";
+import { isOpenedCopy } from "@/lib/pdf/unlock";
 import { cn } from "@/lib/utils";
 import { filePath, sortFilesByName } from "./folder-files";
 import { moveItem } from "./reorder";
@@ -91,9 +92,10 @@ export function ToolFileList({ files, onChange, ordered = false, disabled = fals
 
 	return (
 		<div className="space-y-2">
-			<div className="flex flex-wrap items-center justify-between gap-2 text-xs text-(--color-text-secondary)">
+			{/* One file has its size and its remove button in its own row. */}
+			<div className={cn("flex flex-wrap items-center justify-between gap-2 text-xs text-(--color-text-secondary)", files.length === 1 && "hidden")}>
 				<span>
-					{files.length} {files.length === 1 ? "file" : "files"} selected ({total})
+					{files.length} files selected ({total})
 				</span>
 				<span className="flex flex-wrap items-center gap-1">
 					{ordered && files.length > 1 ? (
@@ -202,7 +204,7 @@ export function ToolFileList({ files, onChange, ordered = false, disabled = fals
 							data-file-row={index}
 							className="inline-flex max-w-full items-center gap-1.5 rounded-(--radius-full) border border-(--color-border) bg-(--color-background-muted) py-1 pr-1.5 pl-3 text-xs text-(--color-text-primary)"
 						>
-							<span className="max-w-44 truncate" title={filePath(file)}>
+							<span className={cn("truncate", files.length === 1 ? "max-w-64 sm:max-w-md" : "max-w-44")} title={filePath(file)}>
 								{filePath(file)}
 							</span>
 							<span className="shrink-0 text-(--color-text-secondary)">{formatBytes(file.size)}</span>
@@ -227,6 +229,12 @@ export function ToolFileList({ files, onChange, ordered = false, disabled = fals
 					) : null}
 				</ul>
 			)}
+
+			{files.some(isOpenedCopy) ? (
+				<p className="text-xs text-(--color-text-secondary)">
+					{files.length === 1 ? "This file was locked." : "One or more files were locked."} The tool works on an opened copy, so the old password and limits are not in the result.
+				</p>
+			) : null}
 
 			<VisuallyHidden role="status" aria-live="polite">
 				{announcement}

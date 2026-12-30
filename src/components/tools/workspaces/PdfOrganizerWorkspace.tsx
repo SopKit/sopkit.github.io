@@ -160,9 +160,6 @@ export function PdfOrganizerWorkspace(_props: PdfOrganizerToolProps) {
 				loadingTask = pdfjs.getDocument({
 					data: new Uint8Array(bytes),
 					password: password || undefined,
-					useSystemFonts: true,
-					useWorkerFetch: false,
-					useWasm: false,
 					enableHWA: true,
 				});
 				const loaded = await loadingTask.promise;
@@ -178,6 +175,8 @@ export function PdfOrganizerWorkspace(_props: PdfOrganizerToolProps) {
 			} catch (err: unknown) {
 				if (!active) return;
 				const isLocked = err instanceof Error && err.name === "PasswordException";
+				const reason = isLocked ? "" : await (await import("@/lib/pdf/open-pdf")).unreadableMessage(file);
+				if (!active) return;
 				setDoc(null);
 				setTiles([]);
 				setLocked(isLocked);
@@ -186,7 +185,7 @@ export function PdfOrganizerWorkspace(_props: PdfOrganizerToolProps) {
 						? password
 							? "That password does not open this PDF. Check capital letters and try again."
 							: "This PDF needs a password to open. Type it below."
-						: "This file could not be opened as a PDF. It may be damaged, incomplete or a different kind of file.",
+						: reason,
 				);
 				setLoading(false);
 			}
@@ -310,8 +309,9 @@ export function PdfOrganizerWorkspace(_props: PdfOrganizerToolProps) {
 			{!file ? (
 				<ToolPanel>
 					<ToolDropzone
+						keepLocked
 						title="Choose or drop a PDF to organize"
-						subtitle="Reorder, rotate, and delete pages locally inside your browser"
+						subtitle="Then drag, turn or delete its pages"
 						accept=".pdf,application/pdf"
 						onFiles={(incoming) => {
 							if (incoming[0]) selectFile(incoming[0]);
@@ -350,7 +350,7 @@ export function PdfOrganizerWorkspace(_props: PdfOrganizerToolProps) {
 							className="flex items-center gap-2 text-sm text-(--color-text-secondary) py-6 justify-center"
 						>
 							<Loader2 className="h-4 w-4 animate-spin" />
-							<span>Loading page thumbnails locally...</span>
+							<span>Drawing the pages...</span>
 						</div>
 					)}
 

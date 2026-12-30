@@ -19,7 +19,7 @@ const EMPTY: PdfDetails = { title: "", author: "", subject: "", keywords: "", cr
 
 export default function PDFMetadataEditor() {
 	const { busy, error, result, clear, start } = usePdfJob();
-	const { file, pageCount, choose, remove } = usePdfFile(clear);
+	const { file, pageCount, refused, choose, remove } = usePdfFile(clear);
 	const [details, setDetails] = useState<PdfDetails>(EMPTY);
 	const [report, setReport] = useState<DetailReport | null>(null);
 
@@ -76,7 +76,7 @@ export default function PDFMetadataEditor() {
 
 	return (
 		<ToolShell>
-			<PdfFilePanel file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} />
+			<PdfFilePanel refused={refused} file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} />
 			{report && (
 				<ToolPanel>
 					<ToolSectionTitle title="Document details" />

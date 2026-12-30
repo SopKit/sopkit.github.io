@@ -27,7 +27,7 @@ interface PagePicture {
 
 export default function PDFToImage() {
 	const { busy, error, result, clear, start } = usePdfJob();
-	const { file, pageCount, choose, remove } = usePdfFile(clear);
+	const { file, pageCount, refused, choose, remove } = usePdfFile(clear);
 	const { view } = usePdfView(pageCount ? file : null);
 	const [format, setFormat] = useState("JPG (small files)");
 	const [size, setSize] = useState("Clear (150 DPI)");
@@ -91,7 +91,7 @@ export default function PDFToImage() {
 
 	return (
 		<ToolShell>
-			<PdfFilePanel file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} />
+			<PdfFilePanel refused={refused} file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} />
 			<ToolPanel>
 				<ToolSectionTitle title="Pictures" />
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-3">

@@ -379,7 +379,7 @@ export default function GeminiWatermarkRemover() {
 		if (!offscreen || !offscreenMask) return;
 
 		setIsProcessing(true);
-		toast.loading("Processing client-side inpainting...", { id: "inpaint" });
+		toast.loading("Removing the mark…", { id: "inpaint" });
 
 		// Save state to undo stack
 		pushHistory();

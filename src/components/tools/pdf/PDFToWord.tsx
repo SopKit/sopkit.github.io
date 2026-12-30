@@ -9,7 +9,7 @@ import { usePdfView } from "./usePdfView";
 
 export default function PDFToWord() {
 	const { busy, error, result, clear, start } = usePdfJob();
-	const { file, pageCount, choose, remove } = usePdfFile(clear);
+	const { file, pageCount, refused, choose, remove } = usePdfFile(clear);
 	const { view } = usePdfView(pageCount ? file : null);
 	const [pages, setPages] = useState("");
 	const [step, setStep] = useState("");
@@ -34,7 +34,7 @@ export default function PDFToWord() {
 
 	return (
 		<ToolShell>
-			<PdfFilePanel file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} />
+			<PdfFilePanel refused={refused} file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} />
 			<ToolPanel>
 				<ToolSectionTitle title="Pages" />
 				<ToolField

@@ -50,7 +50,7 @@ export default function PDFSplitter() {
 		run.current++;
 		for (const url of urls.current) URL.revokeObjectURL(url);
 	}, []);
-	const { file, pageCount, choose, remove } = usePdfFile(clear);
+	const { file, pageCount, refused, choose, remove } = usePdfFile(clear);
 
 	const split = async () => {
 		clear();
@@ -92,7 +92,7 @@ export default function PDFSplitter() {
 
 	return (
 		<ToolShell>
-			<PdfFilePanel file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} />
+			<PdfFilePanel refused={refused} file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} />
 			<ToolPanel>
 				<ToolSectionTitle title="How to split" />
 				<ToolModeTabs

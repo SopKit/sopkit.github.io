@@ -169,7 +169,7 @@ function FormList({ fields, values, set }: { fields: FormFieldInfo[]; values: Va
 
 export default function PdfFormFiller() {
 	const { busy, error, result, clear, start } = usePdfJob();
-	const { file, pageCount, choose, remove } = usePdfFile(clear);
+	const { file, pageCount, refused, choose, remove } = usePdfFile(clear);
 	const [fields, setFields] = useState<FormFieldInfo[] | null>(null);
 	const [formError, setFormError] = useState("");
 	const { view } = usePdfView(fields ? file : null);
@@ -241,7 +241,7 @@ export default function PdfFormFiller() {
 
 	return (
 		<ToolShell>
-			<PdfFilePanel file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} subtitle="A PDF with fields you can type in" />
+			<PdfFilePanel refused={refused} file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} subtitle="A PDF with fields you can type in" />
 			<ErrorNote message={formError} />
 			{fields && (
 				<ToolPanel>

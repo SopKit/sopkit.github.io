@@ -49,7 +49,7 @@ async function readPicture(file: File): Promise<{ bytes: Uint8Array; png: boolea
 
 export default function PDFWatermark() {
 	const { busy, error, result, clear, start } = usePdfJob();
-	const { file, pageCount, choose, remove } = usePdfFile(clear);
+	const { file, pageCount, refused, choose, remove } = usePdfFile(clear);
 	const [kind, setKind] = useState("text");
 	const [options, setOptions] = useState(DEFAULTS);
 	const [picture, setPicture] = useState<File | null>(null);
@@ -106,7 +106,7 @@ export default function PDFWatermark() {
 
 	return (
 		<ToolShell>
-			<PdfFilePanel file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} />
+			<PdfFilePanel refused={refused} file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} />
 			<ToolPanel>
 				<ToolSectionTitle title="Watermark" />
 				<ToolModeTabs

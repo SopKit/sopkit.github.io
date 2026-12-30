@@ -15,7 +15,9 @@ import {
 	RotateCcw,
 	X,
 } from "lucide-react";
+import dynamic from "next/dynamic";
 import {
+	ContinueWith,
 	ToolDropzone,
 	ToolField,
 	ToolFileList,
@@ -24,6 +26,7 @@ import {
 	ToolSectionTitle,
 	ToolShell,
 	describeAccept,
+	useRevealResult,
 } from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,6 +35,7 @@ import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { trackToolAction } from "@/lib/analytics";
+import { kindOfFile } from "@/lib/next-tools";
 import { loadEngineTool, type EngineBundleKey } from "@/lib/engines/engine-loader";
 import type { EngineOutputItem, EngineToolDefinition } from "@/lib/engines/types";
 import {
@@ -39,6 +43,7 @@ import {
 	isOrdered,
 	isShown,
 	missingField,
+	runLabel,
 	runsLive,
 	sameValues,
 	sampleFields,
@@ -49,6 +54,8 @@ import {
 	type WorkspaceField,
 	type WorkspaceValues,
 } from "./engine-workspace-logic";
+
+const PdfPagePeek = dynamic(() => import("@/components/tools/pdf/PdfPagePeek"), { ssr: false });
 
 export interface EngineWorkspaceProps {
 	toolId: string;
@@ -67,7 +74,7 @@ interface NormalizedOutput {
 	html?: string;
 	blob?: Blob;
 	objectUrl?: string;
-	kind: "image" | "audio" | "video" | "html" | "binary" | "text";
+	kind: "image" | "audio" | "video" | "html" | "pdf" | "binary" | "text";
 }
 
 interface RunProgress {
@@ -105,6 +112,9 @@ function detectBlobKind(blob: Blob, name?: string): NormalizedOutput["kind"] {
 	if (type.startsWith("video/") || /\.(mp4|webm|mov|mkv)$/i.test(lower)) {
 		return "video";
 	}
+	if (type === "application/pdf" || lower.endsWith(".pdf")) {
+		return "pdf";
+	}
 	if (type.startsWith("text/") || type.includes("json") || type.includes("xml") || type.includes("sql") || type.includes("yaml") || type.includes("toml")) {
 		return "text";
 	}
@@ -120,6 +130,24 @@ function triggerDownload(blob: Blob, filename: string) {
 	link.click();
 	link.remove();
 	setTimeout(() => URL.revokeObjectURL(url), 15_000);
+}
+
+/** These tools change or report the lock itself, or check a signature over the exact bytes. */
+const KEEPS_LOCK = new Set(["pdf-unlock", "pdf-change-password", "pdf-verify-signatures"]);
+
+function zoneTitle(field: WorkspaceField, chosen: number): string {
+	if (chosen > 0) return field.multiple || field.directory ? "Add more files" : "Choose another file";
+	if (field.directory) return "Drop files or a folder here, or click to choose";
+	const kinds = describeAccept(field.accept);
+	const what = /^(PDF|CSV|ZIP|SVG|JSON)$/.test(kinds) ? `${kinds} ${field.multiple ? "files" : "file"}` : field.multiple ? "files" : "file";
+	return field.multiple ? `Drop ${what} here or click to choose` : `Drop a ${what} here or click to choose`;
+}
+
+/** The finished files of the first kind, for the next tool. */
+function sameKind(outputs: NormalizedOutput[]): { blob: Blob; name: string }[] {
+	const files = outputs.flatMap(({ blob, name }) => (blob && name ? [{ blob, name }] : []));
+	const kind = files[0] && kindOfFile(files[0].name, files[0].blob.type);
+	return files.filter(({ blob, name }) => kindOfFile(name, blob.type) === kind);
 }
 
 export default function EngineWorkspace({
@@ -149,6 +177,9 @@ export default function EngineWorkspace({
 	const attemptedRef = React.useRef<WorkspaceValues | null>(null);
 	const hasTrackedLiveRef = React.useRef(false);
 	const runButtonRef = React.useRef<HTMLButtonElement>(null);
+	/** The finished run to scroll to. A live tool updates while the visitor types, so it never moves the page. */
+	const [finished, setFinished] = React.useState<NormalizedOutput[] | null>(null);
+	const resultRef = useRevealResult<HTMLDivElement>(finished);
 
 	const revokeUrls = React.useCallback(() => {
 		for (const url of urlsRef.current) {
@@ -160,10 +191,16 @@ export default function EngineWorkspace({
 	const clearResults = React.useCallback(() => {
 		revokeUrls();
 		setOutputs([]);
+		setFinished(null);
 		setResultValues(null);
 	}, [revokeUrls]);
 
 	const isLive = engineDef ? runsLive(bundle, engineSlug, engineDef) : false;
+	// On a phone the message can appear below the edge of the screen. A live tool reports while the visitor types, so it stays still.
+	const errorRef = React.useRef<HTMLDivElement>(null);
+	React.useEffect(() => {
+		if (runError && !isLive) errorRef.current?.scrollIntoView({ block: "nearest" });
+	}, [runError, isLive]);
 
 	React.useEffect(() => {
 		let cancelled = false;
@@ -311,7 +348,9 @@ export default function EngineWorkspace({
 			const result = await runner(values, { signal: controller.signal, onProgress });
 			if (controller.signal.aborted) return;
 
-			setOutputs(normalizeResults(result));
+			const made = normalizeResults(result);
+			setOutputs(made);
+			if (!isLiveRun && made.length > 0) setFinished(made);
 			setResultValues(values);
 			setRunError("");
 			setStatusMsg(isLiveRun ? "Updates as you change the values." : doneText(engineDef ?? {}, values));
@@ -401,8 +440,8 @@ export default function EngineWorkspace({
 					<div className="flex items-start gap-3 text-sm text-destructive">
 						<AlertTriangle className="h-5 w-5 shrink-0 mt-0.5" />
 						<div>
-							<p className="font-semibold">Failed to load tool module</p>
-							<p className="mt-1 text-muted-foreground">{loadError}</p>
+							<p className="font-semibold">The tool did not load</p>
+							<p className="mt-1 text-muted-foreground">Check your connection and load the page again. ({loadError})</p>
 						</div>
 					</div>
 				</ToolPanel>
@@ -416,7 +455,7 @@ export default function EngineWorkspace({
 				<ToolPanel>
 					<div className="flex items-center justify-center py-14 gap-3 text-sm text-muted-foreground">
 						<Loader2 className="h-5 w-5 animate-spin" />
-						<span>Loading browser engine...</span>
+						<span>Opening the tool...</span>
 					</div>
 				</ToolPanel>
 			</ToolShell>
@@ -445,6 +484,7 @@ export default function EngineWorkspace({
 	const otherFields = fields.filter((f) => f.type !== "file");
 	const downloadableCount = outputs.filter((o) => Boolean(o.blob)).length;
 	const samples = sampleFields(fields);
+	const firstPdf = outputs.findIndex((o) => o.kind === "pdf");
 	const isStale = !isLive && outputs.length > 0 && resultValues !== null && !sameValues(resultValues, values);
 
 	return (
@@ -468,9 +508,11 @@ export default function EngineWorkspace({
 					<ToolPanel key={field.name} className="space-y-4">
 						<ToolSectionTitle title={field.label || "Select files"} />
 						<ToolDropzone
-							title={field.directory ? "Drop files or a folder, or click to browse" : `Drop ${field.multiple ? "files" : "a file"} or click to browse`}
-							subtitle={describeAccept(field.accept)}
+							title={zoneTitle(field, selected.length)}
+							subtitle={/^(PDF|CSV|ZIP|SVG|JSON)$/.test(describeAccept(field.accept)) ? undefined : describeAccept(field.accept)}
 							accept={field.accept || undefined}
+							compact={selected.length > 0}
+							keepLocked={KEEPS_LOCK.has(engineSlug)}
 							multiple={Boolean(field.multiple || field.directory)}
 							directory={takesFolder(engineSlug, field)}
 							disabled={isRunning}
@@ -492,7 +534,7 @@ export default function EngineWorkspace({
 
 			{otherFields.length > 0 && (
 				<ToolPanel className="space-y-4">
-					<ToolSectionTitle title="Input & Options" />
+					<ToolSectionTitle title={otherFields.some((field) => field.type === "textarea") ? "Text and settings" : "Settings"} />
 					<div className="grid grid-cols-1 md:grid-cols-2 gap-4" onKeyDown={handleEnter}>
 						{otherFields.map((field) => {
 							const val = values[field.name];
@@ -618,7 +660,7 @@ export default function EngineWorkspace({
 					className="gap-2 rounded-xl"
 				>
 					{isRunning ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
-					{isRunning ? "Processing..." : engineDef.action || `Run ${toolName || "Tool"}`}
+					{isRunning ? "Working..." : runLabel(engineDef.action, toolName)}
 				</Button>
 
 				{engineDef.actions?.map((extra, idx) => (
@@ -674,7 +716,7 @@ export default function EngineWorkspace({
 						className="gap-1.5 rounded-xl ml-auto"
 					>
 						<FolderArchive className="h-4 w-4" />
-						Download All ({downloadableCount} files as ZIP)
+						Download all {downloadableCount} files (ZIP)
 					</Button>
 				)}
 			</div>
@@ -698,6 +740,7 @@ export default function EngineWorkspace({
 			{/* Status & Errors */}
 			{runError && (
 				<div
+					ref={errorRef}
 					role="alert"
 					className="flex items-start gap-2.5 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
 				>
@@ -736,7 +779,7 @@ export default function EngineWorkspace({
 
 			{/* Results */}
 			{outputs.length > 0 && (
-				<div className="space-y-4">
+				<div ref={resultRef} className="scroll-mt-20 space-y-4">
 					{outputs.map((item, idx) => (
 						<ToolPanel key={item.id} className="space-y-3">
 							<div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-2.5">
@@ -811,6 +854,9 @@ export default function EngineWorkspace({
 								</ToolPreviewFrame>
 							)}
 
+							{/* Several PDFs would each load the viewer; the first one shows that the settings were right. */}
+							{item.kind === "pdf" && item.blob && idx === firstPdf && <PdfPagePeek file={item.blob} label={item.name || "Finished PDF"} />}
+
 							{item.kind === "html" && item.html && (
 								<ToolPreviewFrame className="bg-background overflow-hidden">
 									<iframe
@@ -829,6 +875,7 @@ export default function EngineWorkspace({
 							)}
 						</ToolPanel>
 					))}
+					{!isStale && <ContinueWith files={sameKind(outputs)} />}
 				</div>
 			)}
 		</ToolShell>

@@ -52,8 +52,8 @@ export default function ConsentBanner() {
             <ShieldCheck className="h-4 w-4" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-sm font-semibold text-foreground">Privacy choices</h2>
+            <div className="flex items-center justify-between gap-3 max-sm:float-right">
+              <h2 className="text-sm font-semibold text-foreground max-sm:sr-only">Privacy choices</h2>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -64,8 +64,8 @@ export default function ConsentBanner() {
               </button>
             </div>
 
-            <p className="mt-1 text-xs leading-5 text-muted-foreground">
-              Optional analytics and advertising stay off until you choose. Tools work either way.
+            <p className="text-xs leading-5 text-muted-foreground sm:mt-1">
+              Analytics and ads stay off unless you allow them. Every tool works either way.
               See the <a href="/privacy/" className="font-medium text-primary underline underline-offset-2">Privacy Policy</a> for details.
             </p>
 
@@ -88,7 +88,7 @@ export default function ConsentBanner() {
               </div>
             )}
 
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-2 flex flex-wrap gap-2 sm:mt-3">
               {settings ? (
                 <>
                   <Button size="sm" onClick={() => save(analytics, ads)}>Save choices</Button>

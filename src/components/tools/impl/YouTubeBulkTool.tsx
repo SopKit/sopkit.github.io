@@ -92,7 +92,7 @@ export function YouTubeBulkTool({ toolId }: { toolId: string }) {
 		<Card>
 			<CardHeader>
 				<CardTitle>YouTube helper</CardTitle>
-				<CardDescription>Client-side utilities; oEmbed works for public videos.</CardDescription>
+				<CardDescription>Works with public videos. Private and deleted videos cannot be read.</CardDescription>
 			</CardHeader>
 			<CardContent className="space-y-4 max-w-3xl">
 				<div className="space-y-2">

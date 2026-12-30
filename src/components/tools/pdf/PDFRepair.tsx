@@ -16,7 +16,7 @@ function pageList(pages: number[]): string {
 /** Opens the new file in a second PDF program, so a file that still does not open is never offered. */
 async function countReadablePages(bytes: Uint8Array): Promise<number> {
 	const pdfjs = await loadPdfJs();
-	const task = pdfjs.getDocument({ data: bytes.slice(), useSystemFonts: true, useWasm: false, useWorkerFetch: false });
+	const task = pdfjs.getDocument({ data: bytes.slice() });
 	try {
 		const view = await task.promise;
 		await view.getPage(1);

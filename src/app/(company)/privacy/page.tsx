@@ -88,7 +88,7 @@ export default async function PrivacyPage() {
 										<tbody>
 											<tr>
 												<td className="border border-border p-2.5 font-medium">
-													Local Browser Sandbox<br />
+													Works on your device<br />
 													<span className="text-xs text-muted-foreground">(PDF merger, image compressors, code formatters, hash generators)</span>
 												</td>
 												<td className="border border-border p-2.5">

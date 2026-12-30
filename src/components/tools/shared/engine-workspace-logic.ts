@@ -119,7 +119,63 @@ export function isShown(field: WorkspaceField, values: WorkspaceValues): boolean
 /** What the status line says after a run. */
 export function doneText(definition: WorkspaceDefinition, values: WorkspaceValues): string {
 	const text = typeof definition.done === "function" ? definition.done(values) : definition.done;
-	return text ?? "Completed locally in your browser.";
+	return text ?? "Done on your device. Nothing was uploaded.";
+}
+
+/** What a tool named "CSV Validator" does, as a button. */
+const VERBS: Record<string, string> = {
+	Beautifier: "Beautify",
+	Builder: "Build",
+	Checker: "Check",
+	Cleaner: "Clean",
+	Converter: "Convert",
+	Extractor: "Extract",
+	Formatter: "Format",
+	Generator: "Generate",
+	Inspector: "Inspect",
+	Lookup: "Look up",
+	Merger: "Merge",
+	Minifier: "Minify",
+	Normalizer: "Normalize",
+	Parser: "Parse",
+	Redactor: "Redact",
+	Repair: "Repair",
+	Shifter: "Shift",
+	Splitter: "Split",
+	Tester: "Test",
+	Translator: "Translate",
+	Validator: "Validate",
+};
+
+/** Verbs that read better with the thing they work on: "Minify CSS". */
+const WITH_OBJECT = new Set(["Beautifier", "Cleaner", "Formatter", "Minifier", "Normalizer", "Repair", "Validator"]);
+
+/** Names that keep their capital inside a button. "JSON" and "GeoJSON" keep theirs without being listed. */
+const PROPER = /^(Bengali|Devanagari|Excel|Google|Hindi|Instagram|Markdown|Morse|PowerPoint|Roman|Unicode|WhatsApp|Word|YouTube)$/;
+const sentenceCase = (label: string) => label.replace(/(?<=\s)[A-Z][a-z]+\b/g, (word) => (PROPER.test(word) ? word : word.toLowerCase()));
+
+/** Label of the run button: what will happen, not "Run" and the name of the tool. */
+export function runLabel(action: string | undefined, toolName = ""): string {
+	return action || sentenceCase(labelFromName(toolName));
+}
+
+function labelFromName(toolName: string): string {
+	const name = toolName
+		.replace(/\s*\([^)]*\)/g, "")
+		.replace(/ \/ .*$/, "")
+		.trim();
+	const words = name.split(" ");
+	const last = words[words.length - 1];
+	const verb = VERBS[last];
+	if (verb) return WITH_OBJECT.has(last) ? `${verb} ${words.slice(0, -1).join(" ")}` : verb;
+	const conversion = / to ([^,]+)$/.exec(name);
+	if (conversion) return `Convert to ${conversion[1]}`;
+	// Already a command: "Trim Video", "Merge VCF Files".
+	if (/^(Compress|Merge|Remove|Reverse|Split|Trim|Convert|Extract) /.test(name)) return name;
+	// "JSON Flatten", "CSV Transpose", "Regex Escape"
+	if (words.length === 2 && /^(Escape|Flatten|Join|Transpose|Unescape|Unflatten|Unpivot)$/.test(last)) return `${last} ${words[0]}`;
+	if (last === "Calculator") return "Calculate";
+	return "Show result";
 }
 
 const isBlank = (value: unknown) => value === undefined || value === null || String(value).trim() === "";

@@ -26,7 +26,7 @@ const cssFamily = (family: string) => (family === "cursive" || family === "casua
 
 export default function PdfSign() {
 	const { busy, error, result, clear, start } = usePdfJob();
-	const { file, pageCount, choose, remove } = usePdfFile(clear);
+	const { file, pageCount, refused, choose, remove } = usePdfFile(clear);
 	const { view } = usePdfView(pageCount ? file : null);
 	const [way, setWay] = useState("draw");
 	const [history, setHistory] = useState(EMPTY_HISTORY);
@@ -139,7 +139,7 @@ export default function PdfSign() {
 
 	return (
 		<ToolShell>
-			<PdfFilePanel
+			<PdfFilePanel refused={refused}
 				file={file}
 				pageCount={pageCount}
 				onFiles={(files) => {

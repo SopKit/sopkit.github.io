@@ -199,9 +199,6 @@ export function PdfReaderWorkspace({ mode }: PdfWorkspaceToolProps) {
 				loadingTask = pdfjs.getDocument({
 					data: new Uint8Array(bytes),
 					password: password || undefined,
-					useSystemFonts: true,
-					useWorkerFetch: false,
-					useWasm: false,
 					enableHWA: true,
 				});
 				const loaded = await loadingTask.promise;
@@ -219,6 +216,8 @@ export function PdfReaderWorkspace({ mode }: PdfWorkspaceToolProps) {
 			} catch (err: unknown) {
 				if (!active) return;
 				const isLocked = err instanceof Error && err.name === "PasswordException";
+				const reason = isLocked ? "" : await (await import("@/lib/pdf/open-pdf")).unreadableMessage(file);
+				if (!active) return;
 				setDoc(null);
 				setLocked(isLocked);
 				setLoadError(
@@ -226,7 +225,7 @@ export function PdfReaderWorkspace({ mode }: PdfWorkspaceToolProps) {
 						? password
 							? "That password does not open this PDF. Check capital letters and try again."
 							: "This PDF needs a password to open. Type it below."
-						: "This file could not be opened as a PDF. It may be damaged, incomplete or a different kind of file.",
+						: reason,
 				);
 				setLoading(false);
 			}
@@ -359,8 +358,9 @@ export function PdfReaderWorkspace({ mode }: PdfWorkspaceToolProps) {
 			{!file ? (
 				<ToolPanel>
 					<ToolDropzone
+						keepLocked
 						title={isPresentation ? "Choose or drop a PDF to present" : "Choose or drop a PDF to view"}
-						subtitle="Processed locally inside your browser — nothing is uploaded"
+						subtitle="It opens in this tab and is not uploaded"
 						accept=".pdf,application/pdf"
 						onFiles={(incoming) => {
 							if (incoming[0]) selectFile(incoming[0]);
@@ -401,7 +401,7 @@ export function PdfReaderWorkspace({ mode }: PdfWorkspaceToolProps) {
 							className="flex items-center gap-2 text-sm text-(--color-text-secondary) py-6 justify-center"
 						>
 							<Loader2 className="h-4 w-4 animate-spin" />
-							<span>Opening PDF locally...</span>
+							<span>Opening the PDF...</span>
 						</div>
 					)}
 

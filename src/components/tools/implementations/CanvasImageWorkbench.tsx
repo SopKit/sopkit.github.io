@@ -132,7 +132,7 @@ export default function CanvasImageWorkbench({
 			<CardHeader>
 				<CardTitle className="text-xl">{title}</CardTitle>
 				<p className="text-sm text-muted-foreground">
-					Runs fully client-side. PNG download keeps quality for further editing.
+					Your picture stays on this device. Choose PNG if you want to edit it again later: it keeps full quality.
 				</p>
 			</CardHeader>
 			<CardContent className="space-y-4">

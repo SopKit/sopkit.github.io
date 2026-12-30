@@ -14,7 +14,7 @@ const LEVELS: Record<string, { dpi: number; quality: number; hint: string }> = {
 
 export default function PdfCompressor() {
 	const { busy, error, result, clear, start } = usePdfJob();
-	const { file, pageCount, choose, remove } = usePdfFile(clear);
+	const { file, pageCount, refused, choose, remove } = usePdfFile(clear);
 	const [way, setWay] = useState("quality");
 	const [level, setLevel] = useState("Medium (150 DPI)");
 	const [limit, setLimit] = useState("500");
@@ -57,7 +57,7 @@ export default function PdfCompressor() {
 
 	return (
 		<ToolShell>
-			<PdfFilePanel file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} />
+			<PdfFilePanel refused={refused} file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} />
 			<ToolPanel>
 				<ToolSectionTitle title="How small" />
 				<ToolModeTabs

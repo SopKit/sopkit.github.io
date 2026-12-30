@@ -114,7 +114,7 @@ export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolb
 			try {
 				await navigator.share({
 					title: toolName,
-					text: `Check out this free online ${toolName} on SopKit!`,
+					text: `${toolName} on SopKit, free and without an account`,
 					url: shareUrl,
 				});
 				trackShare(toolId, "native_share");
@@ -159,16 +159,16 @@ export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolb
 			if (!embedSection.hasAttribute("tabindex")) embedSection.setAttribute("tabindex", "-1");
 			(embedSection as HTMLElement).focus({ preventScroll: true });
 		} else {
-			toast.info("Embed code available below in documentation.");
+			toast.info("The embed code is at the end of this page.");
 		}
 	};
 
 	const handleToggleFavorite = () => {
 		toggleFavorite(toolId);
 		if (!favorited) {
-			toast.success(`Added ${toolName} to your SopKit Toolbox!`);
+			toast.success(`${toolName} is in your toolbox now`);
 		} else {
-			toast.info(`Removed ${toolName} from favorites.`);
+			toast.info(`${toolName} is no longer in your toolbox`);
 		}
 	};
 
@@ -211,7 +211,7 @@ export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolb
 				aria-pressed={favorited}
 			>
 				<Star className={`h-3.5 w-3.5 ${favorited ? "fill-amber-500 text-amber-500" : ""}`} />
-				<span>{favorited ? "Favorited" : "Favorite"}</span>
+				<span className="max-sm:sr-only">{favorited ? "Favorited" : "Favorite"}</span>
 			</Button>
 
 			{/* Share Link */}
@@ -230,7 +230,7 @@ export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolb
 				) : (
 					<>
 						<Share2 className="h-3.5 w-3.5" />
-						<span>Share</span>
+						<span className="max-sm:sr-only">Share</span>
 					</>
 				)}
 			</Button>
@@ -262,7 +262,7 @@ export function ToolToolbar({ toolId, toolRoute, toolName, category }: ToolToolb
 				size="sm"
 				onClick={handleScrollToEmbed}
 				className="hidden sm:inline-flex h-9 sm:h-8 text-xs px-2.5 gap-1.5 rounded-lg border border-border/70 hover:border-foreground/30 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors cursor-pointer"
-				aria-label="Embed this utility"
+				aria-label="Embed this tool"
 			>
 				<Code className="h-3.5 w-3.5" />
 				<span>Embed</span>

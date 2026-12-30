@@ -16,7 +16,7 @@ const GROUPS = [
 
 export default function PDFRotation() {
 	const { busy, error, result, clear, start } = usePdfJob();
-	const { file, pageCount, choose, remove } = usePdfFile(clear);
+	const { file, pageCount, refused, choose, remove } = usePdfFile(clear);
 	const { view } = usePdfView(pageCount ? file : null);
 	/** Extra clockwise turn per page. Not reduced to 0-360, so the picture always turns the short way. */
 	const [turns, setTurns] = useState<Record<number, number>>({});
@@ -54,7 +54,7 @@ export default function PDFRotation() {
 
 	return (
 		<ToolShell>
-			<PdfFilePanel
+			<PdfFilePanel refused={refused}
 				file={file}
 				pageCount={pageCount}
 				onFiles={(files) => {

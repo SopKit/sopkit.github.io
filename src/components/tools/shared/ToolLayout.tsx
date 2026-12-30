@@ -15,6 +15,8 @@ import { PER_TOOL_CONTENT } from "@/data/curated/per-tool";
 import { ToolToolbar } from "./ToolToolbar";
 import { EmbedWidgetGiver } from "./EmbedWidgetGiver";
 import { ProcessingBadge } from "@/components/shared/ProcessingBadge";
+import { AfterDownload } from "./AfterDownload";
+import { DropGuard } from "./DropGuard";
 import { JumpToToolButton } from "./JumpToToolButton";
 import {
 	resolveToolArchetype,
@@ -67,21 +69,14 @@ function ToolArticle({
 	flushList(lines.length);
 	return (
 		<section className="scroll-mt-16 space-y-4 pt-6 border-t border-border/60" aria-label="About this tool">
-			<div className="flex flex-col gap-1">
-				<h2 className="text-lg sm:text-xl font-bold tracking-tight text-foreground">
-					About {title || "this Utility"}
-				</h2>
-				<p className="text-xs sm:text-sm text-muted-foreground">
-					Direct explanation of technical functionality, format support, and workflows.
-				</p>
-			</div>
-			<div className="space-y-4 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+			<h2 className="text-lg sm:text-xl font-bold tracking-tight text-foreground">About {title || "this tool"}</h2>
+			<div className="space-y-4 max-w-prose text-sm sm:text-base text-muted-foreground leading-relaxed">
 				{blocks.map((block) => {
 					if (block.kind === "heading") {
 						return (
 							<h3
 								key={block.key}
-								className="text-sm sm:text-base font-semibold text-foreground tracking-tight pt-2"
+								className="text-base sm:text-lg font-semibold text-foreground tracking-tight pt-2"
 							>
 								{block.text}
 							</h3>
@@ -244,31 +239,26 @@ export default function ToolLayout({
 
 			<div className="container mx-auto px-4 pb-16 space-y-6">
 				{/* Concise, Task-First Tool Header */}
-				<header className="max-w-5xl mx-auto space-y-3 pt-1 text-left [overflow-wrap:anywhere]">
+				<header className="max-w-5xl mx-auto space-y-2 sm:space-y-3 pt-1 text-left [overflow-wrap:anywhere]">
 					<div className="flex min-w-0 items-start justify-between gap-3">
 						<h1 className="min-w-0 font-sans text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
 							{enrichedTool.name}
 						</h1>
 					</div>
 
-					<p className="text-base text-muted-foreground leading-relaxed max-w-3xl">
+					<p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-3xl">
 						{finalDescription}
 					</p>
 
 					{/* Processing Model, Category & Actions */}
 					{!isCompanyPage && (
-						<div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 border-b border-border/50 pb-3">
+						<div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 pb-3 sm:pt-2">
 							<div className="flex min-w-0 flex-wrap items-center gap-2">
 								<ProcessingBadge
 									model={dataProcessing.type}
 									info={dataProcessing}
 									interactive={true}
 								/>
-								{enrichedTool.category && (
-									<span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-muted/60 text-xs font-medium text-muted-foreground capitalize border border-border/60">
-										{enrichedTool.category.replace("-tools", "")}
-									</span>
-								)}
 							</div>
 
 							{/* Secondary Toolbar Actions */}
@@ -291,6 +281,7 @@ export default function ToolLayout({
 						<div className="rounded-2xl border border-border/70 bg-card/60 shadow-xs overflow-clip p-3 sm:p-5 lg:p-7">
 							{children}
 						</div>
+						<AfterDownload />
 					</section>
 				)}
 
@@ -307,13 +298,13 @@ export default function ToolLayout({
 						{!isHubPage && <ToolExample toolId={tool.id} />}
 						{/* Workspace / documentation divider, only when curated prose follows */}
 						{showsReference && (
-							<div className="flex items-center justify-between border-b border-border/60 pb-2 text-xs font-mono text-muted-foreground">
-								<span className="uppercase tracking-wider font-semibold">Technical Reference & FAQs</span>
+							<div className="flex items-center justify-between gap-3 border-b border-border/60 pb-2 text-sm text-muted-foreground">
+								<span className="font-semibold">Guide and questions</span>
 								<a
 									href="#tool-workspace"
 									className="text-primary hover:underline font-medium inline-flex items-center gap-1"
 								>
-									↑ Return to Workspace
+									↑ Back to the tool
 								</a>
 							</div>
 						)}
@@ -361,6 +352,7 @@ export default function ToolLayout({
 					</div>
 				)}
 				<JumpToToolButton />
+				{!isHubPage && <DropGuard />}
 			</div>
 		</div>
 	);

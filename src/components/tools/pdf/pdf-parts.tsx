@@ -4,7 +4,8 @@ import { type ReactNode, useCallback, useEffect, useRef, useState } from "react"
 import { Download, Loader2, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ToolDropzone, ToolField, ToolFileBar, ToolPanel, ToolSectionTitle } from "@/components/tools/shared/design-system";
+import { ContinueWith, ToolDropzone, ToolField, ToolFileBar, ToolPanel, ToolSectionTitle, useRevealResult } from "@/components/tools/shared/design-system";
+import { isOpenedCopy } from "@/lib/pdf/unlock";
 import PdfPagePeek from "./PdfPagePeek";
 
 /** Pieces shared by the PDF tools: choosing a file, running a job, showing the result. */
@@ -60,11 +61,13 @@ export function usePdfJob() {
 export function usePdfFile(clear: (message?: string) => void) {
 	const [file, setFile] = useState<File | null>(null);
 	const [pageCount, setPageCount] = useState(0);
+	const [refused, setRefused] = useState("");
 	const turn = useRef(0);
 	const choose = useCallback(async ([next]: File[]) => {
 		if (!next) return;
 		const id = ++turn.current;
 		clear();
+		setRefused("");
 		setFile(next);
 		setPageCount(0);
 		try {
@@ -74,21 +77,23 @@ export function usePdfFile(clear: (message?: string) => void) {
 		} catch (cause) {
 			if (turn.current !== id) return;
 			setFile(null);
-			clear(cause instanceof Error ? cause.message : "The PDF could not be opened.");
+			clear();
+			setRefused(cause instanceof Error ? cause.message : "The PDF could not be opened.");
 		}
 	}, [clear]);
 	const remove = useCallback(() => {
 		turn.current++;
 		setFile(null);
 		setPageCount(0);
+		setRefused("");
 		clear();
 	}, [clear]);
-	return { file, pageCount, choose, remove };
+	return { file, pageCount, refused, choose, remove };
 }
 
 export const fileSize = (bytes: number) => (bytes < 1024 ? `${bytes} B` : bytes < 1048576 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1048576).toFixed(2)} MB`);
 
-export function PdfFilePanel({ file, pageCount, onFiles, onRemove, subtitle = "One PDF without a password" }: { file: File | null; pageCount: number; onFiles: (files: File[]) => void; onRemove: () => void; subtitle?: string }) {
+export function PdfFilePanel({ file, pageCount, refused = "", onFiles, onRemove, subtitle = "One PDF, also one with a password", keepLocked }: { file: File | null; pageCount: number; /** Why the last chosen file was not taken. */ refused?: string; onFiles: (files: File[]) => void; onRemove: () => void; subtitle?: string; /** See ToolDropzone. */ keepLocked?: boolean }) {
 	return (
 		<ToolPanel>
 			<ToolSectionTitle title="PDF file" />
@@ -103,15 +108,22 @@ export function PdfFilePanel({ file, pageCount, onFiles, onRemove, subtitle = "O
 					</Button>
 				</ToolFileBar>
 			) : (
-				<ToolDropzone title="Drop a PDF here or click to choose" subtitle={subtitle} accept=".pdf,application/pdf" onFiles={onFiles} />
+				<ToolDropzone title="Drop a PDF here or click to choose" subtitle={subtitle} accept=".pdf,application/pdf" keepLocked={keepLocked} onFiles={onFiles} />
 			)}
+			<ErrorNote message={refused} />
+			{isOpenedCopy(file) && <p className="text-sm text-(--color-text-secondary)">This file was locked. The tool works on an opened copy, so the old password and limits are not in the result.</p>}
 		</ToolPanel>
 	);
 }
 
+/** Comes into view by itself: on a phone the settings can push it far below the button or the file box. */
 export function ErrorNote({ message }: { message: string }) {
+	const place = useRef<HTMLParagraphElement>(null);
+	useEffect(() => {
+		if (message) place.current?.scrollIntoView({ block: "nearest" });
+	}, [message]);
 	return message ? (
-		<p role="alert" className="whitespace-pre-line text-sm text-(--color-text-error)">
+		<p ref={place} role="alert" className="whitespace-pre-line text-sm text-(--color-text-error)">
 			{message}
 		</p>
 	) : null;
@@ -127,8 +139,9 @@ export function RunButton({ busy, busyLabel, icon, children, disabled, onClick }
 }
 
 export function PdfResultPanel({ title, result, peek = true }: { title: string; result: (PdfResult & { url: string }) | null; peek?: boolean }) {
+	const place = useRevealResult<HTMLDivElement>(result);
 	return (
-		<div aria-live="polite">
+		<div ref={place} aria-live="polite" className="scroll-mt-20">
 			{result && (
 				<ToolPanel>
 					<ToolSectionTitle title={title} />
@@ -139,6 +152,7 @@ export function PdfResultPanel({ title, result, peek = true }: { title: string; 
 						</a>
 					</Button>
 					{peek && <PdfPagePeek file={result.blob} startPage={result.startPage} label={title} />}
+					<ContinueWith files={[result]} />
 				</ToolPanel>
 			)}
 		</div>

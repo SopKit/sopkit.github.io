@@ -19,11 +19,15 @@ export function usePdfView(file: Blob | null, password = ""): { view: PdfView | 
 				const pdfjs = await loadPdfJs();
 				const data = new Uint8Array(await file.arrayBuffer());
 				if (cancelled) return;
-				const task = pdfjs.getDocument({ data, password: password || undefined, useSystemFonts: true, useWasm: false, useWorkerFetch: false });
+				const task = pdfjs.getDocument({ data, password: password || undefined });
 				close = () => task.destroy();
 				const view = await task.promise;
 				if (!cancelled) setState({ view, failed: null });
-			} catch (failed) {
+			} catch (cause) {
+				let failed = cause;
+				if (file instanceof File && (cause as { name?: string } | null)?.name === "InvalidPDFException") {
+					failed = new Error(await (await import("@/lib/pdf/open-pdf")).unreadableMessage(file));
+				}
 				if (!cancelled) setState({ view: null, failed });
 			}
 		})();

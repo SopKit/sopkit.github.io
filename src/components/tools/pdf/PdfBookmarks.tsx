@@ -12,7 +12,7 @@ import { ErrorNote, PdfFilePanel, PdfResultPanel, RunButton, usePdfFile, usePdfJ
 
 export default function PdfBookmarks() {
 	const { busy, error, result, clear, start } = usePdfJob();
-	const { file, pageCount, choose, remove } = usePdfFile(clear);
+	const { file, pageCount, refused, choose, remove } = usePdfFile(clear);
 	const [text, setText] = useState("");
 	const [offset, setOffset] = useState("0");
 	const [panel, setPanel] = useState(true);
@@ -59,7 +59,7 @@ export default function PdfBookmarks() {
 
 	return (
 		<ToolShell>
-			<PdfFilePanel file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} />
+			<PdfFilePanel refused={refused} file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} />
 			<ToolPanel>
 				<ToolSectionTitle title="Bookmarks" />
 				{found !== null && (

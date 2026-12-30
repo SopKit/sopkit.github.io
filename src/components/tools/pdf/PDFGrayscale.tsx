@@ -95,7 +95,7 @@ export default function PDFGrayscale() {
 				) : (
 					<ToolDropzone
 						title="Drop a PDF here or click to choose"
-						subtitle="One PDF without a password"
+						subtitle="One PDF, also one with a password"
 						accept=".pdf,application/pdf"
 						onFiles={([next]) => {
 							clear();

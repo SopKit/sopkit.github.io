@@ -61,7 +61,7 @@ function TextPreview({ item }: { item: EditorItem }) {
 
 export default function PDFEditor() {
 	const { busy, error, result, clear, start } = usePdfJob();
-	const { file, pageCount, choose, remove } = usePdfFile(clear);
+	const { file, pageCount, refused, choose, remove } = usePdfFile(clear);
 	const { view } = usePdfView(pageCount ? file : null);
 	const [mode, setMode] = useState<Kind>("text");
 	const [page, setPage] = useState(1);
@@ -205,7 +205,7 @@ export default function PDFEditor() {
 
 	return (
 		<ToolShell>
-			<PdfFilePanel
+			<PdfFilePanel refused={refused}
 				file={file}
 				pageCount={pageCount}
 				onFiles={(files) => {

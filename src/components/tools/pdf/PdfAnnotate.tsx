@@ -79,7 +79,7 @@ function MarkPicture({ mark, box }: { mark: AnnotationMark; box: StageBox }) {
 
 export default function PdfAnnotate() {
 	const { busy, error, result, clear, start } = usePdfJob();
-	const { file, pageCount, choose, remove } = usePdfFile(clear);
+	const { file, pageCount, refused, choose, remove } = usePdfFile(clear);
 	const { view } = usePdfView(pageCount ? file : null);
 	const [mode, setMode] = useState<MarkKind>("highlight");
 	const [colors, setColors] = useState(COLORS);
@@ -184,7 +184,7 @@ export default function PdfAnnotate() {
 
 	return (
 		<ToolShell>
-			<PdfFilePanel
+			<PdfFilePanel refused={refused}
 				file={file}
 				pageCount={pageCount}
 				onFiles={(files) => {

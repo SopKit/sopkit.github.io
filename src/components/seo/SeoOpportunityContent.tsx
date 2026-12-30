@@ -65,12 +65,12 @@ export default function SeoOpportunityContent({
 					<CardHeader className="pb-2">
 						<CardTitle className="flex items-center gap-2 text-base">
 							<Sparkles className="h-4 w-4 text-primary" />
-							Custom Deployment
+							Need Your Own Version?
 						</CardTitle>
 					</CardHeader>
 					<CardContent>
 						<p className="text-sm leading-relaxed text-muted-foreground">
-							Need a custom API integration, private server deployment, or custom features for this tool? Contact our team.
+							We can build a version of this tool for your school, office or website, with your own rules and design.
 						</p>
 						<Button asChild size="sm" variant="outline" className="mt-4 rounded-xl">
 							<Link href="/services/">Hire Us</Link>

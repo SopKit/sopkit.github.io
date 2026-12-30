@@ -93,7 +93,7 @@ export default function PdfInspector() {
 	const report = found?.report;
 	return (
 		<ToolShell>
-			<PdfFilePanel file={file} pageCount={report?.pages ?? 0} onFiles={choose} onRemove={remove} subtitle="The report opens at once. The file is only read, never changed." />
+			<PdfFilePanel keepLocked file={file} pageCount={report?.pages ?? 0} onFiles={choose} onRemove={remove} subtitle="The report opens at once. The file is only read, never changed." />
 			{locked && file && (
 				<ToolPanel>
 					<form

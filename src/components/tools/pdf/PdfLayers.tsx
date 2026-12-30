@@ -33,7 +33,7 @@ function reasonOf(layer: Layer, isFrozen: boolean): string {
 
 export default function PdfLayers() {
 	const { busy, error, result, clear, start } = usePdfJob();
-	const { file, pageCount, choose, remove } = usePdfFile(clear);
+	const { file, pageCount, refused, choose, remove } = usePdfFile(clear);
 	const [report, setReport] = useState<Report | null>(null);
 	const [shown, setShown] = useState<Record<string, boolean>>({});
 	const [problem, setProblem] = useState("");
@@ -90,7 +90,7 @@ export default function PdfLayers() {
 
 	return (
 		<ToolShell>
-			<PdfFilePanel file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} />
+			<PdfFilePanel refused={refused} file={file} pageCount={pageCount} onFiles={choose} onRemove={remove} />
 			<ErrorNote message={problem} />
 			{report && (
 				<ToolPanel>

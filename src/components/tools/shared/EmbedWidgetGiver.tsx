@@ -33,10 +33,10 @@ export function EmbedWidgetGiver({ toolId, toolName }: EmbedWidgetGiverProps) {
 				<div className="space-y-1">
 					<h3 className="text-base font-bold flex items-center gap-2">
 						<Code className="h-4.5 w-4.5 text-primary" />
-						Embed this tool (Ad-Supported)
+						Put this tool on your own site
 					</h3>
 					<p className="text-xs text-muted-foreground">
-						Add this utility directly to your blog posts, documentation, or dashboard.
+						Free to use. The tool shows a small link back to SopKit.
 					</p>
 				</div>
 				<Button
@@ -55,7 +55,7 @@ export function EmbedWidgetGiver({ toolId, toolName }: EmbedWidgetGiverProps) {
 					<div className="p-4 bg-background/40 border border-border/30 rounded-xl space-y-4">
 						<h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-1.5">
 							<Settings className="h-3.5 w-3.5" />
-							Interactive Customizer
+							Size and colors
 						</h4>
 
 						<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -113,7 +113,7 @@ export function EmbedWidgetGiver({ toolId, toolName }: EmbedWidgetGiverProps) {
 
 					{/* Live Iframe Preview Section */}
 					<div className="space-y-2">
-						<span className="text-[11px] font-bold text-muted-foreground uppercase block">Live Sandbox Preview:</span>
+						<span className="text-[11px] font-bold text-muted-foreground uppercase block">Preview</span>
 						<div className="border border-border/40 rounded-xl overflow-hidden bg-background/50 h-[300px] relative">
 							<iframe
 								src={embedUrl}
@@ -126,7 +126,7 @@ export function EmbedWidgetGiver({ toolId, toolName }: EmbedWidgetGiverProps) {
 					</div>
 
 					<p className="text-xs text-muted-foreground leading-relaxed">
-						Copy the code snippet below and paste it into your site's HTML editor. The tool runs browser-based inside your visitor's browser, consuming none of your server bandwidth, and is completely free to use.
+						Copy the code and paste it into the HTML of your page. The tool runs in your visitor's browser and uses nothing on your server.
 					</p>
 
 					{/* Code output and copy box */}

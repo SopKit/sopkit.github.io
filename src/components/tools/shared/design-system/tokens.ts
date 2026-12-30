@@ -57,6 +57,8 @@ export const DS = {
 	dropzone: {
 		base: "border-2 border-dashed border-(--color-border-emphasized) hover:border-(--color-text-secondary) hover:bg-(--color-background-muted) transition-colors p-8 md:p-12 text-center cursor-pointer space-y-4 group rounded-(--radius-page) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)",
 		active: "border-(--color-accent) bg-(--color-background-muted)",
+		/** One short row, once files are chosen. */
+		compact: "flex items-center gap-3 space-y-0 p-2.5 md:p-3 text-left rounded-(--radius-container)",
 		iconChip:
 			"p-3.5 bg-(--color-background-muted) text-(--color-text-primary) rounded-(--radius-container) w-fit mx-auto group-hover:scale-105 transition-transform",
 		title: "font-sans font-semibold text-base sm:text-lg text-(--color-text-primary) tracking-tight",

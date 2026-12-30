@@ -37,7 +37,7 @@ function whiteMargins(canvas: HTMLCanvasElement): Record<Side, number> | null {
 
 export default function PdfCrop() {
 	const { busy, error, result, clear, start } = usePdfJob();
-	const { file, pageCount, choose, remove } = usePdfFile(clear);
+	const { file, pageCount, refused, choose, remove } = usePdfFile(clear);
 	const { view } = usePdfView(pageCount ? file : null);
 	const [page, setPage] = useState(1);
 	const [size, setSize] = useState({ width: 595, height: 842 });
@@ -84,7 +84,7 @@ export default function PdfCrop() {
 
 	return (
 		<ToolShell>
-			<PdfFilePanel
+			<PdfFilePanel refused={refused}
 				file={file}
 				pageCount={pageCount}
 				onFiles={(files) => {

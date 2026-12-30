@@ -22,6 +22,8 @@ export {
 export { ToolPanel } from "./ToolPanel";
 export { ToolDropzone } from "./ToolDropzone";
 export { ToolFileList } from "./ToolFileList";
+export { ContinueWith } from "./ContinueWith";
+export { useRevealResult } from "./useRevealResult";
 export { describeAccept, matchesAccept } from "./accept";
 export { ToolModeTabs } from "./ToolModeTabs";
 export type { ToolModeTab } from "./ToolModeTabs";

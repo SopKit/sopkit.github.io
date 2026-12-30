@@ -31,7 +31,7 @@ export default function PdfPagePeek({ file, startPage = 1, label }: PdfPagePeekP
 			try {
 				setFailed(false);
 				const pdfjs = await loadPdfJs();
-				const task = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), useSystemFonts: true, useWasm: false, useWorkerFetch: false });
+				const task = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
 				close = () => task.destroy();
 				const pdf = await task.promise;
 				if (cancelled) return;

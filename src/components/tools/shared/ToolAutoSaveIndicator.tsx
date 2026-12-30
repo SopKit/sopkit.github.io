@@ -30,13 +30,13 @@ export function ToolAutoSaveIndicator({
         "inline-flex items-center gap-2 text-[11px] font-medium text-muted-foreground bg-muted/40 border border-border/50 rounded-lg px-2 py-1 transition-all",
         className
       )}
-      title="Data is preserved locally in your browser memory and localStorage. Nothing is sent to any server."
+      title="Your work is saved in this browser, on this device. Nothing is sent anywhere."
     >
       <div className="flex items-center gap-1">
         {isSaved ? (
           <>
             <Check className="w-3 h-3 text-emerald-500" />
-            <span className="text-foreground/80">Saved locally</span>
+            <span className="text-foreground/80">Saved on this device</span>
           </>
         ) : (
           <>

@@ -14,7 +14,7 @@ const QUALITY: Record<string, number> = { "Screen (120 DPI)": 120, "Print (200 D
 
 export default function PdfRedact() {
 	const { busy, error, result, clear, start } = usePdfJob();
-	const { file, pageCount, choose, remove } = usePdfFile(clear);
+	const { file, pageCount, refused, choose, remove } = usePdfFile(clear);
 	const { view } = usePdfView(pageCount ? file : null);
 	const [page, setPage] = useState(1);
 	const [areas, setAreas] = useState<Record<number, StageBox[]>>({});
@@ -33,7 +33,7 @@ export default function PdfRedact() {
 
 	return (
 		<ToolShell>
-			<PdfFilePanel
+			<PdfFilePanel refused={refused}
 				file={file}
 				pageCount={pageCount}
 				onFiles={(files) => {

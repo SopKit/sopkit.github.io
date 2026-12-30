@@ -44,7 +44,7 @@ const TEXT = {
 export default function PdfPagePicker({ mode }: { mode: "delete" | "extract" }) {
 	const text = TEXT[mode];
 	const { busy, error, result, clear, start } = usePdfJob();
-	const { file, pageCount, choose, remove } = usePdfFile(clear);
+	const { file, pageCount, refused, choose, remove } = usePdfFile(clear);
 	const { view } = usePdfView(pageCount ? file : null);
 	const [list, setList] = useState("");
 	const last = useRef<number | null>(null);
@@ -87,7 +87,7 @@ export default function PdfPagePicker({ mode }: { mode: "delete" | "extract" }) 
 
 	return (
 		<ToolShell>
-			<PdfFilePanel
+			<PdfFilePanel refused={refused}
 				file={file}
 				pageCount={pageCount}
 				onFiles={(files) => {
