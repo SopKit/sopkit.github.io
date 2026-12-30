@@ -67,6 +67,12 @@
     <priority>0.80</priority>
   </url>
   <url>
+    <loc>https://sopkit.space/video-tools/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://sopkit.space/audio-tools/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>

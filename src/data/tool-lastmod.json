@@ -1,6 +1,6 @@
 {
   "generated": {
-    "commit": "b510b7c505cd0e8197320e394165c81639e20052",
+    "commit": "919101ecb917f38038250f85cd56abcf544ef64e",
     "method": "Author date of the most recent commit touching the tool's own page.tsx file (git log -1 --format=%ad --date=short); tools served by a dynamic [slug] page share that page's date. See scripts/generate-tool-lastmod.ts for the limits of this dating.",
     "note": "Regenerate with `bun run generate:tool-lastmod` after any commit that changes tool pages, and commit the result with that change. Registry-only metadata edits do not move these dates."
   },
