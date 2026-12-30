@@ -50,7 +50,7 @@ const MODES: Record<EntityMode, Definition> = {
 		many: "domains",
 		column: "domain",
 		file: "domains",
-		sample: "https://www.example.com/search?q=test\nhelp@example.com\nDocs: https://docs.example.org/en and status.example.net\nSee notes.txt",
+		sample: "https://www.example.com/search?q=test\nhelp@example.com\nDocs: https://docs.example.org/en and status.example.net\nShop: https://shop.example.co.uk/cart\nSee notes.txt",
 		none: "No domain was found.",
 	},
 	url: {
@@ -76,6 +76,7 @@ export default function EntityExtractorTool({ mode }: { mode: EntityMode }) {
 	const [publicOnly, setPublicOnly] = useState(false);
 	const [keepWww, setKeepWww] = useState(false);
 	const [emails, setEmails] = useState(true);
+	const [mainOnly, setMainOnly] = useState(false);
 	const [bare, setBare] = useState(true);
 	const [fileError, setFileError] = useState("");
 	const settled = useDeferredValue(text);
@@ -89,11 +90,11 @@ export default function EntityExtractorTool({ mode }: { mode: EntityMode }) {
 			case "ip":
 				return findIps(settled, { kind, publicOnly });
 			case "domain":
-				return findDomains(settled, { keepWww, emails });
+				return findDomains(settled, { keepWww, emails, main: mainOnly });
 			case "url":
 				return findLinks(settled, { bare });
 		}
-	}, [mode, settled, minimum, digitsOnly, kind, publicOnly, keepWww, emails, bare]);
+	}, [mode, settled, minimum, digitsOnly, kind, publicOnly, keepWww, emails, mainOnly, bare]);
 	const items = useMemo(() => sortFound(found, order), [found, order]);
 	const list = useMemo(() => items.map((item) => item.value).join("\n"), [items]);
 	const csv = useMemo(
@@ -132,7 +133,8 @@ export default function EntityExtractorTool({ mode }: { mode: EntityMode }) {
 		),
 		domain: (
 			<>
-				<SwitchRow id="extract-www" label="Keep www." checked={keepWww} onChange={setKeepWww} />
+				<SwitchRow id="extract-main" label="Main domain only" hint="shop.example.co.uk becomes example.co.uk" checked={mainOnly} onChange={setMainOnly} />
+				{!mainOnly && <SwitchRow id="extract-www" label="Keep www." checked={keepWww} onChange={setKeepWww} />}
 				<SwitchRow id="extract-emails" label="Include domains of e-mail addresses" checked={emails} onChange={setEmails} />
 			</>
 		),

@@ -41,17 +41,64 @@ const nameOf = (value: SqlLanguage) => DIALECTS.find((dialect) => dialect.value 
 /** Placeholders of templates and drivers, which are not SQL: {{ ref('x') }}, {% if %}, ${id}, %(name)s, :id, @id. */
 const PLACEHOLDERS = { custom: [{ regex: String.raw`\{\{[\s\S]*?\}\}` }, { regex: String.raw`\{%[\s\S]*?%\}` }, { regex: String.raw`\$\{[^}]*\}` }, { regex: String.raw`%\(\w+\)s` }, { regex: String.raw`#\{[^}]*\}` }], named: [":", "@", "$"] as (":" | "@" | "$")[], numbered: ["?", "$", ":"] as ("?" | "$" | ":")[], positional: true };
 
-export async function formatSql(source: string, { dialect, indent, keywords, logic }: SqlOptions): Promise<{ text: string; read: string; guessed: boolean }> {
+/** Some dialects of the formatter do not know KEY or REFERENCES and leave them in small letters next to capitals. */
+function evenKeywords(sql: string, keywords: SqlOptions["keywords"]): string {
+	if (keywords === "preserve") return sql;
+	return sql.replace(/'(?:[^'\\]|\\.|'')*'|"[^"]*"|`[^`]*`|--.*|#.*|\/\*[\s\S]*?\*\/|\b(?:primary|foreign|unique)\s+key\b|\breferences(?=\s+[\w"`[])/gi, (piece) =>
+		/^[pfur]/i.test(piece) ? (keywords === "upper" ? piece.toUpperCase() : piece.toLowerCase()) : piece,
+	);
+}
+
+const DELIMITER_LINE = /^[ \t]*delimiter[ \t]+(\S+)[ \t]*$/i;
+
+/**
+ * Scripts for the mysql program change the end mark with DELIMITER lines. That command is not SQL, and a formatter
+ * would write its // as / /, so such a script is laid out piece by piece and the marks stay as they are.
+ */
+async function formatClientScript(source: string, options: SqlOptions): Promise<{ text: string; read: string; guessed: boolean }> {
+	const output: string[] = [];
+	let mark = ";";
+	let body: string[] = [];
+	let read = "";
+	const flush = async () => {
+		const pieces = mark === ";" ? [body.join("\n")] : body.join("\n").split(mark);
+		body = [];
+		for (const piece of pieces) {
+			if (!piece.trim()) continue;
+			const done = await formatSql(piece.trim(), options);
+			read = done.read;
+			output.push(mark === ";" ? done.text : `${done.text}${mark === "//" || mark === "$$" ? " " : ""}${mark}`);
+		}
+	};
+	for (const line of source.split(/\r?\n/)) {
+		const change = DELIMITER_LINE.exec(line);
+		if (!change) {
+			body.push(line);
+			continue;
+		}
+		await flush();
+		mark = change[1];
+		output.push(`DELIMITER ${mark}`);
+	}
+	await flush();
+	return { text: output.join("\n\n"), read: read || nameOf("mysql"), guessed: false };
+}
+
+export async function formatSql(source: string, options: SqlOptions): Promise<{ text: string; read: string; guessed: boolean }> {
+	if (source.split("\n").some((line) => DELIMITER_LINE.test(line.replace(/\r$/, "")))) return formatClientScript(source.replace(/^\ufeff/, ""), options.dialect === "auto" ? { ...options, dialect: "mysql" } : options);
+	const { dialect, indent, keywords, logic } = options;
 	const { format } = await import("sql-formatter");
 	const base: Omit<FormatOptionsWithLanguage, "language"> = { tabWidth: indent === "tab" ? 4 : indent, useTabs: indent === "tab", keywordCase: keywords, dataTypeCase: keywords, functionCase: "preserve", logicalOperatorNewline: logic, linesBetweenQueries: 1 };
 	let first: unknown;
 	const hint = SIGNS.find(([pattern]) => pattern.test(source))?.[1];
-	for (const language of dialect !== "auto" ? [dialect] : hint ? [hint, ...GUESSES.filter((guess) => guess !== hint)] : GUESSES) {
+	const languages = dialect !== "auto" ? [dialect] : hint ? [hint, ...GUESSES.filter((guess) => guess !== hint)] : GUESSES;
+	for (const language of languages) {
 		for (const extra of [{}, { paramTypes: PLACEHOLDERS }]) {
 			try {
-				return { text: format(source, { ...base, ...extra, language }), read: nameOf(language), guessed: dialect === "auto" && language !== "sql" };
+				return { text: evenKeywords(format(source, { ...base, ...extra, language }), keywords), read: nameOf(language), guessed: dialect === "auto" && language !== "sql" };
 			} catch (error) {
-				first ??= error;
+				// The second run reads template marks as well, so its error points to the real fault and not to a {{ }}.
+				if (language === languages[0]) first = error;
 			}
 		}
 	}

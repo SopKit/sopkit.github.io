@@ -1,6 +1,8 @@
 /** Finds e-mail addresses, links, domain names, phone numbers and IP addresses in any text. */
 
 import { parseIPv4, parseIPv6 } from "../network/address";
+import { SECOND_LEVEL_NAMES } from "../network/second-level-names";
+import { decodePunycode, SHARED_HOSTS } from "../privacy/host";
 
 export interface Found {
 	value: string;
@@ -48,17 +50,34 @@ function tally(found: Iterable<{ value: string; detail: string; key?: string }>)
 const LOCAL = "\\p{Script=Latin}\\d.!#$%'*+^_{}~`-";
 const EMAIL = new RegExp(`(?<![${LOCAL}])[${LOCAL}]+@${HOST}(?![\\p{Script=Latin}\\d-])`, "giu");
 
+// Endings of domains in other scripts. Without a list, the word after an address in Chinese would count as part of it.
+const OTHER_ENDINGS =
+	"भारतम्|भारोत|भारत|संगठन|कॉम|नेट|ভারত|ভাৰত|বাংলা|భారత్|ભારત|ਭਾਰਤ|ଭାରତ|ഭാരതം|இந்தியா|இலங்கை|சிங்கப்பூர்|ಭಾರತ|ලංකා|بھارت|پاکستان|ایران|السعودية|امارات|مصر|قطر|المغرب|تونس|الجزائر|الاردن|عمان|عراق|فلسطين|سورية|موقع|شبكة|рф|бел|бг|укр|срб|мкд|мон|қаз|ею|онлайн|сайт|орг|ком|дети|москва|рус|ελ|ευ|ישראל|קום|հայ|გე|中国|中國|香港|台湾|台灣|澳門|新加坡|公司|网络|网址|在线|中文网|商城|商店|移动|广告|机构|政务|公益|みんな|コム|ストア|クラウド|セール|グーグル|한국|닷컴|닷넷|삼성|ไทย|คอม";
+// One letter that is not Latin, with its vowel signs, a digit or one of the joining signs.
+const OTHER = "(?:(?!\\p{Script=Latin})[\\p{L}\\p{M}\\d])";
+const OTHER_NAME = `${OTHER}(?:${OTHER}|[._+-](?=${OTHER}))*`;
+const OTHER_HOST = `(?:${OTHER}(?:${OTHER}|-(?=${OTHER}))*\\.)+(?:${OTHER_ENDINGS})`;
+/** राम@डाकघर.भारत, info@डाकघर.भारत and राम@example.com. The part before @ is Latin or another script, never a mix. */
+const OTHER_EMAIL = new RegExp(`(?<![\\p{L}\\p{M}\\d.!#$%'*+^_{}~\`-])(?:${OTHER_NAME}@(?:${OTHER_HOST}|${HOST}(?![\\p{Script=Latin}\\d-]))|[a-z\\d][a-z\\d._+-]*@${OTHER_HOST})`, "giu");
+
 /** The domain is not case-sensitive, and mail services treat the part before @ the same way. */
 export function findEmails(text: string): Found[] {
-	const found: { value: string; detail: string }[] = [];
-	for (const [match] of plain(text).matchAll(EMAIL)) {
+	const found: { value: string; detail: string; index: number }[] = [];
+	const readable = plain(text);
+	for (const { 0: match, index } of readable.matchAll(EMAIL)) {
 		const at = match.lastIndexOf("@");
 		const local = match.slice(0, at).replace(/^['`.*_{}~!#$%^-]+|['`.*{}]+$/g, "");
 		const host = match.slice(at + 1).toLowerCase();
 		if (!local || local.length > 64 || local.includes("..") || FILE_ENDINGS.has(host.slice(host.lastIndexOf(".") + 1))) continue;
-		found.push({ value: `${local.toLowerCase()}@${host}`, detail: host });
+		found.push({ value: `${local.toLowerCase()}@${host}`, detail: host, index });
 	}
-	return tally(found);
+	for (const { 0: match, index } of readable.matchAll(OTHER_EMAIL)) {
+		const at = match.lastIndexOf("@");
+		// Digits alone before @ were found by the first pattern already.
+		if (!/\p{L}/u.test(match.slice(0, at)) && /[a-z]$/i.test(match)) continue;
+		found.push({ value: match.toLowerCase(), detail: match.slice(at + 1).toLowerCase(), index });
+	}
+	return tally(found.sort((a, b) => a.index - b.index));
 }
 
 /** Drops the full stop or bracket that belongs to the sentence around a link. */
@@ -77,6 +96,9 @@ function trimLink(link: string): string {
 
 const FULL_LINK = /\b(?:https?|ftps?|wss?):\/\/[^\s<>"“”`{}|\\^]+/gi;
 const BARE_LINK = new RegExp(`(?<![\\p{L}\\d@./:_%+=&#-])${HOST}(?![\\p{L}\\d@_-])(?::\\d{2,5}\\b)?(?:[/?#][^\\s<>"“”\`{}|\\\\^]*)?`, "giu");
+
+/** The address of a link holds xn--mller-kva.de where the text says müller.de. */
+const readableHost = (host: string) => host.split(".").map(decodePunycode).join(".").replace(/\.$/, "");
 
 export interface LinkOptions {
 	/** Also accept example.com and www.example.com/page. */
@@ -144,22 +166,41 @@ function linkKey(href: string): string {
 }
 
 export function findLinks(text: string, { bare = true }: LinkOptions = {}): Found[] {
-	return tally(links(text, bare).map(({ href, host }) => ({ value: href, detail: host, key: linkKey(href) })));
+	return tally(links(text, bare).map(({ href, host }) => ({ value: href, detail: readableHost(host), key: linkKey(href) })));
+}
+
+/** example.co.uk for shop.example.co.uk, and name.github.io for a site on a host that gives every customer a name. */
+export function mainDomain(host: string): string {
+	const labels = host.split(".");
+	const shared = SHARED_HOSTS.find((name) => host.endsWith(`.${name}`));
+	if (shared) return labels.slice(-shared.split(".").length - 1).join(".");
+	const [second, ending] = labels.slice(-2);
+	const names = SECOND_LEVEL_NAMES.get(ending);
+	// Schools in the UK have one more level: name.county.sch.uk.
+	const parts = second === "sch" && ending === "uk" ? 4 : names && (names.has(second) || names.has("*")) ? 3 : 2;
+	return labels.slice(-parts).join(".");
 }
 
 export interface DomainOptions {
 	keepWww?: boolean;
 	emails?: boolean;
+	/** shop.example.co.uk becomes example.co.uk. */
+	main?: boolean;
 }
 
-export function findDomains(text: string, { keepWww = false, emails = true }: DomainOptions = {}): Found[] {
+export function findDomains(text: string, { keepWww = false, emails = true, main = false }: DomainOptions = {}): Found[] {
+	const name = (host: string) => {
+		const readable = readableHost(host);
+		return main ? mainDomain(readable) : keepWww ? readable : readable.replace(/^www\.(?=.+\.)/, "");
+	};
 	const found = links(text, true)
 		.filter(({ host }) => host.includes(".") && !parseIPv4(host))
-		.map(({ host }) => ({ value: keepWww ? host : host.replace(/^www\.(?=.+\.)/, ""), detail: "link" }));
+		.map(({ host }) => ({ value: name(host), detail: "link" }));
 	const all = tally(found);
 	if (!emails) return all;
 	const known = new Map(all.map((item) => [item.value, item]));
-	for (const { detail: host, count } of findEmails(text)) {
+	for (const { detail, count } of findEmails(text)) {
+		const host = name(detail);
 		const item = known.get(host);
 		if (item) {
 			item.count += count;
@@ -173,7 +214,7 @@ export function findDomains(text: string, { keepWww = false, emails = true }: Do
 	return all;
 }
 
-const PHONE = /(?<![\p{L}\d.,_#=$€£₹%-])(?:\(?\+\s?)?\(?\d+(?:[ \t\u00a0\u202f.\-–/()]{1,3}\d+)*(?:\s?(?:ext\.?|x|extension)\s?\d{1,6})?(?![\p{L}\d%:]|[.,]\d)/giu;
+const PHONE = /(?<![\p{L}\d.,_#=$€£₹%-])(?:\(?\+\s?)?\(?\d+(?:[ \t\u00a0\u202f.\-–/()]{1,3}\d+)*(?:\s?(?:ext\.?|x|extension)\s?\d{1,6})?(?![\p{L}\d%]|[.,:]\d)/giu;
 
 /** Dates, year ranges and IP addresses are made of the same characters as phone numbers. */
 function isNoPhone(text: string): boolean {
@@ -182,6 +223,14 @@ function isNoPhone(text: string): boolean {
 		/^\d{1,2}[-./–]\d{1,2}[-./–](?:19|20)\d\d(?:\D|$)/.test(text) ||
 		/^(?:19|20)\d\d\s?[-–/]\s?(?:19|20)\d\d$/.test(text) ||
 		/^\d{1,3}(?:\.\d{1,3}){3}$/.test(text) ||
+		// 20261230, a date without separators
+		/^(?:19|20)\d\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])$/.test(text) ||
+		// 28.6139391, one number with decimals
+		/^[1-9]\d{0,2}\.\d{4,}$/.test(text) ||
+		// Aadhaar numbers: twelve digits in three groups of four
+		/^[1-9]\d{3}([ -])\d{4}\1\d{4}$/.test(text) ||
+		// Payment cards in groups of 4-6-5
+		/^3[47]\d\d([ -])\d{6}\1\d{5}$/.test(text) ||
 		/^\d{1,3}(?:[ \u00a0\u202f.]\d{3})+$/.test(text) && text.replace(/\D/g, "").length < 10
 	);
 }
@@ -204,7 +253,7 @@ export function findPhones(text: string, { minimum = 8, digitsOnly = false }: Ph
 		const compact = (international ? "+" : "") + (international ? digits.replace(/^(44|49|61|33|31|39)0(?=\d{9,})/, (whole, code: string) => (/\(0\)/.test(written) ? code : whole)) : digits);
 		found.push({
 			value: digitsOnly ? compact : written.replace(/\s+/g, " "),
-			detail: `${digits.length} digits${international ? ", with country code" : ""}${extension ? `, extension ${extension}` : ""}`,
+			detail: `${compact.replace("+", "").length} digits${international ? ", with country code" : ""}${extension ? `, extension ${extension}` : ""}`,
 			key: compact,
 		});
 	};
@@ -213,9 +262,15 @@ export function findPhones(text: string, { minimum = 8, digitsOnly = false }: Ph
 			add(match);
 			continue;
 		}
-		// Two numbers with one space between them: 98765 43210 91234 56780
+		if (/^\d{4}([ -])\d{4}\1\d{4}\1\d{1,7}$/.test(match)) continue;
+		// Two numbers with one space or a slash between them: 98765 43210 91234 56780
 		let current = "";
-		for (const part of match.split(/\s+/)) {
+		for (const part of match.split(/\s+|(?<=\d{4})\/(?=\d{4})/)) {
+			if (part === "/") {
+				if (current.replace(/\D/g, "").length >= 7) add(current);
+				current = "";
+				continue;
+			}
 			const joined = `${current} ${part}`.replace(/\D/g, "").length;
 			const length = current.replace(/\D/g, "").length;
 			if (current && (joined > 15 || length >= 10)) {
@@ -270,7 +325,8 @@ function rangeV6(groups: number[]): string {
 	return (a & 0xe000) === 0x2000 ? "public" : "reserved";
 }
 
-const IPV4 = /(?<![\w.:-])(\d{1,3}(?:\.\d{1,3}){3})(?::(\d{1,5}))?(\/\d{1,2})?(?![\w-]|\.\d)/g;
+// A hyphen next to an address belongs to a longer name, except in a range such as 10.0.0.1-10.0.0.9.
+const IPV4 = /(?<![\w.:]|(?<!(?<![\w.:-])\d{1,3}(?:\.\d{1,3}){3})-)(\d{1,3}(?:\.\d{1,3}){3})(?::(\d{1,5}))?(\/\d{1,2})?(?!\w|-(?!\d{1,3}(?:\.\d{1,3}){3}(?![\w-]|\.\d))|\.\d)/g;
 const IPV6 = /(?<![\w:.])([0-9a-f]{0,4}(?::[0-9a-f]{0,4}){2,8}(?:(?<=:)\d{1,3}(?:\.\d{1,3}){3})?)(?:%[\w.-]+)?(\/\d{1,3})?(?![\w:]|\.\d)/gi;
 
 export interface IpOptions {

@@ -954,11 +954,12 @@
 		"csv-analyzer"
 	],
 	"csv-column-extractor": [
-		"csv-column-redactor",
+		"csv-merge-columns",
 		"csv-split-column",
+		"csv-column-redactor",
+		"csv-sort-filter",
 		"csv-dedupe-by-column",
-		"csv-join",
-		"csv-to-json-converter"
+		"csv-studio"
 	],
 	"csv-column-redactor": [
 		"csv-column-extractor",
@@ -1311,6 +1312,14 @@
 		"pdf-compressor",
 		"signature-extractor"
 	],
+	"domain-extractor": [
+		"url-extractor",
+		"email-extractor",
+		"url-parser",
+		"dns-records-checker",
+		"domain-reputation-checker",
+		"remove-duplicate-lines"
+	],
 	"domain-name-generator": [
 		"business-name-generator",
 		"logo-generator",
@@ -1385,6 +1394,14 @@
 		"dns-records-checker",
 		"spam-word-checker",
 		"email-validator"
+	],
+	"email-extractor": [
+		"email-validator",
+		"domain-extractor",
+		"phone-number-extractor",
+		"url-extractor",
+		"remove-duplicate-lines",
+		"email-header-analyzer"
 	],
 	"email-header-analyzer": [
 		"email-deliverability-checker",
@@ -2011,12 +2028,20 @@
 		"code-point-converter",
 		"strip-html-tags"
 	],
+	"html-image-extractor": [
+		"html-link-extractor",
+		"html-meta-extractor",
+		"image-to-base64",
+		"html-playground",
+		"url-extractor"
+	],
 	"html-link-extractor": [
 		"html-image-extractor",
-		"html-meta-extractor",
 		"url-extractor",
-		"url-cleaner",
-		"html-minifier"
+		"html-meta-extractor",
+		"markdown-link-extractor",
+		"html-to-markdown",
+		"strip-html-tags"
 	],
 	"html-meta-extractor": [
 		"meta-tag-checker",
@@ -2026,11 +2051,11 @@
 		"meta-tag-generator"
 	],
 	"html-minifier": [
+		"html-beautifier",
 		"css-minifier",
 		"javascript-minifier",
-		"html-beautifier",
-		"html-link-extractor",
-		"strip-html-tags"
+		"html-playground",
+		"html-to-markdown"
 	],
 	"html-playground": [
 		"css-playground",
@@ -2449,6 +2474,14 @@
 		"expense-report",
 		"payment-reminder-generator"
 	],
+	"ip-address-extractor": [
+		"ip-address-lookup",
+		"ip-converter",
+		"ip-subnet-calculator",
+		"ip-range-to-cidr",
+		"email-header-analyzer",
+		"domain-extractor"
+	],
 	"ip-address-lookup": [
 		"what-is-my-ip-address",
 		"dns-records-checker",
@@ -2616,8 +2649,9 @@
 		"json-validator",
 		"json-viewer",
 		"json-minify",
-		"json-diff-checker",
-		"json-to-csv-converter"
+		"json-repair",
+		"json-sort-keys",
+		"json-diff-checker"
 	],
 	"json-ld-builder": [
 		"json-ld-checker",
@@ -2713,10 +2747,11 @@
 	],
 	"json-to-csv-converter": [
 		"csv-to-json-converter",
-		"json-to-tsv-converter",
-		"json-formatter",
+		"jsonl-to-csv",
+		"json-flatten",
+		"csv-studio",
 		"csv-to-xlsx",
-		"jsonl-to-csv"
+		"json-to-tsv-converter"
 	],
 	"json-to-json-schema": [
 		"json-schema-validator",
@@ -2787,9 +2822,9 @@
 	"json-to-yaml-converter": [
 		"yaml-to-json-converter",
 		"yaml-formatter",
-		"json-formatter",
 		"json-to-toml",
-		"csv-to-yaml"
+		"json-formatter",
+		"json-validator"
 	],
 	"json-unescape": [
 		"json-escape",
@@ -2807,17 +2842,19 @@
 	],
 	"json-validator": [
 		"json-formatter",
-		"json-schema-validator",
 		"json-repair",
+		"json-schema-validator",
 		"json-viewer",
-		"jsonc-to-json"
+		"json5-to-json",
+		"json-structural-diff"
 	],
 	"json-viewer": [
 		"json-formatter",
-		"json-validator",
-		"json-pointer",
+		"json-path-extractor",
 		"json-stats",
-		"json-to-csv-converter"
+		"json-diff-checker",
+		"json-to-csv-converter",
+		"json-validator"
 	],
 	"json5-to-json": [
 		"jsonc-to-json",
@@ -3050,10 +3087,10 @@
 	],
 	"markdown-table-generator": [
 		"csv-to-markdown",
-		"markdown-formatter",
-		"markdown-to-html",
 		"json-to-markdown-table",
-		"online-markdown-editor"
+		"markdown-formatter",
+		"online-markdown-editor",
+		"csv-to-html"
 	],
 	"markdown-to-html": [
 		"html-to-markdown",
@@ -3998,6 +4035,14 @@
 		"screenshot-studio",
 		"screenshot-stitch-vertical"
 	],
+	"phone-number-extractor": [
+		"phone-number-parser",
+		"email-extractor",
+		"extract-numbers",
+		"whatsapp-link-generator",
+		"csv-to-vcard",
+		"remove-duplicate-lines"
+	],
 	"phone-number-parser": [
 		"phone-number-extractor",
 		"whatsapp-link-generator",
@@ -4939,10 +4984,10 @@
 	],
 	"sql-formatter": [
 		"sql-minifier",
-		"csv-to-sql",
+		"sqlite-playground",
 		"json-to-sql",
-		"sql-in-clause",
-		"json-formatter"
+		"csv-to-sql",
+		"sql-in-clause"
 	],
 	"sql-in-clause": [
 		"comma-separator",
@@ -5182,9 +5227,10 @@
 	],
 	"text-to-hex-converter": [
 		"hex-to-text-converter",
-		"text-to-ascii-converter",
-		"unicode-inspector",
-		"base64-tool"
+		"text-to-binary-converter",
+		"hex-viewer",
+		"decimal-to-hex-converter",
+		"hex-to-binary-converter"
 	],
 	"text-to-octal-converter": [
 		"octal-to-text-converter",
@@ -5272,10 +5318,10 @@
 	],
 	"time-zone-converter": [
 		"world-clock",
-		"duration-calculator",
-		"iso-8601-formatter",
+		"timestamp-converter",
 		"time-calculator",
-		"working-days-calculator"
+		"relative-time",
+		"countdown-timer"
 	],
 	"timer": [
 		"countdown-timer",
@@ -5483,11 +5529,20 @@
 		"base64-tool"
 	],
 	"url-encoder-decoder": [
+		"url-parser",
 		"url-cleaner",
-		"query-string-parser",
-		"query-string-builder",
 		"url-normalizer",
-		"html-encoder"
+		"utm-builder",
+		"html-encoder",
+		"slug-generator"
+	],
+	"url-extractor": [
+		"domain-extractor",
+		"html-link-extractor",
+		"markdown-link-extractor",
+		"url-cleaner",
+		"email-extractor",
+		"url-parser"
 	],
 	"url-normalizer": [
 		"url-cleaner",
@@ -5520,9 +5575,9 @@
 	"uuid-generator": [
 		"ulid-generator",
 		"nanoid-generator",
-		"hash-generator",
-		"secret-generator",
-		"mock-data-generator"
+		"random-hex",
+		"password-generator",
+		"timestamp-converter"
 	],
 	"vat-calculator": [
 		"gst-calculator",

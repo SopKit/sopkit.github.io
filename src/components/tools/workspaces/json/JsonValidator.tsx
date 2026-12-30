@@ -98,6 +98,24 @@ export default function JsonValidator() {
 						</ul>
 					</div>
 				)}
+				{result && result.rounded.length > 0 && (
+					<div className="space-y-2 text-sm">
+						<p className="font-medium text-(--color-text-primary)">Numbers that many programs round</p>
+						<p className="text-(--color-text-secondary)">They are valid, but have more digits than an ordinary number type holds. Long IDs are safer as strings in quotes.</p>
+						<ul className="space-y-1">
+							{result.rounded.slice(0, 50).map((item) => (
+								<li key={item.offset} className="flex flex-wrap items-center gap-2">
+									<span>
+										<code className="break-all">{item.text}</code> on line {item.line} is read as <code className="break-all">{item.read}</code>
+									</span>
+									<Button type="button" size="sm" variant="ghost" aria-label={`Show the number on line ${item.line}`} onClick={() => goTo(item.offset, item.text.length)}>
+										Show
+									</Button>
+								</li>
+							))}
+						</ul>
+					</div>
+				)}
 				{result?.valid && (
 					<p className="text-sm text-(--color-text-secondary)">
 						{several(result.objects, "object")}, {several(result.arrays, "array")}, {several(result.keys, "key")}, {several(result.values, "value")}, nested {result.depth} deep,{" "}

@@ -6,7 +6,7 @@ import { CopyButton, ErrorNote, ResultHeader } from "@/components/tools/develope
 import { ToolField, ToolPanel, ToolShell } from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { cellText, isBranch, pathText, readJson, writeJson } from "@/lib/text/json-doc";
+import { cellText, isBranch, pathText, readJson, repeatedKeysNote, writeJson } from "@/lib/text/json-doc";
 import { JsonInput } from "./JsonInput";
 
 const SAMPLE = `{
@@ -122,7 +122,7 @@ export default function JsonViewer() {
 	const parsed = useMemo(() => {
 		if (!settled.trim()) return null;
 		try {
-			return { value: readJson(settled) };
+			return { value: readJson(settled), repeated: repeatedKeysNote(settled, "The tree shows only the last value of each, as most programs do.") };
 		} catch (error) {
 			return { error: error instanceof RangeError ? "The document is nested too deeply to show." : error instanceof Error ? error.message : String(error) };
 		}
@@ -150,6 +150,7 @@ export default function JsonViewer() {
 					</p>
 				)}
 				{parsed && "error" in parsed && <ErrorNote>{parsed.error}</ErrorNote>}
+				{root?.repeated && <p role="status" className="text-sm break-words text-(--color-text-primary)">{root.repeated}</p>}
 				{!parsed && <p className="text-sm text-(--color-text-secondary)">Paste JSON or open a file to see its tree.</p>}
 				{root && (
 					<ul key={level.round} aria-label="JSON tree" className="max-h-[36rem] overflow-auto">

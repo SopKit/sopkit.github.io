@@ -133,6 +133,7 @@ import { content as t_csv_analyzer } from "./csv-analyzer";
 import { content as t_csv_append_by_header } from "./csv-append-by-header";
 import { content as t_csv_chart } from "./csv-chart";
 import { content as t_csv_cleaner } from "./csv-cleaner";
+import { content as t_csv_column_extractor } from "./csv-column-extractor";
 import { content as t_csv_column_redactor } from "./csv-column-redactor";
 import { content as t_csv_compare_by_key } from "./csv-compare-by-key";
 import { content as t_csv_dedupe_by_column } from "./csv-dedupe-by-column";
@@ -184,6 +185,7 @@ import { content as t_disclaimer_generator } from "./disclaimer-generator";
 import { content as t_discount_calculator } from "./discount-calculator";
 import { content as t_dns_records_checker } from "./dns-records-checker";
 import { content as t_document_scanner } from "./document-scanner";
+import { content as t_domain_extractor } from "./domain-extractor";
 import { content as t_domain_name_generator } from "./domain-name-generator";
 import { content as t_domain_reputation_checker } from "./domain-reputation-checker";
 import { content as t_dpi_calculator } from "./dpi-calculator";
@@ -195,6 +197,7 @@ import { content as t_duration_calculator } from "./duration-calculator";
 import { content as t_edge_detection } from "./edge-detection";
 import { content as t_electricity_cost_calculator } from "./electricity-cost-calculator";
 import { content as t_email_deliverability_checker } from "./email-deliverability-checker";
+import { content as t_email_extractor } from "./email-extractor";
 import { content as t_email_header_analyzer } from "./email-header-analyzer";
 import { content as t_email_preview_generator } from "./email-preview-generator";
 import { content as t_email_subject_line_tester } from "./email-subject-line-tester";
@@ -286,7 +289,10 @@ import { content as t_htaccess_redirect_generator } from "./htaccess-redirect-ge
 import { content as t_html_beautifier } from "./html-beautifier";
 import { content as t_html_decoder } from "./html-decoder";
 import { content as t_html_encoder } from "./html-encoder";
+import { content as t_html_image_extractor } from "./html-image-extractor";
+import { content as t_html_link_extractor } from "./html-link-extractor";
 import { content as t_html_meta_extractor } from "./html-meta-extractor";
+import { content as t_html_minifier } from "./html-minifier";
 import { content as t_html_playground } from "./html-playground";
 import { content as t_html_to_markdown } from "./html-to-markdown";
 import { content as t_html_to_pdf } from "./html-to-pdf";
@@ -345,6 +351,7 @@ import { content as t_internship_message_generator } from "./internship-message-
 import { content as t_invert_image } from "./invert-image";
 import { content as t_invoice_generator_india } from "./invoice-generator-india";
 import { content as t_invoice_hours } from "./invoice-hours";
+import { content as t_ip_address_extractor } from "./ip-address-extractor";
 import { content as t_ip_address_lookup } from "./ip-address-lookup";
 import { content as t_ip_converter } from "./ip-converter";
 import { content as t_ip_range_to_cidr } from "./ip-range-to-cidr";
@@ -368,6 +375,7 @@ import { content as t_json_code_generator } from "./json-code-generator";
 import { content as t_json_diff_checker } from "./json-diff-checker";
 import { content as t_json_escape } from "./json-escape";
 import { content as t_json_flatten } from "./json-flatten";
+import { content as t_json_formatter } from "./json-formatter";
 import { content as t_json_ld_builder } from "./json-ld-builder";
 import { content as t_json_ld_checker } from "./json-ld-checker";
 import { content as t_json_merge_patch } from "./json-merge-patch";
@@ -381,6 +389,7 @@ import { content as t_json_schema_validator } from "./json-schema-validator";
 import { content as t_json_sort_keys } from "./json-sort-keys";
 import { content as t_json_stats } from "./json-stats";
 import { content as t_json_structural_diff } from "./json-structural-diff";
+import { content as t_json_to_csv_converter } from "./json-to-csv-converter";
 import { content as t_json_to_json_schema } from "./json-to-json-schema";
 import { content as t_json_to_jsonl } from "./json-to-jsonl";
 import { content as t_json_to_markdown_table } from "./json-to-markdown-table";
@@ -390,8 +399,11 @@ import { content as t_json_to_toml } from "./json-to-toml";
 import { content as t_json_to_tsv_converter } from "./json-to-tsv-converter";
 import { content as t_json_to_typescript } from "./json-to-typescript";
 import { content as t_json_to_xml_converter } from "./json-to-xml-converter";
+import { content as t_json_to_yaml_converter } from "./json-to-yaml-converter";
 import { content as t_json_unescape } from "./json-unescape";
 import { content as t_json_unflatten } from "./json-unflatten";
+import { content as t_json_validator } from "./json-validator";
+import { content as t_json_viewer } from "./json-viewer";
 import { content as t_json5_to_json } from "./json5-to-json";
 import { content as t_jsonc_to_json } from "./jsonc-to-json";
 import { content as t_jsonl_to_csv } from "./jsonl-to-csv";
@@ -426,6 +438,7 @@ import { content as t_macro_calculator } from "./macro-calculator";
 import { content as t_markdown_diff } from "./markdown-diff";
 import { content as t_markdown_formatter } from "./markdown-formatter";
 import { content as t_markdown_link_extractor } from "./markdown-link-extractor";
+import { content as t_markdown_table_generator } from "./markdown-table-generator";
 import { content as t_markdown_to_html } from "./markdown-to-html";
 import { content as t_markdown_to_pdf } from "./markdown-to-pdf";
 import { content as t_markdown_to_text } from "./markdown-to-text";
@@ -563,6 +576,7 @@ import { content as t_percentage_change } from "./percentage-change";
 import { content as t_percentile_calculator } from "./percentile-calculator";
 import { content as t_phishing_url_checker } from "./phishing-url-checker";
 import { content as t_phone_mockup } from "./phone-mockup";
+import { content as t_phone_number_extractor } from "./phone-number-extractor";
 import { content as t_phone_number_parser } from "./phone-number-parser";
 import { content as t_photo_compressor_under_50kb } from "./photo-compressor-under-50kb";
 import { content as t_photo_editor } from "./photo-editor";
@@ -699,6 +713,7 @@ import { content as t_speaker_test } from "./speaker-test";
 import { content as t_speech_to_text } from "./speech-to-text";
 import { content as t_speed_converter } from "./speed-converter";
 import { content as t_sprite_sheet_generator } from "./sprite-sheet-generator";
+import { content as t_sql_formatter } from "./sql-formatter";
 import { content as t_sql_in_clause } from "./sql-in-clause";
 import { content as t_sql_minifier } from "./sql-minifier";
 import { content as t_sqlite_playground } from "./sqlite-playground";
@@ -735,6 +750,7 @@ import { content as t_text_shadow_generator } from "./text-shadow-generator";
 import { content as t_text_to_ascii_converter } from "./text-to-ascii-converter";
 import { content as t_text_to_binary_converter } from "./text-to-binary-converter";
 import { content as t_text_to_handwriting } from "./text-to-handwriting";
+import { content as t_text_to_hex_converter } from "./text-to-hex-converter";
 import { content as t_text_to_octal_converter } from "./text-to-octal-converter";
 import { content as t_text_to_pdf } from "./text-to-pdf";
 import { content as t_text_to_speech } from "./text-to-speech";
@@ -774,10 +790,13 @@ import { content as t_upside_down_text } from "./upside-down-text";
 import { content as t_url_cleaner } from "./url-cleaner";
 import { content as t_url_decode } from "./url-decode";
 import { content as t_url_encode } from "./url-encode";
+import { content as t_url_encoder_decoder } from "./url-encoder-decoder";
+import { content as t_url_extractor } from "./url-extractor";
 import { content as t_url_normalizer } from "./url-normalizer";
 import { content as t_url_parser } from "./url-parser";
 import { content as t_user_agent_parser } from "./user-agent-parser";
 import { content as t_utm_builder } from "./utm-builder";
+import { content as t_uuid_generator } from "./uuid-generator";
 import { content as t_vat_calculator } from "./vat-calculator";
 import { content as t_vcard_merge } from "./vcard-merge";
 import { content as t_vcard_qr } from "./vcard-qr";
@@ -991,6 +1010,7 @@ export const PER_TOOL_CONTENT: Record<string, ManualToolContent> = {
 	"csv-append-by-header": t_csv_append_by_header,
 	"csv-chart": t_csv_chart,
 	"csv-cleaner": t_csv_cleaner,
+	"csv-column-extractor": t_csv_column_extractor,
 	"csv-column-redactor": t_csv_column_redactor,
 	"csv-compare-by-key": t_csv_compare_by_key,
 	"csv-dedupe-by-column": t_csv_dedupe_by_column,
@@ -1042,6 +1062,7 @@ export const PER_TOOL_CONTENT: Record<string, ManualToolContent> = {
 	"discount-calculator": t_discount_calculator,
 	"dns-records-checker": t_dns_records_checker,
 	"document-scanner": t_document_scanner,
+	"domain-extractor": t_domain_extractor,
 	"domain-name-generator": t_domain_name_generator,
 	"domain-reputation-checker": t_domain_reputation_checker,
 	"dpi-calculator": t_dpi_calculator,
@@ -1053,6 +1074,7 @@ export const PER_TOOL_CONTENT: Record<string, ManualToolContent> = {
 	"edge-detection": t_edge_detection,
 	"electricity-cost-calculator": t_electricity_cost_calculator,
 	"email-deliverability-checker": t_email_deliverability_checker,
+	"email-extractor": t_email_extractor,
 	"email-header-analyzer": t_email_header_analyzer,
 	"email-preview-generator": t_email_preview_generator,
 	"email-subject-line-tester": t_email_subject_line_tester,
@@ -1144,7 +1166,10 @@ export const PER_TOOL_CONTENT: Record<string, ManualToolContent> = {
 	"html-beautifier": t_html_beautifier,
 	"html-decoder": t_html_decoder,
 	"html-encoder": t_html_encoder,
+	"html-image-extractor": t_html_image_extractor,
+	"html-link-extractor": t_html_link_extractor,
 	"html-meta-extractor": t_html_meta_extractor,
+	"html-minifier": t_html_minifier,
 	"html-playground": t_html_playground,
 	"html-to-markdown": t_html_to_markdown,
 	"html-to-pdf": t_html_to_pdf,
@@ -1203,6 +1228,7 @@ export const PER_TOOL_CONTENT: Record<string, ManualToolContent> = {
 	"invert-image": t_invert_image,
 	"invoice-generator-india": t_invoice_generator_india,
 	"invoice-hours": t_invoice_hours,
+	"ip-address-extractor": t_ip_address_extractor,
 	"ip-address-lookup": t_ip_address_lookup,
 	"ip-converter": t_ip_converter,
 	"ip-range-to-cidr": t_ip_range_to_cidr,
@@ -1226,6 +1252,7 @@ export const PER_TOOL_CONTENT: Record<string, ManualToolContent> = {
 	"json-diff-checker": t_json_diff_checker,
 	"json-escape": t_json_escape,
 	"json-flatten": t_json_flatten,
+	"json-formatter": t_json_formatter,
 	"json-ld-builder": t_json_ld_builder,
 	"json-ld-checker": t_json_ld_checker,
 	"json-merge-patch": t_json_merge_patch,
@@ -1239,6 +1266,7 @@ export const PER_TOOL_CONTENT: Record<string, ManualToolContent> = {
 	"json-sort-keys": t_json_sort_keys,
 	"json-stats": t_json_stats,
 	"json-structural-diff": t_json_structural_diff,
+	"json-to-csv-converter": t_json_to_csv_converter,
 	"json-to-json-schema": t_json_to_json_schema,
 	"json-to-jsonl": t_json_to_jsonl,
 	"json-to-markdown-table": t_json_to_markdown_table,
@@ -1248,8 +1276,11 @@ export const PER_TOOL_CONTENT: Record<string, ManualToolContent> = {
 	"json-to-tsv-converter": t_json_to_tsv_converter,
 	"json-to-typescript": t_json_to_typescript,
 	"json-to-xml-converter": t_json_to_xml_converter,
+	"json-to-yaml-converter": t_json_to_yaml_converter,
 	"json-unescape": t_json_unescape,
 	"json-unflatten": t_json_unflatten,
+	"json-validator": t_json_validator,
+	"json-viewer": t_json_viewer,
 	"json5-to-json": t_json5_to_json,
 	"jsonc-to-json": t_jsonc_to_json,
 	"jsonl-to-csv": t_jsonl_to_csv,
@@ -1284,6 +1315,7 @@ export const PER_TOOL_CONTENT: Record<string, ManualToolContent> = {
 	"markdown-diff": t_markdown_diff,
 	"markdown-formatter": t_markdown_formatter,
 	"markdown-link-extractor": t_markdown_link_extractor,
+	"markdown-table-generator": t_markdown_table_generator,
 	"markdown-to-html": t_markdown_to_html,
 	"markdown-to-pdf": t_markdown_to_pdf,
 	"markdown-to-text": t_markdown_to_text,
@@ -1421,6 +1453,7 @@ export const PER_TOOL_CONTENT: Record<string, ManualToolContent> = {
 	"percentile-calculator": t_percentile_calculator,
 	"phishing-url-checker": t_phishing_url_checker,
 	"phone-mockup": t_phone_mockup,
+	"phone-number-extractor": t_phone_number_extractor,
 	"phone-number-parser": t_phone_number_parser,
 	"photo-compressor-under-50kb": t_photo_compressor_under_50kb,
 	"photo-editor": t_photo_editor,
@@ -1557,6 +1590,7 @@ export const PER_TOOL_CONTENT: Record<string, ManualToolContent> = {
 	"speech-to-text": t_speech_to_text,
 	"speed-converter": t_speed_converter,
 	"sprite-sheet-generator": t_sprite_sheet_generator,
+	"sql-formatter": t_sql_formatter,
 	"sql-in-clause": t_sql_in_clause,
 	"sql-minifier": t_sql_minifier,
 	"sqlite-playground": t_sqlite_playground,
@@ -1593,6 +1627,7 @@ export const PER_TOOL_CONTENT: Record<string, ManualToolContent> = {
 	"text-to-ascii-converter": t_text_to_ascii_converter,
 	"text-to-binary-converter": t_text_to_binary_converter,
 	"text-to-handwriting": t_text_to_handwriting,
+	"text-to-hex-converter": t_text_to_hex_converter,
 	"text-to-octal-converter": t_text_to_octal_converter,
 	"text-to-pdf": t_text_to_pdf,
 	"text-to-speech": t_text_to_speech,
@@ -1632,10 +1667,13 @@ export const PER_TOOL_CONTENT: Record<string, ManualToolContent> = {
 	"url-cleaner": t_url_cleaner,
 	"url-decode": t_url_decode,
 	"url-encode": t_url_encode,
+	"url-encoder-decoder": t_url_encoder_decoder,
+	"url-extractor": t_url_extractor,
 	"url-normalizer": t_url_normalizer,
 	"url-parser": t_url_parser,
 	"user-agent-parser": t_user_agent_parser,
 	"utm-builder": t_utm_builder,
+	"uuid-generator": t_uuid_generator,
 	"vat-calculator": t_vat_calculator,
 	"vcard-merge": t_vcard_merge,
 	"vcard-qr": t_vcard_qr,

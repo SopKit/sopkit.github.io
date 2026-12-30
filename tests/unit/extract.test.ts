@@ -129,3 +129,35 @@ test("large text stays fast", () => {
 	findLinks(run);
 	expect(performance.now() - again).toBeLessThan(3000);
 }, 20_000);
+
+describe("addresses in other scripts", () => {
+	test("e-mail", () => {
+		expect(values(findEmails("ann@example.com, राम@डाकघर.भारत। info@डाकघर.भारत राम@example.com 联系 用户@例子.中国谢谢 ivan@пример.рф 1234@qq.com"))).toEqual(["ann@example.com", "राम@डाकघर.भारत", "info@डाकघर.भारत", "राम@example.com", "用户@例子.中国", "ivan@пример.рф", "1234@qq.com"]);
+	});
+	test("one domain in two spellings counts once", () => {
+		expect(findDomains("https://müller.de/a müller.de https://xn--mller-kva.de")).toEqual([{ value: "müller.de", detail: "link", count: 3 }]);
+	});
+});
+
+test("main domains by the Public Suffix List", () => {
+	const main = (host: string) => values(findDomains(`https://${host}/`, { main: true }))[0];
+	// These pairs come from the list's own test file, tests/test_psl.txt.
+	expect(["a.b.example.com", "WwW.example.COM", "test.ac.jp", "www.test.ac.jp", "b.test.ck", "a.b.test.ck"].map(main)).toEqual(["example.com", "example.com", "test.ac.jp", "test.ac.jp", "b.test.ck", "b.test.ck"]);
+	expect(["shop.example.co.in", "docs.github.com", "www.example.gov.in", "mail.example.co.uk", "navigator.web.de", "ann.github.io", "www.example.com.au"].map(main)).toEqual(["example.co.in", "github.com", "example.gov.in", "example.co.uk", "web.de", "ann.github.io", "example.com.au"]);
+	expect(findDomains("https://shop.example.co.uk ann@mail.example.co.uk", { main: true })).toEqual([{ value: "example.co.uk", detail: "link and e-mail address", count: 2 }]);
+});
+
+test("numbers that look like phone numbers", () => {
+	expect(findPhones("Aadhaar 2345 6789 0123, card 4111 1111 1111 1111 or 3782 822463 10005, order 20261230, at 28.6139391, 77.2090212")).toEqual([]);
+	expect(values(findPhones("9876543210/9123456780 or 98765 43210 / 91234 56780"))).toEqual(["9876543210", "9123456780"]);
+	expect(values(findPhones("1800-180-1551, 0120-4567890, 415.555.0137, 07700 900123, +44 7700 900123"))).toEqual(["1800-180-1551", "0120-4567890", "415.555.0137", "07700 900123", "+44 7700 900123"]);
+});
+
+test("a WhatsApp export", () => {
+	const chat = "12/30/26, 10:15 - +91 98765 43210: Reached\n[30/12/26, 10:16:02 AM] +44 7700 900123: ok\n30/12/2026, 10:17 - Asha: call 98765 43211 at 10:30";
+	expect(values(findPhones(chat))).toEqual(["+91 98765 43210", "+44 7700 900123", "98765 43211"]);
+});
+
+test("IP ranges and names", () => {
+	expect(values(findIps("172.16.0.1-172.16.0.9, 999.1.1.1, ec2-203-0-113-9, ip-10.0.0.5, 1.2.3.4-beta, 192.168.001.001"))).toEqual(["172.16.0.1", "172.16.0.9"]);
+});

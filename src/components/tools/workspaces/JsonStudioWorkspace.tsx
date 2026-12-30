@@ -21,7 +21,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { APP_NAME, APP_SLUG } from "@/lib/engines/brand";
 import { bytes } from "@/lib/engines/common.js";
 import { inferSchema, sortJson } from "@/lib/engines/json-formats.js";
-import { cellText, isBranch, isLosslessNumber, plainNumbers, readJson, reprint, writeJson } from "@/lib/text/json-doc";
+import { cellText, isBranch, isLosslessNumber, readJson, repeatedKeysNote, reprint, writeJson } from "@/lib/text/json-doc";
 
 export { inferSchema, sortJson };
 
@@ -143,7 +143,10 @@ export function JsonStudioWorkspace({ initialRaw = "" }: JsonStudioWorkspaceProp
 	const parsed = React.useMemo(() => {
 		if (!raw.trim()) return { empty: true as const };
 		try {
-			return { value: parseJsonInput(raw, jsonl) };
+			return {
+				value: parseJsonInput(raw, jsonl),
+				repeated: jsonl ? "" : repeatedKeysNote(raw, "Beautify and Minify keep both. Sorting the keys and the other views keep only the last value, as most programs do."),
+			};
 		} catch (error) {
 			return { error: error instanceof Error ? error.message : String(error) };
 		}
@@ -159,9 +162,11 @@ export function JsonStudioWorkspace({ initialRaw = "" }: JsonStudioWorkspaceProp
 		let active = true;
 		setConverted("");
 		if (ready && tab === "YAML") {
-			import("yaml")
-				.then(({ stringify }) => {
-					if (active) setConverted(stringify(plainNumbers(parsedValue)));
+			// Quotes words such as no and 012, which older YAML programs would read as something else.
+			import("@/lib/text/convert-data")
+				.then(({ jsonToYaml }) => jsonToYaml(writeJson(parsedValue)))
+				.then((yaml) => {
+					if (active) setConverted(yaml);
 				})
 				.catch((error) => {
 					if (active) setFileError(error instanceof Error ? error.message : String(error));
@@ -411,6 +416,9 @@ export function JsonStudioWorkspace({ initialRaw = "" }: JsonStudioWorkspaceProp
 							</div>
 						</div>
 
+						{ready && parsed.repeated && (
+							<p role="status" className="text-xs text-(--color-text-primary) break-words">{parsed.repeated}</p>
+						)}
 						{(fileError || "error" in parsed) && (
 							<p role="alert" className="text-xs text-(--color-text-error) break-words">
 								{fileError || ("error" in parsed ? `Invalid JSON: ${parsed.error}` : "")}

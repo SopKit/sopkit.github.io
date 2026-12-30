@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { cellText, checkJson, isLosslessNumber, pathText, readJson, reprint, writeJson } from "@/lib/text/json-doc";
+import { cellText, checkJson, isLosslessNumber, pathText, readJson, repeatedKeysNote, reprint, writeJson } from "@/lib/text/json-doc";
 
 describe("checkJson", () => {
 	test("valid documents, with counts", () => {
@@ -78,8 +78,12 @@ describe("reprint", () => {
 
 test("paths", () => expect(pathText(["items", 0, "first name", "x"])).toBe('$.items[0]["first name"].x'));
 
-test("long numbers reach YAML with all digits", async () => {
-	const { plainNumbers } = await import("@/lib/text/json-doc");
-	const { stringify } = await import("yaml");
-	expect(stringify(plainNumbers(readJson('{"id":12345678901234567890,"p":1.10,"s":"12345678901234567890"}')))).toBe('id: 12345678901234567890\np: 1.1\ns: "12345678901234567890"\n');
+test("repeated keys are named", () => {
+	expect(repeatedKeysNote('{"a":1,"b":{"x":1,"x":2},\n"a":3}', "Only the last is kept.")).toBe("Repeated keys: $.b.x (line 1), $.a (line 2). Only the last is kept.");
+	expect(repeatedKeysNote('[{"a":1},{"a":2}]', "")).toBe("");
+});
+
+test("numbers that would be rounded are named", () => {
+	const { rounded } = checkJson('{"id":9007199254740993,"big":12345678901234567890,\n"ok":24.50,"e":1.5E10,"p":0.1,"c":3.14159265358979,"over":1e999,"z":-0.0,"n":1000000000000000000000}');
+	expect(rounded.map(({ text, read, line }) => [text, read, line])).toEqual([["9007199254740993", "9007199254740992", 1], ["12345678901234567890", "12345678901234567000", 1], ["1e999", "Infinity", 2]]);
 });

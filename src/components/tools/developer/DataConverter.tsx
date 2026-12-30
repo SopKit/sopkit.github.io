@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { DELIMITER_NAMES, decodeCsv, type Source } from "@/lib/csv/table";
 import { type JsonShape, jsonToTable, jsonToText, jsonToXml, jsonToYaml, type TextStyle, tableToJson, xmlToJson, yamlToJson } from "@/lib/text/convert-data";
+import { repeatedKeysNote } from "@/lib/text/json-doc";
 
 export type ConverterKind = "json-csv" | "json-tsv" | "csv-json" | "tsv-json" | "json-xml" | "xml-json" | "json-text" | "json-yaml" | "yaml-json";
 
@@ -17,6 +18,7 @@ interface Settings {
 	header: boolean;
 	delimiter: "," | ";" | "\t" | "|";
 	bom: boolean;
+	disarm: boolean;
 	typed: boolean;
 	nest: boolean;
 	shape: JsonShape;
@@ -33,7 +35,7 @@ interface Settings {
 }
 
 const DEFAULTS: Settings = {
-	flatten: true, header: true, delimiter: ",", bom: false, typed: true, nest: false, shape: "objects", indent: "2", root: "root", item: "item",
+	flatten: true, header: true, delimiter: ",", bom: false, disarm: false, typed: true, nest: false, shape: "objects", indent: "2", root: "root", item: "item",
 	attributes: true, lists: false, prefixes: false, style: "outline", names: true, quotes: false, old: false,
 };
 
@@ -76,12 +78,14 @@ const rows = (count: number) => `${count.toLocaleString("en-US")} ${count === 1 
 
 async function convert(kind: ConverterKind, source: Source, settings: Settings): Promise<Omit<Outcome, "error">> {
 	const indent = " ".repeat(Number(settings.indent));
-	const notes: string[] = [];
+	const repeated = kind.startsWith("json-") ? repeatedKeysNote(source.text, "Only the last value of each is kept.") : "";
+	const notes: string[] = repeated ? [repeated] : [];
 	switch (kind) {
 		case "json-csv":
 		case "json-tsv": {
 			const table = jsonToTable(source.text, settings.delimiter, settings);
 			notes.push(`${rows(table.rows)}, ${table.columns} ${table.columns === 1 ? "column" : "columns"}.${table.from ? ` The records come from the list "${table.from}".` : ""}`);
+			if (table.formulas.length) notes.push(`Text that starts with =, +, - or @ in: ${table.formulas.slice(0, 8).join(", ")}${table.formulas.length > 8 ? " and more" : ""}. ${settings.disarm ? "An apostrophe was put in front of it, so a spreadsheet reads it as text." : "A spreadsheet can run it as a formula. Turn on \"Stop formulas\" if the data comes from strangers."}`);
 			return { output: table.output, notes };
 		}
 		case "csv-json":
@@ -165,7 +169,7 @@ export default function DataConverter({ kind }: { kind: ConverterKind }) {
 	};
 
 	const indentField = <SelectField label="Indentation" value={settings.indent} onChange={change("indent")} options={kind === "json-yaml" ? [{ value: "2", label: "2 spaces" }, { value: "4", label: "4 spaces" }] : [{ value: "2", label: "2 spaces" }, { value: "4", label: "4 spaces" }, { value: "0", label: "One line" }]} />;
-	const toggle = (key: "flatten" | "header" | "bom" | "typed" | "nest" | "attributes" | "lists" | "prefixes" | "names" | "quotes" | "old", label: string, hint?: string) => <SwitchRow id={`convert-${key}`} label={label} hint={hint} checked={settings[key]} onChange={change(key)} />;
+	const toggle = (key: "flatten" | "header" | "bom" | "disarm" | "typed" | "nest" | "attributes" | "lists" | "prefixes" | "names" | "quotes" | "old", label: string, hint?: string) => <SwitchRow id={`convert-${key}`} label={label} hint={hint} checked={settings[key]} onChange={change(key)} />;
 
 	const options: Record<ConverterKind, ReactNode> = {
 		"json-csv": (
@@ -174,12 +178,14 @@ export default function DataConverter({ kind }: { kind: ConverterKind }) {
 				{toggle("flatten", "Give nested fields their own columns", "customer.name and customer.city, not one cell of JSON")}
 				{toggle("header", "First row holds the names")}
 				{toggle("bom", "Mark the file as UTF-8 for Excel", "Without it Excel can show é as Ã©")}
+				{toggle("disarm", "Stop formulas", "Puts ' in front of text such as =1+1, so a spreadsheet does not run it")}
 			</>
 		),
 		"json-tsv": (
 			<>
 				{toggle("flatten", "Give nested fields their own columns", "customer.name and customer.city, not one cell of JSON")}
 				{toggle("header", "First row holds the names")}
+				{toggle("disarm", "Stop formulas", "Puts ' in front of text such as =1+1, so a spreadsheet does not run it")}
 			</>
 		),
 		"csv-json": (

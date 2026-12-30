@@ -82,3 +82,19 @@ test("an object by first column names the keys that occur twice", () => {
 	expect(result.repeated).toEqual(["1"]);
 	expect(JSON.parse(result.output)["1"].a).toBe(3);
 });
+
+describe("formulas in a table", () => {
+	const source = '[{"name":"=HYPERLINK(\\"http://x\\")","n":-5,"phone":"+91 98765 43210","at":"@SUM(1)","d":"-2+cmd"}]';
+	test("are named, and numbers and phone numbers are not", () => {
+		const result = table(source);
+		expect(result.formulas).toEqual(["name", "at", "d"]);
+		expect(result.output.split("\r\n")[1]).toBe('"=HYPERLINK(""http://x"")",-5,+91 98765 43210,@SUM(1),-2+cmd');
+	});
+	test("get an apostrophe on request", () => {
+		expect(table(source, { disarm: true }).output.split("\r\n")[1]).toBe('"\'=HYPERLINK(""http://x"")",-5,+91 98765 43210,\'@SUM(1),\'-2+cmd');
+	});
+});
+
+test("YAML quotes words, codes and dates that a parser would change", async () => {
+	expect(await jsonToYaml('{"a":"no","b":"012","c":"2026-12-30","d":"1.10","e":1.10,"no":1}')).toBe('a: "no"\nb: "012"\nc: "2026-12-30"\nd: "1.10"\ne: 1.10\n"no": 1\n');
+});

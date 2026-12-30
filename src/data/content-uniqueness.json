@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-29T23:55:36.198Z",
+	"generated": "2026-12-30T00:27:44.049Z",
 	"threshold": 0.4,
 	"minWords": 120,
 	"curated": [
@@ -996,8 +996,8 @@
 			"shared": 1
 		},
 		"html-minifier": {
-			"words": 298,
-			"shared": 0.021
+			"words": 583,
+			"shared": 0.016
 		},
 		"hubspot-api-key-tester": {
 			"words": 600,
@@ -1012,24 +1012,24 @@
 			"shared": 0.594
 		},
 		"json-formatter": {
-			"words": 372,
-			"shared": 0.013
+			"words": 700,
+			"shared": 0.018
 		},
 		"json-to-csv-converter": {
-			"words": 346,
-			"shared": 0.003
+			"words": 661,
+			"shared": 0.03
 		},
 		"json-to-yaml-converter": {
-			"words": 302,
-			"shared": 0.033
+			"words": 607,
+			"shared": 0.01
 		},
 		"json-validator": {
-			"words": 347,
-			"shared": 0.009
+			"words": 692,
+			"shared": 0.027
 		},
 		"json-viewer": {
-			"words": 307,
-			"shared": 0
+			"words": 616,
+			"shared": 0.013
 		},
 		"leadgenius-api-key-tester": {
 			"words": 571,
@@ -1120,28 +1120,28 @@
 			"shared": 0.662
 		},
 		"sql-formatter": {
-			"words": 528,
-			"shared": 0.013
+			"words": 646,
+			"shared": 0.008
 		},
 		"stripe-api-key-tester": {
 			"words": 566,
 			"shared": 0.598
 		},
 		"text-to-hex-converter": {
-			"words": 486,
-			"shared": 0.004
+			"words": 611,
+			"shared": 0.032
 		},
 		"twilio-api-key-tester": {
 			"words": 586,
 			"shared": 0.607
 		},
 		"url-encoder-decoder": {
-			"words": 539,
-			"shared": 0.006
+			"words": 573,
+			"shared": 0.02
 		},
 		"uuid-generator": {
-			"words": 436,
-			"shared": 0.002
+			"words": 625,
+			"shared": 0.008
 		},
 		"youtube-thumbnail-downloader": {
 			"words": 545,
@@ -1157,7 +1157,7 @@
 		},
 		"ai-video-summarizer": {
 			"words": 320,
-			"shared": 0.013
+			"shared": 0.01
 		},
 		"generators": {
 			"words": 276,
@@ -1168,8 +1168,8 @@
 			"shared": 0
 		},
 		"markdown-table-generator": {
-			"words": 407,
-			"shared": 0
+			"words": 678,
+			"shared": 0.015
 		},
 		"ai-prompt-improver": {
 			"words": 594,
@@ -1184,36 +1184,36 @@
 			"shared": 0
 		},
 		"url-extractor": {
-			"words": 484,
-			"shared": 0.008
+			"words": 546,
+			"shared": 0.009
 		},
 		"email-extractor": {
-			"words": 447,
-			"shared": 0.016
-		},
-		"phone-number-extractor": {
-			"words": 433,
-			"shared": 0.019
-		},
-		"ip-address-extractor": {
-			"words": 425,
+			"words": 570,
 			"shared": 0.021
 		},
+		"phone-number-extractor": {
+			"words": 595,
+			"shared": 0.005
+		},
+		"ip-address-extractor": {
+			"words": 612,
+			"shared": 0.006
+		},
 		"domain-extractor": {
-			"words": 431,
+			"words": 569,
 			"shared": 0.009
 		},
 		"html-link-extractor": {
-			"words": 463,
-			"shared": 0.011
+			"words": 596,
+			"shared": 0.034
 		},
 		"html-image-extractor": {
-			"words": 457,
-			"shared": 0.011
+			"words": 610,
+			"shared": 0.009
 		},
 		"csv-column-extractor": {
-			"words": 486,
-			"shared": 0.006
+			"words": 620,
+			"shared": 0.021
 		},
 		"client-proposal-generator": {
 			"words": 766,
@@ -1225,7 +1225,7 @@
 		},
 		"bold-text-generator": {
 			"words": 657,
-			"shared": 0.014
+			"shared": 0.016
 		},
 		"pdf-protect": {
 			"words": 916,
@@ -1293,7 +1293,7 @@
 		},
 		"angle-converter": {
 			"words": 631,
-			"shared": 0.013
+			"shared": 0.014
 		},
 		"domain-name-generator": {
 			"words": 750,
@@ -1349,11 +1349,11 @@
 		},
 		"html-beautifier": {
 			"words": 465,
-			"shared": 0.033
+			"shared": 0.035
 		},
 		"heading-hierarchy": {
 			"words": 754,
-			"shared": 0.014
+			"shared": 0.017
 		},
 		"brick-calculator": {
 			"words": 895,
@@ -1513,7 +1513,7 @@
 		},
 		"html-to-pdf": {
 			"words": 679,
-			"shared": 0.015
+			"shared": 0.016
 		},
 		"audio-pitch": {
 			"words": 695,
@@ -1589,7 +1589,7 @@
 		},
 		"csv-compare-by-key": {
 			"words": 740,
-			"shared": 0.011
+			"shared": 0.012
 		},
 		"css-button-generator": {
 			"words": 705,
@@ -1617,7 +1617,7 @@
 		},
 		"pdf-add-date": {
 			"words": 615,
-			"shared": 0.023
+			"shared": 0.021
 		},
 		"audio-speed": {
 			"words": 582,
@@ -1625,7 +1625,7 @@
 		},
 		"meta-tag-generator": {
 			"words": 789,
-			"shared": 0.004
+			"shared": 0.005
 		},
 		"electricity-cost-calculator": {
 			"words": 704,
@@ -1637,7 +1637,7 @@
 		},
 		"csv-dedupe-by-column": {
 			"words": 663,
-			"shared": 0.011
+			"shared": 0.009
 		},
 		"css-clip-path-generator": {
 			"words": 797,
@@ -1645,7 +1645,7 @@
 		},
 		"pin-generator": {
 			"words": 750,
-			"shared": 0.008
+			"shared": 0.007
 		},
 		"hex-viewer": {
 			"words": 789,
@@ -1889,7 +1889,7 @@
 		},
 		"secret-generator": {
 			"words": 800,
-			"shared": 0.006
+			"shared": 0.008
 		},
 		"purchase-order": {
 			"words": 579,
@@ -1985,7 +1985,7 @@
 		},
 		"find-replace": {
 			"words": 761,
-			"shared": 0.011
+			"shared": 0.012
 		},
 		"pdf-change-password": {
 			"words": 619,
@@ -2045,7 +2045,7 @@
 		},
 		"csv-split-by-value": {
 			"words": 720,
-			"shared": 0.014
+			"shared": 0.021
 		},
 		"golden-ratio": {
 			"words": 666,
@@ -2109,7 +2109,7 @@
 		},
 		"code-point-converter": {
 			"words": 638,
-			"shared": 0.024
+			"shared": 0.026
 		},
 		"discount-calculator": {
 			"words": 644,
@@ -2181,7 +2181,7 @@
 		},
 		"xml-sitemap-validator": {
 			"words": 669,
-			"shared": 0.003
+			"shared": 0.007
 		},
 		"inflation-calculator": {
 			"words": 718,
@@ -2201,7 +2201,7 @@
 		},
 		"kebab-case": {
 			"words": 587,
-			"shared": 0.017
+			"shared": 0.02
 		},
 		"pdf-duplicate": {
 			"words": 520,
@@ -2253,7 +2253,7 @@
 		},
 		"csv-to-markdown": {
 			"words": 413,
-			"shared": 0.031
+			"shared": 0.036
 		},
 		"pattern-generator": {
 			"words": 620,
@@ -2349,7 +2349,7 @@
 		},
 		"speech-to-text": {
 			"words": 683,
-			"shared": 0.009
+			"shared": 0.007
 		},
 		"frequency-converter": {
 			"words": 555,
@@ -2461,7 +2461,7 @@
 		},
 		"online-markdown-editor": {
 			"words": 539,
-			"shared": 0.01
+			"shared": 0.012
 		},
 		"pdf-form-filler": {
 			"words": 691,
@@ -2505,7 +2505,7 @@
 		},
 		"ip-address-lookup": {
 			"words": 630,
-			"shared": 0.008
+			"shared": 0.006
 		},
 		"profit-margin-calculator": {
 			"words": 669,
@@ -2513,7 +2513,7 @@
 		},
 		"csv-validator": {
 			"words": 409,
-			"shared": 0.022
+			"shared": 0.025
 		},
 		"text-shadow-generator": {
 			"words": 617,
@@ -2581,7 +2581,7 @@
 		},
 		"gif-frames": {
 			"words": 647,
-			"shared": 0.021
+			"shared": 0.024
 		},
 		"markdown-to-text": {
 			"words": 463,
@@ -2589,7 +2589,7 @@
 		},
 		"pdf-interleave": {
 			"words": 802,
-			"shared": 0.009
+			"shared": 0.01
 		},
 		"curl-generator": {
 			"words": 447,
@@ -2761,7 +2761,7 @@
 		},
 		"remove-duplicate-lines": {
 			"words": 709,
-			"shared": 0.014
+			"shared": 0.013
 		},
 		"pdf-organizer": {
 			"words": 849,
@@ -2889,7 +2889,7 @@
 		},
 		"pdf-presentation": {
 			"words": 764,
-			"shared": 0.012
+			"shared": 0.013
 		},
 		"random-number": {
 			"words": 745,
@@ -2929,7 +2929,7 @@
 		},
 		"sentence-case": {
 			"words": 742,
-			"shared": 0.01
+			"shared": 0.013
 		},
 		"pdf-resize": {
 			"words": 568,
@@ -2969,7 +2969,7 @@
 		},
 		"json-to-markdown-table": {
 			"words": 392,
-			"shared": 0.043
+			"shared": 0.046
 		},
 		"image-dpi-converter": {
 			"words": 1187,
@@ -3000,8 +3000,8 @@
 			"shared": 0.035
 		},
 		"image-effects": {
-			"words": 799,
-			"shared": 0.01
+			"words": 811,
+			"shared": 0.013
 		},
 		"slug-to-text-converter": {
 			"words": 654,
@@ -3033,7 +3033,7 @@
 		},
 		"small-caps-text": {
 			"words": 618,
-			"shared": 0.005
+			"shared": 0.007
 		},
 		"pdf-screenshot": {
 			"words": 699,
@@ -3125,7 +3125,7 @@
 		},
 		"binary-to-text-converter": {
 			"words": 593,
-			"shared": 0.031
+			"shared": 0.038
 		},
 		"bio-data-maker": {
 			"words": 788,
@@ -3153,7 +3153,7 @@
 		},
 		"case-converter": {
 			"words": 747,
-			"shared": 0.012
+			"shared": 0.013
 		},
 		"cgpa-to-percentage-calculator": {
 			"words": 900,
@@ -3189,7 +3189,7 @@
 		},
 		"credit-card-validator": {
 			"words": 536,
-			"shared": 0.006
+			"shared": 0.008
 		},
 		"css-glassmorphism-generator": {
 			"words": 749,
@@ -3197,7 +3197,7 @@
 		},
 		"csv-studio": {
 			"words": 751,
-			"shared": 0.019
+			"shared": 0.023
 		},
 		"data-breach-checker": {
 			"words": 760,
@@ -3325,7 +3325,7 @@
 		},
 		"hex-to-text-converter": {
 			"words": 558,
-			"shared": 0.022
+			"shared": 0.025
 		},
 		"hindi-typing-test": {
 			"words": 1200,
@@ -3337,7 +3337,7 @@
 		},
 		"html-meta-extractor": {
 			"words": 718,
-			"shared": 0.024
+			"shared": 0.036
 		},
 		"html-playground": {
 			"words": 478,
@@ -3357,7 +3357,7 @@
 		},
 		"http-status": {
 			"words": 496,
-			"shared": 0.017
+			"shared": 0.019
 		},
 		"httpie-generator": {
 			"words": 400,
@@ -3481,7 +3481,7 @@
 		},
 		"ip-converter": {
 			"words": 383,
-			"shared": 0.005
+			"shared": 0.008
 		},
 		"ip-range-to-cidr": {
 			"words": 433,
@@ -3541,15 +3541,15 @@
 		},
 		"json-minify": {
 			"words": 431,
-			"shared": 0.04
+			"shared": 0.047
 		},
 		"json-path-extractor": {
 			"words": 847,
-			"shared": 0.014
+			"shared": 0.016
 		},
 		"json-sort-keys": {
 			"words": 375,
-			"shared": 0.027
+			"shared": 0.03
 		},
 		"json-to-json-schema": {
 			"words": 482,
@@ -3557,11 +3557,11 @@
 		},
 		"json-to-sql": {
 			"words": 505,
-			"shared": 0.01
+			"shared": 0.012
 		},
 		"json-to-text-converter": {
 			"words": 506,
-			"shared": 0.03
+			"shared": 0.032
 		},
 		"json-to-toml": {
 			"words": 376,
@@ -3569,7 +3569,7 @@
 		},
 		"json-to-tsv-converter": {
 			"words": 589,
-			"shared": 0.019
+			"shared": 0.023
 		},
 		"json-to-typescript": {
 			"words": 497,
@@ -3577,7 +3577,7 @@
 		},
 		"json-to-xml-converter": {
 			"words": 681,
-			"shared": 0.023
+			"shared": 0.024
 		},
 		"json-unescape": {
 			"words": 386,
@@ -3633,7 +3633,7 @@
 		},
 		"llm-output-cleaner": {
 			"words": 696,
-			"shared": 0.001
+			"shared": 0.003
 		},
 		"logo-generator": {
 			"words": 774,
@@ -3665,11 +3665,11 @@
 		},
 		"mermaid-diagram-editor": {
 			"words": 747,
-			"shared": 0.007
+			"shared": 0.008
 		},
 		"meta-tag-checker": {
 			"words": 851,
-			"shared": 0.006
+			"shared": 0.009
 		},
 		"mic-test": {
 			"words": 1242,
@@ -3769,7 +3769,7 @@
 		},
 		"pdf-redact": {
 			"words": 667,
-			"shared": 0.014
+			"shared": 0.015
 		},
 		"pdf-sign": {
 			"words": 654,
@@ -3797,7 +3797,7 @@
 		},
 		"pdf-to-csv": {
 			"words": 596,
-			"shared": 0.031
+			"shared": 0.034
 		},
 		"pdf-to-html": {
 			"words": 616,
@@ -3953,7 +3953,7 @@
 		},
 		"query-string-builder": {
 			"words": 426,
-			"shared": 0.005
+			"shared": 0.007
 		},
 		"query-string-parser": {
 			"words": 430,
@@ -3981,7 +3981,7 @@
 		},
 		"regex-extractor": {
 			"words": 747,
-			"shared": 0.012
+			"shared": 0.017
 		},
 		"regex-library": {
 			"words": 524,
@@ -4065,7 +4065,7 @@
 		},
 		"sharpen-image": {
 			"words": 721,
-			"shared": 0.011
+			"shared": 0.014
 		},
 		"signature-extractor": {
 			"words": 828,
@@ -4169,7 +4169,7 @@
 		},
 		"strip-html-tags": {
 			"words": 394,
-			"shared": 0.015
+			"shared": 0.028
 		},
 		"subtitle-fps-retime": {
 			"words": 402,
@@ -4185,7 +4185,7 @@
 		},
 		"sukanya-samriddhi-yojana-calculator": {
 			"words": 709,
-			"shared": 0.034
+			"shared": 0.036
 		},
 		"svg-to-png-converter": {
 			"words": 753,
@@ -4233,11 +4233,11 @@
 		},
 		"text-to-ascii-converter": {
 			"words": 586,
-			"shared": 0.025
+			"shared": 0.027
 		},
 		"text-to-binary-converter": {
 			"words": 638,
-			"shared": 0.031
+			"shared": 0.033
 		},
 		"text-to-handwriting": {
 			"words": 712,
@@ -4269,7 +4269,7 @@
 		},
 		"tiff-to-pdf": {
 			"words": 598,
-			"shared": 0.032
+			"shared": 0.034
 		},
 		"time-unit-converter": {
 			"words": 574,
@@ -4285,7 +4285,7 @@
 		},
 		"title-case": {
 			"words": 545,
-			"shared": 0.013
+			"shared": 0.015
 		},
 		"toml-formatter": {
 			"words": 335,
@@ -4309,7 +4309,7 @@
 		},
 		"tsv-to-json-converter": {
 			"words": 488,
-			"shared": 0.029
+			"shared": 0.031
 		},
 		"typing-speed-test": {
 			"words": 711,
@@ -4317,7 +4317,7 @@
 		},
 		"ulid-generator": {
 			"words": 401,
-			"shared": 0.013
+			"shared": 0.015
 		},
 		"unicode-converter": {
 			"words": 435,
@@ -4357,11 +4357,11 @@
 		},
 		"url-decode": {
 			"words": 679,
-			"shared": 0.016
+			"shared": 0.018
 		},
 		"url-encode": {
 			"words": 760,
-			"shared": 0.011
+			"shared": 0.013
 		},
 		"url-normalizer": {
 			"words": 380,
@@ -4381,7 +4381,7 @@
 		},
 		"vcard-merge": {
 			"words": 370,
-			"shared": 0.017
+			"shared": 0.02
 		},
 		"vcard-qr": {
 			"words": 717,
@@ -4549,7 +4549,7 @@
 		},
 		"word-frequency-counter": {
 			"words": 658,
-			"shared": 0.009
+			"shared": 0.011
 		},
 		"word-to-number-converter": {
 			"words": 572,
@@ -4581,7 +4581,7 @@
 		},
 		"xlsx-to-csv": {
 			"words": 453,
-			"shared": 0.029
+			"shared": 0.032
 		},
 		"xlsx-to-pdf": {
 			"words": 1010,
@@ -4589,7 +4589,7 @@
 		},
 		"xml-formatter": {
 			"words": 553,
-			"shared": 0.037
+			"shared": 0.04
 		},
 		"xml-prompt-formatter": {
 			"words": 684,

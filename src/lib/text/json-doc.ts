@@ -24,6 +24,8 @@ export interface JsonCheck {
 	problems: JsonProblem[];
 	/** Keys that stand twice in one object. Valid by the grammar, but readers keep only one of the values. */
 	duplicates: { key: string; path: string; line: number; column: number; offset: number }[];
+	/** Numbers with more digits than a double holds. `read` is what JavaScript and many other readers make of them. */
+	rounded: { text: string; read: string; line: number; column: number; offset: number }[];
 	objects: number;
 	arrays: number;
 	keys: number;
@@ -65,10 +67,13 @@ function reason(code: string, source: string, offset: number, length: number): s
 	return REASONS[code] ?? code;
 }
 
+/** The digits that count: 24.50, 2.45e1 and 24.5 all give 245. */
+const digitsOf = (number: string) => number.replace(/e.*$/i, "").replace(/\D/g, "").replace(/^0+|0+$/g, "");
+
 export function checkJson(source: string): JsonCheck {
 	const text = source.replace(/^\ufeff/, "");
 	const shift = source.length - text.length;
-	const result: JsonCheck = { valid: false, problems: [], duplicates: [], objects: 0, arrays: 0, keys: 0, values: 0, depth: 0 };
+	const result: JsonCheck = { valid: false, problems: [], duplicates: [], rounded: [], objects: 0, arrays: 0, keys: 0, values: 0, depth: 0 };
 	const open: Map<string, true>[] = [];
 	let depth = 0;
 	const problem = (message: string, offset: number, length: number, line: number, column: number) => {
@@ -102,8 +107,11 @@ export function checkJson(source: string): JsonCheck {
 				onArrayEnd: () => {
 					depth--;
 				},
-				onLiteralValue: () => {
+				onLiteralValue: (value, offset, length, line, column) => {
 					result.values++;
+					if (typeof value !== "number" || length < 5) return;
+					const written = text.slice(offset, offset + length);
+					if (digitsOf(written) !== digitsOf(String(value))) result.rounded.push({ text: written, read: String(value), line: line + 1, column: column + 1, offset: offset + shift });
 				},
 				onError: (code, offset, length, line, column) => problem(reason(printParseErrorCode(code), text, offset, length), offset, length, line + 1, column + 1),
 			},
@@ -122,6 +130,14 @@ export function checkJson(source: string): JsonCheck {
 		}
 	}
 	return result;
+}
+
+/** One sentence about keys that stand twice in one object, or "" when there are none. `loss` says what happens to them. */
+export function repeatedKeysNote(source: string, loss: string): string {
+	const { duplicates } = checkJson(source);
+	if (!duplicates.length) return "";
+	const shown = duplicates.slice(0, 5).map(({ path, line }) => `${path} (line ${line})`).join(", ");
+	return `Repeated ${duplicates.length === 1 ? "key" : "keys"}: ${shown}${duplicates.length > 5 ? ` and ${duplicates.length - 5} more` : ""}. ${loss}`;
 }
 
 /** items[0].name, with ["…"] for keys that are not plain words. */
@@ -166,17 +182,6 @@ export function readJson(source: string): unknown {
 
 /** Prints a value from `readJson`, long numbers included. */
 export const writeJson = (value: unknown, space?: string | number): string => stringify(value, undefined, space) ?? "null";
-
-/** For writers that do not know LosslessNumber, such as the YAML printer: whole numbers as BigInt, the rest as an ordinary number. */
-export function plainNumbers(value: unknown): unknown {
-	if (isLosslessNumber(value)) {
-		const digits = value.toString();
-		return /^-?\d+$/.test(digits) && digits !== "-0" ? BigInt(digits) : Number(digits);
-	}
-	if (Array.isArray(value)) return value.map(plainNumbers);
-	if (typeof value === "object" && value !== null) return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, plainNumbers(item)]));
-	return value;
-}
 
 /** A value for a table cell or a text file: strings bare, objects as compact JSON. */
 export function cellText(value: unknown): string {

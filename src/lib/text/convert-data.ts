@@ -15,6 +15,8 @@ export interface RowsOptions {
 	/** address: {city} becomes a column address.city. */
 	flatten: boolean;
 	header: boolean;
+	/** Puts an apostrophe in front of text that a spreadsheet would run as a formula. */
+	disarm?: boolean;
 }
 
 function flattenInto(target: Row, value: Row, prefix: string): void {
@@ -41,9 +43,14 @@ export interface TableText {
 	columns: number;
 	/** The key of the outer object that held the records. */
 	from: string;
+	/** Columns with text that a spreadsheet would run as a formula. */
+	formulas: string[];
 }
 
-export function jsonToTable(source: string, delimiter: string, { flatten, header }: RowsOptions): TableText {
+/** Text such as =1+1 or @SUM(A1). Signed numbers and phone numbers also start with + or - and are harmless. */
+const FORMULA = /^(?:[=@\t\r]|[+-](?![\d\s().-]*$))/;
+
+export function jsonToTable(source: string, delimiter: string, { flatten, header, disarm = false }: RowsOptions): TableText {
 	const { records, from } = findRecords(readJson(source));
 	if (!records.length) throw new Error("The list is empty, so there is nothing to put in a table.");
 	let table: string[][];
@@ -67,7 +74,16 @@ export function jsonToTable(source: string, delimiter: string, { flatten, header
 		if (header) table.unshift(columns);
 	}
 	const width = table.reduce((most, row) => Math.max(most, row.length), 0);
-	return { output: Papa.unparse(table, { delimiter, newline: "\r\n" }), rows: records.length, columns: width, from };
+	const named = header && !records.every(Array.isArray) ? table[0] : [];
+	const risky = new Set<number>();
+	table.forEach((row) => {
+		row.forEach((text, column) => {
+			if (!FORMULA.test(text)) return;
+			risky.add(column);
+			if (disarm) row[column] = `'${text}`;
+		});
+	});
+	return { output: Papa.unparse(table, { delimiter, newline: "\r\n" }), rows: records.length, columns: width, from, formulas: [...risky].sort((a, b) => a - b).map((column) => named[column] ?? `column ${column + 1}`) };
 }
 
 /* ----------------------------------------------------------- rows to JSON */
