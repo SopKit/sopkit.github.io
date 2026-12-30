@@ -42,7 +42,9 @@ test("the reading engine with SIMD is used where the browser can run it", () => 
 	WebAssembly.validate = validate;
 	expect(paths[0]).toContain("core-simd-lstm");
 	expect(paths[1]).not.toContain("simd");
-	for (const path of paths) expect(fs.existsSync(`public${path}`)).toBe(true);
+	// public/vendor is filled during the build, after the tests, so check the list it is filled from.
+	const copied = fs.readFileSync("scripts/copy-vendor-assets.mjs", "utf8");
+	for (const path of paths) expect(copied).toContain(`["node_modules/tesseract.js-core/${path.split("/").pop()}", "public${path}"`);
 	// Bun's engine has SIMD, so the real check must accept the test module.
 	expect(corePath()).toBe(paths[0]);
 });
