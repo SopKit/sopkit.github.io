@@ -1,6 +1,6 @@
 {
   "generated": {
-    "commit": "df27f35e1019483fb88ddf2221803925c1dc879d",
+    "commit": "1d41175e947eaa6ac3009f00e116d351bac7d19e",
     "method": "Author date of the most recent commit touching the tool's own page.tsx file (git log -1 --format=%ad --date=short); tools served by a dynamic [slug] page share that page's date. See scripts/generate-tool-lastmod.ts for the limits of this dating.",
     "note": "Regenerate with `bun run generate:tool-lastmod` after any commit that changes tool pages, and commit the result with that change. Registry-only metadata edits do not move these dates."
   },
@@ -675,7 +675,7 @@
     "/search": "2026-12-29",
     "/generators": "2026-12-29",
     "/developer-tools": "2026-12-29",
-    "/privacy": "2026-12-29",
+    "/privacy": "2026-12-30",
     "/terms": "2026-12-08",
     "/best-free-tools-for-students": "2026-12-29",
     "/tools-for-developers": "2026-12-29",
