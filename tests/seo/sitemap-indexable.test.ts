@@ -6,8 +6,9 @@ import { getMonetizationDecision } from "@/data/monetization";
 // A sitemap must list only URLs a crawler can index. Static entries in
 // scripts/generate-sitemap.ts bypass the monetization indexable filter
 // (they are registered first and win the dedup), which is how two
-// noindex hubs (/video-tools, /api-key-tester) and three redirect pages
-// (/api-key-testers, /pro, /hire) ended up listed at 755 URLs. These
+// noindex hubs (/video-tools, which may be indexed since December 2026, and
+// /api-key-tester) and three redirect pages (/api-key-testers, /pro, /hire)
+// ended up listed at 755 URLs. These
 // tests pin the invariant through the real generated sitemap
 // (public/sitemap.xml — the single sitemap source; there is no app
 // sitemap route), so a static entry can never again smuggle a noindex
@@ -45,9 +46,8 @@ describe("Generated sitemap lists only indexable URLs", () => {
     expect(listed).toEqual([]);
   });
 
-  it("excludes the five previously listed noindex/redirect routes", () => {
+  it("excludes the four previously listed noindex/redirect routes", () => {
     const excluded = [
-      "/video-tools",
       "/api-key-tester",
       "/api-key-testers",
       "/pro",

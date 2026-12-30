@@ -19,55 +19,49 @@ RSS: https://sopkit.space/feed.xml
 ### Fun Generators Tools
 
 #### [AI Image Generator](https://sopkit.space/ai-image-generator/)
-- **Description**: Describe a scene, choose a style, size and optional seed, and Pollinations, an outside AI service, draws it. Results stay in a local history.
+- **Description**: Describe a picture and Pollinations, an outside AI service, draws it. One free picture every 45 seconds.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/ai-image-generator.md
 
 #### [QR Code Reader](https://sopkit.space/qr-code-reader/)
 - **Description**: Read a QR code from a screenshot, photo or camera and see what it holds before you open it.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/qr-code-reader.md
 
-#### [Bio Generator](https://sopkit.space/bio-generator/)
-- **Description**: Create compelling, aesthetic social media bios and profile elevator pitches tailored for Instagram, Twitter/X, TikTok, and LinkedIn.
+#### [Social Media Bio Generator](https://sopkit.space/bio-generator/)
+- **Description**: Turn a few facts about you into eight bios that fit Instagram, TikTok, X or Bluesky.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/bio-generator.md
 
 #### [Business Name Generator](https://sopkit.space/business-name-generator/)
-- **Description**: Combine prefixes, suffixes and punchy word pairs into ten brandable name ideas per press, optionally anchored to your industry keyword.
+- **Description**: Get name ideas from the word for what you sell, in four to six styles, and keep the good ones on a shortlist.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/business-name-generator.md
 
 #### [Fake Chat Generator](https://sopkit.space/fake-chat-generator/)
-- **Description**: Create realistic-looking fake chat screenshots for WhatsApp, Discord, and iMessage with customizable profiles, timestamps, and messages.
+- **Description**: Draw a made-up chat for a story, a lesson or a design draft. Every picture says that the chat is not real.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/fake-chat-generator.md
 
 #### [Excuse Generator](https://sopkit.space/excuse-generator/)
-- **Description**: Fills polite bow-out templates with random pets, relatives, appliances and traffic mishaps, producing three ready-to-send excuses per press.
-
-#### [Font Generator](https://sopkit.space/font-generator/)
-- **Description**: Transform plain text into stylish Unicode fonts, cursive scripts, and aesthetic typography for Instagram, Twitter, and Discord.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/font-generator.md
+- **Description**: Three short excuses at a time from a list of 20 written reasons. For laughs or a quick reply.
 
 #### [Poetry Generator](https://sopkit.space/poetry-generator/)
-- **Description**: Slots nature, emotion and time-of-day words into three rhyming stanza patterns to sketch a short verse ready to copy and refine.
+- **Description**: Fills one of three rhyming verse patterns with nature, feeling and time words. A start to edit, not a finished poem.
 
 #### [Rent Receipt Generator](https://sopkit.space/rent-receipt-generator/)
-- **Description**: Generate HRA-compliant rent receipts online for free. Fill in tenant, landlord, and rent details, and download print-ready receipts instantly.
+- **Description**: Make rent receipts for every month of the year, three to an A4 page, with the amount in words and room for a stamp.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/rent-receipt-generator.md
 
 #### [Leave Application Generator](https://sopkit.space/leave-application-generator/)
-- **Description**: Draft professional leave applications for office, school, or college online. Customize dates, reason, and print or copy instantly.
+- **Description**: Write a leave application from your dates and reason, before or after the absence, then edit, copy or print it.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/leave-application-generator.md
 
 #### [Resignation Letter Generator](https://sopkit.space/resignation-letter-generator/)
 - **Description**: Write a resignation letter with the last working day worked out from your notice period.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/resignation-letter-generator.md
 
-#### [Bio Data Maker](https://sopkit.space/bio-data-maker/)
-- **Description**: Create beautiful marriage biodata sheets or professional resumes. Upload photos, input family or job details, and print a custom layout.
+#### [Biodata Maker](https://sopkit.space/bio-data-maker/)
+- **Description**: Fill in a marriage or job biodata, add a photo and print it on one A4 page. Empty fields are left out.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/bio-data-maker.md
 
-#### [Instagram Bio Generator](https://sopkit.space/instagram-bio-generator/)
-- **Description**: Turns a keyword such as a niche, hobby or city into five bio formats with emojis, line breaks and call-to-action hooks, each copyable.
-
 #### [Instagram Caption Generator](https://sopkit.space/instagram-caption-generator/)
-- **Description**: Generate scroll-stopping Instagram captions with hooks, CTAs and hashtag sets tailored to your topic. Customize and copy in one click — free.
+- **Description**: Set what your photo shows and hides as Instagram captions in up to eleven layouts.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/instagram-caption-generator.md
 
 #### [Hashtag Generator](https://sopkit.space/hashtag-generator/)
@@ -76,10 +70,6 @@ RSS: https://sopkit.space/feed.xml
 
 #### [Slogan Generator](https://sopkit.space/slogan-generator/)
 - **Description**: Fit your own benefit, customer and rival habit into nine slogan patterns.
-
-#### [Logo Idea Generator](https://sopkit.space/logo-idea-generator/)
-- **Description**: Brainstorm logo concepts with style directions, icon ideas, color moods and font pairings for your brand. Free creative brief in one click.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/logo-idea-generator.md
 
 #### [Google Business Profile Description Generator](https://sopkit.space/google-business-profile-description-generator/)
 - **Description**: Turn facts about your business into a description under 750 characters, checked against Google's rules.
@@ -108,30 +98,30 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/refund-policy-generator.md
 
 #### [Love Calculator](https://sopkit.space/love-calculator/)
-- **Description**: Calculate relationship compatibility based on name numerology and astronomical alignment. Discover your love score instantly with our free interactive compatibility calculator.
+- **Description**: A party game that turns two names into a made-up score from 55 to 100, with a picture to share.
 
 #### [Color Palette Generator](https://sopkit.space/color-palette-generator/)
-- **Description**: Generate beautiful color palettes with harmony rules. Explore complementary, analogous, triadic, and tetradic color schemes. Copy hex codes and export CSS variables.
+- **Description**: Turn one HEX color into a matching palette or nine shades and copy it as CSS, SCSS, Tailwind or JSON.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/color-palette-generator.md
 
 #### [Meme Generator](https://sopkit.space/meme-generator/)
-- **Description**: Create viral memes online for free. Add custom text to images with classic meme styling. Export as PNG with zero data uploads.
+- **Description**: Put outlined text or a white caption bar on your own picture. No watermark.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/meme-generator.md
 
 #### [Story Idea Generator](https://sopkit.space/story-idea-generator/)
-- **Description**: Get unlimited creative writing prompts and story ideas. Generate characters, settings, conflicts, and themes across multiple genres instantly.
+- **Description**: Get a character, place, problem, obstacle and turn in eight genres. Keep the parts you like and change the rest.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/story-idea-generator.md
 
 #### [Pixel Art Maker](https://sopkit.space/pixel-art-maker/)
-- **Description**: Create pixel art with an interactive grid-based editor. Choose colors, draw pixel by pixel, and export as PNG. Free and private.
+- **Description**: Draw sprites and icons square by square and save a sharp PNG with a transparent background.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pixel-art-maker.md
 
-#### [Avatar Generator](https://sopkit.space/avatar-generator/)
-- **Description**: Generate unique identicon-style avatars from any seed text. Customize colors and export as PNG. Perfect for profiles, forums, and placeholders.
+#### [Identicon and Initials Avatar Generator](https://sopkit.space/avatar-generator/)
+- **Description**: Turn a name, email or ID into the same pattern or initials avatar every time, as PNG or SVG.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/avatar-generator.md
 
-#### [Ascii Art Generator](https://sopkit.space/ascii-art-generator/)
-- **Description**: Samples a photo's brightness and maps it to text characters, with width and contrast sliders plus copy and download for the finished art.
+#### [Image to ASCII Art Generator](https://sopkit.space/ascii-art-generator/)
+- **Description**: Turn a photo into a picture made of characters, 20 to 200 wide, for a light or a dark background. Copy, text or PNG.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/ascii-art-generator.md
 
 #### [Signature Generator](https://sopkit.space/signature-generator/)
@@ -145,90 +135,103 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Remove the Google Gemini AI logo and watermarks from your images online. Process browser-based inside your browser for complete privacy.
 
 #### [SVG to PNG Converter](https://sopkit.space/svg-to-png/)
-- **Description**: Convert scalable vector graphics (SVG) into high-quality PNG images with transparent backgrounds.
+- **Description**: Draw an SVG as a PNG at 2, 4 or 8 times its size or at an exact width. Edges stay sharp and the background stays clear.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/svg-to-png-converter.md
 
 #### [WEBP to PNG Converter](https://sopkit.space/webp-to-png/)
-- **Description**: Convert WebP to PNG to restore transparency and compatibility with all image editors. High-quality, free, and privacy-focused online conversion tool.
+- **Description**: Save WebP pictures as PNG with transparency kept and no further loss. Animated files give their first frame.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/webp-to-png-converter.md
 
 #### [ICO to PNG Converter](https://sopkit.space/ico-to-png/)
 - **Description**: Open an ICO or CUR file, see every size inside it, and save one or all as PNG with transparency.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/ico-to-png-converter.md
 
 #### [JPG to PNG Converter](https://sopkit.space/jpg-to-png/)
-- **Description**: Re-saves a JPEG as a lossless PNG so further edits, layers and re-exports stop stacking fresh compression artifacts on every save.
+- **Description**: Save a JPG as PNG so that further edits cost no quality. Same picture, upright, about six times the file size.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/jpg-to-png-converter.md
 
 #### [PNG to JPG Converter](https://sopkit.space/png-to-jpg/)
-- **Description**: Turns a PNG graphic into a lighter JPEG, with a quality slider so you decide how much detail the smaller file keeps.
+- **Description**: Turn PNG into a smaller JPG. Set the quality and the color that replaces transparent areas, and see the new size at once.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/png-to-jpg-converter.md
 
 #### [WEBP to JPG Converter](https://sopkit.space/webp-to-jpg/)
-- **Description**: Convert WebP images to JPG format for maximum compatibility across all devices and platforms. Our free online converter is fast, secure, and preserves image detail.
-
-#### [Advanced Favicon Generator](https://sopkit.space/favicon-generator-pro/)
-- **Description**: Create all required favicon sizes and formats (ICO, PNG, SVG) for modern web projects from one image.
+- **Description**: Turn WebP pictures saved from websites into JPG. Choose the quality and the color behind transparent areas.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/webp-to-jpg-converter.md
 
 #### [Image Metadata (EXIF) Remover](https://sopkit.space/remove-image-metadata/)
-- **Description**: Remove sensitive GPS, camera, and author metadata from your images before sharing online.
+- **Description**: Remove GPS, camera, date and name data from photos and see what the original revealed
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-metadata-remover.md
 
 #### [Image Color Picker](https://sopkit.space/image-color-picker/)
 - **Description**: Click any spot in a picture and copy its color as HEX, RGB, HSL, HSV or CMYK, with a pixel magnifier.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/image-color-picker-pro.md
 
 #### [Background Remover](https://sopkit.space/background-remover/)
-- **Description**: Removes near-white or near-black plain backdrops from product shots and scans and returns a transparent PNG, processed in your browser.
+- **Description**: Clear a plain backdrop by colour, or cut out a person with a small AI model that runs in your browser.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/background-remover.md
 
 #### [Base64 to Image Converter](https://sopkit.space/base64-to-image-converter/)
-- **Description**: Paste a Base64 string or data URI and the decoded image appears for preview, ready to download in its detected PNG, JPG or WebP form.
+- **Description**: Paste Base64, a data URI, an img tag or CSS and save the picture in its real format.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/base64-to-image-converter.md
 
 #### [EXIF Reader](https://sopkit.space/exif-reader/)
 - **Description**: See the location, date, camera and exposure settings stored in a photo, plus every other tag, and save them as JSON.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/exif-reader.md
 
 #### [Favicon Generator](https://sopkit.space/favicon-generator/)
-- **Description**: Generate favicons from text, images, or emojis for websites.
+- **Description**: Make a favicon set from a logo, letters or an emoji: multi-size .ico, PNGs, Apple touch icon and tags.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/favicon-generator.md
 
 #### [Image Compressor](https://sopkit.space/image-compressor/)
-- **Description**: Compress images online for free without losing quality. Reduce file size of JPG, PNG, and WebP images instantly. Secure, browser-based processing.
+- **Description**: Make JPG, PNG, WebP and HEIC pictures smaller by quality or under a KB limit, one at a time or a whole folder.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/image-compressor.md
 
 #### [Image Converter](https://sopkit.space/image-converter/)
-- **Description**: Convert images to PNG, JPG or WebP in your browser, with quality control, optional resizing and batch download as a ZIP.
+- **Description**: Convert JPG, PNG, WebP, HEIC, AVIF, TIFF, SVG, GIF and more to JPG, PNG, WebP or BMP. Mixed files, size, quality and ZIP.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/image-converter.md
 
 #### [Circular Image Crop](https://sopkit.space/circular-image-crop/)
 - **Description**: Crop a photo into a circle with transparent corners and save it as a PNG at full detail or a fixed size.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/circular-image-crop.md
 
-#### [Image Watermark Adder](https://sopkit.space/image-watermark/)
-- **Description**: Add text or image logo watermarks to your pictures. Customize opacity, size, positioning, and rotation to protect your images online.
+#### [Add Watermark to Photos](https://sopkit.space/image-watermark/)
+- **Description**: Stamp your name or logo on one photo or a whole set, in a corner or repeated across the picture.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-watermark.md
 
 #### [GIF Generator](https://sopkit.space/gif-generator/)
-- **Description**: Compile multiple images into an animated GIF client-side. Control delay/interval and image dimensions easily.
+- **Description**: Turn pictures into an animated GIF with your own order, speed, size and background
+- **Markdown Representation**: https://sopkit.space/tool-markdown/gif-generator.md
 
 #### [Image Resizer](https://sopkit.space/image-resizer/)
-- **Description**: Resize images with custom dimensions and aspect ratios.
+- **Description**: Resize one picture or a folder to exact pixels or a percentage. Keep the shape, crop the edges or stretch.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/image-resizer.md
 
 #### [Image to Base64 Converter](https://sopkit.space/image-to-base64/)
-- **Description**: Encode any image to a Base64 data URI for embedding in HTML, CSS and JSON. Instant output with copy button — free, private.
+- **Description**: Encode a picture as Base64 and copy it as a data URI, plain text, an img tag or a CSS rule.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-to-base64.md
 
 #### [JPG Converter](https://sopkit.space/jpg-converter/)
-- **Description**: Export almost any picture to JPEG and dial the quality setting until the file size and visible detail meet your target.
+- **Description**: Turn mixed picture files into JPG in one batch. JFIF and JPEG files get the .jpg ending without being compressed again.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/jpg-converter.md
 
 #### [JPG to WebP Converter](https://sopkit.space/jpg-to-webp-converter/)
-- **Description**: Convert JPG to WebP for superior web performance. Reduce file sizes significantly without losing quality. Our free online converter helps you speed up your website instantly.
+- **Description**: Turn JPG photos into WebP for faster pages. Every row shows how much smaller, or larger, the file became.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/jpg-to-webp-converter.md
 
 #### [Logo Generator](https://sopkit.space/logo-generator/)
-- **Description**: Create professional logos with text, fonts, and custom colors for your brand or business. Design unique logos instantly with our free online logo maker — advanced text effects, presets, and SVG export included.
+- **Description**: Make a simple logo from your name, an icon and your colours. Six ready designs to start from, saved as PNG or SVG.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/logo-generator.md
 
 #### [Photo Enhancer](https://sopkit.space/photo-enhancer/)
-- **Description**: Adjust brightness, contrast, color, warmth and sharpness, then compare before and after.
+- **Description**: Fix a dull or soft photo with Auto fix or six sliders, compare with the original and save at full size.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/photo-enhancer.md
 
 #### [PNG to WebP Converter](https://sopkit.space/png-to-webp-converter/)
-- **Description**: Convert PNG to WebP to optimize your website speed. Significantly reduce file sizes while maintaining image transparency and quality. Free, fast, and secure online tool.
+- **Description**: Turn PNG into WebP with transparency kept. Quality 100 gives lossless files, 80 gives the small ones.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/png-to-webp-converter.md
 
-#### [Free Image Tools Online](https://sopkit.space/image-tools/)
-- **Description**: SopKit's image toolbox, grouped into compression, creative editing and format conversion so you can jump straight to the right utility.
+#### [Image Tools](https://sopkit.space/image-tools/)
+- **Description**: Compress, resize, convert, crop and edit pictures in your browser, without uploading them.
 
 #### [Compress Image to 20KB](https://sopkit.space/compress-image-to-20kb/)
 - **Description**: Compress one or many pictures to 20 KB or less at the sharpest pixel size that fits.
@@ -239,116 +242,128 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/resize-image-in-cm.md
 
 #### [Compress Image to 10KB](https://sopkit.space/compress-image-to-10kb/)
-- **Description**: Compress any image file (JPG, PNG, WebP) to fit strictly under 10KB while maintaining the best possible visual clarity.
+- **Description**: Turn a photo or signature into a JPG of 10 KB or less and see how many pixels it keeps.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/compress-image-to-10kb.md
 
 #### [Compress Image to 30KB](https://sopkit.space/compress-image-to-30kb/)
-- **Description**: Compress any image file (JPG, PNG, WebP) to fit strictly under 30KB while maintaining the best possible visual clarity.
+- **Description**: Bring a photo to 30 KB or less as JPG, at the sharpest size that fits or at exact pixels such as 213 × 213.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/compress-image-to-30kb.md
 
 #### [Compress Image to 100KB](https://sopkit.space/compress-image-to-100kb/)
-- **Description**: Compress any image file (JPG, PNG, WebP) to fit strictly under 100KB while maintaining the best possible visual clarity.
+- **Description**: Reduce photos, signatures and scans to 100 KB or less as JPG, with an optional minimum.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/compress-image-to-100kb.md
 
 #### [Compress Image to 200KB](https://sopkit.space/compress-image-to-200kb/)
-- **Description**: Compress any image file (JPG, PNG, WebP) to fit strictly under 200KB while maintaining the best possible visual clarity.
+- **Description**: Bring certificates, ID scans and photos to 200 KB or less as JPG that can still be read.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/compress-image-to-200kb.md
 
 #### [Image DPI Converter](https://sopkit.space/image-dpi-converter/)
 - **Description**: Change only the DPI of a JPG or PNG and keep every pixel, or resize an image to a print size at 300 DPI.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/image-dpi-converter.md
 
 #### [Photo Editor](https://sopkit.space/photo-editor/)
-- **Description**: Crop, adjust, filter, annotate and layer photos
+- **Description**: Crop, straighten, fix colors, add text and a logo to a photo, with undo, and save it once at full size.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/photo-editor.md
 
-#### [Screenshot Studio](https://sopkit.space/screenshot-studio/)
-- **Description**: Frame screenshots with backgrounds, shadows and annotations
+#### [Screenshot Beautifier](https://sopkit.space/screenshot-studio/)
+- **Description**: Put a screenshot on a gradient or plain background, with a window frame, shadow, rounded corners and a caption
+- **Markdown Representation**: https://sopkit.space/tool-markdown/screenshot-studio.md
 
 #### [Image Cropper](https://sopkit.space/image-crop/)
-- **Description**: Crop to any aspect ratio, then export
+- **Description**: Drag a frame or type exact pixels, pick a shape from 1:1 to 16:9, and keep full resolution and file type.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-crop.md
 
 #### [Image Rotator](https://sopkit.space/image-rotate/)
-- **Description**: Rotate, flip and straighten images
-
-#### [Batch Resize](https://sopkit.space/batch-resize/)
-- **Description**: Resize dozens of images at once
-
-#### [Batch Converter](https://sopkit.space/batch-convert/)
-- **Description**: Convert many images to one format
-
-#### [Batch Compressor](https://sopkit.space/batch-compress/)
-- **Description**: Compress a whole folder of images
+- **Description**: Turn a photo by 90 degrees or level it in half-degree steps, and crop or fill the empty corners.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-rotate.md
 
 #### [Blur & Redact](https://sopkit.space/image-redact/)
-- **Description**: Hide faces, names and numbers before sharing
+- **Description**: Cover faces, names and numbers with a solid box, squares or blur. The pixels underneath are replaced.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-redact.md
 
-#### [Pixelate](https://sopkit.space/image-pixelate/)
-- **Description**: Pixelate selected areas of an image
+#### [Pixelate Image](https://sopkit.space/image-pixelate/)
+- **Description**: Turn a photo, or only a face in it, into squares of the size you choose, and save it at full size.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-pixelate.md
 
 #### [Image Splitter](https://sopkit.space/image-split/)
-- **Description**: Cut an image into a grid of tiles
+- **Description**: Cut an image into up to 20 by 20 tiles, named by row and column, and save them as one zip.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-split.md
 
 #### [Image Combiner](https://sopkit.space/image-combine/)
-- **Description**: Join images side by side or stacked
+- **Description**: Join pictures side by side or on top of each other, matched in size without stretching.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-combine.md
 
 #### [Contact Sheet Maker](https://sopkit.space/contact-sheet/)
 - **Description**: Put many photos on one page with file names underneath, on A4, US Letter or a compact screen sheet.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/contact-sheet.md
 
 #### [Image Dimensions](https://sopkit.space/image-dimensions/)
-- **Description**: Width, height, aspect ratio and megapixels
+- **Description**: Show the pixel size, aspect ratio, megapixels and print size of one or many images
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-dimensions.md
 
 #### [Image Compare](https://sopkit.space/image-compare/)
-- **Description**: Compare two images with a slider or difference view
+- **Description**: Compare two images with a slider, side by side, or as a map of changed pixels
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-compare.md
 
-#### [Image Filters](https://sopkit.space/image-filters/)
-- **Description**: Apply film looks like Noir, Warm and Matte
+#### [Photo Filters](https://sopkit.space/image-filters/)
+- **Description**: Apply Noir, Warm, Cool, Matte or Vintage, or mix brightness, contrast and color yourself.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-filters.md
 
-#### [Image Effects](https://sopkit.space/image-effects/)
-- **Description**: 21 effects: duotone, halftone, sketch, emboss, edges, posterize and more
+#### [Photo Effects](https://sopkit.space/image-effects/)
+- **Description**: Try 20 effects on a photo: sketch, halftone, duotone, emboss, solarize, tint and more.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-effects.md
 
-#### [Grayscale Image](https://sopkit.space/grayscale-image/)
-- **Description**: Convert a photo to black and white
+#### [Black and White Photo Converter](https://sopkit.space/grayscale-image/)
+- **Description**: Turn color photos black and white and choose which colors come out light or dark.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/grayscale-image.md
 
 #### [Sepia Filter](https://sopkit.space/sepia-filter/)
-- **Description**: Warm vintage brown tones
+- **Description**: Turn photos sepia brown at any strength, from a hint of warmth to full vintage.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/sepia-filter.md
 
-#### [Invert Colors](https://sopkit.space/invert-image/)
-- **Description**: Negative of an image
+#### [Invert Image Colors](https://sopkit.space/invert-image/)
+- **Description**: Turn a picture into its negative, or flip only light and dark and keep the hues.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/invert-image.md
 
-#### [Duotone Effect](https://sopkit.space/duotone-generator/)
-- **Description**: Map shadows and highlights to two colors
+#### [Duotone Generator](https://sopkit.space/duotone-generator/)
+- **Description**: Redraw a photo in two colors of your choice, one for shadows and one for highlights.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/duotone-generator.md
 
 #### [Posterize Image](https://sopkit.space/posterize-image/)
-- **Description**: Reduce to a few color levels
+- **Description**: Cut a photo down to 2 to 32 flat steps per channel, in color or in gray layers.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/posterize-image.md
 
-#### [Black & White Threshold](https://sopkit.space/threshold-image/)
-- **Description**: Pure black and white, adjustable cutoff
-
-#### [Emboss Effect](https://sopkit.space/emboss-image/)
-- **Description**: Raised relief look
+#### [Image Threshold (Pure Black and White)](https://sopkit.space/threshold-image/)
+- **Description**: Turn a scan or photo into pure black and white with your own or an automatic cutoff.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/threshold-image.md
 
 #### [Edge Detection](https://sopkit.space/edge-detection/)
 - **Description**: Sobel outlines of a photo as white, black or transparent line art in PNG.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/edge-detection.md
 
 #### [Photo to Pencil Sketch](https://sopkit.space/photo-to-sketch/)
-- **Description**: Turn a photo into a pencil drawing
+- **Description**: Redraw a photo as a gray or colored pencil sketch with your own stroke width and shading.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/photo-to-sketch.md
 
 #### [Halftone Generator](https://sopkit.space/halftone-generator/)
-- **Description**: Comic-style dot screens
+- **Description**: Turn a photo into halftone dots with your own spacing, angle and ink, or four CMYK screens.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/halftone-generator.md
 
-#### [Colorize Image](https://sopkit.space/colorize-image/)
-- **Description**: Tint a whole image with one color
-
-#### [Vignette](https://sopkit.space/vignette-effect/)
-- **Description**: Darken the edges to focus attention
+#### [Vignette Effect](https://sopkit.space/vignette-effect/)
+- **Description**: Darken the corners of a photo, or fade its edges to white or any other color.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/vignette-effect.md
 
 #### [Film Grain](https://sopkit.space/film-grain/)
 - **Description**: Add fine or coarse film grain to a photo, with amount, size and color noise.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/film-grain.md
 
 #### [Blur Image](https://sopkit.space/blur-image/)
-- **Description**: Blur a whole image (for backgrounds)
+- **Description**: Blur a whole picture for a background or wallpaper. Not a safe way to hide text.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/blur-image.md
 
 #### [Sharpen Image](https://sopkit.space/sharpen-image/)
-- **Description**: Crisper detail
+- **Description**: Sharpen photos with amount, radius and a limit that leaves smooth skin and sky alone.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/sharpen-image.md
 
 #### [Gamma Correction](https://sopkit.space/gamma-correction/)
 - **Description**: Brighten or darken the mid-tones of a picture while black and white stay fixed.
@@ -358,24 +373,25 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Turn every color in a picture around the color wheel by an exact angle.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/hue-shift.md
 
-#### [Solarize](https://sopkit.space/solarize-image/)
-- **Description**: Partially inverted, surreal tones
-
 #### [Color Blindness Simulator](https://sopkit.space/image-color-blindness/)
 - **Description**: See a chart, photo or screenshot as people with four types of color blindness see it.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/image-color-blindness.md
 
 #### [Image Viewer](https://sopkit.space/image-viewer/)
-- **Description**: Zoom, pan and flip through images with the keyboard
+- **Description**: Zoom, pan, rotate and step through pictures, including HEIC, TIFF, JPEG XL and QOI
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-viewer.md
 
-#### [Rotate, Flip & Crop (Batch)](https://sopkit.space/image-transform/)
-- **Description**: Rotate, flip, crop to a ratio and frame, one image or hundreds
+#### [Crop, Rotate and Flip Many Images](https://sopkit.space/image-transform/)
+- **Description**: Cut the same pixel area from many images, and rotate, flip or frame them in the same run.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-transform.md
 
 #### [Image Flipper](https://sopkit.space/image-flip/)
-- **Description**: Mirror an image horizontally or vertically
+- **Description**: Mirror a picture left to right or top to bottom. It opens already flipped, so you only have to save it.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-flip.md
 
-#### [Batch Rotate](https://sopkit.space/batch-rotate/)
-- **Description**: Rotate or flip many images at once
+#### [Batch Rotate Images](https://sopkit.space/batch-rotate/)
+- **Description**: Turn or mirror many pictures at once, or only the wide or tall ones, and save them as a ZIP.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/batch-rotate.md
 
 #### [Batch Crop Images](https://sopkit.space/batch-crop/)
 - **Description**: Crop many photos to one shape, such as 1:1, 4:5, 16:9 or your own ratio, and save them as a ZIP.
@@ -385,134 +401,160 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Add a border in any color around one or many photos, or pad them to a square or 4:5 without cropping.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/image-border.md
 
-#### [Rounded Corners](https://sopkit.space/rounded-corners/)
-- **Description**: Round the corners of any image (transparent PNG)
+#### [Round Image Corners](https://sopkit.space/rounded-corners/)
+- **Description**: Round the corners of a picture by percent or pixels, transparent or filled with a color.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/rounded-corners.md
 
-#### [Stitch Screenshots (Vertical)](https://sopkit.space/screenshot-stitch-vertical/)
-- **Description**: Combine screenshots into one long image
+#### [Stitch Screenshots Into One Long Image](https://sopkit.space/screenshot-stitch-vertical/)
+- **Description**: Join scrolling screenshots top to bottom. Repeated parts and fixed headers are found and removed
+- **Markdown Representation**: https://sopkit.space/tool-markdown/screenshot-stitch-vertical.md
 
-#### [Stitch Images (Side by Side)](https://sopkit.space/screenshot-stitch-horizontal/)
-- **Description**: Join images left to right
+#### [Put Images Side by Side](https://sopkit.space/screenshot-stitch-horizontal/)
+- **Description**: Join pictures left to right, matched in height, with or without a gap
+- **Markdown Representation**: https://sopkit.space/tool-markdown/screenshot-stitch-horizontal.md
 
 #### [Browser Mockup Generator](https://sopkit.space/browser-mockup/)
 - **Description**: Put a screenshot in a light or dark browser window with your own web address and background.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/browser-mockup.md
 
-#### [macOS Window Frame](https://sopkit.space/macos-window-frame/)
-- **Description**: Screenshot in a macOS window with traffic lights
+#### [Mac Window Frame for Screenshots](https://sopkit.space/macos-window-frame/)
+- **Description**: Put a screenshot in a Mac style window with three round buttons, a title and a shadow
+- **Markdown Representation**: https://sopkit.space/tool-markdown/macos-window-frame.md
 
-#### [Windows Window Frame](https://sopkit.space/windows-window-frame/)
-- **Description**: Screenshot in a Windows-style title bar
+#### [Windows 11 Window Frame for Screenshots](https://sopkit.space/windows-window-frame/)
+- **Description**: Put a screenshot in a Windows 11 or Windows 10 style window with a title bar
+- **Markdown Representation**: https://sopkit.space/tool-markdown/windows-window-frame.md
 
-#### [Phone Mockup](https://sopkit.space/phone-mockup/)
-- **Description**: Screenshot inside a modern phone frame
+#### [Phone Mockup Generator](https://sopkit.space/phone-mockup/)
+- **Description**: Show an app or mobile page screenshot in a plain phone frame, with a clear or colored background
+- **Markdown Representation**: https://sopkit.space/tool-markdown/phone-mockup.md
 
-#### [Laptop Mockup](https://sopkit.space/laptop-mockup/)
-- **Description**: Screenshot on a laptop screen
+#### [Laptop Mockup Generator](https://sopkit.space/laptop-mockup/)
+- **Description**: Show a website or app screenshot on a plain laptop, with a clear or colored background
+- **Markdown Representation**: https://sopkit.space/tool-markdown/laptop-mockup.md
 
-#### [AVIF to JPG](https://sopkit.space/avif-to-jpg/)
-- **Description**: Convert AVIF images to JPG, one or many
+#### [AVIF to JPG Converter](https://sopkit.space/avif-to-jpg/)
+- **Description**: Save AVIF pictures as JPG that opens in any program. Set the quality and convert one file or many.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/avif-to-jpg.md
 
-#### [AVIF to PNG](https://sopkit.space/avif-to-png/)
-- **Description**: Convert AVIF images to PNG, one or many
+#### [AVIF to PNG Converter](https://sopkit.space/avif-to-png/)
+- **Description**: Save AVIF pictures as PNG with their transparent background and no further loss. Best for logos and cut-outs.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/avif-to-png.md
 
-#### [BMP to PNG](https://sopkit.space/bmp-to-png/)
-- **Description**: Convert BMP images to PNG, one or many
+#### [BMP to PNG Converter](https://sopkit.space/bmp-to-png/)
+- **Description**: Turn large BMP files into PNG without changing a pixel. Opens 1, 8, 24 and 32-bit and RLE bitmaps, one or many.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/bmp-to-png.md
 
-#### [GIF to PNG](https://sopkit.space/gif-to-png/)
-- **Description**: Convert GIF images to PNG, one or many
-
-#### [Letter / Emoji Favicon](https://sopkit.space/text-favicon/)
-- **Description**: A favicon from a letter, initials or an emoji
+#### [GIF to PNG Converter](https://sopkit.space/gif-to-png/)
+- **Description**: Save a GIF as a still PNG, or every frame of the animation as numbered PNG files with transparency kept.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/gif-to-png.md
 
 #### [Remove White Background](https://sopkit.space/remove-white-background/)
-- **Description**: Turn white pixels transparent, including inside letters
+- **Description**: Turn white pixels transparent, including the gaps inside letters, and save a PNG.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/remove-white-background.md
 
 #### [Signature Extractor](https://sopkit.space/signature-extractor/)
-- **Description**: Lift a handwritten signature off paper as a transparent PNG
+- **Description**: Lift a handwritten signature off a photo of paper and save it as a transparent PNG or a JPG on white.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/signature-extractor.md
 
 #### [Green Screen Remover](https://sopkit.space/green-screen-remover/)
 - **Description**: Remove a green or blue screen from a photo, clean the edges, and save a transparent PNG or add a new background.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/green-screen-remover.md
 
 #### [Add Caption to Image](https://sopkit.space/add-caption/)
-- **Description**: A clean caption bar above or below an image
+- **Description**: Put a caption on a bar above or below a photo. Long text wraps and nothing in the picture is covered.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/add-caption.md
 
 #### [Add Text to Image](https://sopkit.space/add-text-to-image/)
-- **Description**: Place text with outline, font and position on a photo
+- **Description**: Write on a photo and drag the text where you want it, with fonts, outline, shadow or a box behind it.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/add-text-to-image.md
 
 #### [Sprite Sheet Generator](https://sopkit.space/sprite-sheet-generator/)
-- **Description**: Pack icons or frames into one PNG with CSS and JSON
+- **Description**: Combine images into one sprite sheet with CSS classes and JSON for Phaser and PixiJS
+- **Markdown Representation**: https://sopkit.space/tool-markdown/sprite-sheet-generator.md
 
 #### [Placeholder Image Generator](https://sopkit.space/placeholder-image/)
-- **Description**: Dummy images of any size as PNG, JPG, WebP or SVG
+- **Description**: Make dummy images of any size with the dimensions or your own text on them.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/placeholder-image.md
 
 #### [GIF Frame Extractor](https://sopkit.space/gif-frames/)
-- **Description**: Split an animated GIF into individual frames
+- **Description**: Split a GIF into PNG frames and see the delay of each frame and the loop count
+- **Markdown Representation**: https://sopkit.space/tool-markdown/gif-frames.md
 
 #### [Webcam Photo](https://sopkit.space/webcam-photo/)
-- **Description**: Take photos with your camera, with a countdown
+- **Description**: Take photos with your camera, with a live preview, countdown and mirror option.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/webcam-photo.md
 
 #### [Trim Image Edges](https://sopkit.space/image-auto-trim/)
 - **Description**: Cut transparent padding or a white margin off a logo, scan or product photo automatically.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/image-auto-trim.md
 
 #### [PNG Chunk Inspector](https://sopkit.space/png-chunk-inspector/)
-- **Description**: Inspect PNG chunks, offsets and CRC checksums
+- **Description**: List every chunk in a PNG with position, length and checksum, and read its hidden text
+- **Markdown Representation**: https://sopkit.space/tool-markdown/png-chunk-inspector.md
 
-#### [PNG Structure Validator](https://sopkit.space/png-validator/)
-- **Description**: Check PNG signature, required chunks, ordering and CRCs
+#### [PNG Validator](https://sopkit.space/png-validator/)
+- **Description**: Check a PNG for damage: signature, checksums, chunk order and packed picture data
+- **Markdown Representation**: https://sopkit.space/tool-markdown/png-validator.md
 
-#### [PNG Alpha Channel](https://sopkit.space/png-alpha-channel/)
-- **Description**: Extract, flatten or invert a still PNG’s transparency
+#### [PNG Alpha Channel Extractor](https://sopkit.space/png-alpha-channel/)
+- **Description**: Save the alpha channel of a PNG as a mask, fill transparency with a color, or invert it
+- **Markdown Representation**: https://sopkit.space/tool-markdown/png-alpha-channel.md
 
-#### [Animated PNG Maker](https://sopkit.space/apng-maker/)
-- **Description**: Make an APNG from still PNGs with individual frame durations and loop settings
+#### [APNG Maker](https://sopkit.space/apng-maker/)
+- **Description**: Join PNG pictures into an animated PNG with your own timing and number of plays
+- **Markdown Representation**: https://sopkit.space/tool-markdown/apng-maker.md
 
-#### [Animated PNG Frame Extractor](https://sopkit.space/apng-extract-frames/)
-- **Description**: Export composited APNG frames and their timing and loop settings
+#### [APNG Frame Extractor](https://sopkit.space/apng-extract-frames/)
+- **Description**: Extract every frame of an animated PNG as a full-size PNG, with a timing list
+- **Markdown Representation**: https://sopkit.space/tool-markdown/apng-extract-frames.md
 
-#### [HEIC Converter](https://sopkit.space/heic-converter/)
-- **Description**: Convert HEIC or HEIF images to JPEG, PNG or WebP
+#### [HEIC to JPG Converter](https://sopkit.space/heic-converter/)
+- **Description**: Turn iPhone HEIC photos into JPG, PNG or WebP. Colors stay true, photos come out upright, and location is left out by default.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/heic-converter.md
 
-#### [Image OCR to Text](https://sopkit.space/image-ocr/)
-- **Description**: Extract printed English text from images locally inside your browser using Tesseract WASM.
+#### [Image to Text (OCR)](https://sopkit.space/image-ocr/)
+- **Description**: Read printed English from photos, scans and screenshots in your browser and copy the text.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/image-ocr.md
 
-#### [TIFF Converter](https://sopkit.space/tiff-converter/)
-- **Description**: Convert a selected TIFF page to PNG, JPEG or WebP
+#### [TIFF to JPG and PNG Converter](https://sopkit.space/tiff-converter/)
+- **Description**: Save every page of a TIFF as JPG or PNG, or only the pages you type. Opens fax, LZW and JPEG TIFFs and 600 DPI scans.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/tiff-converter.md
 
 #### [MozJPEG Optimizer](https://sopkit.space/mozjpeg-optimizer/)
-- **Description**: Re-encode images as JPEG with MozJPEG compression controls
+- **Description**: Encode photos as JPG with Mozilla's MozJPEG encoder and see the size before and after.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/mozjpeg-optimizer.md
 
 #### [Lossless PNG Optimizer](https://sopkit.space/png-lossless-optimizer/)
-- **Description**: Optimize PNG compression with OxiPNG while retaining pixel values
+- **Description**: Repack PNG files with OxiPNG so they weigh less while every pixel stays the same.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/png-lossless-optimizer.md
 
 #### [Image Palette Reducer](https://sopkit.space/image-palette-reducer/)
-- **Description**: Reduce an image to a selected maximum number of colors
+- **Description**: Reduce a picture to 2 to 256 colors. Get an indexed PNG and the hex codes with their share.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-palette-reducer.md
 
 #### [Pad Image to Square](https://sopkit.space/image-pad-square/)
-- **Description**: Center an image in a square without rescaling
+- **Description**: Turn a photo into a square with clear, colored or blurred space around it. Nothing is cut or scaled.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-pad-square.md
 
-#### [Image Channel Histogram](https://sopkit.space/image-histogram/)
-- **Description**: Count red, green, blue and alpha values by intensity
+#### [Image Histogram](https://sopkit.space/image-histogram/)
+- **Description**: Draw the brightness and color histogram of an image and export the counts as CSV
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-histogram.md
 
 #### [Image Vectorizer](https://sopkit.space/image-vectorizer/)
-- **Description**: Trace a raster image into SVG paths
+- **Description**: Trace a logo or drawing into an SVG with real shapes and a limited number of colors
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-vectorizer.md
 
-#### [Document Perspective Crop](https://sopkit.space/image-perspective-crop/)
-- **Description**: Straighten a photo of a document using its four corner coordinates
+#### [Perspective Crop](https://sopkit.space/image-perspective-crop/)
+- **Description**: Mark four corners to straighten a sign, painting or screen photographed at an angle
+- **Markdown Representation**: https://sopkit.space/tool-markdown/image-perspective-crop.md
 
 #### [Document Scanner](https://sopkit.space/document-scanner/)
 - **Description**: Turn photos of pages into a straightened PDF, JPG or PNG. Finds the edges, removes soft shadows, up to 25 pages.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/document-scanner.md
 
-#### [Remove Solid Image Background](https://sopkit.space/image-color-background-remover/)
-- **Description**: Remove connected background color starting at the edges
-
 #### [Image Layer Editor](https://sopkit.space/image-layer-editor/)
-- **Description**: Stack images or open a raster PSD, edit layers and masks, then export PNG or PSD
+- **Description**: Open images or a PSD as layers, set position, opacity, blend mode and masks, and export PNG or PSD.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/image-layer-editor.md
 
 
@@ -527,7 +569,7 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/remove-duplicate-lines.md
 
 #### [Markdown to HTML Converter](https://sopkit.space/markdown-to-html/)
-- **Description**: Convert Markdown text into clean HTML code for your website, blog, or email newsletters.
+- **Description**: Convert Markdown to clean HTML with tables, task lists and heading ids. Copy a fragment or a whole page.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/markdown-to-html.md
 
 #### [Markdown to PDF Converter](https://sopkit.space/markdown-to-pdf/)
@@ -555,7 +597,7 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/case-converter.md
 
 #### [Emoji Text Generator](https://sopkit.space/emoji-text-generator/)
-- **Description**: Add fun emojis to your text or convert words into emoji-rich messages for social media.
+- **Description**: Draw words in big emoji letters, or add claps, tiles and frames to a line of text.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/emoji-text-generator.md
 
 #### [Random Word Generator](https://sopkit.space/random-word-generator/)
@@ -862,7 +904,8 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/image-to-pdf.md
 
 #### [PDF Editor](https://sopkit.space/pdf-editor/)
-- **Description**: Place text annotations anywhere on a PDF's pages, colour and size them, then flatten the marks into a fresh copy you can save.
+- **Description**: Type on any PDF page, tick boxes, add a picture or cover a part. Printed text cannot be retyped.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-editor.md
 
 #### [Password Protect a PDF](https://sopkit.space/pdf-protect/)
 - **Description**: Lock a PDF with an open password and AES-256 encryption. The new file is test-opened before you download it.
@@ -885,17 +928,15 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-grayscale.md
 
 #### [PDF Repair](https://sopkit.space/pdf-repair/)
-- **Description**: Fix corrupted or broken PDF files online for free. Our secure repair tool rebuilds document headers and cross-reference tables to restore access to your PDF documents instantly.
+- **Description**: Rebuild a PDF that will not open and save the pages that are left. Names every page that is lost or damaged.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-repair.md
 
 #### [PDF Tools](https://sopkit.space/pdf-tools/)
-- **Description**: One index for SopKit's PDF suite: merge, split, rotate, compress, convert, watermark, renumber, protect and unlock documents.
+- **Description**: Merge, split, compress, convert, protect and sign PDF files in your browser.
 
 #### [Extract Images from PDF](https://sopkit.space/pdf-images/)
 - **Description**: Save the pictures stored in a PDF at full size, with JPEG photos copied out unchanged.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-images.md
-
-#### [PDF Studio](https://sopkit.space/pdf-studio/)
-- **Description**: Organize, annotate, sign and watermark, all in one workspace
 
 #### [Redact PDF](https://sopkit.space/pdf-redact/)
 - **Description**: Black out words or areas so they are really gone. Comments, form answers and metadata are removed too.
@@ -909,8 +950,9 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Pick pages by clicking or typing 3, 12-14 and save them as a new PDF, with text and links kept.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-extract.md
 
-#### [Duplicate Pages](https://sopkit.space/pdf-duplicate/)
-- **Description**: Copy pages within a document
+#### [Duplicate PDF Pages](https://sopkit.space/pdf-duplicate/)
+- **Description**: Repeat one page, a range or the whole PDF, next to the original or as complete sets.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-duplicate.md
 
 #### [Reverse PDF Pages](https://sopkit.space/pdf-reverse/)
 - **Description**: Turn the page order of a PDF around, so the last page comes first. Links and bookmarks still work.
@@ -921,7 +963,8 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-organizer.md
 
 #### [PDF Annotator](https://sopkit.space/pdf-annotate/)
-- **Description**: Highlight, underline, draw and comment
+- **Description**: Highlight, underline, strike out, draw and add notes. Saved as real PDF comments that others can answer.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-annotate.md
 
 #### [Sign PDF](https://sopkit.space/pdf-sign/)
 - **Description**: Draw, type or photograph your signature, drag it to the line and save the PDF. A picture, not a certificate.
@@ -931,11 +974,9 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Get the text of a PDF to copy or save as a .txt file, with the answers of filled-in forms.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-to-text.md
 
-#### [PDF Size Analyzer](https://sopkit.space/pdf-size-analyzer/)
-- **Description**: See what makes a PDF large: images, fonts, pages
-
 #### [PDF Screenshot](https://sopkit.space/pdf-screenshot/)
-- **Description**: Capture a region of a page as a crisp PNG
+- **Description**: Drag a frame over part of a PDF page and save or copy it as a sharp PNG
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-screenshot.md
 
 #### [Compare PDF Files](https://sopkit.space/pdf-compare/)
 - **Description**: List the changed words of two PDF versions and mark every difference on the pages.
@@ -957,49 +998,57 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Turn filled-in form fields, highlights and comments into fixed page content.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-flatten.md
 
-#### [PDF Structure Inspector](https://sopkit.space/pdf-structure/)
-- **Description**: Version, pages, fonts, attachments, color spaces and annotations
+#### [PDF Inspector](https://sopkit.space/pdf-structure/)
+- **Description**: See version, fonts, colors, image resolution, protection and what makes a PDF large
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-structure.md
 
 #### [PDF Page Counter](https://sopkit.space/pdf-page-counter/)
-- **Description**: How many pages: plus paper sizes and orientation
+- **Description**: Count the pages of one PDF or a whole batch, with total, paper sizes and sheets
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-page-counter.md
 
 #### [PDF Page Size Checker](https://sopkit.space/pdf-page-dimensions/)
 - **Description**: See the size, paper name, rotation and boxes of every PDF page, with odd-sized pages grouped.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-page-dimensions.md
 
-#### [PDF Version Checker](https://sopkit.space/pdf-version/)
-- **Description**: PDF version, encryption, tagging and fast web view
-
-#### [PDF Font Inspector](https://sopkit.space/pdf-fonts/)
-- **Description**: Which fonts are used, embedded or substituted
+#### [PDF Font Checker](https://sopkit.space/pdf-fonts/)
+- **Description**: See which fonts a PDF uses, which are embedded and which will be replaced
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-fonts.md
 
 #### [PDF Attachment Extractor](https://sopkit.space/pdf-attachments/)
-- **Description**: List and save files embedded inside a PDF
+- **Description**: Find and save files attached to a PDF or pinned to one of its pages
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-attachments.md
 
-#### [PDF Color Space Inspector](https://sopkit.space/pdf-color-space/)
-- **Description**: Image color spaces (RGB, CMYK, gray) and annotation types
+#### [PDF Color Checker: RGB or CMYK](https://sopkit.space/pdf-color-space/)
+- **Description**: Check whether a PDF uses RGB, CMYK, gray or spot colors, and on which pages
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-color-space.md
 
 #### [Text to PDF](https://sopkit.space/text-to-pdf/)
-- **Description**: Turn plain text into a clean, paginated PDF
+- **Description**: Turn plain text or a .txt file into a PDF with your font, paper size and margins.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/text-to-pdf.md
 
 #### [PowerPoint to PDF](https://sopkit.space/pptx-to-pdf/)
-- **Description**: Convert PowerPoint slides (PPTX) to a PDF, one slide per page
+- **Description**: Turn PPTX slides into a PDF with searchable text, and see a list of anything left out.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pptx-to-pdf.md
 
 #### [PDF Word Counter](https://sopkit.space/pdf-word-counter/)
-- **Description**: Words, characters, reading time and per-page counts
+- **Description**: Words, characters and reading time of a PDF, in total and per page
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-word-counter.md
 
 #### [PDF to HTML](https://sopkit.space/pdf-to-html/)
-- **Description**: Convert the text layer into simple semantic HTML
+- **Description**: Turn the text of a PDF into one clean HTML file with headings, lists, tables and links.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-to-html.md
 
 #### [Present a PDF Full Screen](https://sopkit.space/pdf-presentation/)
 - **Description**: Show a PDF as slides that fill the screen, with arrow keys, Space or a clicker.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-presentation.md
 
 #### [PDF to WebP](https://sopkit.space/pdf-to-webp/)
-- **Description**: Render pages as WebP images (where the browser supports it)
+- **Description**: Save PDF pages as small WebP pictures for websites, with quality and DPI settings.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-to-webp.md
 
 #### [PDF to PNG](https://sopkit.space/pdf-to-png/)
-- **Description**: Render pages as lossless PNG images
+- **Description**: Save PDF pages as PNG pictures at the DPI you choose, with an optional transparent background.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-to-png.md
 
 #### [Extract Odd or Even PDF Pages](https://sopkit.space/pdf-extract-odd-even/)
 - **Description**: Save the odd pages, the even pages or both sets of a PDF, with even pages reversed if needed.
@@ -1026,97 +1075,120 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-crop.md
 
 #### [Resize PDF Pages](https://sopkit.space/pdf-resize/)
-- **Description**: Scale pages to A4, Letter, A3, A5 or Legal
+- **Description**: Put PDF pages on another paper size. The content is scaled to fit, never cut or stretched.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-resize.md
 
 #### [Add Margins to PDF](https://sopkit.space/pdf-margins/)
-- **Description**: Add white space around pages for binding or notes
+- **Description**: Add white space on any side in mm, inches or points. Text keeps its size; mirrored margins for binding.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-margins.md
 
 #### [Merge Front and Back Scans](https://sopkit.space/pdf-interleave/)
 - **Description**: Join scans of front and back pages into reading order, from two PDFs or one combined PDF.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-interleave.md
 
 #### [Base64 to PDF](https://sopkit.space/base64-to-pdf/)
-- **Description**: Decode Base64 text or a PDF data URL into a downloadable PDF
+- **Description**: Decode Base64 or a data URL to a PDF, with a clear reason when the string is wrong.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/base64-to-pdf.md
 
-#### [Verify PDF Digital Signatures](https://sopkit.space/pdf-verify-signatures/)
-- **Description**: Inspect embedded PDF PKCS#7 signatures, ByteRange byte integrity, and revision coverage locally.
+#### [Check a PDF Digital Signature](https://sopkit.space/pdf-verify-signatures/)
+- **Description**: See whether a signed PDF was changed after signing. Does not check the issuer or revocation of the certificate.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-verify-signatures.md
 
-#### [PDF Layers](https://sopkit.space/pdf-layers/)
-- **Description**: Inspect optional-content groups and save new default layer visibility
+#### [Show or Hide PDF Layers](https://sopkit.space/pdf-layers/)
+- **Description**: List the layers of a PDF plan, map or leaflet and choose which ones show when it opens.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-layers.md
 
 #### [Linearize PDF for Fast Web View](https://sopkit.space/pdf-linearize/)
 - **Description**: Reorder a PDF so a browser can show page 1 while the rest is still downloading.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-linearize.md
 
-#### [Add Blank PDF Pages](https://sopkit.space/pdf-add-blank-page/)
-- **Description**: Insert or append blank pages in a PDF
+#### [Add Blank Pages to PDF](https://sopkit.space/pdf-add-blank-page/)
+- **Description**: Insert empty pages at the start, the end, around a given page or after every page of a PDF.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-add-blank-page.md
 
 #### [PDF Page Labels](https://sopkit.space/pdf-page-labels/)
-- **Description**: Replace PDF navigation labels with custom numbering or prefixes
+- **Description**: Make the page number in the reader match the printed one, with Roman front pages and prefixes.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-page-labels.md
 
 #### [Attach Files to PDF](https://sopkit.space/pdf-attach-files/)
-- **Description**: Embed files in a PDF as attachments
+- **Description**: Put spreadsheets, photos or other files inside a PDF. The reader finds them under the paper clip.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-attach-files.md
 
-#### [Export PDF Annotations](https://sopkit.space/pdf-export-annotations/)
-- **Description**: Export PDF comments and link annotations as JSON
+#### [Export PDF Comments and Highlights](https://sopkit.space/pdf-export-annotations/)
+- **Description**: Save comments, highlighted text and links from a PDF as TXT, CSV or JSON
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-export-annotations.md
 
 #### [PDF to Markdown](https://sopkit.space/pdf-to-markdown/)
-- **Description**: Extract selectable text with a Markdown heading for each page
+- **Description**: Turn the text of a PDF into Markdown with headings, lists, links and tables.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-to-markdown.md
 
 #### [PDF OCR to Text](https://sopkit.space/pdf-ocr-to-text/)
-- **Description**: Recognize English text on scanned PDF pages locally without uploading your documents.
+- **Description**: Read printed English text from a scanned PDF and save it as a .txt file.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-ocr-to-text.md
 
 #### [OCR PDF: Make a Scan Searchable](https://sopkit.space/pdf-ocr-searchable/)
 - **Description**: Add an invisible, searchable text layer to a scanned English PDF. Pages that already have text are skipped.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-ocr-searchable.md
 
 #### [PDF to PowerPoint](https://sopkit.space/pdf-to-pptx/)
-- **Description**: Export PDF pages as images in a PowerPoint presentation
+- **Description**: Put each PDF page on a slide as a picture, with its text in the speaker notes.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-to-pptx.md
 
 #### [PDF Form Filler](https://sopkit.space/pdf-form-filler/)
 - **Description**: Fill text boxes, check boxes and lists of a PDF form and save it, with the option to fix the answers.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-form-filler.md
 
-#### [PDF Form Creator](https://sopkit.space/pdf-form-creator/)
-- **Description**: Add editable text, checkbox, and selection fields to PDF pages
+#### [Fillable PDF Form Creator](https://sopkit.space/pdf-form-creator/)
+- **Description**: Draw text boxes, checkboxes and dropdowns on a PDF so people can fill it in on screen.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-form-creator.md
 
 #### [Export PDF Bookmarks](https://sopkit.space/pdf-bookmarks-export/)
-- **Description**: Export nested bookmark titles and target pages as JSON
+- **Description**: Save the outline of a PDF with levels and page numbers as text, CSV or JSON
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-bookmarks-export.md
 
-#### [Replace PDF Bookmarks](https://sopkit.space/pdf-bookmarks-editor/)
-- **Description**: Create or replace PDF bookmarks from a JSON outline
+#### [PDF Bookmark Editor](https://sopkit.space/pdf-bookmarks-editor/)
+- **Description**: Write PDF bookmarks as simple lines, or paste a table of contents and shift the page numbers.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-bookmarks-editor.md
 
 #### [Split PDF by Bookmark](https://sopkit.space/pdf-split-by-bookmark/)
-- **Description**: Create one PDF per top-level bookmark page range
+- **Description**: Cut a PDF at its bookmarks. Each chapter becomes a file with its title as the name, in one ZIP.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-split-by-bookmark.md
 
-#### [Remove PDF Annotations](https://sopkit.space/pdf-remove-annotations/)
-- **Description**: Remove selected markup or links while retaining form fields
+#### [Remove Comments from PDF](https://sopkit.space/pdf-remove-annotations/)
+- **Description**: Delete comments, highlights, drawings, stamps or links from a PDF. Form fields stay.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-remove-annotations.md
 
-#### [PDF Text Tables to CSV](https://sopkit.space/pdf-to-csv/)
-- **Description**: Extract aligned selectable PDF text to one CSV per page
+#### [PDF to CSV](https://sopkit.space/pdf-to-csv/)
+- **Description**: Extract tables from a PDF to CSV with every value in its own column.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-to-csv.md
 
 #### [PDF to BMP](https://sopkit.space/pdf-to-bmp/)
-- **Description**: Render selected PDF pages as individual bitmap images
+- **Description**: Save PDF pages as uncompressed 24-bit BMP files for old software and devices.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-to-bmp.md
 
 #### [PDF to TIFF](https://sopkit.space/pdf-to-tiff/)
-- **Description**: Render selected PDF pages as individual TIFF images
+- **Description**: Turn a PDF into one multipage TIFF or one file per page, in color, gray or fax black and white.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-to-tiff.md
 
 #### [TIFF to PDF](https://sopkit.space/tiff-to-pdf/)
-- **Description**: Convert ordered pages from a TIFF scan into one PDF
+- **Description**: Join TIFF scans and faxes into one PDF at their real paper size, all pages included.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/tiff-to-pdf.md
 
 #### [PDF to CBZ](https://sopkit.space/pdf-to-cbz/)
-- **Description**: Render selected PDF pages into an ordered comic book archive
+- **Description**: Turn a PDF comic into a CBZ file with JPEG or PNG pages in the right order.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-to-cbz.md
 
 #### [CBZ to PDF](https://sopkit.space/cbz-to-pdf/)
-- **Description**: Put comic book archive images into a PDF in natural filename order
+- **Description**: Turn a CBZ comic into a PDF with its pages in natural order.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/cbz-to-pdf.md
 
 #### [Invert PDF Colors and Adjust Contrast](https://sopkit.space/pdf-color-adjust/)
 - **Description**: Invert a PDF for dark reading with selectable text, or raise the contrast of a pale scan.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-color-adjust.md
 
-#### [PDF Text Tables to Excel](https://sopkit.space/pdf-to-xlsx/)
-- **Description**: Extract aligned selectable PDF text to separate workbook sheets
+#### [PDF to Excel](https://sopkit.space/pdf-to-xlsx/)
+- **Description**: Turn PDF tables into an Excel file with real numbers and every value in its column.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-to-xlsx.md
 
 #### [Excel to PDF](https://sopkit.space/xlsx-to-pdf/)
 - **Description**: Convert Excel sheets to a selectable PDF with all columns on one page, in portrait or landscape
@@ -1134,7 +1206,7 @@ RSS: https://sopkit.space/feed.xml
 ### Video Tools Tools
 
 #### [Video Tools](https://sopkit.space/video-tools/)
-- **Description**: Trim, crop, join, convert, caption and record videos in your browser.
+- **Description**: Trim, join, convert, caption and record videos in your browser.
 
 #### [Video Converter](https://sopkit.space/video-converter/)
 - **Description**: Convert WebM or MOV to MP4, or MP4 to WebM. Shows the formats your browser can really save.
@@ -1144,8 +1216,8 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Trim, crop, turn, mirror, speed up or mute one video, and save it in a single pass.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/video-editor.md
 
-#### [AI Video Summarizer](https://sopkit.space/ai-video-summarizer/)
-- **Description**: Paste a transcript and sentence scoring extracts the most important lines as bullet points, a flowing paragraph or an executive overview.
+#### [Video Transcript Summarizer](https://sopkit.space/ai-video-summarizer/)
+- **Description**: Paste a transcript or open an SRT or VTT file and get its key sentences, copied word for word. No AI and no video needed.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/ai-video-summarizer.md
 
 #### [Terabox Video Downloader](https://sopkit.space/terabox-downloader/)
@@ -1220,44 +1292,45 @@ RSS: https://sopkit.space/feed.xml
 ### YouTube Tools Tools
 
 #### [YouTube Embed Code Generator](https://sopkit.space/youtube-embed-code-generator/)
-- **Description**: Generate customizable YouTube embed codes instantly. Our free online tool helps you create responsive iframes with specific start times, player controls, and privacy settings for your website.
+- **Description**: Make YouTube iframe code with start and stop times, responsive size, captions, loop and privacy mode.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/youtube-embed-code-generator.md
 
 #### [YouTube Money Calculator](https://sopkit.space/youtube-money-calculator/)
-- **Description**: Estimate potential earnings for any YouTube video or channel with our free online Money Calculator. Understand revenue based on views, CPM, and engagement metrics. Perfect for creators.
+- **Description**: Turn views into a low and a high estimate of YouTube earnings, with every assumption shown.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/youtube-money-calculator.md
 
 #### [YouTube Subscribe Link Generator](https://sopkit.space/youtube-subscribe-link-generator/)
-- **Description**: Create a direct YouTube subscribe link for your channel instantly. Our free online tool helps you boost your subscriber count with one-click links for social media and bios.
+- **Description**: Make a link that asks visitors to subscribe to your channel, as plain link, HTML or Markdown.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/youtube-subscribe-link-generator.md
 
 #### [YouTube Timestamp Link Generator](https://sopkit.space/youtube-timestamp-link-generator/)
-- **Description**: Create direct links to specific parts of any YouTube video instantly. Our free online tool helps you share precise moments with friends, students, or your audience. Fast and easy.
+- **Description**: Make a YouTube link that starts at any second, as short link, full link or embed address.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/youtube-timestamp-link-generator.md
 
 #### [YouTube Title Length Checker](https://sopkit.space/youtube-title-length-checker/)
-- **Description**: Check if your YouTube video title is the optimal length for search and browse. Our free online checker helps you avoid truncation and ensure your full title is visible in search results.
-
-#### [Youtube Video Title Capitalizer](https://sopkit.space/youtube-title-capitalizer/)
-- **Description**: Automatically capitalize your YouTube video titles for maximum professional impact and CTR. Our free online tool follows industry standards to make your titles stand out.
+- **Description**: Count a YouTube title, see where it is cut off and change its capital letters.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/youtube-title-length-checker.md
 
 #### [YouTube Title Generator](https://sopkit.space/youtube-title-generator/)
-- **Description**: Enter a topic to get six ready-made title patterns — how-to guides, 30-day experiments, mistake roundups — each copied in one click.
+- **Description**: Turn your topic into up to twenty YouTube titles with matching words for the thumbnail.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/youtube-title-generator.md
 
 #### [YouTube Description Generator](https://sopkit.space/youtube-description-generator/)
-- **Description**: Enter a topic to get a ready-to-paste description with an intro line, four timestamped chapters, a resources block and starter hashtags.
+- **Description**: Build a YouTube description from your own summary, chapters, links, credits and hashtags.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/youtube-description-generator.md
 
-#### [YouTube Thumbnail Text Generator](https://sopkit.space/youtube-thumbnail-text-generator/)
-- **Description**: Produces six short, shouty caption options for thumbnails — DO THIS!, STOP!, 10X FASTER and similar — each copied with one click.
-
-#### [Youtube Thumbnail Downloader](https://sopkit.space/youtube-thumbnail-downloader/)
-- **Description**: Paste a video URL or ID to get its cover image in every size YouTube publishes, from max resolution down to the default frame.
+#### [YouTube Thumbnail Downloader](https://sopkit.space/youtube-thumbnail-downloader/)
+- **Description**: Paste a video link or ID and save its thumbnail in the sizes YouTube has, up to 1280 x 720.
 
 
 ### Audio Tools Tools
 
 #### [Text to Speech](https://sopkit.space/text-to-speech/)
-- **Description**: Create WAV audio with Kokoro running locally, use system voices for instant playback, or generate an MP3 with your OpenAI API key. Choose a voice and pace.
+- **Description**: Make an MP3 or WAV with an English voice that runs on your device, or have a text read aloud by the voices of your phone or computer.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/text-to-speech.md
 
 #### [Speech to Text](https://sopkit.space/speech-to-text/)
-- **Description**: Record or upload audio and transcribe it locally with Whisper. Choose a model, track its download, edit the transcript, and save it.
+- **Description**: Turn a recording or a voice note into text with Whisper, on your own device and in 99 languages. The audio is not uploaded.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/speech-to-text.md
 
 #### [Audio Tools](https://sopkit.space/audio-tools/)
@@ -1378,12 +1451,12 @@ RSS: https://sopkit.space/feed.xml
 
 ### Developer Tools Tools
 
-#### [DevSpeed Code Typing Speed Test](https://sopkit.space/dev-speed/)
-- **Description**: Interactive developer typing speed test and symbol benchmark across TypeScript, Python, Rust, Go, and SQL with real-time stats, WPM/CPM, and shareable score badges.
+#### [Code Typing Test](https://sopkit.space/dev-speed/)
+- **Description**: Type real code in nine languages and see your speed, accuracy and most missed symbols.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/dev-speed.md
 
-#### [System Architecture Canvas](https://sopkit.space/architecture-canvas/)
-- **Description**: Visual drag-and-drop cloud and microservice system design visualizer with real-time latency simulation and one-click Mermaid.js export.
+#### [Architecture Diagram Maker](https://sopkit.space/architecture-canvas/)
+- **Description**: Place services, databases and queues, connect them, and save the diagram as PNG, SVG or Mermaid.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/architecture-canvas.md
 
 #### [UUID/GUID Generator](https://sopkit.space/uuid-generator/)
@@ -1411,7 +1484,7 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/user-agent-parser.md
 
 #### [YAML to JSON Converter](https://sopkit.space/yaml-to-json-converter/)
-- **Description**: Convert YAML configurations to clean JSON structures instantly. Safe & secure.
+- **Description**: Convert YAML to JSON. Lists values such as no and 0644 that YAML 1.1 and 1.2 read differently.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/yaml-to-json-converter.md
 
 #### [JSON to YAML Converter](https://sopkit.space/json-to-yaml-converter/)
@@ -1439,7 +1512,7 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/random-name-generator.md
 
 #### [Binary to Hex Converter](https://sopkit.space/binary-to-hex-converter/)
-- **Description**: Transform binary code into hexadecimal format instantly. Our free online tool is perfect for low-level programming, data analysis, and memory debugging. Fast and secure.
+- **Description**: Convert binary to hexadecimal by groups of four bits. Leading zeros stay, so 8 bits give two digits.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/binary-to-hex-converter.md
 
 #### [JWT Decoder & Debugger](https://sopkit.space/jwt-decoder/)
@@ -1455,31 +1528,23 @@ RSS: https://sopkit.space/feed.xml
 #### [Anthropic Claude API Key Tester](https://sopkit.space/api-key-tester/anthropic/)
 - **Description**: Safely validate your Anthropic Claude API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
-#### [ASCII to Binary Converter](https://sopkit.space/ascii-to-binary-converter/)
-- **Description**: Convert ASCII text to binary code instantly. Our free online converter is perfect for computer science students, developers, and hobbyists. Fast, secure, and browser-based.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/ascii-to-binary-converter.md
-
 #### [ASCII to Text Converter](https://sopkit.space/ascii-to-text-converter/)
-- **Description**: Convert ASCII character codes back to readable text instantly. Our free online tool makes it easy to decode ASCII sequences for development and debugging tasks.
+- **Description**: Turn codes such as 72 101 108 108 111 into text, also when they are joined or written as HTML codes.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/ascii-to-text-converter.md
 
 #### [Attio API Key Tester](https://sopkit.space/api-key-tester/attio/)
 - **Description**: Safely validate your Attio API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
-#### [Binary to ASCII Converter](https://sopkit.space/binary-to-ascii-converter/)
-- **Description**: Convert 8-bit binary groups into ASCII letters, digits and punctuation, handling spaced octets or a single unbroken bit run and letting you swap direction.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/binary-to-ascii-converter.md
-
 #### [Binary to Decimal Converter](https://sopkit.space/binary-to-decimal-converter/)
-- **Description**: Convert binary numbers to decimal (Base-10) instantly. Our free online converter helps you with computer science calculations and binary data analysis in seconds.
+- **Description**: Convert binary numbers to decimal and see the sum of place values. Signed 8 to 64-bit numbers too.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/binary-to-decimal-converter.md
 
 #### [Binary to Octal Converter](https://sopkit.space/binary-to-octal-converter/)
-- **Description**: Convert binary numbers to octal format instantly. Our free online converter provides quick and accurate base transformations for developers and technical students.
+- **Description**: Convert binary to octal in groups of three bits, for example permission bits to a chmod number.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/binary-to-octal-converter.md
 
 #### [Binary to Text Converter](https://sopkit.space/binary-to-text-converter/)
-- **Description**: Recover readable text from raw binary bytes: paste 8-bit groups separated by spaces, commas or nothing at all and copy the decoded message.
+- **Description**: Read a message written in zeros and ones. Groups of eight or one long row, with accents, Hindi and emoji.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/binary-to-text-converter.md
 
 #### [Brevo API Key Tester](https://sopkit.space/api-key-tester/brevo/)
@@ -1516,20 +1581,16 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Safely validate your Datanyze API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Decimal to Binary Converter](https://sopkit.space/decimal-to-binary-converter/)
-- **Description**: Convert decimal numbers (Base-10) to binary code (Base-2) instantly. Our free online converter is perfect for students, developers, and data analysis tasks. Fast, secure, and accurate.
+- **Description**: Convert decimal to binary with every division shown, leading zeros and two's complement.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/decimal-to-binary-converter.md
 
 #### [Decimal to HEX Converter](https://sopkit.space/decimal-to-hex-converter/)
-- **Description**: Transform decimal numbers into hexadecimal format instantly. Our free online tool is perfect for web development, low-level programming, and color code analysis. Fast and private.
+- **Description**: Convert decimal to hex with zeros in front for bytes and colours, and negative error codes in 32 bits.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/decimal-to-hex-converter.md
 
 #### [Decimal to Octal Converter](https://sopkit.space/decimal-to-octal-converter/)
-- **Description**: Convert base-10 integers into base-8 octal notation live, choose how the output is delimited, and flip the direction to turn octal back into decimal.
+- **Description**: Convert decimal to octal with each division by 8. Reads file modes such as 33188 as 100644.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/decimal-to-octal-converter.md
-
-#### [Decimal to Text Converter](https://sopkit.space/decimal-to-text-converter/)
-- **Description**: Turn space-separated decimal code points back into letters and punctuation, recovering text from numeric dumps, packet captures and old exports.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/decimal-to-text-converter.md
 
 #### [DeepSeek API Key Tester](https://sopkit.space/api-key-tester/deepseek/)
 - **Description**: Safely validate your DeepSeek API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
@@ -1553,15 +1614,15 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Safely validate your Groq API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [HEX to Binary Converter](https://sopkit.space/hex-to-binary-converter/)
-- **Description**: Transform hexadecimal values into binary code instantly. Our free online HEX to Binary converter is perfect for developers, hardware engineers, and technical students. Fast and secure.
+- **Description**: Convert hex to binary in groups of eight bits, to read flags, masks and register values.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/hex-to-binary-converter.md
 
 #### [HEX to Decimal Converter](https://sopkit.space/hex-to-decimal-converter/)
-- **Description**: Convert hexadecimal numbers to decimal (Base-10) instantly. Our free online tool provides quick and accurate base conversions for programming and memory address analysis.
+- **Description**: Convert hex numbers to decimal with the working, signed values for 8 to 64 bits and exact long numbers.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/hex-to-decimal-converter.md
 
 #### [HEX to Text Converter](https://sopkit.space/hex-to-text-converter/)
-- **Description**: Convert hexadecimal strings back to readable text instantly. Our free online HEX to Text tool is perfect for decoding data, debugging, and discovering hidden text streams.
+- **Description**: Decode hex bytes to text. Reads spaces, colons, hyphens, 0x, \x and % formats.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/hex-to-text-converter.md
 
 #### [HG Insights API Key Tester](https://sopkit.space/api-key-tester/hg-insights/)
@@ -1618,15 +1679,15 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/json-to-json-schema.md
 
 #### [JSON to Text Converter](https://sopkit.space/json-to-text-converter/)
-- **Description**: Convert JSON data into readable plain text instantly. Our free online tool is perfect for extracting values and creating human-readable documentation from raw data.
+- **Description**: Turn JSON into plain text without brackets: an outline, one line per value or the values alone.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/json-to-text-converter.md
 
 #### [JSON to TSV Converter](https://sopkit.space/json-to-tsv-converter/)
-- **Description**: Convert JSON data to Tab-Separated Values (TSV) format instantly. Our free online converter helps you prepare data for Excel and other spreadsheet applications.
+- **Description**: Turn a JSON list into tab-separated rows that paste into spreadsheet columns.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/json-to-tsv-converter.md
 
 #### [JSON to XML Converter](https://sopkit.space/json-to-xml-converter/)
-- **Description**: Convert JSON data to XML format instantly. Our free online tool handles nesting and attributes to ensure a clean transformation for legacy system compatibility.
+- **Description**: Convert JSON to XML with attributes, namespaces and your own root tag. Renamed keys are listed.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/json-to-xml-converter.md
 
 #### [LeadGenius API Key Tester](https://sopkit.space/api-key-tester/leadgenius/)
@@ -1651,19 +1712,19 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Safely validate your Melissa API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Octal to Binary Converter](https://sopkit.space/octal-to-binary-converter/)
-- **Description**: Convert octal numbers to binary code instantly. Our free online converter provides fast and accurate base transformations for computer science students and developers.
+- **Description**: Convert octal to binary, three bits per digit, to see what a chmod mode or a umask allows.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/octal-to-binary-converter.md
 
 #### [Octal to Decimal Converter](https://sopkit.space/octal-to-decimal-converter/)
-- **Description**: Convert octal numbers to decimal (Base-10) instantly. Our free online tool makes it easy to transform numeric bases for programming and mathematical calculations.
+- **Description**: Convert octal to decimal with the powers of 8 written out. 644 becomes 420 for JSON and Kubernetes.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/octal-to-decimal-converter.md
 
 #### [Octal to HEX Converter](https://sopkit.space/octal-to-hex-converter/)
-- **Description**: Transform octal values into hexadecimal format instantly. Our free online converter is perfect for low-level programming and memory address transformations.
+- **Description**: Convert octal to hexadecimal and see the bits regrouped from threes into fours.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/octal-to-hex-converter.md
 
 #### [Octal to Text Converter](https://sopkit.space/octal-to-text-converter/)
-- **Description**: Decode octal byte values into readable characters: paste three-digit codes from manifests or escape sequences and read the plain text they spell.
+- **Description**: Decode octal codes and \303\251 escapes, as in Git file names, into readable text.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/octal-to-text-converter.md
 
 #### [OpenAI API Key Tester](https://sopkit.space/api-key-tester/openai/)
@@ -1697,23 +1758,19 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Safely validate your Stripe API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 
 #### [Text to ASCII Converter](https://sopkit.space/text-to-ascii-converter/)
-- **Description**: Convert plain text into ASCII character codes instantly. Our free online tool provides decimal ASCII values for every character in your input string. Fast and secure.
+- **Description**: Get the ASCII number of every character, with hex, binary and octal. Characters above 127 are named.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/text-to-ascii-converter.md
 
 #### [Text to Binary Converter](https://sopkit.space/text-to-binary-converter/)
 - **Description**: Turn text into binary, hex, octal and decimal and read any of them back. Emoji and accents work.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/text-to-binary-converter.md
 
-#### [Text to Decimal Converter](https://sopkit.space/text-to-decimal-converter/)
-- **Description**: Convert text characters into their decimal numeric equivalents instantly. Our free online tool is useful for debugging character encoding and understanding data representations.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/text-to-decimal-converter.md
-
 #### [Text to HEX Converter](https://sopkit.space/text-to-hex-converter/)
 - **Description**: Write a text as hexadecimal UTF-8 bytes with spaces, commas or lines in between, and see the bytes of each letter.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/text-to-hex-converter.md
 
 #### [Text to Octal Converter](https://sopkit.space/text-to-octal-converter/)
-- **Description**: Convert text into octal numeric values instantly. Our free online converter provides base-8 representations for every character in your text for technical analysis.
+- **Description**: Write text as three-digit octal codes, one for each UTF-8 byte, ready for printf escapes.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/text-to-octal-converter.md
 
 #### [TSV to JSON Converter](https://sopkit.space/tsv-to-json-converter/)
@@ -1750,11 +1807,11 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/code-formatter.md
 
 #### [JavaScript Notebook](https://sopkit.space/javascript-notebook/)
-- **Description**: Interactively write, run, and debug JavaScript code with a Jupyter-style notebook. Supports multi-cell editing, console output, async/await, and ES2024 features. browser-based execution.
+- **Description**: Run JavaScript in cells that share variables. The code runs in a closed frame, apart from this site.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/javascript-notebook.md
 
 #### [CSS Glassmorphism Generator](https://sopkit.space/css-glassmorphism-generator/)
-- **Description**: Create modern frosted glass UI elements with real-time blur, opacity, saturation, and border controls. Copy instant CSS and Tailwind CSS classes with zero server processing.
+- **Description**: Frosted glass panel in CSS or Tailwind, with the text contrast over black and white pages.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/css-glassmorphism-generator.md
 
 #### [Markdown Table Generator](https://sopkit.space/markdown-table-generator/)
@@ -1770,7 +1827,7 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/ip-subnet-calculator.md
 
 #### [FFmpeg Command Generator](https://sopkit.space/ffmpeg-command-generator/)
-- **Description**: Generate FFmpeg commands for video conversion, compression, trimming, GIF creation, audio extraction, and common encoding workflows with codec, bitrate, resolution, and filter controls.
+- **Description**: Get a ready FFmpeg command to compress, trim, convert, join or resize video, or to make a GIF.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/ffmpeg-command-generator.md
 
 #### [Mock Data Generator](https://sopkit.space/mock-data-generator/)
@@ -1822,7 +1879,7 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/regex-library.md
 
 #### [Hash Generator](https://sopkit.space/hash-generator/)
-- **Description**: Get the SHA-256, SHA-384, SHA-512 or SHA-1 hash of a text, or an HMAC with your own secret.
+- **Description**: SHA-256, SHA-512, SHA-1, MD5 and SHA-3 hashes of a text or file at once, or HMACs with your key.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/hash-generator.md
 
 #### [Nano ID Generator](https://sopkit.space/nanoid-generator/)
@@ -1886,7 +1943,8 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/query-string-parser.md
 
 #### [HTTP Client](https://sopkit.space/http-client/)
-- **Description**: Build and optionally send GET, POST, PUT, PATCH, and DELETE HTTP requests directly from your browser (subject to CORS).
+- **Description**: Send GET, POST, PUT, PATCH or DELETE requests to APIs that allow CORS and read status, headers and body.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/http-client.md
 
 #### [cURL Converter](https://sopkit.space/curl-converter/)
 - **Description**: Paste a curl command and get the same request in fetch, axios, Python requests or HTTPie.
@@ -2045,22 +2103,22 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/mac-address-parser.md
 
 #### [.env File Converter](https://sopkit.space/env-file-converter/)
-- **Description**: Parse a .env file locally into JSON, Docker flags, Compose, Kubernetes env and shell exports.
+- **Description**: Convert a .env file to JSON, docker run, Docker Compose, Kubernetes, shell or PowerShell in your browser.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/env-file-converter.md
 
-#### [Snowflake ID Decoder](https://sopkit.space/snowflake-id-decoder/)
-- **Description**: Decode Discord and Twitter snowflake IDs into exact creation timestamp, worker, process and sequence.
+#### [Snowflake ID to Date Converter](https://sopkit.space/snowflake-id-decoder/)
+- **Description**: Turn a Discord or X (Twitter) ID or link into its creation date, or make the ID for a date.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/snowflake-id-decoder.md
 
 
 ### Utility Tools Tools
 
 #### [AdSense Calculator](https://sopkit.space/adsense-calculator/)
-- **Description**: Model AdSense revenue from pageviews, ad slots per page, fill rate, CTR and CPC, with daily, monthly and yearly totals plus pageviews needed per goal.
+- **Description**: Estimate AdSense income from page views and page RPM, or from clicks when the site has no ads yet.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/adsense-calculator.md
 
 #### [Age Calculator](https://sopkit.space/age-calculator/)
-- **Description**: Work out age in exact years, months and days as of any date, plus total days lived, the weekday you were born and a countdown to the next birthday.
+- **Description**: Exact age in years, months and days on any date, days to the next birthday and leap day birthdays.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/age-calculator.md
 
 #### [Angle Converter](https://sopkit.space/angle-converter/)
@@ -2071,7 +2129,7 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Convert between volt-amperes (VA), millivolt-amperes, and more instantly. Our free online tool is perfect for electrical engineers and technicians.
 
 #### [Area Converter](https://sopkit.space/area-converter/)
-- **Description**: Convert between square meters, square feet, acres, and more instantly. Our free online Area Converter is perfect for real estate, construction, and design projects.
+- **Description**: Convert sq ft, m², acres, hectares, cents and gunthas. Type your own local size for bigha or katha.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/area-converter.md
 
 #### [Average Calculator](https://sopkit.space/average-calculator/)
@@ -2097,11 +2155,13 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Find the CPM, the cost or the impressions of a campaign, with click-through rate and cost per click.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/cpm-calculator.md
 
-#### [Credit Card Generator](https://sopkit.space/credit-card-generator/)
-- **Description**: Generate valid dummy credit card numbers for software testing and data validation. Our free online tool provides numbers that pass Luhn algorithm checks without being real cards.
+#### [Test Card Numbers](https://sopkit.space/credit-card-generator/)
+- **Description**: Published test card numbers, plus made-up ones with a right or wrong check digit, for testing payment forms.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/credit-card-generator.md
 
 #### [Credit Card Validator](https://sopkit.space/credit-card-validator/)
-- **Description**: Check if a credit card number is valid using the Luhn algorithm instantly. Our free online tool helps you verify card formats and identify card types for testing purposes.
+- **Description**: Check the last digit of a test card number while you build a payment form. Not for real cards.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/credit-card-validator.md
 
 #### [Currency Converter](https://sopkit.space/currency-converter/)
 - **Description**: Convert 52 currencies with a dated daily reference rate, or type the rate you were quoted.
@@ -2136,11 +2196,11 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/frequency-converter.md
 
 #### [GST Calculator](https://sopkit.space/gst-calculator/)
-- **Description**: Add or remove 5%, 12%, 18% and 28% GST for Indian billing. Inclusive-exclusive math — free.
+- **Description**: Add GST to a price or take it out of an MRP at 5%, 18%, 40% or any rate, with CGST, SGST and IGST.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/gst-calculator.md
 
 #### [HEX to RGB Converter](https://sopkit.space/hex-to-rgb-converter/)
-- **Description**: Convert a #RRGGBB colour into an rgb() triplet, watch the swatch update and copy the values into CSS, canvas calls or a design tool.
+- **Description**: Turn a HEX color code into rgb(), HSL or percent, with 3, 4, 6 and 8 digit codes and the sum shown.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/hex-to-rgb-converter.md
 
 #### [.htaccess Redirect Generator](https://sopkit.space/htaccess-redirect-generator/)
@@ -2162,10 +2222,6 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Convert cm, inches, feet, meters and miles. Reads heights like 5'11" and fractions like 5/8.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/length-converter.md
 
-#### [SHA256 Hash Generator](https://sopkit.space/sha256-hash-generator/)
-- **Description**: Compute a SHA-256 digest from pasted text or an uploaded file, with SHA-1, SHA-512, SHA3-512 and MD5 results shown alongside for comparison.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/sha256-hash-generator.md
-
 #### [Running Pace Converter](https://sopkit.space/pace-converter/)
 - **Description**: Convert 5:30 per km to minutes per mile, km/h, mph and 400 m lap time.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pace-converter.md
@@ -2175,7 +2231,7 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/parts-per-converter.md
 
 #### [Password Generator](https://sopkit.space/password-generator/)
-- **Description**: Generate cryptographically secure, random passwords with custom lengths, symbols, numbers, and uppercase characters locally on your device.
+- **Description**: Random passwords of 4 to 128 characters with every type you choose, and their real strength.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/password-generator.md
 
 #### [PayPal Fee Calculator](https://sopkit.space/paypal-fee-calculator/)
@@ -2183,11 +2239,12 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/paypal-fee-calculator.md
 
 #### [Percentage Calculator](https://sopkit.space/percentage-calculator/)
-- **Description**: Type a part and a whole to see what share the first is of the second, returned as a percentage to four decimal places for quick checks.
+- **Description**: Find X% of a number, what percent one number is of another, a change in %, or the price before a discount.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/percentage-calculator.md
 
 #### [Power Converter](https://sopkit.space/power-converter/)
-- **Description**: Translate watts, kilowatts and mechanical horsepower into one another live, so an engine spec and an appliance label can be compared directly.
+- **Description**: Convert horsepower, kilowatts, watts, PS and BTU/h. Four kinds of horsepower are listed separately.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/power-converter.md
 
 #### [Pressure Converter](https://sopkit.space/pressure-converter/)
 - **Description**: Convert psi, bar, kPa, atm, mmHg and kgf/cm² for tires, compressors, weather and blood pressure.
@@ -2202,89 +2259,100 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/probability-calculator.md
 
 #### [QR Code Generator](https://sopkit.space/qr-code-generator/)
-- **Description**: Encode a link or text message as a QR code, adjust its size, quiet-zone margin and two colours, then export a PNG or SVG file for print.
+- **Description**: Make a QR code for a link or text in your colours, with an optional logo. Each code is read back to show that it scans.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/qr-code-generator.md
 
 #### [Reactive Power Converter](https://sopkit.space/reactive-power-converter/)
 - **Description**: Convert reactive power between kVAr, MVAr and VAr. Electrical grids simplified — free.
 
 #### [RGB to HEX Converter](https://sopkit.space/rgb-to-hex-converter/)
-- **Description**: Convert RGB values to HEX codes with live color preview. One-click CSS copy — free.
+- **Description**: Turn rgb() or rgba() into a HEX color code. Paste the CSS or type red, green, blue and opacity.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/rgb-to-hex-converter.md
 
 #### [Sales Tax Calculator](https://sopkit.space/sales-tax-calculator/)
-- **Description**: Add sales tax to a net amount at any rate you enter, splitting out the tax and gross totals separately for invoices, quotes and pricing work.
+- **Description**: Add sales tax to a price, take it out of a total, or find the rate from a receipt.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/sales-tax-calculator.md
 
 #### [Speed Converter](https://sopkit.space/speed-converter/)
-- **Description**: Move a speed figure between m/s, km/h, mph, knots and feet per second as you type, with the remaining units updating in the same panel.
+- **Description**: Convert km/h, mph, knots, m/s, ft/s and ft/min, with a table of common speeds.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/speed-converter.md
 
 #### [Temperature Converter](https://sopkit.space/temperature-converter/)
-- **Description**: Convert Celsius, Fahrenheit and Kelvin with formula shown. Weather and lab — free.
+- **Description**: Convert °C, °F, kelvin and Rankine with the formula shown and a table of everyday temperatures.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/temperature-converter.md
 
-#### [Time Converter](https://sopkit.space/time-converter/)
-- **Description**: Convert seconds to hours, days to weeks, and across timezones. Schedule math — free.
-
-#### [Torque Converter](https://sopkit.space/torque-converter/)
-- **Description**: Convert torque between Nm, ft-lb, kg-m and more. Garage and engineering — free.
+#### [Torque Unit Converter](https://sopkit.space/torque-converter/)
+- **Description**: Convert N·m, ft-lb, in-lb, kg-cm, kg-m and oz-in for wrench settings, motors and servos.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/torque-converter.md
 
 #### [URL Decode](https://sopkit.space/url-decode/)
-- **Description**: Read percent-encoded links and query strings as plain text again: decoding happens live as you paste, with a one-click copy of the result.
+- **Description**: Turn a percent-encoded link into plain text. Survives stray % signs, spots double encoding and lists the parameters.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/url-decode.md
 
 #### [URL Encode](https://sopkit.space/url-encode/)
-- **Description**: Escape spaces, accents, slashes and ampersands into percent-encoded form for query strings, emails and analytics tags, with instant output.
+- **Description**: Percent-encode a value, a whole address or form data, with spaces as %20 or + and existing codes left alone.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/url-encode.md
 
 #### [URL Parser](https://sopkit.space/url-parser/)
-- **Description**: Break an address into protocol, hostname, port, path, query string and fragment so you can see every part of a long link at a glance.
-
-#### [URL Shortener Alternative — UTM Link & QR Builder](https://sopkit.space/url-shortener/)
-- **Description**: Build campaign links with UTM parameters and a QR code. SopKit does not host redirects, so links are not shortened and no clicks are tracked.
+- **Description**: Split a web address into scheme, host, port, path, query and fragment, with every parameter decoded.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/url-parser.md
 
 #### [UTM Builder](https://sopkit.space/utm-builder/)
-- **Description**: Build a tracked campaign URL by filling the five utm_ fields: source, medium, campaign, term and content, then copy the finished link.
+- **Description**: Build UTM links for one or many pages, see the Google Analytics 4 channel and download a QR code.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/utm-builder.md
 
-#### [Voltage Converter](https://sopkit.space/voltage-converter/)
-- **Description**: Type a voltage in V, mV or kV and read the matching values instantly, helpful for battery packs, sensor datasheets and circuit diagrams.
+#### [Voltage Unit Converter](https://sopkit.space/voltage-converter/)
+- **Description**: Convert mV, V, kV, µV and MV for sensor readings, batteries and datasheets.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/voltage-converter.md
 
 #### [Volume Converter](https://sopkit.space/volume-converter/)
-- **Description**: Convert volume between liters, gallons, cups and mL. Cooking and lab — free.
+- **Description**: Convert liters, gallons, cups, pints, fluid ounces and cubic feet. US and British sizes are kept apart.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/volume-converter.md
 
-#### [Volumetric Flow Rate Converter](https://sopkit.space/volumetric-flow-rate-converter/)
-- **Description**: Enter a flow rate in m³/s, L/min or US gallons per minute and see the same quantity expressed in the other units of the preset as you type.
+#### [Flow Rate Converter](https://sopkit.space/volumetric-flow-rate-converter/)
+- **Description**: Convert gpm, L/min, m³/h, CFM, cusec and MLD for pumps, showers, fans and dams.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/volumetric-flow-rate-converter.md
 
 #### [Weight Converter](https://sopkit.space/weight-converter/)
-- **Description**: Convert weight between kg, pounds, ounces and grams. Gym and shipping — free.
+- **Description**: Convert kg, pounds, stone, ounces, grams and tons. You can type 7 lb 11 oz as it is written.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/weight-converter.md
 
 #### [What Is My Browser](https://sopkit.space/what-is-my-browser/)
-- **Description**: Instantly see your browser name, version, OS and engine. Debug compat — free.
+- **Description**: See your browser, its full version, engine and operating system, with a copy button for support requests.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/what-is-my-browser.md
 
 #### [What Is My IP Address](https://sopkit.space/what-is-my-ip-address/)
-- **Description**: See your public IPv4/IPv6 address with location and ISP. One glance — free.
+- **Description**: See your public IPv4 and IPv6 address, checked separately through ipify.org, and copy either one.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/what-is-my-ip-address.md
 
 #### [What Is My Screen Resolution](https://sopkit.space/what-is-my-screen-resolution/)
-- **Description**: See your screen resolution, viewport and pixel ratio live. Design reference — free.
+- **Description**: See the real pixels of your screen, the size in CSS pixels, display scaling and the browser window.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/what-is-my-screen-resolution.md
 
 #### [What Is My User Agent](https://sopkit.space/what-is-my-user-agent/)
-- **Description**: View your full User-Agent string with parsed browser and OS. Copy ready — free.
+- **Description**: Copy the full User-Agent of your browser, see what each part means and which client hints it sends.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/what-is-my-user-agent.md
 
 #### [Utility Tools](https://sopkit.space/other-tools/)
 - **Description**: Timers, converters, QR codes, device tests and other small tools, sorted by job.
 
 #### [Text Tools](https://sopkit.space/text-tools/)
-- **Description**: Format, convert, and manipulate text content.
+- **Description**: Count, clean, convert and compare text in your browser.
 
 #### [WhatsApp Link Generator](https://sopkit.space/whatsapp-link-generator/)
-- **Description**: Generate high-converting, customized whatsapp link ideas, copy, and templates. Easily customize and copy results in one click.
+- **Description**: Make a wa.me link and QR code that open a WhatsApp chat with your number and a ready message.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/whatsapp-link-generator.md
 
 #### [Terms and Conditions Generator](https://sopkit.space/terms-and-conditions-generator/)
 - **Description**: Tick what your site offers and get plain terms and conditions with fair clauses. A draft, not legal advice.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/terms-and-conditions-generator.md
 
 #### [Time Zone Converter](https://sopkit.space/time-zone-converter/)
-- **Description**: Convert a date and time between IANA time zones with correct daylight saving handling, and line up working hours across cities to find a meeting slot.
+- **Description**: Convert a date and time between cities with daylight saving handled, and find hours that suit everyone.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/time-zone-converter.md
 
 #### [Pomodoro Timer](https://sopkit.space/pomodoro-timer/)
-- **Description**: A focus timer with 25/5/15-minute focus and break phases, a long break every four sessions, tab-title countdown, optional beep and desktop notifications.
+- **Description**: Focus timer with 25/5/15 minute phases you can change, a beep you can test, and today's focus minutes.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pomodoro-timer.md
 
 #### [Number Base Converter](https://sopkit.space/number-base-converter/)
@@ -2300,27 +2368,32 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/dpi-calculator.md
 
 #### [Unit Converter](https://sopkit.space/unit-converter/)
-- **Description**: Length, mass, temperature, data, speed and more
+- **Description**: Pick a quantity, type a number and see it in every unit at once. 18 quantities, from length to fuel economy.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/unit-converter.md
 
 #### [Screen Resolution and PPI Calculator](https://sopkit.space/resolution-calculator/)
 - **Description**: Pixel density, dot pitch, megapixels and real screen size from a resolution and a diagonal.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/resolution-calculator.md
 
 #### [World Clock](https://sopkit.space/world-clock/)
-- **Description**: Current time across cities and time zones
+- **Description**: Live time in cities around the world, hours ahead or behind you, and when their clocks change next.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/world-clock.md
 
-#### [Wi-Fi QR Code](https://sopkit.space/wifi-qr/)
-- **Description**: Let guests join your Wi-Fi by scanning
+#### [Wi-Fi QR Code Generator](https://sopkit.space/wifi-qr/)
+- **Description**: Turn a network name and password into a QR code that guests scan to join. Handles hidden, open, WEP and WPA3 networks.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/wifi-qr.md
 
-#### [Contact QR Code (vCard)](https://sopkit.space/vcard-qr/)
-- **Description**: A scannable business card
+#### [vCard QR Code Generator](https://sopkit.space/vcard-qr/)
+- **Description**: Put a name, phone, email and company in a QR code that opens as a new contact on the phone that scans it.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/vcard-qr.md
 
 #### [Barcode Generator](https://sopkit.space/barcode-generator/)
 - **Description**: Make EAN-13, EAN-8, UPC-A, Code 128 and Code 39 barcodes as SVG or PNG, with the check digit worked out or verified.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/barcode-generator.md
 
-#### [UPC-A Barcode](https://sopkit.space/upc-barcode/)
-- **Description**: Create UPC-A US/Canada retail barcodes locally as crisp SVG or PNG files.
+#### [UPC-A Barcode Generator](https://sopkit.space/upc-barcode/)
+- **Description**: Draw a UPC-A barcode from 11 or 12 digits, with the check digit worked out and the SVG in real millimetres.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/upc-barcode.md
 
 #### [ISO 8601 Date Formatter](https://sopkit.space/iso-8601-formatter/)
 - **Description**: Convert a date or Unix timestamp to ISO 8601, RFC 2822, HTTP date, week date and Unix time.
@@ -2342,21 +2415,25 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Get random colors as swatches with HEX, RGB and HSL codes. Keep the ones you like and redraw the rest.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/random-color.md
 
-#### [Random Picker](https://sopkit.space/random-picker/)
-- **Description**: Pick winners or shuffle a list fairly
+#### [Random Name Picker Wheel](https://sopkit.space/random-picker/)
+- **Description**: Spin a wheel of names, make a yes or no wheel, draw several winners or shuffle a list.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/random-picker.md
 
 #### [Dice Roller](https://sopkit.space/dice-roller/)
 - **Description**: Roll 1 to 100 dice from d4 to d100, add a bonus, keep the highest, and see the odds of your total.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/dice-roller.md
 
 #### [Stopwatch](https://sopkit.space/stopwatch/)
-- **Description**: Precise stopwatch with lap times
+- **Description**: Stopwatch with laps, keyboard keys, fastest and slowest lap, and a CSV file of the results.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/stopwatch.md
 
-#### [Countdown Timer](https://sopkit.space/timer/)
-- **Description**: Minutes-and-seconds timer with an alarm
+#### [Online Timer with Alarm](https://sopkit.space/timer/)
+- **Description**: Set hours, minutes and seconds, test the alarm first, and see the time left in the tab title.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/timer.md
 
 #### [Time Unit Converter](https://sopkit.space/time-unit-converter/)
-- **Description**: Convert nanoseconds through centuries using Gregorian averages for calendar units
+- **Description**: Convert minutes, hours, days, weeks, milliseconds and years, and split any duration into d, h, min, s.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/time-unit-converter.md
 
 #### [Fuel Economy Converter](https://sopkit.space/fuel-economy-converter/)
 - **Description**: Convert US MPG, UK MPG, L/100 km and km per litre in one step, with all units shown together.
@@ -2367,15 +2444,15 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/random-team-maker.md
 
 #### [IFSC Code Validator](https://sopkit.space/ifsc-code-validator/)
-- **Description**: Validate the 11-character IFSC format and split bank and branch codes before NEFT, RTGS or IMPS transfers.
+- **Description**: Check an IFSC for length, bank letters and the fixed zero. Names larger and merged banks. No branch look-up.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/ifsc-code-validator.md
 
 #### [UPI ID Validator & Pay Link](https://sopkit.space/upi-id-validator/)
-- **Description**: Validate a UPI ID (VPA) format and generate a shareable upi://pay link with optional amount.
+- **Description**: Check the pattern of a UPI ID and make a payment link or QR code. It cannot tell whether the ID exists.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/upi-id-validator.md
 
 #### [Indian Number Formatter](https://sopkit.space/indian-number-formatter/)
-- **Description**: Format numbers with Indian lakh-crore digit grouping and read the shorthand instantly.
+- **Description**: Write numbers with Indian commas and see them in lakh, crore, million and billion, and in words.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/indian-number-formatter.md
 
 #### [Data Size Converter](https://sopkit.space/data-size-converter/)
@@ -2383,11 +2460,11 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/data-size-converter.md
 
 #### [Paper Size Converter](https://sopkit.space/paper-size-converter/)
-- **Description**: Exact A4, A3, A5, Letter and Legal dimensions in mm, cm, inches and pixels at any DPI.
+- **Description**: A4, Letter and 25 more paper sizes in mm, inches and pixels at any DPI, plus copier percentages.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/paper-size-converter.md
 
 #### [Typing Speed Test](https://sopkit.space/typing-speed-test/)
-- **Description**: Measure typing speed in words per minute with live accuracy on three practice paragraphs.
+- **Description**: English typing test of 1, 2, 5 or 10 minutes with net speed, accuracy and a list of mistakes.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/typing-speed-test.md
 
 #### [Mic Test](https://sopkit.space/mic-test/)
@@ -2450,10 +2527,12 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/meta-tag-checker.md
 
 #### [Domain Name Generator](https://sopkit.space/domain-name-generator/)
-- **Description**: Generate short, brandable domain name ideas for your startup, SaaS, or blog instantly for free.
+- **Description**: Turn one to three words into domain names a registrar accepts, with up to 12 endings, and copy the list to check.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/domain-name-generator.md
 
 #### [Website Cost Calculator](https://sopkit.space/website-cost-calculator/)
-- **Description**: Estimate how much a website may cost based on pages, design quality, and features like ecommerce.
+- **Description**: Budget a website from your own hourly rate and hours, with a reserve, yearly costs and the first-year total.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/website-cost-calculator.md
 
 #### [SEO Title & Description Generator](https://sopkit.space/seo-title-meta-description-generator/)
 - **Description**: Draft titles and meta descriptions from your own words for seven kinds of page, each measured in pixels.
@@ -2476,10 +2555,12 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/twitter-card-generator.md
 
 #### [XML Sitemap Generator](https://sopkit.space/sitemap-generator/)
-- **Description**: Create a sitemap from page URLs and optional metadata
+- **Description**: Turn a list of page addresses into a valid sitemap.xml, with a date for each page. Splits lists over 50,000 URLs.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/sitemap-generator.md
 
 #### [XML Sitemap Validator](https://sopkit.space/xml-sitemap-validator/)
-- **Description**: Check sitemap structure, URL scope and size limits
+- **Description**: Check sitemap.xml, .gz or a sitemap index and see every problem with its entry number.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/xml-sitemap-validator.md
 
 #### [Heading Structure Checker](https://sopkit.space/heading-hierarchy/)
 - **Description**: Paste HTML to see the H1 to H6 outline with skipped levels and empty headings marked.
@@ -2502,16 +2583,20 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/llms-txt-generator.md
 
 #### [robots.txt Generator](https://sopkit.space/robots-txt-generator/)
-- **Description**: Build a robots.txt file with crawler rules and sitemap URLs
+- **Description**: Write a robots.txt file: block folders, allow exceptions, add a sitemap and choose what AI crawlers may read.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/robots-txt-generator.md
 
 #### [robots.txt Tester](https://sopkit.space/robots-txt-tester/)
-- **Description**: Test a URL and crawler against pasted robots.txt rules
+- **Description**: Test an address against robots.txt with the RFC 9309 rules and see which line blocks or allows it.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/robots-txt-tester.md
 
 #### [JSON-LD Builder](https://sopkit.space/json-ld-builder/)
-- **Description**: Build a Schema.org entity from JSON properties
+- **Description**: Fill in a form and copy JSON-LD for articles, products, local businesses, events, recipes, videos and jobs.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/json-ld-builder.md
 
 #### [JSON-LD Structure Checker](https://sopkit.space/json-ld-checker/)
-- **Description**: Inspect JSON-LD entities and common Schema.org fields without fetching contexts
+- **Description**: Paste JSON-LD or page HTML and see missing required fields, unreadable values and retired result types.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/json-ld-checker.md
 
 #### [Google SERP Preview](https://sopkit.space/serp-snippet-preview/)
 - **Description**: Preview a title and meta description as a Google result and see, in pixels, where the text would be cut.
@@ -2521,70 +2606,63 @@ RSS: https://sopkit.space/feed.xml
 ### AI Prompt Tools Tools
 
 #### [Midjourney Prompt Builder](https://sopkit.space/midjourney-prompt-builder/)
-- **Description**: Create high-quality Midjourney prompts with aspect ratio, style, camera angles, lighting, and version parameters instantly. Free online helper for AI artists.
+- **Description**: Build a Midjourney prompt whose parameters are valid for the version you use, for the website or Discord.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/midjourney-prompt-builder.md
 
-#### [AI Persona & System Prompt Generator](https://sopkit.space/ai-persona-prompt-generator/)
-- **Description**: Generate optimized system prompts and expert personas for ChatGPT, Claude, and Gemini. Choose roles, tone, and formatting constraints for better AI replies.
+#### [AI Prompt Checklist](https://sopkit.space/ai-prompt-improver/)
+- **Description**: Check a prompt for five usual parts and add placeholders for the ones it lacks.
 
-#### [AI Prompt Improver](https://sopkit.space/ai-prompt-improver/)
-- **Description**: Score any AI prompt on role, context, constraints, and output format, then rewrite it with proven frameworks like RTF and TAG in one click. Free and 100% browser-based.
-
-#### [AI Token Counter & Cost Calculator](https://sopkit.space/ai-token-counter/)
-- **Description**: Paste a prompt to estimate its token count and cost against a price table for GPT, Claude, Gemini and Llama models, including a batch tab for lists.
+#### [AI Token Counter](https://sopkit.space/ai-token-counter/)
+- **Description**: Count tokens exactly for OpenAI models, estimate for Claude and Gemini, and work out the cost from a price you enter.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/ai-token-counter.md
 
 #### [Prompt Template Generator](https://sopkit.space/prompt-template-generator/)
-- **Description**: Compose reusable AI prompt templates with {{variable}} placeholders: choose a preset, fill in your values and copy the rendered prompt for later.
+- **Description**: Write a prompt with {{variables}}, fill in the boxes and copy the finished text. Seven filled templates to start from.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/prompt-template-generator.md
 
 #### [Negative Prompt Generator](https://sopkit.space/negative-prompt-generator/)
-- **Description**: Compose effective negative prompts for Stable Diffusion, Midjourney, and Flux from categorized lists covering artifacts, anatomy, quality, and style terms.
-
-#### [AI Image Prompt Extender](https://sopkit.space/image-prompt-extender/)
-- **Description**: Extend image prompts with curated style, lighting, camera, mood, and detail modifiers for Midjourney, Stable Diffusion, DALL·E, and Flux.
+- **Description**: Choose what to leave out of a picture and copy it for Stable Diffusion, Midjourney or FLUX.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/negative-prompt-generator.md
 
 #### [LLM Output Cleaner](https://sopkit.space/llm-output-cleaner/)
-- **Description**: Strip markdown code fences, chat prefixes, and stray artifacts from AI output. Extract clean JSON, markdown, or plain text in one click, entirely offline.
+- **Description**: Remove code fences, chat phrases, Markdown marks and invisible characters from AI answers, or pull out the JSON.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/llm-output-cleaner.md
 
 #### [Text Chunk Splitter for RAG](https://sopkit.space/text-chunk-splitter/)
-- **Description**: Split long documents into overlapping chunks by tokens, words, or characters for RAG pipelines and embedding APIs. Paragraph-aware splitting with instant export.
+- **Description**: Split long text for RAG or chat limits into chunks that never pass the size you set, with overlap.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/text-chunk-splitter.md
 
 #### [Few-Shot Prompt Formatter](https://sopkit.space/few-shot-formatter/)
-- **Description**: Convert example input/output pairs into clean few-shot prompt blocks with numbered turns, XML tags, or markdown separators for better model performance.
-
-#### [Prompt A/B Comparator](https://sopkit.space/prompt-a-b-comparator/)
-- **Description**: Compare two AI prompts side by side with word-level diffs, token estimates, and structure scores to see exactly what changed between versions.
+- **Description**: Format input and output examples as text, XML, Markdown or chat JSON.
 
 #### [XML Prompt Formatter for Claude](https://sopkit.space/xml-prompt-formatter/)
-- **Description**: Structure prompts with XML tags for Claude models: wrap context, instructions, examples, and thinking sections in tags, then copy the organized result.
+- **Description**: Structure a prompt with XML tags, or paste one and find tags that are not closed.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/xml-prompt-formatter.md
 
 
 ### Other Tools Tools
 
 #### [Newly Added Tools](https://sopkit.space/new-tools/)
-- **Description**: Track newly added tools, release updates, and codebase expansion history of SopKit.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/new-tools.md
+- **Description**: What was added, fixed or merged on SopKit, newest first.
 
 #### [About](https://sopkit.space/about/)
-- **Description**: Why SopKit exists, how a browser-first toolkit grew, the privacy principles behind it and the approach taken to keep every utility useful.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/about.md
+- **Description**: Who runs SopKit, what happens to your files, who pays for the site and how far you can rely on a result.
 
 #### [Blog](https://sopkit.space/blog/)
 - **Description**: Tool tutorials, comparisons, privacy notes and productivity walkthroughs from the SopKit team, listed with publish dates and reading times.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/blog.md
 
 #### [Contact](https://sopkit.space/contact/)
-- **Description**: Every way to reach the team: email support for tool requests and feedback, or the GitHub tracker for bug reports and code contributions.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/contact.md
+- **Description**: Write by e-mail or on GitHub, what to include, and what not to send.
 
 #### [Search All Tools](https://sopkit.space/search/)
 - **Description**: Start typing in one search box or filter by category to narrow the whole SopKit library down to the converter, calculator or checker you need.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/search.md
 
-#### [Fun Generators](https://sopkit.space/generators/)
-- **Description**: Create viral content with AI-powered fun generators.
+#### [Generators](https://sopkit.space/generators/)
+- **Description**: Drafts of letters, receipts, bios, names and pictures to finish yourself.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/generators.md
 
 #### [Developer Tools](https://sopkit.space/developer-tools/)
-- **Description**: Format JSON, generate hashes, and developer utilities.
+- **Description**: Format, convert, encode and test code and data in your browser.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/developer-tools.md
 
 
@@ -2592,42 +2670,33 @@ RSS: https://sopkit.space/feed.xml
 
 #### [Free Privacy Policy Online](https://sopkit.space/privacy/)
 - **Description**: The SopKit privacy policy in plain language: what is collected, which tools run locally, which call outside services, and the consent choices you keep.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/privacy.md
 
 #### [Free Terms of Use Online](https://sopkit.space/terms/)
 - **Description**: Read the SopKit Terms of Use. Our privacy-first online toolkit is free, browser-based, and available without registration.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/terms.md
 
 
 ### Guides & Comparisons Tools
 
 #### [Best Free Tools for Students (2026)](https://sopkit.space/best-free-tools-for-students/)
-- **Description**: Discover the best free tools for students in 2026. Improve writing, formatting, assignments, and study productivity with no-signup online tools.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/best-free-tools-for-students.md
+- **Description**: Free tools for a student's year: attendance, marks, assignments, exam forms and notes, with the limits of each.
 
 #### [Tools for Developers - Free Online Stack](https://sopkit.space/tools-for-developers/)
-- **Description**: A practical collection of free tools for developers: JSON utilities, encoding, text transformers, validators, and conversion helpers.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/tools-for-developers.md
+- **Description**: Developer tools sorted by the problem you have, with what each one does not check.
 
 #### [AI Tools Alternatives Free - Practical Picks](https://sopkit.space/ai-tools-alternatives-free/)
-- **Description**: Explore free AI tool alternatives for writing, image creation, voice generation, and content ideation without subscriptions.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/ai-tools-alternatives-free.md
+- **Description**: Free ways to do what paid AI tools sell: writing, pictures, voices and transcripts, with their limits.
 
 #### [Best Free Alternative to ChatGPT for Daily Tasks](https://sopkit.space/best-free-alternative-to-chatgpt/)
-- **Description**: Looking for a free ChatGPT alternative? Build a focused stack for writing, metadata, image generation, and voice tasks with free online tools.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/best-free-alternative-to-chatgpt.md
+- **Description**: Small daily tasks that need no chatbot, and the free chat services for those that do.
 
 #### [Top 10 JSON Tools Online for Faster Developer Workflows](https://sopkit.space/top-10-json-tools-online/)
-- **Description**: A practical list of the top 10 JSON tools online for formatting, validation, conversion, and schema-ready payload workflows.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/top-10-json-tools-online.md
+- **Description**: Ten JSON jobs, one page for each, and what every one of them misses.
 
 #### [How to Format JSON Properly (Without Breaking Data)](https://sopkit.space/how-to-format-json-properly/)
-- **Description**: Learn how to format JSON correctly with a simple workflow for validation, cleanup, and conversion-safe output.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/how-to-format-json-properly.md
+- **Description**: Check first, indent second, minify last: how to format JSON without changing a value.
 
 #### [Best Free Converters in 2026 (File, Data, and Media)](https://sopkit.space/best-free-converters-in-2026/)
-- **Description**: A 2026 guide to the strongest no-cost converters for files, data and media, comparing JSON, CSV and XML swaps plus image and document conversion.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/best-free-converters-in-2026.md
+- **Description**: One free converter for each kind of file, and what every conversion loses.
 
 
 ### Blog Tools
@@ -2644,11 +2713,12 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/number-to-words-converter.md
 
 #### [Date Difference Calculator](https://sopkit.space/date-difference-calculator/)
-- **Description**: Calculate the exact duration between two dates in years, months, weeks, days, hours, and minutes.
+- **Description**: Days between two dates, with or without the last day, and the same gap in weeks, months and weekdays.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/date-difference-calculator.md
 
 #### [Working Days Calculator](https://sopkit.space/working-days-calculator/)
-- **Description**: Calculate the number of working days or business days between two dates, excluding weekends and holidays.
+- **Description**: Count working days between two dates, or find a date, with your own days off and holidays.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/working-days-calculator.md
 
 #### [CGPA to GPA Converter (4.0 Scale)](https://sopkit.space/gpa-to-4-scale-converter/)
 - **Description**: Convert a 10-point CGPA or percentage to a US 4.0 GPA by two named methods, or course by course.
@@ -2671,11 +2741,11 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/invoice-generator-india.md
 
 #### [EMI Calculator for Loans](https://sopkit.space/emi-calculator/)
-- **Description**: Calculate monthly EMI, total interest, and repayment amount for home loans, car loans, and personal loans.
+- **Description**: Monthly EMI, total interest and the balance after each year for a home, car or personal loan.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/emi-calculator.md
 
-#### [SIP Calculator India](https://sopkit.space/sip-calculator/)
-- **Description**: Calculate estimated SIP returns and wealth growth for mutual fund investments online for free.
+#### [SIP Calculator](https://sopkit.space/sip-calculator/)
+- **Description**: What a monthly SIP could be worth, with the gain, a CAGR version and the value after each year.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/sip-calculator.md
 
 #### [FD Calculator India](https://sopkit.space/fd-calculator-india/)
@@ -2687,7 +2757,7 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/salary-calculator-india.md
 
 #### [75% Attendance Calculator](https://sopkit.space/75-attendance-calculator/)
-- **Description**: Calculate how many classes you need to attend or can safely skip to maintain a minimum 75% attendance rate.
+- **Description**: See your attendance, how many classes you can still miss, or how many you must attend to get back to 75%.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/75-attendance-calculator.md
 
 #### [SGPA Calculator](https://sopkit.space/sgpa-calculator/)
@@ -2699,7 +2769,7 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/cgpa-calculator.md
 
 #### [CGPA to Percentage Calculator](https://sopkit.space/cgpa-to-percentage-calculator/)
-- **Description**: Convert your CGPA to equivalent percentage marks using standard university formulas (like CBSE 9.5x).
+- **Description**: Turn a CGPA into a percentage with the rule your university publishes, or work back from a percentage.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/cgpa-to-percentage-calculator.md
 
 #### [Required Marks Calculator](https://sopkit.space/required-marks-calculator/)
@@ -2719,7 +2789,7 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/tile-calculator.md
 
 #### [Compound Interest Calculator](https://sopkit.space/compound-interest-calculator/)
-- **Description**: Calculate compound interest and future value with regular contributions. See how your savings or investments grow over time, free and instant.
+- **Description**: Future value and interest with yearly to daily compounding and regular additions, year by year.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/compound-interest-calculator.md
 
 #### [Mortgage Calculator](https://sopkit.space/mortgage-calculator/)
@@ -2731,7 +2801,8 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/car-loan-calculator.md
 
 #### [ROI Calculator](https://sopkit.space/roi-calculator/)
-- **Description**: Calculate return on investment, net gain, and annualized ROI from your initial and final values. Free investment return calculator.
+- **Description**: Return on investment with income included, as a total and as a yearly rate.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/roi-calculator.md
 
 #### [Savings Goal Calculator](https://sopkit.space/savings-goal-calculator/)
 - **Description**: The monthly deposit that reaches a goal on time, or how long a fixed deposit takes, with interest.
@@ -2742,11 +2813,12 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/tip-calculator.md
 
 #### [BMI Calculator](https://sopkit.space/bmi-calculator/)
-- **Description**: Turn weight in kilograms and height in centimetres into a BMI number and its weight category, with a reminder that the figure ignores body composition.
+- **Description**: Adult BMI from kg and cm or pounds and feet, with the WHO class, the Indian cut-offs and the normal weight for your height.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/bmi-calculator.md
 
 #### [Fuel Cost Calculator](https://sopkit.space/fuel-cost-calculator/)
-- **Description**: Estimate the fuel needed and total cost for a trip from distance, fuel economy, and price per litre. Free trip fuel cost calculator.
+- **Description**: Fuel and money for a trip from distance, mileage and price, with return trip and a split between people.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/fuel-cost-calculator.md
 
 #### [Inflation Calculator](https://sopkit.space/inflation-calculator/)
 - **Description**: Compare US dollars across years with CPI data, project future prices, or find the average rate.
@@ -2781,26 +2853,27 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/protein-intake-calculator.md
 
 #### [Daily Water Intake Calculator](https://sopkit.space/water-intake-calculator/)
-- **Description**: Plan daily hydration around your body weight, adding extra millilitres and fluid ounces for every half hour of exercise you record during the day.
+- **Description**: How much to drink a day by US, EU and Indian guidelines, with a check of the sweat lost in training.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/water-intake-calculator.md
 
 #### [Profit Margin Calculator](https://sopkit.space/profit-margin-calculator/)
 - **Description**: Get margin, markup and profit from cost and price, or find the price for the margin you want.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/profit-margin-calculator.md
 
-#### [Income Tax Calculator FY 2026-27](https://sopkit.space/income-tax-calculator/)
-- **Description**: Calculate and compare your income tax under the Old vs New Tax Regimes for FY 2026-27 (AY 2027-28). Compare deductions, rebates, and slabs to find the optimal regime.
+#### [Income Tax Calculator 2026-27](https://sopkit.space/income-tax-calculator/)
+- **Description**: Compare tax in the old and new regime for 2026-27 and see how many deductions the old one needs.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/income-tax-calculator.md
 
 #### [Freelance Hourly Rate Calculator](https://sopkit.space/freelance-hourly-rate-calculator/)
-- **Description**: Calculate your target freelance hourly rate, daily rate, and monthly retainers based on desired annual salary, business expenses, taxes, and billable hours.
+- **Description**: Hourly and day rate a freelancer needs from take-home pay, costs, tax, weeks off and billable hours.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/freelance-hourly-rate-calculator.md
 
 #### [HRA Exemption Calculator](https://sopkit.space/hra-exemption-calculator/)
-- **Description**: Work out how much of your house rent allowance is tax-exempt under the old regime, using the least-of-three rule and the FY 2026-27 city list.
+- **Description**: How much of your house rent allowance is tax-free under the old regime, with all three limits shown.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/hra-exemption-calculator.md
 
 #### [PPF Calculator](https://sopkit.space/ppf-calculator/)
-- **Description**: Project your Public Provident Fund maturity value from a yearly deposit and the current rate, with 5-year extensions and a year-by-year table.
+- **Description**: PPF maturity amount at 7.1% for 15 to 30 years, with April, monthly or March deposits.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/ppf-calculator.md
 
 #### [Step-Up SIP Calculator](https://sopkit.space/step-up-sip-calculator/)
@@ -2808,7 +2881,7 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/step-up-sip-calculator.md
 
 #### [CAGR Calculator](https://sopkit.space/cagr-calculator/)
-- **Description**: Find the compound annual growth rate between two values over any number of years or between two dates, or project a value at a given CAGR.
+- **Description**: Find the compound annual growth rate between two values, or project a value at a given CAGR.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/cagr-calculator.md
 
 #### [Percentage Change Calculator](https://sopkit.space/percentage-change/)
@@ -2816,7 +2889,8 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/percentage-change.md
 
 #### [Ratio Calculator](https://sopkit.space/ratio-calculator/)
-- **Description**: Simplify ratios and solve a : b = c : x
+- **Description**: Simplify a ratio, find a missing number, or split an amount. Takes decimals and fractions and shows the working.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/ratio-calculator.md
 
 #### [Time Calculator](https://sopkit.space/time-calculator/)
 - **Description**: Add up a list of times in hours, minutes and seconds, take away breaks, and see decimal hours.
@@ -2842,8 +2916,9 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Add VAT to a net price or take it out of a gross price, at the UK 20% and 5% rates or your own.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/vat-calculator.md
 
-#### [Weighted Average](https://sopkit.space/weighted-average/)
-- **Description**: Average where each value has a weight
+#### [Weighted Average Calculator](https://sopkit.space/weighted-average/)
+- **Description**: Average of values with weights, typed in rows or pasted from a sheet, with the working written out.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/weighted-average.md
 
 #### [Prime Number Checker](https://sopkit.space/prime-checker/)
 - **Description**: Check whether a number of up to 20 digits is prime and see its factors and divisors.
@@ -2877,8 +2952,9 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Add, subtract, multiply and divide fractions, mixed numbers and decimals, with the working shown.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/fraction-calculator.md
 
-#### [Week Number](https://sopkit.space/week-number/)
-- **Description**: ISO week number, day of year and week date ranges
+#### [Week Number Calculator](https://sopkit.space/week-number/)
+- **Description**: ISO and US week number of any date, the dates of any week, and all weeks of a year in a table.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/week-number.md
 
 #### [Duration Calculator](https://sopkit.space/duration-calculator/)
 - **Description**: Find the hours and minutes between two times or two dates, past midnight and minus a break.
@@ -2901,23 +2977,23 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/grade-calculator.md
 
 #### [NPS Calculator](https://sopkit.space/nps-calculator/)
-- **Description**: Project your National Pension System corpus at 60 from monthly contributions, with the 60% lump sum and 40% annuity pension split.
+- **Description**: NPS corpus, tax-free and taxable lump sum and monthly pension under the exit rules of December 2025.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/nps-calculator.md
 
 #### [Sukanya Samriddhi Yojana Calculator](https://sopkit.space/sukanya-samriddhi-yojana-calculator/)
-- **Description**: Calculate SSY maturity value with 15 years of deposits, the Rs 1.5 lakh yearly cap and government interest rate.
+- **Description**: SSY maturity amount after 21 years for yearly or monthly deposits, with interest for every year.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/sukanya-samriddhi-yojana-calculator.md
 
 #### [Notice Period Calculator](https://sopkit.space/notice-period-calculator/)
-- **Description**: Find your last working day from resignation date and notice days, plus the buyout cost of leaving early.
+- **Description**: Last day of notice in days or months, counted your way, and the pay for days you do not work.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/notice-period-calculator.md
 
 #### [Salary Hike Calculator](https://sopkit.space/salary-hike-calculator/)
-- **Description**: See your new CTC after a hike percentage, the monthly gain, and what the same hike compounds to over years.
+- **Description**: New salary after a hike, or the hike percentage between two salaries, before and after income tax.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/salary-hike-calculator.md
 
 #### [Marks to Percentage Calculator](https://sopkit.space/marks-to-percentage-calculator/)
-- **Description**: Add subject-wise marks to get total, percentage and division for board, semester and entrance results.
+- **Description**: Add subject marks to get the total and percentage, for all subjects or only your best four or five.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/marks-to-percentage-calculator.md
 
 #### [SWP Calculator](https://sopkit.space/swp-calculator/)
@@ -2948,7 +3024,7 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/ssc-photo-resizer.md
 
 #### [Signature Resizer Under 20KB](https://sopkit.space/signature-resizer-under-20kb/)
-- **Description**: Resize and compress signatures under 20KB for exam forms, job applications, and government portals. Free browser-based signature compressor.
+- **Description**: Turn a photo of your signature into a white-background JPG under 20 KB, with the SSC and IBPS values ready.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/signature-resizer-under-20kb.md
 
 #### [NEET Photo, Signature and Fingerprint Resizer](https://sopkit.space/neet-photo-resizer/)
@@ -3026,95 +3102,104 @@ RSS: https://sopkit.space/feed.xml
 ### Privacy & Security Tools Tools
 
 #### [PII Scrubber](https://sopkit.space/pii-scrubber/)
-- **Description**: Remove personal information from text before sending to AI. Scrub emails, phone numbers, SSNs, credit cards, and API keys locally.
+- **Description**: Replace emails, phone numbers, cards, PAN, Aadhaar and API keys in a text with placeholders, and put the originals back later.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pii-scrubber.md
 
 #### [Email Subject Line Tester](https://sopkit.space/email-subject-line-tester/)
-- **Description**: Score email subject lines for open rate potential, spam risk, length, and clarity. Get instant feedback and improvement suggestions.
+- **Description**: See a subject line and preview text in a phone and desktop inbox, with notes on length, capitals, false Re: and merge fields.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/email-subject-line-tester.md
 
-#### [AI Text Detector](https://sopkit.space/ai-text-detector/)
-- **Description**: Paste at least a couple of sentences to get a rough AI-likelihood percentage, calculated from sentence rhythm, stock phrase spotting and word variety.
+#### [AI Phrase and Rhythm Counter](https://sopkit.space/ai-text-detector/)
+- **Description**: Counts stock phrases and sentence lengths in your draft. It cannot tell who or what wrote a text.
 
 #### [Email Validator](https://sopkit.space/email-validator/)
-- **Description**: Run an address through three checks: syntax against a practical pattern, a list of known throwaway domains and a live MX lookup via Google's DNS resolver.
+- **Description**: Check up to 50 email addresses for spelling, typing errors in the domain and a mail server that takes mail.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/email-validator.md
 
-#### [Spam Word Checker](https://sopkit.space/spam-word-checker/)
-- **Description**: Scan email copy for spam trigger words. Get a spam score and suggestions to improve deliverability before sending.
+#### [Spam Word and Spam Score Checker](https://sopkit.space/spam-word-checker/)
+- **Description**: See which SpamAssassin wording rules an email breaks, with the real points out of 5, and mark common trigger words.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/spam-word-checker.md
 
-#### [Phishing URL Checker](https://sopkit.space/phishing-url-checker/)
-- **Description**: Check a suspicious link for brand lookalikes, raw IP hosts, punycode tricks, hyphen counts and risky TLDs, then read the risk score and flags.
+#### [Phishing Link Checker](https://sopkit.space/phishing-url-checker/)
+- **Description**: See which domain a suspicious link really opens and which tricks it uses. The link is never opened.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/phishing-url-checker.md
 
 #### [Password Strength Checker](https://sopkit.space/password-strength-checker/)
-- **Description**: See how a password scores out of 100 on length, character variety and pattern checks, with pointed suggestions for the exact weaknesses found.
+- **Description**: See how many guesses a password would survive and which words, dates or patterns weaken it.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/password-strength-checker.md
 
 #### [Security Headers Checker](https://sopkit.space/security-headers-checker/)
-- **Description**: Analyze website security headers like CSP, HSTS, X-Frame-Options, and more. Get a security score and recommendations for free.
+- **Description**: Check the security headers of a live site or pasted headers, and see which values browsers ignore.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/security-headers-checker.md
 
 #### [SSL Certificate Checker](https://sopkit.space/ssl-certificate-checker/)
-- **Description**: Check SSL certificate details, validity, and chain for any website. Verify issuer, expiration, and encryption strength privately.
+- **Description**: See when a site's SSL certificate expires, who issued it, which names it covers and why a browser would refuse it.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/ssl-certificate-checker.md
 
-#### [Domain Reputation Checker](https://sopkit.space/domain-reputation-checker/)
-- **Description**: Check domain reputation, age, and safety status. Analyze if a website is trustworthy, blacklisted, or suspicious.
+#### [Domain Age and Reputation Checker](https://sopkit.space/domain-reputation-checker/)
+- **Description**: See when a domain was registered, by which registrar, until when, and whether Cloudflare lists it as malware or phishing.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/domain-reputation-checker.md
 
-#### [Cookie Consent Generator](https://sopkit.space/cookie-consent-generator/)
-- **Description**: Generate GDPR-compliant cookie consent banners and privacy notices for your website. Customize styles and export code.
+#### [Cookie Consent Banner Generator](https://sopkit.space/cookie-consent-generator/)
+- **Description**: Create a cookie banner that keeps marked scripts off until the visitor agrees, with equal accept and reject buttons.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/cookie-consent-generator.md
 
-#### [GDPR Compliance Checker](https://sopkit.space/gdpr-compliance-checker/)
-- **Description**: Check your website for GDPR compliance issues. Analyze privacy policy, cookie consent, data collection, and user rights — privately.
+#### [GDPR Checklist and Privacy Policy Checker](https://sopkit.space/gdpr-compliance-checker/)
+- **Description**: Work through 16 GDPR duties with their articles, and scan a privacy policy for the points of Article 13.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/gdpr-compliance-checker.md
 
 #### [Data Retention Policy Generator](https://sopkit.space/data-retention-policy-generator/)
-- **Description**: Generate a data retention policy for your business. Customize by industry, data types, and jurisdiction — export in minutes.
+- **Description**: Draft a data retention policy with legal periods and their sources for India, the UK and the US. Your own decisions stay open.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/data-retention-policy-generator.md
 
 #### [Email Header Analyzer](https://sopkit.space/email-header-analyzer/)
-- **Description**: Analyze email headers for deliverability issues, spoofing, and routing problems. Inspect SPF, DKIM, DMARC, and IP paths.
+- **Description**: Paste an email header to see SPF, DKIM and DMARC results, whether they match the sender, and the delay at each server.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/email-header-analyzer.md
 
-#### [AI Image Detector](https://sopkit.space/ai-image-detector/)
-- **Description**: Load a picture to get a rough synthetic-image score that considers file format, resolution, aspect ratio and file size relative to dimensions.
+#### [AI Image Label Checker](https://sopkit.space/ai-image-detector/)
+- **Description**: Read the labels inside an image that say it was made with AI: Content Credentials, IPTC source type, Stable Diffusion prompts.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/ai-image-detector.md
 
 #### [Data Breach Checker](https://sopkit.space/data-breach-checker/)
-- **Description**: Check a password against Have I Been Pwned using k-anonymity and an email address against the XposedOrNot breach database.
+- **Description**: Check a password against Have I Been Pwned without sending it, and an email address against the XposedOrNot breach list.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/data-breach-checker.md
 
-#### [Email Deliverability Checker](https://sopkit.space/email-deliverability-checker/)
-- **Description**: Check email deliverability by analyzing SPF, DKIM, and DMARC records. Ensure your emails reach the inbox, not spam.
+#### [SPF, DKIM and DMARC Checker](https://sopkit.space/email-deliverability-checker/)
+- **Description**: Read a domain's SPF, DKIM and DMARC records, count SPF lookups and see what to fix.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/email-deliverability-checker.md
 
-#### [Privacy Policy Auditor](https://sopkit.space/privacy-policy-auditor/)
-- **Description**: Audit your privacy policy for GDPR, CCPA, and other regulation compliance. Get a checklist and improvement suggestions.
+#### [HTML Email Preview](https://sopkit.space/email-preview-generator/)
+- **Description**: Preview HTML email at phone and desktop width, on dark and without pictures, and see which code Gmail removes.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/email-preview-generator.md
 
-#### [Email Preview Generator](https://sopkit.space/email-preview-generator/)
-- **Description**: Generate email previews across desktop, mobile, and dark mode. Test how your email looks in different clients before sending.
+#### [Data Breach Notification Generator](https://sopkit.space/breach-notification-generator/)
+- **Description**: Draft a data breach notice under GDPR Articles 33 and 34 or India's DPDP rule 7, with the end of the 72 hours.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/breach-notification-generator.md
 
-#### [Spam Score Checker](https://sopkit.space/spam-score-checker/)
-- **Description**: Check the spam score of your email or message. Analyze content, links, and formatting for deliverability issues.
-
-#### [Consent Management Generator](https://sopkit.space/consent-management-generator/)
-- **Description**: Generate consent management banners and preference centers for GDPR and CCPA compliance. Export customizable code.
-
-#### [Breach Notification Generator](https://sopkit.space/breach-notification-generator/)
-- **Description**: Generate data breach notification templates for customers, regulators, and internal teams. Compliant with GDPR and state laws.
-
-#### [Data Anonymization Report Generator](https://sopkit.space/data-anonymization-report-generator/)
-- **Description**: Generate data anonymization reports for GDPR Article 25 compliance. Document anonymization techniques and risk assessments.
+#### [Anonymisation Record Template](https://sopkit.space/data-anonymization-report-generator/)
+- **Description**: A form to record how each field of a data set was treated. It does not test your data.
 
 
 ### Extraction Tools Tools
 
 #### [URL Extractor](https://sopkit.space/url-extractor/)
-- **Description**: Harvest every link from pasted text, Markdown, HTML or logs, normalise bare domains, flag invalid entries, remove duplicates and export the list.
+- **Description**: Get every link out of a text, chat, Markdown file or log, each one once, and save the list.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/url-extractor.md
 
 #### [Email Extractor](https://sopkit.space/email-extractor/)
-- **Description**: Extract email addresses from pasted text, contact lists, HTML, Markdown, and documents. Normalize, deduplicate, group by domain, and export clean results locally.
+- **Description**: Collect the e-mail addresses in a text, mail thread or HTML page, each one once, as TXT or CSV.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/email-extractor.md
 
 #### [Phone Number Extractor](https://sopkit.space/phone-number-extractor/)
-- **Description**: Extract phone-number-like sequences from notes, logs, contact lists, and copied text. Preserve source formatting while reporting digit counts and exporting results.
+- **Description**: Find Indian, US, UK and other phone numbers in a text and save them as written or as digits only.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/phone-number-extractor.md
 
 #### [IP Address Extractor](https://sopkit.space/ip-address-extractor/)
-- **Description**: Extract IPv4 and IPv6 addresses from server logs, headers, diagnostics, and text. Classify matches and export a compact network inventory locally.
+- **Description**: List the IPv4 and IPv6 addresses in a log or mail header, each with its kind, such as public or private.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/ip-address-extractor.md
 
 #### [Domain Extractor](https://sopkit.space/domain-extractor/)
-- **Description**: Extract hostnames from URLs and email addresses, remove common www prefixes, deduplicate domains, sort them, and export a clean domain inventory.
+- **Description**: Turn links and e-mail addresses into a list of domains, as full host names or as registered domains.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/domain-extractor.md
 
 #### [HTML Link Extractor](https://sopkit.space/html-link-extractor/)
@@ -3122,11 +3207,11 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/html-link-extractor.md
 
 #### [HTML Image Extractor](https://sopkit.space/html-image-extractor/)
-- **Description**: Extract image URLs from HTML img tags, srcset, picture sources, Open Graph image tags, and Twitter image metadata for audits and research.
+- **Description**: List every image address in HTML: img, srcset, lazy-loaded pictures, inline backgrounds and og:image.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/html-image-extractor.md
 
 #### [HTML Metadata Extractor](https://sopkit.space/html-meta-extractor/)
-- **Description**: Inspect HTML title, description, canonical, robots, Open Graph, Twitter cards, favicon, language, theme color, and heading content in a structured list.
+- **Description**: Paste HTML and list the title, meta tags, canonical, Open Graph, JSON-LD types and headings h1 to h3.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/html-meta-extractor.md
 
 #### [JSONPath Tester](https://sopkit.space/json-path-extractor/)
@@ -3134,7 +3219,7 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/json-path-extractor.md
 
 #### [Regex Extractor](https://sopkit.space/regex-extractor/)
-- **Description**: Run custom regular expressions against text, inspect capture groups and character positions, use common extraction presets, and export structured matches.
+- **Description**: Pull every match of a regular expression, or one of its groups, out of a text and save it as TXT or CSV.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/regex-extractor.md
 
 #### [CSV Column Extractor](https://sopkit.space/csv-column-extractor/)
@@ -3144,8 +3229,8 @@ RSS: https://sopkit.space/feed.xml
 
 ### Data & Spreadsheets Tools
 
-#### [CSV Studio](https://sopkit.space/csv-studio/)
-- **Description**: Explore, profile, clean, chart and export tabular data
+#### [CSV Viewer and Editor](https://sopkit.space/csv-studio/)
+- **Description**: Open a CSV as a table, edit, sort and chart it, and save it without changed values.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/csv-studio.md
 
 #### [CSV Analyzer](https://sopkit.space/csv-analyzer/)
@@ -3177,7 +3262,7 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/csv-sort-filter.md
 
 #### [JSON Validator](https://sopkit.space/json-validator/)
-- **Description**: Check whether a text is valid JSON. The first fault is shown with line, column and a plain explanation.
+- **Description**: Check whether a text is valid JSON. Every fault is listed with its line, column and a plain explanation.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/json-validator.md
 
 #### [JSON Viewer](https://sopkit.space/json-viewer/)
@@ -3344,12 +3429,9 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Save each sheet of an Excel workbook as its own XLSX file, named after the sheet, or all as a ZIP.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/xlsx-split-sheets.md
 
-#### [SQLite Playground](https://sopkit.space/sqlite-playground/)
-- **Description**: Query or edit a local SQLite database and import CSV data
+#### [SQLite Viewer and Editor](https://sopkit.space/sqlite-playground/)
+- **Description**: Open a SQLite file, browse and edit its tables, run SQL and download the result.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/sqlite-playground.md
-
-#### [SQLite Database Viewer](https://sopkit.space/sqlite-viewer/)
-- **Description**: Inspect the tables, indexes and schema of a local SQLite database
 
 #### [Compare Two CSV Files by Key](https://sopkit.space/csv-compare-by-key/)
 - **Description**: Find changed cells, added rows and removed rows between two CSV files matched by an ID
@@ -3422,30 +3504,25 @@ RSS: https://sopkit.space/feed.xml
 
 ### Design & Diagrams Tools
 
-#### [Background Generator](https://sopkit.space/background-generator/)
-- **Description**: Wallpapers: mesh, gradients, noise and patterns at any size
-
 #### [Mesh Gradient Generator](https://sopkit.space/mesh-gradient-generator/)
-- **Description**: Soft, blended multi-color gradients
+- **Description**: Drag colour spots to blend a background; copy CSS or save a wallpaper up to 4096 px.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/mesh-gradient-generator.md
 
 #### [Pattern Generator](https://sopkit.space/pattern-generator/)
-- **Description**: Dots, grids, stripes, waves, checks and geometric patterns
+- **Description**: Dots, grids, stripes, checks, waves and more as CSS without a file, or as SVG and PNG.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pattern-generator.md
 
 #### [Noise Texture Generator](https://sopkit.space/noise-texture-generator/)
 - **Description**: Make a seamless grain tile as a PNG, solid or as a transparent overlay, with CSS.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/noise-texture-generator.md
 
-#### [CSS Pattern Generator](https://sopkit.space/css-pattern-generator/)
-- **Description**: Patterns you can copy as pure CSS backgrounds
-
-#### [Color Picker](https://sopkit.space/color-converter/)
-- **Description**: Pick and convert HEX, RGB, HSL, HSV and OKLCH
+#### [Color Converter](https://sopkit.space/color-converter/)
+- **Description**: Paste any color and read it as HEX, RGB, HSL, HWB, LAB, LCH, OKLAB, OKLCH, HSV and CMYK.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/color-converter.md
 
 #### [Contrast Checker](https://sopkit.space/contrast-checker/)
-- **Description**: WCAG 2 contrast ratio for text and UI
-
-#### [CSS clamp() Generator](https://sopkit.space/clamp-generator/)
-- **Description**: Fluid font sizes and spacing between two viewport widths
+- **Description**: Contrast ratio of two colors with AA and AAA results and the nearest color that passes.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/contrast-checker.md
 
 #### [PX to REM Converter](https://sopkit.space/px-to-rem/)
 - **Description**: Convert px to rem and em with any root size, one value or a whole stylesheet at a time.
@@ -3459,65 +3536,75 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: Round sizes to the nearest multiple of 8 or another grid step.
 
 #### [Golden Ratio Calculator](https://sopkit.space/golden-ratio/)
-- **Description**: Split a size by φ and build a golden type scale
+- **Description**: Split a length by 1.618 from the whole or from either part, with a drawing and a size series.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/golden-ratio.md
 
 #### [SVG Viewer](https://sopkit.space/svg-viewer/)
-- **Description**: Preview and inspect SVG safely
+- **Description**: See an SVG without running its scripts, read its size and colors, and save a cleaned copy.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/svg-viewer.md
 
 #### [Type Scale Generator](https://sopkit.space/type-scale/)
 - **Description**: Build font sizes from a base and a ratio and copy them as CSS variables.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/type-scale.md
 
 #### [Font Pairing](https://sopkit.space/font-pairing/)
-- **Description**: Try heading and body font combinations
+- **Description**: Try heading and text fonts together with your own words and copy the CSS. No font service involved.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/font-pairing.md
 
-#### [Font Preview](https://sopkit.space/font-inspector/)
-- **Description**: Preview local font files and type specimens
+#### [Font Viewer and Inspector](https://sopkit.space/font-inspector/)
+- **Description**: Open a font file, see it with your text, and read its weight, license and missing characters.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/font-inspector.md
 
 #### [SVG Optimizer](https://sopkit.space/svg-optimizer/)
 - **Description**: Make SVG files smaller while the viewBox, ids in use and animations stay intact.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/svg-optimizer.md
 
-#### [SVG Inspector](https://sopkit.space/svg-inspector/)
-- **Description**: viewBox, dimensions, elements and safety report
-
-#### [Spacing Calculator](https://sopkit.space/spacing-calculator/)
-- **Description**: px ⇄ rem and spacing scales as CSS tokens
+#### [CSS Spacing Scale Generator](https://sopkit.space/spacing-calculator/)
+- **Description**: Turn a 4 or 8 pixel base into named CSS spacing variables in rem or px.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/spacing-calculator.md
 
 #### [Text Shadow Generator](https://sopkit.space/text-shadow-generator/)
-- **Description**: Layered, 3D and neo-brutal text shadows
+- **Description**: Stack text shadows for soft, hard, neon, outline or 3D letters and copy one rule.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/text-shadow-generator.md
 
 #### [Neumorphism Generator](https://sopkit.space/neumorphism-generator/)
-- **Description**: Soft UI surfaces: flat, concave, convex, pressed
+- **Description**: Soft UI shadows from one colour: flat, convex, concave or pressed, with an edge that passes 3:1.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/neumorphism-generator.md
 
 #### [Neo-Brutalism Generator](https://sopkit.space/neo-brutalism-generator/)
-- **Description**: Thick borders, hard shadows and tactile states
+- **Description**: Hard-shadow buttons and cards with hover, press and focus states you can try.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/neo-brutalism-generator.md
 
 #### [CSS Button Generator](https://sopkit.space/css-button-generator/)
-- **Description**: Solid, outline, soft and neo-brutal buttons with hover states
+- **Description**: Buttons with hover, pressed, focus and disabled states, contrast figures and plain CSS.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/css-button-generator.md
 
 #### [CSS Blob Generator](https://sopkit.space/css-blob-generator/)
-- **Description**: Organic blob shapes with pure border-radius
+- **Description**: Organic shapes from one border-radius line, with random shapes and slow morphing.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/css-blob-generator.md
 
 #### [CSS Noise Generator](https://sopkit.space/css-noise-generator/)
-- **Description**: Grain texture as a tiny inline SVG
+- **Description**: Grain or marble texture as about 400 characters of CSS, with PNG and SVG download.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/css-noise-generator.md
 
-#### [Responsive Font Calculator](https://sopkit.space/responsive-font-calculator/)
-- **Description**: Get a clamp() font size for phones to desktops, with a size table and a zoom check.
+#### [CSS clamp() Calculator](https://sopkit.space/responsive-font-calculator/)
+- **Description**: One clamp() line for font sizes or spacing, with a size table and a zoom check.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/responsive-font-calculator.md
 
 #### [CSS Filter Generator](https://sopkit.space/css-filter-generator/)
-- **Description**: Preview CSS color and blur filters and download the generated stylesheet
+- **Description**: Brightness, contrast, sepia, hue, blur and more, tried on your picture. Copy one line.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/css-filter-generator.md
 
 #### [CSS Gradient Text Generator](https://sopkit.space/css-gradient-text-generator/)
-- **Description**: Preview gradient text and export CSS with a solid-color fallback
+- **Description**: Gradient headings with a fallback that also prints, and the lowest contrast shown.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/css-gradient-text-generator.md
 
 #### [3D Model Viewer](https://sopkit.space/3d-model-viewer/)
-- **Description**: Preview GLB, OBJ, or STL models and inspect their geometry in your browser
+- **Description**: Turn GLB, glTF, STL, OBJ, PLY and 3MF models and read their size, area and volume.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/3d-model-viewer.md
 
-#### [Mermaid Diagram Editor](https://sopkit.space/mermaid-diagram-editor/)
-- **Description**: Render Mermaid flowcharts and other supported diagrams and export SVG or PNG
+#### [Mermaid Editor](https://sopkit.space/mermaid-diagram-editor/)
+- **Description**: Type Mermaid code, see the diagram at once, and save it as SVG or PNG.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/mermaid-diagram-editor.md
 
 #### [Sequence Diagram Maker](https://sopkit.space/sequence-diagram-generator/)
@@ -3525,10 +3612,12 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/sequence-diagram-generator.md
 
 #### [CSS Flexbox Generator](https://sopkit.space/flexbox-generator/)
-- **Description**: Preview and generate CSS for a flex layout
+- **Description**: Set direction, alignment, wrap, gap and item size, see the boxes move and copy the CSS.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/flexbox-generator.md
 
 #### [CSS Grid Generator](https://sopkit.space/css-grid-generator/)
-- **Description**: Preview and generate CSS for a grid layout
+- **Description**: Draw a page layout or a wrapping card grid and copy the CSS Grid code and HTML.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/css-grid-generator.md
 
 #### [CSS Clip Path Generator](https://sopkit.space/css-clip-path-generator/)
 - **Description**: Drag points to draw a polygon, circle, ellipse or inset clip-path and copy the CSS.
@@ -3538,53 +3627,60 @@ RSS: https://sopkit.space/feed.xml
 ### Security & Crypto Tools
 
 #### [Random String Generator](https://sopkit.space/random-string/)
-- **Description**: Random strings from any character set
+- **Description**: Random strings of 1 to 4,096 characters, up to 500 at once, from ready sets or your own characters.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/random-string.md
 
 #### [Secret Key Generator](https://sopkit.space/secret-generator/)
-- **Description**: 256-bit keys as hex, Base64 or Base64URL
+- **Description**: One random key of 1 to 1,024 bytes as hex, Base64 and Base64URL, for JWT, sessions and .env files.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/secret-generator.md
 
-#### [File Hash / Checksum](https://sopkit.space/file-hash/)
-- **Description**: SHA-256, SHA-384, SHA-512 and SHA-1 of any file, verify downloads
+#### [File Checksum](https://sopkit.space/file-hash/)
+- **Description**: Compare a file with its published checksum: SHA-256, SHA-512, SHA-1, MD5 or SHA-3, any size.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/file-hash.md
 
 #### [2FA Code Generator (TOTP)](https://sopkit.space/totp-generator/)
-- **Description**: Live authenticator codes from a secret or otpauth:// link, plus setup QR codes
+- **Description**: Live 2FA codes from a Base32 secret or otpauth link, with countdown and setup QR code.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/totp-generator.md
 
 #### [Key Pair Generator](https://sopkit.space/key-pair-generator/)
-- **Description**: Ed25519, RSA and ECDSA keys as OpenSSH, PEM and JWK
+- **Description**: Ed25519, ECDSA and RSA key pairs as PEM or JWK files, made in your browser.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/key-pair-generator.md
 
 #### [SSH Key Generator](https://sopkit.space/ssh-key-generator/)
-- **Description**: id_ed25519 / id_rsa key pairs ready for ~/.ssh and GitHub
+- **Description**: SSH key pairs as OpenSSH files, id_ed25519 or id_rsa, with the public line and fingerprint.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/ssh-key-generator.md
 
 #### [RSA Key Generator](https://sopkit.space/rsa-key-generator/)
-- **Description**: 2048–4096-bit RSA keys in PEM (SPKI / PKCS#8)
+- **Description**: RSA key pairs with 2048 to 4096 bits as PEM files, in PKCS#8 or PKCS#1.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/rsa-key-generator.md
 
 #### [Encrypt Text](https://sopkit.space/encrypt-text/)
-- **Description**: Turn a message into password-protected Base64
+- **Description**: Lock a message with a password and send it as one block of letters. AES-256-GCM.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/encrypt-text.md
 
 #### [Decrypt Text](https://sopkit.space/decrypt-text/)
-- **Description**: Read a message encrypted with Encrypt Text
+- **Description**: Open a message made with Encrypt Text: paste the block and enter the password.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/decrypt-text.md
 
 #### [Encrypt File](https://sopkit.space/encrypt-file/)
-- **Description**: Lock any file with a password (AES-256-GCM)
+- **Description**: Lock any file up to 250 MB with a password. AES-256-GCM, original name restored.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/encrypt-file.md
 
 #### [Decrypt File](https://sopkit.space/decrypt-file/)
-- **Description**: Open a .enc file encrypted with Encrypt File
+- **Description**: Open a .encrypted.json file with its password and get the original back.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/decrypt-file.md
 
 #### [Passphrase Generator](https://sopkit.space/passphrase-generator/)
-- **Description**: Memorable multi-word passphrases
+- **Description**: Passphrases of 3 to 20 random words from the EFF list of 7,776, with strength and guessing time.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/passphrase-generator.md
 
 #### [Random Hex Generator](https://sopkit.space/random-hex/)
-- **Description**: Secure random hexadecimal strings
-
-#### [Random Base64 / Key Generator](https://sopkit.space/random-base64/)
-- **Description**: Secure random bytes as hex, Base64 and Base64URL
+- **Description**: Random hex by bytes or digits, up to 500 values, with capitals or 0x if needed.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/random-hex.md
 
 #### [PIN Generator](https://sopkit.space/pin-generator/)
-- **Description**: Random numeric PINs
-
-#### [AES-256-GCM Text Encryption](https://sopkit.space/aes-encrypt/)
-- **Description**: Encrypt and decrypt sensitive text locally with AES-256-GCM and PBKDF2 key derivation.
-- **Markdown Representation**: https://sopkit.space/tool-markdown/aes-encrypt.md
+- **Description**: Random PINs of 3 to 32 digits, single or as a list, without easy ones like 1234 and 1990.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/pin-generator.md
 
 
 ### Files & Archives Tools
@@ -3597,31 +3693,29 @@ RSS: https://sopkit.space/feed.xml
 - **Description**: View the bytes of any file in hex and ASCII, search them and read numbers at any offset
 - **Markdown Representation**: https://sopkit.space/tool-markdown/hex-viewer.md
 
-#### [File Inspector](https://sopkit.space/file-inspector/)
-- **Description**: Type, signature, metadata and hex for any file
-- **Markdown Representation**: https://sopkit.space/tool-markdown/file-inspector.md
-
 #### [ZIP Extractor](https://sopkit.space/zip-studio/)
-- **Description**: Browse a ZIP and extract selected files
+- **Description**: Look into a ZIP and save all or single files, also with a password
 - **Markdown Representation**: https://sopkit.space/tool-markdown/zip-studio.md
 
 #### [ZIP Creator](https://sopkit.space/zip-create/)
-- **Description**: Bundle files and folders into a ZIP
+- **Description**: Pack files or a whole folder into a ZIP, with structure, dates and names kept
+- **Markdown Representation**: https://sopkit.space/tool-markdown/zip-create.md
 
 #### [File Type Detector](https://sopkit.space/file-type-detector/)
-- **Description**: Identify a file by its contents, not its name
+- **Description**: Identify a file by its content and see whether its extension is right
+- **Markdown Representation**: https://sopkit.space/tool-markdown/file-type-detector.md
 
-#### [File Size Analyzer](https://sopkit.space/file-size-analyzer/)
-- **Description**: See what takes up space in a folder
-
-#### [Batch Rename](https://sopkit.space/batch-rename/)
-- **Description**: Rename many files with patterns, then download as ZIP
+#### [Batch Rename Files](https://sopkit.space/batch-rename/)
+- **Description**: Give many files new names with numbers, find and replace or a prefix; copies in a ZIP
+- **Markdown Representation**: https://sopkit.space/tool-markdown/batch-rename.md
 
 #### [Duplicate File Finder](https://sopkit.space/duplicate-files/)
-- **Description**: Find identical files by content hash
+- **Description**: Find identical files under any name and see how much space the copies take
+- **Markdown Representation**: https://sopkit.space/tool-markdown/duplicate-files.md
 
 #### [File Compare](https://sopkit.space/file-compare/)
-- **Description**: Check whether two files are byte-for-byte identical
+- **Description**: Check whether two files are identical and where the first difference is
+- **Markdown Representation**: https://sopkit.space/tool-markdown/file-compare.md
 
 #### [Folder Size and File Type Overview](https://sopkit.space/folder-inspector/)
 - **Description**: Count the files in a folder by type and see which subfolders and files take the most space
@@ -3697,54 +3791,67 @@ RSS: https://sopkit.space/feed.xml
 
 ### Social & Creator Tools
 
-#### [Open Graph Image (1200×630)](https://sopkit.space/og-image-maker/)
-- **Description**: Link-preview images for websites and blogs
+#### [OG Image Maker (1200 × 630)](https://sopkit.space/og-image-maker/)
+- **Description**: Make the picture that shows when a link to your page is shared
+- **Markdown Representation**: https://sopkit.space/tool-markdown/og-image-maker.md
 
-#### [Social Image Maker](https://sopkit.space/social-image-maker/)
-- **Description**: Post images for every platform, photo, background, headline
+#### [Social Media Image Maker](https://sopkit.space/social-image-maker/)
+- **Description**: One headline and photo in 22 sizes for posts, banners, stories and thumbnails
+- **Markdown Representation**: https://sopkit.space/tool-markdown/social-image-maker.md
 
-#### [Social Character Counter](https://sopkit.space/social-character-counter/)
-- **Description**: Live limits for X, Instagram, LinkedIn, TikTok, YouTube, SEO and SMS
+#### [Social Media Character Counter](https://sopkit.space/social-character-counter/)
+- **Description**: Count one post against the limits of X, Instagram, Threads, TikTok, YouTube, LinkedIn, Bluesky, Mastodon and Pinterest.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/social-character-counter.md
 
-#### [Caption Formatter](https://sopkit.space/caption-formatter/)
-- **Description**: Instagram-safe line breaks and tidy hashtags
+#### [Social Media Image Resizer](https://sopkit.space/social-image-resizer/)
+- **Description**: Fit a photo to one social media size or save all 22 as a ZIP, cropped or whole
+- **Markdown Representation**: https://sopkit.space/tool-markdown/social-image-resizer.md
 
-#### [Social Image Resizer](https://sopkit.space/social-image-resizer/)
-- **Description**: Fit a photo to any platform size with safe areas
+#### [Instagram Post Maker](https://sopkit.space/instagram-post-image/)
+- **Description**: Make a 1080 px wide Instagram post with a headline and photo, in four shapes the app keeps
+- **Markdown Representation**: https://sopkit.space/tool-markdown/instagram-post-image.md
 
-#### [Instagram Post (1080×1080)](https://sopkit.space/instagram-post-image/)
-- **Description**: Square posts
+#### [Instagram Story Maker](https://sopkit.space/instagram-story-image/)
+- **Description**: Make a story or reel cover with text between the areas the app covers
+- **Markdown Representation**: https://sopkit.space/tool-markdown/instagram-story-image.md
 
-#### [Instagram Story (1080×1920)](https://sopkit.space/instagram-story-image/)
-- **Description**: Stories and Reels covers with safe areas
+#### [X (Twitter) Post Image Maker](https://sopkit.space/x-post-image/)
+- **Description**: Make a picture for a post on X in shapes that are shown without cropping
+- **Markdown Representation**: https://sopkit.space/tool-markdown/x-post-image.md
 
-#### [X / Twitter Post Image (1600×900)](https://sopkit.space/x-post-image/)
-- **Description**: In-feed images that don’t get cropped
+#### [X (Twitter) Header Maker](https://sopkit.space/x-header-image/)
+- **Description**: Make a header for X with the cut-off edges and the profile photo area marked
+- **Markdown Representation**: https://sopkit.space/tool-markdown/x-header-image.md
 
-#### [X / Twitter Header (1500×500)](https://sopkit.space/x-header-image/)
-- **Description**: Profile header with avatar overlap guide
+#### [LinkedIn Post Image Maker](https://sopkit.space/linkedin-post-image/)
+- **Description**: Make a LinkedIn post picture in a shape the feed does not crop
+- **Markdown Representation**: https://sopkit.space/tool-markdown/linkedin-post-image.md
 
-#### [LinkedIn Post (1200×627)](https://sopkit.space/linkedin-post-image/)
-- **Description**: Feed images and article covers
+#### [LinkedIn Banner Maker](https://sopkit.space/linkedin-banner-image/)
+- **Description**: Make a LinkedIn profile banner or company page cover with the hidden corner marked
+- **Markdown Representation**: https://sopkit.space/tool-markdown/linkedin-banner-image.md
 
-#### [LinkedIn Banner (1584×396)](https://sopkit.space/linkedin-banner-image/)
-- **Description**: Profile background banner
+#### [YouTube Thumbnail Maker](https://sopkit.space/youtube-thumbnail-image/)
+- **Description**: Make a thumbnail with a photo and large outlined text, in 4K, 720p or upright for Shorts
+- **Markdown Representation**: https://sopkit.space/tool-markdown/youtube-thumbnail-image.md
 
-#### [YouTube Thumbnail (1280×720)](https://sopkit.space/youtube-thumbnail-image/)
-- **Description**: Bold thumbnails with big readable text
-
-#### [YouTube Banner (2560×1440)](https://sopkit.space/youtube-banner-image/)
-- **Description**: Channel art with the TV/desktop/mobile safe area
+#### [YouTube Banner Maker](https://sopkit.space/youtube-banner-image/)
+- **Description**: Make a channel banner with the text in the strip that every device shows
+- **Markdown Representation**: https://sopkit.space/tool-markdown/youtube-banner-image.md
 
 #### [Profile Picture Maker](https://sopkit.space/profile-picture-maker/)
-- **Description**: Square or round avatars from any photo
+- **Description**: Make a square or round profile picture and see it at the small size others see
+- **Markdown Representation**: https://sopkit.space/tool-markdown/profile-picture-maker.md
 
-#### [Line Break Formatter](https://sopkit.space/line-break-formatter/)
-- **Description**: Keep blank lines in Instagram and LinkedIn posts
+#### [Instagram Line Break Generator](https://sopkit.space/line-break-formatter/)
+- **Description**: Keep paragraphs apart in Instagram captions and bios, remove hidden spaces and move hashtags to the end.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/line-break-formatter.md
 
 #### [Hashtag Formatter](https://sopkit.space/hashtag-formatter/)
-- **Description**: Turn words into clean, unique #CamelCase hashtags
+- **Description**: Turn words and phrases into clean hashtags with readable capitals and no repeats.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/hashtag-formatter.md
 
 #### [Thread Splitter](https://sopkit.space/thread-splitter/)
-- **Description**: Split long text into numbered posts for X, Threads, Bluesky or Mastodon
+- **Description**: Split a long text into numbered posts for X, Bluesky, Threads or Mastodon, cut at sentence ends.
+- **Markdown Representation**: https://sopkit.space/tool-markdown/thread-splitter.md
 

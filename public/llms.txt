@@ -22,13 +22,13 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Developer Tools](https://sopkit.space/developer-tools/) - Format JSON, generate hashes, and developer utilities
 - [Utility Tools](https://sopkit.space/other-tools/) - Convert units, create ZIP files, and essential utilities
 - [SEO Tools](https://sopkit.space/seo-tools/) - Check meta tags, headings, structured data and search previews, and write the tags you need.
-- [AI Prompt Tools](https://sopkit.space/ai-tools/) - Interactive builders and generators to write optimal AI prompts and personas
+- [AI Prompt Tools](https://sopkit.space/ai-tools/) - Prompt templates, token counts, text splitting and clean-up for work with language models.
 - [Other Tools](https://sopkit.space/other-tools/) - Various useful tools
 - [Guides & Comparisons](https://sopkit.space/tool-guides/) - Expert guides and tool comparisons
 - [Calculators](https://sopkit.space/calculators/) - Calculate academic grades, attendance shortage, and construction materials with ease.
 - [Exam Image & Form Tools](https://sopkit.space/exam-tools/) - Resize and compress photos, signatures, and PDFs to fit exact official requirements for UPSC, SSC, NEET, JEE, and other major exams.
-- [Health & Fitness](https://sopkit.space/health/) - Calculate BMI, BMR, TDEE, and other health metrics to stay on track with your fitness goals.
-- [Privacy & Security Tools](https://sopkit.space/privacy-tools/) - Free privacy-first tools for data protection, email security, and compliance. Run securely in your browser with zero uploads.
+- [Health & Fitness](https://sopkit.space/health/) - BMR, TDEE, macro, ideal weight and body fat calculators, with the formula and its limits on the page.
+- [Privacy & Security Tools](https://sopkit.space/privacy-tools/) - Check emails, links, domains and headers, draft privacy documents, and see on each page what leaves your browser.
 - [Extraction Tools](https://sopkit.space/extraction-tools/) - Extract structured data from text, HTML, JSON, regex, and CSV
 - [Data & Spreadsheets](https://sopkit.space/data-tools/) - Explore, validate, clean, query, and convert CSV, JSON, YAML, TOML, XML, Excel, GeoJSON, and SQLite datasets locally.
 - [Design & Diagrams](https://sopkit.space/design-tools/) - Design colors, gradients, shadows, CSS Grid/Flexbox layouts, SVGs, fonts, Mermaid diagrams, and 3D models.
@@ -41,23 +41,20 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 
 ### Fun Generators
 
-- [AI Image Generator](https://sopkit.space/ai-image-generator/) - Describe a scene, choose a style, size and optional seed, and Pollinations, an outside AI service, draws it. Results stay in a local history.
+- [AI Image Generator](https://sopkit.space/ai-image-generator/) - Describe a picture and Pollinations, an outside AI service, draws it. One free picture every 45 seconds.
 - [QR Code Reader](https://sopkit.space/qr-code-reader/) - Read a QR code from a screenshot, photo or camera and see what it holds before you open it.
-- [Bio Generator](https://sopkit.space/bio-generator/) - Create compelling, aesthetic social media bios and profile elevator pitches tailored for Instagram, Twitter/X, TikTok, and LinkedIn.
-- [Business Name Generator](https://sopkit.space/business-name-generator/) - Combine prefixes, suffixes and punchy word pairs into ten brandable name ideas per press, optionally anchored to your industry keyword.
-- [Fake Chat Generator](https://sopkit.space/fake-chat-generator/) - Create realistic-looking fake chat screenshots for WhatsApp, Discord, and iMessage with customizable profiles, timestamps, and messages.
-- [Excuse Generator](https://sopkit.space/excuse-generator/) - Fills polite bow-out templates with random pets, relatives, appliances and traffic mishaps, producing three ready-to-send excuses per press.
-- [Font Generator](https://sopkit.space/font-generator/) - Transform plain text into stylish Unicode fonts, cursive scripts, and aesthetic typography for Instagram, Twitter, and Discord.
-- [Poetry Generator](https://sopkit.space/poetry-generator/) - Slots nature, emotion and time-of-day words into three rhyming stanza patterns to sketch a short verse ready to copy and refine.
-- [Rent Receipt Generator](https://sopkit.space/rent-receipt-generator/) - Generate HRA-compliant rent receipts online for free. Fill in tenant, landlord, and rent details, and download print-ready receipts instantly.
-- [Leave Application Generator](https://sopkit.space/leave-application-generator/) - Draft professional leave applications for office, school, or college online. Customize dates, reason, and print or copy instantly.
+- [Social Media Bio Generator](https://sopkit.space/bio-generator/) - Turn a few facts about you into eight bios that fit Instagram, TikTok, X or Bluesky.
+- [Business Name Generator](https://sopkit.space/business-name-generator/) - Get name ideas from the word for what you sell, in four to six styles, and keep the good ones on a shortlist.
+- [Fake Chat Generator](https://sopkit.space/fake-chat-generator/) - Draw a made-up chat for a story, a lesson or a design draft. Every picture says that the chat is not real.
+- [Excuse Generator](https://sopkit.space/excuse-generator/) - Three short excuses at a time from a list of 20 written reasons. For laughs or a quick reply.
+- [Poetry Generator](https://sopkit.space/poetry-generator/) - Fills one of three rhyming verse patterns with nature, feeling and time words. A start to edit, not a finished poem.
+- [Rent Receipt Generator](https://sopkit.space/rent-receipt-generator/) - Make rent receipts for every month of the year, three to an A4 page, with the amount in words and room for a stamp.
+- [Leave Application Generator](https://sopkit.space/leave-application-generator/) - Write a leave application from your dates and reason, before or after the absence, then edit, copy or print it.
 - [Resignation Letter Generator](https://sopkit.space/resignation-letter-generator/) - Write a resignation letter with the last working day worked out from your notice period.
-- [Bio Data Maker](https://sopkit.space/bio-data-maker/) - Create beautiful marriage biodata sheets or professional resumes. Upload photos, input family or job details, and print a custom layout.
-- [Instagram Bio Generator](https://sopkit.space/instagram-bio-generator/) - Turns a keyword such as a niche, hobby or city into five bio formats with emojis, line breaks and call-to-action hooks, each copyable.
-- [Instagram Caption Generator](https://sopkit.space/instagram-caption-generator/) - Generate scroll-stopping Instagram captions with hooks, CTAs and hashtag sets tailored to your topic. Customize and copy in one click — free.
+- [Biodata Maker](https://sopkit.space/bio-data-maker/) - Fill in a marriage or job biodata, add a photo and print it on one A4 page. Empty fields are left out.
+- [Instagram Caption Generator](https://sopkit.space/instagram-caption-generator/) - Set what your photo shows and hides as Instagram captions in up to eleven layouts.
 - [Hashtag Generator](https://sopkit.space/hashtag-generator/) - Get hashtags from the words in your caption, or from a topic and a place, within each platform's limit.
 - [Slogan Generator](https://sopkit.space/slogan-generator/) - Fit your own benefit, customer and rival habit into nine slogan patterns.
-- [Logo Idea Generator](https://sopkit.space/logo-idea-generator/) - Brainstorm logo concepts with style directions, icon ideas, color moods and font pairings for your brand. Free creative brief in one click.
 - [Google Business Profile Description Generator](https://sopkit.space/google-business-profile-description-generator/) - Turn facts about your business into a description under 750 characters, checked against Google's rules.
 - [Review Reply Generator](https://sopkit.space/review-reply-generator/) - Paste a review you received and get a short public reply to edit. Answers reviews, never writes them.
 - [Menu Description Generator](https://sopkit.space/restaurant-menu-description-generator/) - Arrange a dish's cooking method, ingredients and allergens into menu lines.
@@ -65,146 +62,137 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Payment Reminder Generator](https://sopkit.space/payment-reminder-generator/) - Write an invoice reminder whose tone fits how late it is, for email or WhatsApp.
 - [Product Description Generator](https://sopkit.space/product-description-generator/) - Lay out product facts as a listing for your shop, Amazon or Etsy, with title length checks.
 - [Refund Policy Generator](https://sopkit.space/refund-policy-generator/) - Write a returns and refund policy and see where your terms clash with basic consumer rules.
-- [Love Calculator](https://sopkit.space/love-calculator/) - Calculate relationship compatibility based on name numerology and astronomical alignment. Discover your love score instantly with our free interactive compatibility calculator.
-- [Color Palette Generator](https://sopkit.space/color-palette-generator/) - Generate beautiful color palettes with harmony rules. Explore complementary, analogous, triadic, and tetradic color schemes. Copy hex codes and export CSS variables.
-- [Meme Generator](https://sopkit.space/meme-generator/) - Create viral memes online for free. Add custom text to images with classic meme styling. Export as PNG with zero data uploads.
-- [Story Idea Generator](https://sopkit.space/story-idea-generator/) - Get unlimited creative writing prompts and story ideas. Generate characters, settings, conflicts, and themes across multiple genres instantly.
-- [Pixel Art Maker](https://sopkit.space/pixel-art-maker/) - Create pixel art with an interactive grid-based editor. Choose colors, draw pixel by pixel, and export as PNG. Free and private.
-- [Avatar Generator](https://sopkit.space/avatar-generator/) - Generate unique identicon-style avatars from any seed text. Customize colors and export as PNG. Perfect for profiles, forums, and placeholders.
-- [Ascii Art Generator](https://sopkit.space/ascii-art-generator/) - Samples a photo's brightness and maps it to text characters, with width and contrast sliders plus copy and download for the finished art.
+- [Love Calculator](https://sopkit.space/love-calculator/) - A party game that turns two names into a made-up score from 55 to 100, with a picture to share.
+- [Color Palette Generator](https://sopkit.space/color-palette-generator/) - Turn one HEX color into a matching palette or nine shades and copy it as CSS, SCSS, Tailwind or JSON.
+- [Meme Generator](https://sopkit.space/meme-generator/) - Put outlined text or a white caption bar on your own picture. No watermark.
+- [Story Idea Generator](https://sopkit.space/story-idea-generator/) - Get a character, place, problem, obstacle and turn in eight genres. Keep the parts you like and change the rest.
+- [Pixel Art Maker](https://sopkit.space/pixel-art-maker/) - Draw sprites and icons square by square and save a sharp PNG with a transparent background.
+- [Identicon and Initials Avatar Generator](https://sopkit.space/avatar-generator/) - Turn a name, email or ID into the same pattern or initials avatar every time, as PNG or SVG.
+- [Image to ASCII Art Generator](https://sopkit.space/ascii-art-generator/) - Turn a photo into a picture made of characters, 20 to 200 wide, for a light or a dark background. Copy, text or PNG.
 - [Signature Generator](https://sopkit.space/signature-generator/) - Draw a signature with a mouse, pen or finger, or type your name in a script font from your device, then download it as PNG, JPG or SVG.
 
 ### Image Tools
 
 - [Gemini Watermark Remover](https://sopkit.space/gemini-watermark-remover/) - Remove the Google Gemini AI logo and watermarks from your images online. Process browser-based inside your browser for complete privacy.
-- [SVG to PNG Converter](https://sopkit.space/svg-to-png/) - Convert scalable vector graphics (SVG) into high-quality PNG images with transparent backgrounds.
-- [WEBP to PNG Converter](https://sopkit.space/webp-to-png/) - Convert WebP to PNG to restore transparency and compatibility with all image editors. High-quality, free, and privacy-focused online conversion tool.
+- [SVG to PNG Converter](https://sopkit.space/svg-to-png/) - Draw an SVG as a PNG at 2, 4 or 8 times its size or at an exact width. Edges stay sharp and the background stays clear.
+- [WEBP to PNG Converter](https://sopkit.space/webp-to-png/) - Save WebP pictures as PNG with transparency kept and no further loss. Animated files give their first frame.
 - [ICO to PNG Converter](https://sopkit.space/ico-to-png/) - Open an ICO or CUR file, see every size inside it, and save one or all as PNG with transparency.
-- [JPG to PNG Converter](https://sopkit.space/jpg-to-png/) - Re-saves a JPEG as a lossless PNG so further edits, layers and re-exports stop stacking fresh compression artifacts on every save.
-- [PNG to JPG Converter](https://sopkit.space/png-to-jpg/) - Turns a PNG graphic into a lighter JPEG, with a quality slider so you decide how much detail the smaller file keeps.
-- [WEBP to JPG Converter](https://sopkit.space/webp-to-jpg/) - Convert WebP images to JPG format for maximum compatibility across all devices and platforms. Our free online converter is fast, secure, and preserves image detail.
-- [Advanced Favicon Generator](https://sopkit.space/favicon-generator-pro/) - Create all required favicon sizes and formats (ICO, PNG, SVG) for modern web projects from one image.
-- [Image Metadata (EXIF) Remover](https://sopkit.space/remove-image-metadata/) - Remove sensitive GPS, camera, and author metadata from your images before sharing online.
+- [JPG to PNG Converter](https://sopkit.space/jpg-to-png/) - Save a JPG as PNG so that further edits cost no quality. Same picture, upright, about six times the file size.
+- [PNG to JPG Converter](https://sopkit.space/png-to-jpg/) - Turn PNG into a smaller JPG. Set the quality and the color that replaces transparent areas, and see the new size at once.
+- [WEBP to JPG Converter](https://sopkit.space/webp-to-jpg/) - Turn WebP pictures saved from websites into JPG. Choose the quality and the color behind transparent areas.
+- [Image Metadata (EXIF) Remover](https://sopkit.space/remove-image-metadata/) - Remove GPS, camera, date and name data from photos and see what the original revealed
 - [Image Color Picker](https://sopkit.space/image-color-picker/) - Click any spot in a picture and copy its color as HEX, RGB, HSL, HSV or CMYK, with a pixel magnifier.
-- [Background Remover](https://sopkit.space/background-remover/) - Removes near-white or near-black plain backdrops from product shots and scans and returns a transparent PNG, processed in your browser.
-- [Base64 to Image Converter](https://sopkit.space/base64-to-image-converter/) - Paste a Base64 string or data URI and the decoded image appears for preview, ready to download in its detected PNG, JPG or WebP form.
+- [Background Remover](https://sopkit.space/background-remover/) - Clear a plain backdrop by colour, or cut out a person with a small AI model that runs in your browser.
+- [Base64 to Image Converter](https://sopkit.space/base64-to-image-converter/) - Paste Base64, a data URI, an img tag or CSS and save the picture in its real format.
 - [EXIF Reader](https://sopkit.space/exif-reader/) - See the location, date, camera and exposure settings stored in a photo, plus every other tag, and save them as JSON.
-- [Favicon Generator](https://sopkit.space/favicon-generator/) - Generate favicons from text, images, or emojis for websites.
-- [Image Compressor](https://sopkit.space/image-compressor/) - Compress images online for free without losing quality. Reduce file size of JPG, PNG, and WebP images instantly. Secure, browser-based processing.
-- [Image Converter](https://sopkit.space/image-converter/) - Convert images to PNG, JPG or WebP in your browser, with quality control, optional resizing and batch download as a ZIP.
+- [Favicon Generator](https://sopkit.space/favicon-generator/) - Make a favicon set from a logo, letters or an emoji: multi-size .ico, PNGs, Apple touch icon and tags.
+- [Image Compressor](https://sopkit.space/image-compressor/) - Make JPG, PNG, WebP and HEIC pictures smaller by quality or under a KB limit, one at a time or a whole folder.
+- [Image Converter](https://sopkit.space/image-converter/) - Convert JPG, PNG, WebP, HEIC, AVIF, TIFF, SVG, GIF and more to JPG, PNG, WebP or BMP. Mixed files, size, quality and ZIP.
 - [Circular Image Crop](https://sopkit.space/circular-image-crop/) - Crop a photo into a circle with transparent corners and save it as a PNG at full detail or a fixed size.
-- [Image Watermark Adder](https://sopkit.space/image-watermark/) - Add text or image logo watermarks to your pictures. Customize opacity, size, positioning, and rotation to protect your images online.
-- [GIF Generator](https://sopkit.space/gif-generator/) - Compile multiple images into an animated GIF client-side. Control delay/interval and image dimensions easily.
-- [Image Resizer](https://sopkit.space/image-resizer/) - Resize images with custom dimensions and aspect ratios.
-- [Image to Base64 Converter](https://sopkit.space/image-to-base64/) - Encode any image to a Base64 data URI for embedding in HTML, CSS and JSON. Instant output with copy button — free, private.
-- [JPG Converter](https://sopkit.space/jpg-converter/) - Export almost any picture to JPEG and dial the quality setting until the file size and visible detail meet your target.
-- [JPG to WebP Converter](https://sopkit.space/jpg-to-webp-converter/) - Convert JPG to WebP for superior web performance. Reduce file sizes significantly without losing quality. Our free online converter helps you speed up your website instantly.
-- [Logo Generator](https://sopkit.space/logo-generator/) - Create professional logos with text, fonts, and custom colors for your brand or business. Design unique logos instantly with our free online logo maker — advanced text effects, presets, and SVG export included.
-- [Photo Enhancer](https://sopkit.space/photo-enhancer/) - Adjust brightness, contrast, color, warmth and sharpness, then compare before and after.
-- [PNG to WebP Converter](https://sopkit.space/png-to-webp-converter/) - Convert PNG to WebP to optimize your website speed. Significantly reduce file sizes while maintaining image transparency and quality. Free, fast, and secure online tool.
-- [Free Image Tools Online](https://sopkit.space/image-tools/) - SopKit's image toolbox, grouped into compression, creative editing and format conversion so you can jump straight to the right utility.
+- [Add Watermark to Photos](https://sopkit.space/image-watermark/) - Stamp your name or logo on one photo or a whole set, in a corner or repeated across the picture.
+- [GIF Generator](https://sopkit.space/gif-generator/) - Turn pictures into an animated GIF with your own order, speed, size and background
+- [Image Resizer](https://sopkit.space/image-resizer/) - Resize one picture or a folder to exact pixels or a percentage. Keep the shape, crop the edges or stretch.
+- [Image to Base64 Converter](https://sopkit.space/image-to-base64/) - Encode a picture as Base64 and copy it as a data URI, plain text, an img tag or a CSS rule.
+- [JPG Converter](https://sopkit.space/jpg-converter/) - Turn mixed picture files into JPG in one batch. JFIF and JPEG files get the .jpg ending without being compressed again.
+- [JPG to WebP Converter](https://sopkit.space/jpg-to-webp-converter/) - Turn JPG photos into WebP for faster pages. Every row shows how much smaller, or larger, the file became.
+- [Logo Generator](https://sopkit.space/logo-generator/) - Make a simple logo from your name, an icon and your colours. Six ready designs to start from, saved as PNG or SVG.
+- [Photo Enhancer](https://sopkit.space/photo-enhancer/) - Fix a dull or soft photo with Auto fix or six sliders, compare with the original and save at full size.
+- [PNG to WebP Converter](https://sopkit.space/png-to-webp-converter/) - Turn PNG into WebP with transparency kept. Quality 100 gives lossless files, 80 gives the small ones.
+- [Image Tools](https://sopkit.space/image-tools/) - Compress, resize, convert, crop and edit pictures in your browser, without uploading them.
 - [Compress Image to 20KB](https://sopkit.space/compress-image-to-20kb/) - Compress one or many pictures to 20 KB or less at the sharpest pixel size that fits.
 - [Resize Image in CM](https://sopkit.space/resize-image-in-cm/) - Set a photo's width and height in cm, mm or inches. The DPI is stored in the file, with an optional size limit in KB.
-- [Compress Image to 10KB](https://sopkit.space/compress-image-to-10kb/) - Compress any image file (JPG, PNG, WebP) to fit strictly under 10KB while maintaining the best possible visual clarity.
-- [Compress Image to 30KB](https://sopkit.space/compress-image-to-30kb/) - Compress any image file (JPG, PNG, WebP) to fit strictly under 30KB while maintaining the best possible visual clarity.
-- [Compress Image to 100KB](https://sopkit.space/compress-image-to-100kb/) - Compress any image file (JPG, PNG, WebP) to fit strictly under 100KB while maintaining the best possible visual clarity.
-- [Compress Image to 200KB](https://sopkit.space/compress-image-to-200kb/) - Compress any image file (JPG, PNG, WebP) to fit strictly under 200KB while maintaining the best possible visual clarity.
+- [Compress Image to 10KB](https://sopkit.space/compress-image-to-10kb/) - Turn a photo or signature into a JPG of 10 KB or less and see how many pixels it keeps.
+- [Compress Image to 30KB](https://sopkit.space/compress-image-to-30kb/) - Bring a photo to 30 KB or less as JPG, at the sharpest size that fits or at exact pixels such as 213 × 213.
+- [Compress Image to 100KB](https://sopkit.space/compress-image-to-100kb/) - Reduce photos, signatures and scans to 100 KB or less as JPG, with an optional minimum.
+- [Compress Image to 200KB](https://sopkit.space/compress-image-to-200kb/) - Bring certificates, ID scans and photos to 200 KB or less as JPG that can still be read.
 - [Image DPI Converter](https://sopkit.space/image-dpi-converter/) - Change only the DPI of a JPG or PNG and keep every pixel, or resize an image to a print size at 300 DPI.
-- [Photo Editor](https://sopkit.space/photo-editor/) - Crop, adjust, filter, annotate and layer photos
-- [Screenshot Studio](https://sopkit.space/screenshot-studio/) - Frame screenshots with backgrounds, shadows and annotations
-- [Image Cropper](https://sopkit.space/image-crop/) - Crop to any aspect ratio, then export
-- [Image Rotator](https://sopkit.space/image-rotate/) - Rotate, flip and straighten images
-- [Batch Resize](https://sopkit.space/batch-resize/) - Resize dozens of images at once
-- [Batch Converter](https://sopkit.space/batch-convert/) - Convert many images to one format
-- [Batch Compressor](https://sopkit.space/batch-compress/) - Compress a whole folder of images
-- [Blur & Redact](https://sopkit.space/image-redact/) - Hide faces, names and numbers before sharing
-- [Pixelate](https://sopkit.space/image-pixelate/) - Pixelate selected areas of an image
-- [Image Splitter](https://sopkit.space/image-split/) - Cut an image into a grid of tiles
-- [Image Combiner](https://sopkit.space/image-combine/) - Join images side by side or stacked
+- [Photo Editor](https://sopkit.space/photo-editor/) - Crop, straighten, fix colors, add text and a logo to a photo, with undo, and save it once at full size.
+- [Screenshot Beautifier](https://sopkit.space/screenshot-studio/) - Put a screenshot on a gradient or plain background, with a window frame, shadow, rounded corners and a caption
+- [Image Cropper](https://sopkit.space/image-crop/) - Drag a frame or type exact pixels, pick a shape from 1:1 to 16:9, and keep full resolution and file type.
+- [Image Rotator](https://sopkit.space/image-rotate/) - Turn a photo by 90 degrees or level it in half-degree steps, and crop or fill the empty corners.
+- [Blur & Redact](https://sopkit.space/image-redact/) - Cover faces, names and numbers with a solid box, squares or blur. The pixels underneath are replaced.
+- [Pixelate Image](https://sopkit.space/image-pixelate/) - Turn a photo, or only a face in it, into squares of the size you choose, and save it at full size.
+- [Image Splitter](https://sopkit.space/image-split/) - Cut an image into up to 20 by 20 tiles, named by row and column, and save them as one zip.
+- [Image Combiner](https://sopkit.space/image-combine/) - Join pictures side by side or on top of each other, matched in size without stretching.
 - [Contact Sheet Maker](https://sopkit.space/contact-sheet/) - Put many photos on one page with file names underneath, on A4, US Letter or a compact screen sheet.
-- [Image Dimensions](https://sopkit.space/image-dimensions/) - Width, height, aspect ratio and megapixels
-- [Image Compare](https://sopkit.space/image-compare/) - Compare two images with a slider or difference view
-- [Image Filters](https://sopkit.space/image-filters/) - Apply film looks like Noir, Warm and Matte
-- [Image Effects](https://sopkit.space/image-effects/) - 21 effects: duotone, halftone, sketch, emboss, edges, posterize and more
-- [Grayscale Image](https://sopkit.space/grayscale-image/) - Convert a photo to black and white
-- [Sepia Filter](https://sopkit.space/sepia-filter/) - Warm vintage brown tones
-- [Invert Colors](https://sopkit.space/invert-image/) - Negative of an image
-- [Duotone Effect](https://sopkit.space/duotone-generator/) - Map shadows and highlights to two colors
-- [Posterize Image](https://sopkit.space/posterize-image/) - Reduce to a few color levels
-- [Black & White Threshold](https://sopkit.space/threshold-image/) - Pure black and white, adjustable cutoff
-- [Emboss Effect](https://sopkit.space/emboss-image/) - Raised relief look
+- [Image Dimensions](https://sopkit.space/image-dimensions/) - Show the pixel size, aspect ratio, megapixels and print size of one or many images
+- [Image Compare](https://sopkit.space/image-compare/) - Compare two images with a slider, side by side, or as a map of changed pixels
+- [Photo Filters](https://sopkit.space/image-filters/) - Apply Noir, Warm, Cool, Matte or Vintage, or mix brightness, contrast and color yourself.
+- [Photo Effects](https://sopkit.space/image-effects/) - Try 20 effects on a photo: sketch, halftone, duotone, emboss, solarize, tint and more.
+- [Black and White Photo Converter](https://sopkit.space/grayscale-image/) - Turn color photos black and white and choose which colors come out light or dark.
+- [Sepia Filter](https://sopkit.space/sepia-filter/) - Turn photos sepia brown at any strength, from a hint of warmth to full vintage.
+- [Invert Image Colors](https://sopkit.space/invert-image/) - Turn a picture into its negative, or flip only light and dark and keep the hues.
+- [Duotone Generator](https://sopkit.space/duotone-generator/) - Redraw a photo in two colors of your choice, one for shadows and one for highlights.
+- [Posterize Image](https://sopkit.space/posterize-image/) - Cut a photo down to 2 to 32 flat steps per channel, in color or in gray layers.
+- [Image Threshold (Pure Black and White)](https://sopkit.space/threshold-image/) - Turn a scan or photo into pure black and white with your own or an automatic cutoff.
 - [Edge Detection](https://sopkit.space/edge-detection/) - Sobel outlines of a photo as white, black or transparent line art in PNG.
-- [Photo to Pencil Sketch](https://sopkit.space/photo-to-sketch/) - Turn a photo into a pencil drawing
-- [Halftone Generator](https://sopkit.space/halftone-generator/) - Comic-style dot screens
-- [Colorize Image](https://sopkit.space/colorize-image/) - Tint a whole image with one color
-- [Vignette](https://sopkit.space/vignette-effect/) - Darken the edges to focus attention
+- [Photo to Pencil Sketch](https://sopkit.space/photo-to-sketch/) - Redraw a photo as a gray or colored pencil sketch with your own stroke width and shading.
+- [Halftone Generator](https://sopkit.space/halftone-generator/) - Turn a photo into halftone dots with your own spacing, angle and ink, or four CMYK screens.
+- [Vignette Effect](https://sopkit.space/vignette-effect/) - Darken the corners of a photo, or fade its edges to white or any other color.
 - [Film Grain](https://sopkit.space/film-grain/) - Add fine or coarse film grain to a photo, with amount, size and color noise.
-- [Blur Image](https://sopkit.space/blur-image/) - Blur a whole image (for backgrounds)
-- [Sharpen Image](https://sopkit.space/sharpen-image/) - Crisper detail
+- [Blur Image](https://sopkit.space/blur-image/) - Blur a whole picture for a background or wallpaper. Not a safe way to hide text.
+- [Sharpen Image](https://sopkit.space/sharpen-image/) - Sharpen photos with amount, radius and a limit that leaves smooth skin and sky alone.
 - [Gamma Correction](https://sopkit.space/gamma-correction/) - Brighten or darken the mid-tones of a picture while black and white stay fixed.
 - [Hue Shift](https://sopkit.space/hue-shift/) - Turn every color in a picture around the color wheel by an exact angle.
-- [Solarize](https://sopkit.space/solarize-image/) - Partially inverted, surreal tones
 - [Color Blindness Simulator](https://sopkit.space/image-color-blindness/) - See a chart, photo or screenshot as people with four types of color blindness see it.
-- [Image Viewer](https://sopkit.space/image-viewer/) - Zoom, pan and flip through images with the keyboard
-- [Rotate, Flip & Crop (Batch)](https://sopkit.space/image-transform/) - Rotate, flip, crop to a ratio and frame, one image or hundreds
-- [Image Flipper](https://sopkit.space/image-flip/) - Mirror an image horizontally or vertically
-- [Batch Rotate](https://sopkit.space/batch-rotate/) - Rotate or flip many images at once
+- [Image Viewer](https://sopkit.space/image-viewer/) - Zoom, pan, rotate and step through pictures, including HEIC, TIFF, JPEG XL and QOI
+- [Crop, Rotate and Flip Many Images](https://sopkit.space/image-transform/) - Cut the same pixel area from many images, and rotate, flip or frame them in the same run.
+- [Image Flipper](https://sopkit.space/image-flip/) - Mirror a picture left to right or top to bottom. It opens already flipped, so you only have to save it.
+- [Batch Rotate Images](https://sopkit.space/batch-rotate/) - Turn or mirror many pictures at once, or only the wide or tall ones, and save them as a ZIP.
 - [Batch Crop Images](https://sopkit.space/batch-crop/) - Crop many photos to one shape, such as 1:1, 4:5, 16:9 or your own ratio, and save them as a ZIP.
 - [Add Border to Photo](https://sopkit.space/image-border/) - Add a border in any color around one or many photos, or pad them to a square or 4:5 without cropping.
-- [Rounded Corners](https://sopkit.space/rounded-corners/) - Round the corners of any image (transparent PNG)
-- [Stitch Screenshots (Vertical)](https://sopkit.space/screenshot-stitch-vertical/) - Combine screenshots into one long image
-- [Stitch Images (Side by Side)](https://sopkit.space/screenshot-stitch-horizontal/) - Join images left to right
+- [Round Image Corners](https://sopkit.space/rounded-corners/) - Round the corners of a picture by percent or pixels, transparent or filled with a color.
+- [Stitch Screenshots Into One Long Image](https://sopkit.space/screenshot-stitch-vertical/) - Join scrolling screenshots top to bottom. Repeated parts and fixed headers are found and removed
+- [Put Images Side by Side](https://sopkit.space/screenshot-stitch-horizontal/) - Join pictures left to right, matched in height, with or without a gap
 - [Browser Mockup Generator](https://sopkit.space/browser-mockup/) - Put a screenshot in a light or dark browser window with your own web address and background.
-- [macOS Window Frame](https://sopkit.space/macos-window-frame/) - Screenshot in a macOS window with traffic lights
-- [Windows Window Frame](https://sopkit.space/windows-window-frame/) - Screenshot in a Windows-style title bar
-- [Phone Mockup](https://sopkit.space/phone-mockup/) - Screenshot inside a modern phone frame
-- [Laptop Mockup](https://sopkit.space/laptop-mockup/) - Screenshot on a laptop screen
-- [AVIF to JPG](https://sopkit.space/avif-to-jpg/) - Convert AVIF images to JPG, one or many
-- [AVIF to PNG](https://sopkit.space/avif-to-png/) - Convert AVIF images to PNG, one or many
-- [BMP to PNG](https://sopkit.space/bmp-to-png/) - Convert BMP images to PNG, one or many
-- [GIF to PNG](https://sopkit.space/gif-to-png/) - Convert GIF images to PNG, one or many
-- [Letter / Emoji Favicon](https://sopkit.space/text-favicon/) - A favicon from a letter, initials or an emoji
-- [Remove White Background](https://sopkit.space/remove-white-background/) - Turn white pixels transparent, including inside letters
-- [Signature Extractor](https://sopkit.space/signature-extractor/) - Lift a handwritten signature off paper as a transparent PNG
+- [Mac Window Frame for Screenshots](https://sopkit.space/macos-window-frame/) - Put a screenshot in a Mac style window with three round buttons, a title and a shadow
+- [Windows 11 Window Frame for Screenshots](https://sopkit.space/windows-window-frame/) - Put a screenshot in a Windows 11 or Windows 10 style window with a title bar
+- [Phone Mockup Generator](https://sopkit.space/phone-mockup/) - Show an app or mobile page screenshot in a plain phone frame, with a clear or colored background
+- [Laptop Mockup Generator](https://sopkit.space/laptop-mockup/) - Show a website or app screenshot on a plain laptop, with a clear or colored background
+- [AVIF to JPG Converter](https://sopkit.space/avif-to-jpg/) - Save AVIF pictures as JPG that opens in any program. Set the quality and convert one file or many.
+- [AVIF to PNG Converter](https://sopkit.space/avif-to-png/) - Save AVIF pictures as PNG with their transparent background and no further loss. Best for logos and cut-outs.
+- [BMP to PNG Converter](https://sopkit.space/bmp-to-png/) - Turn large BMP files into PNG without changing a pixel. Opens 1, 8, 24 and 32-bit and RLE bitmaps, one or many.
+- [GIF to PNG Converter](https://sopkit.space/gif-to-png/) - Save a GIF as a still PNG, or every frame of the animation as numbered PNG files with transparency kept.
+- [Remove White Background](https://sopkit.space/remove-white-background/) - Turn white pixels transparent, including the gaps inside letters, and save a PNG.
+- [Signature Extractor](https://sopkit.space/signature-extractor/) - Lift a handwritten signature off a photo of paper and save it as a transparent PNG or a JPG on white.
 - [Green Screen Remover](https://sopkit.space/green-screen-remover/) - Remove a green or blue screen from a photo, clean the edges, and save a transparent PNG or add a new background.
-- [Add Caption to Image](https://sopkit.space/add-caption/) - A clean caption bar above or below an image
-- [Add Text to Image](https://sopkit.space/add-text-to-image/) - Place text with outline, font and position on a photo
-- [Sprite Sheet Generator](https://sopkit.space/sprite-sheet-generator/) - Pack icons or frames into one PNG with CSS and JSON
-- [Placeholder Image Generator](https://sopkit.space/placeholder-image/) - Dummy images of any size as PNG, JPG, WebP or SVG
-- [GIF Frame Extractor](https://sopkit.space/gif-frames/) - Split an animated GIF into individual frames
-- [Webcam Photo](https://sopkit.space/webcam-photo/) - Take photos with your camera, with a countdown
+- [Add Caption to Image](https://sopkit.space/add-caption/) - Put a caption on a bar above or below a photo. Long text wraps and nothing in the picture is covered.
+- [Add Text to Image](https://sopkit.space/add-text-to-image/) - Write on a photo and drag the text where you want it, with fonts, outline, shadow or a box behind it.
+- [Sprite Sheet Generator](https://sopkit.space/sprite-sheet-generator/) - Combine images into one sprite sheet with CSS classes and JSON for Phaser and PixiJS
+- [Placeholder Image Generator](https://sopkit.space/placeholder-image/) - Make dummy images of any size with the dimensions or your own text on them.
+- [GIF Frame Extractor](https://sopkit.space/gif-frames/) - Split a GIF into PNG frames and see the delay of each frame and the loop count
+- [Webcam Photo](https://sopkit.space/webcam-photo/) - Take photos with your camera, with a live preview, countdown and mirror option.
 - [Trim Image Edges](https://sopkit.space/image-auto-trim/) - Cut transparent padding or a white margin off a logo, scan or product photo automatically.
-- [PNG Chunk Inspector](https://sopkit.space/png-chunk-inspector/) - Inspect PNG chunks, offsets and CRC checksums
-- [PNG Structure Validator](https://sopkit.space/png-validator/) - Check PNG signature, required chunks, ordering and CRCs
-- [PNG Alpha Channel](https://sopkit.space/png-alpha-channel/) - Extract, flatten or invert a still PNG’s transparency
-- [Animated PNG Maker](https://sopkit.space/apng-maker/) - Make an APNG from still PNGs with individual frame durations and loop settings
-- [Animated PNG Frame Extractor](https://sopkit.space/apng-extract-frames/) - Export composited APNG frames and their timing and loop settings
-- [HEIC Converter](https://sopkit.space/heic-converter/) - Convert HEIC or HEIF images to JPEG, PNG or WebP
-- [Image OCR to Text](https://sopkit.space/image-ocr/) - Extract printed English text from images locally inside your browser using Tesseract WASM.
-- [TIFF Converter](https://sopkit.space/tiff-converter/) - Convert a selected TIFF page to PNG, JPEG or WebP
-- [MozJPEG Optimizer](https://sopkit.space/mozjpeg-optimizer/) - Re-encode images as JPEG with MozJPEG compression controls
-- [Lossless PNG Optimizer](https://sopkit.space/png-lossless-optimizer/) - Optimize PNG compression with OxiPNG while retaining pixel values
-- [Image Palette Reducer](https://sopkit.space/image-palette-reducer/) - Reduce an image to a selected maximum number of colors
-- [Pad Image to Square](https://sopkit.space/image-pad-square/) - Center an image in a square without rescaling
-- [Image Channel Histogram](https://sopkit.space/image-histogram/) - Count red, green, blue and alpha values by intensity
-- [Image Vectorizer](https://sopkit.space/image-vectorizer/) - Trace a raster image into SVG paths
-- [Document Perspective Crop](https://sopkit.space/image-perspective-crop/) - Straighten a photo of a document using its four corner coordinates
+- [PNG Chunk Inspector](https://sopkit.space/png-chunk-inspector/) - List every chunk in a PNG with position, length and checksum, and read its hidden text
+- [PNG Validator](https://sopkit.space/png-validator/) - Check a PNG for damage: signature, checksums, chunk order and packed picture data
+- [PNG Alpha Channel Extractor](https://sopkit.space/png-alpha-channel/) - Save the alpha channel of a PNG as a mask, fill transparency with a color, or invert it
+- [APNG Maker](https://sopkit.space/apng-maker/) - Join PNG pictures into an animated PNG with your own timing and number of plays
+- [APNG Frame Extractor](https://sopkit.space/apng-extract-frames/) - Extract every frame of an animated PNG as a full-size PNG, with a timing list
+- [HEIC to JPG Converter](https://sopkit.space/heic-converter/) - Turn iPhone HEIC photos into JPG, PNG or WebP. Colors stay true, photos come out upright, and location is left out by default.
+- [Image to Text (OCR)](https://sopkit.space/image-ocr/) - Read printed English from photos, scans and screenshots in your browser and copy the text.
+- [TIFF to JPG and PNG Converter](https://sopkit.space/tiff-converter/) - Save every page of a TIFF as JPG or PNG, or only the pages you type. Opens fax, LZW and JPEG TIFFs and 600 DPI scans.
+- [MozJPEG Optimizer](https://sopkit.space/mozjpeg-optimizer/) - Encode photos as JPG with Mozilla's MozJPEG encoder and see the size before and after.
+- [Lossless PNG Optimizer](https://sopkit.space/png-lossless-optimizer/) - Repack PNG files with OxiPNG so they weigh less while every pixel stays the same.
+- [Image Palette Reducer](https://sopkit.space/image-palette-reducer/) - Reduce a picture to 2 to 256 colors. Get an indexed PNG and the hex codes with their share.
+- [Pad Image to Square](https://sopkit.space/image-pad-square/) - Turn a photo into a square with clear, colored or blurred space around it. Nothing is cut or scaled.
+- [Image Histogram](https://sopkit.space/image-histogram/) - Draw the brightness and color histogram of an image and export the counts as CSV
+- [Image Vectorizer](https://sopkit.space/image-vectorizer/) - Trace a logo or drawing into an SVG with real shapes and a limited number of colors
+- [Perspective Crop](https://sopkit.space/image-perspective-crop/) - Mark four corners to straighten a sign, painting or screen photographed at an angle
 - [Document Scanner](https://sopkit.space/document-scanner/) - Turn photos of pages into a straightened PDF, JPG or PNG. Finds the edges, removes soft shadows, up to 25 pages.
-- [Remove Solid Image Background](https://sopkit.space/image-color-background-remover/) - Remove connected background color starting at the edges
-- [Image Layer Editor](https://sopkit.space/image-layer-editor/) - Stack images or open a raster PSD, edit layers and masks, then export PNG or PSD
+- [Image Layer Editor](https://sopkit.space/image-layer-editor/) - Open images or a PSD as layers, set position, opacity, blend mode and masks, and export PNG or PSD.
 
 ### Text Tools
 
 - [Text Reverser](https://sopkit.space/text-reverser/) - Turn a text around by letters, words or lines, live. Emoji, accents and Hindi letters stay whole.
 - [Remove Duplicate Lines](https://sopkit.space/remove-duplicate-lines/) - Drop repeated lines and keep the original order, or list only the lines that repeat.
-- [Markdown to HTML Converter](https://sopkit.space/markdown-to-html/) - Convert Markdown text into clean HTML code for your website, blog, or email newsletters.
+- [Markdown to HTML Converter](https://sopkit.space/markdown-to-html/) - Convert Markdown to clean HTML with tables, task lists and heading ids. Copy a fragment or a whole page.
 - [Markdown to PDF Converter](https://sopkit.space/markdown-to-pdf/) - Write or open Markdown, see it as a page, and save it as a PDF with real, searchable text.
 - [URL Encoder Decoder](https://sopkit.space/url-encoder-decoder/) - Encode a single value or a whole address, or decode it back, with + or %20 for spaces and any script.
 - [String Length Calculator](https://sopkit.space/string-length-calculator/) - Length of a text in visible characters, code points, UTF-16 units and UTF-8 bytes, with words and lines.
 - [Slug to Text Converter](https://sopkit.space/slug-to-text-converter/) - Turn URL slugs or full web addresses back into readable titles, one per line.
 - [Word Frequency Counter](https://sopkit.space/word-frequency-counter/) - Rank the words or two and three word phrases of a text by how often they appear, and save the list as CSV.
 - [Case Converter](https://sopkit.space/case-converter/) - Change text to upper, lower, title or sentence case, or turn names into camelCase, PascalCase, snake_case, dot.case and more.
-- [Emoji Text Generator](https://sopkit.space/emoji-text-generator/) - Add fun emojis to your text or convert words into emoji-rich messages for social media.
+- [Emoji Text Generator](https://sopkit.space/emoji-text-generator/) - Draw words in big emoji letters, or add claps, tiles and frames to a line of text.
 - [Random Word Generator](https://sopkit.space/random-word-generator/) - Get up to 100 random English words, filtered by kind, first letters and length.
 - [ATS Resume Checker](https://sopkit.space/resume-ats-score-checker/) - See which terms from a job advert your resume uses, and whether software can read its text, headings and contact details.
 - [Cover Letter Generator](https://sopkit.space/cover-letter-generator/) - Match what a job advert asks for with what you did, and get a one-page cover letter to edit.
@@ -283,91 +271,88 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [PDF Splitter](https://sopkit.space/pdf-splitter/) - Split a PDF by ranges, every few pages or into single pages, with page numbers in the file names and one ZIP.
 - [Rotate PDF](https://sopkit.space/pdf-rotation/) - Turn one page, odd or even pages, or all pages of a PDF, and save the turn in the file without quality loss.
 - [Image to PDF](https://sopkit.space/image-to-pdf/) - Put JPG, PNG, WebP or HEIC pictures into one PDF, upright and in order, on A4, Letter or their own size.
-- [PDF Editor](https://sopkit.space/pdf-editor/) - Place text annotations anywhere on a PDF's pages, colour and size them, then flatten the marks into a fresh copy you can save.
+- [PDF Editor](https://sopkit.space/pdf-editor/) - Type on any PDF page, tick boxes, add a picture or cover a part. Printed text cannot be retyped.
 - [Password Protect a PDF](https://sopkit.space/pdf-protect/) - Lock a PDF with an open password and AES-256 encryption. The new file is test-opened before you download it.
 - [PDF to Word](https://sopkit.space/pdf-to-word/) - Turn a PDF into a DOCX file with paragraphs, headings, simple tables and pictures. Scanned pages are pointed out.
 - [PDF Unlocker](https://sopkit.space/pdf-unlocker/) - Remove a PDF password you already know, or lift print and copy limits from your own file.
 - [Word to PDF](https://sopkit.space/word-to-pdf/) - Convert a DOCX file to a PDF with real text, bookmarks, tables, links and pictures, on proper pages.
 - [Convert PDF to Grayscale](https://sopkit.space/pdf-grayscale/) - Turn a color PDF gray and keep its text, or save the pages as gray pictures with no color left.
-- [PDF Repair](https://sopkit.space/pdf-repair/) - Fix corrupted or broken PDF files online for free. Our secure repair tool rebuilds document headers and cross-reference tables to restore access to your PDF documents instantly.
-- [PDF Tools](https://sopkit.space/pdf-tools/) - One index for SopKit's PDF suite: merge, split, rotate, compress, convert, watermark, renumber, protect and unlock documents.
+- [PDF Repair](https://sopkit.space/pdf-repair/) - Rebuild a PDF that will not open and save the pages that are left. Names every page that is lost or damaged.
+- [PDF Tools](https://sopkit.space/pdf-tools/) - Merge, split, compress, convert, protect and sign PDF files in your browser.
 - [Extract Images from PDF](https://sopkit.space/pdf-images/) - Save the pictures stored in a PDF at full size, with JPEG photos copied out unchanged.
-- [PDF Studio](https://sopkit.space/pdf-studio/) - Organize, annotate, sign and watermark, all in one workspace
 - [Redact PDF](https://sopkit.space/pdf-redact/) - Black out words or areas so they are really gone. Comments, form answers and metadata are removed too.
 - [PDF Viewer](https://sopkit.space/pdf-viewer/) - Open a PDF in the browser, search all pages, zoom, turn, and unlock it with its password.
 - [Extract Pages from PDF](https://sopkit.space/pdf-extract/) - Pick pages by clicking or typing 3, 12-14 and save them as a new PDF, with text and links kept.
-- [Duplicate Pages](https://sopkit.space/pdf-duplicate/) - Copy pages within a document
+- [Duplicate PDF Pages](https://sopkit.space/pdf-duplicate/) - Repeat one page, a range or the whole PDF, next to the original or as complete sets.
 - [Reverse PDF Pages](https://sopkit.space/pdf-reverse/) - Turn the page order of a PDF around, so the last page comes first. Links and bookmarks still work.
 - [Organize PDF Pages](https://sopkit.space/pdf-organizer/) - Drag page thumbnails to reorder a PDF, rotate single pages or delete the ones you do not need.
-- [PDF Annotator](https://sopkit.space/pdf-annotate/) - Highlight, underline, draw and comment
+- [PDF Annotator](https://sopkit.space/pdf-annotate/) - Highlight, underline, strike out, draw and add notes. Saved as real PDF comments that others can answer.
 - [Sign PDF](https://sopkit.space/pdf-sign/) - Draw, type or photograph your signature, drag it to the line and save the PDF. A picture, not a certificate.
 - [PDF to Text](https://sopkit.space/pdf-to-text/) - Get the text of a PDF to copy or save as a .txt file, with the answers of filled-in forms.
-- [PDF Size Analyzer](https://sopkit.space/pdf-size-analyzer/) - See what makes a PDF large: images, fonts, pages
-- [PDF Screenshot](https://sopkit.space/pdf-screenshot/) - Capture a region of a page as a crisp PNG
+- [PDF Screenshot](https://sopkit.space/pdf-screenshot/) - Drag a frame over part of a PDF page and save or copy it as a sharp PNG
 - [Compare PDF Files](https://sopkit.space/pdf-compare/) - List the changed words of two PDF versions and mark every difference on the pages.
 - [Add Header and Footer to PDF](https://sopkit.space/pdf-header-footer/) - Print the file name, a date, page numbers or your own text at the top and bottom of PDF pages.
 - [Add Date to PDF](https://sopkit.space/pdf-add-date/) - Print today's or any other date on PDF pages, with a word such as Received in front.
 - [Bates Numbering for PDF](https://sopkit.space/pdf-bates/) - Stamp Bates numbers such as ACME-000001 on one PDF or a whole set in one running sequence.
 - [Flatten PDF](https://sopkit.space/pdf-flatten/) - Turn filled-in form fields, highlights and comments into fixed page content.
-- [PDF Structure Inspector](https://sopkit.space/pdf-structure/) - Version, pages, fonts, attachments, color spaces and annotations
-- [PDF Page Counter](https://sopkit.space/pdf-page-counter/) - How many pages: plus paper sizes and orientation
+- [PDF Inspector](https://sopkit.space/pdf-structure/) - See version, fonts, colors, image resolution, protection and what makes a PDF large
+- [PDF Page Counter](https://sopkit.space/pdf-page-counter/) - Count the pages of one PDF or a whole batch, with total, paper sizes and sheets
 - [PDF Page Size Checker](https://sopkit.space/pdf-page-dimensions/) - See the size, paper name, rotation and boxes of every PDF page, with odd-sized pages grouped.
-- [PDF Version Checker](https://sopkit.space/pdf-version/) - PDF version, encryption, tagging and fast web view
-- [PDF Font Inspector](https://sopkit.space/pdf-fonts/) - Which fonts are used, embedded or substituted
-- [PDF Attachment Extractor](https://sopkit.space/pdf-attachments/) - List and save files embedded inside a PDF
-- [PDF Color Space Inspector](https://sopkit.space/pdf-color-space/) - Image color spaces (RGB, CMYK, gray) and annotation types
-- [Text to PDF](https://sopkit.space/text-to-pdf/) - Turn plain text into a clean, paginated PDF
-- [PowerPoint to PDF](https://sopkit.space/pptx-to-pdf/) - Convert PowerPoint slides (PPTX) to a PDF, one slide per page
-- [PDF Word Counter](https://sopkit.space/pdf-word-counter/) - Words, characters, reading time and per-page counts
-- [PDF to HTML](https://sopkit.space/pdf-to-html/) - Convert the text layer into simple semantic HTML
+- [PDF Font Checker](https://sopkit.space/pdf-fonts/) - See which fonts a PDF uses, which are embedded and which will be replaced
+- [PDF Attachment Extractor](https://sopkit.space/pdf-attachments/) - Find and save files attached to a PDF or pinned to one of its pages
+- [PDF Color Checker: RGB or CMYK](https://sopkit.space/pdf-color-space/) - Check whether a PDF uses RGB, CMYK, gray or spot colors, and on which pages
+- [Text to PDF](https://sopkit.space/text-to-pdf/) - Turn plain text or a .txt file into a PDF with your font, paper size and margins.
+- [PowerPoint to PDF](https://sopkit.space/pptx-to-pdf/) - Turn PPTX slides into a PDF with searchable text, and see a list of anything left out.
+- [PDF Word Counter](https://sopkit.space/pdf-word-counter/) - Words, characters and reading time of a PDF, in total and per page
+- [PDF to HTML](https://sopkit.space/pdf-to-html/) - Turn the text of a PDF into one clean HTML file with headings, lists, tables and links.
 - [Present a PDF Full Screen](https://sopkit.space/pdf-presentation/) - Show a PDF as slides that fill the screen, with arrow keys, Space or a clicker.
-- [PDF to WebP](https://sopkit.space/pdf-to-webp/) - Render pages as WebP images (where the browser supports it)
-- [PDF to PNG](https://sopkit.space/pdf-to-png/) - Render pages as lossless PNG images
+- [PDF to WebP](https://sopkit.space/pdf-to-webp/) - Save PDF pages as small WebP pictures for websites, with quality and DPI settings.
+- [PDF to PNG](https://sopkit.space/pdf-to-png/) - Save PDF pages as PNG pictures at the DPI you choose, with an optional transparent background.
 - [Extract Odd or Even PDF Pages](https://sopkit.space/pdf-extract-odd-even/) - Save the odd pages, the even pages or both sets of a PDF, with even pages reversed if needed.
 - [Change PDF Password](https://sopkit.space/pdf-change-password/) - Replace the password of a PDF you can open. The copy is test-opened before you get it.
 - [Restrict PDF Printing, Copying and Editing](https://sopkit.space/pdf-restrict/) - Mark a PDF as no printing, copying or editing without an open password. Some readers ignore these limits.
 - [Multiple PDF Pages per Sheet (N-up)](https://sopkit.space/pdf-n-up/) - Put 2, 4, 6, 9 or 16 PDF pages on each sheet to save paper.
 - [PDF Booklet Maker](https://sopkit.space/pdf-booklet/) - Rearrange PDF pages for a folded booklet on A4, Letter or A3 paper, printed on both sides.
 - [Crop PDF](https://sopkit.space/pdf-crop/) - Cut PDF margins by dragging a frame, typing millimetres or trimming white edges. Text stays selectable.
-- [Resize PDF Pages](https://sopkit.space/pdf-resize/) - Scale pages to A4, Letter, A3, A5 or Legal
-- [Add Margins to PDF](https://sopkit.space/pdf-margins/) - Add white space around pages for binding or notes
+- [Resize PDF Pages](https://sopkit.space/pdf-resize/) - Put PDF pages on another paper size. The content is scaled to fit, never cut or stretched.
+- [Add Margins to PDF](https://sopkit.space/pdf-margins/) - Add white space on any side in mm, inches or points. Text keeps its size; mirrored margins for binding.
 - [Merge Front and Back Scans](https://sopkit.space/pdf-interleave/) - Join scans of front and back pages into reading order, from two PDFs or one combined PDF.
-- [Base64 to PDF](https://sopkit.space/base64-to-pdf/) - Decode Base64 text or a PDF data URL into a downloadable PDF
-- [Verify PDF Digital Signatures](https://sopkit.space/pdf-verify-signatures/) - Inspect embedded PDF PKCS#7 signatures, ByteRange byte integrity, and revision coverage locally.
-- [PDF Layers](https://sopkit.space/pdf-layers/) - Inspect optional-content groups and save new default layer visibility
+- [Base64 to PDF](https://sopkit.space/base64-to-pdf/) - Decode Base64 or a data URL to a PDF, with a clear reason when the string is wrong.
+- [Check a PDF Digital Signature](https://sopkit.space/pdf-verify-signatures/) - See whether a signed PDF was changed after signing. Does not check the issuer or revocation of the certificate.
+- [Show or Hide PDF Layers](https://sopkit.space/pdf-layers/) - List the layers of a PDF plan, map or leaflet and choose which ones show when it opens.
 - [Linearize PDF for Fast Web View](https://sopkit.space/pdf-linearize/) - Reorder a PDF so a browser can show page 1 while the rest is still downloading.
-- [Add Blank PDF Pages](https://sopkit.space/pdf-add-blank-page/) - Insert or append blank pages in a PDF
-- [PDF Page Labels](https://sopkit.space/pdf-page-labels/) - Replace PDF navigation labels with custom numbering or prefixes
-- [Attach Files to PDF](https://sopkit.space/pdf-attach-files/) - Embed files in a PDF as attachments
-- [Export PDF Annotations](https://sopkit.space/pdf-export-annotations/) - Export PDF comments and link annotations as JSON
-- [PDF to Markdown](https://sopkit.space/pdf-to-markdown/) - Extract selectable text with a Markdown heading for each page
-- [PDF OCR to Text](https://sopkit.space/pdf-ocr-to-text/) - Recognize English text on scanned PDF pages locally without uploading your documents.
+- [Add Blank Pages to PDF](https://sopkit.space/pdf-add-blank-page/) - Insert empty pages at the start, the end, around a given page or after every page of a PDF.
+- [PDF Page Labels](https://sopkit.space/pdf-page-labels/) - Make the page number in the reader match the printed one, with Roman front pages and prefixes.
+- [Attach Files to PDF](https://sopkit.space/pdf-attach-files/) - Put spreadsheets, photos or other files inside a PDF. The reader finds them under the paper clip.
+- [Export PDF Comments and Highlights](https://sopkit.space/pdf-export-annotations/) - Save comments, highlighted text and links from a PDF as TXT, CSV or JSON
+- [PDF to Markdown](https://sopkit.space/pdf-to-markdown/) - Turn the text of a PDF into Markdown with headings, lists, links and tables.
+- [PDF OCR to Text](https://sopkit.space/pdf-ocr-to-text/) - Read printed English text from a scanned PDF and save it as a .txt file.
 - [OCR PDF: Make a Scan Searchable](https://sopkit.space/pdf-ocr-searchable/) - Add an invisible, searchable text layer to a scanned English PDF. Pages that already have text are skipped.
-- [PDF to PowerPoint](https://sopkit.space/pdf-to-pptx/) - Export PDF pages as images in a PowerPoint presentation
+- [PDF to PowerPoint](https://sopkit.space/pdf-to-pptx/) - Put each PDF page on a slide as a picture, with its text in the speaker notes.
 - [PDF Form Filler](https://sopkit.space/pdf-form-filler/) - Fill text boxes, check boxes and lists of a PDF form and save it, with the option to fix the answers.
-- [PDF Form Creator](https://sopkit.space/pdf-form-creator/) - Add editable text, checkbox, and selection fields to PDF pages
-- [Export PDF Bookmarks](https://sopkit.space/pdf-bookmarks-export/) - Export nested bookmark titles and target pages as JSON
-- [Replace PDF Bookmarks](https://sopkit.space/pdf-bookmarks-editor/) - Create or replace PDF bookmarks from a JSON outline
-- [Split PDF by Bookmark](https://sopkit.space/pdf-split-by-bookmark/) - Create one PDF per top-level bookmark page range
-- [Remove PDF Annotations](https://sopkit.space/pdf-remove-annotations/) - Remove selected markup or links while retaining form fields
-- [PDF Text Tables to CSV](https://sopkit.space/pdf-to-csv/) - Extract aligned selectable PDF text to one CSV per page
-- [PDF to BMP](https://sopkit.space/pdf-to-bmp/) - Render selected PDF pages as individual bitmap images
-- [PDF to TIFF](https://sopkit.space/pdf-to-tiff/) - Render selected PDF pages as individual TIFF images
-- [TIFF to PDF](https://sopkit.space/tiff-to-pdf/) - Convert ordered pages from a TIFF scan into one PDF
-- [PDF to CBZ](https://sopkit.space/pdf-to-cbz/) - Render selected PDF pages into an ordered comic book archive
-- [CBZ to PDF](https://sopkit.space/cbz-to-pdf/) - Put comic book archive images into a PDF in natural filename order
+- [Fillable PDF Form Creator](https://sopkit.space/pdf-form-creator/) - Draw text boxes, checkboxes and dropdowns on a PDF so people can fill it in on screen.
+- [Export PDF Bookmarks](https://sopkit.space/pdf-bookmarks-export/) - Save the outline of a PDF with levels and page numbers as text, CSV or JSON
+- [PDF Bookmark Editor](https://sopkit.space/pdf-bookmarks-editor/) - Write PDF bookmarks as simple lines, or paste a table of contents and shift the page numbers.
+- [Split PDF by Bookmark](https://sopkit.space/pdf-split-by-bookmark/) - Cut a PDF at its bookmarks. Each chapter becomes a file with its title as the name, in one ZIP.
+- [Remove Comments from PDF](https://sopkit.space/pdf-remove-annotations/) - Delete comments, highlights, drawings, stamps or links from a PDF. Form fields stay.
+- [PDF to CSV](https://sopkit.space/pdf-to-csv/) - Extract tables from a PDF to CSV with every value in its own column.
+- [PDF to BMP](https://sopkit.space/pdf-to-bmp/) - Save PDF pages as uncompressed 24-bit BMP files for old software and devices.
+- [PDF to TIFF](https://sopkit.space/pdf-to-tiff/) - Turn a PDF into one multipage TIFF or one file per page, in color, gray or fax black and white.
+- [TIFF to PDF](https://sopkit.space/tiff-to-pdf/) - Join TIFF scans and faxes into one PDF at their real paper size, all pages included.
+- [PDF to CBZ](https://sopkit.space/pdf-to-cbz/) - Turn a PDF comic into a CBZ file with JPEG or PNG pages in the right order.
+- [CBZ to PDF](https://sopkit.space/cbz-to-pdf/) - Turn a CBZ comic into a PDF with its pages in natural order.
 - [Invert PDF Colors and Adjust Contrast](https://sopkit.space/pdf-color-adjust/) - Invert a PDF for dark reading with selectable text, or raise the contrast of a pale scan.
-- [PDF Text Tables to Excel](https://sopkit.space/pdf-to-xlsx/) - Extract aligned selectable PDF text to separate workbook sheets
+- [PDF to Excel](https://sopkit.space/pdf-to-xlsx/) - Turn PDF tables into an Excel file with real numbers and every value in its column.
 - [Excel to PDF](https://sopkit.space/xlsx-to-pdf/) - Convert Excel sheets to a selectable PDF with all columns on one page, in portrait or landscape
 - [HEIC to PDF Converter](https://sopkit.space/heic-to-pdf/) - Turn one or many iPhone HEIC photos into a single PDF, in the order you choose, with page size, orientation and margin options.
 - [EPUB to PDF Converter](https://sopkit.space/epub-to-pdf/) - Convert a DRM-free EPUB book to a PDF with real selectable text, chapter bookmarks and a page size and font size you choose.
 
 ### Video Tools
 
-- [Video Tools](https://sopkit.space/video-tools/) - Trim, crop, join, convert, caption and record videos in your browser.
+- [Video Tools](https://sopkit.space/video-tools/) - Trim, join, convert, caption and record videos in your browser.
 - [Video Converter](https://sopkit.space/video-converter/) - Convert WebM or MOV to MP4, or MP4 to WebM. Shows the formats your browser can really save.
 - [Video Editor](https://sopkit.space/video-editor/) - Trim, crop, turn, mirror, speed up or mute one video, and save it in a single pass.
-- [AI Video Summarizer](https://sopkit.space/ai-video-summarizer/) - Paste a transcript and sentence scoring extracts the most important lines as bullet points, a flowing paragraph or an executive overview.
+- [Video Transcript Summarizer](https://sopkit.space/ai-video-summarizer/) - Paste a transcript or open an SRT or VTT file and get its key sentences, copied word for word. No AI and no video needed.
 - [Terabox Video Downloader](https://sopkit.space/terabox-downloader/) - Paste a Terabox share link and the extracted file ID opens in an embedded player, with a new-tab option and copyable embed code.
 - [Video Frame Extractor](https://sopkit.space/video-frames/) - Save frames of a video in full resolution, at one moment or every few seconds.
 - [Trim Video](https://sopkit.space/video-trim/) - Cut one part out of a video by start and end time, exact to the frame.
@@ -388,21 +373,19 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 
 ### YouTube Tools
 
-- [YouTube Embed Code Generator](https://sopkit.space/youtube-embed-code-generator/) - Generate customizable YouTube embed codes instantly. Our free online tool helps you create responsive iframes with specific start times, player controls, and privacy settings for your website.
-- [YouTube Money Calculator](https://sopkit.space/youtube-money-calculator/) - Estimate potential earnings for any YouTube video or channel with our free online Money Calculator. Understand revenue based on views, CPM, and engagement metrics. Perfect for creators.
-- [YouTube Subscribe Link Generator](https://sopkit.space/youtube-subscribe-link-generator/) - Create a direct YouTube subscribe link for your channel instantly. Our free online tool helps you boost your subscriber count with one-click links for social media and bios.
-- [YouTube Timestamp Link Generator](https://sopkit.space/youtube-timestamp-link-generator/) - Create direct links to specific parts of any YouTube video instantly. Our free online tool helps you share precise moments with friends, students, or your audience. Fast and easy.
-- [YouTube Title Length Checker](https://sopkit.space/youtube-title-length-checker/) - Check if your YouTube video title is the optimal length for search and browse. Our free online checker helps you avoid truncation and ensure your full title is visible in search results.
-- [Youtube Video Title Capitalizer](https://sopkit.space/youtube-title-capitalizer/) - Automatically capitalize your YouTube video titles for maximum professional impact and CTR. Our free online tool follows industry standards to make your titles stand out.
-- [YouTube Title Generator](https://sopkit.space/youtube-title-generator/) - Enter a topic to get six ready-made title patterns — how-to guides, 30-day experiments, mistake roundups — each copied in one click.
-- [YouTube Description Generator](https://sopkit.space/youtube-description-generator/) - Enter a topic to get a ready-to-paste description with an intro line, four timestamped chapters, a resources block and starter hashtags.
-- [YouTube Thumbnail Text Generator](https://sopkit.space/youtube-thumbnail-text-generator/) - Produces six short, shouty caption options for thumbnails — DO THIS!, STOP!, 10X FASTER and similar — each copied with one click.
-- [Youtube Thumbnail Downloader](https://sopkit.space/youtube-thumbnail-downloader/) - Paste a video URL or ID to get its cover image in every size YouTube publishes, from max resolution down to the default frame.
+- [YouTube Embed Code Generator](https://sopkit.space/youtube-embed-code-generator/) - Make YouTube iframe code with start and stop times, responsive size, captions, loop and privacy mode.
+- [YouTube Money Calculator](https://sopkit.space/youtube-money-calculator/) - Turn views into a low and a high estimate of YouTube earnings, with every assumption shown.
+- [YouTube Subscribe Link Generator](https://sopkit.space/youtube-subscribe-link-generator/) - Make a link that asks visitors to subscribe to your channel, as plain link, HTML or Markdown.
+- [YouTube Timestamp Link Generator](https://sopkit.space/youtube-timestamp-link-generator/) - Make a YouTube link that starts at any second, as short link, full link or embed address.
+- [YouTube Title Length Checker](https://sopkit.space/youtube-title-length-checker/) - Count a YouTube title, see where it is cut off and change its capital letters.
+- [YouTube Title Generator](https://sopkit.space/youtube-title-generator/) - Turn your topic into up to twenty YouTube titles with matching words for the thumbnail.
+- [YouTube Description Generator](https://sopkit.space/youtube-description-generator/) - Build a YouTube description from your own summary, chapters, links, credits and hashtags.
+- [YouTube Thumbnail Downloader](https://sopkit.space/youtube-thumbnail-downloader/) - Paste a video link or ID and save its thumbnail in the sizes YouTube has, up to 1280 x 720.
 
 ### Audio Tools
 
-- [Text to Speech](https://sopkit.space/text-to-speech/) - Create WAV audio with Kokoro running locally, use system voices for instant playback, or generate an MP3 with your OpenAI API key. Choose a voice and pace.
-- [Speech to Text](https://sopkit.space/speech-to-text/) - Record or upload audio and transcribe it locally with Whisper. Choose a model, track its download, edit the transcript, and save it.
+- [Text to Speech](https://sopkit.space/text-to-speech/) - Make an MP3 or WAV with an English voice that runs on your device, or have a text read aloud by the voices of your phone or computer.
+- [Speech to Text](https://sopkit.space/speech-to-text/) - Turn a recording or a voice note into text with Whisper, on your own device and in 99 languages. The audio is not uploaded.
 - [Audio Tools](https://sopkit.space/audio-tools/) - Trim, join, convert, measure and clean up sound files.
 - [Guitar Tuner](https://sopkit.space/guitar-tuner/) - Tune guitar, bass or ukulele by microphone, with the error in cents and which way to turn the peg.
 - [Audio Equalizer](https://sopkit.space/audio-equalizer/) - Shape the sound of an audio file with ten bands, live preview and presets, then save MP3 or WAV.
@@ -435,33 +418,31 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 
 ### Developer Tools
 
-- [DevSpeed Code Typing Speed Test](https://sopkit.space/dev-speed/) - Interactive developer typing speed test and symbol benchmark across TypeScript, Python, Rust, Go, and SQL with real-time stats, WPM/CPM, and shareable score badges.
-- [System Architecture Canvas](https://sopkit.space/architecture-canvas/) - Visual drag-and-drop cloud and microservice system design visualizer with real-time latency simulation and one-click Mermaid.js export.
+- [Code Typing Test](https://sopkit.space/dev-speed/) - Type real code in nine languages and see your speed, accuracy and most missed symbols.
+- [Architecture Diagram Maker](https://sopkit.space/architecture-canvas/) - Place services, databases and queues, connect them, and save the diagram as PNG, SVG or Mermaid.
 - [UUID/GUID Generator](https://sopkit.space/uuid-generator/) - Make UUIDs of version 4, 7 or 5, one or many at once, and read the version and date of an existing one.
 - [URL Slug Generator](https://sopkit.space/slug-generator/) - Turn one title or a whole list into clean URL slugs, with accents, umlauts and Hindi written in Latin letters.
 - [JSON to TypeScript Interface](https://sopkit.space/json-to-typescript/) - Write TypeScript interfaces or types from example JSON, with optional fields and unions found across all list items.
 - [SQL Formatter & Beautifier](https://sopkit.space/sql-formatter/) - Lay out SQL for PostgreSQL, MySQL, SQL Server, SQLite and others, with indentation and keyword case of your choice.
 - [HTML Minifier](https://sopkit.space/html-minifier/) - Remove comments and spare spaces from HTML. Spaces that show on the page, and pre and script content, stay.
 - [User Agent Parser](https://sopkit.space/user-agent-parser/) - See which browser, engine, system and device a User-Agent line names, and which parts of it are frozen or faked.
-- [YAML to JSON Converter](https://sopkit.space/yaml-to-json-converter/) - Convert YAML configurations to clean JSON structures instantly. Safe & secure.
+- [YAML to JSON Converter](https://sopkit.space/yaml-to-json-converter/) - Convert YAML to JSON. Lists values such as no and 0644 that YAML 1.1 and 1.2 read differently.
 - [JSON to YAML Converter](https://sopkit.space/json-to-yaml-converter/) - Turn JSON into YAML for config files. Text that YAML would read as a number, date or yes/no value gets quotes.
 - [HTML to XML Entities Converter](https://sopkit.space/html-to-xml-entities/) - Change HTML entities such as &nbsp; into numbers XML accepts, or escape and unescape text for XML.
 - [CSS Border Radius Generator](https://sopkit.space/css-border-radius-generator/) - Round corners in px, %, rem or elliptical radii and copy short, valid CSS.
 - [Crontab Generator](https://sopkit.space/crontab-generator/) - Build a full crontab line with schedule, command and log file, for crontab -e, /etc/cron.d or GitHub Actions.
 - [XML Formatter & Beautifier](https://sopkit.space/xml-formatter/) - Indent or minify XML. Text inside elements stays exact, and mistakes are shown with line and column.
 - [Random Name Generator](https://sopkit.space/random-name-generator/) - Make lists of realistic names from eleven regions. Filter by gender or first letter, copy or save as CSV.
-- [Binary to Hex Converter](https://sopkit.space/binary-to-hex-converter/) - Transform binary code into hexadecimal format instantly. Our free online tool is perfect for low-level programming, data analysis, and memory debugging. Fast and secure.
+- [Binary to Hex Converter](https://sopkit.space/binary-to-hex-converter/) - Convert binary to hexadecimal by groups of four bits. Leading zeros stay, so 8 bits give two digits.
 - [JWT Decoder & Debugger](https://sopkit.space/jwt-decoder/) - Read header, claims and dates of a JSON Web Token and check its signature with a shared secret or a public key.
 - [API Key Tester Suite](https://sopkit.space/api-key-tester/) - Browser-based API credential validators for developers. Your key is sent directly from your browser to that provider's API to validate it; use a restricted or test key and rotate it after. Verify your OpenAI, Gemini, DeepSeek, Stripe, and other API keys instantly.
 - [Amazon SES API Key Tester](https://sopkit.space/api-key-tester/amazon-ses/) - Safely validate your Amazon SES API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 - [Anthropic Claude API Key Tester](https://sopkit.space/api-key-tester/anthropic/) - Safely validate your Anthropic Claude API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
-- [ASCII to Binary Converter](https://sopkit.space/ascii-to-binary-converter/) - Convert ASCII text to binary code instantly. Our free online converter is perfect for computer science students, developers, and hobbyists. Fast, secure, and browser-based.
-- [ASCII to Text Converter](https://sopkit.space/ascii-to-text-converter/) - Convert ASCII character codes back to readable text instantly. Our free online tool makes it easy to decode ASCII sequences for development and debugging tasks.
+- [ASCII to Text Converter](https://sopkit.space/ascii-to-text-converter/) - Turn codes such as 72 101 108 108 111 into text, also when they are joined or written as HTML codes.
 - [Attio API Key Tester](https://sopkit.space/api-key-tester/attio/) - Safely validate your Attio API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
-- [Binary to ASCII Converter](https://sopkit.space/binary-to-ascii-converter/) - Convert 8-bit binary groups into ASCII letters, digits and punctuation, handling spaced octets or a single unbroken bit run and letting you swap direction.
-- [Binary to Decimal Converter](https://sopkit.space/binary-to-decimal-converter/) - Convert binary numbers to decimal (Base-10) instantly. Our free online converter helps you with computer science calculations and binary data analysis in seconds.
-- [Binary to Octal Converter](https://sopkit.space/binary-to-octal-converter/) - Convert binary numbers to octal format instantly. Our free online converter provides quick and accurate base transformations for developers and technical students.
-- [Binary to Text Converter](https://sopkit.space/binary-to-text-converter/) - Recover readable text from raw binary bytes: paste 8-bit groups separated by spaces, commas or nothing at all and copy the decoded message.
+- [Binary to Decimal Converter](https://sopkit.space/binary-to-decimal-converter/) - Convert binary numbers to decimal and see the sum of place values. Signed 8 to 64-bit numbers too.
+- [Binary to Octal Converter](https://sopkit.space/binary-to-octal-converter/) - Convert binary to octal in groups of three bits, for example permission bits to a chmod number.
+- [Binary to Text Converter](https://sopkit.space/binary-to-text-converter/) - Read a message written in zeros and ones. Groups of eight or one long row, with accents, Hindi and emoji.
 - [Brevo API Key Tester](https://sopkit.space/api-key-tester/brevo/) - Safely validate your Brevo API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 - [Clearbit API Key Tester](https://sopkit.space/api-key-tester/clearbit/) - Safely validate your Clearbit API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 - [Cohere API Key Tester](https://sopkit.space/api-key-tester/cohere/) - Safely validate your Cohere API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
@@ -472,10 +453,9 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [CSV to JSON Converter](https://sopkit.space/csv-to-json-converter/) - Convert CSV to JSON. Finds the separator, keeps codes such as 00501, and builds objects, lists or keyed data.
 - [Data Axle API Key Tester](https://sopkit.space/api-key-tester/data-axle/) - Safely validate your Data Axle API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 - [Datanyze API Key Tester](https://sopkit.space/api-key-tester/datanyze/) - Safely validate your Datanyze API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
-- [Decimal to Binary Converter](https://sopkit.space/decimal-to-binary-converter/) - Convert decimal numbers (Base-10) to binary code (Base-2) instantly. Our free online converter is perfect for students, developers, and data analysis tasks. Fast, secure, and accurate.
-- [Decimal to HEX Converter](https://sopkit.space/decimal-to-hex-converter/) - Transform decimal numbers into hexadecimal format instantly. Our free online tool is perfect for web development, low-level programming, and color code analysis. Fast and private.
-- [Decimal to Octal Converter](https://sopkit.space/decimal-to-octal-converter/) - Convert base-10 integers into base-8 octal notation live, choose how the output is delimited, and flip the direction to turn octal back into decimal.
-- [Decimal to Text Converter](https://sopkit.space/decimal-to-text-converter/) - Turn space-separated decimal code points back into letters and punctuation, recovering text from numeric dumps, packet captures and old exports.
+- [Decimal to Binary Converter](https://sopkit.space/decimal-to-binary-converter/) - Convert decimal to binary with every division shown, leading zeros and two's complement.
+- [Decimal to HEX Converter](https://sopkit.space/decimal-to-hex-converter/) - Convert decimal to hex with zeros in front for bytes and colours, and negative error codes in 32 bits.
+- [Decimal to Octal Converter](https://sopkit.space/decimal-to-octal-converter/) - Convert decimal to octal with each division by 8. Reads file modes such as 33188 as 100644.
 - [DeepSeek API Key Tester](https://sopkit.space/api-key-tester/deepseek/) - Safely validate your DeepSeek API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 - [Demandbase API Key Tester](https://sopkit.space/api-key-tester/demandbase/) - Safely validate your Demandbase API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 - [Enrich API Key Tester](https://sopkit.space/api-key-tester/enrich/) - Safely validate your Enrich API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
@@ -483,9 +463,9 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [FullContact API Key Tester](https://sopkit.space/api-key-tester/fullcontact/) - Safely validate your FullContact API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 - [Google Gemini API Key Tester](https://sopkit.space/api-key-tester/google-gemini/) - Safely validate your Google Gemini API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 - [Groq API Key Tester](https://sopkit.space/api-key-tester/groq/) - Safely validate your Groq API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
-- [HEX to Binary Converter](https://sopkit.space/hex-to-binary-converter/) - Transform hexadecimal values into binary code instantly. Our free online HEX to Binary converter is perfect for developers, hardware engineers, and technical students. Fast and secure.
-- [HEX to Decimal Converter](https://sopkit.space/hex-to-decimal-converter/) - Convert hexadecimal numbers to decimal (Base-10) instantly. Our free online tool provides quick and accurate base conversions for programming and memory address analysis.
-- [HEX to Text Converter](https://sopkit.space/hex-to-text-converter/) - Convert hexadecimal strings back to readable text instantly. Our free online HEX to Text tool is perfect for decoding data, debugging, and discovering hidden text streams.
+- [HEX to Binary Converter](https://sopkit.space/hex-to-binary-converter/) - Convert hex to binary in groups of eight bits, to read flags, masks and register values.
+- [HEX to Decimal Converter](https://sopkit.space/hex-to-decimal-converter/) - Convert hex numbers to decimal with the working, signed values for 8 to 64 bits and exact long numbers.
+- [HEX to Text Converter](https://sopkit.space/hex-to-text-converter/) - Decode hex bytes to text. Reads spaces, colons, hyphens, 0x, \x and % formats.
 - [HG Insights API Key Tester](https://sopkit.space/api-key-tester/hg-insights/) - Safely validate your HG Insights API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 - [HTML Beautifier](https://sopkit.space/html-beautifier/) - Indent HTML without adding gaps between words. Formats the CSS and JavaScript inside the page too.
 - [HTML Decoder](https://sopkit.space/html-decoder/) - Turn HTML entities back into text, see what each one was, and undo double encoding.
@@ -500,9 +480,9 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [JSON Minify](https://sopkit.space/json-minify/) - Take the spaces and line breaks out of JSON. Long numbers stay exact and the saving is shown in bytes.
 - [JSON to CSV Converter](https://sopkit.space/json-to-csv-converter/) - Turn a list of JSON objects into CSV. Nested fields get columns, long IDs stay exact, the separator is your choice.
 - [JSON to JSON Schema](https://sopkit.space/json-to-json-schema/) - Make a JSON Schema from example data: draft 2020-12, 07 or 04, with optional fields, mixed types and formats found.
-- [JSON to Text Converter](https://sopkit.space/json-to-text-converter/) - Convert JSON data into readable plain text instantly. Our free online tool is perfect for extracting values and creating human-readable documentation from raw data.
-- [JSON to TSV Converter](https://sopkit.space/json-to-tsv-converter/) - Convert JSON data to Tab-Separated Values (TSV) format instantly. Our free online converter helps you prepare data for Excel and other spreadsheet applications.
-- [JSON to XML Converter](https://sopkit.space/json-to-xml-converter/) - Convert JSON data to XML format instantly. Our free online tool handles nesting and attributes to ensure a clean transformation for legacy system compatibility.
+- [JSON to Text Converter](https://sopkit.space/json-to-text-converter/) - Turn JSON into plain text without brackets: an outline, one line per value or the values alone.
+- [JSON to TSV Converter](https://sopkit.space/json-to-tsv-converter/) - Turn a JSON list into tab-separated rows that paste into spreadsheet columns.
+- [JSON to XML Converter](https://sopkit.space/json-to-xml-converter/) - Convert JSON to XML with attributes, namespaces and your own root tag. Renamed keys are listed.
 - [LeadGenius API Key Tester](https://sopkit.space/api-key-tester/leadgenius/) - Safely validate your LeadGenius API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 - [Leadspace API Key Tester](https://sopkit.space/api-key-tester/leadspace/) - Safely validate your Leadspace API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 - [Loops API Key Tester](https://sopkit.space/api-key-tester/loops/) - Safely validate your Loops API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
@@ -510,10 +490,10 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Mailgun API Key Tester](https://sopkit.space/api-key-tester/mailgun/) - Safely validate your Mailgun API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 - [Mattermark API Key Tester](https://sopkit.space/api-key-tester/mattermark/) - Safely validate your Mattermark API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 - [Melissa API Key Tester](https://sopkit.space/api-key-tester/melissa/) - Safely validate your Melissa API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
-- [Octal to Binary Converter](https://sopkit.space/octal-to-binary-converter/) - Convert octal numbers to binary code instantly. Our free online converter provides fast and accurate base transformations for computer science students and developers.
-- [Octal to Decimal Converter](https://sopkit.space/octal-to-decimal-converter/) - Convert octal numbers to decimal (Base-10) instantly. Our free online tool makes it easy to transform numeric bases for programming and mathematical calculations.
-- [Octal to HEX Converter](https://sopkit.space/octal-to-hex-converter/) - Transform octal values into hexadecimal format instantly. Our free online converter is perfect for low-level programming and memory address transformations.
-- [Octal to Text Converter](https://sopkit.space/octal-to-text-converter/) - Decode octal byte values into readable characters: paste three-digit codes from manifests or escape sequences and read the plain text they spell.
+- [Octal to Binary Converter](https://sopkit.space/octal-to-binary-converter/) - Convert octal to binary, three bits per digit, to see what a chmod mode or a umask allows.
+- [Octal to Decimal Converter](https://sopkit.space/octal-to-decimal-converter/) - Convert octal to decimal with the powers of 8 written out. 644 becomes 420 for JSON and Kubernetes.
+- [Octal to HEX Converter](https://sopkit.space/octal-to-hex-converter/) - Convert octal to hexadecimal and see the bits regrouped from threes into fours.
+- [Octal to Text Converter](https://sopkit.space/octal-to-text-converter/) - Decode octal codes and \303\251 escapes, as in Git file names, into readable text.
 - [OpenAI API Key Tester](https://sopkit.space/api-key-tester/openai/) - Safely validate your OpenAI API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 - [People Data Labs API Key Tester](https://sopkit.space/api-key-tester/people-data-labs/) - Test your People Data Labs API key with the person enrichment endpoint to verify it works correctly. Free online API key tester that sends your key directly from your browser to the provider's API; use a restricted or test key and rotate it after testing.
 - [Pipedrive API Key Tester](https://sopkit.space/api-key-tester/pipedrive/) - Test your Pipedrive API token with the deals endpoint to verify it works. Free online API key tester that sends your key directly from your browser to the provider's API; use a restricted or test key and rotate it after testing.
@@ -524,11 +504,10 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Snov.io API Key Tester](https://sopkit.space/api-key-tester/snov-io/) - Safely validate your Snov.io API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 - [SparkPost API Key Tester](https://sopkit.space/api-key-tester/sparkpost/) - Test your SparkPost API key with the transmissions endpoint to verify it works. Free online API key validator that sends your key directly from your browser to the provider's API; use a restricted or test key and rotate it after testing.
 - [Stripe API Key Tester](https://sopkit.space/api-key-tester/stripe/) - Safely validate your Stripe API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
-- [Text to ASCII Converter](https://sopkit.space/text-to-ascii-converter/) - Convert plain text into ASCII character codes instantly. Our free online tool provides decimal ASCII values for every character in your input string. Fast and secure.
+- [Text to ASCII Converter](https://sopkit.space/text-to-ascii-converter/) - Get the ASCII number of every character, with hex, binary and octal. Characters above 127 are named.
 - [Text to Binary Converter](https://sopkit.space/text-to-binary-converter/) - Turn text into binary, hex, octal and decimal and read any of them back. Emoji and accents work.
-- [Text to Decimal Converter](https://sopkit.space/text-to-decimal-converter/) - Convert text characters into their decimal numeric equivalents instantly. Our free online tool is useful for debugging character encoding and understanding data representations.
 - [Text to HEX Converter](https://sopkit.space/text-to-hex-converter/) - Write a text as hexadecimal UTF-8 bytes with spaces, commas or lines in between, and see the bytes of each letter.
-- [Text to Octal Converter](https://sopkit.space/text-to-octal-converter/) - Convert text into octal numeric values instantly. Our free online converter provides base-8 representations for every character in your text for technical analysis.
+- [Text to Octal Converter](https://sopkit.space/text-to-octal-converter/) - Write text as three-digit octal codes, one for each UTF-8 byte, ready for printf escapes.
 - [TSV to JSON Converter](https://sopkit.space/tsv-to-json-converter/) - Paste cells from Excel or Google Sheets, or open a TSV file, and get JSON with the right types.
 - [Twilio API Key Tester](https://sopkit.space/api-key-tester/twilio/) - Safely validate your Twilio API credentials and test endpoint connectivity in real time. Your key is sent directly from your browser to that provider's API; use a restricted or test key and rotate it after testing.
 - [XML to JSON Converter](https://sopkit.space/xml-to-json-converter/) - Convert XML to JSON. Attributes, repeated tags and namespaces follow clear rules, and long numbers stay exact.
@@ -538,12 +517,12 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [CSS Gradient Generator](https://sopkit.space/css-gradient-generator/) - Mix colours into a linear, radial or conic gradient and copy the CSS or a Tailwind class. Live preview.
 - [CSS Shadow Generator](https://sopkit.space/css-shadow-generator/) - Set offset, blur, spread and colour of a box shadow and copy the CSS or a Tailwind class. Inset included.
 - [Code Formatter](https://sopkit.space/code-formatter/) - Paste code and get it formatted. Detects JSON, HTML, CSS, JavaScript, TypeScript, SQL, XML, YAML and Markdown.
-- [JavaScript Notebook](https://sopkit.space/javascript-notebook/) - Interactively write, run, and debug JavaScript code with a Jupyter-style notebook. Supports multi-cell editing, console output, async/await, and ES2024 features. browser-based execution.
-- [CSS Glassmorphism Generator](https://sopkit.space/css-glassmorphism-generator/) - Create modern frosted glass UI elements with real-time blur, opacity, saturation, and border controls. Copy instant CSS and Tailwind CSS classes with zero server processing.
+- [JavaScript Notebook](https://sopkit.space/javascript-notebook/) - Run JavaScript in cells that share variables. The code runs in a closed frame, apart from this site.
+- [CSS Glassmorphism Generator](https://sopkit.space/css-glassmorphism-generator/) - Frosted glass panel in CSS or Tailwind, with the text contrast over black and white pages.
 - [Markdown Table Generator](https://sopkit.space/markdown-table-generator/) - Fill in a grid or paste cells from a spreadsheet, set the alignment of each column and copy the Markdown table.
 - [JSON Diff Checker](https://sopkit.space/json-diff-checker/) - List what was added, removed or changed between two JSON documents. Key order is ignored, list items can be matched by ID.
 - [IP Subnet Calculator](https://sopkit.space/ip-subnet-calculator/) - Network, broadcast, usable range and masks for an IPv4 address with /prefix or mask, with /31 and /32 counted correctly.
-- [FFmpeg Command Generator](https://sopkit.space/ffmpeg-command-generator/) - Generate FFmpeg commands for video conversion, compression, trimming, GIF creation, audio extraction, and common encoding workflows with codec, bitrate, resolution, and filter controls.
+- [FFmpeg Command Generator](https://sopkit.space/ffmpeg-command-generator/) - Get a ready FFmpeg command to compress, trim, convert, join or resize video, or to make a GIF.
 - [Mock Data Generator](https://sopkit.space/mock-data-generator/) - Make up to 10,000 rows of test data with your own columns, as JSON or CSV. A seed word repeats the same rows.
 - [JSON Sort Keys](https://sopkit.space/json-sort-keys/) - Sort the keys of a JSON document at every level, so two files can be compared line by line.
 - [JSON Flatten](https://sopkit.space/json-flatten/) - Turn nested JSON into flat paths such as project.tags[0], or JSON Pointers. Can be reversed.
@@ -556,7 +535,7 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Timestamp Converter](https://sopkit.space/timestamp-converter/) - Convert epoch seconds or milliseconds to a date and back, with time zones, ISO 8601, RFC 2822 and HTTP format.
 - [URL Cleaner](https://sopkit.space/url-cleaner/) - Remove utm, fbclid, gclid and other tracking codes from links and see what was taken out. Many links at once.
 - [Regex Library](https://sopkit.space/regex-library/) - Ready regex patterns for email, dates, phone, PAN, PIN code, UUID and more, each with matching and failing examples.
-- [Hash Generator](https://sopkit.space/hash-generator/) - Get the SHA-256, SHA-384, SHA-512 or SHA-1 hash of a text, or an HMAC with your own secret.
+- [Hash Generator](https://sopkit.space/hash-generator/) - SHA-256, SHA-512, SHA-1, MD5 and SHA-3 hashes of a text or file at once, or HMACs with your key.
 - [Nano ID Generator](https://sopkit.space/nanoid-generator/) - Create short random IDs that are safe in web addresses. Choose the length and up to 1,000 at once.
 - [SQL Minifier](https://sopkit.space/sql-minifier/) - Put an SQL query on one line. Removes comments and spaces, keeps quoted text and optimizer hints.
 - [YAML Formatter](https://sopkit.space/yaml-formatter/) - Format YAML with even indentation. Comments, anchors and key order stay, and errors show line and column.
@@ -572,7 +551,7 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Unicode Character Inspector](https://sopkit.space/unicode-inspector/) - See each character of a text with its Unicode number and bytes. Finds invisible signs and look-alike letters.
 - [Query String Builder](https://sopkit.space/query-string-builder/) - Turn name=value lines into a correct URL query. Good for UTM links, API tests and mailto links.
 - [Query String Parser](https://sopkit.space/query-string-parser/) - Paste a link and see each URL parameter decoded, repeated names as a list, plus the same data as JSON.
-- [HTTP Client](https://sopkit.space/http-client/) - Build and optionally send GET, POST, PUT, PATCH, and DELETE HTTP requests directly from your browser (subject to CORS).
+- [HTTP Client](https://sopkit.space/http-client/) - Send GET, POST, PUT, PATCH or DELETE requests to APIs that allow CORS and read status, headers and body.
 - [cURL Converter](https://sopkit.space/curl-converter/) - Paste a curl command and get the same request in fetch, axios, Python requests or HTTPie.
 - [cURL Generator](https://sopkit.space/curl-generator/) - Fill in URL, method, headers and body and get a curl command with correct shell quotes.
 - [JavaScript Fetch Generator](https://sopkit.space/fetch-generator/) - Write fetch() code for a request with headers, JSON or form body, timeout and status check.
@@ -612,24 +591,24 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Phone Number Parser](https://sopkit.space/phone-number-parser/) - Check phone numbers and get the E.164, international and national form with country and type.
 - [IBAN Validator](https://sopkit.space/iban-validator/) - Check IBANs for typing mistakes. Says whether the length, the form or the check digits are wrong.
 - [MAC Address Parser](https://sopkit.space/mac-address-parser/) - Read a MAC address in any notation and see whether it is random, local, multicast or from a maker.
-- [.env File Converter](https://sopkit.space/env-file-converter/) - Parse a .env file locally into JSON, Docker flags, Compose, Kubernetes env and shell exports.
-- [Snowflake ID Decoder](https://sopkit.space/snowflake-id-decoder/) - Decode Discord and Twitter snowflake IDs into exact creation timestamp, worker, process and sequence.
+- [.env File Converter](https://sopkit.space/env-file-converter/) - Convert a .env file to JSON, docker run, Docker Compose, Kubernetes, shell or PowerShell in your browser.
+- [Snowflake ID to Date Converter](https://sopkit.space/snowflake-id-decoder/) - Turn a Discord or X (Twitter) ID or link into its creation date, or make the ID for a date.
 
 ### Utility Tools
 
-- [AdSense Calculator](https://sopkit.space/adsense-calculator/) - Model AdSense revenue from pageviews, ad slots per page, fill rate, CTR and CPC, with daily, monthly and yearly totals plus pageviews needed per goal.
-- [Age Calculator](https://sopkit.space/age-calculator/) - Work out age in exact years, months and days as of any date, plus total days lived, the weekday you were born and a countdown to the next birthday.
+- [AdSense Calculator](https://sopkit.space/adsense-calculator/) - Estimate AdSense income from page views and page RPM, or from clicks when the site has no ads yet.
+- [Age Calculator](https://sopkit.space/age-calculator/) - Exact age in years, months and days on any date, days to the next birthday and leap day birthdays.
 - [Angle Converter](https://sopkit.space/angle-converter/) - Convert degrees to radians, multiples of π, gradians and turns. Reads and writes 30°15'50".
 - [Apparent Power Converter](https://sopkit.space/apparent-power-converter/) - Convert between volt-amperes (VA), millivolt-amperes, and more instantly. Our free online tool is perfect for electrical engineers and technicians.
-- [Area Converter](https://sopkit.space/area-converter/) - Convert between square meters, square feet, acres, and more instantly. Our free online Area Converter is perfect for real estate, construction, and design projects.
+- [Area Converter](https://sopkit.space/area-converter/) - Convert sq ft, m², acres, hectares, cents and gunthas. Type your own local size for bigha or katha.
 - [Average Calculator](https://sopkit.space/average-calculator/) - Paste numbers to get their mean, median, mode, range, sum and count.
 - [Charge Converter](https://sopkit.space/charge-converter/) - Convert between coulombs, millicoulombs, and other electrical charge units instantly. Our free online tool provides quick and accurate physics base transformations.
 - [Confidence Interval Calculator](https://sopkit.space/confidence-interval-calculator/) - Find the confidence interval for a mean (t or z) or a proportion, with the margin of error.
 - [SRT to VTT Converter](https://sopkit.space/convert-srt-to-vtt/) - Convert SRT subtitles to WebVTT and see every line that needed repair. Several files at once.
 - [VTT to SRT Converter](https://sopkit.space/convert-vtt-to-srt/) - Convert WebVTT captions to SRT, with numbers and full times added and web-only parts removed.
 - [CPM Calculator](https://sopkit.space/cpm-calculator/) - Find the CPM, the cost or the impressions of a campaign, with click-through rate and cost per click.
-- [Credit Card Generator](https://sopkit.space/credit-card-generator/) - Generate valid dummy credit card numbers for software testing and data validation. Our free online tool provides numbers that pass Luhn algorithm checks without being real cards.
-- [Credit Card Validator](https://sopkit.space/credit-card-validator/) - Check if a credit card number is valid using the Luhn algorithm instantly. Our free online tool helps you verify card formats and identify card types for testing purposes.
+- [Test Card Numbers](https://sopkit.space/credit-card-generator/) - Published test card numbers, plus made-up ones with a right or wrong check digit, for testing payment forms.
+- [Credit Card Validator](https://sopkit.space/credit-card-validator/) - Check the last digit of a test card number while you build a payment form. Not for real cards.
 - [Currency Converter](https://sopkit.space/currency-converter/) - Convert 52 currencies with a dated daily reference rate, or type the rate you were quoted.
 - [Electric Current Converter](https://sopkit.space/current-converter/) - Convert mA to A, µA to mA and back, with all five prefixes shown side by side.
 - [Disclaimer Generator](https://sopkit.space/disclaimer-generator/) - Pick the subjects your site covers and get a short disclaimer draft with one paragraph for each.
@@ -638,78 +617,75 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Energy Converter](https://sopkit.space/energy-converter/) - Convert kcal to kJ, kWh to BTU, therms, joules and foot-pounds. Food Calories listed separately.
 - [FAQ Schema Generator](https://sopkit.space/faq-schema-generator/) - Turn questions and answers into FAQPage JSON-LD. Google no longer shows FAQ rich results, and the page says so.
 - [Frequency Converter](https://sopkit.space/frequency-converter/) - Convert Hz, kHz, MHz and GHz to RPM, BPM, rad/s or the period in milliseconds.
-- [GST Calculator](https://sopkit.space/gst-calculator/) - Add or remove 5%, 12%, 18% and 28% GST for Indian billing. Inclusive-exclusive math — free.
-- [HEX to RGB Converter](https://sopkit.space/hex-to-rgb-converter/) - Convert a #RRGGBB colour into an rgb() triplet, watch the swatch update and copy the values into CSS, canvas calls or a design tool.
+- [GST Calculator](https://sopkit.space/gst-calculator/) - Add GST to a price or take it out of an MRP at 5%, 18%, 40% or any rate, with CGST, SGST and IGST.
+- [HEX to RGB Converter](https://sopkit.space/hex-to-rgb-converter/) - Turn a HEX color code into rgb(), HSL or percent, with 3, 4, 6 and 8 digit codes and the sum shown.
 - [.htaccess Redirect Generator](https://sopkit.space/htaccess-redirect-generator/) - Make .htaccess redirect rules from a list of old and new addresses, plus HTTPS, www and domain-move rules.
 - [Illuminance Converter](https://sopkit.space/illuminance-converter/) - Convert illuminance between lux, foot-candles and lumens. Lighting design math — free.
 - [Internet Speed Test](https://sopkit.space/internet-speed-test/) - Measure download, upload, ping and jitter against Cloudflare's servers, with a low-data mode.
 - [IP Address Lookup](https://sopkit.space/ip-address-lookup/) - Look up any IPv4 or IPv6 address, or your own: network owner, ASN, country, city and time zone.
 - [Length Converter](https://sopkit.space/length-converter/) - Convert cm, inches, feet, meters and miles. Reads heights like 5'11" and fractions like 5/8.
-- [SHA256 Hash Generator](https://sopkit.space/sha256-hash-generator/) - Compute a SHA-256 digest from pasted text or an uploaded file, with SHA-1, SHA-512, SHA3-512 and MD5 results shown alongside for comparison.
 - [Running Pace Converter](https://sopkit.space/pace-converter/) - Convert 5:30 per km to minutes per mile, km/h, mph and 400 m lap time.
 - [PPM Converter](https://sopkit.space/parts-per-converter/) - Convert ppm to percent, ppb, ppt, per mille and mg/L.
-- [Password Generator](https://sopkit.space/password-generator/) - Generate cryptographically secure, random passwords with custom lengths, symbols, numbers, and uppercase characters locally on your device.
+- [Password Generator](https://sopkit.space/password-generator/) - Random passwords of 4 to 128 characters with every type you choose, and their real strength.
 - [PayPal Fee Calculator](https://sopkit.space/paypal-fee-calculator/) - See the PayPal fee, what you keep and what to charge, with dated US and UK rates or your own.
-- [Percentage Calculator](https://sopkit.space/percentage-calculator/) - Type a part and a whole to see what share the first is of the second, returned as a percentage to four decimal places for quick checks.
-- [Power Converter](https://sopkit.space/power-converter/) - Translate watts, kilowatts and mechanical horsepower into one another live, so an engine spec and an appliance label can be compared directly.
+- [Percentage Calculator](https://sopkit.space/percentage-calculator/) - Find X% of a number, what percent one number is of another, a change in %, or the price before a discount.
+- [Power Converter](https://sopkit.space/power-converter/) - Convert horsepower, kilowatts, watts, PS and BTU/h. Four kinds of horsepower are listed separately.
 - [Pressure Converter](https://sopkit.space/pressure-converter/) - Convert psi, bar, kPa, atm, mmHg and kgf/cm² for tires, compressors, weather and blood pressure.
 - [Privacy Policy Generator](https://sopkit.space/privacy-policy-generator/) - Tick what your site does with data and get a privacy policy draft that says only that.
 - [Probability Calculator](https://sopkit.space/probability-calculator/) - Work out the chance of one event, two events, or at least k successes in n tries.
-- [QR Code Generator](https://sopkit.space/qr-code-generator/) - Encode a link or text message as a QR code, adjust its size, quiet-zone margin and two colours, then export a PNG or SVG file for print.
+- [QR Code Generator](https://sopkit.space/qr-code-generator/) - Make a QR code for a link or text in your colours, with an optional logo. Each code is read back to show that it scans.
 - [Reactive Power Converter](https://sopkit.space/reactive-power-converter/) - Convert reactive power between kVAr, MVAr and VAr. Electrical grids simplified — free.
-- [RGB to HEX Converter](https://sopkit.space/rgb-to-hex-converter/) - Convert RGB values to HEX codes with live color preview. One-click CSS copy — free.
-- [Sales Tax Calculator](https://sopkit.space/sales-tax-calculator/) - Add sales tax to a net amount at any rate you enter, splitting out the tax and gross totals separately for invoices, quotes and pricing work.
-- [Speed Converter](https://sopkit.space/speed-converter/) - Move a speed figure between m/s, km/h, mph, knots and feet per second as you type, with the remaining units updating in the same panel.
-- [Temperature Converter](https://sopkit.space/temperature-converter/) - Convert Celsius, Fahrenheit and Kelvin with formula shown. Weather and lab — free.
-- [Time Converter](https://sopkit.space/time-converter/) - Convert seconds to hours, days to weeks, and across timezones. Schedule math — free.
-- [Torque Converter](https://sopkit.space/torque-converter/) - Convert torque between Nm, ft-lb, kg-m and more. Garage and engineering — free.
-- [URL Decode](https://sopkit.space/url-decode/) - Read percent-encoded links and query strings as plain text again: decoding happens live as you paste, with a one-click copy of the result.
-- [URL Encode](https://sopkit.space/url-encode/) - Escape spaces, accents, slashes and ampersands into percent-encoded form for query strings, emails and analytics tags, with instant output.
-- [URL Parser](https://sopkit.space/url-parser/) - Break an address into protocol, hostname, port, path, query string and fragment so you can see every part of a long link at a glance.
-- [URL Shortener Alternative — UTM Link & QR Builder](https://sopkit.space/url-shortener/) - Build campaign links with UTM parameters and a QR code. SopKit does not host redirects, so links are not shortened and no clicks are tracked.
-- [UTM Builder](https://sopkit.space/utm-builder/) - Build a tracked campaign URL by filling the five utm_ fields: source, medium, campaign, term and content, then copy the finished link.
-- [Voltage Converter](https://sopkit.space/voltage-converter/) - Type a voltage in V, mV or kV and read the matching values instantly, helpful for battery packs, sensor datasheets and circuit diagrams.
-- [Volume Converter](https://sopkit.space/volume-converter/) - Convert volume between liters, gallons, cups and mL. Cooking and lab — free.
-- [Volumetric Flow Rate Converter](https://sopkit.space/volumetric-flow-rate-converter/) - Enter a flow rate in m³/s, L/min or US gallons per minute and see the same quantity expressed in the other units of the preset as you type.
-- [Weight Converter](https://sopkit.space/weight-converter/) - Convert weight between kg, pounds, ounces and grams. Gym and shipping — free.
-- [What Is My Browser](https://sopkit.space/what-is-my-browser/) - Instantly see your browser name, version, OS and engine. Debug compat — free.
-- [What Is My IP Address](https://sopkit.space/what-is-my-ip-address/) - See your public IPv4/IPv6 address with location and ISP. One glance — free.
-- [What Is My Screen Resolution](https://sopkit.space/what-is-my-screen-resolution/) - See your screen resolution, viewport and pixel ratio live. Design reference — free.
-- [What Is My User Agent](https://sopkit.space/what-is-my-user-agent/) - View your full User-Agent string with parsed browser and OS. Copy ready — free.
+- [RGB to HEX Converter](https://sopkit.space/rgb-to-hex-converter/) - Turn rgb() or rgba() into a HEX color code. Paste the CSS or type red, green, blue and opacity.
+- [Sales Tax Calculator](https://sopkit.space/sales-tax-calculator/) - Add sales tax to a price, take it out of a total, or find the rate from a receipt.
+- [Speed Converter](https://sopkit.space/speed-converter/) - Convert km/h, mph, knots, m/s, ft/s and ft/min, with a table of common speeds.
+- [Temperature Converter](https://sopkit.space/temperature-converter/) - Convert °C, °F, kelvin and Rankine with the formula shown and a table of everyday temperatures.
+- [Torque Unit Converter](https://sopkit.space/torque-converter/) - Convert N·m, ft-lb, in-lb, kg-cm, kg-m and oz-in for wrench settings, motors and servos.
+- [URL Decode](https://sopkit.space/url-decode/) - Turn a percent-encoded link into plain text. Survives stray % signs, spots double encoding and lists the parameters.
+- [URL Encode](https://sopkit.space/url-encode/) - Percent-encode a value, a whole address or form data, with spaces as %20 or + and existing codes left alone.
+- [URL Parser](https://sopkit.space/url-parser/) - Split a web address into scheme, host, port, path, query and fragment, with every parameter decoded.
+- [UTM Builder](https://sopkit.space/utm-builder/) - Build UTM links for one or many pages, see the Google Analytics 4 channel and download a QR code.
+- [Voltage Unit Converter](https://sopkit.space/voltage-converter/) - Convert mV, V, kV, µV and MV for sensor readings, batteries and datasheets.
+- [Volume Converter](https://sopkit.space/volume-converter/) - Convert liters, gallons, cups, pints, fluid ounces and cubic feet. US and British sizes are kept apart.
+- [Flow Rate Converter](https://sopkit.space/volumetric-flow-rate-converter/) - Convert gpm, L/min, m³/h, CFM, cusec and MLD for pumps, showers, fans and dams.
+- [Weight Converter](https://sopkit.space/weight-converter/) - Convert kg, pounds, stone, ounces, grams and tons. You can type 7 lb 11 oz as it is written.
+- [What Is My Browser](https://sopkit.space/what-is-my-browser/) - See your browser, its full version, engine and operating system, with a copy button for support requests.
+- [What Is My IP Address](https://sopkit.space/what-is-my-ip-address/) - See your public IPv4 and IPv6 address, checked separately through ipify.org, and copy either one.
+- [What Is My Screen Resolution](https://sopkit.space/what-is-my-screen-resolution/) - See the real pixels of your screen, the size in CSS pixels, display scaling and the browser window.
+- [What Is My User Agent](https://sopkit.space/what-is-my-user-agent/) - Copy the full User-Agent of your browser, see what each part means and which client hints it sends.
 - [Utility Tools](https://sopkit.space/other-tools/) - Timers, converters, QR codes, device tests and other small tools, sorted by job.
-- [Text Tools](https://sopkit.space/text-tools/) - Format, convert, and manipulate text content.
-- [WhatsApp Link Generator](https://sopkit.space/whatsapp-link-generator/) - Generate high-converting, customized whatsapp link ideas, copy, and templates. Easily customize and copy results in one click.
+- [Text Tools](https://sopkit.space/text-tools/) - Count, clean, convert and compare text in your browser.
+- [WhatsApp Link Generator](https://sopkit.space/whatsapp-link-generator/) - Make a wa.me link and QR code that open a WhatsApp chat with your number and a ready message.
 - [Terms and Conditions Generator](https://sopkit.space/terms-and-conditions-generator/) - Tick what your site offers and get plain terms and conditions with fair clauses. A draft, not legal advice.
-- [Time Zone Converter](https://sopkit.space/time-zone-converter/) - Convert a date and time between IANA time zones with correct daylight saving handling, and line up working hours across cities to find a meeting slot.
-- [Pomodoro Timer](https://sopkit.space/pomodoro-timer/) - A focus timer with 25/5/15-minute focus and break phases, a long break every four sessions, tab-title countdown, optional beep and desktop notifications.
+- [Time Zone Converter](https://sopkit.space/time-zone-converter/) - Convert a date and time between cities with daylight saving handled, and find hours that suit everyone.
+- [Pomodoro Timer](https://sopkit.space/pomodoro-timer/) - Focus timer with 25/5/15 minute phases you can change, a beep you can test, and today's focus minutes.
 - [Number Base Converter](https://sopkit.space/number-base-converter/) - Convert binary, octal, decimal, hex and any base to 36, with fractions, long numbers and two's complement.
 - [Aspect Ratio Calculator](https://sopkit.space/aspect-ratio/) - Get the ratio of any size, then the missing side for a new width or height.
 - [DPI and Print Size Calculator](https://sopkit.space/dpi-calculator/) - Find print size, the pixels a paper size needs, or the DPI a picture really gets.
-- [Unit Converter](https://sopkit.space/unit-converter/) - Length, mass, temperature, data, speed and more
+- [Unit Converter](https://sopkit.space/unit-converter/) - Pick a quantity, type a number and see it in every unit at once. 18 quantities, from length to fuel economy.
 - [Screen Resolution and PPI Calculator](https://sopkit.space/resolution-calculator/) - Pixel density, dot pitch, megapixels and real screen size from a resolution and a diagonal.
-- [World Clock](https://sopkit.space/world-clock/) - Current time across cities and time zones
-- [Wi-Fi QR Code](https://sopkit.space/wifi-qr/) - Let guests join your Wi-Fi by scanning
-- [Contact QR Code (vCard)](https://sopkit.space/vcard-qr/) - A scannable business card
+- [World Clock](https://sopkit.space/world-clock/) - Live time in cities around the world, hours ahead or behind you, and when their clocks change next.
+- [Wi-Fi QR Code Generator](https://sopkit.space/wifi-qr/) - Turn a network name and password into a QR code that guests scan to join. Handles hidden, open, WEP and WPA3 networks.
+- [vCard QR Code Generator](https://sopkit.space/vcard-qr/) - Put a name, phone, email and company in a QR code that opens as a new contact on the phone that scans it.
 - [Barcode Generator](https://sopkit.space/barcode-generator/) - Make EAN-13, EAN-8, UPC-A, Code 128 and Code 39 barcodes as SVG or PNG, with the check digit worked out or verified.
-- [UPC-A Barcode](https://sopkit.space/upc-barcode/) - Create UPC-A US/Canada retail barcodes locally as crisp SVG or PNG files.
+- [UPC-A Barcode Generator](https://sopkit.space/upc-barcode/) - Draw a UPC-A barcode from 11 or 12 digits, with the check digit worked out and the SVG in real millimetres.
 - [ISO 8601 Date Formatter](https://sopkit.space/iso-8601-formatter/) - Convert a date or Unix timestamp to ISO 8601, RFC 2822, HTTP date, week date and Unix time.
 - [Time Ago Calculator](https://sopkit.space/relative-time/) - See how long ago a date was or how far away it is, as a short phrase and as an exact gap.
 - [Countdown to a Date](https://sopkit.space/countdown-timer/) - Count down to any date and time, name the event and share the countdown as a link.
 - [Random Number Generator](https://sopkit.space/random-number/) - Draw one number or up to 10,000 from any range, with no repeats, decimals, sorting and presets.
 - [Random Color Generator](https://sopkit.space/random-color/) - Get random colors as swatches with HEX, RGB and HSL codes. Keep the ones you like and redraw the rest.
-- [Random Picker](https://sopkit.space/random-picker/) - Pick winners or shuffle a list fairly
+- [Random Name Picker Wheel](https://sopkit.space/random-picker/) - Spin a wheel of names, make a yes or no wheel, draw several winners or shuffle a list.
 - [Dice Roller](https://sopkit.space/dice-roller/) - Roll 1 to 100 dice from d4 to d100, add a bonus, keep the highest, and see the odds of your total.
-- [Stopwatch](https://sopkit.space/stopwatch/) - Precise stopwatch with lap times
-- [Countdown Timer](https://sopkit.space/timer/) - Minutes-and-seconds timer with an alarm
-- [Time Unit Converter](https://sopkit.space/time-unit-converter/) - Convert nanoseconds through centuries using Gregorian averages for calendar units
+- [Stopwatch](https://sopkit.space/stopwatch/) - Stopwatch with laps, keyboard keys, fastest and slowest lap, and a CSV file of the results.
+- [Online Timer with Alarm](https://sopkit.space/timer/) - Set hours, minutes and seconds, test the alarm first, and see the time left in the tab title.
+- [Time Unit Converter](https://sopkit.space/time-unit-converter/) - Convert minutes, hours, days, weeks, milliseconds and years, and split any duration into d, h, min, s.
 - [Fuel Economy Converter](https://sopkit.space/fuel-economy-converter/) - Convert US MPG, UK MPG, L/100 km and km per litre in one step, with all units shown together.
 - [Random Team Maker](https://sopkit.space/random-team-maker/) - Paste names and split them into random teams, by number of teams or by people per team.
-- [IFSC Code Validator](https://sopkit.space/ifsc-code-validator/) - Validate the 11-character IFSC format and split bank and branch codes before NEFT, RTGS or IMPS transfers.
-- [UPI ID Validator & Pay Link](https://sopkit.space/upi-id-validator/) - Validate a UPI ID (VPA) format and generate a shareable upi://pay link with optional amount.
-- [Indian Number Formatter](https://sopkit.space/indian-number-formatter/) - Format numbers with Indian lakh-crore digit grouping and read the shorthand instantly.
+- [IFSC Code Validator](https://sopkit.space/ifsc-code-validator/) - Check an IFSC for length, bank letters and the fixed zero. Names larger and merged banks. No branch look-up.
+- [UPI ID Validator & Pay Link](https://sopkit.space/upi-id-validator/) - Check the pattern of a UPI ID and make a payment link or QR code. It cannot tell whether the ID exists.
+- [Indian Number Formatter](https://sopkit.space/indian-number-formatter/) - Write numbers with Indian commas and see them in lakh, crore, million and billion, and in words.
 - [Data Size Converter](https://sopkit.space/data-size-converter/) - Convert bits, bytes, MB, GB, TB and GiB, and see how long a download takes at your speed.
-- [Paper Size Converter](https://sopkit.space/paper-size-converter/) - Exact A4, A3, A5, Letter and Legal dimensions in mm, cm, inches and pixels at any DPI.
-- [Typing Speed Test](https://sopkit.space/typing-speed-test/) - Measure typing speed in words per minute with live accuracy on three practice paragraphs.
+- [Paper Size Converter](https://sopkit.space/paper-size-converter/) - A4, Letter and 25 more paper sizes in mm, inches and pixels at any DPI, plus copier percentages.
+- [Typing Speed Test](https://sopkit.space/typing-speed-test/) - English typing test of 1, 2, 5 or 10 minutes with net speed, accuracy and a list of mistakes.
 - [Mic Test](https://sopkit.space/mic-test/) - Check that your microphone works: see a live level meter and waveform, pick the input device, then record a short clip and play it back.
 - [Speaker Test](https://sopkit.space/speaker-test/) - Play test tones through the left, right or both channels to check stereo wiring, swapped headphones and the frequency range you can hear.
 - [Webcam Test](https://sopkit.space/webcam-test/) - Check that your camera works before a call: live preview, real resolution and frame rate, camera switcher and a clear reason when access fails.
@@ -727,50 +703,47 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 ### SEO Tools
 
 - [Meta Tag Checker](https://sopkit.space/meta-tag-checker/) - Read a page's title, description, canonical, robots and social tags by URL or pasted HTML. Does not check Google rankings.
-- [Domain Name Generator](https://sopkit.space/domain-name-generator/) - Generate short, brandable domain name ideas for your startup, SaaS, or blog instantly for free.
-- [Website Cost Calculator](https://sopkit.space/website-cost-calculator/) - Estimate how much a website may cost based on pages, design quality, and features like ecommerce.
+- [Domain Name Generator](https://sopkit.space/domain-name-generator/) - Turn one to three words into domain names a registrar accepts, with up to 12 endings, and copy the list to check.
+- [Website Cost Calculator](https://sopkit.space/website-cost-calculator/) - Budget a website from your own hourly rate and hours, with a reserve, yearly costs and the first-year total.
 - [SEO Title & Description Generator](https://sopkit.space/seo-title-meta-description-generator/) - Draft titles and meta descriptions from your own words for seven kinds of page, each measured in pixels.
 - [Keyword Density Checker](https://sopkit.space/keyword-density-checker/) - Count how often a word or phrase appears in your text, its share of all words, and your most repeated phrases.
 - [Meta Tag Generator](https://sopkit.space/meta-tag-generator/) - Create title, description, canonical, robots and Open Graph tags, with notes on which ones Google ignores.
 - [Open Graph Generator](https://sopkit.space/open-graph-generator/) - Create Open Graph tags for shared links and check the image size against Facebook's and LinkedIn's published limits.
 - [Twitter Card Generator](https://sopkit.space/twitter-card-generator/) - Create twitter:card tags for X, with image rules, username checks and the 420-character image description limit.
-- [XML Sitemap Generator](https://sopkit.space/sitemap-generator/) - Create a sitemap from page URLs and optional metadata
-- [XML Sitemap Validator](https://sopkit.space/xml-sitemap-validator/) - Check sitemap structure, URL scope and size limits
+- [XML Sitemap Generator](https://sopkit.space/sitemap-generator/) - Turn a list of page addresses into a valid sitemap.xml, with a date for each page. Splits lists over 50,000 URLs.
+- [XML Sitemap Validator](https://sopkit.space/xml-sitemap-validator/) - Check sitemap.xml, .gz or a sitemap index and see every problem with its entry number.
 - [Heading Structure Checker](https://sopkit.space/heading-hierarchy/) - Paste HTML to see the H1 to H6 outline with skipped levels and empty headings marked.
 - [Social Meta Tag Validator](https://sopkit.space/social-meta-validator/) - Paste HTML to see which Open Graph and Twitter card tags are missing or would break a share preview.
 - [Breadcrumb Schema Validator](https://sopkit.space/breadcrumb-schema-auditor/) - Validate BreadcrumbList JSON-LD against Google's rules: positions, names, item URLs and at least two items.
 - [Resource Hints Generator](https://sopkit.space/resource-hints-generator/) - Generate preconnect, dns-prefetch, preload and prefetch tags with the right attributes, plus the HTTP Link header.
 - [llms.txt Generator](https://sopkit.space/llms-txt-generator/) - Build a correctly formatted llms.txt from your site name, a summary and a list of pages. Google Search ignores the file.
-- [robots.txt Generator](https://sopkit.space/robots-txt-generator/) - Build a robots.txt file with crawler rules and sitemap URLs
-- [robots.txt Tester](https://sopkit.space/robots-txt-tester/) - Test a URL and crawler against pasted robots.txt rules
-- [JSON-LD Builder](https://sopkit.space/json-ld-builder/) - Build a Schema.org entity from JSON properties
-- [JSON-LD Structure Checker](https://sopkit.space/json-ld-checker/) - Inspect JSON-LD entities and common Schema.org fields without fetching contexts
+- [robots.txt Generator](https://sopkit.space/robots-txt-generator/) - Write a robots.txt file: block folders, allow exceptions, add a sitemap and choose what AI crawlers may read.
+- [robots.txt Tester](https://sopkit.space/robots-txt-tester/) - Test an address against robots.txt with the RFC 9309 rules and see which line blocks or allows it.
+- [JSON-LD Builder](https://sopkit.space/json-ld-builder/) - Fill in a form and copy JSON-LD for articles, products, local businesses, events, recipes, videos and jobs.
+- [JSON-LD Structure Checker](https://sopkit.space/json-ld-checker/) - Paste JSON-LD or page HTML and see missing required fields, unreadable values and retired result types.
 - [Google SERP Preview](https://sopkit.space/serp-snippet-preview/) - Preview a title and meta description as a Google result and see, in pixels, where the text would be cut.
 
 ### AI Prompt Tools
 
-- [Midjourney Prompt Builder](https://sopkit.space/midjourney-prompt-builder/) - Create high-quality Midjourney prompts with aspect ratio, style, camera angles, lighting, and version parameters instantly. Free online helper for AI artists.
-- [AI Persona & System Prompt Generator](https://sopkit.space/ai-persona-prompt-generator/) - Generate optimized system prompts and expert personas for ChatGPT, Claude, and Gemini. Choose roles, tone, and formatting constraints for better AI replies.
-- [AI Prompt Improver](https://sopkit.space/ai-prompt-improver/) - Score any AI prompt on role, context, constraints, and output format, then rewrite it with proven frameworks like RTF and TAG in one click. Free and 100% browser-based.
-- [AI Token Counter & Cost Calculator](https://sopkit.space/ai-token-counter/) - Paste a prompt to estimate its token count and cost against a price table for GPT, Claude, Gemini and Llama models, including a batch tab for lists.
-- [Prompt Template Generator](https://sopkit.space/prompt-template-generator/) - Compose reusable AI prompt templates with {{variable}} placeholders: choose a preset, fill in your values and copy the rendered prompt for later.
-- [Negative Prompt Generator](https://sopkit.space/negative-prompt-generator/) - Compose effective negative prompts for Stable Diffusion, Midjourney, and Flux from categorized lists covering artifacts, anatomy, quality, and style terms.
-- [AI Image Prompt Extender](https://sopkit.space/image-prompt-extender/) - Extend image prompts with curated style, lighting, camera, mood, and detail modifiers for Midjourney, Stable Diffusion, DALL·E, and Flux.
-- [LLM Output Cleaner](https://sopkit.space/llm-output-cleaner/) - Strip markdown code fences, chat prefixes, and stray artifacts from AI output. Extract clean JSON, markdown, or plain text in one click, entirely offline.
-- [Text Chunk Splitter for RAG](https://sopkit.space/text-chunk-splitter/) - Split long documents into overlapping chunks by tokens, words, or characters for RAG pipelines and embedding APIs. Paragraph-aware splitting with instant export.
-- [Few-Shot Prompt Formatter](https://sopkit.space/few-shot-formatter/) - Convert example input/output pairs into clean few-shot prompt blocks with numbered turns, XML tags, or markdown separators for better model performance.
-- [Prompt A/B Comparator](https://sopkit.space/prompt-a-b-comparator/) - Compare two AI prompts side by side with word-level diffs, token estimates, and structure scores to see exactly what changed between versions.
-- [XML Prompt Formatter for Claude](https://sopkit.space/xml-prompt-formatter/) - Structure prompts with XML tags for Claude models: wrap context, instructions, examples, and thinking sections in tags, then copy the organized result.
+- [Midjourney Prompt Builder](https://sopkit.space/midjourney-prompt-builder/) - Build a Midjourney prompt whose parameters are valid for the version you use, for the website or Discord.
+- [AI Prompt Checklist](https://sopkit.space/ai-prompt-improver/) - Check a prompt for five usual parts and add placeholders for the ones it lacks.
+- [AI Token Counter](https://sopkit.space/ai-token-counter/) - Count tokens exactly for OpenAI models, estimate for Claude and Gemini, and work out the cost from a price you enter.
+- [Prompt Template Generator](https://sopkit.space/prompt-template-generator/) - Write a prompt with {{variables}}, fill in the boxes and copy the finished text. Seven filled templates to start from.
+- [Negative Prompt Generator](https://sopkit.space/negative-prompt-generator/) - Choose what to leave out of a picture and copy it for Stable Diffusion, Midjourney or FLUX.
+- [LLM Output Cleaner](https://sopkit.space/llm-output-cleaner/) - Remove code fences, chat phrases, Markdown marks and invisible characters from AI answers, or pull out the JSON.
+- [Text Chunk Splitter for RAG](https://sopkit.space/text-chunk-splitter/) - Split long text for RAG or chat limits into chunks that never pass the size you set, with overlap.
+- [Few-Shot Prompt Formatter](https://sopkit.space/few-shot-formatter/) - Format input and output examples as text, XML, Markdown or chat JSON.
+- [XML Prompt Formatter for Claude](https://sopkit.space/xml-prompt-formatter/) - Structure a prompt with XML tags, or paste one and find tags that are not closed.
 
 ### Other Tools
 
-- [Newly Added Tools](https://sopkit.space/new-tools/) - Track newly added tools, release updates, and codebase expansion history of SopKit.
-- [About](https://sopkit.space/about/) - Why SopKit exists, how a browser-first toolkit grew, the privacy principles behind it and the approach taken to keep every utility useful.
+- [Newly Added Tools](https://sopkit.space/new-tools/) - What was added, fixed or merged on SopKit, newest first.
+- [About](https://sopkit.space/about/) - Who runs SopKit, what happens to your files, who pays for the site and how far you can rely on a result.
 - [Blog](https://sopkit.space/blog/) - Tool tutorials, comparisons, privacy notes and productivity walkthroughs from the SopKit team, listed with publish dates and reading times.
-- [Contact](https://sopkit.space/contact/) - Every way to reach the team: email support for tool requests and feedback, or the GitHub tracker for bug reports and code contributions.
+- [Contact](https://sopkit.space/contact/) - Write by e-mail or on GitHub, what to include, and what not to send.
 - [Search All Tools](https://sopkit.space/search/) - Start typing in one search box or filter by category to narrow the whole SopKit library down to the converter, calculator or checker you need.
-- [Fun Generators](https://sopkit.space/generators/) - Create viral content with AI-powered fun generators.
-- [Developer Tools](https://sopkit.space/developer-tools/) - Format JSON, generate hashes, and developer utilities.
+- [Generators](https://sopkit.space/generators/) - Drafts of letters, receipts, bios, names and pictures to finish yourself.
+- [Developer Tools](https://sopkit.space/developer-tools/) - Format, convert, encode and test code and data in your browser.
 
 ### Company
 
@@ -779,13 +752,13 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 
 ### Guides & Comparisons
 
-- [Best Free Tools for Students (2026)](https://sopkit.space/best-free-tools-for-students/) - Discover the best free tools for students in 2026. Improve writing, formatting, assignments, and study productivity with no-signup online tools.
-- [Tools for Developers - Free Online Stack](https://sopkit.space/tools-for-developers/) - A practical collection of free tools for developers: JSON utilities, encoding, text transformers, validators, and conversion helpers.
-- [AI Tools Alternatives Free - Practical Picks](https://sopkit.space/ai-tools-alternatives-free/) - Explore free AI tool alternatives for writing, image creation, voice generation, and content ideation without subscriptions.
-- [Best Free Alternative to ChatGPT for Daily Tasks](https://sopkit.space/best-free-alternative-to-chatgpt/) - Looking for a free ChatGPT alternative? Build a focused stack for writing, metadata, image generation, and voice tasks with free online tools.
-- [Top 10 JSON Tools Online for Faster Developer Workflows](https://sopkit.space/top-10-json-tools-online/) - A practical list of the top 10 JSON tools online for formatting, validation, conversion, and schema-ready payload workflows.
-- [How to Format JSON Properly (Without Breaking Data)](https://sopkit.space/how-to-format-json-properly/) - Learn how to format JSON correctly with a simple workflow for validation, cleanup, and conversion-safe output.
-- [Best Free Converters in 2026 (File, Data, and Media)](https://sopkit.space/best-free-converters-in-2026/) - A 2026 guide to the strongest no-cost converters for files, data and media, comparing JSON, CSV and XML swaps plus image and document conversion.
+- [Best Free Tools for Students (2026)](https://sopkit.space/best-free-tools-for-students/) - Free tools for a student's year: attendance, marks, assignments, exam forms and notes, with the limits of each.
+- [Tools for Developers - Free Online Stack](https://sopkit.space/tools-for-developers/) - Developer tools sorted by the problem you have, with what each one does not check.
+- [AI Tools Alternatives Free - Practical Picks](https://sopkit.space/ai-tools-alternatives-free/) - Free ways to do what paid AI tools sell: writing, pictures, voices and transcripts, with their limits.
+- [Best Free Alternative to ChatGPT for Daily Tasks](https://sopkit.space/best-free-alternative-to-chatgpt/) - Small daily tasks that need no chatbot, and the free chat services for those that do.
+- [Top 10 JSON Tools Online for Faster Developer Workflows](https://sopkit.space/top-10-json-tools-online/) - Ten JSON jobs, one page for each, and what every one of them misses.
+- [How to Format JSON Properly (Without Breaking Data)](https://sopkit.space/how-to-format-json-properly/) - Check first, indent second, minify last: how to format JSON without changing a value.
+- [Best Free Converters in 2026 (File, Data, and Media)](https://sopkit.space/best-free-converters-in-2026/) - One free converter for each kind of file, and what every conversion loses.
 
 ### Blog
 
@@ -794,33 +767,33 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 
 - [Roman Numerals Converter](https://sopkit.space/roman-numerals-converter/) - Turn numbers into Roman numerals and numerals into numbers up to 3,999,999, or write a date.
 - [Number to Words Converter](https://sopkit.space/number-to-words-converter/) - Write a number or amount in words, in lakh and crore or million and billion, ready for a cheque.
-- [Date Difference Calculator](https://sopkit.space/date-difference-calculator/) - Calculate the exact duration between two dates in years, months, weeks, days, hours, and minutes.
-- [Working Days Calculator](https://sopkit.space/working-days-calculator/) - Calculate the number of working days or business days between two dates, excluding weekends and holidays.
+- [Date Difference Calculator](https://sopkit.space/date-difference-calculator/) - Days between two dates, with or without the last day, and the same gap in weeks, months and weekdays.
+- [Working Days Calculator](https://sopkit.space/working-days-calculator/) - Count working days between two dates, or find a date, with your own days off and holidays.
 - [CGPA to GPA Converter (4.0 Scale)](https://sopkit.space/gpa-to-4-scale-converter/) - Convert a 10-point CGPA or percentage to a US 4.0 GPA by two named methods, or course by course.
 - [Recurring Deposit (RD) Calculator](https://sopkit.space/rd-calculator/) - Maturity amount of a recurring deposit with quarterly compounding, or the deposit needed for a target.
 - [Gratuity Calculator](https://sopkit.space/gratuity-calculator/) - Gratuity by the 15/26 formula, with the five-year and fixed-term rules, the 50% wage test and the ₹20 lakh cap.
 - [EPF Calculator](https://sopkit.space/epf-calculator/) - EPF balance at retirement with the pension split, wage ceiling, pay rises and a yearly table.
 - [Invoice Generator India with GST](https://sopkit.space/invoice-generator-india/) - Make a GST tax invoice or bill of supply. CGST, SGST or IGST is worked out from the states. Save a PDF.
-- [EMI Calculator for Loans](https://sopkit.space/emi-calculator/) - Calculate monthly EMI, total interest, and repayment amount for home loans, car loans, and personal loans.
-- [SIP Calculator India](https://sopkit.space/sip-calculator/) - Calculate estimated SIP returns and wealth growth for mutual fund investments online for free.
+- [EMI Calculator for Loans](https://sopkit.space/emi-calculator/) - Monthly EMI, total interest and the balance after each year for a home, car or personal loan.
+- [SIP Calculator](https://sopkit.space/sip-calculator/) - What a monthly SIP could be worth, with the gain, a CAGR version and the value after each year.
 - [FD Calculator India](https://sopkit.space/fd-calculator-india/) - Fixed deposit maturity with quarterly compounding, monthly or quarterly payout, and the TDS limit.
 - [Salary Calculator India (CTC to In-Hand)](https://sopkit.space/salary-calculator-india/) - Turn a yearly CTC into monthly in-hand pay with 2026-27 tax in both regimes, PF, gratuity and professional tax.
-- [75% Attendance Calculator](https://sopkit.space/75-attendance-calculator/) - Calculate how many classes you need to attend or can safely skip to maintain a minimum 75% attendance rate.
+- [75% Attendance Calculator](https://sopkit.space/75-attendance-calculator/) - See your attendance, how many classes you can still miss, or how many you must attend to get back to 75%.
 - [SGPA Calculator](https://sopkit.space/sgpa-calculator/) - Add up credits and grade points for one semester and get your SGPA.
 - [CGPA Calculator](https://sopkit.space/cgpa-calculator/) - Work out your CGPA from semester SGPAs, weighted by credits as the UGC guidelines set out.
-- [CGPA to Percentage Calculator](https://sopkit.space/cgpa-to-percentage-calculator/) - Convert your CGPA to equivalent percentage marks using standard university formulas (like CBSE 9.5x).
+- [CGPA to Percentage Calculator](https://sopkit.space/cgpa-to-percentage-calculator/) - Turn a CGPA into a percentage with the rule your university publishes, or work back from a percentage.
 - [Required Marks Calculator](https://sopkit.space/required-marks-calculator/) - Find the marks you need in the final paper to pass or reach a target percentage.
 - [Brick Calculator](https://sopkit.space/brick-calculator/) - Count bricks, mortar, cement bags and sand for a wall in feet or metres, with openings and extra.
 - [Paint Calculator](https://sopkit.space/paint-calculator/) - Work out how much paint a room needs from its size, openings, coats and the coverage on your tin.
 - [Tile Calculator](https://sopkit.space/tile-calculator/) - Work out tiles and boxes for a floor or wall, with the grout gap, extra tiles and a layout check.
-- [Compound Interest Calculator](https://sopkit.space/compound-interest-calculator/) - Calculate compound interest and future value with regular contributions. See how your savings or investments grow over time, free and instant.
+- [Compound Interest Calculator](https://sopkit.space/compound-interest-calculator/) - Future value and interest with yearly to daily compounding and regular additions, year by year.
 - [Mortgage Calculator](https://sopkit.space/mortgage-calculator/) - Monthly mortgage payment with tax, insurance and HOA, a yearly balance table and the effect of paying extra.
 - [Car Loan Calculator](https://sopkit.space/car-loan-calculator/) - Monthly car payment from price, fees, down payment, trade-in and APR, with 24 to 84 month terms side by side.
-- [ROI Calculator](https://sopkit.space/roi-calculator/) - Calculate return on investment, net gain, and annualized ROI from your initial and final values. Free investment return calculator.
+- [ROI Calculator](https://sopkit.space/roi-calculator/) - Return on investment with income included, as a total and as a yearly rate.
 - [Savings Goal Calculator](https://sopkit.space/savings-goal-calculator/) - The monthly deposit that reaches a goal on time, or how long a fixed deposit takes, with interest.
 - [Tip Calculator](https://sopkit.space/tip-calculator/) - Work out the tip and what each person pays, split evenly or by what everyone ordered, with rounding.
-- [BMI Calculator](https://sopkit.space/bmi-calculator/) - Turn weight in kilograms and height in centimetres into a BMI number and its weight category, with a reminder that the figure ignores body composition.
-- [Fuel Cost Calculator](https://sopkit.space/fuel-cost-calculator/) - Estimate the fuel needed and total cost for a trip from distance, fuel economy, and price per litre. Free trip fuel cost calculator.
+- [BMI Calculator](https://sopkit.space/bmi-calculator/) - Adult BMI from kg and cm or pounds and feet, with the WHO class, the Indian cut-offs and the normal weight for your height.
+- [Fuel Cost Calculator](https://sopkit.space/fuel-cost-calculator/) - Fuel and money for a trip from distance, mileage and price, with return trip and a split between people.
 - [Inflation Calculator](https://sopkit.space/inflation-calculator/) - Compare US dollars across years with CPI data, project future prices, or find the average rate.
 - [Break-Even Calculator](https://sopkit.space/break-even-calculator/) - How many units cover your costs, the sales that takes, and the units for a profit you choose.
 - [Food Cost Calculator](https://sopkit.space/food-cost-calculator/) - Cost a dish from pack prices, see its food cost percentage and the menu price for your target.
@@ -829,23 +802,23 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Property ROI Calculator](https://sopkit.space/property-roi-calculator/) - Gross yield, net yield and cash-on-cash return for a rental, with buying costs, empty weeks and a loan.
 - [Calorie Deficit Calculator](https://sopkit.space/calorie-deficit-calculator/) - Get a daily calorie target from your size, activity and deficit, never below the usual minimum intake.
 - [Protein Intake Calculator](https://sopkit.space/protein-intake-calculator/) - Find your daily protein in grams from your weight and goal, with the source of each range.
-- [Daily Water Intake Calculator](https://sopkit.space/water-intake-calculator/) - Plan daily hydration around your body weight, adding extra millilitres and fluid ounces for every half hour of exercise you record during the day.
+- [Daily Water Intake Calculator](https://sopkit.space/water-intake-calculator/) - How much to drink a day by US, EU and Indian guidelines, with a check of the sweat lost in training.
 - [Profit Margin Calculator](https://sopkit.space/profit-margin-calculator/) - Get margin, markup and profit from cost and price, or find the price for the margin you want.
-- [Income Tax Calculator FY 2026-27](https://sopkit.space/income-tax-calculator/) - Calculate and compare your income tax under the Old vs New Tax Regimes for FY 2026-27 (AY 2027-28). Compare deductions, rebates, and slabs to find the optimal regime.
-- [Freelance Hourly Rate Calculator](https://sopkit.space/freelance-hourly-rate-calculator/) - Calculate your target freelance hourly rate, daily rate, and monthly retainers based on desired annual salary, business expenses, taxes, and billable hours.
-- [HRA Exemption Calculator](https://sopkit.space/hra-exemption-calculator/) - Work out how much of your house rent allowance is tax-exempt under the old regime, using the least-of-three rule and the FY 2026-27 city list.
-- [PPF Calculator](https://sopkit.space/ppf-calculator/) - Project your Public Provident Fund maturity value from a yearly deposit and the current rate, with 5-year extensions and a year-by-year table.
+- [Income Tax Calculator 2026-27](https://sopkit.space/income-tax-calculator/) - Compare tax in the old and new regime for 2026-27 and see how many deductions the old one needs.
+- [Freelance Hourly Rate Calculator](https://sopkit.space/freelance-hourly-rate-calculator/) - Hourly and day rate a freelancer needs from take-home pay, costs, tax, weeks off and billable hours.
+- [HRA Exemption Calculator](https://sopkit.space/hra-exemption-calculator/) - How much of your house rent allowance is tax-free under the old regime, with all three limits shown.
+- [PPF Calculator](https://sopkit.space/ppf-calculator/) - PPF maturity amount at 7.1% for 15 to 30 years, with April, monthly or March deposits.
 - [Step-Up SIP Calculator](https://sopkit.space/step-up-sip-calculator/) - Project a SIP whose monthly amount rises every year by a fixed percentage, and compare it with a flat SIP of the same starting amount.
-- [CAGR Calculator](https://sopkit.space/cagr-calculator/) - Find the compound annual growth rate between two values over any number of years or between two dates, or project a value at a given CAGR.
+- [CAGR Calculator](https://sopkit.space/cagr-calculator/) - Find the compound annual growth rate between two values, or project a value at a given CAGR.
 - [Percentage Change Calculator](https://sopkit.space/percentage-change/) - Find the percentage increase or decrease between two values, with the working.
-- [Ratio Calculator](https://sopkit.space/ratio-calculator/) - Simplify ratios and solve a : b = c : x
+- [Ratio Calculator](https://sopkit.space/ratio-calculator/) - Simplify a ratio, find a missing number, or split an amount. Takes decimals and fractions and shows the working.
 - [Time Calculator](https://sopkit.space/time-calculator/) - Add up a list of times in hours, minutes and seconds, take away breaks, and see decimal hours.
 - [Scientific Calculator](https://sopkit.space/scientific-calculator/) - Type or tap sums with trigonometry, logs, powers, roots, factorials and combinations.
 - [Simple Interest Calculator](https://sopkit.space/simple-interest/) - Find interest, principal, rate or time from the other three, in years, months or days, with the working.
 - [Rule of 72 Calculator](https://sopkit.space/rule-of-72/) - How long money takes to double at a given rate, beside the exact answer, or the rate for a set time.
 - [Unit Price Calculator](https://sopkit.space/unit-price/) - Compare packs per 100 g, kg, oz, lb, litre or piece and see which is the better buy.
 - [VAT Calculator](https://sopkit.space/vat-calculator/) - Add VAT to a net price or take it out of a gross price, at the UK 20% and 5% rates or your own.
-- [Weighted Average](https://sopkit.space/weighted-average/) - Average where each value has a weight
+- [Weighted Average Calculator](https://sopkit.space/weighted-average/) - Average of values with weights, typed in rows or pasted from a sheet, with the working written out.
 - [Prime Number Checker](https://sopkit.space/prime-checker/) - Check whether a number of up to 20 digits is prime and see its factors and divisors.
 - [LCM and GCD Calculator](https://sopkit.space/gcd-lcm/) - Find the least common multiple and greatest common divisor of two or more whole numbers.
 - [Factorial Calculator](https://sopkit.space/factorial-calculator/) - Get all digits of n! for n up to 10,000, with the digit count and the zeros at the end.
@@ -854,17 +827,17 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Modulo Calculator](https://sopkit.space/modulo-calculator/) - Work out a mod b with the floored, truncated and Euclidean results and the languages that use them.
 - [Quadratic Equation Solver](https://sopkit.space/quadratic-solver/) - Solve ax² + bx + c = 0 with exact roots, the discriminant, the vertex and the factored form.
 - [Fraction Calculator](https://sopkit.space/fraction-calculator/) - Add, subtract, multiply and divide fractions, mixed numbers and decimals, with the working shown.
-- [Week Number](https://sopkit.space/week-number/) - ISO week number, day of year and week date ranges
+- [Week Number Calculator](https://sopkit.space/week-number/) - ISO and US week number of any date, the dates of any week, and all weeks of a year in a table.
 - [Duration Calculator](https://sopkit.space/duration-calculator/) - Find the hours and minutes between two times or two dates, past midnight and minus a break.
 - [Add Days to a Date](https://sopkit.space/add-days/) - Find the date a number of days, weeks, months or years before or after another, or count weekdays only.
 - [Electricity Cost Calculator](https://sopkit.space/electricity-cost-calculator/) - See what a device costs to run per day, month and year from its watts, hours and your price.
 - [Running Pace Calculator](https://sopkit.space/pace-calculator/) - Find running pace, finish time or distance, in km and miles.
 - [Weighted Grade Calculator](https://sopkit.space/grade-calculator/) - Get your weighted grade and letter from scores and weights, with ungraded work left out.
-- [NPS Calculator](https://sopkit.space/nps-calculator/) - Project your National Pension System corpus at 60 from monthly contributions, with the 60% lump sum and 40% annuity pension split.
-- [Sukanya Samriddhi Yojana Calculator](https://sopkit.space/sukanya-samriddhi-yojana-calculator/) - Calculate SSY maturity value with 15 years of deposits, the Rs 1.5 lakh yearly cap and government interest rate.
-- [Notice Period Calculator](https://sopkit.space/notice-period-calculator/) - Find your last working day from resignation date and notice days, plus the buyout cost of leaving early.
-- [Salary Hike Calculator](https://sopkit.space/salary-hike-calculator/) - See your new CTC after a hike percentage, the monthly gain, and what the same hike compounds to over years.
-- [Marks to Percentage Calculator](https://sopkit.space/marks-to-percentage-calculator/) - Add subject-wise marks to get total, percentage and division for board, semester and entrance results.
+- [NPS Calculator](https://sopkit.space/nps-calculator/) - NPS corpus, tax-free and taxable lump sum and monthly pension under the exit rules of December 2025.
+- [Sukanya Samriddhi Yojana Calculator](https://sopkit.space/sukanya-samriddhi-yojana-calculator/) - SSY maturity amount after 21 years for yearly or monthly deposits, with interest for every year.
+- [Notice Period Calculator](https://sopkit.space/notice-period-calculator/) - Last day of notice in days or months, counted your way, and the pay for days you do not work.
+- [Salary Hike Calculator](https://sopkit.space/salary-hike-calculator/) - New salary after a hike, or the hike percentage between two salaries, before and after income tax.
+- [Marks to Percentage Calculator](https://sopkit.space/marks-to-percentage-calculator/) - Add subject marks to get the total and percentage, for all subjects or only your best four or five.
 - [SWP Calculator](https://sopkit.space/swp-calculator/) - See how long a mutual fund investment lasts when you withdraw a fixed amount every month, with an optional yearly increase in the withdrawal.
 - [Lumpsum Calculator](https://sopkit.space/lumpsum-calculator/) - Project the value of a one-time investment, adjust it for inflation, and compare it with putting the same money in month by month.
 - [Final Grade Calculator](https://sopkit.space/final-grade-calculator/) - Find the score you need on the final exam to reach a target grade, from your current grade and how much the final counts.
@@ -874,7 +847,7 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 
 - [UPSC Photo and Signature Resizer](https://sopkit.space/upsc-photo-resizer/) - Make photo.jpg and the triple-signature signature.jpg for the UPSC form, with a guide for face size.
 - [SSC Photo and Signature Resizer](https://sopkit.space/ssc-photo-resizer/) - Make the 10 to 20 KB signature JPG SSC asks for. The photo itself is now taken live in the form.
-- [Signature Resizer Under 20KB](https://sopkit.space/signature-resizer-under-20kb/) - Resize and compress signatures under 20KB for exam forms, job applications, and government portals. Free browser-based signature compressor.
+- [Signature Resizer Under 20KB](https://sopkit.space/signature-resizer-under-20kb/) - Turn a photo of your signature into a white-background JPG under 20 KB, with the SSC and IBPS values ready.
 - [NEET Photo, Signature and Fingerprint Resizer](https://sopkit.space/neet-photo-resizer/) - Resize the NEET (UG) photo, signature and finger impressions to the KB ranges in the bulletin.
 - [JEE Main Photo and Signature Resizer](https://sopkit.space/jee-photo-resizer/) - Resize the JEE (Main) 2027 color photo to 10-200 KB and the signature to 10-100 KB.
 - [CUET Photo and Signature Resizer](https://sopkit.space/cuet-photo-resizer/) - Resize the CUET (UG) photo, the 10-50 KB signature and the ID proof picture.
@@ -898,47 +871,44 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 
 ### Privacy & Security Tools
 
-- [PII Scrubber](https://sopkit.space/pii-scrubber/) - Remove personal information from text before sending to AI. Scrub emails, phone numbers, SSNs, credit cards, and API keys locally.
-- [Email Subject Line Tester](https://sopkit.space/email-subject-line-tester/) - Score email subject lines for open rate potential, spam risk, length, and clarity. Get instant feedback and improvement suggestions.
-- [AI Text Detector](https://sopkit.space/ai-text-detector/) - Paste at least a couple of sentences to get a rough AI-likelihood percentage, calculated from sentence rhythm, stock phrase spotting and word variety.
-- [Email Validator](https://sopkit.space/email-validator/) - Run an address through three checks: syntax against a practical pattern, a list of known throwaway domains and a live MX lookup via Google's DNS resolver.
-- [Spam Word Checker](https://sopkit.space/spam-word-checker/) - Scan email copy for spam trigger words. Get a spam score and suggestions to improve deliverability before sending.
-- [Phishing URL Checker](https://sopkit.space/phishing-url-checker/) - Check a suspicious link for brand lookalikes, raw IP hosts, punycode tricks, hyphen counts and risky TLDs, then read the risk score and flags.
-- [Password Strength Checker](https://sopkit.space/password-strength-checker/) - See how a password scores out of 100 on length, character variety and pattern checks, with pointed suggestions for the exact weaknesses found.
-- [Security Headers Checker](https://sopkit.space/security-headers-checker/) - Analyze website security headers like CSP, HSTS, X-Frame-Options, and more. Get a security score and recommendations for free.
-- [SSL Certificate Checker](https://sopkit.space/ssl-certificate-checker/) - Check SSL certificate details, validity, and chain for any website. Verify issuer, expiration, and encryption strength privately.
-- [Domain Reputation Checker](https://sopkit.space/domain-reputation-checker/) - Check domain reputation, age, and safety status. Analyze if a website is trustworthy, blacklisted, or suspicious.
-- [Cookie Consent Generator](https://sopkit.space/cookie-consent-generator/) - Generate GDPR-compliant cookie consent banners and privacy notices for your website. Customize styles and export code.
-- [GDPR Compliance Checker](https://sopkit.space/gdpr-compliance-checker/) - Check your website for GDPR compliance issues. Analyze privacy policy, cookie consent, data collection, and user rights — privately.
-- [Data Retention Policy Generator](https://sopkit.space/data-retention-policy-generator/) - Generate a data retention policy for your business. Customize by industry, data types, and jurisdiction — export in minutes.
-- [Email Header Analyzer](https://sopkit.space/email-header-analyzer/) - Analyze email headers for deliverability issues, spoofing, and routing problems. Inspect SPF, DKIM, DMARC, and IP paths.
-- [AI Image Detector](https://sopkit.space/ai-image-detector/) - Load a picture to get a rough synthetic-image score that considers file format, resolution, aspect ratio and file size relative to dimensions.
-- [Data Breach Checker](https://sopkit.space/data-breach-checker/) - Check a password against Have I Been Pwned using k-anonymity and an email address against the XposedOrNot breach database.
-- [Email Deliverability Checker](https://sopkit.space/email-deliverability-checker/) - Check email deliverability by analyzing SPF, DKIM, and DMARC records. Ensure your emails reach the inbox, not spam.
-- [Privacy Policy Auditor](https://sopkit.space/privacy-policy-auditor/) - Audit your privacy policy for GDPR, CCPA, and other regulation compliance. Get a checklist and improvement suggestions.
-- [Email Preview Generator](https://sopkit.space/email-preview-generator/) - Generate email previews across desktop, mobile, and dark mode. Test how your email looks in different clients before sending.
-- [Spam Score Checker](https://sopkit.space/spam-score-checker/) - Check the spam score of your email or message. Analyze content, links, and formatting for deliverability issues.
-- [Consent Management Generator](https://sopkit.space/consent-management-generator/) - Generate consent management banners and preference centers for GDPR and CCPA compliance. Export customizable code.
-- [Breach Notification Generator](https://sopkit.space/breach-notification-generator/) - Generate data breach notification templates for customers, regulators, and internal teams. Compliant with GDPR and state laws.
-- [Data Anonymization Report Generator](https://sopkit.space/data-anonymization-report-generator/) - Generate data anonymization reports for GDPR Article 25 compliance. Document anonymization techniques and risk assessments.
+- [PII Scrubber](https://sopkit.space/pii-scrubber/) - Replace emails, phone numbers, cards, PAN, Aadhaar and API keys in a text with placeholders, and put the originals back later.
+- [Email Subject Line Tester](https://sopkit.space/email-subject-line-tester/) - See a subject line and preview text in a phone and desktop inbox, with notes on length, capitals, false Re: and merge fields.
+- [AI Phrase and Rhythm Counter](https://sopkit.space/ai-text-detector/) - Counts stock phrases and sentence lengths in your draft. It cannot tell who or what wrote a text.
+- [Email Validator](https://sopkit.space/email-validator/) - Check up to 50 email addresses for spelling, typing errors in the domain and a mail server that takes mail.
+- [Spam Word and Spam Score Checker](https://sopkit.space/spam-word-checker/) - See which SpamAssassin wording rules an email breaks, with the real points out of 5, and mark common trigger words.
+- [Phishing Link Checker](https://sopkit.space/phishing-url-checker/) - See which domain a suspicious link really opens and which tricks it uses. The link is never opened.
+- [Password Strength Checker](https://sopkit.space/password-strength-checker/) - See how many guesses a password would survive and which words, dates or patterns weaken it.
+- [Security Headers Checker](https://sopkit.space/security-headers-checker/) - Check the security headers of a live site or pasted headers, and see which values browsers ignore.
+- [SSL Certificate Checker](https://sopkit.space/ssl-certificate-checker/) - See when a site's SSL certificate expires, who issued it, which names it covers and why a browser would refuse it.
+- [Domain Age and Reputation Checker](https://sopkit.space/domain-reputation-checker/) - See when a domain was registered, by which registrar, until when, and whether Cloudflare lists it as malware or phishing.
+- [Cookie Consent Banner Generator](https://sopkit.space/cookie-consent-generator/) - Create a cookie banner that keeps marked scripts off until the visitor agrees, with equal accept and reject buttons.
+- [GDPR Checklist and Privacy Policy Checker](https://sopkit.space/gdpr-compliance-checker/) - Work through 16 GDPR duties with their articles, and scan a privacy policy for the points of Article 13.
+- [Data Retention Policy Generator](https://sopkit.space/data-retention-policy-generator/) - Draft a data retention policy with legal periods and their sources for India, the UK and the US. Your own decisions stay open.
+- [Email Header Analyzer](https://sopkit.space/email-header-analyzer/) - Paste an email header to see SPF, DKIM and DMARC results, whether they match the sender, and the delay at each server.
+- [AI Image Label Checker](https://sopkit.space/ai-image-detector/) - Read the labels inside an image that say it was made with AI: Content Credentials, IPTC source type, Stable Diffusion prompts.
+- [Data Breach Checker](https://sopkit.space/data-breach-checker/) - Check a password against Have I Been Pwned without sending it, and an email address against the XposedOrNot breach list.
+- [SPF, DKIM and DMARC Checker](https://sopkit.space/email-deliverability-checker/) - Read a domain's SPF, DKIM and DMARC records, count SPF lookups and see what to fix.
+- [HTML Email Preview](https://sopkit.space/email-preview-generator/) - Preview HTML email at phone and desktop width, on dark and without pictures, and see which code Gmail removes.
+- [Data Breach Notification Generator](https://sopkit.space/breach-notification-generator/) - Draft a data breach notice under GDPR Articles 33 and 34 or India's DPDP rule 7, with the end of the 72 hours.
+- [Anonymisation Record Template](https://sopkit.space/data-anonymization-report-generator/) - A form to record how each field of a data set was treated. It does not test your data.
 
 ### Extraction Tools
 
-- [URL Extractor](https://sopkit.space/url-extractor/) - Harvest every link from pasted text, Markdown, HTML or logs, normalise bare domains, flag invalid entries, remove duplicates and export the list.
-- [Email Extractor](https://sopkit.space/email-extractor/) - Extract email addresses from pasted text, contact lists, HTML, Markdown, and documents. Normalize, deduplicate, group by domain, and export clean results locally.
-- [Phone Number Extractor](https://sopkit.space/phone-number-extractor/) - Extract phone-number-like sequences from notes, logs, contact lists, and copied text. Preserve source formatting while reporting digit counts and exporting results.
-- [IP Address Extractor](https://sopkit.space/ip-address-extractor/) - Extract IPv4 and IPv6 addresses from server logs, headers, diagnostics, and text. Classify matches and export a compact network inventory locally.
-- [Domain Extractor](https://sopkit.space/domain-extractor/) - Extract hostnames from URLs and email addresses, remove common www prefixes, deduplicate domains, sort them, and export a clean domain inventory.
+- [URL Extractor](https://sopkit.space/url-extractor/) - Get every link out of a text, chat, Markdown file or log, each one once, and save the list.
+- [Email Extractor](https://sopkit.space/email-extractor/) - Collect the e-mail addresses in a text, mail thread or HTML page, each one once, as TXT or CSV.
+- [Phone Number Extractor](https://sopkit.space/phone-number-extractor/) - Find Indian, US, UK and other phone numbers in a text and save them as written or as digits only.
+- [IP Address Extractor](https://sopkit.space/ip-address-extractor/) - List the IPv4 and IPv6 addresses in a log or mail header, each with its kind, such as public or private.
+- [Domain Extractor](https://sopkit.space/domain-extractor/) - Turn links and e-mail addresses into a list of domains, as full host names or as registered domains.
 - [HTML Link Extractor](https://sopkit.space/html-link-extractor/) - List every link of an HTML text with its address, visible text, rel and target, complete with a base address.
-- [HTML Image Extractor](https://sopkit.space/html-image-extractor/) - Extract image URLs from HTML img tags, srcset, picture sources, Open Graph image tags, and Twitter image metadata for audits and research.
-- [HTML Metadata Extractor](https://sopkit.space/html-meta-extractor/) - Inspect HTML title, description, canonical, robots, Open Graph, Twitter cards, favicon, language, theme color, and heading content in a structured list.
+- [HTML Image Extractor](https://sopkit.space/html-image-extractor/) - List every image address in HTML: img, srcset, lazy-loaded pictures, inline backgrounds and og:image.
+- [HTML Metadata Extractor](https://sopkit.space/html-meta-extractor/) - Paste HTML and list the title, meta tags, canonical, Open Graph, JSON-LD types and headings h1 to h3.
 - [JSONPath Tester](https://sopkit.space/json-path-extractor/) - Run a JSONPath on your JSON, or list every path in the document with its type and value.
-- [Regex Extractor](https://sopkit.space/regex-extractor/) - Run custom regular expressions against text, inspect capture groups and character positions, use common extraction presets, and export structured matches.
+- [Regex Extractor](https://sopkit.space/regex-extractor/) - Pull every match of a regular expression, or one of its groups, out of a text and save it as TXT or CSV.
 - [CSV Column Extractor](https://sopkit.space/csv-column-extractor/) - Choose columns of a CSV file, put them in a new order and save only those, without repeated rows if you like.
 
 ### Data & Spreadsheets
 
-- [CSV Studio](https://sopkit.space/csv-studio/) - Explore, profile, clean, chart and export tabular data
+- [CSV Viewer and Editor](https://sopkit.space/csv-studio/) - Open a CSV as a table, edit, sort and chart it, and save it without changed values.
 - [CSV Analyzer](https://sopkit.space/csv-analyzer/) - See the type, empty cells, range, mean, median and outliers of every column in a CSV file.
 - [CSV Cleaner](https://sopkit.space/csv-cleaner/) - Trim cells, drop empty and repeated rows, unify dates and strip currency signs, with a report.
 - [CSV Charts](https://sopkit.space/csv-chart/) - Draw a bar, line, pie, scatter chart or histogram from two CSV columns. Save it as PNG or SVG.
@@ -946,7 +916,7 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Column Splitter](https://sopkit.space/csv-split-column/) - Split names, addresses or dates in one CSV column into several, at any separator, with a limit.
 - [Column Merger](https://sopkit.space/csv-merge-columns/) - Join first and last name, address parts or keys into one CSV column, in any order, skipping gaps.
 - [Sort and Filter CSV](https://sopkit.space/csv-sort-filter/) - Sort a CSV by numbers, dates or text and keep only the rows that meet a condition
-- [JSON Validator](https://sopkit.space/json-validator/) - Check whether a text is valid JSON. The first fault is shown with line, column and a plain explanation.
+- [JSON Validator](https://sopkit.space/json-validator/) - Check whether a text is valid JSON. Every fault is listed with its line, column and a plain explanation.
 - [JSON Viewer](https://sopkit.space/json-viewer/) - Look through JSON as a tree: fold, search names and values, and copy the path or value of an entry.
 - [TSV to CSV](https://sopkit.space/tsv-to-csv/) - Convert tab-separated text or copied spreadsheet cells to CSV with correct quotation marks.
 - [CSV to TSV](https://sopkit.space/csv-to-tsv/) - Convert CSV to tab-separated text that pastes into Excel or Google Sheets in the right columns.
@@ -988,8 +958,7 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [CSV to Excel](https://sopkit.space/csv-to-xlsx/) - Make an Excel workbook from CSV. Codes like 00123 stay whole and number columns become real numbers.
 - [Excel to CSV](https://sopkit.space/xlsx-to-csv/) - Convert each sheet of an Excel workbook to CSV with full numbers, leading zeros and YYYY-MM-DD dates.
 - [Split Excel Sheets into Files](https://sopkit.space/xlsx-split-sheets/) - Save each sheet of an Excel workbook as its own XLSX file, named after the sheet, or all as a ZIP.
-- [SQLite Playground](https://sopkit.space/sqlite-playground/) - Query or edit a local SQLite database and import CSV data
-- [SQLite Database Viewer](https://sopkit.space/sqlite-viewer/) - Inspect the tables, indexes and schema of a local SQLite database
+- [SQLite Viewer and Editor](https://sopkit.space/sqlite-playground/) - Open a SQLite file, browse and edit its tables, run SQL and download the result.
 - [Compare Two CSV Files by Key](https://sopkit.space/csv-compare-by-key/) - Find changed cells, added rows and removed rows between two CSV files matched by an ID
 - [Merge CSV Files by Column Name](https://sopkit.space/csv-append-by-header/) - Stack several CSV files into one, matching columns by name even when their order differs
 - [Split CSV by Column Value](https://sopkit.space/csv-split-by-value/) - Split a CSV into one file per value of a column and download the parts as a ZIP
@@ -1010,72 +979,64 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 
 ### Design & Diagrams
 
-- [Background Generator](https://sopkit.space/background-generator/) - Wallpapers: mesh, gradients, noise and patterns at any size
-- [Mesh Gradient Generator](https://sopkit.space/mesh-gradient-generator/) - Soft, blended multi-color gradients
-- [Pattern Generator](https://sopkit.space/pattern-generator/) - Dots, grids, stripes, waves, checks and geometric patterns
+- [Mesh Gradient Generator](https://sopkit.space/mesh-gradient-generator/) - Drag colour spots to blend a background; copy CSS or save a wallpaper up to 4096 px.
+- [Pattern Generator](https://sopkit.space/pattern-generator/) - Dots, grids, stripes, checks, waves and more as CSS without a file, or as SVG and PNG.
 - [Noise Texture Generator](https://sopkit.space/noise-texture-generator/) - Make a seamless grain tile as a PNG, solid or as a transparent overlay, with CSS.
-- [CSS Pattern Generator](https://sopkit.space/css-pattern-generator/) - Patterns you can copy as pure CSS backgrounds
-- [Color Picker](https://sopkit.space/color-converter/) - Pick and convert HEX, RGB, HSL, HSV and OKLCH
-- [Contrast Checker](https://sopkit.space/contrast-checker/) - WCAG 2 contrast ratio for text and UI
-- [CSS clamp() Generator](https://sopkit.space/clamp-generator/) - Fluid font sizes and spacing between two viewport widths
+- [Color Converter](https://sopkit.space/color-converter/) - Paste any color and read it as HEX, RGB, HSL, HWB, LAB, LCH, OKLAB, OKLCH, HSV and CMYK.
+- [Contrast Checker](https://sopkit.space/contrast-checker/) - Contrast ratio of two colors with AA and AAA results and the nearest color that passes.
 - [PX to REM Converter](https://sopkit.space/px-to-rem/) - Convert px to rem and em with any root size, one value or a whole stylesheet at a time.
 - [PX to VW Converter](https://sopkit.space/viewport-calculator/) - Convert pixels to vw, vh, vmin and vmax for any window size, or back to pixels.
 - [8px Grid Calculator](https://sopkit.space/grid-calculator/) - Round sizes to the nearest multiple of 8 or another grid step.
-- [Golden Ratio Calculator](https://sopkit.space/golden-ratio/) - Split a size by φ and build a golden type scale
-- [SVG Viewer](https://sopkit.space/svg-viewer/) - Preview and inspect SVG safely
+- [Golden Ratio Calculator](https://sopkit.space/golden-ratio/) - Split a length by 1.618 from the whole or from either part, with a drawing and a size series.
+- [SVG Viewer](https://sopkit.space/svg-viewer/) - See an SVG without running its scripts, read its size and colors, and save a cleaned copy.
 - [Type Scale Generator](https://sopkit.space/type-scale/) - Build font sizes from a base and a ratio and copy them as CSS variables.
-- [Font Pairing](https://sopkit.space/font-pairing/) - Try heading and body font combinations
-- [Font Preview](https://sopkit.space/font-inspector/) - Preview local font files and type specimens
+- [Font Pairing](https://sopkit.space/font-pairing/) - Try heading and text fonts together with your own words and copy the CSS. No font service involved.
+- [Font Viewer and Inspector](https://sopkit.space/font-inspector/) - Open a font file, see it with your text, and read its weight, license and missing characters.
 - [SVG Optimizer](https://sopkit.space/svg-optimizer/) - Make SVG files smaller while the viewBox, ids in use and animations stay intact.
-- [SVG Inspector](https://sopkit.space/svg-inspector/) - viewBox, dimensions, elements and safety report
-- [Spacing Calculator](https://sopkit.space/spacing-calculator/) - px ⇄ rem and spacing scales as CSS tokens
-- [Text Shadow Generator](https://sopkit.space/text-shadow-generator/) - Layered, 3D and neo-brutal text shadows
-- [Neumorphism Generator](https://sopkit.space/neumorphism-generator/) - Soft UI surfaces: flat, concave, convex, pressed
-- [Neo-Brutalism Generator](https://sopkit.space/neo-brutalism-generator/) - Thick borders, hard shadows and tactile states
-- [CSS Button Generator](https://sopkit.space/css-button-generator/) - Solid, outline, soft and neo-brutal buttons with hover states
-- [CSS Blob Generator](https://sopkit.space/css-blob-generator/) - Organic blob shapes with pure border-radius
-- [CSS Noise Generator](https://sopkit.space/css-noise-generator/) - Grain texture as a tiny inline SVG
-- [Responsive Font Calculator](https://sopkit.space/responsive-font-calculator/) - Get a clamp() font size for phones to desktops, with a size table and a zoom check.
-- [CSS Filter Generator](https://sopkit.space/css-filter-generator/) - Preview CSS color and blur filters and download the generated stylesheet
-- [CSS Gradient Text Generator](https://sopkit.space/css-gradient-text-generator/) - Preview gradient text and export CSS with a solid-color fallback
-- [3D Model Viewer](https://sopkit.space/3d-model-viewer/) - Preview GLB, OBJ, or STL models and inspect their geometry in your browser
-- [Mermaid Diagram Editor](https://sopkit.space/mermaid-diagram-editor/) - Render Mermaid flowcharts and other supported diagrams and export SVG or PNG
+- [CSS Spacing Scale Generator](https://sopkit.space/spacing-calculator/) - Turn a 4 or 8 pixel base into named CSS spacing variables in rem or px.
+- [Text Shadow Generator](https://sopkit.space/text-shadow-generator/) - Stack text shadows for soft, hard, neon, outline or 3D letters and copy one rule.
+- [Neumorphism Generator](https://sopkit.space/neumorphism-generator/) - Soft UI shadows from one colour: flat, convex, concave or pressed, with an edge that passes 3:1.
+- [Neo-Brutalism Generator](https://sopkit.space/neo-brutalism-generator/) - Hard-shadow buttons and cards with hover, press and focus states you can try.
+- [CSS Button Generator](https://sopkit.space/css-button-generator/) - Buttons with hover, pressed, focus and disabled states, contrast figures and plain CSS.
+- [CSS Blob Generator](https://sopkit.space/css-blob-generator/) - Organic shapes from one border-radius line, with random shapes and slow morphing.
+- [CSS Noise Generator](https://sopkit.space/css-noise-generator/) - Grain or marble texture as about 400 characters of CSS, with PNG and SVG download.
+- [CSS clamp() Calculator](https://sopkit.space/responsive-font-calculator/) - One clamp() line for font sizes or spacing, with a size table and a zoom check.
+- [CSS Filter Generator](https://sopkit.space/css-filter-generator/) - Brightness, contrast, sepia, hue, blur and more, tried on your picture. Copy one line.
+- [CSS Gradient Text Generator](https://sopkit.space/css-gradient-text-generator/) - Gradient headings with a fallback that also prints, and the lowest contrast shown.
+- [3D Model Viewer](https://sopkit.space/3d-model-viewer/) - Turn GLB, glTF, STL, OBJ, PLY and 3MF models and read their size, area and volume.
+- [Mermaid Editor](https://sopkit.space/mermaid-diagram-editor/) - Type Mermaid code, see the diagram at once, and save it as SVG or PNG.
 - [Sequence Diagram Maker](https://sopkit.space/sequence-diagram-generator/) - Write messages in Mermaid syntax and download the sequence diagram as SVG or PNG.
-- [CSS Flexbox Generator](https://sopkit.space/flexbox-generator/) - Preview and generate CSS for a flex layout
-- [CSS Grid Generator](https://sopkit.space/css-grid-generator/) - Preview and generate CSS for a grid layout
+- [CSS Flexbox Generator](https://sopkit.space/flexbox-generator/) - Set direction, alignment, wrap, gap and item size, see the boxes move and copy the CSS.
+- [CSS Grid Generator](https://sopkit.space/css-grid-generator/) - Draw a page layout or a wrapping card grid and copy the CSS Grid code and HTML.
 - [CSS Clip Path Generator](https://sopkit.space/css-clip-path-generator/) - Drag points to draw a polygon, circle, ellipse or inset clip-path and copy the CSS.
 
 ### Security & Crypto
 
-- [Random String Generator](https://sopkit.space/random-string/) - Random strings from any character set
-- [Secret Key Generator](https://sopkit.space/secret-generator/) - 256-bit keys as hex, Base64 or Base64URL
-- [File Hash / Checksum](https://sopkit.space/file-hash/) - SHA-256, SHA-384, SHA-512 and SHA-1 of any file, verify downloads
-- [2FA Code Generator (TOTP)](https://sopkit.space/totp-generator/) - Live authenticator codes from a secret or otpauth:// link, plus setup QR codes
-- [Key Pair Generator](https://sopkit.space/key-pair-generator/) - Ed25519, RSA and ECDSA keys as OpenSSH, PEM and JWK
-- [SSH Key Generator](https://sopkit.space/ssh-key-generator/) - id_ed25519 / id_rsa key pairs ready for ~/.ssh and GitHub
-- [RSA Key Generator](https://sopkit.space/rsa-key-generator/) - 2048–4096-bit RSA keys in PEM (SPKI / PKCS#8)
-- [Encrypt Text](https://sopkit.space/encrypt-text/) - Turn a message into password-protected Base64
-- [Decrypt Text](https://sopkit.space/decrypt-text/) - Read a message encrypted with Encrypt Text
-- [Encrypt File](https://sopkit.space/encrypt-file/) - Lock any file with a password (AES-256-GCM)
-- [Decrypt File](https://sopkit.space/decrypt-file/) - Open a .enc file encrypted with Encrypt File
-- [Passphrase Generator](https://sopkit.space/passphrase-generator/) - Memorable multi-word passphrases
-- [Random Hex Generator](https://sopkit.space/random-hex/) - Secure random hexadecimal strings
-- [Random Base64 / Key Generator](https://sopkit.space/random-base64/) - Secure random bytes as hex, Base64 and Base64URL
-- [PIN Generator](https://sopkit.space/pin-generator/) - Random numeric PINs
-- [AES-256-GCM Text Encryption](https://sopkit.space/aes-encrypt/) - Encrypt and decrypt sensitive text locally with AES-256-GCM and PBKDF2 key derivation.
+- [Random String Generator](https://sopkit.space/random-string/) - Random strings of 1 to 4,096 characters, up to 500 at once, from ready sets or your own characters.
+- [Secret Key Generator](https://sopkit.space/secret-generator/) - One random key of 1 to 1,024 bytes as hex, Base64 and Base64URL, for JWT, sessions and .env files.
+- [File Checksum](https://sopkit.space/file-hash/) - Compare a file with its published checksum: SHA-256, SHA-512, SHA-1, MD5 or SHA-3, any size.
+- [2FA Code Generator (TOTP)](https://sopkit.space/totp-generator/) - Live 2FA codes from a Base32 secret or otpauth link, with countdown and setup QR code.
+- [Key Pair Generator](https://sopkit.space/key-pair-generator/) - Ed25519, ECDSA and RSA key pairs as PEM or JWK files, made in your browser.
+- [SSH Key Generator](https://sopkit.space/ssh-key-generator/) - SSH key pairs as OpenSSH files, id_ed25519 or id_rsa, with the public line and fingerprint.
+- [RSA Key Generator](https://sopkit.space/rsa-key-generator/) - RSA key pairs with 2048 to 4096 bits as PEM files, in PKCS#8 or PKCS#1.
+- [Encrypt Text](https://sopkit.space/encrypt-text/) - Lock a message with a password and send it as one block of letters. AES-256-GCM.
+- [Decrypt Text](https://sopkit.space/decrypt-text/) - Open a message made with Encrypt Text: paste the block and enter the password.
+- [Encrypt File](https://sopkit.space/encrypt-file/) - Lock any file up to 250 MB with a password. AES-256-GCM, original name restored.
+- [Decrypt File](https://sopkit.space/decrypt-file/) - Open a .encrypted.json file with its password and get the original back.
+- [Passphrase Generator](https://sopkit.space/passphrase-generator/) - Passphrases of 3 to 20 random words from the EFF list of 7,776, with strength and guessing time.
+- [Random Hex Generator](https://sopkit.space/random-hex/) - Random hex by bytes or digits, up to 500 values, with capitals or 0x if needed.
+- [PIN Generator](https://sopkit.space/pin-generator/) - Random PINs of 3 to 32 digits, single or as a list, without easy ones like 1234 and 1990.
 
 ### Files & Archives
 
 - [Batch Image Processor](https://sopkit.space/batch-images/) - Resize, convert and compress many images in one run and download a single ZIP.
 - [Hex Viewer](https://sopkit.space/hex-viewer/) - View the bytes of any file in hex and ASCII, search them and read numbers at any offset
-- [File Inspector](https://sopkit.space/file-inspector/) - Type, signature, metadata and hex for any file
-- [ZIP Extractor](https://sopkit.space/zip-studio/) - Browse a ZIP and extract selected files
-- [ZIP Creator](https://sopkit.space/zip-create/) - Bundle files and folders into a ZIP
-- [File Type Detector](https://sopkit.space/file-type-detector/) - Identify a file by its contents, not its name
-- [File Size Analyzer](https://sopkit.space/file-size-analyzer/) - See what takes up space in a folder
-- [Batch Rename](https://sopkit.space/batch-rename/) - Rename many files with patterns, then download as ZIP
-- [Duplicate File Finder](https://sopkit.space/duplicate-files/) - Find identical files by content hash
-- [File Compare](https://sopkit.space/file-compare/) - Check whether two files are byte-for-byte identical
+- [ZIP Extractor](https://sopkit.space/zip-studio/) - Look into a ZIP and save all or single files, also with a password
+- [ZIP Creator](https://sopkit.space/zip-create/) - Pack files or a whole folder into a ZIP, with structure, dates and names kept
+- [File Type Detector](https://sopkit.space/file-type-detector/) - Identify a file by its content and see whether its extension is right
+- [Batch Rename Files](https://sopkit.space/batch-rename/) - Give many files new names with numbers, find and replace or a prefix; copies in a ZIP
+- [Duplicate File Finder](https://sopkit.space/duplicate-files/) - Find identical files under any name and see how much space the copies take
+- [File Compare](https://sopkit.space/file-compare/) - Check whether two files are identical and where the first difference is
 - [Folder Size and File Type Overview](https://sopkit.space/folder-inspector/) - Count the files in a folder by type and see which subfolders and files take the most space
 
 ### Business & Docs
@@ -1099,20 +1060,19 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 
 ### Social & Creator
 
-- [Open Graph Image (1200×630)](https://sopkit.space/og-image-maker/) - Link-preview images for websites and blogs
-- [Social Image Maker](https://sopkit.space/social-image-maker/) - Post images for every platform, photo, background, headline
-- [Social Character Counter](https://sopkit.space/social-character-counter/) - Live limits for X, Instagram, LinkedIn, TikTok, YouTube, SEO and SMS
-- [Caption Formatter](https://sopkit.space/caption-formatter/) - Instagram-safe line breaks and tidy hashtags
-- [Social Image Resizer](https://sopkit.space/social-image-resizer/) - Fit a photo to any platform size with safe areas
-- [Instagram Post (1080×1080)](https://sopkit.space/instagram-post-image/) - Square posts
-- [Instagram Story (1080×1920)](https://sopkit.space/instagram-story-image/) - Stories and Reels covers with safe areas
-- [X / Twitter Post Image (1600×900)](https://sopkit.space/x-post-image/) - In-feed images that don’t get cropped
-- [X / Twitter Header (1500×500)](https://sopkit.space/x-header-image/) - Profile header with avatar overlap guide
-- [LinkedIn Post (1200×627)](https://sopkit.space/linkedin-post-image/) - Feed images and article covers
-- [LinkedIn Banner (1584×396)](https://sopkit.space/linkedin-banner-image/) - Profile background banner
-- [YouTube Thumbnail (1280×720)](https://sopkit.space/youtube-thumbnail-image/) - Bold thumbnails with big readable text
-- [YouTube Banner (2560×1440)](https://sopkit.space/youtube-banner-image/) - Channel art with the TV/desktop/mobile safe area
-- [Profile Picture Maker](https://sopkit.space/profile-picture-maker/) - Square or round avatars from any photo
-- [Line Break Formatter](https://sopkit.space/line-break-formatter/) - Keep blank lines in Instagram and LinkedIn posts
-- [Hashtag Formatter](https://sopkit.space/hashtag-formatter/) - Turn words into clean, unique #CamelCase hashtags
-- [Thread Splitter](https://sopkit.space/thread-splitter/) - Split long text into numbered posts for X, Threads, Bluesky or Mastodon
+- [OG Image Maker (1200 × 630)](https://sopkit.space/og-image-maker/) - Make the picture that shows when a link to your page is shared
+- [Social Media Image Maker](https://sopkit.space/social-image-maker/) - One headline and photo in 22 sizes for posts, banners, stories and thumbnails
+- [Social Media Character Counter](https://sopkit.space/social-character-counter/) - Count one post against the limits of X, Instagram, Threads, TikTok, YouTube, LinkedIn, Bluesky, Mastodon and Pinterest.
+- [Social Media Image Resizer](https://sopkit.space/social-image-resizer/) - Fit a photo to one social media size or save all 22 as a ZIP, cropped or whole
+- [Instagram Post Maker](https://sopkit.space/instagram-post-image/) - Make a 1080 px wide Instagram post with a headline and photo, in four shapes the app keeps
+- [Instagram Story Maker](https://sopkit.space/instagram-story-image/) - Make a story or reel cover with text between the areas the app covers
+- [X (Twitter) Post Image Maker](https://sopkit.space/x-post-image/) - Make a picture for a post on X in shapes that are shown without cropping
+- [X (Twitter) Header Maker](https://sopkit.space/x-header-image/) - Make a header for X with the cut-off edges and the profile photo area marked
+- [LinkedIn Post Image Maker](https://sopkit.space/linkedin-post-image/) - Make a LinkedIn post picture in a shape the feed does not crop
+- [LinkedIn Banner Maker](https://sopkit.space/linkedin-banner-image/) - Make a LinkedIn profile banner or company page cover with the hidden corner marked
+- [YouTube Thumbnail Maker](https://sopkit.space/youtube-thumbnail-image/) - Make a thumbnail with a photo and large outlined text, in 4K, 720p or upright for Shorts
+- [YouTube Banner Maker](https://sopkit.space/youtube-banner-image/) - Make a channel banner with the text in the strip that every device shows
+- [Profile Picture Maker](https://sopkit.space/profile-picture-maker/) - Make a square or round profile picture and see it at the small size others see
+- [Instagram Line Break Generator](https://sopkit.space/line-break-formatter/) - Keep paragraphs apart in Instagram captions and bios, remove hidden spaces and move hashtags to the end.
+- [Hashtag Formatter](https://sopkit.space/hashtag-formatter/) - Turn words and phrases into clean hashtags with readable capitals and no repeats.
+- [Thread Splitter](https://sopkit.space/thread-splitter/) - Split a long text into numbered posts for X, Bluesky, Threads or Mastodon, cut at sentence ends.

@@ -58,6 +58,8 @@ export const monetizationRules = {
 		"video-to-gif", "video-compress", "video-trim", "mute-video", "video-converter", "video-editor", "video-crop",
 		"video-rotate", "video-speed", "video-resize", "video-joiner", "video-burn-subtitles", "video-replace-audio",
 		"video-frames", "video-thumbnails", "video-inspector", "screen-recorder", "webcam-recorder",
+		// The hub of those video tools. It lists no downloader.
+		"video-tools",
 		// Pictures for social networks, drawn from the visitor's own photo and text.
 		"og-image-maker", "social-image-maker", "social-image-resizer", "profile-picture-maker", "instagram-post-image",
 		"instagram-story-image", "x-post-image", "x-header-image", "linkedin-post-image", "linkedin-banner-image",

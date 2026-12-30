@@ -65,10 +65,8 @@ for (const [catKey, category] of Object.entries(toolsData.categories || {}) as a
 // Static entries bypass the monetization indexable filter below (they are
 // registered before tools and registerUrl keeps the first registration),
 // so a static entry must never name a noindex or redirect page.
-// Deliberately EXCLUDED: /video-tools and /api-key-tester (hub pages
-// whose generateToolMetadata call renders robots noindex), and
-// /api-key-testers, /pro, /hire (bare permanentRedirect pages, 308, no
-// indexable content). Enforced by scripts/validate-sitemap-indexable.ts.
+// Deliberately EXCLUDED: /api-key-tester (a hub page whose
+// generateToolMetadata call renders robots noindex). Enforced by scripts/validate-sitemap-indexable.ts.
 // The pages themselves stay live and internally linked.
 const staticPages = [
   { path: '/', priority: '1.0', changefreq: 'daily' },
@@ -82,6 +80,7 @@ const staticPages = [
   { path: '/security-tools', priority: '0.88', changefreq: 'weekly' },
   { path: '/file-tools', priority: '0.85', changefreq: 'weekly' },
   { path: '/developer-tools', priority: '0.80', changefreq: 'weekly' },
+  { path: '/video-tools', priority: '0.80', changefreq: 'weekly' },
   { path: '/audio-tools', priority: '0.80', changefreq: 'weekly' },
   { path: '/text-tools', priority: '0.80', changefreq: 'weekly' },
   { path: '/seo-tools', priority: '0.85', changefreq: 'weekly' },
