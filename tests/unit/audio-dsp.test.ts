@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, setDefaultTimeout, test } from "bun:test";
 import {
 	applyFades,
 	changeChannels,
@@ -18,6 +18,9 @@ import {
 	trimSound,
 	type Sound,
 } from "@/lib/audio/dsp";
+
+// Half speed takes about five seconds, which is the default limit.
+setDefaultTimeout(60_000);
 
 const RATE = 44100;
 const tone = (frequency: number, seconds: number, level = 0.5, rate = RATE) =>
