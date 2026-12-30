@@ -19,6 +19,15 @@ interface ToolFieldProps
 	children?: React.ReactNode;
 }
 
+/** True when the control inside a wrapper already carries the id the label points at. */
+export function holdsId(node: React.ReactNode, id: string): boolean {
+	return React.Children.toArray(node).some((child) => {
+		if (!React.isValidElement(child)) return false;
+		const props = child.props as { id?: string; children?: React.ReactNode };
+		return props.id === id || holdsId(props.children, id);
+	});
+}
+
 /**
  * Canonical labeled input row built on the Astryx `Field` (label, required /
  * optional markers, `htmlFor` wiring) over the shared `Input` adapter or a
@@ -42,11 +51,13 @@ export function ToolField({
 	const errorId = error ? `${resolvedId}-error` : undefined;
 	const describedBy = [errorId, hintId].filter(Boolean).join(" ") || undefined;
 	// Custom controls (select/textarea/button) must carry the id the Astryx
-	// Field label points at, plus described-by/invalid wiring.
+	// Field label points at, plus described-by/invalid wiring. A wrapper whose
+	// input already has that id is left alone: the id would be there twice.
 	const control =
 		children == null
 			? null
-			: React.isValidElement(children)
+			: React.isValidElement(children) &&
+				  !holdsId((children.props as { children?: React.ReactNode }).children, resolvedId)
 				? React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
 						id: (children.props as { id?: string }).id ?? resolvedId,
 						"aria-describedby":
