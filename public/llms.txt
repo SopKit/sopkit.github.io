@@ -169,7 +169,7 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [APNG Maker](https://sopkit.space/apng-maker/) - Join PNG pictures into an animated PNG with your own timing and number of plays
 - [APNG Frame Extractor](https://sopkit.space/apng-extract-frames/) - Extract every frame of an animated PNG as a full-size PNG, with a timing list
 - [HEIC to JPG Converter](https://sopkit.space/heic-converter/) - Turn iPhone HEIC photos into JPG, PNG or WebP. Colors stay true, photos come out upright, and location is left out by default.
-- [Image to Text (OCR)](https://sopkit.space/image-ocr/) - Read printed English from photos, scans and screenshots in your browser and copy the text.
+- [Image to Text (OCR)](https://sopkit.space/image-ocr/) - Read print in 16 languages, Hindi and English included, from photos, scans and screenshots, and copy the text.
 - [TIFF to JPG and PNG Converter](https://sopkit.space/tiff-converter/) - Save every page of a TIFF as JPG or PNG, or only the pages you type. Opens fax, LZW and JPEG TIFFs and 600 DPI scans.
 - [MozJPEG Optimizer](https://sopkit.space/mozjpeg-optimizer/) - Encode photos as JPG with Mozilla's MozJPEG encoder and see the size before and after.
 - [Lossless PNG Optimizer](https://sopkit.space/png-lossless-optimizer/) - Repack PNG files with OxiPNG so they weigh less while every pixel stays the same.
@@ -326,8 +326,8 @@ SopKit is a comprehensive collection of free online utilities for creators, deve
 - [Attach Files to PDF](https://sopkit.space/pdf-attach-files/) - Put spreadsheets, photos or other files inside a PDF. The reader finds them under the paper clip.
 - [Export PDF Comments and Highlights](https://sopkit.space/pdf-export-annotations/) - Save comments, highlighted text and links from a PDF as TXT, CSV or JSON
 - [PDF to Markdown](https://sopkit.space/pdf-to-markdown/) - Turn the text of a PDF into Markdown with headings, lists, links and tables.
-- [PDF OCR to Text](https://sopkit.space/pdf-ocr-to-text/) - Read printed English text from a scanned PDF and save it as a .txt file.
-- [OCR PDF: Make a Scan Searchable](https://sopkit.space/pdf-ocr-searchable/) - Add an invisible, searchable text layer to a scanned English PDF. Pages that already have text are skipped.
+- [PDF OCR to Text](https://sopkit.space/pdf-ocr-to-text/) - Read the printed text of a scanned PDF in 16 languages and save it as a .txt file.
+- [OCR PDF: Make a Scan Searchable](https://sopkit.space/pdf-ocr-searchable/) - Add an invisible, searchable text layer to a scanned PDF in English, Hindi or 14 more languages. Pages that already have text are skipped.
 - [PDF to PowerPoint](https://sopkit.space/pdf-to-pptx/) - Put each PDF page on a slide as a picture, with its text in the speaker notes.
 - [PDF Form Filler](https://sopkit.space/pdf-form-filler/) - Fill text boxes, check boxes and lists of a PDF form and save it, with the option to fix the answers.
 - [Fillable PDF Form Creator](https://sopkit.space/pdf-form-creator/) - Draw text boxes, checkboxes and dropdowns on a PDF so people can fill it in on screen.

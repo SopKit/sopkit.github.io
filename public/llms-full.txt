@@ -514,7 +514,7 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/heic-converter.md
 
 #### [Image to Text (OCR)](https://sopkit.space/image-ocr/)
-- **Description**: Read printed English from photos, scans and screenshots in your browser and copy the text.
+- **Description**: Read print in 16 languages, Hindi and English included, from photos, scans and screenshots, and copy the text.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/image-ocr.md
 
 #### [TIFF to JPG and PNG Converter](https://sopkit.space/tiff-converter/)
@@ -1123,11 +1123,11 @@ RSS: https://sopkit.space/feed.xml
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-to-markdown.md
 
 #### [PDF OCR to Text](https://sopkit.space/pdf-ocr-to-text/)
-- **Description**: Read printed English text from a scanned PDF and save it as a .txt file.
+- **Description**: Read the printed text of a scanned PDF in 16 languages and save it as a .txt file.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-ocr-to-text.md
 
 #### [OCR PDF: Make a Scan Searchable](https://sopkit.space/pdf-ocr-searchable/)
-- **Description**: Add an invisible, searchable text layer to a scanned English PDF. Pages that already have text are skipped.
+- **Description**: Add an invisible, searchable text layer to a scanned PDF in English, Hindi or 14 more languages. Pages that already have text are skipped.
 - **Markdown Representation**: https://sopkit.space/tool-markdown/pdf-ocr-searchable.md
 
 #### [PDF to PowerPoint](https://sopkit.space/pdf-to-pptx/)

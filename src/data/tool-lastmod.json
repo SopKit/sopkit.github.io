@@ -1,6 +1,6 @@
 {
   "generated": {
-    "commit": "aea05066bf5778c51f188857b6fbb66c60def6a2",
+    "commit": "fce180584f3c88d46948aaf422bf6e6769af92a2",
     "method": "Author date of the most recent commit touching the tool's own page.tsx file (git log -1 --format=%ad --date=short); tools served by a dynamic [slug] page share that page's date. See scripts/generate-tool-lastmod.ts for the limits of this dating.",
     "note": "Regenerate with `bun run generate:tool-lastmod` after any commit that changes tool pages, and commit the result with that change. Registry-only metadata edits do not move these dates."
   },
@@ -130,7 +130,7 @@
     "/apng-maker": "2026-12-29",
     "/apng-extract-frames": "2026-12-29",
     "/heic-converter": "2026-12-29",
-    "/image-ocr": "2026-12-29",
+    "/image-ocr": "2026-12-30",
     "/tiff-converter": "2026-12-29",
     "/mozjpeg-optimizer": "2026-12-29",
     "/png-lossless-optimizer": "2026-12-29",
@@ -281,8 +281,8 @@
     "/pdf-attach-files": "2026-12-29",
     "/pdf-export-annotations": "2026-12-29",
     "/pdf-to-markdown": "2026-12-29",
-    "/pdf-ocr-to-text": "2026-12-29",
-    "/pdf-ocr-searchable": "2026-12-29",
+    "/pdf-ocr-to-text": "2026-12-30",
+    "/pdf-ocr-searchable": "2026-12-30",
     "/pdf-to-pptx": "2026-12-29",
     "/pdf-form-filler": "2026-12-29",
     "/pdf-form-creator": "2026-12-29",
@@ -683,7 +683,7 @@
     "/best-free-alternative-to-chatgpt": "2026-12-29",
     "/top-10-json-tools-online": "2026-12-29",
     "/how-to-format-json-properly": "2026-12-29",
-    "/best-free-converters-in-2026": "2026-12-29",
+    "/best-free-converters-in-2026": "2026-12-30",
     "/roman-numerals-converter": "2026-12-29",
     "/number-to-words-converter": "2026-12-29",
     "/date-difference-calculator": "2026-12-29",
