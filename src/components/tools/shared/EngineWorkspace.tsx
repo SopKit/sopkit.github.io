@@ -423,16 +423,15 @@ export default function EngineWorkspace({
 	const handleDownloadAllZip = async () => {
 		const downloadables = outputs.filter((o): o is NormalizedOutput & { blob: Blob } => Boolean(o.blob));
 		if (downloadables.length < 2) return;
-		const JSZip = (await import("jszip")).default;
-		const zip = new JSZip();
+		const { makeZip } = await import("@/lib/files/zip-write");
 		const used = new Set<string>();
-		downloadables.forEach((item, index) => {
+		const files = downloadables.map((item, index) => {
 			let fname = item.name || `output-${index + 1}`;
 			if (used.has(fname)) fname = `${index + 1}-${fname}`;
 			used.add(fname);
-			zip.file(fname, item.blob);
+			return { path: fname, file: item.blob };
 		});
-		const archive = await zip.generateAsync({ type: "blob" });
+		const archive = await makeZip(files);
 		triggerDownload(archive, `${toolId}-outputs.zip`);
 		trackToolAction(toolId, "download", { format: "zip" });
 	};

@@ -233,15 +233,15 @@ export default function BackgroundRemoverTool({ whiteOnly = false }: { whiteOnly
 	const downloadAll = async () => {
 		setError("");
 		try {
-			const { default: JSZip } = await import("jszip");
-			const zip = new JSZip();
+			const { makeZip } = await import("@/lib/files/zip-write");
+			const zipped: { path: string; file: Blob }[] = [];
 			for (const [index, item] of files.entries()) {
 				setWorking(`Picture ${index + 1} of ${files.length}`);
 				const { canvas } = await openPhoto(item);
 				const made = await cutOut(canvas, item.name, settings);
-				zip.file(`${String(index + 1).padStart(2, "0")}-${made.name}`, made.blob);
+				zipped.push({ path: `${String(index + 1).padStart(2, "0")}-${made.name}`, file: made.blob });
 			}
-			saveBlob(await zip.generateAsync({ type: "blob" }), "no-background.zip");
+			saveBlob(await makeZip(zipped), "no-background.zip");
 			trackToolAction(toolId, "download", { format: "zip" });
 		} catch (reason) {
 			setError(reason instanceof Error ? reason.message : String(reason));

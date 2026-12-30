@@ -144,17 +144,17 @@ export default function ImageCompressorTool() {
 		setZipping(true);
 		setError(null);
 		try {
-			const { default: JSZip } = await import("jszip");
-			const archive = new JSZip();
+			const { makeZip } = await import("@/lib/files/zip-write");
+			const files: { path: string; file: Blob }[] = [];
 			const used = new Set<string>();
 			for (const { result } of done) {
 				if (!result) continue;
 				let name = result.name;
 				for (let copy = 2; used.has(name.toLowerCase()); copy++) name = result.name.replace(/(\.[^.]+)?$/, `-${copy}$1`);
 				used.add(name.toLowerCase());
-				archive.file(name, result.blob);
+				files.push({ path: name, file: result.blob });
 			}
-			saveBlob(await archive.generateAsync({ type: "blob" }), "compressed-images.zip");
+			saveBlob(await makeZip(files), "compressed-images.zip");
 		} catch {
 			setError("The ZIP file could not be made. Download the pictures one by one.");
 		} finally {

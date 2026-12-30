@@ -153,10 +153,9 @@ export default function AudioToMp3Tool() {
 	};
 
 	const saveAll = async () => {
-		const Zip = (await import("jszip")).default;
-		const zip = new Zip();
-		for (const { result } of rows) if (result) zip.file(result.name, result.blob);
-		const url = URL.createObjectURL(await zip.generateAsync({ type: "blob" }));
+		const { makeZip } = await import("@/lib/files/zip-write");
+		const files = rows.flatMap(({ result }) => (result ? [{ path: result.name, file: result.blob }] : []));
+		const url = URL.createObjectURL(await makeZip(files));
 		save(url, "mp3-files.zip");
 		setTimeout(() => URL.revokeObjectURL(url), 60_000);
 		trackToolAction("audio-to-mp3", "download", { format: "zip" });

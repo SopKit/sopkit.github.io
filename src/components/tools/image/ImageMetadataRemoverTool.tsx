@@ -205,16 +205,16 @@ export default function ImageMetadataRemoverTool() {
 
 	const downloadZip = async () => {
 		try {
-			const JSZip = (await import("jszip")).default;
-			const zip = new JSZip();
+			const { makeZip } = await import("@/lib/files/zip-write");
+			const files: { path: string; file: Blob }[] = [];
 			const used = new Set<string>();
 			for (const { result } of done) {
 				let name = result.name;
 				for (let copy = 2; used.has(name); copy++) name = result.name.replace(/(\.\w+)$/, `-${copy}$1`);
 				used.add(name);
-				zip.file(name, result.blob);
+				files.push({ path: name, file: result.blob });
 			}
-			saveBlob(await zip.generateAsync({ type: "blob" }), "clean-photos.zip");
+			saveBlob(await makeZip(files), "clean-photos.zip");
 		} catch (reason) {
 			setZipError(errorMessage(reason));
 		}

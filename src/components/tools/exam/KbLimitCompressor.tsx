@@ -185,16 +185,16 @@ export default function KbLimitCompressor({ maxKb, minKb = 0, width, height, dpi
 		setZipping(true);
 		setError(null);
 		try {
-			const { default: JSZip } = await import("jszip");
-			const archive = new JSZip();
+			const { makeZip } = await import("@/lib/files/zip-write");
+			const files: { path: string; file: Blob }[] = [];
 			const used = new Map<string, number>();
 			for (const { result } of ready) {
 				if (!result) continue;
 				const seen = used.get(result.name) ?? 0;
 				used.set(result.name, seen + 1);
-				archive.file(seen ? result.name.replace(/\.jpg$/, `-${seen + 1}.jpg`) : result.name, result.blob);
+				files.push({ path: seen ? result.name.replace(/\.jpg$/, `-${seen + 1}.jpg`) : result.name, file: result.blob });
 			}
-			saveBlob(await archive.generateAsync({ type: "blob" }), `photos-${limits.maxKb}kb.zip`);
+			saveBlob(await makeZip(files), `photos-${limits.maxKb}kb.zip`);
 		} catch {
 			setError("The ZIP file could not be made. Download the pictures one by one.");
 		} finally {

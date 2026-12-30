@@ -200,14 +200,12 @@ export default function FaviconGeneratorTool() {
 
 	const downloadSet = () =>
 		run(async () => {
-			const { default: JSZip } = await import("jszip");
-			const zip = new JSZip();
-			zip.file("favicon.ico", await makeIco());
-			for (const { name, size } of PNG_FILES) zip.file(name, await pngBytes(size, look, name === "apple-touch-icon.png"));
-			if (svg) zip.file("favicon.svg", await svg.arrayBuffer());
-			zip.file("site.webmanifest", webManifest(siteName, look.filled ? look.background : "#ffffff"));
-			zip.file("head-tags.html", `${tags}\n`);
-			saveBlob(await zip.generateAsync({ type: "blob" }), "favicon-set.zip");
+			const { makeZip } = await import("@/lib/files/zip-write");
+			const files: { path: string; file: Blob }[] = [{ path: "favicon.ico", file: new Blob([(await makeIco()) as BlobPart]) }];
+			for (const { name, size } of PNG_FILES) files.push({ path: name, file: new Blob([(await pngBytes(size, look, name === "apple-touch-icon.png")) as BlobPart]) });
+			if (svg) files.push({ path: "favicon.svg", file: svg });
+			files.push({ path: "site.webmanifest", file: new Blob([webManifest(siteName, look.filled ? look.background : "#ffffff")]) }, { path: "head-tags.html", file: new Blob([`${tags}\n`]) });
+			saveBlob(await makeZip(files), "favicon-set.zip");
 			trackToolAction(TOOL_ID, "download", { format: "zip" });
 		});
 

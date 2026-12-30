@@ -270,17 +270,17 @@ export default function SocialImageEditor({ tool }: { tool: { id: string; slug: 
 		setError("");
 		setStatus("");
 		try {
-			const { default: JSZip } = await import("jszip");
-			const zip = new JSZip();
+			const { makeZip } = await import("@/lib/files/zip-write");
+			const files: { path: string; file: Blob }[] = [];
 			const tooLarge: string[] = [];
 			for (const id of setup.sizes) {
 				const target = socialSize(id);
 				const saved = await renderSocial(target, photo, drawn, finalFormat);
 				if (saved.overLimit) tooLarge.push(target.label);
-				zip.file(nameFor(target), saved.blob);
+				files.push({ path: nameFor(target), file: saved.blob });
 			}
 			if (tooLarge.length > 0) setError(`Larger than the platform accepts: ${tooLarge.join(", ")}. Save as JPEG instead.`);
-			saveBlob(await zip.generateAsync({ type: "blob" }), `${baseName(photo?.name ?? "photo")}-social-sizes.zip`);
+			saveBlob(await makeZip(files), `${baseName(photo?.name ?? "photo")}-social-sizes.zip`);
 			trackToolAction(tool.id, "download", { format: "zip" });
 			setStatus(`Saved a ZIP with ${setup.sizes.length} pictures.`);
 		} catch (reason) {

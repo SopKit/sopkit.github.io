@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { crc32, entryProblem, extractBlob, readZip, safePath } from "@/lib/files/zip-read";
+import { crc32 } from "@/lib/files/crc32";
+import { entryProblem, extractBlob, readZip, safePath } from "@/lib/files/zip-read";
 import { makeZip, uniquePaths, zipName } from "@/lib/files/zip-write";
 
 /** Made with Python's zipfile (mixed), `zip -P secret` (locked) and by hand without the UTF-8 mark (sjis, cp437). */
@@ -88,8 +89,17 @@ describe("paths", () => {
 	});
 });
 
-test("crc32 of the standard check string", () => {
+const noise = (length: number) => {
+	const data = new Uint8Array(length);
+	for (let at = 0; at < length; at += 65536) crypto.getRandomValues(data.subarray(at, at + 65536));
+	return data;
+};
+
+test("crc32 of the standard check string, and of parts at any address", () => {
 	expect(crc32(new TextEncoder().encode("123456789"))).toBe(0xcbf43926);
+	const data = noise(1000);
+	for (let start = 0; start < 9; start++) for (const length of [0, 1, 7, 8, 9, 31, 500]) expect(crc32(data.subarray(start, start + length))).toBe(Bun.hash.crc32(data.slice(start, start + length)));
+	expect(crc32(data.subarray(333), crc32(data.subarray(0, 333)))).toBe(Bun.hash.crc32(data));
 });
 
 describe("creating a ZIP", () => {
@@ -105,6 +115,50 @@ describe("creating a ZIP", () => {
 		expect(entries[0].packed).toBeLessThan(entries[0].bytes / 10);
 		expect(await (await extractBlob(zip, entries[0])).text()).toBe("नमस्ते ".repeat(500));
 		expect(await (await extractBlob(zip, entries[2])).text()).toBe("second");
+		// Made on Unix with the permissions rw-r--r--: without it "unzip" garbles the Hindi name, and with no permissions nobody may open the file.
+		const bytes = Buffer.from(await zip.arrayBuffer());
+		const at = bytes.indexOf("PK\u0001\u0002");
+		expect(bytes[at + 5]).toBe(3);
+		expect(bytes.readUInt32LE(at + 38) >>> 16).toBe(0o100644);
+	});
+
+	const text = new Blob([Array.from({ length: 60_000 }, (_, i) => `${i},${i * 7919 % 1000}\n`).join("")]);
+	const withoutWorkers = async <T>(run: () => Promise<T>) => {
+		const { Worker } = globalThis;
+		try {
+			globalThis.Worker = undefined as never;
+			return await run();
+		} finally {
+			globalThis.Worker = Worker;
+		}
+	};
+
+	test("several files in workers, on the page and at every level", async () => {
+		const items = [{ path: "a/list.csv", file: text }, { path: "a/noise.dat", file: new Blob([noise(2_000_000)]) }, { path: "b/photo.jpg", file: text }, { path: "c/list.csv", file: text.slice(0, 5_000_000) }];
+		const sizes: number[] = [];
+		for (const [level, hasWorkers] of [["Normal", true], ["Normal", false], ["Maximum", true], ["Store", true]] as const) {
+			let percent = 0;
+			const make = () => makeZip(items, { level, onProgress: (value) => (percent = value) });
+			const zip = await (hasWorkers ? make() : withoutWorkers(make));
+			expect(Math.round(percent)).toBe(100);
+			const { entries } = await readZip(zip);
+			expect(entries.map(({ path }) => path)).toEqual(items.map(({ path }) => path));
+			for (const [i, entry] of entries.entries()) expect(Bun.hash.crc32(await (await extractBlob(zip, entry)).arrayBuffer())).toBe(Bun.hash.crc32(await items[i].file.arrayBuffer()));
+			// Noise does not get smaller, and a photo is packed already.
+			expect(entries.map(({ method }) => method)).toEqual(level === "Store" ? [0, 0, 0, 0] : level === "Maximum" ? [8, 0, 8, 8] : [8, 0, 0, 8]);
+			sizes.push(zip.size);
+		}
+		expect(sizes[1]).toBe(sizes[0]);
+		expect(sizes[2]).toBeLessThan(sizes[0]);
+		expect(sizes[3]).toBeGreaterThan(sizes[0]);
+	});
+
+	test("cancelling stops it, and more than 4 GB is refused", async () => {
+		const job = new AbortController();
+		const pending = makeZip([{ path: "a", file: text }], { signal: job.signal });
+		job.abort();
+		await expect(pending).rejects.toThrow("Cancelled");
+		await expect(makeZip([{ path: "a", file: { size: 4_294_967_290 } as Blob }])).rejects.toThrow(/larger than 4 GB/);
 	});
 
 	test("refuses an empty list", async () => {

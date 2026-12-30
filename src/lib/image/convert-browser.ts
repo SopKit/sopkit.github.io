@@ -495,8 +495,6 @@ async function makeThumbnail(source: HTMLCanvasElement): Promise<Blob> {
 
 /** One ZIP with every result. Pictures are compressed already, so they are stored as they are. */
 export async function zipResults(files: { name: string; blob: Blob }[]): Promise<Blob> {
-	const { default: JSZip } = await import("jszip");
-	const zip = new JSZip();
-	for (const { name, blob } of files) zip.file(name, blob);
-	return zip.generateAsync({ type: "blob", compression: "STORE", mimeType: "application/zip" });
+	const { makeZip } = await import("@/lib/files/zip-write");
+	return makeZip(files.map(({ name, blob }) => ({ path: name, file: blob })), { level: "Store" });
 }
