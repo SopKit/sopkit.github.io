@@ -186,7 +186,7 @@ export default function CSSGradientTool() {
                                         disabled={stops.length >= 8}
                                         className="h-7 text-[10px] font-bold text-primary hover:bg-muted"
                                     >
-                                        <Plus className="w-3 h-3 mr-1" /> Add Stop
+                                        <Plus className="w-3 h-3 mr-1" /> Add color
                                     </Button>
                                 </div>
 
@@ -202,6 +202,7 @@ export default function CSSGradientTool() {
                                             />
                                             <input
                                                 type="range"
+                                                aria-label={`Position of color ${i + 1} in percent`}
                                                 min="0"
                                                 max="100"
                                                 value={stop.position}
@@ -209,7 +210,7 @@ export default function CSSGradientTool() {
                                                 className="flex-1 h-1.5 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
                                             />
                                             <span className="w-8 text-right font-mono text-[10px] text-muted-foreground">{stop.position}%</span>
-                                            <Button aria-label="Remove gradient stop"
+                                            <Button aria-label={`Remove color ${i + 1}`}
                                                 variant="ghost" 
                                                 size="icon" 
                                                 onClick={() => removeStop(i)}

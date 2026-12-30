@@ -34,7 +34,7 @@ A white heading may be easy to read on the dark end and vanish on the light one.
 		steps: [
 			{ name: "Start from an example", text: "Choose one under Gradient Presets or keep the start colours." },
 			{ name: "Choose the kind", text: "Set Gradient Type and the Angle." },
-			{ name: "Place the colours", text: "Change each colour and slider, and press Add Stop for a third one." },
+			{ name: "Place the colours", text: "Change each colour and slider, and press Add color for a third one." },
 			{ name: "Copy", text: "Copy the Raw CSS Code or the Tailwind class." },
 		],
 	},
