@@ -538,6 +538,7 @@ export default function GeminiWatermarkRemover() {
 							<div className="flex flex-col items-center gap-4 text-center p-8 border-2 border-dashed border-border/40 hover:border-primary/40 rounded-xl transition-all cursor-pointer relative w-full">
 								<input
 									type="file"
+									aria-label="Choose a picture"
 									accept="image/*"
 									onChange={handleFileChange}
 									className="absolute inset-0 opacity-0 cursor-pointer"

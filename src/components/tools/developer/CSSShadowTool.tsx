@@ -227,6 +227,7 @@ export default function CSSShadowTool() {
                             <div className="flex items-center gap-3">
                                 <input
                                     type="color"
+                                    aria-label="Shadow color"
                                     value={color}
                                     onChange={(e) => setColor(e.target.value)}
                                     className="w-7 h-7 rounded border border-border/20 cursor-pointer shrink-0"

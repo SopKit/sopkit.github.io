@@ -195,6 +195,7 @@ export default function CSSGradientTool() {
                                         <div key={i} className="flex items-center gap-3">
                                             <input
                                                 type="color"
+                                                aria-label={`Color ${i + 1}`}
                                                 value={stop.color}
                                                 onChange={(e) => updateStop(i, "color", e.target.value)}
                                                 className="w-7 h-7 rounded border border-border/20 cursor-pointer shrink-0"
