@@ -239,28 +239,28 @@ const NETWORK_TOOLS: Record<string, DataProcessingInfo> = {
     label: "Our server opens the page",
     badgeText: "Sends the Page Address",
     description:
-      "With \"Live address\", the address goes to SopKit's server (sopkit-api.campusloop.space), which opens the page and returns its tags. HTML that you paste stays in your browser.",
+      "With \"Live address\", the address goes to SopKit's server (sopkit-api.craftlayer.store), which opens the page and returns its tags. HTML that you paste stays in your browser.",
   },
   "security-headers-checker": {
     type: "NO_FILE_UPLOAD",
     label: "Our server opens the page",
     badgeText: "Sends the Page Address",
     description:
-      "\"Check Headers\" sends the address to SopKit's server (sopkit-api.campusloop.space), which opens the page and returns its response headers. Headers that you paste stay in your browser.",
+      "\"Check Headers\" sends the address to SopKit's server (sopkit-api.craftlayer.store), which opens the page and returns its response headers. Headers that you paste stay in your browser.",
   },
   "ssl-certificate-checker": {
     type: "NO_FILE_UPLOAD",
     label: "Our server contacts the site",
     badgeText: "Sends the Domain Name",
     description:
-      "\"Check SSL\" sends the domain name to SopKit's server (sopkit-api.campusloop.space), which connects to the site and reads its certificate.",
+      "\"Check SSL\" sends the domain name to SopKit's server (sopkit-api.craftlayer.store), which connects to the site and reads its certificate.",
   },
   "domain-reputation-checker": {
     type: "NO_FILE_UPLOAD",
     label: "Two servers look up the domain",
     badgeText: "Sends the Domain Name",
     description:
-      "\"Check Domain\" sends the domain name to SopKit's server (sopkit-api.campusloop.space), which looks it up, and to Cloudflare's malware filter (security.cloudflare-dns.com).",
+      "\"Check Domain\" sends the domain name to SopKit's server (sopkit-api.craftlayer.store), which looks it up, and to Cloudflare's malware filter (security.cloudflare-dns.com).",
   },
   "phishing-url-checker": {
     type: "NO_FILE_UPLOAD",

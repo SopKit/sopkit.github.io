@@ -26,7 +26,7 @@ Look at holds things that are often fine. A canonical that names a different add
 
 ## Live address or pasted HTML?
 
-A live check goes through our server, sopkit-api.campusloop.space, because browsers do not let one website read another. The server receives the address you type, fetches the page, and returns the values from its /v1/net/meta endpoint. It follows up to 5 redirects, waits up to 12 seconds for each, reads the first megabyte of HTML and allows 30 checks a minute. Private and local addresses are refused.
+A live check goes through our server, sopkit-api.craftlayer.store, because browsers do not let one website read another. The server receives the address you type, fetches the page, and returns the values from its /v1/net/meta endpoint. It follows up to 5 redirects, waits up to 12 seconds for each, reads the first megabyte of HTML and allows 30 checks a minute. Private and local addresses are refused.
 
 Pasted HTML stays in your browser. It also gives a fuller report, adding viewport, language, character set, JSON-LD types, hreflang and duplicate tags.
 
