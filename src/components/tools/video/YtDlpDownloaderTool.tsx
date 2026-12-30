@@ -13,13 +13,16 @@ import {
 	Loader2,
 	Music,
 	Scissors,
+	Search,
 	Server,
 	SlidersHorizontal,
 	Sparkles,
-	Subtitles,
+	Subtitles as SubtitlesIcon,
 } from "lucide-react";
 import { toast } from "sonner";
-import { SERVER_SILENT, SOPKIT_MEDIA_API_URL } from "@/constants/config";
+import { DownloadBar, useServerDownload } from "@/components/tools/video/ServerDownload";
+import { ProblemNote, WaitNote } from "@/components/tools/shared/server-answer";
+import { ErrorText } from "@/components/tools/shared/small-tool-kit";
 import {
 	ToolModeTabs,
 	ToolPanel,
@@ -30,6 +33,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { SOPKIT_MEDIA_API_URL } from "@/constants/config";
+import { askServer } from "@/lib/server-api/client";
+import { clipProblem } from "@/lib/server-api/clip-time";
+import { fileSize } from "@/lib/server-api/collect";
+import { asProblem, type ServerProblem } from "@/lib/server-api/problem";
 
 export type DownloaderPlatform =
 	| "youtube"
@@ -58,106 +66,108 @@ interface PlatformMeta {
 
 type DownloadTab = "video" | "audio" | "streams" | "subtitles" | "thumbnails";
 
+const YOUTUBE_SAMPLE = "https://www.youtube.com/watch?v=jNQXAC9IVRw";
+
 const PLATFORM_META: Record<DownloaderPlatform, PlatformMeta> = {
 	youtube: {
-		title: "YouTube Video Downloader (yt-dlp)",
-		placeholder: "https://www.youtube.com/watch?v=... or Shorts / youtu.be link",
-		sampleUrl: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+		title: "YouTube video downloader",
+		placeholder: "https://www.youtube.com/watch?v=...",
+		sampleUrl: YOUTUBE_SAMPLE,
 		defaultTab: "video",
-		hint: "Supports 4K/1080p/720p MP4 & WebM muxing, MP3/FLAC/WAV audio extraction, timestamp trimming, chapters, SponsorBlock removal, subtitles, and playlists.",
+		hint: "Public videos and Shorts as MP4, MKV or WebM, or only the sound. You can also cut a clip and get the subtitles.",
 	},
 	"youtube-mp3": {
-		title: "YouTube to MP3 & Audio Extractor",
-		placeholder: "https://www.youtube.com/watch?v=... or Music link",
-		sampleUrl: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+		title: "YouTube sound as MP3",
+		placeholder: "https://www.youtube.com/watch?v=...",
+		sampleUrl: YOUTUBE_SAMPLE,
 		defaultTab: "audio",
-		hint: "Extracts audio with ffmpeg up to 320 kbps MP3, M4A, Opus, WAV, or lossless FLAC with cover art and ID3 tags.",
+		hint: "The sound of a public video as MP3, M4A, Opus, FLAC or WAV, with title and cover picture. No format can sound better than the video does.",
 	},
 	"youtube-transcript": {
-		title: "YouTube Subtitles & Transcript Downloader",
+		title: "YouTube subtitles and transcript",
 		placeholder: "https://www.youtube.com/watch?v=...",
-		sampleUrl: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+		sampleUrl: YOUTUBE_SAMPLE,
 		defaultTab: "subtitles",
-		hint: "Inspects manual and auto-generated caption tracks in all available languages and downloads clean SRT, VTT, or plain-text transcripts.",
+		hint: "Lists the subtitles of a video, written by hand or by YouTube, and saves one as SRT, VTT or plain text.",
 	},
 	"youtube-playlist": {
-		title: "YouTube Playlist Downloader",
+		title: "YouTube playlist downloader",
 		placeholder: "https://www.youtube.com/playlist?list=...",
-		sampleUrl: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+		sampleUrl: YOUTUBE_SAMPLE,
 		defaultTab: "video",
 		defaultPlaylist: true,
-		hint: "Lists up to 50 tracks or playlist items so you can inspect formats and download selected videos or MP3 audio tracks one by one.",
+		hint: "Lists the first 50 videos of a public playlist. You download them one at a time, as video or sound.",
 	},
 	instagram: {
-		title: "Instagram Reels, Posts & Carousel Downloader",
-		placeholder: "https://www.instagram.com/reel/... or /p/... URL",
+		title: "Instagram video downloader",
+		placeholder: "https://www.instagram.com/reel/...",
 		sampleUrl: "https://www.instagram.com/reel/",
 		defaultTab: "video",
 		defaultPlaylist: true,
-		hint: "Fetches public Instagram Reels, videos, IGTV clips, audio tracks, and multi-item photo/video carousels via yt-dlp.",
+		hint: "Videos from public reels and posts. Photos are left out. Instagram often asks for a login, and then our server gets nothing.",
 	},
 	tiktok: {
-		title: "TikTok Video & Audio Downloader",
+		title: "TikTok video downloader",
 		placeholder: "https://www.tiktok.com/@user/video/...",
 		sampleUrl: "https://www.tiktok.com/",
 		defaultTab: "video",
-		hint: "Saves public TikTok clips as MP4 or extracts the trending sound into MP3 / M4A.",
+		hint: "Public TikTok videos as MP4, or only the sound.",
 	},
 	twitter: {
-		title: "X (Twitter) Video & GIF Downloader",
+		title: "X (Twitter) video downloader",
 		placeholder: "https://x.com/username/status/...",
 		sampleUrl: "https://x.com/",
 		defaultTab: "video",
-		hint: "Downloads X / Twitter post videos, multi-bitrate MP4 streams, and GIF animations.",
+		hint: "Videos and GIFs from public posts. X stores GIFs as videos without sound, so you get a video file.",
 	},
 	facebook: {
-		title: "Facebook Video & Reels Downloader",
-		placeholder: "https://www.facebook.com/watch/?v=... or /reel/...",
+		title: "Facebook video downloader",
+		placeholder: "https://www.facebook.com/watch/?v=...",
 		sampleUrl: "https://www.facebook.com/",
 		defaultTab: "video",
-		hint: "Fetches public Facebook Watch videos and Reels with HD quality selection and MP3 audio extraction.",
+		hint: "Public Facebook videos and reels, or only their sound. Videos in groups and private profiles do not work.",
 	},
 	reddit: {
-		title: "Reddit Video & Audio Mux Downloader",
+		title: "Reddit video downloader",
 		placeholder: "https://www.reddit.com/r/.../comments/...",
 		sampleUrl: "https://www.reddit.com/",
 		defaultTab: "video",
-		hint: "Automatically merges Reddit DASH v.redd.it video and separate audio tracks using ffmpeg into one playable MP4.",
+		hint: "Reddit keeps picture and sound in two files. Our server joins them into one.",
 	},
 	pinterest: {
-		title: "Pinterest Video & Pin Media Downloader",
+		title: "Pinterest video downloader",
 		placeholder: "https://www.pinterest.com/pin/...",
 		sampleUrl: "https://www.pinterest.com/",
 		defaultTab: "video",
-		hint: "Extracts original MP4 video streams and cover thumbnails from public Pinterest Idea Pins and Video Pins.",
+		hint: "Videos from public pins, and their cover pictures. Pins that hold only a picture do not work.",
 	},
 	vimeo: {
-		title: "Vimeo HD Video & Audio Downloader",
+		title: "Vimeo video downloader",
 		placeholder: "https://vimeo.com/...",
 		sampleUrl: "https://vimeo.com/",
 		defaultTab: "video",
-		hint: "Downloads public Vimeo videos up to native source quality alongside WebVTT/SRT captions and thumbnails.",
+		hint: "Public Vimeo videos with their subtitles. Vimeo often asks for a login, and then our server gets nothing.",
 	},
 	soundcloud: {
-		title: "SoundCloud MP3 & Track Downloader",
+		title: "SoundCloud track downloader",
 		placeholder: "https://soundcloud.com/artist/track",
 		sampleUrl: "https://soundcloud.com/",
 		defaultTab: "audio",
-		hint: "Downloads public SoundCloud tracks and sets to MP3, M4A, Opus, WAV, or FLAC with artwork metadata embedded.",
+		hint: "Public tracks as MP3, M4A, Opus, FLAC or WAV, with title and cover picture. Tracks for paying members do not work.",
 	},
 	twitch: {
-		title: "Twitch Clip & VOD Downloader",
-		placeholder: "https://www.twitch.tv/.../clip/... or /videos/...",
+		title: "Twitch clip and video downloader",
+		placeholder: "https://www.twitch.tv/.../clip/...",
 		sampleUrl: "https://www.twitch.tv/",
 		defaultTab: "video",
-		hint: "Saves Twitch clips and VOD segments with start/end timestamp cutting.",
+		hint: "Clips and finished broadcasts of up to 4 hours. A longer broadcast does not work, not even a part of it.",
 	},
 	universal: {
-		title: "Universal Video & Media Downloader (yt-dlp)",
-		placeholder: "Paste a YouTube, Instagram, TikTok, Reddit, X, Vimeo, or 1000+ site URL...",
-		sampleUrl: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+		title: "Video and sound downloader",
+		placeholder: "https://...",
+		sampleUrl: YOUTUBE_SAMPLE,
 		defaultTab: "video",
-		hint: "Powered by live yt-dlp + ffmpeg backend for over 1,000 public video and audio extractors with full format control.",
+		hint: "Works with public videos on many sites, among them YouTube, TikTok, Reddit and X. Our server uses the open source program yt-dlp. Sites change often, so one or another may fail for a while.",
 	},
 };
 
@@ -227,18 +237,22 @@ interface MediaInfoResponse {
 	entries?: CollectionEntry[];
 }
 
-interface RateMeta {
-	limit?: string;
-	remaining?: string;
-	reset?: string;
-}
+const SERVER_HOST = SOPKIT_MEDIA_API_URL.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
 
-function formatBytes(bytes: number | null | undefined): string {
-	if (!bytes || bytes <= 0) return "—";
-	if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
-	if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-	return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
-}
+const SUBTITLE_STEPS = [
+	[0, "Our server is getting the subtitles. This takes about 10 seconds."],
+	[15, "Still waiting for the video site. Our server stops after 45 seconds."],
+] as const;
+
+/** What the server takes. yt-dlp looks at the whole video, also for a clip. */
+const MOST_SECONDS = 4 * 60 * 60;
+
+/** An inspection takes about 8 seconds. The server stops at 45. */
+const INSPECT_STEPS = [
+	[0, "Our server is asking the video site. This takes about 10 seconds."],
+	[12, "Still asking. The first request to a site can take 20 seconds."],
+	[25, "The video site is slow. Our server waits up to 45 seconds for it."],
+] as const;
 
 function formatDuration(sec: number | null | undefined): string {
 	if (sec == null || !Number.isFinite(sec)) return "—";
@@ -259,25 +273,15 @@ function formatTimeInput(sec: number): string {
 	return `${m}:${String(s).padStart(2, "0")}`;
 }
 
-function readRateHeaders(headers: Headers): RateMeta | null {
-	const limit = headers.get("x-ratelimit-limit");
-	const remaining = headers.get("x-ratelimit-remaining");
-	const reset = headers.get("x-ratelimit-reset");
-	if (!limit && !remaining) return null;
-	return { limit: limit || undefined, remaining: remaining || undefined, reset: reset || undefined };
-}
-
 export default function YtDlpDownloaderTool({ platform = "universal" }: { platform?: DownloaderPlatform }) {
 	const meta = PLATFORM_META[platform] || PLATFORM_META.universal;
-	const apiBase = SOPKIT_MEDIA_API_URL.replace(/\/+$/, "");
-
 	const [url, setUrl] = React.useState("");
 	const [includePlaylist, setIncludePlaylist] = React.useState(Boolean(meta.defaultPlaylist));
 	const [activeTab, setActiveTab] = React.useState<DownloadTab>(meta.defaultTab);
 	const [loadingInfo, setLoadingInfo] = React.useState(false);
+	const [isStopped, setIsStopped] = React.useState(false);
 	const [info, setInfo] = React.useState<MediaInfoResponse | null>(null);
-	const [error, setError] = React.useState("");
-	const [rateMeta, setRateMeta] = React.useState<RateMeta | null>(null);
+	const [problem, setProblem] = React.useState<ServerProblem | null>(null);
 
 	// Download settings
 	const [quality, setQuality] = React.useState("1080");
@@ -296,189 +300,113 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 	const [subFormat, setSubFormat] = React.useState<"srt" | "vtt" | "txt">("txt");
 	const [subPreview, setSubPreview] = React.useState("");
 	const [subLoading, setSubLoading] = React.useState(false);
+	const [subProblem, setSubProblem] = React.useState<ServerProblem | null>(null);
 	const [copiedTranscript, setCopiedTranscript] = React.useState(false);
 
-	// Download progress state
-	const [downloadingLabel, setDownloadingLabel] = React.useState<string | null>(null);
-	const [downloadedBytes, setDownloadedBytes] = React.useState(0);
-	const [expectedBytes, setExpectedBytes] = React.useState<number | null>(null);
-	const abortRef = React.useRef<AbortController | null>(null);
+	const download = useServerDownload();
+	const inspecting = React.useRef<AbortController | null>(null);
+	const reading = React.useRef<AbortController | null>(null);
 
 	React.useEffect(() => {
-		return () => abortRef.current?.abort();
+		// The server stops its work when the request ends.
+		const leave = () => {
+			inspecting.current?.abort();
+			reading.current?.abort();
+		};
+		window.addEventListener("pagehide", leave);
+		return () => {
+			window.removeEventListener("pagehide", leave);
+			leave();
+		};
 	}, []);
 
 	const inspectMedia = async (overrideUrl?: string, forcePlaylist?: boolean) => {
 		const target = (overrideUrl ?? url).trim();
-		if (!target) {
-			setError("Paste a public media URL first.");
-			return;
-		}
+		if (!target) return;
 		if (overrideUrl) setUrl(overrideUrl);
+		inspecting.current?.abort();
+		const controller = new AbortController();
+		inspecting.current = controller;
 		setLoadingInfo(true);
-		setError("");
+		setIsStopped(false);
+		setProblem(null);
 		setSubPreview("");
+		setSubProblem(null);
 		try {
-			const res = await fetch(`${apiBase}/v1/media/info`, {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ url: target, playlist: forcePlaylist ?? includePlaylist }),
+			const data = await askServer<MediaInfoResponse>({
+				path: "/v1/media/info",
+				kind: "info",
+				signal: controller.signal,
+				json: { url: target, playlist: forcePlaylist ?? includePlaylist },
 			});
-			const rMeta = readRateHeaders(res.headers);
-			if (rMeta) setRateMeta(rMeta);
-			const data = (await res.json()) as MediaInfoResponse & { error?: string };
-			if (!res.ok) throw new Error(data.error || `Inspection failed (HTTP ${res.status})`);
 			setInfo(data);
 			const firstSub = data.subtitles?.[0]?.lang || data.autoCaptions?.[0]?.lang;
 			if (firstSub) setSubLang(firstSub);
-			toast.success(`Loaded ${data.extractor} metadata`);
-		} catch (err) {
-			const msg = err instanceof TypeError ? SERVER_SILENT : err instanceof Error ? err.message : "Could not inspect this URL.";
-			setError(msg);
-			toast.error(msg);
+		} catch (error) {
+			if (!controller.signal.aborted) setProblem(asProblem(error));
 		} finally {
-			setLoadingInfo(false);
+			if (inspecting.current === controller) setLoadingInfo(false);
 		}
 	};
 
-	const triggerBlobDownload = async (requestUrl: string, fallbackName: string, label: string) => {
-		abortRef.current?.abort();
-		const controller = new AbortController();
-		abortRef.current = controller;
-		setDownloadingLabel(label);
-		setDownloadedBytes(0);
-		setExpectedBytes(null);
-		setError("");
-
-		try {
-			const res = await fetch(requestUrl, { signal: controller.signal });
-			const rMeta = readRateHeaders(res.headers);
-			if (rMeta) setRateMeta(rMeta);
-
-			if (!res.ok) {
-				const errJson = (await res.json().catch(() => ({}))) as { error?: string };
-				throw new Error(errJson.error || `Download failed (HTTP ${res.status})`);
-			}
-
-			const total = Number(res.headers.get("content-length") || 0) || null;
-			setExpectedBytes(total);
-
-			const disposition = res.headers.get("content-disposition") || "";
-			const filenameMatch = disposition.match(/filename="([^"]+)"/i);
-			const outName = filenameMatch?.[1] || fallbackName;
-
-			if (!res.body) throw new Error("Empty response stream from media server.");
-
-			const reader = res.body.getReader();
-			const chunks: BlobPart[] = [];
-			let received = 0;
-
-			while (true) {
-				const { done, value } = await reader.read();
-				if (done) break;
-				if (value) {
-					chunks.push(value);
-					received += value.byteLength;
-					setDownloadedBytes(received);
-				}
-			}
-
-			const contentType = res.headers.get("content-type") || "application/octet-stream";
-			const blob = new Blob(chunks, { type: contentType });
-			const objectUrl = URL.createObjectURL(blob);
-			const link = document.createElement("a");
-			link.href = objectUrl;
-			link.download = outName;
-			document.body.appendChild(link);
-			link.click();
-			link.remove();
-			setTimeout(() => URL.revokeObjectURL(objectUrl), 10_000);
-			toast.success(`Saved ${outName}`);
-		} catch (err) {
-			if ((err as { name?: string }).name === "AbortError") {
-				toast.info("Download cancelled");
-			} else {
-				const msg = err instanceof TypeError ? SERVER_SILENT : err instanceof Error ? err.message : "Download failed.";
-				setError(msg);
-				toast.error(msg);
-			}
-		} finally {
-			setDownloadingLabel(null);
-		}
+	const stopInspection = (event: React.MouseEvent<HTMLElement>) => {
+		inspecting.current?.abort();
+		setIsStopped(true);
+		// The Cancel button goes away. Keyboard users continue from the button next to it.
+		event.currentTarget.closest("form")?.querySelector<HTMLElement>("[type=submit]")?.focus();
 	};
 
-	const buildDownloadUrl = (opts: {
-		mode: "video" | "audio" | "format";
-		formatId?: string;
-		overrideUrl?: string;
-		overrideTitle?: string;
-		itemIndex?: number;
-	}) => {
-		const target = (opts.overrideUrl || info?.webpageUrl || url).trim();
-		const params = new URLSearchParams({
-			url: target,
-			mode: opts.mode,
-			quality,
-			container,
-			audioFormat,
-			audioBitrate,
-			title: opts.overrideTitle || info?.title || "sopkit-media",
-		});
+	const mediaAddress = (info?.webpageUrl || url).trim();
+
+	const startDownload = (opts: { mode: "video" | "audio" | "format"; formatId?: string; title?: string; usualEnding: string; itemIndex?: number }) => {
+		const params = new URLSearchParams({ url: mediaAddress, mode: opts.mode, quality, container, audioFormat, audioBitrate });
 		if (opts.formatId) params.set("formatId", opts.formatId);
 		if (startTime.trim()) params.set("start", startTime.trim());
 		if (endTime.trim()) params.set("end", endTime.trim());
 		if (embedMetadata) params.set("embedMetadata", "1");
 		if (embedThumbnail) params.set("embedThumbnail", "1");
-		if (embedSubs && opts.mode !== "audio") {
+		if (embedSubs && opts.mode === "video") {
 			params.set("embedSubs", "1");
 			params.set("subLang", subLang || "en");
 		}
 		if (sponsorblock) params.set("sponsorblock", "1");
 		if (opts.itemIndex) params.set("itemIndex", String(opts.itemIndex));
-		return `${apiBase}/v1/media/download?${params.toString()}`;
+		// The title is not sent: the page names the file, and the server only adds the ending.
+		download.start({ path: `/v1/media/download?${params}`, kind: "download", title: opts.title ?? info?.title ?? "", usualEnding: opts.usualEnding });
 	};
 
+	/** FLAC and WAV keep every sample, so the server has no use for a bitrate. */
+	const hasBitrate = audioFormat !== "flac" && audioFormat !== "wav";
+	const subtitleQuery = { url: mediaAddress, lang: subLang || "en", format: subFormat };
+
 	const loadSubtitlePreview = async () => {
-		const target = (info?.webpageUrl || url).trim();
-		if (!target) return;
+		reading.current?.abort();
+		const controller = new AbortController();
+		reading.current = controller;
 		setSubLoading(true);
-		setError("");
+		setSubProblem(null);
 		try {
-			const params = new URLSearchParams({
-				url: target,
-				lang: subLang || "en",
-				format: subFormat,
-				preview: "1",
-			});
-			const res = await fetch(`${apiBase}/v1/media/subtitle?${params.toString()}`);
-			const rMeta = readRateHeaders(res.headers);
-			if (rMeta) setRateMeta(rMeta);
-			const data = (await res.json()) as { content?: string; error?: string };
-			if (!res.ok) throw new Error(data.error || "Could not extract subtitles.");
+			const params = new URLSearchParams({ ...subtitleQuery, preview: "1" });
+			const data = await askServer<{ content?: string }>({ path: `/v1/media/subtitle?${params}`, kind: "asset", signal: controller.signal });
 			setSubPreview(data.content || "");
-		} catch (err) {
-			const msg = err instanceof TypeError ? SERVER_SILENT : err instanceof Error ? err.message : "Subtitle extraction failed.";
-			setError(msg);
-			toast.error(msg);
+		} catch (error) {
+			if (!controller.signal.aborted) setSubProblem(asProblem(error));
 		} finally {
-			setSubLoading(false);
+			if (reading.current === controller) setSubLoading(false);
 		}
 	};
 
-	const downloadSubtitleFile = () => {
-		const target = (info?.webpageUrl || url).trim();
-		const params = new URLSearchParams({
-			url: target,
-			lang: subLang || "en",
-			format: subFormat,
-			title: info?.title || "subtitles",
-		});
-		void triggerBlobDownload(
-			`${apiBase}/v1/media/subtitle?${params.toString()}`,
-			`${info?.title || "subtitles"}-${subLang}.${subFormat}`,
-			`Downloading ${subLang}.${subFormat}...`,
-		);
-	};
+	const downloadSubtitleFile = () =>
+		download.start({ path: `/v1/media/subtitle?${new URLSearchParams(subtitleQuery)}`, kind: "asset", title: `${info?.title || "subtitles"}-${subLang}`, usualEnding: subFormat });
+
+	const refusal = info?.isLive
+		? "This is a live stream. Our server can download it once the broadcast is over."
+		: (info?.duration ?? 0) > MOST_SECONDS
+			? "This video is longer than 4 hours. Our server does not take it, and cannot cut a clip from it either. Subtitles and cover pictures still work."
+			: null;
+	const clipError = clipProblem(startTime, endTime, info?.duration);
+	const cannotDownload = download.isRunning || Boolean(refusal || clipError);
+	const whyNot = refusal || clipError ? <p className="text-sm font-medium text-(--color-text-error)">{refusal || `${clipError} See Clip and extras below.`}</p> : null;
 
 	const availableResolutions = React.useMemo(() => {
 		if (!info?.formats?.length) return [];
@@ -495,10 +423,10 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 	const allCaptionLangs = React.useMemo(() => {
 		const seen = new Map<string, CaptionInfo & { kind: string }>();
 		for (const item of info?.subtitles || []) {
-			seen.set(item.lang, { ...item, kind: "Manual" });
+			seen.set(item.lang, { ...item, kind: "written" });
 		}
 		for (const item of info?.autoCaptions || []) {
-			if (!seen.has(item.lang)) seen.set(item.lang, { ...item, kind: "Auto" });
+			if (!seen.has(item.lang)) seen.set(item.lang, { ...item, kind: "automatic" });
 		}
 		return Array.from(seen.values());
 	}, [info]);
@@ -517,25 +445,16 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 
 	return (
 		<ToolShell>
-			{/* Honest backend + rate limit disclosure */}
 			<ToolPanel>
-				<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-					<div className="flex items-start gap-2.5 text-xs text-muted-foreground">
-						<Server className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-						<div>
-							<p className="font-medium text-foreground">{meta.title}</p>
-							<p>{meta.hint}</p>
-							<p className="mt-1 text-[11px] opacity-80">
-								Processed on your SopKit Media Backend (yt-dlp + ffmpeg) at{" "}
-								<span className="font-mono">{apiBase}</span>. Rate-limited per IP (25 info/min, 8 downloads/5 min, max 4h / 1.5 GB).
-							</p>
-						</div>
+				<div className="flex items-start gap-2.5 text-sm">
+					<Server className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+					<div className="space-y-1">
+						<p className="font-medium">{meta.title}</p>
+						<p>{meta.hint}</p>
+						<p className="text-xs text-(--color-text-secondary)">
+							The address goes to our server, {SERVER_HOST}, which gets the video and deletes its copy after sending it. Limits for one internet connection: 25 inspections in a minute, 8 downloads in 5 minutes, videos of up to 4 hours and files of up to 1.5 GB. Download only what you are allowed to.
+						</p>
 					</div>
-					{rateMeta && (
-						<div className="shrink-0 rounded-full border border-border bg-muted/60 px-3 py-1 font-mono text-[11px] text-foreground">
-							Quota: {rateMeta.remaining ?? "?"}/{rateMeta.limit ?? "?"} left
-						</div>
-					)}
 				</div>
 			</ToolPanel>
 
@@ -569,6 +488,7 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 								<Button
 									type="button"
 									variant="outline"
+									disabled={loadingInfo}
 									onClick={() => void inspectMedia(meta.sampleUrl)}
 									className="rounded-xl gap-1.5"
 								>
@@ -577,52 +497,32 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 								</Button>
 							) : null}
 							<Button type="submit" disabled={loadingInfo || !url.trim()} className="rounded-xl gap-2">
-								{loadingInfo ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
-								{loadingInfo ? "Fetching info..." : "Fetch Formats"}
+								{loadingInfo ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
+								Look up
 							</Button>
+							{loadingInfo && (
+								<Button type="button" variant="outline" className="rounded-xl" onClick={stopInspection}>
+									Cancel
+								</Button>
+							)}
 						</div>
 					</div>
 
-					<div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-						<label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
-							<Switch checked={includePlaylist} onCheckedChange={setIncludePlaylist} />
-							<span>Extract full playlist or Instagram carousel entries (up to 50 items)</span>
-						</label>
-
-						{downloadingLabel && (
-							<div className="flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-3 py-1.5 text-xs">
-								<Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />
-								<span className="font-medium">{downloadingLabel}</span>
-								<span className="font-mono text-muted-foreground">
-									{formatBytes(downloadedBytes)}
-									{expectedBytes ? ` / ${formatBytes(expectedBytes)}` : ""}
-								</span>
-								<Button
-									type="button"
-									size="sm"
-									variant="ghost"
-									onClick={() => abortRef.current?.abort()}
-									className="h-6 px-2 text-xs"
-								>
-									Cancel
-								</Button>
-							</div>
-						)}
-					</div>
+					<label className="flex items-center gap-2 text-sm cursor-pointer">
+						<Switch checked={includePlaylist} onCheckedChange={setIncludePlaylist} />
+						<span>List all videos of a playlist or post (the first 50)</span>
+					</label>
 				</form>
 
-				{error && (
-					<div className="mt-3 rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 text-xs text-destructive">
-						{error}
-					</div>
-				)}
+				<WaitNote isWaiting={loadingInfo} steps={INSPECT_STEPS} done={isStopped ? "Stopped." : info && !problem ? `Found: ${info.title}` : ""} />
+				{problem && <ProblemNote problem={problem} />}
 			</ToolPanel>
 
 			{/* Playlist / Carousel View */}
 			{info && (info.type === "playlist" || info.type === "carousel") && info.entries && (
 				<ToolPanel>
 					<ToolSectionTitle>
-						{info.type === "carousel" ? "Carousel Media Items" : "Playlist Tracks"} ({info.entries.length}
+						{info.type === "carousel" ? "Videos in this post" : "Playlist"} ({info.entries.length}
 						{info.count && info.count > info.entries.length ? ` of ${info.count}` : ""})
 					</ToolSectionTitle>
 					<div className="mt-2 space-y-2.5">
@@ -667,26 +567,19 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 											type="button"
 											size="sm"
 											variant="outline"
+											disabled={loadingInfo}
+											aria-label={`Open ${entry.title}`}
 											onClick={() => void inspectMedia(entry.url, false)}
 											className="rounded-xl text-xs"
 										>
-											Inspect
+											Open
 										</Button>
 										<Button
 											type="button"
 											size="sm"
-											onClick={() =>
-												void triggerBlobDownload(
-													buildDownloadUrl({
-														mode: "video",
-														overrideUrl: info.webpageUrl || url,
-														overrideTitle: entry.title,
-														itemIndex: entry.index,
-													}),
-													`${entry.title}.${container}`,
-													`Downloading #${entry.index}...`,
-												)
-											}
+											disabled={cannotDownload || (entry.duration ?? 0) > MOST_SECONDS}
+											aria-label={`Video of ${entry.title}`}
+											onClick={() => startDownload({ mode: "video", title: entry.title, usualEnding: container, itemIndex: entry.index })}
 											className="rounded-xl text-xs gap-1"
 										>
 											<Film className="h-3.5 w-3.5" />
@@ -696,18 +589,9 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 											type="button"
 											size="sm"
 											variant="secondary"
-											onClick={() =>
-												void triggerBlobDownload(
-													buildDownloadUrl({
-														mode: "audio",
-														overrideUrl: info.webpageUrl || url,
-														overrideTitle: entry.title,
-														itemIndex: entry.index,
-													}),
-													`${entry.title}.${audioFormat}`,
-													`Extracting MP3 #${entry.index}...`,
-												)
-											}
+											disabled={cannotDownload || (entry.duration ?? 0) > MOST_SECONDS}
+											aria-label={`${audioFormat.toUpperCase()} of ${entry.title}`}
+											onClick={() => startDownload({ mode: "audio", title: entry.title, usualEnding: audioFormat, itemIndex: entry.index })}
 											className="rounded-xl text-xs gap-1"
 										>
 											<Music className="h-3.5 w-3.5" />
@@ -795,14 +679,14 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 							<div className="mt-4 space-y-4">
 								<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 									<div className="space-y-1.5">
-										<Label htmlFor="ytdlp-quality">Maximum Resolution</Label>
+										<Label htmlFor="ytdlp-quality">Highest resolution</Label>
 										<select
 											id="ytdlp-quality"
 											value={quality}
 											onChange={(e) => setQuality(e.target.value)}
 											className="flex h-10 w-full rounded-xl border border-border bg-background px-3 text-sm"
 										>
-											<option value="best">Best Available Quality</option>
+											<option value="best">Best there is</option>
 											<option value="2160">4K Ultra HD (2160p)</option>
 											<option value="1440">2K QHD (1440p)</option>
 											<option value="1080">1080p Full HD</option>
@@ -813,40 +697,30 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 										</select>
 										{availableResolutions.length > 0 && (
 											<p className="text-[11px] text-muted-foreground">
-												Detected stream heights: {availableResolutions.map((h) => `${h}p`).join(", ")}
+												This video comes in {availableResolutions.map((h) => `${h}p`).join(", ")}
 											</p>
 										)}
 									</div>
 									<div className="space-y-1.5">
-										<Label htmlFor="ytdlp-container">Output Container (ffmpeg mux)</Label>
+										<Label htmlFor="ytdlp-container">File type</Label>
 										<select
 											id="ytdlp-container"
 											value={container}
 											onChange={(e) => setContainer(e.target.value)}
 											className="flex h-10 w-full rounded-xl border border-border bg-background px-3 text-sm"
 										>
-											<option value="mp4">MP4 (Best compatibility)</option>
-											<option value="mkv">MKV (All codecs + soft subs)</option>
-											<option value="webm">WebM (VP9 / AV1 + Opus)</option>
+											<option value="mp4">MP4 (plays almost everywhere)</option>
+											<option value="mkv">MKV (holds every format)</option>
+											<option value="webm">WebM (free formats)</option>
 										</select>
 									</div>
 								</div>
 
-								<Button
-									type="button"
-									size="lg"
-									disabled={Boolean(downloadingLabel)}
-									onClick={() =>
-										void triggerBlobDownload(
-											buildDownloadUrl({ mode: "video" }),
-											`${info.title}.${container}`,
-											`Preparing ${quality === "best" ? "Best" : `${quality}p`} ${container.toUpperCase()}...`,
-										)
-									}
-									className="w-full rounded-xl gap-2"
-								>
-									<Film className="h-4 w-4" />
-									Download {quality === "best" ? "Best" : `${quality}p`} {container.toUpperCase()} Video
+								{whyNot}
+								<Button type="button" size="lg" disabled={cannotDownload} onClick={() => startDownload({ mode: "video", usualEnding: container })} className="w-full rounded-xl gap-2">
+									<Film className="h-4 w-4" aria-hidden="true" />
+									Download {container.toUpperCase()}
+									{quality === "best" ? ", best quality" : `, up to ${quality}p`}
 								</Button>
 							</div>
 						)}
@@ -856,52 +730,47 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 							<div className="mt-4 space-y-4">
 								<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 									<div className="space-y-1.5">
-										<Label htmlFor="ytdlp-audio-fmt">Audio Codec / Format</Label>
+										<Label htmlFor="ytdlp-audio-fmt">File type</Label>
 										<select
 											id="ytdlp-audio-fmt"
 											value={audioFormat}
 											onChange={(e) => setAudioFormat(e.target.value)}
 											className="flex h-10 w-full rounded-xl border border-border bg-background px-3 text-sm"
 										>
-											<option value="mp3">MP3 (Universal audio)</option>
-											<option value="m4a">M4A / AAC (Apple & mobile)</option>
-											<option value="opus">Opus (Smallest high clarity)</option>
-											<option value="flac">FLAC (Lossless uncompressed)</option>
-											<option value="wav">WAV (Raw studio PCM)</option>
+											<option value="mp3">MP3 (plays everywhere)</option>
+											<option value="m4a">M4A (smaller, for phones and Apple)</option>
+											<option value="opus">Opus (smallest)</option>
+											<option value="flac">FLAC (exact copy of the sound, large)</option>
+											<option value="wav">WAV (uncompressed, largest)</option>
 										</select>
 									</div>
 									<div className="space-y-1.5">
-										<Label htmlFor="ytdlp-audio-kbps">Audio Quality / Bitrate</Label>
+										<Label htmlFor="ytdlp-audio-kbps">Bitrate</Label>
 										<select
 											id="ytdlp-audio-kbps"
 											value={audioBitrate}
+											disabled={!hasBitrate}
+											aria-describedby="ytdlp-audio-kbps-hint"
 											onChange={(e) => setAudioBitrate(e.target.value)}
 											className="flex h-10 w-full rounded-xl border border-border bg-background px-3 text-sm"
 										>
-											<option value="320">320 kbps (Highest)</option>
-											<option value="256">256 kbps (High)</option>
-											<option value="192">192 kbps (Standard)</option>
-											<option value="128">128 kbps (Compact)</option>
-											<option value="96">96 kbps (Voice / Speech)</option>
+											<option value="320">320 kbps (largest file)</option>
+											<option value="256">256 kbps</option>
+											<option value="192">192 kbps (good for music)</option>
+											<option value="128">128 kbps (small)</option>
+											<option value="96">96 kbps (enough for speech)</option>
 										</select>
+										<p id="ytdlp-audio-kbps-hint" className="text-xs text-(--color-text-secondary)">
+											{hasBitrate ? "A higher number makes the file larger. It cannot improve the sound of the video." : `${audioFormat.toUpperCase()} has no bitrate to choose.`}
+										</p>
 									</div>
 								</div>
 
-								<Button
-									type="button"
-									size="lg"
-									disabled={Boolean(downloadingLabel)}
-									onClick={() =>
-										void triggerBlobDownload(
-											buildDownloadUrl({ mode: "audio" }),
-											`${info.title}.${audioFormat}`,
-											`Extracting ${audioBitrate}k ${audioFormat.toUpperCase()}...`,
-										)
-									}
-									className="w-full rounded-xl gap-2"
-								>
-									<Music className="h-4 w-4" />
-									Extract & Download {audioFormat.toUpperCase()} ({audioBitrate} kbps)
+								{whyNot}
+								<Button type="button" size="lg" disabled={cannotDownload} onClick={() => startDownload({ mode: "audio", usualEnding: audioFormat })} className="w-full rounded-xl gap-2">
+									<Music className="h-4 w-4" aria-hidden="true" />
+									Download {audioFormat.toUpperCase()}
+									{hasBitrate && ` (${audioBitrate} kbps)`}
 								</Button>
 							</div>
 						)}
@@ -932,22 +801,17 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 												</td>
 												<td className="py-2 pr-3 font-mono text-[11px] text-muted-foreground">
 													{f.hasVideo ? `V:${f.vcodec.split(".")[0]}` : "Audio only"}
-													{f.hasAudio ? ` · A:${f.acodec.split(".")[0]}` : " (muxed w/ audio)"}
+													{f.hasAudio ? ` · A:${f.acodec.split(".")[0]}` : " (best sound is added)"}
 												</td>
-												<td className="py-2 pr-3 font-mono">{formatBytes(f.filesize)}</td>
+												<td className="py-2 pr-3 font-mono">{f.filesize ? fileSize(f.filesize) : "—"}</td>
 												<td className="py-2 text-right">
 													<Button
 														type="button"
 														size="sm"
 														variant="outline"
-														disabled={Boolean(downloadingLabel)}
-														onClick={() =>
-															void triggerBlobDownload(
-																buildDownloadUrl({ mode: "format", formatId: f.formatId }),
-																`${info.title}-${f.formatId}.${f.hasVideo ? container : f.ext}`,
-																`Downloading stream #${f.formatId}...`,
-															)
-														}
+														disabled={cannotDownload}
+														aria-label={`Get ${f.formatId}, ${f.resolution} ${f.ext}`}
+														onClick={() => startDownload({ mode: "format", formatId: f.formatId, title: `${info.title}-${f.formatId}`, usualEnding: f.hasVideo ? container : f.ext })}
 														className="rounded-xl h-7 px-2.5 text-xs gap-1"
 													>
 														<Download className="h-3 w-3" />
@@ -965,14 +829,12 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 						{activeTab === "subtitles" && (
 							<div className="mt-4 space-y-4">
 								{allCaptionLangs.length === 0 ? (
-									<p className="text-xs text-muted-foreground">
-										No subtitle or auto-caption tracks were reported for this URL.
-									</p>
+									<p className="text-sm">This video has no subtitles.</p>
 								) : (
 									<>
 										<div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
 											<div className="space-y-1">
-												<Label htmlFor="sub-lang">Track Language</Label>
+												<Label htmlFor="sub-lang">Language</Label>
 												<select
 													id="sub-lang"
 													value={subLang}
@@ -987,16 +849,16 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 												</select>
 											</div>
 											<div className="space-y-1">
-												<Label htmlFor="sub-fmt">Subtitle Format</Label>
+												<Label htmlFor="sub-fmt">File type</Label>
 												<select
 													id="sub-fmt"
 													value={subFormat}
 													onChange={(e) => setSubFormat(e.target.value as "srt" | "vtt" | "txt")}
 													className="flex h-10 w-full rounded-xl border border-border bg-background px-3 text-sm"
 												>
-													<option value="txt">Plain Text Transcript (.txt)</option>
-													<option value="srt">SubRip Subtitles (.srt)</option>
-													<option value="vtt">WebVTT Captions (.vtt)</option>
+													<option value="txt">Plain text without times (.txt)</option>
+													<option value="srt">Subtitles (.srt)</option>
+													<option value="vtt">Subtitles for web pages (.vtt)</option>
 												</select>
 											</div>
 											<div className="flex items-end gap-2">
@@ -1012,20 +874,22 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 												</Button>
 												<Button
 													type="button"
-													disabled={Boolean(downloadingLabel)}
+													disabled={download.isRunning}
 													onClick={downloadSubtitleFile}
 													className="flex-1 rounded-xl gap-1.5"
 												>
-													<Subtitles className="h-4 w-4" />
+													<SubtitlesIcon className="h-4 w-4" aria-hidden="true" />
 													Download
 												</Button>
 											</div>
 										</div>
+										<WaitNote isWaiting={subLoading} steps={SUBTITLE_STEPS} done={subPreview ? "The text is ready below." : ""} />
+										{subProblem && <ProblemNote problem={subProblem} />}
 										{subPreview && (
 											<div className="space-y-2">
 												<div className="flex items-center justify-between">
 													<span className="text-xs font-medium text-muted-foreground">
-														Transcript Preview ({subLang} · .{subFormat})
+														Preview (.{subFormat})
 													</span>
 													<Button
 														type="button"
@@ -1057,7 +921,7 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 							<div className="mt-4 space-y-6">
 								{info.chapters && info.chapters.length > 0 && (
 									<div className="space-y-2">
-										<ToolSectionTitle>Chapters (Click to pre-fill Clip Trimmer)</ToolSectionTitle>
+										<ToolSectionTitle>Chapters (press one to download only that part)</ToolSectionTitle>
 										<div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
 											{info.chapters.map((ch, idx) => (
 												<button
@@ -1067,7 +931,7 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 														setStartTime(formatTimeInput(ch.startTime));
 														setEndTime(formatTimeInput(ch.endTime));
 														setActiveTab("video");
-														toast.success(`Clip range set to "${ch.title}"`);
+														toast.success(`The clip is set to "${ch.title}". Now press Download.`);
 													}}
 													className="flex items-center justify-between rounded-xl border border-border px-3 py-2 text-left text-xs hover:bg-muted/50"
 												>
@@ -1082,7 +946,7 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 								)}
 
 								<div className="space-y-2">
-									<ToolSectionTitle>Available Cover Images / Thumbnails</ToolSectionTitle>
+									<ToolSectionTitle>Cover pictures</ToolSectionTitle>
 									<div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
 										{(info.thumbnails || []).slice().reverse().map((thumb, idx) => (
 											<div key={idx} className="overflow-hidden rounded-xl border border-border bg-muted/20">
@@ -1100,13 +964,9 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 														type="button"
 														size="sm"
 														variant="outline"
-														onClick={() =>
-															void triggerBlobDownload(
-																`${apiBase}/v1/media/thumbnail?url=${encodeURIComponent(thumb.url)}&title=${encodeURIComponent(info.title || "thumbnail")}`,
-																`${info.title || "thumbnail"}.jpg`,
-																"Downloading thumbnail...",
-															)
-														}
+														disabled={download.isRunning}
+														aria-label={`Save picture ${thumb.width && thumb.height ? `${thumb.width}×${thumb.height}` : idx + 1}`}
+														onClick={() => download.start({ path: `/v1/media/thumbnail?${new URLSearchParams({ url: thumb.url })}`, kind: "asset", title: info.title || "thumbnail", usualEnding: "jpg" })}
 														className="rounded-xl h-7 px-2.5 gap-1 text-xs"
 													>
 														<ImageIcon className="h-3 w-3" />
@@ -1126,53 +986,58 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 						<div className="space-y-4">
 							<div className="flex items-center gap-2 text-sm font-semibold text-foreground">
 								<SlidersHorizontal className="h-4 w-4 text-primary" />
-								<span>Clip Trimmer & ffmpeg Post-Processing</span>
+								<h2>Clip and extras</h2>
 							</div>
+							<p className="text-xs text-(--color-text-secondary)">These settings belong to the downloads above. Cover picture and subtitles are not added to files from All Streams.</p>
 
 							<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 								<div className="space-y-1">
 									<Label htmlFor="clip-start" className="flex items-center gap-1.5 text-xs">
 										<Scissors className="h-3.5 w-3.5" />
-										Clip Start Time (optional)
+										Start of the clip (optional)
 									</Label>
 									<Input
 										id="clip-start"
 										value={startTime}
 										onChange={(e) => setStartTime(e.target.value)}
-										placeholder="e.g. 0:15 or 90"
+										placeholder="0:15"
+										aria-invalid={clipError ? true : undefined}
 										className="rounded-xl font-mono text-xs"
 									/>
 								</div>
 								<div className="space-y-1">
 									<Label htmlFor="clip-end" className="flex items-center gap-1.5 text-xs">
 										<Scissors className="h-3.5 w-3.5" />
-										Clip End Time (optional)
+										End of the clip (optional)
 									</Label>
 									<Input
 										id="clip-end"
 										value={endTime}
 										onChange={(e) => setEndTime(e.target.value)}
-										placeholder="e.g. 1:30 or leave blank for end"
+										placeholder="1:30"
+										aria-invalid={clipError ? true : undefined}
 										className="rounded-xl font-mono text-xs"
 									/>
 								</div>
 							</div>
 
+							{clipError && <ErrorText>{clipError}</ErrorText>}
+
 							<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 								<label className="flex items-center justify-between rounded-xl border border-border px-3 py-2 text-xs cursor-pointer">
-									<span>Embed Metadata Tags (Title, Artist, Date)</span>
+									<span>Title, artist and date inside the file</span>
 									<Switch checked={embedMetadata} onCheckedChange={setEmbedMetadata} />
 								</label>
 								<label className="flex items-center justify-between rounded-xl border border-border px-3 py-2 text-xs cursor-pointer">
-									<span>Embed Thumbnail as Cover Art</span>
+									<span>Cover picture inside the file (not in WebM and WAV)</span>
 									<Switch checked={embedThumbnail} onCheckedChange={setEmbedThumbnail} />
 								</label>
 								<label className="flex items-center justify-between rounded-xl border border-border px-3 py-2 text-xs cursor-pointer">
-									<span>Soft-Embed Selected Subtitle ({subLang})</span>
+									<span>Subtitles ({subLang}) inside the video</span>
 									<Switch checked={embedSubs} onCheckedChange={setEmbedSubs} />
 								</label>
 								<label className="flex items-center justify-between rounded-xl border border-border px-3 py-2 text-xs cursor-pointer">
-									<span>Strip SponsorBlock Sponsor Segments</span>
+									<span>Cut out sponsor messages (YouTube, reported by SponsorBlock users)</span>
 									<Switch checked={sponsorblock} onCheckedChange={setSponsorblock} />
 								</label>
 							</div>
@@ -1180,6 +1045,7 @@ export default function YtDlpDownloaderTool({ platform = "universal" }: { platfo
 					</ToolPanel>
 				</>
 			)}
+			<DownloadBar download={download} />
 		</ToolShell>
 	);
 }

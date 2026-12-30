@@ -18,12 +18,8 @@ const NETWORK_FILES: Record<string, string[]> = {
 	"src/components/tools/developer/ApiKeyTester.tsx": [],
 	"src/components/tools/generators/AIImageGeneratorTool.tsx": ["image.pollinations.ai"],
 	"src/components/tools/privacy/DataBreachChecker.tsx": ["api.pwnedpasswords.com", "api.xposedornot.com"],
-	"src/components/tools/privacy/DomainReputationChecker.tsx": ["sopkit-api.craftlayer.store"],
 	"src/components/tools/privacy/EmailDeliverabilityChecker.tsx": ["dns.google"],
 	"src/components/tools/privacy/EmailValidator.tsx": ["dns.google"],
-	"src/components/tools/privacy/SecurityHeadersChecker.tsx": ["sopkit-api.craftlayer.store"],
-	"src/components/tools/privacy/SslCertificateChecker.tsx": ["sopkit-api.craftlayer.store"],
-	"src/components/tools/seo/MetaTagChecker.tsx": ["sopkit-api.craftlayer.store"],
 	"src/components/tools/text/TextToHandwriting.tsx": ["fonts.googleapis.com", "fonts.gstatic.com"],
 	"src/components/tools/video/SimpleTeraboxPlayer.tsx": ["terabox.beer"],
 	"src/components/tools/youtube/YouTubeEmbedGeneratorTool.tsx": ["www.youtube-nocookie.com", "www.youtube.com"],
@@ -34,6 +30,7 @@ const NETWORK_FILES: Record<string, string[]> = {
 	"src/lib/network/ip.ts": ["ipapi.co"],
 	"src/lib/network/speed.ts": ["speed.cloudflare.com"],
 	"src/lib/privacy/dns-filter.ts": ["security.cloudflare-dns.com"],
+	"src/lib/server-api/client.ts": ["sopkit-api.craftlayer.store"],
 };
 
 /** Files with a fetch() or a web address that stay on the visitor's device, and why. */

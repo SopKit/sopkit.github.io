@@ -2,11 +2,13 @@
 
 import { useMemo, useState } from "react";
 import { ShieldCheck } from "lucide-react";
-import { SERVER_SILENT, SOPKIT_MEDIA_API_URL } from "@/constants/config";
 import { ToolField, ToolModeTabs, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
+import { ProblemNote, WaitNote } from "@/components/tools/shared/server-answer";
 import { CopyButton, ErrorText, Facts } from "@/components/tools/shared/small-tool-kit";
 import { Button } from "@/components/ui/button";
 import { analyseHeaders, CORE, headerNotes, parseHeaders, type HeaderFinding } from "@/lib/privacy/security-headers";
+import { askServer } from "@/lib/server-api/client";
+import { asProblem, ServerProblem } from "@/lib/server-api/problem";
 import { Finding, Findings, Quote, TextField, useRequest, type Tone } from "./parts";
 
 interface ApiAnswer {
@@ -14,7 +16,6 @@ interface ApiAnswer {
 	status: number;
 	redirectChain?: { url: string; status: number }[];
 	headers: Record<string, string>;
-	error?: string;
 }
 
 const TAGS: Record<HeaderFinding["status"], { tone: Tone; tag: string }> = {
@@ -68,18 +69,26 @@ function Report({ headers, https }: { headers: Record<string, string>; https: bo
 	);
 }
 
+const WAIT_STEPS = [
+	[0, "Our server is opening the page."],
+	[4, "The page is slow. Our server waits 12 seconds at each address."],
+] as const;
+
 export default function SecurityHeadersChecker() {
 	const [mode, setMode] = useState("live");
 	const [address, setAddress] = useState("");
 	const [answer, setAnswer] = useState<ApiAnswer | null>(null);
-	const [error, setError] = useState<string | null>(null);
+	const [problem, setProblem] = useState<ServerProblem | null>(null);
+	/** Not for a mistyped address: pasted headers would not help there. */
+	const [pasteHelps, setPasteHelps] = useState(false);
 	const [pasted, setPasted] = useState("");
 	const { busy, run, cancel } = useRequest(40);
 	const parsed = useMemo(() => parseHeaders(pasted), [pasted]);
 
 	const check = (raw: string) => {
 		setAnswer(null);
-		setError(null);
+		setProblem(null);
+		setPasteHelps(false);
 		cancel();
 		const text = raw.trim();
 		let url: URL;
@@ -87,7 +96,7 @@ export default function SecurityHeadersChecker() {
 			url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(text) ? text : `https://${text}`);
 			if (!/^https?:$/.test(url.protocol) || !url.hostname.includes(".")) throw new Error("not a web address");
 		} catch {
-			setError("Enter a public web address, for example https://example.com.");
+			setProblem(new ServerProblem("Enter a public web address, for example https://example.com."));
 			return;
 		}
 		// A password or token in the address is nobody's business.
@@ -96,22 +105,15 @@ export default function SecurityHeadersChecker() {
 		url.hash = "";
 		void run(
 			async (signal) => {
-				const response = await fetch(`${SOPKIT_MEDIA_API_URL.replace(/\/+$/, "")}/v1/net/headers?url=${encodeURIComponent(url.href)}`, { signal });
-				const data = (await response.json().catch(() => null)) as ApiAnswer | null;
-				if (!response.ok || !data?.headers) throw new Error(data?.error || `Our server answered with HTTP ${response.status}.`);
+				const data = await askServer<ApiAnswer>({ path: `/v1/net/headers?url=${encodeURIComponent(url.href)}`, kind: "net", target: url.host, signal });
+				if (!data?.headers) throw new ServerProblem("Our server sent an answer without headers. Try again in a few minutes.");
 				return data;
 			},
 			setAnswer,
-			(reason, e) =>
-				setError(
-					reason === "slow"
-						? `${url.host} did not answer within 40 seconds.`
-						: e instanceof TypeError
-							? SERVER_SILENT + " You can also copy the headers yourself and use the Paste headers tab."
-							: /HTTP 5/.test(e.message)
-							? `No answer for ${url.host}. Check the spelling. If the site opens in your browser, it may block our server: use the Paste headers tab.`
-							: e.message,
-				),
+			(reason, e) => {
+				setPasteHelps(true);
+				setProblem(reason === "slow" ? new ServerProblem(`There was no answer about ${url.host} within 40 seconds.`) : asProblem(e));
+			},
 		);
 	};
 
@@ -157,19 +159,17 @@ export default function SecurityHeadersChecker() {
 								</Button>
 							</div>
 						</form>
-						<div role="status">
-							{busy && <p className="text-sm">Opening the page</p>}
-							{answer && (
-								<Facts
-									rows={[
-										["Page that answered", answer.finalUrl],
-										["Status", answer.status],
-										(answer.redirectChain?.length ?? 0) > 1 ? ["Redirects on the way", (answer.redirectChain?.length ?? 1) - 1] : null,
-									]}
-								/>
-							)}
-						</div>
-						{error && <ErrorText>{error}</ErrorText>}
+						<WaitNote isWaiting={busy} steps={WAIT_STEPS} done={answer ? "The headers are here." : ""} />
+						{answer && (
+							<Facts
+								rows={[
+									["Page that answered", answer.finalUrl],
+									["Status", answer.status],
+									(answer.redirectChain?.length ?? 0) > 1 ? ["Redirects on the way", (answer.redirectChain?.length ?? 1) - 1] : null,
+								]}
+							/>
+						)}
+						{problem && <ProblemNote problem={problem}>{pasteHelps && "You can also copy the headers yourself and use the Paste headers tab."}</ProblemNote>}
 					</ToolPanel>
 					{answer && <Report headers={answer.headers} https={answer.finalUrl.startsWith("https:")} />}
 				</div>

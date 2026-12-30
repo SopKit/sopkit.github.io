@@ -4,15 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import { CopyButton } from "@/components/tools/seo/HeadTagOutput";
 import { SearchResultPreview } from "@/components/tools/seo/SearchResultPreview";
 import { useTextMeasure } from "@/components/tools/seo/useTextMeasure";
+import { ProblemNote, WaitNote } from "@/components/tools/shared/server-answer";
 import { ToolField, ToolModeTabs, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { SOPKIT_MEDIA_API_URL } from "@/constants/config";
 import { checkPage, countLevels, type Finding, type Level, normaliseAddress, type PageFacts, reportText } from "@/lib/seo-tools/page-check";
+import { askServer } from "@/lib/server-api/client";
+import { asProblem, type ServerProblem } from "@/lib/server-api/problem";
 import { DESCRIPTION_LIMIT, TITLE_LIMIT } from "@/lib/seo-tools/text-width";
 
 interface InspectorReply {
-	error?: string;
 	finalUrl?: string;
 	status?: number;
 	elapsedMs?: number;
@@ -137,12 +139,19 @@ const LEVELS: { level: Level; title: string }[] = [
 	{ level: "ok", title: "Fine" },
 ];
 
+const WAIT_STEPS = [
+	[0, "Our server is opening the page."],
+	[4, "The page is slow. Our server waits 12 seconds at each address."],
+] as const;
+
 export default function MetaTagChecker() {
 	const [mode, setMode] = useState("live");
 	const [address, setAddress] = useState("");
 	const [html, setHtml] = useState("");
 	const [busy, setBusy] = useState(false);
+	/** Something to change in the form. */
 	const [error, setError] = useState("");
+	const [problem, setProblem] = useState<ServerProblem | null>(null);
 	const [report, setReport] = useState<Report | null>(null);
 	const request = useRef<AbortController | null>(null);
 	const measure = useTextMeasure();
@@ -162,19 +171,14 @@ export default function MetaTagChecker() {
 		request.current = controller;
 		setAddress(url);
 		setError("");
+		setProblem(null);
 		setReport(null);
 		setBusy(true);
 		try {
-			const response = await fetch(`${SOPKIT_MEDIA_API_URL.replace(/\/+$/, "")}/v1/net/meta?url=${encodeURIComponent(url)}`, { signal: controller.signal });
-			// A page that cannot be reached comes back as plain text, not JSON.
-			const data = (await response.json().catch(() => null)) as InspectorReply | null;
-			if (response.status === 429) throw new Error("Too many checks in one minute. Wait a minute, then try again.");
-			if (!data || (!response.ok && !data.error)) throw new Error("That page could not be read. It may be offline, block automated visits, or not be an HTML page. Open it in your browser, view its source and use the “Paste HTML” tab.");
-			if (data.error) throw new Error(`${data.error.replace(/\.?$/, ".")} You can still use the “Paste HTML” tab.`);
+			const data = await askServer<InspectorReply>({ path: `/v1/net/meta?url=${encodeURIComponent(url)}`, kind: "net", target: new URL(url).host, signal: controller.signal });
 			show(factsFromReply(url, data));
-		} catch (problem) {
-			if (controller.signal.aborted) return;
-			setError(problem instanceof TypeError ? "The checking server did not answer. Check your connection, or use the “Paste HTML” tab, which needs no server." : problem instanceof Error ? problem.message : "The check failed.");
+		} catch (reason) {
+			if (!controller.signal.aborted) setProblem(asProblem(reason));
 		} finally {
 			if (request.current === controller) setBusy(false);
 		}
@@ -204,6 +208,7 @@ export default function MetaTagChecker() {
 						setBusy(false);
 						setMode(value);
 						setError("");
+						setProblem(null);
 						setReport(null);
 					}}
 					tabs={[
@@ -249,6 +254,8 @@ export default function MetaTagChecker() {
 						)}
 					</div>
 				</form>
+				<WaitNote isWaiting={busy} steps={WAIT_STEPS} />
+				{problem && <ProblemNote problem={problem}>You can also use the “Paste HTML” tab, which needs no server.</ProblemNote>}
 			</ToolPanel>
 
 			{report && counts ? (

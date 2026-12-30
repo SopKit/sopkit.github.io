@@ -2,11 +2,13 @@
 
 import * as React from "react";
 import { Loader2, Youtube } from "lucide-react";
-import { SERVER_SILENT, SOPKIT_MEDIA_API_URL } from "@/constants/config";
+import { ProblemNote, WaitNote } from "@/components/tools/shared/server-answer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { askServer } from "@/lib/server-api/client";
+import { asProblem, type ServerProblem } from "@/lib/server-api/problem";
 
 interface AnalyticsInfo {
 	title: string;
@@ -23,14 +25,22 @@ interface AnalyticsInfo {
 	formats?: Array<{ height: number | null; ext: string }>;
 	subtitles?: Array<{ lang: string }>;
 	autoCaptions?: Array<{ lang: string }>;
-	error?: string;
 }
+
+/** An inspection takes about 8 seconds. The server stops at 45. */
+const WAIT_STEPS = [
+	[0, "Our server is asking YouTube. This takes about 10 seconds."],
+	[12, "Still asking. The first request can take 20 seconds."],
+	[25, "YouTube is slow. Our server waits up to 45 seconds for it."],
+] as const;
 
 export default function YouTubeVideoAnalyticsTool() {
 	const [inputUrl, setInputUrl] = React.useState("");
 	const [loading, setLoading] = React.useState(false);
 	const [data, setData] = React.useState<AnalyticsInfo | null>(null);
-	const [error, setError] = React.useState("");
+	const [problem, setProblem] = React.useState<ServerProblem | null>(null);
+	const request = React.useRef<AbortController | null>(null);
+	React.useEffect(() => () => request.current?.abort(), []);
 
 	const analyze = async (override?: string) => {
 		const raw = (override ?? inputUrl).trim();
@@ -39,24 +49,25 @@ export default function YouTubeVideoAnalyticsTool() {
 			? `https://www.youtube.com/watch?v=${raw}`
 			: raw;
 		if (override) setInputUrl(normalized);
+		request.current?.abort();
+		const controller = new AbortController();
+		request.current = controller;
 		setLoading(true);
-		setError("");
+		setProblem(null);
 		setData(null);
 		try {
-			const base = SOPKIT_MEDIA_API_URL.replace(/\/+$/, "");
-			const res = await fetch(`${base}/v1/media/info`, {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ url: normalized, playlist: false }),
-			});
-			const json = (await res.json()) as AnalyticsInfo;
-			if (!res.ok || json.error) throw new Error(json.error || `Failed to inspect video (HTTP ${res.status})`);
-			setData(json);
-		} catch (err) {
-			setError(err instanceof TypeError ? SERVER_SILENT : err instanceof Error ? err.message : "Could not analyze video.");
+			setData(await askServer<AnalyticsInfo>({ path: "/v1/media/info", kind: "info", signal: controller.signal, json: { url: normalized, playlist: false } }));
+		} catch (error) {
+			if (!controller.signal.aborted) setProblem(asProblem(error));
 		} finally {
-			setLoading(false);
+			if (request.current === controller) setLoading(false);
 		}
+	};
+
+	const stop = (event: React.MouseEvent<HTMLElement>) => {
+		request.current?.abort();
+		// The Cancel button goes away. Keyboard users continue from the button before it.
+		(event.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
 	};
 
 	const engagementRate =
@@ -75,7 +86,7 @@ export default function YouTubeVideoAnalyticsTool() {
 				</CardHeader>
 				<CardContent className="space-y-4">
 					<p className="text-xs text-muted-foreground">
-						Inspect live view counts, likes, comments, engagement rate, tags, chapters, captions, and stream quality via SopKit Media Backend (no API key required).
+						Shows the views, likes, comments, category and tags of a public video. The address goes to our server, which asks YouTube. It allows 25 requests a minute for one internet connection.
 					</p>
 					<div className="space-y-2">
 						<Label htmlFor="yt-analytics-url">YouTube Video URL or 11-Character ID</Label>
@@ -90,6 +101,7 @@ export default function YouTubeVideoAnalyticsTool() {
 							<Button
 								type="button"
 								variant="outline"
+								disabled={loading}
 								onClick={() => void analyze("https://www.youtube.com/watch?v=jNQXAC9IVRw")}
 								className="rounded-xl shrink-0"
 							>
@@ -101,13 +113,19 @@ export default function YouTubeVideoAnalyticsTool() {
 								disabled={loading || !inputUrl.trim()}
 								className="rounded-xl shrink-0 gap-2"
 							>
-								{loading && <Loader2 className="h-4 w-4 animate-spin" />}
-								{loading ? "Analyzing..." : "Analyze Video"}
+								{loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+								Analyze Video
 							</Button>
+							{loading && (
+								<Button type="button" variant="outline" className="rounded-xl shrink-0" onClick={stop}>
+									Cancel
+								</Button>
+							)}
 						</div>
 					</div>
 
-					{error && <p className="text-sm text-destructive">{error}</p>}
+					<WaitNote isWaiting={loading} steps={WAIT_STEPS} done={data ? `Found: ${data.title}` : ""} />
+					{problem && <ProblemNote problem={problem} />}
 
 					{data && (
 						<div className="space-y-4 pt-2 border-t border-border">
@@ -123,7 +141,7 @@ export default function YouTubeVideoAnalyticsTool() {
 								<div className="space-y-1">
 									<h3 className="font-semibold text-base">{data.title}</h3>
 									<p className="text-xs text-muted-foreground">
-										{data.uploader || "Unknown"} · Published {data.uploadDate || "—"}
+										{data.uploader || "Unknown"} · Published {data.uploadDate?.replace(/^(\d{4})(\d\d)(\d\d)$/, "$1-$2-$3") || "—"}
 									</p>
 									{data.categories && data.categories.length > 0 && (
 										<p className="text-xs text-muted-foreground">Category: {data.categories.join(", ")}</p>

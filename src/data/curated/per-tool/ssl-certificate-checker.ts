@@ -36,7 +36,7 @@ A valid certificate says that you are connected to the domain you see. It does n
 		"Shows which entry on the certificate covers your domain",
 		"Lists up to 20 names from the certificate",
 		"Protocol and cipher of the actual connection",
-		"Warns about TLS 1.0 and 1.1",
+		"Says so when a site offers only TLS 1.1 or older",
 	],
 	howToUse: {
 		name: "How to check an SSL certificate",
