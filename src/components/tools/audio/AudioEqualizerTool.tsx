@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Loader2, SlidersHorizontal } from "lucide-react";
+import { Download, Loader2, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ToolDropzone, ToolFileBar, ToolGrid, ToolGridMain, ToolGridSide, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
 import ChoiceField from "@/components/tools/video/ChoiceField";
@@ -13,6 +13,7 @@ import { trackToolAction } from "@/lib/analytics";
 import { EQ_BANDS, EQ_LIMIT, EQ_PRESETS, bandLabel, connectEqualizer } from "@/lib/audio/equalizer";
 import { formatSize } from "@/lib/gif/video-gif";
 import { SAVE_AS, soundFile } from "./saveSound";
+import { useSoundJob } from "./useSoundJob";
 
 const FLAT = EQ_PRESETS.flat.gains;
 const signed = (gain: number) => `${gain > 0 ? "+" : ""}${gain.toFixed(1)} dB`;
@@ -22,7 +23,8 @@ export default function AudioEqualizerTool() {
 	const [gains, setGains] = useState(FLAT);
 	const [on, setOn] = useState(true);
 	const [format, setFormat] = useState("mp3");
-	const [busy, setBusy] = useState(false);
+	const { percent, run, cancel } = useSoundJob();
+	const busy = percent !== null;
 	const [error, setError] = useState("");
 	const [note, setNote] = useState("");
 	const [result, showResult] = useResultFile();
@@ -88,29 +90,29 @@ export default function AudioEqualizerTool() {
 
 	const save = async () => {
 		if (!source) return;
-		setBusy(true);
 		setError("");
 		setNote("");
 		try {
-			const [{ openSound }, { keepBelowFullScale, peakLevel }] = await Promise.all([import("@/lib/audio/decode"), import("@/lib/audio/dsp")]);
-			const { rate, channels } = await openSound(source.file);
-			const buffer = new AudioBuffer({ numberOfChannels: channels.length, length: channels[0].length, sampleRate: rate });
-			channels.forEach((channel, index) => buffer.getChannelData(index).set(channel));
-			const context = new OfflineAudioContext(channels.length, buffer.length, rate);
-			const voice = context.createBufferSource();
-			voice.buffer = buffer;
-			connectEqualizer(context, voice, context.destination, gains);
-			voice.start();
-			const done = await context.startRendering();
-			const sound = { rate, channels: channels.map((_, index) => done.getChannelData(index)) };
-			const peak = peakLevel(sound.channels);
-			showResult(await soundFile(keepBelowFullScale(sound), format, `${baseName(source.file.name, "audio")}-equalized`));
-			if (peak > 1) setNote(`The boosted parts would have been cut off, so the whole file was turned down by ${(20 * Math.log10(peak)).toFixed(1)} dB.`);
-			trackToolAction("audio-equalizer", "complete");
+			await run(async (signal, onProgress) => {
+				const [{ openSound }, { keepBelowFullScale, peakLevel }] = await Promise.all([import("@/lib/audio/decode"), import("@/lib/audio/dsp")]);
+				const { rate, channels } = await openSound(source.file, { signal });
+				const buffer = new AudioBuffer({ numberOfChannels: channels.length, length: channels[0].length, sampleRate: rate });
+				channels.forEach((channel, index) => buffer.getChannelData(index).set(channel));
+				const context = new OfflineAudioContext(channels.length, buffer.length, rate);
+				const voice = context.createBufferSource();
+				voice.buffer = buffer;
+				connectEqualizer(context, voice, context.destination, gains);
+				voice.start();
+				const done = await context.startRendering();
+				signal.throwIfAborted();
+				const sound = { rate, channels: channels.map((_, index) => done.getChannelData(index)) };
+				const peak = peakLevel(sound.channels);
+				showResult(await soundFile(keepBelowFullScale(sound), format, `${baseName(source.file.name, "audio")}-equalized`, signal, onProgress));
+				if (peak > 1) setNote(`The boosted parts would have been cut off, so the whole file was turned down by ${(20 * Math.log10(peak)).toFixed(1)} dB.`);
+				trackToolAction("audio-equalizer", "complete");
+			});
 		} catch (problem) {
 			setError(problemText(problem, "The sound could not be processed."));
-		} finally {
-			setBusy(false);
 		}
 	};
 
@@ -161,8 +163,9 @@ export default function AudioEqualizerTool() {
 						<ChoiceField id="eq-format" label="Save as" value={format} onChange={(next) => { setFormat(next); stale(); }} options={SAVE_AS} disabled={busy} />
 						<Button type="button" size="lg" className="w-full" disabled={!source || busy} onClick={() => void save()}>
 							{busy ? <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin motion-reduce:animate-none" /> : <SlidersHorizontal aria-hidden="true" className="h-4 w-4" />}
-							{busy ? "Working" : "Apply equalizer"}
+							{busy ? `Working, ${percent}%` : "Apply equalizer"}
 						</Button>
+						{busy && <Button type="button" size="lg" variant="outline" className="w-full" onClick={cancel}><X aria-hidden="true" className="h-4 w-4" />Cancel</Button>}
 						{!source && <p className="text-sm text-(--color-text-secondary)">Choose a file first.</p>}
 					</ToolPanel>
 				</ToolGridSide>

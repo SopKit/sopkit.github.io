@@ -17,7 +17,8 @@ import { createToneTools } from './tone-tools.js';
 import { createShrinkTools } from './shrink-tools.js';
 import { createEffectTools } from './effect-tools.js';
 import { createPhotoTools } from './photo-tools.js';
-import { createSoundTools } from './sound-tools.js';
+import { writeWav } from '@/lib/audio/wav';
+import { createSoundTools, soundEditor } from './sound-tools.js';
 import { unreadablePicture } from '@/lib/image/unreadable';
 import { OCR_LANGUAGES, likelyOcrLanguage, ocrCodes } from '@/lib/ocr/languages';
 import { formatsNote, videoExtension, writableFormats } from '@/lib/video/formats';
@@ -511,70 +512,13 @@ async function unpackAudio(file, signal) {
   return openSound(file, { signal });
 }
 
-function encodeWav({ rate, channels }, format = '16-bit PCM') {
-  const bits = format === '32-bit float' ? 32 : format === '24-bit PCM' ? 24 : 16;
-  const length = channels[0].length;
-  const stride = bits / 8;
-  const block = stride * channels.length;
-  const bytes = new Uint8Array(44 + length * block);
-  const view = new DataView(bytes.buffer);
-  bytes.set(new TextEncoder().encode('RIFF'), 0);
-  bytes.set(new TextEncoder().encode('WAVEfmt '), 8);
-  bytes.set(new TextEncoder().encode('data'), 36);
-  view.setUint32(4, bytes.length - 8, true);
-  view.setUint32(16, 16, true);
-  view.setUint16(20, bits === 32 ? 3 : 1, true);
-  view.setUint16(22, channels.length, true);
-  view.setUint32(24, rate, true);
-  view.setUint32(28, rate * block, true);
-  view.setUint16(32, block, true);
-  view.setUint16(34, bits, true);
-  view.setUint32(40, length * block, true);
-  for (let i = 0, offset = 44; i < length; i++) {
-    for (const channel of channels) {
-      const sample = clamp(channel[i], -1, 1);
-      const maximum = 2 ** (bits - 1);
-      const int = Math.round(sample * (sample < 0 ? maximum : maximum - 1));
-      if (bits === 16) view.setInt16(offset, int, true);
-      if (bits === 24) {
-        bytes[offset] = int & 255;
-        bytes[offset + 1] = int >> 8 & 255;
-        bytes[offset + 2] = int >> 16 & 255;
-      }
-      if (bits === 32) view.setFloat32(offset, sample, true);
-      offset += stride;
-    }
-  }
-  return new Blob([bytes], { type: 'audio/wav' });
-}
-
 function describeAudio({ rate, channels }) {
   return (channels[0].length / rate).toFixed(2) + ' s · ' + rate.toLocaleString('en-US') + ' Hz · ' +
     (channels.length === 1 ? 'mono' : channels.length === 2 ? 'stereo' : channels.length + ' channels');
 }
 
 function audioResult(name, audio, notes = []) {
-  return [{ name: name + '.wav', blob: encodeWav(audio), text: [describeAudio(audio), ...notes].join('\n') }];
-}
-
-/** `transform` returns the new sound, or { sound, notes } when there is something to say about it. */
-function editAudio(fields, action, transform, suffix) {
-  return {
-    fields: [audioFiles(), ...fields, choice('save', 'Save as', ['WAV, 16-bit', 'MP3, 192 kbps'])],
-    action,
-    async run(values, { signal } = {}) {
-      const [file] = filesOrThrow(values.files);
-      const dsp = await import('@/lib/audio/dsp');
-      const changed = await transform(await unpackAudio(file, signal), values, dsp, signal);
-      signal?.throwIfAborted();
-      const { sound, notes } = changed.sound ? changed : { sound: changed, notes: [] };
-      const name = filename(file.name) + '-' + suffix;
-      if (!values.save?.startsWith('MP3')) return audioResult(name, sound, notes);
-      const { encodeSound, mp3Rate } = await import('@/lib/audio/mp3');
-      const ready = await dsp.changeRate(dsp.toStereo(sound), mp3Rate(sound.rate), signal);
-      return [{ name: name + '.mp3', blob: await encodeSound(ready, 192, signal), text: [describeAudio(ready), ...notes].join('\n') }];
-    },
-  };
+  return [{ name: name + '.wav', blob: writeWav(audio), text: [describeAudio(audio), ...notes].join('\n') }];
 }
 
 visual['audio-bpm-detector'] = {
@@ -606,14 +550,17 @@ function stats(channels) {
   let peak = 0;
   let square = 0;
   let count = 0;
+  let full = 0;
   for (const channel of channels) {
-    for (const value of channel) {
-      peak = Math.max(peak, Math.abs(value));
+    count += channel.length;
+    for (let index = 0; index < channel.length; index++) {
+      const value = channel[index], level = Math.abs(value);
+      if (level > peak) peak = level;
+      if (level >= .9999) full++;
       square += value * value;
-      count++;
     }
   }
-  return { peak, rms: Math.sqrt(square / Math.max(1, count)) };
+  return { peak, rms: Math.sqrt(square / Math.max(1, count)), full };
 }
 
 function db(value) {
@@ -636,8 +583,9 @@ function drawWaveform(audio, values) {
       const start = Math.floor(x * channel.length / result.width);
       const end = Math.min(channel.length, Math.max(start + 1, Math.floor((x + 1) * channel.length / result.width)));
       for (let sample = start; sample < end; sample++) {
-        low = Math.min(low, channel[sample]);
-        high = Math.max(high, channel[sample]);
+        const value = channel[sample];
+        if (value < low) low = value;
+        if (value > high) high = value;
       }
       ctx.moveTo(x + .5, center - high * part * .47);
       ctx.lineTo(x + .5, center - low * part * .47);
@@ -654,9 +602,8 @@ visual['audio-inspector'] = {
     const [file] = filesOrThrow(values.files);
     const { info, ...audio } = await unpackAudio(file, signal);
     const { integratedLoudness } = await import('@/lib/audio/loudness');
-    const { peak, rms } = stats(audio.channels);
+    const { peak, rms, full } = stats(audio.channels);
     const time = audio.channels[0].length / audio.rate, loudness = integratedLoudness(audio);
-    const full = audio.channels.reduce((sum, channel) => sum + channel.reduce((count, value) => count + (Math.abs(value) >= .9999 ? 1 : 0), 0), 0);
     const text = [
       'File: ' + file.name + ', ' + file.size.toLocaleString('en-US') + ' bytes',
       'Container: ' + (info.container || 'not recognised'),
@@ -675,59 +622,17 @@ visual['audio-inspector'] = {
 };
 
 // Extract audio, WAV conversion, tempo, pitch, fades, noise gate, silence removal, channels and waveform images.
-Object.assign(visual, createSoundTools({ number, choice, color, flag, pick, seconds, encodeWav, drawWaveform, context, imageResult }));
+Object.assign(visual, createSoundTools({ number, choice, color, flag, pick, seconds, drawWaveform, context, imageResult }));
 
-const levels = ['Turn down until it is clean', 'Allow distortion'];
+const editAudio = (fields, action, edit, suffix) => soundEditor(audioFiles(), choice, fields, edit, suffix, action);
 
 Object.assign(visual, {
   'audio-trimmer': { Component: lazy(() => import('@/components/tools/audio/AudioTrimmerTool')) },
   'tone-generator': { Component: lazy(() => import('@/components/tools/audio/ToneGeneratorTool')) },
-  'audio-volume': editAudio([number('gain', 'Change (dB, minus = quieter)', 6, -60, 40, .1), choice('limit', 'If it gets too loud', levels)], 'Change volume', (audio, values, dsp) => {
-    const wanted = dsp.numberInRange(values.gain, 'Change', -60, 40, 'dB');
-    const peak = dsp.peakLevel(audio.channels), room = peak ? -20 * Math.log10(peak) : Infinity;
-    const gain = values.limit === levels[1] ? wanted : Math.min(wanted, Math.max(room, 0));
-    const factor = 10 ** (gain / 20);
-    const sound = { rate: audio.rate, channels: audio.channels.map(channel => channel.map(value => value * factor)) };
-    const cut = sound.channels.reduce((sum, channel) => sum + channel.reduce((count, value) => count + (Math.abs(value) > 1 ? 1 : 0), 0), 0);
-    const notes = ['Changed by ' + (gain > 0 ? '+' : '') + gain.toFixed(1) + ' dB. The loudest point went from ' + db(peak) + ' to ' + db(Math.min(1, peak * factor)) + '.'];
-    if (gain < wanted) notes.push(gain < .05 ? 'This file already uses the full range, so it cannot get louder without distortion. Allow distortion if you want it anyway.'
-      : 'You asked for +' + wanted + ' dB. More than +' + gain.toFixed(1) + ' dB would distort the loudest parts.');
-    if (cut) notes.push((cut / sound.channels.length / sound.channels[0].length * 100).toFixed(1) + '% of the sound is cut off at the top, which you hear as distortion.');
-    return { sound, notes };
-  }, 'volume'),
-  'audio-speed': editAudio([speed], 'Change speed', async (audio, values, dsp, signal) => {
-    const rate = dsp.numberInRange(values.speed, 'Speed multiplier', .25, 4);
-    const length = Math.max(1, Math.round(audio.channels[0].length / rate));
-    const channels = [];
-    for (const channel of audio.channels) channels.push(await dsp.resampleTo(channel, length, signal));
-    const semitones = 12 * Math.log2(rate);
-    return { sound: dsp.keepBelowFullScale({ rate: audio.rate, channels }), notes: ['Was ' + dsp.soundSeconds(audio).toFixed(2) + ' s. The pitch moved by ' +
-      (semitones > 0 ? '+' : '') + semitones.toFixed(2) + ' semitones.'] };
-  }, 'speed'),
-  'reverse-audio': editAudio([], 'Reverse audio', audio => ({ rate: audio.rate, channels: audio.channels.map(channel => channel.slice().reverse()) }), 'reversed'),
-  'normalize-audio': editAudio([choice('method', 'Measure', ['Loudness (LUFS)', 'Peak (dBFS)']), number('target', 'Target (LUFS or dBFS)', -14, -60, 0, .1)], 'Normalize', async (audio, values, dsp) => {
-    const target = dsp.numberInRange(values.target, 'Target', -60, 0);
-    const peak = dsp.peakLevel(audio.channels);
-    if (!peak) throw new Error('This file is silent, so there is nothing to make louder.');
-    let gain = target - 20 * Math.log10(peak);
-    const notes = [];
-    const { integratedLoudness } = await import('@/lib/audio/loudness');
-    const loudness = integratedLoudness(audio);
-    if (values.method?.startsWith('Loudness')) {
-      if (loudness === undefined) throw new Error('This sound is too short or too quiet to measure its loudness. Choose Peak.');
-      // Peaks stay 1 dB under full scale, so that a later MP3 or AAC conversion does not clip.
-      const room = -1 - 20 * Math.log10(peak);
-      gain = target - loudness;
-      if (gain > room && gain > 0) {
-        gain = Math.max(0, room);
-        notes.push('The target needs +' + (target - loudness).toFixed(1) + ' dB, but the peaks leave room for only +' + gain.toFixed(1) + ' dB. The result has ' + (loudness + gain).toFixed(1) + ' LUFS and no distortion.');
-      }
-    }
-    const factor = 10 ** (gain / 20);
-    notes.unshift('Changed by ' + (gain > 0 ? '+' : '') + gain.toFixed(1) + ' dB.', 'Loudest point: ' + db(peak) + ' before, ' + db(peak * factor) + ' after.',
-      ...loudness === undefined ? [] : ['Loudness: ' + loudness.toFixed(1) + ' LUFS before, ' + (loudness + gain).toFixed(1) + ' LUFS after.']);
-    return { sound: { rate: audio.rate, channels: audio.channels.map(channel => channel.map(value => value * factor)) }, notes };
-  }, 'normalized'),
+  'audio-volume': editAudio([number('gain', 'Change (dB, minus = quieter)', 6, -60, 40, .1), choice('limit', 'If it gets too loud', ['Turn down until it is clean', 'Allow distortion'])], 'Change volume', 'audio-volume', 'volume'),
+  'audio-speed': editAudio([speed], 'Change speed', 'audio-speed', 'speed'),
+  'reverse-audio': editAudio([], 'Reverse audio', 'reverse-audio', 'reversed'),
+  'normalize-audio': editAudio([choice('method', 'Measure', ['Loudness (LUFS)', 'Peak (dBFS)']), number('target', 'Target (LUFS or dBFS)', -14, -60, 0, .1)], 'Normalize', 'normalize-audio', 'normalized'),
 });
 
 const spectrogramColors = [[9, 8, 20], [58, 18, 110], [150, 40, 120], [226, 90, 72], [250, 176, 60], [255, 250, 200]];

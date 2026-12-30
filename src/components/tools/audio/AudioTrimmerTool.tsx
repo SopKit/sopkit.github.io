@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Loader2, Play, Scissors, Square } from "lucide-react";
+import { Download, Loader2, Play, Scissors, Square, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ToolDropzone, ToolField, ToolFileBar, ToolModeTabs, ToolPanel, ToolPreviewFrame, ToolSectionTitle } from "@/components/tools/shared/design-system";
 import ChoiceField from "@/components/tools/video/ChoiceField";
@@ -12,6 +12,7 @@ import { type Sound, applyFades, removePart, soundSeconds, trimSound } from "@/l
 import { preciseClock, waveformPath } from "@/lib/audio/peaks";
 import { formatSize, parseTime } from "@/lib/gif/video-gif";
 import { SAVE_AS, soundFile } from "./saveSound";
+import { useSoundJob } from "./useSoundJob";
 
 const COLUMNS = 800;
 const TABS = [{ value: "keep", label: "Keep selection" }, { value: "remove", label: "Cut it out" }];
@@ -35,7 +36,8 @@ export default function AudioTrimmerTool() {
 	const [fadeIn, setFadeIn] = useState("0");
 	const [fadeOut, setFadeOut] = useState("0");
 	const [format, setFormat] = useState("mp3");
-	const [busy, setBusy] = useState(false);
+	const { percent, run, cancel } = useSoundJob();
+	const busy = percent !== null;
 	const [error, setError] = useState("");
 	const [position, setPosition] = useState<number | null>(null);
 	const [result, showResult] = useResultFile();
@@ -140,15 +142,14 @@ export default function AudioTrimmerTool() {
 
 	const save = async () => {
 		setError("");
-		setBusy(true);
 		try {
-			const sound = cut();
-			if (sound && loaded) showResult(await soundFile(sound, format, `${baseName(loaded.name, "audio")}-trimmed`));
-			trackToolAction("audio-trimmer", "complete");
+			await run(async (signal, onProgress) => {
+				const sound = cut();
+				if (sound && loaded) showResult(await soundFile(sound, format, `${baseName(loaded.name, "audio")}-trimmed`, signal, onProgress));
+				trackToolAction("audio-trimmer", "complete");
+			});
 		} catch (problem) {
 			setError(problemText(problem, "The file could not be made."));
-		} finally {
-			setBusy(false);
 		}
 	};
 
@@ -230,8 +231,9 @@ export default function AudioTrimmerTool() {
 				<div className="flex flex-wrap gap-3">
 					<Button type="button" size="lg" disabled={!ready || busy || kept <= 0} onClick={() => void save()}>
 						{busy ? <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin motion-reduce:animate-none" /> : <Scissors aria-hidden="true" className="h-4 w-4" />}
-						{busy ? "Working" : "Trim audio"}
+						{busy ? `Working, ${percent}%` : "Trim audio"}
 					</Button>
+					{busy && <Button type="button" size="lg" variant="outline" onClick={cancel}><X aria-hidden="true" className="h-4 w-4" />Cancel</Button>}
 					<Button type="button" size="lg" variant="outline" disabled={!ready || busy || kept <= 0} onClick={() => (playing ? stopPlaying() : void play())}>
 						{playing ? <Square aria-hidden="true" className="h-4 w-4" /> : <Play aria-hidden="true" className="h-4 w-4" />}
 						{playing ? "Stop" : "Hear the result"}

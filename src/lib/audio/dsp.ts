@@ -5,6 +5,8 @@
  * The slow ones are async and hand control back every few milliseconds. The page stays responsive and Cancel works.
  */
 
+import { createFft, hann } from "./fft";
+
 export type Sound = { rate: number; channels: Float32Array[] };
 
 export type StretchKind = "music" | "speech";
@@ -22,11 +24,15 @@ export function numberInRange(value: unknown, label: string, min: number, max: n
 	return parsed;
 }
 
+/** Gets the finished part of a job, from 0 to 1. */
+export type Progress = (share: number) => void;
+
 /** Returns a function that gives the browser a turn when 40 ms of work have passed, and stops when the job is cancelled. */
-export function pacer(signal?: AbortSignal): () => Promise<void> | undefined {
+export function pacer(signal?: AbortSignal, onProgress?: Progress): (share?: number) => Promise<void> | undefined {
 	let last = performance.now();
-	return () => {
+	return (share) => {
 		if (performance.now() - last < 40) return undefined;
+		if (share !== undefined) onProgress?.(share);
 		return new Promise<void>((resolve, reject) => {
 			const { port1, port2 } = new MessageChannel();
 			port1.onmessage = () => {
@@ -45,11 +51,14 @@ export function pacer(signal?: AbortSignal): () => Promise<void> | undefined {
 // ---------------------------------------------------------------------------------------------------------------------
 
 const ZERO_CROSSINGS = 16;
-const TABLE_STEPS = 256;
-let kernel: Float32Array | undefined;
+const TABLE_STEPS = 1024;
+/** Positions between two samples for which the filter is stored. Values in between are blended from the two nearest. */
+const PHASES = 512;
+let kernel: Float64Array | undefined;
+let bank: { cutoff: number; half: number; rows: Float64Array } | undefined;
 
 /** Kaiser-windowed sinc, stored once as a table. */
-function sincTable(): Float32Array {
+function sincTable(): Float64Array {
 	if (kernel) return kernel;
 	const bessel = (value: number) => {
 		let sum = 1, term = 1;
@@ -60,7 +69,7 @@ function sincTable(): Float32Array {
 		return sum;
 	};
 	const beta = 9, base = bessel(beta);
-	kernel = Float32Array.from({ length: ZERO_CROSSINGS * TABLE_STEPS + 2 }, (_, index) => {
+	kernel = Float64Array.from({ length: ZERO_CROSSINGS * TABLE_STEPS + 2 }, (_, index) => {
 		const position = index / TABLE_STEPS;
 		if (position >= ZERO_CROSSINGS) return 0;
 		const sinc = position === 0 ? 1 : Math.sin(Math.PI * position) / (Math.PI * position);
@@ -70,42 +79,90 @@ function sincTable(): Float32Array {
 }
 
 /**
+ * The filter for one ratio, written out so that all factors of one result lie next to each other. Row r belongs to a
+ * position r / PHASES after a source sample, and its factors to the samples from `half - 1` before to `half` after it.
+ */
+function filterBank(cutoff: number) {
+	if (bank?.cutoff === cutoff) return bank;
+	const table = sincTable();
+	// An even half makes the number of factors a multiple of four, see `filterAt`.
+	const half = Math.ceil(ZERO_CROSSINGS / cutoff / 2) * 2, width = half * 2;
+	const rows = new Float64Array((PHASES + 1) * width);
+	for (let phase = 0; phase <= PHASES; phase++) {
+		for (let tap = 0; tap < width; tap++) {
+			const position = Math.abs(tap - half + 1 - phase / PHASES) * cutoff * TABLE_STEPS;
+			if (position >= ZERO_CROSSINGS * TABLE_STEPS) continue;
+			const cell = position | 0;
+			rows[phase * width + tap] = (table[cell] + (table[cell + 1] - table[cell]) * (position - cell)) * cutoff;
+		}
+	}
+	bank = { cutoff, half, rows };
+	return bank;
+}
+
+/** Four sums run side by side, because a processor can start the next addition before the last one has finished. */
+function filterAt(source: Float32Array, from: number, rows: Float64Array, row: number, width: number, blend: number): number {
+	let a = 0, b = 0, c = 0, d = 0;
+	const next = row + width;
+	for (let tap = 0; tap < width; tap += 4) {
+		const at = from + tap, low = row + tap, high = next + tap;
+		const low0 = rows[low], low1 = rows[low + 1], low2 = rows[low + 2], low3 = rows[low + 3];
+		a += source[at] * (low0 + (rows[high] - low0) * blend);
+		b += source[at + 1] * (low1 + (rows[high + 1] - low1) * blend);
+		c += source[at + 2] * (low2 + (rows[high + 2] - low2) * blend);
+		d += source[at + 3] * (low3 + (rows[high + 3] - low3) * blend);
+	}
+	return a + b + (c + d);
+}
+
+/**
  * Fits a channel into `length` samples with a band-limited filter. When the result has fewer samples than the source,
  * everything above the new half sample rate is removed first, so high sounds do not come back as false low ones.
  *
  * `part` converts one piece of a longer recording: result sample n is read at source position `first + n * step`.
  */
-export async function resampleTo(source: Float32Array, length: number, signal?: AbortSignal, part?: { first: number; step: number }): Promise<Float32Array> {
+export async function resampleTo(source: Float32Array, length: number, signal?: AbortSignal, part?: { first: number; step: number }, onProgress?: Progress): Promise<Float32Array> {
 	if (length === source.length && !part) return source;
-	const table = sincTable();
 	const step = part?.step ?? source.length / length;
 	const start = part?.first ?? 0;
 	// 0.95 leaves room for the filter slope, so what is left just above the limit is quiet.
-	const cutoff = step > 1 ? 0.95 / step : 1;
-	const reach = ZERO_CROSSINGS / cutoff;
+	const { half, rows } = filterBank(step > 1 ? 0.95 / step : 1);
+	const width = half * 2;
 	const output = new Float32Array(length);
-	const pace = pacer(signal);
-	for (let index = 0; index < length; index++) {
-		const centre = start + index * step;
-		const first = Math.max(0, Math.ceil(centre - reach)), last = Math.min(source.length - 1, Math.floor(centre + reach));
-		let sum = 0;
-		for (let from = first; from <= last; from++) {
-			const position = Math.abs(from - centre) * cutoff * TABLE_STEPS;
-			const cell = position | 0;
-			sum += source[from] * (table[cell] + (table[cell + 1] - table[cell]) * (position - cell));
+	const edge = new Float32Array(width);
+	const pace = pacer(signal, onProgress);
+	for (let block = 0; block < length; block += 4096) {
+		const end = Math.min(length, block + 4096);
+		for (let index = block; index < end; index++) {
+			const centre = start + index * step, before = Math.floor(centre), phase = (centre - before) * PHASES, row = phase | 0;
+			const from = before - half + 1;
+			if (from >= 0 && from + width <= source.length) output[index] = filterAt(source, from, rows, row * width, width, phase - row);
+			else {
+				readInto(edge, source, from);
+				output[index] = filterAt(edge, 0, rows, row * width, width, phase - row);
+			}
 		}
-		output[index] = sum * cutoff;
-		if ((index & 4095) === 0) await pace();
+		await pace(end / length);
 	}
 	return output;
 }
 
-export async function changeRate(sound: Sound, rate: number, signal?: AbortSignal): Promise<Sound> {
+/** Rates that every MP3 player handles. Other sources are converted to the nearest family member. */
+export function mp3Rate(source: number): number {
+	if ([32000, 44100, 48000].includes(source)) return source;
+	return source % 11025 === 0 ? 44100 : 48000;
+}
+
+/** Fits every channel into `length` samples, one after the other. */
+export async function resampleAll(channels: Float32Array[], length: number, signal?: AbortSignal, onProgress?: Progress): Promise<Float32Array[]> {
+	const output: Float32Array[] = [];
+	for (const [index, channel] of channels.entries()) output.push(await resampleTo(channel, length, signal, undefined, onProgress && ((share) => onProgress((index + share) / channels.length))));
+	return output;
+}
+
+export async function changeRate(sound: Sound, rate: number, signal?: AbortSignal, onProgress?: Progress): Promise<Sound> {
 	if (rate === sound.rate) return sound;
-	const length = Math.max(1, Math.round((sound.channels[0].length * rate) / sound.rate));
-	const channels: Float32Array[] = [];
-	for (const channel of sound.channels) channels.push(await resampleTo(channel, length, signal));
-	return { rate, channels };
+	return { rate, channels: await resampleAll(sound.channels, Math.max(1, Math.round((sound.channels[0].length * rate) / sound.rate)), signal, onProgress) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -125,96 +182,106 @@ function readInto(target: Float32Array, source: Float32Array, start: number) {
  * WSOLA for speech: copies 50 ms pieces of the recording and slides each one by up to 10 ms so that it continues the
  * wave before it. One slide is chosen for all channels together, which keeps left and right in step.
  */
-async function stretchSpeech(sound: Sound, speed: number, signal?: AbortSignal): Promise<Float32Array[]> {
+async function stretchSpeech(sound: Sound, speed: number, signal?: AbortSignal, onProgress?: Progress): Promise<Float32Array[]> {
 	const { rate, channels } = sound;
 	const length = Math.max(1, Math.round(channels[0].length / speed));
 	const hop = Math.max(16, Math.round(rate * 0.025));
 	const piece = hop * 2;
 	const search = Math.round(rate * 0.01);
 	const output = channels.map(() => new Float32Array(length));
-	const weight = new Float32Array(length);
 	const window = Float32Array.from({ length: piece }, (_, index) => Math.sin((Math.PI * (index + 0.5)) / piece) ** 2);
-	const pace = pacer(signal);
+	const pace = pacer(signal, onProgress);
 	const wanted = channels.map(() => new Float32Array(hop));
 	const near = channels.map(() => new Float32Array(piece + 2 * search));
-	const similarity = (shift: number, stride: number) => {
-		let cross = 0, power = 1e-9;
-		for (let channel = 0; channel < near.length; channel++) {
-			const a = wanted[channel], b = near[channel];
-			for (let index = 0; index < hop; index += stride) {
-				const sample = b[shift + index];
-				cross += a[index] * sample;
-				power += sample * sample;
-			}
-		}
-		return cross / Math.sqrt(power);
-	};
+	const scores = new Float64Array(PLACES);
 	let previous = 0;
 	for (let out = 0; out < length; out += hop) {
 		const base = Math.round(out * speed) - search;
-		let shift = search;
 		channels.forEach((channel, index) => readInto(near[index], channel, base));
+		let shift = search;
 		if (out > 0) {
 			// The best next piece is the one most like what followed the last piece in the recording.
 			channels.forEach((channel, index) => readInto(wanted[index], channel, previous + hop));
-			let best = -Infinity;
-			const compare = (candidate: number, stride: number) => {
-				if (candidate < 0 || candidate > 2 * search) return;
-				const score = similarity(candidate, stride);
-				if (score > best) { best = score; shift = candidate; }
-			};
-			for (let candidate = 0; candidate <= 2 * search; candidate += 4) compare(candidate, 6);
-			const coarse = shift;
-			best = -Infinity;
-			for (let step = -4; step <= 4; step++) compare(coarse + step, 1);
+			shift = mostAlike(near, wanted, 2 * search, search, scores);
 		}
 		const count = Math.min(piece, length - out);
-		for (let index = 0; index < count; index++) weight[out + index] += window[index];
 		for (let channel = 0; channel < channels.length; channel++) {
 			const from = near[channel], to = output[channel];
-			for (let index = 0; index < count; index++) to[out + index] += window[index] * from[shift + index];
+			// The halves of two neighbouring windows add up to 1. Only the first half of the first piece has no neighbour.
+			const alone = out === 0 ? Math.min(hop, count) : 0;
+			for (let index = 0; index < alone; index++) to[index] = from[shift + index];
+			for (let index = alone; index < count; index++) to[out + index] += window[index] * from[shift + index];
 		}
 		previous = base + shift;
-		await pace();
+		await pace(out / length);
 	}
-	for (const channel of output) for (let index = 0; index < length; index++) channel[index] /= weight[index] || 1;
 	return output;
 }
 
-/** In-place complex FFT of a fixed power-of-two size. */
-function createFft(size: number) {
-	const cos = new Float64Array(size / 2), sin = new Float64Array(size / 2), swap = new Uint32Array(size);
-	for (let index = 0; index < size / 2; index++) {
-		cos[index] = Math.cos((2 * Math.PI * index) / size);
-		sin[index] = Math.sin((2 * Math.PI * index) / size);
-	}
-	const bits = Math.log2(size);
-	for (let index = 0; index < size; index++) {
-		let value = 0;
-		for (let bit = 0; bit < bits; bit++) value |= ((index >> bit) & 1) << (bits - 1 - bit);
-		swap[index] = value;
-	}
-	return (real: Float64Array, imaginary: Float64Array) => {
-		for (let index = 0; index < size; index++) {
-			const other = swap[index];
-			if (other > index) {
-				let hold = real[index]; real[index] = real[other]; real[other] = hold;
-				hold = imaginary[index]; imaginary[index] = imaginary[other]; imaginary[other] = hold;
-			}
+/** Four places are compared in one go: that is about twice as fast as one after the other, with the same sums. */
+const PLACES = 4;
+
+/**
+ * Compares the wanted stretch with four places in the recording, `gap` samples apart from `place` on, and writes how
+ * alike they are to `scores`. Only every `stride`th sample counts.
+ */
+function likeness(near: Float32Array[], wanted: Float32Array[], place: number, gap: number, stride: number, scores: Float64Array) {
+	let cross0 = 0, cross1 = 0, cross2 = 0, cross3 = 0, power0 = 1e-9, power1 = 1e-9, power2 = 1e-9, power3 = 1e-9;
+	for (let channel = 0; channel < near.length; channel++) {
+		const a = wanted[channel], b = near[channel];
+		for (let index = 0, at = place; index < a.length; index += stride, at += stride) {
+			const sample = a[index], b0 = b[at], b1 = b[at + gap], b2 = b[at + 2 * gap], b3 = b[at + 3 * gap];
+			cross0 += sample * b0; power0 += b0 * b0;
+			cross1 += sample * b1; power1 += b1 * b1;
+			cross2 += sample * b2; power2 += b2 * b2;
+			cross3 += sample * b3; power3 += b3 * b3;
 		}
-		for (let half = 1; half < size; half *= 2) {
-			const stride = size / (half * 2);
-			for (let start = 0; start < size; start += half * 2) {
-				for (let index = 0, turn = 0; index < half; index++, turn += stride) {
-					const a = start + index, b = a + half;
-					const re = real[b] * cos[turn] + imaginary[b] * sin[turn];
-					const im = imaginary[b] * cos[turn] - real[b] * sin[turn];
-					real[b] = real[a] - re; imaginary[b] = imaginary[a] - im;
-					real[a] += re; imaginary[a] += im;
-				}
+	}
+	scores[0] = cross0 / Math.sqrt(power0);
+	scores[1] = cross1 / Math.sqrt(power1);
+	scores[2] = cross2 / Math.sqrt(power2);
+	scores[3] = cross3 / Math.sqrt(power3);
+}
+
+/** Finds the place from 0 to `reach` that is most like the wanted stretch: roughly first, then to the sample. */
+function mostAlike(near: Float32Array[], wanted: Float32Array[], reach: number, middle: number, scores: Float64Array): number {
+	let found = middle, best = -Infinity;
+	const search = (from: number, to: number, gap: number, stride: number) => {
+		best = -Infinity;
+		for (let place = from; place <= to; place += PLACES * gap) {
+			likeness(near, wanted, place, gap, stride, scores);
+			for (let index = 0; index < PLACES && place + index * gap <= to; index++) {
+				if (scores[index] > best) { best = scores[index]; found = place + index * gap; }
 			}
 		}
 	};
+	search(0, reach, 4, 6);
+	search(Math.max(0, found - 4), Math.min(reach, found + 4), 1, 1);
+	return found;
+}
+
+type Spectrum = {
+	nowRe: Float64Array; nowIm: Float64Array; beforeRe: Float64Array; beforeIm: Float64Array; outRe: Float64Array; outIm: Float64Array;
+};
+
+/** Turns the bins `from` to `to` in all channels, so that the peak continues the note it had in the frame before. */
+function turnRegion(spectra: Spectrum[], from: number, to: number, peak: number) {
+	let re = 0, im = 0;
+	for (let channel = 0; channel < spectra.length; channel++) {
+		const { outRe, outIm, beforeRe, beforeIm } = spectra[channel];
+		re += outRe[peak] * beforeRe[peak] + outIm[peak] * beforeIm[peak];
+		im += outIm[peak] * beforeRe[peak] - outRe[peak] * beforeIm[peak];
+	}
+	const strength = Math.sqrt(re * re + im * im);
+	if (strength < 1e-12) { re = 1; im = 0; } else { re /= strength; im /= strength; }
+	for (let channel = 0; channel < spectra.length; channel++) {
+		const { nowRe, nowIm, outRe, outIm } = spectra[channel];
+		for (let bin = from; bin <= to; bin++) {
+			const a = nowRe[bin], b = nowIm[bin];
+			outRe[bin] = a * re - b * im;
+			outIm[bin] = a * im + b * re;
+		}
+	}
 }
 
 /**
@@ -222,93 +289,86 @@ function createFft(size: number) {
  * it continues the note from the frame before, and the bins around the peak turn with it. All channels share the same
  * turn, which keeps the stereo picture.
  */
-async function stretchMusic(sound: Sound, speed: number, signal?: AbortSignal): Promise<Float32Array[]> {
+async function stretchMusic(sound: Sound, speed: number, signal?: AbortSignal, onProgress?: Progress): Promise<Float32Array[]> {
 	const { rate, channels } = sound;
 	const length = Math.max(1, Math.round(channels[0].length / speed));
 	// About 85 ms: long enough to separate bass notes, short enough not to smear drums too much.
 	const size = Math.max(256, 2 ** Math.round(Math.log2(rate * 0.0853)));
 	const half = size / 2, hop = size / 4;
 	const fft = createFft(size);
-	const window = Float64Array.from({ length: size }, (_, index) => 0.5 - 0.5 * Math.cos((2 * Math.PI * index) / size));
+	const window = hann(size);
+	// Four Hann-squared windows a quarter apart add up to 1.5.
+	const outWindow = window.map((value) => value / size / 1.5);
 	const output = channels.map(() => new Float32Array(length));
-	const spectra = channels.map(() => ({
+	const spectra: Spectrum[] = channels.map(() => ({
 		nowRe: new Float64Array(half + 1), nowIm: new Float64Array(half + 1),
 		beforeRe: new Float64Array(half + 1), beforeIm: new Float64Array(half + 1),
 		outRe: new Float64Array(half + 1), outIm: new Float64Array(half + 1),
 	}));
-	const real = new Float64Array(size), imaginary = new Float64Array(size);
-	const power = new Float64Array(half + 1);
+	const real = new Float64Array(size), imaginary = new Float64Array(size), silent = new Float64Array(half + 1);
+	// Bin n is at n + 2. The two places on each side are lower than any power, so the edges need no special case.
+	const power = new Float64Array(half + 5).fill(-1);
 	const slice = new Float32Array(size + hop);
-	const pace = pacer(signal);
+	const pace = pacer(signal, onProgress);
 	for (let frame = 0; frame * hop - half < length; frame++) {
 		const centre = Math.round(frame * hop * speed);
-		power.fill(0);
-		channels.forEach((channel, position) => {
-			const spectrum = spectra[position];
+		power.fill(0, 2, half + 3);
+		for (let position = 0; position < channels.length; position++) {
+			const { nowRe, nowIm, beforeRe, beforeIm } = spectra[position];
 			// Two real frames, one hop apart, share one complex transform.
-			readInto(slice, channel, centre - half - hop);
+			readInto(slice, channels[position], centre - half - hop);
 			for (let index = 0; index < size; index++) {
-				real[index] = slice[index + hop] * window[index];
-				imaginary[index] = slice[index] * window[index];
+				const gain = window[index];
+				real[index] = slice[index + hop] * gain;
+				imaginary[index] = slice[index] * gain;
 			}
 			fft(real, imaginary);
 			for (let bin = 0; bin <= half; bin++) {
-				const mirror = (size - bin) % size;
-				spectrum.nowRe[bin] = (real[bin] + real[mirror]) / 2;
-				spectrum.nowIm[bin] = (imaginary[bin] - imaginary[mirror]) / 2;
-				spectrum.beforeRe[bin] = (imaginary[bin] + imaginary[mirror]) / 2;
-				spectrum.beforeIm[bin] = (real[mirror] - real[bin]) / 2;
-				power[bin] += spectrum.nowRe[bin] ** 2 + spectrum.nowIm[bin] ** 2;
+				const mirror = (size - bin) & (size - 1);
+				const re = real[bin], im = imaginary[bin], mirrorRe = real[mirror], mirrorIm = imaginary[mirror];
+				const a = (re + mirrorRe) / 2, b = (im - mirrorIm) / 2;
+				nowRe[bin] = a;
+				nowIm[bin] = b;
+				beforeRe[bin] = (im + mirrorIm) / 2;
+				beforeIm[bin] = (mirrorRe - re) / 2;
+				power[bin + 2] += a * a + b * b;
 			}
-		});
-		const turn = (from: number, to: number, peak: number) => {
-			let re = 0, im = 0;
-			if (frame > 0) {
-				for (const { outRe, outIm, beforeRe, beforeIm } of spectra) {
-					re += outRe[peak] * beforeRe[peak] + outIm[peak] * beforeIm[peak];
-					im += outIm[peak] * beforeRe[peak] - outRe[peak] * beforeIm[peak];
-				}
-			}
-			const strength = Math.hypot(re, im);
-			if (strength < 1e-12) { re = 1; im = 0; } else { re /= strength; im /= strength; }
-			for (const spectrum of spectra) {
-				for (let bin = from; bin <= to; bin++) {
-					const a = spectrum.nowRe[bin], b = spectrum.nowIm[bin];
-					spectrum.nowRe[bin] = a * re - b * im;
-					spectrum.nowIm[bin] = a * im + b * re;
-				}
-			}
-		};
+		}
 		let peak = -1, from = 0;
 		for (let bin = 0; bin <= half; bin++) {
-			const value = power[bin];
-			const isPeak = value > (power[bin - 1] ?? -1) && value >= (power[bin + 1] ?? -1) && value > (power[bin - 2] ?? -1) && value >= (power[bin + 2] ?? -1);
-			if (!isPeak) continue;
+			const value = power[bin + 2];
+			if (!(value > power[bin + 1] && value >= power[bin + 3] && value > power[bin] && value >= power[bin + 4])) continue;
 			if (peak >= 0) {
 				const edge = (peak + bin) >> 1;
-				turn(from, edge, peak);
+				turnRegion(spectra, from, edge, peak);
 				from = edge + 1;
 			}
 			peak = bin;
 		}
-		turn(from, half, peak < 0 ? 0 : peak);
-		spectra.forEach((spectrum, position) => {
-			spectrum.outRe.set(spectrum.nowRe);
-			spectrum.outIm.set(spectrum.nowIm);
+		turnRegion(spectra, from, half, peak < 0 ? 0 : peak);
+		// Two channels share one transform on the way back as well.
+		const start = frame * hop - half, first = Math.max(0, -start), last = Math.min(size, length - start);
+		for (let position = 0; position < channels.length; position += 2) {
+			const { outRe, outIm } = spectra[position], pair = spectra[position + 1];
+			const pairRe = pair?.outRe ?? silent, pairIm = pair?.outIm ?? silent;
 			// The forward transform of the conjugate is the inverse transform for a real result.
-			for (let bin = 0; bin <= half; bin++) {
-				real[bin] = spectrum.nowRe[bin];
-				imaginary[bin] = -spectrum.nowIm[bin];
-				if (bin > 0 && bin < half) { real[size - bin] = spectrum.nowRe[bin]; imaginary[size - bin] = spectrum.nowIm[bin]; }
+			for (let bin = 1; bin < half; bin++) {
+				const a = outRe[bin], b = outIm[bin], c = pairRe[bin], d = pairIm[bin];
+				real[bin] = a - d;
+				imaginary[bin] = -b - c;
+				real[size - bin] = a + d;
+				imaginary[size - bin] = b - c;
+			}
+			for (const bin of [0, half]) {
+				real[bin] = outRe[bin];
+				imaginary[bin] = -pairRe[bin];
 			}
 			fft(real, imaginary);
-			const start = frame * hop - half;
-			// Four Hann-squared windows a quarter apart add up to 1.5.
-			for (let index = Math.max(0, -start); index < size && start + index < length; index++) {
-				output[position][start + index] += (real[index] * window[index]) / size / 1.5;
-			}
-		});
-		await pace();
+			const to = output[position], toPair = output[position + 1];
+			for (let index = first; index < last; index++) to[start + index] += real[index] * outWindow[index];
+			if (toPair) for (let index = first; index < last; index++) toPair[start + index] -= imaginary[index] * outWindow[index];
+		}
+		await pace((frame * hop) / length);
 	}
 	return output;
 }
@@ -325,18 +385,17 @@ export function keepBelowFullScale(sound: Sound): Sound {
 }
 
 /** Changes the length by 1 / speed and leaves the pitch alone. */
-export async function changeTempo(sound: Sound, speed: number, kind: StretchKind = "music", signal?: AbortSignal): Promise<Sound> {
+export async function changeTempo(sound: Sound, speed: number, kind: StretchKind = "music", signal?: AbortSignal, onProgress?: Progress): Promise<Sound> {
 	if (speed === 1) return sound;
-	const channels = await (kind === "speech" ? stretchSpeech : stretchMusic)(sound, speed, signal);
+	const channels = await (kind === "speech" ? stretchSpeech : stretchMusic)(sound, speed, signal, onProgress);
 	return keepBelowFullScale({ rate: sound.rate, channels });
 }
 
 /** Moves the pitch by semitones (12 = one octave) and keeps the exact number of samples. */
-export async function changePitch(sound: Sound, semitones: number, kind: StretchKind = "music", signal?: AbortSignal): Promise<Sound> {
+export async function changePitch(sound: Sound, semitones: number, kind: StretchKind = "music", signal?: AbortSignal, onProgress?: Progress): Promise<Sound> {
 	if (!semitones) return sound;
-	const stretched = await changeTempo(sound, 2 ** (-semitones / 12), kind, signal);
-	const channels: Float32Array[] = [];
-	for (const channel of stretched.channels) channels.push(await resampleTo(channel, sound.channels[0].length, signal));
+	const stretched = await changeTempo(sound, 2 ** (-semitones / 12), kind, signal, (share) => onProgress?.(share * 0.8));
+	const channels = await resampleAll(stretched.channels, sound.channels[0].length, signal, (share) => onProgress?.(0.8 + share * 0.2));
 	return keepBelowFullScale({ rate: sound.rate, channels });
 }
 
@@ -486,8 +545,13 @@ export function applyFades({ rate, channels }: Sound, fadeIn: number, fadeOut: n
 	const up = fadeIn * rate, down = fadeOut * rate;
 	return {
 		rate,
-		channels: channels.map((channel) => channel.map((sample, index) =>
-			sample * Math.min(up ? index / up : 1, down ? (length - index - 1) / down : 1, 1))),
+		channels: channels.map((channel) => {
+			const output = channel.slice();
+			// Where both fades overlap, the quieter one counts.
+			for (let index = 0; index < length && index < up; index++) output[index] = channel[index] * Math.min(index / up, down ? (length - index - 1) / down : 1, 1);
+			for (let index = Math.max(0, Math.ceil(up), Math.floor(length - 1 - down)); down && index < length; index++) output[index] = channel[index] * Math.min((length - index - 1) / down, 1);
+			return output;
+		}),
 	};
 }
 

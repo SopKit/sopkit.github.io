@@ -26,7 +26,7 @@ A voice has a pitch and also a colour, which comes from the size of the mouth an
 
 Shifting is done by stretching the sound and then playing it at another rate. Sharp attacks lose some of their snap in the first step, so a drum loop suffers more than a string pad. With large downward shifts the highest part of the sound goes missing, because nothing above the original top is there to move down.
 
-For a single voice without music, Speech only keeps consonants clearer. For a full song leave Music or mixed sound. A four-minute stereo song needed about 13 seconds on our test computer. The longest file is about 75 minutes of stereo, and half of that for a shift of an octave up.`,
+For a single voice without music, Speech only keeps consonants clearer. For a full song leave Music or mixed sound. A four-minute stereo song needed about 7 seconds on our test computer. The longest file is about 75 minutes of stereo, and half of that for a shift of an octave up.`,
 	features: [
 		"Shifts by up to 24 semitones up or down",
 		"Accepts fractions of a semitone for fine tuning",

@@ -34,12 +34,9 @@ export async function joinSounds(sounds: (Sound & { name: string })[], { gap = 0
 			// A mono file goes to left and right. Extra surround channels stay silent.
 			const source = sound.channels[channel] ?? (sound.channels.length === 1 && channel < 2 ? sound.channels[0] : undefined);
 			if (!source) return;
-			for (let sample = 0; sample < size; sample++) {
-				let gain = 1;
-				if (sample < fadeIn) gain = Math.sin(((sample + 0.5) / fadeIn) * (Math.PI / 2));
-				else if (sample >= size - fadeOut) gain = Math.sin(((size - sample - 0.5) / fadeOut) * (Math.PI / 2));
-				output[from + sample] += source[sample] * gain;
-			}
+			for (let sample = 0; sample < fadeIn; sample++) output[from + sample] += source[sample] * Math.sin(((sample + 0.5) / fadeIn) * (Math.PI / 2));
+			output.set(source.subarray(fadeIn, size - fadeOut), from + fadeIn);
+			for (let sample = size - fadeOut; sample < size; sample++) output[from + sample] += source[sample] * Math.sin(((size - sample - 0.5) / fadeOut) * (Math.PI / 2));
 		});
 	});
 	return { rate, channels, parts: sounds.map((sound, index) => ({ name: sound.name, start: starts[index] / rate, seconds: ready[index].channels[0].length / rate })) };

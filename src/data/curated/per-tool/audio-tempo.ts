@@ -19,7 +19,7 @@ To hit an exact length, divide the old length by the one you need. A 95-second c
 
 Changing speed without changing pitch means cutting the sound into short overlapping pieces and laying them closer together or further apart. The two choices under Sound type do this differently.
 
-Speech only looks for places where the voice wave lines up, and joins the pieces there. Consonants stay crisp. It suits one speaker, and it is the faster of the two: a four-minute stereo file took about 2.5 seconds.
+Speech only looks for places where the voice wave lines up, and joins the pieces there. Consonants stay crisp. It suits one speaker, and it is the faster of the two: a four-minute stereo file took about 2 seconds.
 
 Music or mixed sound splits every piece into its frequencies and lines each of them up. Chords and several instruments stay clean, which the speech method cannot do. The same file took around 10 seconds. The price is that drum hits become a little softer, and you hear this most below about 0.7.
 
@@ -31,7 +31,7 @@ The test file was 10 seconds long, with 440 Hz on the left and 1,000 Hz on the r
 
 Small changes are hard to hear. From 0.8 to 1.3 most recordings sound natural. Far outside that range, smearing on slow music and swallowed syllables on fast speech are to be expected from any method.
 
-If you want the old tape effect, where faster also means higher, Change Audio Speed does that. To move the pitch and keep the length, use Pitch Shifter. Up to about 75 minutes of stereo fit in memory, and less when you slow the file down: at 0.5 the limit is about 37 minutes. An hour at 1.25 took just under three minutes on our test computer.`,
+If you want the old tape effect, where faster also means higher, Change Audio Speed does that. To move the pitch and keep the length, use Pitch Shifter. Up to about 75 minutes of stereo fit in memory, and less when you slow the file down: at 0.5 the limit is about 37 minutes. An hour at 1.25 took about 50 seconds on our test computer.`,
 	features: [
 		"Speeds from 0.25 to 4 in steps of 0.01",
 		"Pitch held within 2 cents in our tests",

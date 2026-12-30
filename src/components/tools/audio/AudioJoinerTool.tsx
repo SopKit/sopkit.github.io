@@ -70,7 +70,7 @@ export default function AudioJoinerTool() {
 			setStep("Joining");
 			const joined = await joinSounds(sounds, between === "gap" ? { gap: length } : { crossfade: length }, controller.signal);
 			const { keepBelowFullScale } = await import("@/lib/audio/dsp");
-			const file = await soundFile(keepBelowFullScale(joined), format, "joined-audio", controller.signal);
+			const file = await soundFile(keepBelowFullScale(joined), format, "joined-audio", controller.signal, (share) => setStep(`Saving, ${Math.round(share * 100)}%`));
 			setParts(joined.parts.map((part) => `${preciseClock(part.start)}  ${part.name}`));
 			showResult(file);
 			trackToolAction("audio-joiner", "complete");

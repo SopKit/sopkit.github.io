@@ -40,17 +40,22 @@ export function integratedLoudness({ rate, channels }: Sound): number | undefine
 	channels.forEach((samples, channel) => {
 		const weight = weights[channel] ?? 0;
 		if (!weight) return;
+		const [shelfA1, shelfA2] = shelf.a, [shelfB0, shelfB1, shelfB2] = shelf.b, [passA1, passA2] = pass.a;
 		let a1 = 0, a2 = 0, b1 = 0, b2 = 0;
-		for (let index = 0; index < steps * step; index++) {
-			const first = samples[index] - shelf.a[0] * a1 - shelf.a[1] * a2;
-			const middle = shelf.b[0] * first + shelf.b[1] * a1 + shelf.b[2] * a2;
-			a2 = a1;
-			a1 = first;
-			const second = middle - pass.a[0] * b1 - pass.a[1] * b2;
-			const output = second - 2 * b1 + b2;
-			b2 = b1;
-			b1 = second;
-			energy[(index / step) | 0] += weight * output * output;
+		for (let block = 0; block < steps; block++) {
+			let sum = energy[block];
+			for (let index = block * step; index < (block + 1) * step; index++) {
+				const first = samples[index] - shelfA1 * a1 - shelfA2 * a2;
+				const middle = shelfB0 * first + shelfB1 * a1 + shelfB2 * a2;
+				a2 = a1;
+				a1 = first;
+				const second = middle - passA1 * b1 - passA2 * b2;
+				const output = second - 2 * b1 + b2;
+				b2 = b1;
+				b1 = second;
+				sum += weight * output * output;
+			}
+			energy[block] = sum;
 		}
 	});
 	const blocks: number[] = [];

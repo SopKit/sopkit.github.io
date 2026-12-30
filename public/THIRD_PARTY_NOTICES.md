@@ -68,7 +68,7 @@ The MediaPipe Authors at Google released `@mediapipe/tasks-vision` (v0.10.35) an
 
 ## 4. Key Browser Processing Dependencies
 
-- `@breezystack/lamejs` — LGPL-3.0-or-later (dynamically loaded on-demand in client browser for MP3 encoding)
+- `@breezystack/lamejs` (LAME in JavaScript, <https://lame.sourceforge.net>) — LGPL-3.0-or-later (dynamically loaded on-demand in client browser for MP3 encoding). SopKit uses a changed copy, made faster in December 2026. Its source, with a list of the changes, is in `src/lib/engines/lame/`, under the same licence.
 - `@jspawn/qpdf-wasm` & `qpdf` — Apache-2.0
 - `@jsquash/avif`, `@jsquash/jpeg`, `@jsquash/jxl`, `@jsquash/oxipng`, `@jsquash/qoi` — Apache-2.0 / BSD-3-Clause / Mozilla-2.0
 - `pdfjs-dist` — Apache-2.0
