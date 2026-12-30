@@ -7,9 +7,11 @@ import {
 	XCircle,
 	Zap,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { SERVER_SILENT, SOPKIT_MEDIA_API_URL } from "@/constants/config";
+import { ProblemNote, WaitNote } from "@/components/tools/shared/server-answer";
+import { askServer } from "@/lib/server-api/client";
+import { asProblem, type ServerProblem } from "@/lib/server-api/problem";
 import { safeExternalHref } from "@/lib/safe-external-url";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -406,12 +408,19 @@ const CHECK_DESCRIPTIONS = [
 	"Plus, in paste-HTML mode: viewport, lang, charset, favicon, internal/external links, JSON-LD, hreflang, doctype",
 ];
 
+const WAIT_STEPS = [
+	[0, "Our server is opening the page."],
+	[4, "The page is slow. Our server waits 12 seconds at each address."],
+] as const;
+
 export default function SeoToolkit() {
 	const [url, setUrl] = useState("");
 	const [pastedHtml, setPastedHtml] = useState("");
 	const [isAnalyzing, setIsAnalyzing] = useState(false);
 	const [auditData, setAuditData] = useState<AuditData | null>(null);
-	const [error, setError] = useState<string | null>(null);
+	const [problem, setProblem] = useState<ServerProblem | null>(null);
+	const request = useRef<AbortController | null>(null);
+	useEffect(() => () => request.current?.abort(), []);
 
 	const handleAnalyze = async (e: React.FormEvent) => {
 		e.preventDefault();
@@ -427,15 +436,13 @@ export default function SeoToolkit() {
 			toast.error("That does not look like a valid URL");
 			return;
 		}
+		request.current?.abort();
+		const controller = new AbortController();
+		request.current = controller;
 		setIsAnalyzing(true);
-		setError(null);
+		setProblem(null);
 		try {
-			const base = SOPKIT_MEDIA_API_URL.replace(/\/+$/, "");
-			const res = await fetch(
-				`${base}/v1/net/meta?url=${encodeURIComponent(parsed.href)}`,
-			);
-			const data = (await res.json().catch(() => ({}))) as {
-				error?: string;
+			const data = await askServer<{
 				finalUrl?: string;
 				status?: number;
 				elapsedMs?: number;
@@ -452,10 +459,7 @@ export default function SeoToolkit() {
 				imageCount?: number;
 				imgsWithAlt?: number;
 				wordCount?: number;
-			};
-			if (!res.ok || data.error) {
-				throw new Error(data.error || `Inspection failed (HTTP ${res.status})`);
-			}
+			}>({ path: `/v1/net/meta?url=${encodeURIComponent(parsed.href)}`, kind: "net", target: parsed.host, signal: controller.signal });
 			setAuditData(
 				auditFromFacts({
 					source: "api",
@@ -479,13 +483,9 @@ export default function SeoToolkit() {
 				}),
 			);
 		} catch (err) {
-			setError(
-				err instanceof TypeError
-					? `${SERVER_SILENT} You can also paste the page HTML below: that is read in your browser.`
-					: `Could not read that page: ${err instanceof Error ? err.message : "no answer"}. The site may block our server. You can paste the page HTML below instead: that is read in your browser.`,
-			);
+			if (!controller.signal.aborted) setProblem(asProblem(err));
 		} finally {
-			setIsAnalyzing(false);
+			if (request.current === controller) setIsAnalyzing(false);
 		}
 	};
 
@@ -494,7 +494,7 @@ export default function SeoToolkit() {
 			toast.error("Paste some HTML first");
 			return;
 		}
-		setError(null);
+		setProblem(null);
 		setAuditData(auditFromFacts(factsFromHtml(pastedHtml, url)));
 	};
 
@@ -655,11 +655,8 @@ export default function SeoToolkit() {
 					The URL is fetched by the SopKit page inspector and checked against
 					the real markup it returns.
 				</p>
-				{error && (
-					<p className="text-sm text-destructive" role="alert">
-						{error}
-					</p>
-				)}
+				<WaitNote isWaiting={isAnalyzing} steps={WAIT_STEPS} />
+				{problem && <ProblemNote problem={problem}>You can also paste the HTML of the page below. That is read in your browser.</ProblemNote>}
 			</div>
 
 			<Card className="p-6 space-y-3">

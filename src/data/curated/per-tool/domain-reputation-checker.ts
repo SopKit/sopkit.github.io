@@ -41,7 +41,7 @@ If the domain is your own and appears on the list, look for a hacked page or a f
 		name: "How to check a domain's age and reputation",
 		steps: [
 			{ name: "Enter the name", text: "Type it under Domain name, or paste the address of a page." },
-			{ name: "Check Domain", text: "Press the button. Registration data can take up to half a minute." },
+			{ name: "Check Domain", text: "Press the button. Registration data can take up to 10 seconds." },
 			{ name: "Read the notes", text: "The upper box holds what deserves attention, such as New or Listed." },
 			{ name: "Compare the story", text: "Hold Registered on against what the website says about its history." },
 		],

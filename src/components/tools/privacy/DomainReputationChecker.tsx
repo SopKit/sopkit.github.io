@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import { Globe } from "lucide-react";
-import { SOPKIT_MEDIA_API_URL } from "@/constants/config";
 import { ToolField, ToolPanel, ToolSectionTitle, ToolShell } from "@/components/tools/shared/design-system";
-import { ErrorText, Facts } from "@/components/tools/shared/small-tool-kit";
+import { ProblemNote, WaitNote } from "@/components/tools/shared/server-answer";
+import { Facts } from "@/components/tools/shared/small-tool-kit";
 import { Button } from "@/components/ui/button";
 import { askMalwareFilter, type FilterVerdict } from "@/lib/privacy/dns-filter";
 import { hostFrom, splitHost } from "@/lib/privacy/host";
+import { askServer } from "@/lib/server-api/client";
+import { asProblem, ServerProblem } from "@/lib/server-api/problem";
 import { Finding, Findings, useRequest, type Tone } from "./parts";
 
 interface ApiAnswer {
@@ -16,13 +18,14 @@ interface ApiAnswer {
 	expiresDate: string | null;
 	ageDays: number | null;
 	dns: { a: string[]; aaaa: string[]; mx: string[]; ns: string[]; hasSpf: boolean; hasDmarc: boolean };
-	error?: string;
 }
 interface Answers {
 	host: string;
 	registered: string;
 	sharedHost: string | null;
 	facts: ApiAnswer | null;
+	/** Why there are no facts. */
+	factsProblem: ServerProblem | null;
 	filter: FilterVerdict | null;
 }
 interface Note {
@@ -61,38 +64,42 @@ function notesFor({ host, registered, sharedHost, facts, filter }: Answers, now:
 	return out;
 }
 
+const WAIT_STEPS = [
+	[0, "Looking up the domain."],
+	[4, "Waiting for the registration data. This can take 10 seconds."],
+] as const;
+
 export default function DomainReputationChecker() {
 	const [domain, setDomain] = useState("");
 	const [outcome, setOutcome] = useState<Outcome | null>(null);
-	const [error, setError] = useState<string | null>(null);
+	const [problem, setProblem] = useState<ServerProblem | null>(null);
 	const { busy, run, cancel } = useRequest(30);
 
 	const check = (raw: string) => {
 		setOutcome(null);
-		setError(null);
+		setProblem(null);
 		cancel();
 		const read = hostFrom(raw);
 		if ("error" in read) {
-			setError(read.error);
+			setProblem(new ServerProblem(read.error));
 			return;
 		}
 		const { registered, sharedHost } = splitHost(read.host);
 		void run(
 			async (signal): Promise<Outcome> => {
 				const [facts, filter] = await Promise.allSettled([
-					fetch(`${SOPKIT_MEDIA_API_URL.replace(/\/+$/, "")}/v1/net/domain?domain=${encodeURIComponent(registered)}`, { signal }).then(async (response) => {
-						const data = (await response.json()) as ApiAnswer;
-						if (!response.ok || data.error || !data.dns) throw new Error(data.error || `HTTP ${response.status}`);
+					askServer<ApiAnswer>({ path: `/v1/net/domain?domain=${encodeURIComponent(registered)}`, kind: "net", target: registered, signal }).then((data) => {
+						if (!data?.dns) throw new ServerProblem("Our server sent an incomplete answer. Try again in a few minutes.");
 						return data;
 					}),
 					askMalwareFilter(read.host, signal),
 				]);
 				if (facts.status === "rejected" && filter.status === "rejected") throw facts.reason;
-				const answers: Answers = { host: read.host, registered, sharedHost, facts: facts.status === "fulfilled" ? facts.value : null, filter: filter.status === "fulfilled" ? filter.value : null };
+				const answers: Answers = { host: read.host, registered, sharedHost, facts: facts.status === "fulfilled" ? facts.value : null, factsProblem: facts.status === "rejected" ? asProblem(facts.reason) : null, filter: filter.status === "fulfilled" ? filter.value : null };
 				return { ...answers, notes: notesFor(answers, Date.now()) };
 			},
 			setOutcome,
-			(reason) => setError(reason === "slow" ? "The lookup took more than 30 seconds. Try again." : "Neither our server nor Cloudflare could be reached. Check your connection and try again."),
+			(reason, e) => setProblem(reason === "slow" ? new ServerProblem("The lookup took more than 30 seconds. Try again.") : asProblem(e)),
 		);
 	};
 
@@ -129,10 +136,8 @@ export default function DomainReputationChecker() {
 						</Button>
 					</div>
 				</form>
-				<p role="status" className="text-sm">
-					{busy ? "Looking up the domain" : outcome ? `Result for ${outcome.host}.` : ""}
-				</p>
-				{error && <ErrorText>{error}</ErrorText>}
+				<WaitNote isWaiting={busy} steps={WAIT_STEPS} done={outcome ? `Result for ${outcome.host}.` : ""} />
+				{problem && <ProblemNote problem={problem} />}
 			</ToolPanel>
 			{outcome && (
 				<ToolPanel>
@@ -145,7 +150,12 @@ export default function DomainReputationChecker() {
 					</Findings>
 				</ToolPanel>
 			)}
-			{outcome && !facts && <ErrorText>Our server did not return the registration data for {outcome.registered}. Try again in a minute.</ErrorText>}
+			{outcome?.factsProblem && (
+				<ToolPanel>
+					<ToolSectionTitle title={`No registration data for ${outcome.registered}`} />
+					<ProblemNote problem={outcome.factsProblem} />
+				</ToolPanel>
+			)}
 			{outcome && facts && (outcome.filter !== "no-such-name" || facts.createdDate) && (
 				<ToolPanel>
 					<ToolSectionTitle title={`Public records of ${outcome.registered}`} />
