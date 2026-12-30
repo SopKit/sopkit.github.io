@@ -42,7 +42,7 @@ If you plan to edit the sound afterwards, take it out as WAV or as the original 
 		"Converts a whole list and keeps going when one file fails",
 		"Names the sound format when the browser cannot decode a file",
 		"Reads only the sound track of large MP4, MOV and MKV videos",
-		"Keeps 44.1, 48 and 32 kHz as they are, or converts to 44.1 or 48 kHz",
+		"Keeps 44.1, 48 and 32 kHz as they are from 128 kbps up, and lowers the rate at 64 and 96 kbps, where the sound is better for it",
 		"A progress bar per file, a player to check each result, and one ZIP for all",
 	],
 	howToUse: {

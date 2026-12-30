@@ -38,13 +38,13 @@ import {
 	ToolSectionTitle,
 	ToolShell,
 } from "@/components/tools/shared/design-system";
-import { assembleGif, encodeGifFrame, encodeGifHeader } from "@/lib/gif/encode-gif";
 import {
 	drawFrameToImageData,
 	hexToRgb,
 	loadImageElement,
 	type FitMode,
 } from "@/lib/gif/draw-frame";
+import { makeGif } from "@/lib/gif/make-gif";
 
 /* ------------------------------------------------------------------ */
 /* Constants & types                                                   */
@@ -91,8 +91,6 @@ const clampDimension = (value: number): number =>
 	Math.min(DIMENSION_MAX, Math.max(DIMENSION_MIN, Math.round(value)));
 
 const formatKb = (bytes: number): string => `${(bytes / 1024).toFixed(1)} KB`;
-
-const yieldToBrowser = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
 
 /** Default output size: natural size scaled so the longest side is ≤ DEFAULT_MAX_SIDE. */
 function defaultOutputSize(width: number, height: number): { width: number; height: number } {
@@ -206,6 +204,7 @@ export default function GifGeneratorTool() {
 	const framesRef = useRef<Frame[]>([]);
 	const resultUrlRef = useRef<string | null>(null);
 	const sizeInitializedRef = useRef(false);
+	const jobRef = useRef<AbortController | null>(null);
 
 	useEffect(() => {
 		framesRef.current = frames;
@@ -215,6 +214,7 @@ export default function GifGeneratorTool() {
 	}, [result]);
 	useEffect(() => {
 		return () => {
+			jobRef.current?.abort();
 			framesRef.current.forEach((frame) => URL.revokeObjectURL(frame.url));
 			if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
 		};
@@ -379,29 +379,30 @@ export default function GifGeneratorTool() {
 			toast.error(`Add at least ${MIN_FRAMES} frames to build an animation.`);
 			return;
 		}
+		const job = new AbortController();
+		jobRef.current = job;
 		setIsGenerating(true);
 		setProgress(0);
 		clearResult();
 		try {
 			const canvas = document.createElement("canvas");
-			const header = encodeGifHeader(width, height, loop);
-			const backgroundRgb = hexToRgb(background);
-			const chunks: Uint8Array[] = [];
-			for (let i = 0; i < frames.length; i++) {
-				const image = await loadImageElement(frames[i].url);
-				const pixels = drawFrameToImageData(canvas, image, width, height, fitMode, isTransparent ? null : background);
-				chunks.push(
-					encodeGifFrame(
-						{ rgba: pixels.data, width, height },
-						{ delayMs, maxColors: Number(maxColors), dither, background: backgroundRgb, transparent: isTransparent },
-					),
-				);
-				setProgress(Math.round(((i + 1) / frames.length) * 100));
-				await yieldToBrowser();
-			}
-			const bytes = assembleGif(header, chunks);
-			const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
-			const blob = new Blob([buffer], { type: "image/gif" });
+			const bytes = await makeGif({
+				count: frames.length,
+				width,
+				height,
+				loop,
+				options: { delayMs, maxColors: Number(maxColors), dither, background: hexToRgb(background), transparent: isTransparent },
+				draw: async (index) => {
+					const image = await loadImageElement(frames[index].url);
+					// Unpacks a large photo beside the page. Drawing does the same, but holds the page up.
+					await image.decode().catch(() => undefined);
+					const { data } = drawFrameToImageData(canvas, image, width, height, fitMode, isTransparent ? null : background);
+					return { rgba: data, width, height };
+				},
+				signal: job.signal,
+				onProgress: (done) => setProgress(Math.round((done / frames.length) * 100)),
+			});
+			const blob = new Blob([bytes as BlobPart], { type: "image/gif" });
 			setResult({
 				url: URL.createObjectURL(blob),
 				bytes: blob.size,
@@ -412,6 +413,7 @@ export default function GifGeneratorTool() {
 			});
 			toast.success("GIF ready.");
 		} catch (error) {
+			if (job.signal.aborted) return;
 			const message = error instanceof Error ? error.message : "Unexpected error";
 			toast.error(`GIF encoding failed: ${message}`);
 		} finally {
@@ -695,8 +697,12 @@ export default function GifGeneratorTool() {
 								</p>
 							)}
 							{isGenerating && (
-								<div className="mt-3">
+								<div className="mt-3 space-y-3">
 									<Progress value={progress} aria-label="GIF encoding progress" />
+									<Button type="button" variant="outline" className="w-full" onClick={() => jobRef.current?.abort()}>
+										<XIcon aria-hidden="true" className="h-4 w-4" />
+										Cancel
+									</Button>
 								</div>
 							)}
 						</div>

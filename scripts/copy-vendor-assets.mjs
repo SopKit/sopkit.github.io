@@ -103,6 +103,8 @@ const ASSETS = [
 
 	// SHA-2 and SHA-3 for large files (source, version and build command in wasm-src/sums/sums.blood)
 	["wasm-src/sums/sums.wasm", "public/vendor/blood/sums.wasm", false],
+	// GIF frame encoder (source, version and build command in wasm-src/gif/README.md)
+	["wasm-src/gif/gif.wasm", "public/vendor/blood/gif.wasm", false],
 
 	// @jsquash WASM image codecs
 	["node_modules/@jsquash/avif/codec/dec/avif_dec.wasm", "public/vendor/jsquash/avif_dec.wasm", true],

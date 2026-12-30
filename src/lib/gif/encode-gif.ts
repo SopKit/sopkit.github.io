@@ -63,342 +63,368 @@ export interface EncodeGifOptions {
 	transparent?: boolean;
 }
 
+/** The settings of one frame. */
+export type GifFrameOptions = Pick<EncodeGifOptions, "delayMs" | "maxColors" | "dither" | "background" | "transparent">;
+
 const MAX_CODE_TABLE = 4096;
 const MAX_CODE_BITS = 12;
 const ALPHA_THRESHOLD = 128;
 const DEFAULT_BACKGROUND: RgbTriple = [255, 255, 255];
-
-/* ------------------------------------------------------------------ */
-/* Byte writer                                                         */
-/* ------------------------------------------------------------------ */
-
-class ByteWriter {
-	private buffer: Uint8Array;
-	private length = 0;
-
-	constructor(initialCapacity = 1024) {
-		this.buffer = new Uint8Array(initialCapacity);
-	}
-
-	private ensure(extra: number): void {
-		const needed = this.length + extra;
-		if (needed <= this.buffer.length) return;
-		let capacity = this.buffer.length * 2;
-		while (capacity < needed) capacity *= 2;
-		const next = new Uint8Array(capacity);
-		next.set(this.buffer.subarray(0, this.length));
-		this.buffer = next;
-	}
-
-	byte(value: number): void {
-		this.ensure(1);
-		this.buffer[this.length++] = value & 0xff;
-	}
-
-	uint16(value: number): void {
-		this.byte(value & 0xff);
-		this.byte((value >> 8) & 0xff);
-	}
-
-	bytes(values: Uint8Array | number[]): void {
-		this.ensure(values.length);
-		this.buffer.set(values, this.length);
-		this.length += values.length;
-	}
-
-	ascii(text: string): void {
-		for (let i = 0; i < text.length; i++) this.byte(text.charCodeAt(i));
-	}
-
-	toUint8Array(): Uint8Array {
-		return this.buffer.slice(0, this.length);
-	}
-}
+/** Marks a free place in the tables below. No colour and no LZW entry has all bits set. */
+const FREE = 0xffffffff;
 
 /* ------------------------------------------------------------------ */
 /* Quantisation                                                        */
 /* ------------------------------------------------------------------ */
 
-interface ColorEntry {
-	r: number;
-	g: number;
-	b: number;
-	count: number;
-}
+// Colours are whole numbers, 0xRRGGBB, and live in typed arrays: a photo has more than 100,000 of them.
 
 const packRgb = (r: number, g: number, b: number): number => (r << 16) | (g << 8) | b;
 
-/** Replaces transparent pixels with the background and returns opaque rgb per pixel. */
-function compositeToRgb(
-	rgba: Uint8ClampedArray | Uint8Array,
-	pixelCount: number,
-	background: RgbTriple,
-): Uint8Array {
-	const rgb = new Uint8Array(pixelCount * 3);
-	for (let p = 0, s = 0, d = 0; p < pixelCount; p++, s += 4, d += 3) {
-		if (rgba[s + 3] < ALPHA_THRESHOLD) {
-			rgb[d] = background[0];
-			rgb[d + 1] = background[1];
-			rgb[d + 2] = background[2];
-		} else {
-			rgb[d] = rgba[s];
-			rgb[d + 1] = rgba[s + 1];
-			rgb[d + 2] = rgba[s + 2];
+/** Spreads numbers over a table of 2^bits places. */
+const placeOf = (value: number, bits: number): number => Math.imul(value, 0x9e3779b1) >>> (32 - bits);
+
+interface ColorCounts {
+	/** In the order in which they first appear in the picture. */
+	colors: Uint32Array;
+	counts: Uint32Array;
+}
+
+/** Counts the colours. See-through pixels count as `background`, or not at all when that is null. */
+function countColors(rgba: Uint8ClampedArray | Uint8Array, pixelCount: number, background: number | null): ColorCounts {
+	let bits = 12;
+	while (bits < 25 && 2 ** bits < pixelCount * 2) bits++;
+	const mask = 2 ** bits - 1;
+	const entries = new Uint32Array(2 ** bits).fill(FREE);
+	let colors = new Uint32Array(Math.min(pixelCount, 1 << 16));
+	let counts = new Uint32Array(colors.length);
+	let size = 0;
+	// Neighbours often share a colour, so the last one is looked at first.
+	let last = -1;
+	let lastEntry = 0;
+	for (let p = 0, s = 0; p < pixelCount; p++, s += 4) {
+		let color: number;
+		if (rgba[s + 3] >= ALPHA_THRESHOLD) color = packRgb(rgba[s], rgba[s + 1], rgba[s + 2]);
+		else if (background === null) continue;
+		else color = background;
+		if (color === last) {
+			counts[lastEntry]++;
+			continue;
 		}
+		let place = placeOf(color, bits);
+		let entry = entries[place];
+		while (entry !== FREE && colors[entry] !== color) {
+			place = (place + 1) & mask;
+			entry = entries[place];
+		}
+		if (entry === FREE) {
+			if (size === colors.length) {
+				colors = enlarge(colors);
+				counts = enlarge(counts);
+			}
+			entry = size++;
+			entries[place] = entry;
+			colors[entry] = color;
+		}
+		counts[entry]++;
+		last = color;
+		lastEntry = entry;
 	}
-	return rgb;
+	return { colors: colors.subarray(0, size), counts: counts.subarray(0, size) };
 }
 
-function buildHistogram(rgb: Uint8Array): ColorEntry[] {
-	const counts = new Map<number, number>();
-	for (let i = 0; i < rgb.length; i += 3) {
-		const key = packRgb(rgb[i], rgb[i + 1], rgb[i + 2]);
-		counts.set(key, (counts.get(key) ?? 0) + 1);
-	}
-	const entries: ColorEntry[] = [];
-	counts.forEach((count, key) => {
-		entries.push({ r: (key >> 16) & 0xff, g: (key >> 8) & 0xff, b: key & 0xff, count });
-	});
-	return entries;
+function enlarge(values: Uint32Array<ArrayBuffer>): Uint32Array<ArrayBuffer> {
+	const next = new Uint32Array(values.length * 2);
+	next.set(values);
+	return next;
 }
 
-type Channel = "r" | "g" | "b";
-
+/** Colours `from` up to, not including, `to`, and the channel that varies most among them. */
 interface ColorBox {
-	entries: ColorEntry[];
+	from: number;
+	to: number;
 	range: number;
-	channel: Channel;
+	/** Bits below the channel in 0xRRGGBB. */
+	shift: number;
 }
 
-function measureBox(entries: ColorEntry[]): ColorBox {
+function measureBox(colors: Uint32Array, from: number, to: number): ColorBox {
 	let rMin = 255, rMax = 0, gMin = 255, gMax = 0, bMin = 255, bMax = 0;
-	for (const e of entries) {
-		if (e.r < rMin) rMin = e.r;
-		if (e.r > rMax) rMax = e.r;
-		if (e.g < gMin) gMin = e.g;
-		if (e.g > gMax) gMax = e.g;
-		if (e.b < bMin) bMin = e.b;
-		if (e.b > bMax) bMax = e.b;
+	for (let i = from; i < to; i++) {
+		const r = colors[i] >> 16;
+		const g = (colors[i] >> 8) & 0xff;
+		const b = colors[i] & 0xff;
+		if (r < rMin) rMin = r;
+		if (r > rMax) rMax = r;
+		if (g < gMin) gMin = g;
+		if (g > gMax) gMax = g;
+		if (b < bMin) bMin = b;
+		if (b > bMax) bMax = b;
 	}
 	const rRange = rMax - rMin;
 	const gRange = gMax - gMin;
 	const bRange = bMax - bMin;
 	// Green carries the most luminance; prefer it on ties.
-	if (gRange >= rRange && gRange >= bRange) return { entries, range: gRange, channel: "g" };
-	if (rRange >= bRange) return { entries, range: rRange, channel: "r" };
-	return { entries, range: bRange, channel: "b" };
+	if (gRange >= rRange && gRange >= bRange) return { from, to, range: gRange, shift: 8 };
+	if (rRange >= bRange) return { from, to, range: rRange, shift: 16 };
+	return { from, to, range: bRange, shift: 0 };
 }
 
-/** Splits a box at its population median along its widest channel. */
-function splitBox(box: ColorBox): [ColorBox, ColorBox] | null {
-	if (box.entries.length < 2 || box.range === 0) return null;
-	const channel = box.channel;
-	const sorted = [...box.entries].sort((a, b) => a[channel] - b[channel]);
-	const total = sorted.reduce((sum, e) => sum + e.count, 0);
-	let running = 0;
-	let cut = 0;
-	for (let i = 0; i < sorted.length - 1; i++) {
-		running += sorted[i].count;
-		if (running * 2 >= total) {
-			cut = i + 1;
-			break;
-		}
-	}
-	if (cut === 0) cut = Math.ceil(sorted.length / 2);
-	return [measureBox(sorted.slice(0, cut)), measureBox(sorted.slice(cut))];
-}
-
-function averageColor(entries: ColorEntry[]): RgbTriple {
-	let r = 0, g = 0, b = 0, n = 0;
-	for (const e of entries) {
-		r += e.r * e.count;
-		g += e.g * e.count;
-		b += e.b * e.count;
-		n += e.count;
-	}
-	if (n === 0) return [0, 0, 0];
-	return [Math.round(r / n), Math.round(g / n), Math.round(b / n)];
-}
-
-/** Median-cut: repeatedly split the box with the widest colour range. */
-function medianCutPalette(entries: ColorEntry[], maxColors: number): Uint8Array {
-	if (entries.length <= maxColors) {
-		const exact = new Uint8Array(entries.length * 3);
-		entries.forEach((e, i) => {
-			exact[i * 3] = e.r;
-			exact[i * 3 + 1] = e.g;
-			exact[i * 3 + 2] = e.b;
-		});
-		return exact;
-	}
-	const boxes: ColorBox[] = [measureBox(entries)];
+/** Median cut: repeatedly splits the box with the widest colour range at its population median. Reorders its input. */
+function medianCutPalette({ colors, counts }: ColorCounts, maxColors: number): Uint32Array {
+	if (colors.length <= maxColors) return colors.slice();
+	const spareColors = new Uint32Array(colors.length);
+	const spareCounts = new Uint32Array(colors.length);
+	const starts = new Uint32Array(257);
+	const boxes = [measureBox(colors, 0, colors.length)];
 	while (boxes.length < maxColors) {
 		let widest = -1;
-		let widestRange = -1;
+		let widestRange = 0;
 		for (let i = 0; i < boxes.length; i++) {
-			if (boxes[i].range > widestRange && boxes[i].entries.length > 1) {
+			if (boxes[i].range > widestRange) {
 				widestRange = boxes[i].range;
 				widest = i;
 			}
 		}
 		if (widest < 0) break;
-		const halves = splitBox(boxes[widest]);
-		if (!halves) break;
-		boxes.splice(widest, 1, halves[0], halves[1]);
-	}
-	const palette = new Uint8Array(boxes.length * 3);
-	boxes.forEach((box, i) => {
-		const [r, g, b] = averageColor(box.entries);
-		palette[i * 3] = r;
-		palette[i * 3 + 1] = g;
-		palette[i * 3 + 2] = b;
-	});
-	return palette;
-}
+		const { from, to, shift } = boxes[widest];
 
-/** Nearest-palette lookup with a memo keyed by packed rgb. */
-class PaletteMatcher {
-	private readonly cache = new Map<number, number>();
-	private readonly count: number;
+		// Counting sort along the channel. Equal values keep their order.
+		starts.fill(0);
+		let total = 0;
+		for (let i = from; i < to; i++) {
+			starts[((colors[i] >> shift) & 0xff) + 1]++;
+			total += counts[i];
+		}
+		for (let value = 1; value < 257; value++) starts[value] += starts[value - 1];
+		for (let i = from; i < to; i++) {
+			const at = starts[(colors[i] >> shift) & 0xff]++;
+			spareColors[at] = colors[i];
+			spareCounts[at] = counts[i];
+		}
+		colors.set(spareColors.subarray(0, to - from), from);
+		counts.set(spareCounts.subarray(0, to - from), from);
 
-	constructor(private readonly palette: Uint8Array) {
-		this.count = palette.length / 3;
-	}
-
-	nearest(r: number, g: number, b: number): number {
-		const key = packRgb(r, g, b);
-		const cached = this.cache.get(key);
-		if (cached !== undefined) return cached;
-		let best = 0;
-		let bestDistance = Number.POSITIVE_INFINITY;
-		for (let i = 0; i < this.count; i++) {
-			const dr = this.palette[i * 3] - r;
-			const dg = this.palette[i * 3 + 1] - g;
-			const db = this.palette[i * 3 + 2] - b;
-			const distance = dr * dr + dg * dg + db * db;
-			if (distance < bestDistance) {
-				bestDistance = distance;
-				best = i;
-				if (distance === 0) break;
+		let running = 0;
+		let cut = 0;
+		for (let i = from; i < to - 1; i++) {
+			running += counts[i];
+			if (running * 2 >= total) {
+				cut = i + 1;
+				break;
 			}
 		}
-		this.cache.set(key, best);
+		if (cut === 0) cut = from + Math.ceil((to - from) / 2);
+		boxes.splice(widest, 1, measureBox(colors, from, cut), measureBox(colors, cut, to));
+	}
+	return Uint32Array.from(boxes, ({ from, to }) => {
+		let r = 0, g = 0, b = 0, n = 0;
+		for (let i = from; i < to; i++) {
+			const count = counts[i];
+			r += (colors[i] >> 16) * count;
+			g += ((colors[i] >> 8) & 0xff) * count;
+			b += (colors[i] & 0xff) * count;
+			n += count;
+		}
+		return packRgb(Math.round(r / n), Math.round(g / n), Math.round(b / n));
+	});
+}
+
+const MEMO_BITS = 16;
+
+/**
+ * Returns a function that finds the closest palette colour, the first one when
+ * several are equally close. The palette is searched from the wanted green
+ * outwards, so most of it is never looked at.
+ */
+function createMatcher(palette: Uint32Array): (color: number) => number {
+	const count = palette.length;
+	const order = Array.from(palette, (_, i) => i).sort((a, b) => ((palette[a] >> 8) & 0xff) - ((palette[b] >> 8) & 0xff) || a - b);
+	const reds = Int32Array.from(order, (i) => palette[i] >> 16);
+	const greens = Int32Array.from(order, (i) => (palette[i] >> 8) & 0xff);
+	const blues = Int32Array.from(order, (i) => palette[i] & 0xff);
+	const indexes = Int32Array.from(order);
+	/** First place in the order with at least this much green. */
+	const starts = new Int32Array(256);
+	for (let green = 0, at = 0; green < 256; green++) {
+		while (at < count && greens[at] < green) at++;
+		starts[green] = at;
+	}
+
+	const search = (color: number): number => {
+		const r = color >> 16;
+		const g = (color >> 8) & 0xff;
+		const b = color & 0xff;
+		let best = 0;
+		let bestDistance = 1 << 30;
+		let up = starts[g];
+		let down = up - 1;
+		while (up < count || down >= 0) {
+			if (up < count) {
+				const dg = greens[up] - g;
+				if (dg * dg > bestDistance) up = count;
+				else {
+					const dr = reds[up] - r;
+					const db = blues[up] - b;
+					const distance = dr * dr + dg * dg + db * db;
+					if (distance < bestDistance || (distance === bestDistance && indexes[up] < best)) {
+						bestDistance = distance;
+						best = indexes[up];
+					}
+					up++;
+				}
+			}
+			if (down >= 0) {
+				const dg = greens[down] - g;
+				if (dg * dg > bestDistance) down = -1;
+				else {
+					const dr = reds[down] - r;
+					const db = blues[down] - b;
+					const distance = dr * dr + dg * dg + db * db;
+					if (distance < bestDistance || (distance === bestDistance && indexes[down] < best)) {
+						bestDistance = distance;
+						best = indexes[down];
+					}
+					down--;
+				}
+			}
+		}
 		return best;
-	}
-}
-
-function mapWithoutDither(rgb: Uint8Array, matcher: PaletteMatcher): Uint8Array {
-	const pixelCount = rgb.length / 3;
-	const indices = new Uint8Array(pixelCount);
-	for (let p = 0, s = 0; p < pixelCount; p++, s += 3) {
-		indices[p] = matcher.nearest(rgb[s], rgb[s + 1], rgb[s + 2]);
-	}
-	return indices;
-}
-
-const clampByte = (value: number): number => (value < 0 ? 0 : value > 255 ? 255 : Math.round(value));
-
-/** Floyd–Steinberg: 7/16 right, 3/16 below-left, 5/16 below, 1/16 below-right. */
-function mapWithFloydSteinberg(
-	rgb: Uint8Array,
-	width: number,
-	height: number,
-	palette: Uint8Array,
-	matcher: PaletteMatcher,
-): Uint8Array {
-	const indices = new Uint8Array(width * height);
-	const work = new Float32Array(rgb.length);
-	for (let i = 0; i < rgb.length; i++) work[i] = rgb[i];
-
-	const diffuse = (x: number, y: number, dr: number, dg: number, db: number, weight: number) => {
-		if (x < 0 || x >= width || y >= height) return;
-		const o = (y * width + x) * 3;
-		work[o] += dr * weight;
-		work[o + 1] += dg * weight;
-		work[o + 2] += db * weight;
 	};
 
-	for (let y = 0; y < height; y++) {
-		for (let x = 0; x < width; x++) {
-			const o = (y * width + x) * 3;
-			const r = clampByte(work[o]);
-			const g = clampByte(work[o + 1]);
-			const b = clampByte(work[o + 2]);
-			const index = matcher.nearest(r, g, b);
-			indices[y * width + x] = index;
-			const er = r - palette[index * 3];
-			const eg = g - palette[index * 3 + 1];
-			const eb = b - palette[index * 3 + 2];
-			if (er === 0 && eg === 0 && eb === 0) continue;
-			diffuse(x + 1, y, er, eg, eb, 7 / 16);
-			diffuse(x - 1, y + 1, er, eg, eb, 3 / 16);
-			diffuse(x, y + 1, er, eg, eb, 5 / 16);
-			diffuse(x + 1, y + 1, er, eg, eb, 1 / 16);
-		}
+	// Colour and answer in one number. Black with its right answer is in every place at first, so none counts as empty.
+	const memo = new Uint32Array(2 ** MEMO_BITS).fill(search(0));
+	return (color) => {
+		const place = placeOf(color, MEMO_BITS);
+		const known = memo[place];
+		if (known >>> 8 === color) return known & 0xff;
+		const index = search(color);
+		memo[place] = (color << 8) | index;
+		return index;
+	};
+}
+
+function mapWithoutDither(
+	rgba: Uint8ClampedArray | Uint8Array,
+	pixelCount: number,
+	under: number,
+	nearest: (color: number) => number,
+): Uint8Array {
+	const indices = new Uint8Array(pixelCount);
+	for (let p = 0, s = 0; p < pixelCount; p++, s += 4) {
+		indices[p] = nearest(rgba[s + 3] >= ALPHA_THRESHOLD ? packRgb(rgba[s], rgba[s + 1], rgba[s + 2]) : under);
 	}
 	return indices;
+}
+
+/** Sixteenths to a whole number, half up, kept within 0 to 255. */
+const toLevel = (sixteenths: number): number => {
+	const value = (sixteenths + 8) >> 4;
+	return value < 0 ? 0 : value > 255 ? 255 : value;
+};
+
+/** Floyd–Steinberg: 7/16 right, 3/16 below-left, 5/16 below, 1/16 below-right. The errors are kept in sixteenths. */
+function mapWithFloydSteinberg(
+	rgba: Uint8ClampedArray | Uint8Array,
+	width: number,
+	height: number,
+	under: number,
+	palette: Uint32Array,
+	nearest: (color: number) => number,
+): Uint8Array {
+	const indices = new Uint8Array(width * height);
+	const reds = Int32Array.from(palette, (color) => color >> 16);
+	const greens = Int32Array.from(palette, (color) => (color >> 8) & 0xff);
+	const blues = Int32Array.from(palette, (color) => color & 0xff);
+	const underRed = under >> 16;
+	const underGreen = (under >> 8) & 0xff;
+	const underBlue = under & 0xff;
+	// Errors for this row and the next, with one spare pixel at each end for what falls off the edges.
+	let row = new Int32Array((width + 2) * 3);
+	let below = new Int32Array(row.length);
+	for (let y = 0, p = 0; y < height; y++) {
+		for (let x = 0, at = 3; x < width; x++, p++, at += 3) {
+			const s = p * 4;
+			const solid = rgba[s + 3] >= ALPHA_THRESHOLD;
+			const r = toLevel((solid ? rgba[s] : underRed) * 16 + row[at]);
+			const g = toLevel((solid ? rgba[s + 1] : underGreen) * 16 + row[at + 1]);
+			const b = toLevel((solid ? rgba[s + 2] : underBlue) * 16 + row[at + 2]);
+			const index = nearest(packRgb(r, g, b));
+			indices[p] = index;
+			const er = r - reds[index];
+			const eg = g - greens[index];
+			const eb = b - blues[index];
+			if ((er | eg | eb) === 0) continue;
+			row[at + 3] += er * 7;
+			row[at + 4] += eg * 7;
+			row[at + 5] += eb * 7;
+			below[at - 3] += er * 3;
+			below[at - 2] += eg * 3;
+			below[at - 1] += eb * 3;
+			below[at] += er * 5;
+			below[at + 1] += eg * 5;
+			below[at + 2] += eb * 5;
+			below[at + 3] += er;
+			below[at + 4] += eg;
+			below[at + 5] += eb;
+		}
+		[row, below] = [below, row];
+		below.fill(0);
+	}
+	return indices;
+}
+
+/** Fills in what is missing: a whole number of colours from 2 to 256, the background as 0xRRGGBB. */
+export function frameSettings(options: Partial<QuantizeOptions>) {
+	return {
+		maxColors: Math.min(256, Math.max(2, Math.floor(options.maxColors ?? 256))),
+		dither: options.dither ?? false,
+		background: packRgb(...(options.background ?? DEFAULT_BACKGROUND)),
+		transparent: options.transparent ?? false,
+	};
+}
+
+export function checkFrame({ rgba, width, height }: GifFrameInput): void {
+	if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0) {
+		throw new Error("quantizeFrame: width and height must be positive integers");
+	}
+	if (rgba.length < width * height * 4) {
+		throw new Error("quantizeFrame: rgba buffer is shorter than width * height * 4");
+	}
 }
 
 /**
  * Reduces an RGBA frame to at most `maxColors` colours (median cut) and maps
  * every pixel to a palette index, optionally with Floyd–Steinberg dithering.
- * Pixels with alpha < 128 are composited onto `background`.
+ * Pixels with alpha < 128 are composited onto `background`, or stay see-through
+ * with one palette entry set aside for them.
  */
 export function quantizeFrame(
 	rgba: Uint8ClampedArray | Uint8Array,
 	width: number,
 	height: number,
-	options: QuantizeOptions,
+	options: Partial<QuantizeOptions>,
 ): QuantizedFrame {
-	if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0) {
-		throw new Error("quantizeFrame: width and height must be positive integers");
-	}
+	checkFrame({ rgba, width, height });
 	const pixelCount = width * height;
-	if (rgba.length < pixelCount * 4) {
-		throw new Error("quantizeFrame: rgba buffer is shorter than width * height * 4");
-	}
-	const maxColors = Math.min(256, Math.max(2, Math.floor(options.maxColors)));
-	const background = options.background ?? DEFAULT_BACKGROUND;
-
-	const rgb = compositeToRgb(rgba, pixelCount, background);
-	if (options.transparent) return quantizeTransparent(rgba, rgb, width, height, maxColors, options.dither ?? false);
-	const palette = medianCutPalette(buildHistogram(rgb), maxColors);
-	const matcher = new PaletteMatcher(palette);
-	const indices = options.dither
-		? mapWithFloydSteinberg(rgb, width, height, palette, matcher)
-		: mapWithoutDither(rgb, matcher);
-	return { palette, indices };
-}
-
-/** Like the opaque path, with one palette entry set aside for see-through pixels. */
-function quantizeTransparent(
-	rgba: Uint8ClampedArray | Uint8Array,
-	rgb: Uint8Array,
-	width: number,
-	height: number,
-	maxColors: number,
-	dither: boolean,
-): QuantizedFrame {
-	const pixelCount = width * height;
-	const solid = new Uint8Array(rgb.length);
-	let solidCount = 0;
-	for (let p = 0; p < pixelCount; p++) {
-		if (rgba[p * 4 + 3] < ALPHA_THRESHOLD) continue;
-		solid.set(rgb.subarray(p * 3, p * 3 + 3), solidCount * 3);
-		solidCount++;
-	}
-	const colors = solidCount
-		? medianCutPalette(buildHistogram(solid.subarray(0, solidCount * 3)), Math.max(1, maxColors - 1))
-		: new Uint8Array(3);
-	const transparentIndex = colors.length / 3;
-	const palette = new Uint8Array(colors.length + 3);
-	palette.set(colors);
+	const { maxColors, dither, background, transparent } = frameSettings(options);
+	let colors = medianCutPalette(
+		countColors(rgba, pixelCount, transparent ? null : background),
+		transparent ? Math.max(1, maxColors - 1) : maxColors,
+	);
+	// A frame that is entirely see-through still needs a colour in front of the see-through entry.
+	if (colors.length === 0) colors = new Uint32Array(1);
 	// An exact palette colour under the see-through pixels leaves no rounding error to spread into the edges.
-	for (let p = 0; p < pixelCount; p++) if (rgba[p * 4 + 3] < ALPHA_THRESHOLD) rgb.set(colors.subarray(0, 3), p * 3);
-	const matcher = new PaletteMatcher(colors);
+	const under = transparent ? colors[0] : background;
+	const nearest = createMatcher(colors);
 	const indices = dither
-		? mapWithFloydSteinberg(rgb, width, height, colors, matcher)
-		: mapWithoutDither(rgb, matcher);
+		? mapWithFloydSteinberg(rgba, width, height, under, colors, nearest)
+		: mapWithoutDither(rgba, pixelCount, under, nearest);
+
+	const palette = new Uint8Array((colors.length + (transparent ? 1 : 0)) * 3);
+	colors.forEach((color, i) => palette.set([color >> 16, (color >> 8) & 0xff, color & 0xff], i * 3));
+	if (!transparent) return { palette, indices };
+	const transparentIndex = colors.length;
 	for (let p = 0; p < pixelCount; p++) if (rgba[p * 4 + 3] < ALPHA_THRESHOLD) indices[p] = transparentIndex;
 	return { palette, indices, transparentIndex };
 }
@@ -407,31 +433,8 @@ function quantizeTransparent(
 /* LZW                                                                 */
 /* ------------------------------------------------------------------ */
 
-/** Packs variable-width codes LSB-first into bytes. */
-class BitPacker {
-	private readonly out = new ByteWriter();
-	private accumulator = 0;
-	private bitCount = 0;
-
-	write(code: number, bits: number): void {
-		this.accumulator |= code << this.bitCount;
-		this.bitCount += bits;
-		while (this.bitCount >= 8) {
-			this.out.byte(this.accumulator & 0xff);
-			this.accumulator >>>= 8;
-			this.bitCount -= 8;
-		}
-	}
-
-	finish(): Uint8Array {
-		if (this.bitCount > 0) {
-			this.out.byte(this.accumulator & 0xff);
-			this.accumulator = 0;
-			this.bitCount = 0;
-		}
-		return this.out.toUint8Array();
-	}
-}
+/** At most 4,096 codes are in use, so a quarter of the table. */
+const CODE_TABLE_BITS = 14;
 
 /**
  * GIF variable-length LZW. Emits a clear code first, grows the code size from
@@ -446,62 +449,77 @@ export function lzwEncode(indices: Uint8Array, minCodeSize: number): Uint8Array 
 	}
 	const clearCode = 1 << minCodeSize;
 	const eoiCode = clearCode + 1;
-	const packer = new BitPacker();
-	const table = new Map<number, number>();
-
+	// One code of up to 12 bits per index at worst, a clear code after every 3,800 or so, and the three around them.
+	const out = new Uint8Array(Math.ceil((indices.length + indices.length / 3000 + 4) * 1.5));
+	let length = 0;
+	let held = 0;
+	let heldBits = 0;
 	let codeSize = minCodeSize + 1;
 	let nextCode = eoiCode + 1;
 
-	const reset = () => {
-		table.clear();
-		codeSize = minCodeSize + 1;
-		nextCode = eoiCode + 1;
+	const write = (code: number) => {
+		held |= code << heldBits;
+		heldBits += codeSize;
+		while (heldBits >= 8) {
+			out[length++] = held & 0xff;
+			held >>>= 8;
+			heldBits -= 8;
+		}
 	};
 	const growIfNeeded = () => {
 		if (nextCode >= 1 << codeSize && codeSize < MAX_CODE_BITS) codeSize++;
 	};
 
-	packer.write(clearCode, codeSize);
-	if (indices.length === 0) {
-		packer.write(eoiCode, codeSize);
-		return packer.finish();
-	}
-
-	let prefix = indices[0];
-	for (let i = 1; i < indices.length; i++) {
-		const k = indices[i];
-		const key = (prefix << 8) | k;
-		const existing = table.get(key);
-		if (existing !== undefined) {
-			prefix = existing;
-			continue;
+	write(clearCode);
+	if (indices.length > 0) {
+		// Each entry holds the code before (12 bits), the index after it (8 bits) and the code for both (12 bits).
+		const table = new Uint32Array(2 ** CODE_TABLE_BITS).fill(FREE);
+		const mask = 2 ** CODE_TABLE_BITS - 1;
+		let prefix = indices[0];
+		for (let i = 1; i < indices.length; i++) {
+			const index = indices[i];
+			const key = (prefix << 8) | index;
+			let place = placeOf(key, CODE_TABLE_BITS);
+			let entry = table[place];
+			while (entry !== FREE && entry >>> 12 !== key) {
+				place = (place + 1) & mask;
+				entry = table[place];
+			}
+			if (entry !== FREE) {
+				prefix = entry & 0xfff;
+				continue;
+			}
+			write(prefix);
+			growIfNeeded();
+			if (nextCode < MAX_CODE_TABLE) {
+				table[place] = (key << 12) | nextCode++;
+			} else {
+				write(clearCode);
+				table.fill(FREE);
+				codeSize = minCodeSize + 1;
+				nextCode = eoiCode + 1;
+			}
+			prefix = index;
 		}
-		packer.write(prefix, codeSize);
+		write(prefix);
 		growIfNeeded();
-		if (nextCode < MAX_CODE_TABLE) {
-			table.set(key, nextCode++);
-		} else {
-			packer.write(clearCode, codeSize);
-			reset();
-		}
-		prefix = k;
 	}
-	packer.write(prefix, codeSize);
-	growIfNeeded();
-	packer.write(eoiCode, codeSize);
-	return packer.finish();
+	write(eoiCode);
+	if (heldBits > 0) out[length++] = held & 0xff;
+	return out.subarray(0, length);
 }
 
 /** Splits a byte stream into GIF data sub-blocks (≤255 bytes each) plus the 0x00 terminator. */
 export function packSubBlocks(data: Uint8Array): Uint8Array {
-	const out = new ByteWriter(data.length + Math.ceil(data.length / 255) + 1);
+	const out = new Uint8Array(data.length + Math.ceil(data.length / 255) + 1);
+	let at = 0;
 	for (let offset = 0; offset < data.length; offset += 255) {
-		const chunk = data.subarray(offset, Math.min(offset + 255, data.length));
-		out.byte(chunk.length);
-		out.bytes(chunk);
+		const chunk = data.subarray(offset, offset + 255);
+		out[at++] = chunk.length;
+		out.set(chunk, at);
+		at += chunk.length;
 	}
-	out.byte(0);
-	return out.toUint8Array();
+	return out;
 }
 
 /* ------------------------------------------------------------------ */
@@ -521,6 +539,9 @@ export function delayToCentiseconds(delayMs: number): number {
 	return Math.min(65535, Math.max(0, cs));
 }
 
+const uint16 = (value: number): number[] => [value & 0xff, (value >> 8) & 0xff];
+const ascii = (text: string): number[] => Array.from(text, (letter) => letter.charCodeAt(0));
+
 /** "GIF89a" + logical screen descriptor + optional NETSCAPE2.0 loop block. */
 export function encodeGifHeader(width: number, height: number, loop: boolean | number): Uint8Array {
 	if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0) {
@@ -529,66 +550,35 @@ export function encodeGifHeader(width: number, height: number, loop: boolean | n
 	if (width > 65535 || height > 65535) {
 		throw new Error("encodeGif: dimensions exceed the GIF limit of 65535");
 	}
-	const out = new ByteWriter(64);
-	out.ascii("GIF89a");
-	out.uint16(width);
-	out.uint16(height);
-	// Packed: no global colour table (bit 7 = 0), colour resolution 8 bits (bits 6-4 = 111).
-	out.byte(0x70);
-	out.byte(0); // background colour index
-	out.byte(0); // pixel aspect ratio
+	// Packed: no global colour table (bit 7 = 0), colour resolution 8 bits (bits 6-4 = 111). Then background index and aspect ratio.
+	const header = [...ascii("GIF89a"), ...uint16(width), ...uint16(height), 0x70, 0, 0];
 	if (loop !== false) {
 		const loopCount = loop === true ? 0 : Math.min(65535, Math.max(0, Math.floor(loop)));
-		out.byte(0x21);
-		out.byte(0xff);
-		out.byte(0x0b);
-		out.ascii("NETSCAPE2.0");
-		out.byte(0x03);
-		out.byte(0x01);
-		out.uint16(loopCount);
-		out.byte(0x00);
+		header.push(0x21, 0xff, 0x0b, ...ascii("NETSCAPE2.0"), 0x03, 0x01, ...uint16(loopCount), 0x00);
 	}
-	return out.toUint8Array();
+	return Uint8Array.from(header);
 }
 
 /** Graphic Control Extension + Image Descriptor + local colour table + LZW image data. */
-export function encodeGifFrame(
-	frame: GifFrameInput,
-	options: Pick<EncodeGifOptions, "delayMs" | "maxColors" | "dither" | "background" | "transparent">,
-): Uint8Array {
-	const { palette, indices, transparentIndex } = quantizeFrame(frame.rgba, frame.width, frame.height, {
-		maxColors: options.maxColors ?? 256,
-		dither: options.dither ?? false,
-		background: options.background,
-		transparent: options.transparent,
-	});
+export function encodeGifFrame(frame: GifFrameInput, options: GifFrameOptions): Uint8Array {
+	const { palette, indices, transparentIndex } = quantizeFrame(frame.rgba, frame.width, frame.height, options);
 	const bits = colorTableBits(palette.length / 3);
-	const tableSize = 1 << bits;
 	const minCodeSize = Math.max(2, bits);
-
-	const out = new ByteWriter(indices.length / 2 + tableSize * 3 + 32);
-	// Graphic Control Extension. Opaque frames use disposal 1 (leave in place);
-	// see-through ones use 2 (clear), or the previous frame would show through.
-	out.byte(0x21);
-	out.byte(0xf9);
-	out.byte(0x04);
-	out.byte(transparentIndex === undefined ? 0x04 : 0x09);
-	out.uint16(delayToCentiseconds(options.delayMs));
-	out.byte(transparentIndex ?? 0);
-	out.byte(0x00);
-	// Image Descriptor with a local colour table of 2^bits entries.
-	out.byte(0x2c);
-	out.uint16(0);
-	out.uint16(0);
-	out.uint16(frame.width);
-	out.uint16(frame.height);
-	out.byte(0x80 | (bits - 1));
-	const table = new Uint8Array(tableSize * 3);
-	table.set(palette);
-	out.bytes(table);
-	out.byte(minCodeSize);
-	out.bytes(packSubBlocks(lzwEncode(indices, minCodeSize)));
-	return out.toUint8Array();
+	const head = [
+		// Graphic Control Extension. Opaque frames use disposal 1 (leave in place);
+		// see-through ones use 2 (clear), or the previous frame would show through.
+		0x21, 0xf9, 0x04, transparentIndex === undefined ? 0x04 : 0x09, ...uint16(delayToCentiseconds(options.delayMs)), transparentIndex ?? 0, 0x00,
+		// Image Descriptor with a local colour table of 2^bits entries.
+		0x2c, ...uint16(0), ...uint16(0), ...uint16(frame.width), ...uint16(frame.height), 0x80 | (bits - 1),
+	];
+	const tableEnd = head.length + 3 * 2 ** bits;
+	const blocks = packSubBlocks(lzwEncode(indices, minCodeSize));
+	const out = new Uint8Array(tableEnd + 1 + blocks.length);
+	out.set(head);
+	out.set(palette, head.length);
+	out[tableEnd] = minCodeSize;
+	out.set(blocks, tableEnd + 1);
+	return out;
 }
 
 export const GIF_TRAILER = 0x3b;
